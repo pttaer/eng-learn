@@ -1,4 +1,5 @@
 import { HapticEngine } from './haptic-engine';
+import { AudioSynthesizer } from './audio-synthesizer';
 import { icon } from '../utils/icons';
 import { t } from './i18n';
 
@@ -219,9 +220,7 @@ export class CommuteAudioPlayer {
   }
 
   private static stopSpeech(): void {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
+    AudioSynthesizer.stopSpeech();
   }
 
   private static playCurrentItem(run: number): void {
@@ -255,29 +254,27 @@ export class CommuteAudioPlayer {
   private static speakUtterance(text: string, run: number, onEnd: () => void): void {
     if (run !== this.runId) return;
 
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+    if (!AudioSynthesizer.isSpeechSupported()) {
       onEnd();
       return;
     }
 
-    const utt = new SpeechSynthesisUtterance(text);
-    utt.rate = this.speechRate;
-    utt.lang = 'en-US';
-
-    utt.onend = () => {
-      if (run === this.runId) onEnd();
-    };
-    utt.onerror = (ev) => {
-      if (run !== this.runId) return; // superseded by our own pause/step: ignore
-      // Another speech user (e.g. IELTS Listening) took the synth: yield instead of talking over it
-      if (ev.error === 'interrupted' || ev.error === 'canceled') {
-        this.pause();
-        return;
+    AudioSynthesizer.speak(text, {
+      lang: 'en-US',
+      rate: this.speechRate,
+      onEnd: () => {
+        if (run === this.runId) onEnd();
+      },
+      onError: (ev?: any) => {
+        if (run !== this.runId) return; // superseded by our own pause/step: ignore
+        // Another speech user (e.g. IELTS Listening) took the synth: yield instead of talking over it
+        if (ev?.error === 'interrupted' || ev?.error === 'canceled') {
+          this.pause();
+          return;
+        }
+        onEnd();
       }
-      onEnd();
-    };
-
-    window.speechSynthesis.speak(utt);
+    });
   }
 
   public static open(): void {

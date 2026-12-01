@@ -48,7 +48,7 @@ html[data-theme="light"] .apple-toast-undo {
   background: rgba(165, 180, 252, 0.18);
   border: 1px solid rgba(165, 180, 252, 0.32);
   color: var(--accent-gold, #a5b4fc);
-  border-radius: var(--radius-full, 9999px);
+  border-radius: var(--radius-btn, 10px);
   padding: 6px 14px;
   font-size: 12px;
   font-weight: 600;
@@ -92,4 +92,32 @@ html[data-theme="light"] .apple-toast-undo {
 @keyframes apple-toast-drain {
   from { width: 100%; }
   to { width: 0%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apple-toast-undo,
+  .apple-toast-btn {
+    transition: none !important;
+  }
+
+  .apple-toast-btn:active {
+    transform: none !important;
+  }
+
+  .apple-toast-progress {
+    animation: none !important;
+  }
+}
+
+html[data-motion="reduce"] .apple-toast-undo,
+html[data-motion="reduce"] .apple-toast-btn {
+  transition: none !important;
+}
+
+html[data-motion="reduce"] .apple-toast-btn:active {
+  transform: none !important;
+}
+
+html[data-motion="reduce"] .apple-toast-progress {
+  animation: none !important;
 }

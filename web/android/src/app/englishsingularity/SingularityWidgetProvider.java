@@ -591,6 +591,10 @@ public class SingularityWidgetProvider extends AppWidgetProvider {
             views.setOnClickPendingIntent(R.id.widget_btn_audio_sentence, PendingIntent.getBroadcast(
                 context, 501, audioSentenceIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
 
+            String appLocale = prefs.getString("app_locale", "en");
+            boolean isVietnamese = "vi".equalsIgnoreCase(appLocale) ||
+                (progress != null && (progress.contains("Cấp") || progress.contains("Nhiệm vụ") || progress.contains("chuỗi") || progress.contains("thẻ")));
+
             // Collocations & Synonyms Tag Block
             boolean hasTags = tags != null && !tags.trim().isEmpty();
             views.setViewVisibility(R.id.widget_tags_container, hasTags ? View.VISIBLE : View.GONE);
@@ -611,10 +615,6 @@ public class SingularityWidgetProvider extends AppWidgetProvider {
                     views.setTextViewText(R.id.widget_tags, tags);
                 }
             }
-
-            String appLocale = prefs.getString("app_locale", "en");
-            boolean isVietnamese = "vi".equalsIgnoreCase(appLocale) ||
-                (progress != null && (progress.contains("Cấp") || progress.contains("Nhiệm vụ") || progress.contains("chuỗi") || progress.contains("thẻ")));
 
             // --- TAB 2 (Vocab Flash Quiz) ---
             int quizIdx = prefs.getInt(PREF_QUIZ_INDEX, 0);

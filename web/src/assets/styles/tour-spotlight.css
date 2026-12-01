@@ -9,8 +9,9 @@
 .tour-overlay {
   position: fixed;
   inset: 0;
-  z-index: 100000;
+  z-index: var(--z-toast, 1000);
   pointer-events: none;
+  visibility: hidden;
   opacity: 0;
   background: var(--modal-backdrop, rgba(5, 7, 13, 0.78));
   backdrop-filter: blur(12px);
@@ -20,6 +21,7 @@
 }
 
 .tour-overlay.open {
+  visibility: visible;
   opacity: 1;
   pointer-events: auto;
 }
@@ -27,7 +29,7 @@
 /* Elevated target element above frosted overlay */
 .tour-highlighted-target {
   position: relative !important;
-  z-index: 100002 !important;
+  z-index: var(--z-tooltip, 1100) !important;
 }
 
 /* First-Run Onboarding Welcome Toast */
@@ -90,7 +92,7 @@
               height 0.32s cubic-bezier(0.2, 0, 0, 1),
               border-color 0.15s ease,
               box-shadow 0.15s ease;
-  z-index: 100001;
+  z-index: 1;
   transform: translateZ(0);
   will-change: top, left, width, height;
 }
@@ -132,7 +134,7 @@
 /* Animated Directional Pointer Arrow */
 .tour-arrow {
   position: fixed;
-  z-index: 100002;
+  z-index: 2;
   font-size: var(--font-h1);
   line-height: 1;
   width: 28px;
@@ -198,7 +200,7 @@
 /* Floating Glassmorphic Tour Dialog Card */
 .tour-card {
   position: fixed;
-  z-index: 100003;
+  z-index: 3;
   width: min(400px, calc(100vw - 28px));
   max-height: calc(100vh - 32px);
   box-sizing: border-box;
@@ -313,7 +315,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-sm, 6px);
+  border-radius: var(--radius-btn, 10px);
   line-height: 1;
   transition: color 0.15s ease, background-color 0.15s ease;
 }
@@ -407,7 +409,7 @@
   background: var(--bg-surface, #111622);
   color: var(--ink-primary);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
   min-height: var(--touch-target-min, 44px);
   display: inline-flex !important;
   align-items: center !important;
@@ -452,7 +454,7 @@
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 100005;
+  z-index: var(--z-cursor, 9999);
 }
 
 /* --- Responsive Mobile Adaptation --- */
@@ -504,12 +506,16 @@
 }
 
 /* --- Reduced Motion Compliance (WCAG 2.2 AAA) --- */
-html[data-motion="reduce"] {
+@media (prefers-reduced-motion: reduce) {
   .tour-overlay,
   .tour-spotlight,
   .tour-arrow,
   .tour-card,
-  .tour-mini-bar {
+  .tour-mini-bar,
+  .tour-btn,
+  .tour-card-btn,
+  .tour-card-actions .ctrl,
+  .tour-card-close {
     transition: none !important;
     animation: none !important;
   }
@@ -529,4 +535,33 @@ html[data-motion="reduce"] {
   .tour-arrow[data-direction] {
     animation: none !important;
   }
+}
+
+html[data-motion="reduce"] .tour-overlay,
+html[data-motion="reduce"] .tour-spotlight,
+html[data-motion="reduce"] .tour-arrow,
+html[data-motion="reduce"] .tour-card,
+html[data-motion="reduce"] .tour-mini-bar,
+html[data-motion="reduce"] .tour-btn,
+html[data-motion="reduce"] .tour-card-btn,
+html[data-motion="reduce"] .tour-card-actions .ctrl,
+html[data-motion="reduce"] .tour-card-close {
+  transition: none !important;
+  animation: none !important;
+}
+
+html[data-motion="reduce"] .tour-spotlight::after,
+html[data-motion="reduce"] .tour-overlay.open .tour-spotlight::after {
+  animation: none !important;
+  opacity: 0.6;
+}
+
+html[data-motion="reduce"] .tour-arrow.arrow-left,
+html[data-motion="reduce"] .tour-arrow.arrow-right,
+html[data-motion="reduce"] .tour-arrow.arrow-top,
+html[data-motion="reduce"] .tour-arrow.arrow-bottom,
+html[data-motion="reduce"] .tour-arrow.arrow-up,
+html[data-motion="reduce"] .tour-arrow.arrow-down,
+html[data-motion="reduce"] .tour-arrow[data-direction] {
+  animation: none !important;
 }

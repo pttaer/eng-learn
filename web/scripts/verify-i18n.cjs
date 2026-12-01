@@ -161,6 +161,9 @@ assert(content.includes('data-i18n-aria-label'), 'data-i18n-aria-label selector 
 // Ensures newly authored UI elements declare t('key') or data-i18n attribute
 const srcDirs = [
   path.join(__dirname, '..', 'src', 'modules'),
+  path.join(__dirname, '..', 'src', 'core'),
+  path.join(__dirname, '..', 'src', 'ielts'),
+  path.join(__dirname, '..', 'src', 'ielts', 'nav'),
   path.join(__dirname, '..', 'src', 'ielts', 'views')
 ];
 

@@ -137,7 +137,7 @@
   padding: 3px 8px;
   font-size: var(--text-2xs);
   border: none !important;
-  background: var(--soft-gold, rgba(165, 180, 252, 0.16));
+  background: var(--accent-gold-soft, rgba(165, 180, 252, 0.16));
   color: var(--accent-gold, #a5b4fc);
   border-radius: var(--radius-btn, 10px);
   text-transform: uppercase;
@@ -165,14 +165,20 @@
   font-size: var(--text-xs);
   font-family: var(--font-mono);
   cursor: pointer;
-  outline: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-4);
-  transition: all var(--duration-micro);
+  transition: background-color var(--duration-micro), color var(--duration-micro), transform var(--duration-micro);
   box-sizing: border-box;
   touch-action: manipulation;
+}
+
+.card-audio-btn:focus-visible,
+.btn-audio-speak:focus-visible {
+  outline: 2px solid var(--focus-ring-inner);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--focus-ring-outer);
 }
 
 .card-audio-btn:hover,
@@ -346,15 +352,20 @@
   font-weight: 600;
   color: var(--ink-primary);
   cursor: pointer;
-  outline: none;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-8);
   box-shadow: var(--shadow-btn);
-  transition: all var(--duration-fast) var(--ease-snappy);
+  transition: background-color var(--duration-fast) var(--ease-snappy), border-color var(--duration-fast) var(--ease-snappy), color var(--duration-fast) var(--ease-snappy), transform var(--duration-fast) var(--ease-snappy), box-shadow var(--duration-fast) var(--ease-snappy);
   box-sizing: border-box;
   touch-action: manipulation;
+}
+
+.dock-btn:focus-visible {
+  outline: 2px solid var(--focus-ring-inner);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--focus-ring-outer);
 }
 
 .dock-btn:hover {
@@ -462,7 +473,6 @@
   .btn-audio-speak {
     min-width: var(--touch-target-min);
     min-height: var(--touch-target-min);
-    height: 32px;
     padding: 2px 8px;
     font-size: var(--font-kicker);
     border-radius: var(--radius-btn, 10px);

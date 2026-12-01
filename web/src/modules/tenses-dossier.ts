@@ -428,7 +428,7 @@ export class TensesDossier {
               <div class="explanation-body">
                 <p class="explanation-en"><strong>Grammar Rule:</strong> ${this.escapeHtml(q.explanation)}</p>
                 ${q.vietnameseExplanation ? `
-                  <p class="explanation-vn"><strong>Giải thích tiếng Việt:</strong> ${this.escapeHtml(q.vietnameseExplanation)}</p>
+                  <p class="explanation-vn"><strong>${t('tenses.explanation_vn_label', undefined, 'Contrastive Note:')}</strong> ${this.escapeHtml(q.vietnameseExplanation)}</p>
                 ` : ''}
               </div>
               <div class="explanation-actions">

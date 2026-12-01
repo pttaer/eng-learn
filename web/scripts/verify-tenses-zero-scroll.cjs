@@ -52,12 +52,14 @@ assert.ok(dossiersCss.includes('tenses-choice-btn'), 'dossiers.css must style te
 assert.ok(dossiersCss.includes('drill-control-bar'), 'dossiers.css must collapse/hide dropdown on drill-control-bar');
 console.log('✓ dossiers.css specifies 3-col uniform grid, 1-line HUD, 44px min-height choice buttons, and zero-scroll metrics');
 
-// 4. Check ux-c.css consistency
+// 4. Check dossiers.css single-source-of-truth & ux-c.css non-interference
+assert.ok(dossiersCss.includes('min-height: var(--touch-target-min, 44px) !important'), 'dossiers.css must enforce 44px min-height on tenses controls');
 const uxCPath = path.join(__dirname, '../src/assets/styles/ux-c.css');
 const uxCSrc = fs.readFileSync(uxCPath, 'utf8');
 
-assert.ok(uxCSrc.includes('grid-template-columns: repeat(3, 1fr) !important'), 'ux-c.css must match 3-column grid');
-assert.ok(uxCSrc.includes('telemetry-mobile-compact'), 'ux-c.css must style telemetry-mobile-compact');
-console.log('✓ ux-c.css maintains strict non-conflicting parity with dossiers.css');
+assert.ok(!uxCSrc.includes('.view-mode-toggle {\n    display: flex !important'), 'ux-c.css must not clobber .view-mode-toggle back to flex');
+assert.ok(!uxCSrc.includes('.view-mode-toggle {\r\n    display: flex !important'), 'ux-c.css must not clobber .view-mode-toggle back to flex');
+assert.ok(!uxCSrc.includes('min-height: 28px !important'), 'ux-c.css must not shrink .btn-switch-grammar below 44px');
+console.log('✓ dossiers.css is single source of truth for .tenses-* & .view-mode-toggle with zero ux-c.css conflicts');
 
 console.log('\nAll Task 4 Zero-Scroll Mobile Optimization checks passed successfully (10/10)!');

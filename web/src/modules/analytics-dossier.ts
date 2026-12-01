@@ -257,9 +257,9 @@ export class AnalyticsDossier {
           </div>
         ` : `
           <div class="drill-input-box" style="display: flex; gap: 8px;">
-            <input type="text" id="drill-answer-input" class="drill-input" placeholder="${t('analytics.type_canonical', undefined, 'Type canonical structure...')}" style="flex: 1; background: var(--bg-surface-sunk, #0b1120); border: 1px solid var(--border-subtle, rgba(255,255,255,0.15)); border-radius: 6px; padding: 8px 12px; color: #fff; font-size: var(--font-body-compact);" />
-            <button id="btn-submit-drill-input" style="background: var(--accent-purple, #a855f7); border: none; color: #fff; padding: 8px 16px; border-radius: var(--radius-btn, 10px); font-size: var(--font-body-compact); font-weight: 700; cursor: pointer;">
-              SUBMIT
+            <input type="text" id="drill-answer-input" class="drill-input" aria-label="${t('analytics.type_canonical_aria', undefined, 'Type canonical structure')}" placeholder="${t('analytics.type_canonical', undefined, 'Type canonical structure...')}" style="flex: 1; min-height: 44px; background: var(--bg-surface-sunk, #0b1120); border: 1px solid var(--border-subtle, rgba(255,255,255,0.15)); border-radius: var(--radius-btn, 10px); padding: 8px 12px; color: var(--ink-primary); font-size: max(16px, var(--font-body-compact));" />
+            <button id="btn-submit-drill-input" style="min-height: 44px; background: var(--accent-gold); border: none; color: var(--ink-inverted); padding: 8px 16px; border-radius: var(--radius-btn, 10px); font-size: var(--font-body-compact); font-weight: 700; cursor: pointer;">
+              ${t('analytics.submit_answer', undefined, 'Submit Answer')}
             </button>
           </div>
         `}
@@ -478,7 +478,7 @@ export class AnalyticsDossier {
     }
 
     return `
-      <svg width="100%" height="auto" viewBox="0 0 ${size} ${size}" style="max-width: 100%; max-height: ${size}px; display: block;" class="cefr-radar-svg" role="img" aria-label="${t('analytics.radar_aria', undefined, 'CEFR 6-Axis Competency Radar')}">
+      <svg viewBox="0 0 ${size} ${size}" style="width: 100%; height: auto; max-width: 100%; max-height: ${size}px; display: block;" class="cefr-radar-svg" role="img" aria-label="${t('analytics.radar_aria', undefined, 'CEFR 6-Axis Competency Radar')}">
         <g class="radar-grid">
           ${ringsHtml}
           ${spokesHtml}
@@ -537,7 +537,7 @@ export class AnalyticsDossier {
     const targetY = getY(targetBand);
 
     return `
-      <svg width="100%" height="auto" viewBox="0 0 ${width} ${height}" class="ielts-trajectory-svg" style="max-width: 100%; display: block;" role="img" aria-label="${t('analytics.trajectory_aria', undefined, 'IELTS Band Trajectory Projection')}">
+      <svg viewBox="0 0 ${width} ${height}" class="ielts-trajectory-svg" style="width: 100%; height: auto; max-width: 100%; display: block;" role="img" aria-label="${t('analytics.trajectory_aria', undefined, 'IELTS Band Trajectory Projection')}">
         <!-- Horizontal Grid Lines (Bands 5.0 to 9.0) -->
         ${[5.0, 6.0, 7.0, 8.0, 9.0].map(b => `
           <line x1="${padX}" y1="${getY(b).toFixed(1)}" x2="${(width - padX).toFixed(1)}" y2="${getY(b).toFixed(1)}" stroke="rgba(255,255,255,0.06)" stroke-width="1" />

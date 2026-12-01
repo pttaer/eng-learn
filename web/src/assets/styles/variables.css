@@ -14,21 +14,38 @@ html[data-theme="dark"] {
   --modal-backdrop-filter: blur(12px);
   --bg-canvas: #080a0f;
   --bg-surface: #111622;
+  --bg-surface-modal: #0e131f;
+  --bg-surface-elevated: #182030;
+  --bg-surface-raised: #1e293b;
+  --bg-sunk: #0d121c;
   --bg-card: #182030;
+  --bg-card-hover: #1e293b;
   --bg-surface-sunk: #0d121c;
   --bg-inverted: #f8fafc;
   --bg-paper: #111622;
+  --surface-card: var(--bg-card);
+  --surface-card-hover: var(--bg-card-hover);
+  --surface-elevated: var(--bg-surface-elevated);
 
   --ink-primary: #f8fafc;
   --ink-secondary: #cbd5e1;
   --ink-muted: #94a3b8;
   --ink-inverted: #080a0f;
+  --ink-on-surface: var(--ink-primary);
+  --text-secondary: var(--ink-secondary);
+  --text-muted: var(--ink-muted);
 
   /* Constellation & Star Accents */
+  --accent: var(--accent-gold);
   --accent-gold: #a5b4fc;
   --accent-gold-soft: rgba(165, 180, 252, 0.16);
   --accent-star: #c4b5fd;
   --accent-star-glow: rgba(196, 181, 253, 0.45);
+  --accent-lavender: #c4b5fd;
+  --accent-purple: #c4b5fd;
+  --accent-amber: #fbbf24;
+  --color-primary: #6366f1;
+  --danger: var(--critical);
   --accent-cyan: #a5b4fc;
   --accent-cyan-soft: rgba(165, 180, 252, 0.16);
   --cyan: #a5b4fc;
@@ -99,8 +116,10 @@ html[data-theme="dark"] {
 
   /* Elevation Shadows & Luminous Glows */
   --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.55), 0 0 1px rgba(255, 255, 255, 0.14);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.72), 0 0 1px rgba(255, 255, 255, 0.14);
   --shadow-glow: 0 0 16px rgba(165, 180, 252, 0.25);
   --shadow-btn: 0 2px 8px rgba(0, 0, 0, 0.40);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
   --shadow-ambient: 0 8px 32px -4px rgba(0, 0, 0, 0.35), 0 2px 8px -2px rgba(0, 0, 0, 0.20);
   --shadow-tactile: 0 2px 8px -1px rgba(0, 0, 0, 0.25);
 
@@ -127,6 +146,7 @@ html[data-theme="dark"] {
   --space-4: 4px;
   --space-6: 6px;
   --space-8: 8px;
+  --space-10: 10px;
   --space-12: 12px;
   --space-16: 16px;
   --space-20: 20px;
@@ -143,6 +163,7 @@ html[data-theme="dark"] {
   /* Legacy size scale: aliased to the spec tokens above so nothing bypasses them */
   --text-2xs: var(--font-kicker);
   --text-xs: var(--font-body-compact);
+  --font-caption: var(--font-body-compact);
   --text-sm: var(--font-body);
   --text-base: var(--font-h3);
   --text-lg: var(--font-h1);
@@ -267,6 +288,12 @@ html[data-theme="dark"] {
   --duration-fast: 180ms;
   --duration-normal: 260ms;
 
+  /* Zen Immersion Focus Mode Tokens (Dark Mode) */
+  --zen-bg: #030303;
+  --zen-vignette: #090d16;
+  --zen-vignette-soft: rgba(9, 13, 22, 0.85);
+  --zen-pill-bg: rgba(10, 14, 23, 0.92);
+
   /* ========================================================================
      CANONICAL Z-INDEX HIERARCHY SCALE
      Predictable stacking context preventing arbitrary numbers (9999, 100005)
@@ -298,21 +325,38 @@ html[data-theme="light"] {
   --modal-backdrop-filter: blur(12px);
   --bg-canvas: #fafaf9;
   --bg-surface: #ffffff;
+  --bg-surface-modal: #ffffff;
+  --bg-surface-elevated: #f1f5f9;
+  --bg-surface-raised: #f8fafc;
+  --bg-sunk: #f1f5f9;
   --bg-card: #ffffff;
+  --bg-card-hover: #e2e8f0;
   --bg-surface-sunk: #f1f5f9;
   --bg-inverted: #111111;
   --bg-paper: #fafaf9;
+  --surface-card: var(--bg-card);
+  --surface-card-hover: var(--bg-card-hover);
+  --surface-elevated: var(--bg-surface-elevated);
 
   --ink-primary: #0f172a;
   --ink-secondary: #334155;
   --ink-muted: #435166;
   --ink-inverted: #fafaf9;
+  --ink-on-surface: var(--ink-primary);
+  --text-secondary: var(--ink-secondary);
+  --text-muted: var(--ink-muted);
 
   /* Constellation & Star Accents */
+  --accent: var(--accent-gold);
   --accent-gold: #5b5bd6;
   --accent-gold-soft: rgba(91, 91, 214, 0.10);
   --accent-star: #8b8ff0;
   --accent-star-glow: rgba(139, 143, 240, 0.35);
+  --accent-lavender: #6d28d9;
+  --accent-purple: #6d28d9;
+  --accent-amber: #d97706;
+  --color-primary: #5b5bd6;
+  --danger: var(--critical);
   --accent-cyan: #5b5bd6;
   --accent-cyan-soft: rgba(91, 91, 214, 0.12);
   --cyan: #5b5bd6;
@@ -369,8 +413,10 @@ html[data-theme="light"] {
 
   /* Elevation Shadows & Luminous Glows */
   --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --shadow-modal: 0 24px 64px rgba(15, 23, 42, 0.16), 0 0 1px rgba(15, 23, 42, 0.12);
   --shadow-glow: 0 0 12px rgba(91, 91, 214, 0.18);
   --shadow-btn: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
 
   --focus-ring-inner: #0f172a;
   --focus-ring-outer: #ffffff;
@@ -378,6 +424,12 @@ html[data-theme="light"] {
   /* Minimal Universal Scrollbar Tokens (Light Mode) */
   --scrollbar-thumb: rgba(15, 23, 42, 0.20);
   --scrollbar-thumb-hover: rgba(15, 23, 42, 0.45);
+
+  /* Zen Immersion Focus Mode Tokens (Light Mode) */
+  --zen-bg: #fafaf9;
+  --zen-vignette: #fafaf9;
+  --zen-vignette-soft: rgba(250, 250, 249, 0.88);
+  --zen-pill-bg: rgba(255, 255, 255, 0.92);
 }
 
 /* ========================================================================

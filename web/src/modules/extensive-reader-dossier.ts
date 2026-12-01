@@ -37,7 +37,6 @@ export class ExtensiveReaderDossier {
   private activeLevel: Cefr;
   private currentIndex: number = 0;
   private isAudioPlaying: boolean = false;
-  private currentUtterance: SpeechSynthesisUtterance | null = null;
   private currentSpeed: number = 1.0;
   private wordsReadCount: number = 0;
   private savedWordsCount: number = 0;
@@ -277,6 +276,9 @@ export class ExtensiveReaderDossier {
     this.dismissPopover();
 
     const rect = targetEl.getBoundingClientRect();
+    const prefersReducedMotion =
+      document.documentElement.dataset.motion === 'reduce' ||
+      (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     const popover = document.createElement('div');
     popover.className = 'word-lookup-popover';
     popover.style.cssText = `
@@ -291,7 +293,7 @@ export class ExtensiveReaderDossier {
       box-shadow: var(--shadow-card);
       z-index: var(--z-modal, 1000);
       font-family: var(--font-sans);
-      animation: fadeIn 0.15s ease-out;
+      ${prefersReducedMotion ? '' : 'animation: fadeIn 0.15s ease-out;'}
     `;
 
     const clean = word.toLowerCase().trim();
@@ -370,34 +372,28 @@ export class ExtensiveReaderDossier {
     }
   }
 
+  /**
+   * Plays passage narration via AudioSynthesizer (wraps browser speechSynthesis / native Android TTS).
+   */
   private playAudio(text: string): void {
-    if (typeof window === 'undefined' || !window.speechSynthesis) return;
+    if (!AudioSynthesizer.isSpeechSupported()) return;
     this.stopAudio();
 
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.rate = this.currentSpeed;
-    utterance.lang = 'en-US';
-
-    utterance.onend = () => {
-      this.isAudioPlaying = false;
-      this.currentUtterance = null;
-      const btn = this.container.querySelector('.btn-audio-play');
-      if (btn) btn.textContent = '▶ Listen (TTS)';
-    };
-
-    this.currentUtterance = utterance;
     this.isAudioPlaying = true;
-    window.speechSynthesis.speak(utterance);
+    AudioSynthesizer.speak(text, {
+      lang: 'en-US',
+      rate: this.currentSpeed,
+      onEnd: () => {
+        this.isAudioPlaying = false;
+        const btn = this.container.querySelector('.btn-audio-play');
+        if (btn) btn.textContent = '▶ Listen (TTS)';
+      }
+    });
   }
 
   public stopAudio(): void {
-    if (typeof window !== 'undefined' && window.speechSynthesis) {
-      if (this.currentUtterance || window.speechSynthesis.speaking) {
-        window.speechSynthesis.cancel();
-      }
-    }
+    AudioSynthesizer.stopSpeech();
     this.isAudioPlaying = false;
-    this.currentUtterance = null;
   }
 
   public destroy(): void {

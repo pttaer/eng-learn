@@ -175,7 +175,7 @@ export class HeaderHUD {
             ${t('nav.brand_mastery', undefined, 'ENGLISH MASTERY')}
           </span>
         `}
-        <button class="hud-btn btn-level" aria-haspopup="dialog" title="${t('nav.change_level', undefined, 'Your CEFR level (click to change)')}" aria-label="${t('nav.change_level', undefined, 'Change Level')}: ${CEFR_LABELS[StorageManager.getLearnerLevel()]}"><span>${StorageManager.getLearnerLevel()}</span><span class="btn-level-arrow" style="font-size: 8px; opacity: 0.65; margin-left: 2px;">▾</span></button>
+        <button class="hud-btn btn-level" aria-haspopup="dialog" title="${t('nav.change_level', undefined, 'Your CEFR level (click to change)')}" aria-label="${t('nav.change_level', undefined, 'Change Level')}: ${CEFR_LABELS[StorageManager.getLearnerLevel()]}" style="gap: 4px;"><span>${StorageManager.getLearnerLevel()}</span><span class="btn-level-arrow" style="font-size: 11px; opacity: 0.75;">▾</span></button>
       </div>
 
       <div class="hud-telemetry-cluster" style="display: flex; gap: 20px; align-items: center;">
@@ -545,7 +545,7 @@ export class HeaderHUD {
       CognitiveScaffoldingEngine.toggle();
       if (cogBtn) {
         const isGentle = CognitiveScaffoldingEngine.isGentle();
-        cogBtn.innerHTML = `${isGentle ? '🌱' : '⚡'}<span class="btn-label"> ${isGentle ? 'Gentle' : 'Cockpit'}</span>`;
+        cogBtn.innerHTML = `${isGentle ? '🌱' : '⚡'}<span class="btn-label"> ${isGentle ? t('nav.scaffolding_gentle', undefined, 'Gentle') : t('nav.scaffolding_cockpit', undefined, 'Cockpit')}</span>`;
       }
     });
 
@@ -1224,7 +1224,7 @@ export class HeaderHUD {
               <!-- Cognitive Mode Value Row -->
               <div class="switch-row btn-cognitive-modal-toggle" role="button" tabindex="0" style="cursor: pointer;" title="${t('settings.cognitive_mode', undefined, 'Cognitive Mode')}">
                 <span class="switch-label">${t('settings.cognitive_mode', undefined, 'Cognitive Mode')}</span>
-                <div class="setting-value-pill" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--accent-gold); background: rgba(165, 180, 252, 0.1); padding: 6px 12px; border-radius: var(--radius-btn, 10px); border: 1px solid rgba(165, 180, 252, 0.2); min-height: 36px; box-sizing: border-box;">
+                <div class="setting-value-pill" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--accent-gold); background: rgba(165, 180, 252, 0.1); padding: 6px 12px; border-radius: var(--radius-btn, 10px); border: 1px solid rgba(165, 180, 252, 0.2); min-height: var(--touch-target-min, 44px); box-sizing: border-box;">
                   <span class="cognitive-mode-label">${isGentle ? t('settings.scaffolding_gentle_short', undefined, 'Gentle Scaffolding') : t('settings.scaffolding_tactical_short', undefined, 'Tactical Cockpit')}</span>
                   ${icon('chevron-right', 14)}
                 </div>
@@ -1375,7 +1375,7 @@ export class HeaderHUD {
       }
       const headerCogBtn = this.element.querySelector('.btn-cognitive-mode-toggle');
       if (headerCogBtn) {
-        headerCogBtn.innerHTML = `${isGentleNow ? '🌱' : '⚡'}<span class="btn-label"> ${isGentleNow ? 'Gentle' : 'Cockpit'}</span>`;
+        headerCogBtn.innerHTML = `${isGentleNow ? '🌱' : '⚡'}<span class="btn-label"> ${isGentleNow ? t('nav.scaffolding_gentle', undefined, 'Gentle') : t('nav.scaffolding_cockpit', undefined, 'Cockpit')}</span>`;
       }
     });
 
@@ -1392,7 +1392,11 @@ export class HeaderHUD {
             updateNotifSwitch(true);
             AudioSynthesizer.play('absorb');
           } else if (Notification.permission === 'denied') {
-            alert('Notification permission was blocked in your browser settings.\nPlease grant notification permissions in your browser address bar to enable daily review alerts.');
+            HeaderHUD.showStatusDialog({
+              title: t('settings.notif_blocked_title', undefined, 'NOTIFICATIONS BLOCKED'),
+              message: t('settings.notif_blocked_msg', undefined, 'Notification permission was blocked in your browser settings.\nPlease grant notification permissions in your browser address bar to enable daily review alerts.'),
+              type: 'error'
+            });
             StorageManager.setNotificationsEnabled(false);
             updateNotifSwitch(false);
           } else {
@@ -1456,11 +1460,13 @@ export class HeaderHUD {
       }
     });
 
-    modal.querySelector('.btn-restart-placement')?.addEventListener('click', () => {
+    modal.querySelector('.btn-restart-placement')?.addEventListener('click', async () => {
       AudioSynthesizer.play('click');
-      const confirmed = window.confirm(
-        t('settings.reset_placement_confirm', undefined, 'Current CEFR proficiency level will be overwritten. Proceed to retake assessment?')
-      );
+      const confirmed = await HeaderHUD.showConfirmDialog({
+        title: t('settings.reset_placement_title', undefined, 'RETAKE PLACEMENT ASSESSMENT'),
+        message: t('settings.reset_placement_confirm', undefined, 'Current CEFR proficiency level will be overwritten. Proceed to retake assessment?'),
+        type: 'warning'
+      });
       if (!confirmed) return;
       const prevLevel = StorageManager.getLearnerLevel();
       closeModal();
@@ -1582,8 +1588,8 @@ export class HeaderHUD {
     const jsonStr = StorageManager.exportUnifiedProfile(true);
     if (!silent) {
       HeaderHUD.showStatusDialog({
-        title: 'PROFILE EXPORTED',
-        message: 'Unified Student Profile (v5) successfully exported to your downloads folder.',
+        title: t('hud.profile_exported_title', undefined, 'PROFILE EXPORTED'),
+        message: t('hud.profile_exported_msg', undefined, 'Unified Student Profile (v5) successfully exported to your downloads folder.'),
         type: 'success'
       });
     }
@@ -1599,9 +1605,11 @@ export class HeaderHUD {
     );
 
     if (hasActiveData) {
-      const confirmed = window.confirm(
-        'Active student progress detected in local storage.\n\nImporting this profile will merge or overwrite your current progress.\n\nProceed?'
-      );
+      const confirmed = await HeaderHUD.showConfirmDialog({
+        title: t('hud.profile_import_confirm_title', undefined, 'IMPORT STUDENT PROFILE'),
+        message: t('hud.profile_import_confirm_msg', undefined, 'Active student progress detected in local storage.\n\nImporting this profile will merge or overwrite your current progress.\n\nProceed?'),
+        type: 'warning'
+      });
       if (!confirmed) return false;
     }
 
@@ -1615,11 +1623,18 @@ export class HeaderHUD {
             AudioSynthesizer.play('level-up');
             const restored = result.itemsRestored;
             const details = restored
-              ? `Restored: ${restored.singularityCards} SRS cards, ${restored.ieltsKeys} IELTS entries, ${restored.errorRecords} error patterns.`
-              : 'All profile and progress records restored.';
+              ? t('hud.profile_import_details', {
+                  cards: restored.singularityCards,
+                  ielts: restored.ieltsKeys,
+                  errors: restored.errorRecords
+                }, `Restored: ${restored.singularityCards} SRS cards, ${restored.ieltsKeys} IELTS entries, ${restored.errorRecords} error patterns.`)
+              : t('hud.profile_import_details_default', undefined, 'All profile and progress records restored.');
             HeaderHUD.showStatusDialog({
-              title: 'PROFILE IMPORT SUCCESS',
-              message: `Unified Student Profile successfully restored (Schema v${result.detectedVersion || 5}).\n${details}`,
+              title: t('hud.profile_import_success_title', undefined, 'PROFILE IMPORT SUCCESS'),
+              message: t('hud.profile_import_success_msg', {
+                version: result.detectedVersion || 5,
+                details
+              }, `Unified Student Profile successfully restored (Schema v${result.detectedVersion || 5}).\n${details}`),
               type: 'success',
               onConfirm: () => {
                 window.location.reload();
@@ -1629,8 +1644,8 @@ export class HeaderHUD {
           } else {
             AudioSynthesizer.play('alarm');
             HeaderHUD.showStatusDialog({
-              title: 'IMPORT FAILED',
-              message: 'Invalid profile data or unsupported schema version.',
+              title: t('hud.profile_import_failed_title', undefined, 'IMPORT FAILED'),
+              message: t('hud.profile_import_failed_msg', undefined, 'Invalid profile data or unsupported schema version.'),
               type: 'error'
             });
             resolve(false);
@@ -1639,8 +1654,8 @@ export class HeaderHUD {
           console.error('[HEADER_HUD] Profile import parse failed:', err);
           AudioSynthesizer.play('alarm');
           HeaderHUD.showStatusDialog({
-            title: 'IMPORT PARSE ERROR',
-            message: 'Failed to read or parse the selected JSON profile file.',
+            title: t('hud.profile_import_failed_title', undefined, 'IMPORT FAILED'),
+            message: t('hud.profile_import_failed_msg', undefined, 'Invalid profile data or unsupported schema version.'),
             type: 'error'
           });
           resolve(false);
@@ -1649,8 +1664,8 @@ export class HeaderHUD {
       reader.onerror = () => {
         AudioSynthesizer.play('alarm');
         HeaderHUD.showStatusDialog({
-          title: 'FILE READ ERROR',
-          message: 'An error occurred while reading the file from disk.',
+          title: t('hud.file_read_error_title', undefined, 'FILE READ ERROR'),
+          message: t('hud.file_read_error_msg', undefined, 'An error occurred while reading the file from disk.'),
           type: 'error'
         });
         resolve(false);

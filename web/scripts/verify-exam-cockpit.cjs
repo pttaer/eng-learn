@@ -8,7 +8,7 @@ console.log('[TEST] Starting CD-IELTS Exam Cockpit & Split-Screen Resizer Verifi
 
 const WEB_ROOT = path.join(__dirname, '..');
 const DOSSIER_FILE = path.join(WEB_ROOT, 'src', 'modules', 'exam-cockpit-dossier.ts');
-const STYLES_FILE = path.join(WEB_ROOT, 'src', 'assets', 'styles', 'dossiers.css');
+const STYLES_FILE = path.join(WEB_ROOT, 'src', 'assets', 'styles', 'exam-cockpit.css');
 const HUD_FILE = path.join(WEB_ROOT, 'src', 'modules', 'header-hud.ts');
 const ROUTER_FILE = path.join(WEB_ROOT, 'src', 'core', 'router.ts');
 const MAIN_FILE = path.join(WEB_ROOT, 'src', 'main.ts');

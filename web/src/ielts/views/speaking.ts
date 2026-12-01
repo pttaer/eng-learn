@@ -5,7 +5,8 @@ import { addAttempt } from '../progress';
 import { DESCRIPTORS, RUBRIC } from '../writing-heuristics';
 import { fluency, fluencyNote, Fluency } from '../fluency';
 import { bandBadge, countdown, Countdown, esc, fmtTime, h } from '../ui';
-import { playText, ttsAvailable, Playback } from '../tts';
+import { playText, stopAll as stopTtsAll, ttsAvailable, Playback } from '../tts';
+import { AudioSynthesizer } from '../../core/audio-synthesizer';
 import { icon } from '../../utils/icons';
 import { t } from '../../core/i18n';
 import { illustration } from '../../utils/illustrations';
@@ -24,13 +25,9 @@ function timer(seconds: number, onTick: (left: number) => void, onEnd: () => voi
 
 const pick = <T>(list: T[]): T => list[Math.floor(Math.random() * list.length)];
 
-/** Examiner voice: reads the question aloud with browser TTS when available. */
+/** Examiner voice: reads the question aloud with browser or native Android TTS when available. */
 function say(text: string): void {
-  if (!('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'en-GB';
-  speechSynthesis.speak(u);
+  AudioSynthesizer.speak(text, { lang: 'en-GB', rate: 0.95 });
 }
 
 /** Record one answer, cut off at `seconds`. Null when the mic is unavailable or the view was left. */
@@ -366,7 +363,7 @@ function runPart2(root: HTMLElement, c: SpeakingPart2, back: () => void): void {
 function stopAll(): void {
   timers.forEach(tTimer => tTimer.stop());
   timers.clear();
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  stopTtsAll();
   if (engine.isRecording) void engine.stopRecording();
 }
 

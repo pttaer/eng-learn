@@ -13,30 +13,33 @@ const assert = require('assert');
 
 console.log('=== Verifying ENG-126: Mobile Tabbed Split-Screen & Sticky Action Switcher ===\n');
 
-// 1. Verify CSS rules in dossiers.css
+// 1. Verify CSS rules in dossiers.css & shared exam-cockpit.css
 const dossiersCssPath = path.resolve(__dirname, '../src/assets/styles/dossiers.css');
-const cssContent = fs.readFileSync(dossiersCssPath, 'utf8');
+const cockpitCssPath = path.resolve(__dirname, '../src/assets/styles/exam-cockpit.css');
+const dossiersCss = fs.readFileSync(dossiersCssPath, 'utf8');
+const cockpitCss = fs.readFileSync(cockpitCssPath, 'utf8');
+const cssContent = `${dossiersCss}\n${cockpitCss}`;
 
 console.log('1. Verifying CSS styling rules...');
 
 // Desktop hiding invariant
-assert(cssContent.includes('.cd-mobile-tab-bar') && cssContent.includes('.reading-mobile-tab-bar'), 'CSS should define mobile tab bars');
+assert(cockpitCss.includes('.cd-mobile-tab-bar') && dossiersCss.includes('.reading-mobile-tab-bar'), 'CSS should define mobile tab bars in exam-cockpit.css and dossiers.css');
 
 // Check desktop hiding
 const desktopHideRegex = /\.cd-mobile-tab-bar[\s\S]*?display:\s*none\s*!important/i;
-assert(desktopHideRegex.test(cssContent), 'Desktop styles must hide mobile tab bar');
+assert(desktopHideRegex.test(cockpitCss), 'Desktop styles in exam-cockpit.css must hide mobile tab bar');
 
 // Check media query presence
-assert(cssContent.includes('@media (max-width: 768px)'), 'Must include @media (max-width: 768px) query');
+assert(cockpitCss.includes('@media (max-width: 768px)') && dossiersCss.includes('@media (max-width: 768px)'), 'Must include @media (max-width: 768px) query');
 
 // Check touch target min dimensions in CSS
-assert(cssContent.includes('min-width: 44px') && cssContent.includes('min-height: 44px'), 'Question matrix buttons must have min 44x44px target on mobile');
+assert(cockpitCss.includes('min-width: 44px') && cockpitCss.includes('min-height: 44px'), 'Question matrix buttons must have min 44x44px target on mobile');
 
 // Check pane switching data attributes in CSS
-assert(cssContent.includes('[data-mobile-active="passage"]'), 'CSS must handle data-mobile-active="passage"');
-assert(cssContent.includes('[data-mobile-active="questions"]'), 'CSS must handle data-mobile-active="questions"');
-assert(cssContent.includes('[data-mobile-active="text"]'), 'CSS must handle data-mobile-active="text"');
-assert(cssContent.includes('[data-mobile-active="analysis"]'), 'CSS must handle data-mobile-active="analysis"');
+assert(cockpitCss.includes('[data-mobile-active="passage"]'), 'exam-cockpit.css must handle data-mobile-active="passage"');
+assert(cockpitCss.includes('[data-mobile-active="questions"]'), 'exam-cockpit.css must handle data-mobile-active="questions"');
+assert(dossiersCss.includes('[data-mobile-active="text"]'), 'dossiers.css must handle data-mobile-active="text"');
+assert(dossiersCss.includes('[data-mobile-active="analysis"]'), 'dossiers.css must handle data-mobile-active="analysis"');
 
 console.log('  ✓ CSS rules verified: desktop hidden, mobile flex, touch targets >=44px/48px, data-mobile-active selectors present.\n');
 

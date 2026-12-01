@@ -76,20 +76,20 @@ function openPreFlightRulesModal(onSave: () => void): void {
   modal.id = 'preflight-rules-modal';
   modal.setAttribute('role', 'dialog');
   modal.setAttribute('aria-modal', 'true');
-  modal.setAttribute('aria-label', 'Pre-Flight Golden Rules Customization');
+  modal.setAttribute('aria-label', t('writing.preflight_aria', undefined, 'Pre-Flight Golden Rules Customization'));
 
   modal.innerHTML = `
     <div class="completion-receipt-card" style="max-width: 540px; width: 92%; max-height: 85vh; display: flex; flex-direction: column; overflow: hidden; padding: 20px; box-sizing: border-box;">
       <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; border-bottom: 1px solid var(--border-hairline); padding-bottom: 10px;">
         <div>
           <span style="font-size: var(--font-kicker); font-family: var(--font-mono); font-weight: 700; color: var(--accent-gold); letter-spacing: 0.08em; text-transform: uppercase;">
-            ✈️ PRE-FLIGHT AUDIT COCKPIT
+            ${t('writing.preflight_kicker', undefined, '✈️ PRE-FLIGHT AUDIT COCKPIT')}
           </span>
           <h2 style="margin: 4px 0 0; font-size: var(--font-h3, 16px); font-weight: 700; color: var(--ink-primary);">
-            Chọn 3 tiêu chí tự soát vàng
+            ${t('writing.preflight_heading', undefined, 'Select 3 Golden Self-Check Criteria')}
           </h2>
         </div>
-        <span class="rule-count-pill" style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--accent-cyan); padding: 4px 8px; background: rgba(56, 189, 248, 0.1); border-radius: 6px;">
+        <span class="rule-count-pill" style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--accent-cyan); padding: 4px 8px; background: var(--accent-cyan-soft); border-radius: 6px;">
           ${selectedIds.size} / 3
         </span>
       </div>
@@ -98,15 +98,15 @@ function openPreFlightRulesModal(onSave: () => void): void {
         ${available.map((r) => {
           const isChecked = selectedIds.has(r.id);
           return `
-            <label class="rule-choice-card ${isChecked ? 'active' : ''}" data-rule-id="${r.id}" style="display: flex; align-items: flex-start; gap: 10px; padding: 10px; border-radius: 8px; border: 1px solid ${isChecked ? 'var(--accent-gold)' : 'var(--border-hairline)'}; background: ${isChecked ? 'rgba(245, 158, 11, 0.08)' : 'rgba(255, 255, 255, 0.02)'}; cursor: pointer; transition: all 0.15s ease;">
+            <label class="rule-choice-card ${isChecked ? 'active' : ''}" data-rule-id="${r.id}" style="display: flex; align-items: flex-start; gap: 10px; padding: 10px; border-radius: 8px; border: none; background: ${isChecked ? 'var(--accent-gold-soft)' : 'var(--bg-surface-sunk)'}; cursor: pointer; transition: background-color 0.15s ease, transform 0.15s ease;">
               <input type="checkbox" class="rule-modal-checkbox" data-rule-id="${r.id}" ${isChecked ? 'checked' : ''} style="margin-top: 3px; cursor: pointer;" />
               <div style="flex: 1; min-width: 0;">
                 <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 2px;">
-                  <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 1px 5px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); color: var(--accent-cyan);">${r.code}</span>
+                  <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; padding: 1px 5px; border-radius: 4px; background: var(--bg-card); color: var(--accent-cyan);">${r.code}</span>
                   <strong style="font-size: 13px; color: var(--ink-primary);">${esc(r.ruleTitle)}</strong>
                 </div>
                 <div style="font-size: 12px; color: var(--ink-secondary); line-height: 1.4;">${esc(r.description)}</div>
-                <div style="font-size: 11px; color: var(--good); margin-top: 4px; font-family: var(--font-mono); line-height: 1.3;">✓ ${esc(r.goodExample)}</div>
+                <div style="font-size: 11px; color: var(--ink-good, var(--good)); margin-top: 4px; font-family: var(--font-mono); line-height: 1.3;">✓ ${esc(r.goodExample)}</div>
               </div>
             </label>
           `;
@@ -114,8 +114,8 @@ function openPreFlightRulesModal(onSave: () => void): void {
       </div>
 
       <div style="display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--border-hairline); padding-top: 12px;">
-        <button type="button" class="ie-btn btn-modal-cancel" style="min-height: 38px; padding: 6px 14px;">${t('common.cancel', undefined, 'Cancel')}</button>
-        <button type="button" class="ie-btn ie-btn-primary btn-modal-save" style="min-height: 38px; padding: 6px 18px; font-weight: 700;">${t('writing.save_3_criteria', undefined, 'Save 3 criteria')}</button>
+        <button type="button" class="ie-btn btn-modal-cancel" style="min-height: var(--touch-target-min, 44px); padding: 8px 16px;">${t('common.cancel', undefined, 'Cancel')}</button>
+        <button type="button" class="ie-btn ie-btn-primary btn-modal-save" style="min-height: var(--touch-target-min, 44px); padding: 8px 18px; font-weight: 700;">${t('writing.save_3_criteria', undefined, 'Save 3 criteria')}</button>
       </div>
     </div>
   `;
@@ -814,13 +814,13 @@ function mountEditor(
           <span class="ie-arg-p-label">${t('writing.body_paragraph_label', { num: i + 1 }, `Body Paragraph ${i + 1}`)}</span>
           <div class="ie-arg-pills">
             <span class="ie-pill-check ${bp.hasTopicSentence ? 'is-valid' : 'is-missing'}">
-              ${bp.hasTopicSentence ? '✓ Topic Claim' : '⚠ Missing Topic'}
+              ${bp.hasTopicSentence ? t('writing.check_topic_ok', undefined, '✓ Topic Claim') : t('writing.check_topic_missing', undefined, '⚠ Missing Topic')}
             </span>
             <span class="ie-pill-check ${bp.hasCausalExplanation ? 'is-valid' : 'is-missing'}">
-              ${bp.hasCausalExplanation ? '✓ Causal Logic' : '⚠ Missing Reason'}
+              ${bp.hasCausalExplanation ? t('writing.check_reason_ok', undefined, '✓ Causal Logic') : t('writing.check_reason_missing', undefined, '⚠ Missing Reason')}
             </span>
             <span class="ie-pill-check ${bp.hasConcreteEvidence ? 'is-valid' : 'is-missing'}">
-              ${bp.hasConcreteEvidence ? '✓ Evidence Sighted' : '⚠ Missing Evidence'}
+              ${bp.hasConcreteEvidence ? t('writing.check_evidence_ok', undefined, '✓ Evidence Cited') : t('writing.check_evidence_missing', undefined, '⚠ Missing Evidence')}
             </span>
           </div>
         </div>
@@ -840,7 +840,7 @@ function mountEditor(
             ${d.phrasebankStems.map(stem => `
               <div class="ie-stem-pill">
                 <span>${esc(stem)}</span>
-                <button type="button" class="ie-stem-copy-btn" data-stem="${esc(stem)}" aria-label="Copy phrase stem">Copy</button>
+                <button type="button" class="ie-stem-copy-btn" data-stem="${esc(stem)}" aria-label="${t('writing.copy_stem_aria', undefined, 'Copy phrase stem')}">${t('common.copy', undefined, 'Copy')}</button>
               </div>
             `).join('')}
           </div>
@@ -852,9 +852,9 @@ function mountEditor(
     const cohesionHtml = r.cohesion.transitions.length > 0
       ? `<div class="ie-cohesion-timeline">` + r.cohesion.transitions.map(tr => `
         <div class="ie-cohesion-step">
-          <span><b>Para ${tr.fromParagraphIndex + 1} ➔ Para ${tr.toParagraphIndex + 1}:</b> <i>${esc(tr.targetOpening)}</i></span>
+          <span><b>${t('writing.para_short', { n: tr.fromParagraphIndex + 1 }, `Para ${tr.fromParagraphIndex + 1}`)} ➔ ${t('writing.para_short', { n: tr.toParagraphIndex + 1 }, `Para ${tr.toParagraphIndex + 1}`)}:</b> <i>${esc(tr.targetOpening)}</i></span>
           <span class="ie-pill-check ${tr.hasDiscourseMarker ? 'is-valid' : 'is-missing'}">
-            ${tr.hasDiscourseMarker ? `✓ Connected ("${esc(tr.detectedMarker || '')}")` : '⚠ Abrupt Transition'}
+            ${tr.hasDiscourseMarker ? t('writing.cohesion_connected', { marker: esc(tr.detectedMarker || '') }, `✓ Connected ("${esc(tr.detectedMarker || '')}")`) : t('writing.cohesion_abrupt', undefined, '⚠ Abrupt Transition')}
           </span>
         </div>
       `).join('') + `</div>`

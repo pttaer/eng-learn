@@ -39,7 +39,7 @@ console.log('✓ 2. Header streamlining on mobile (<=768px) verified in hud-base
 assert.ok(stylesSrc.includes('.hud-bottom-nav'), 'Missing .hud-bottom-nav class in hud-base.css');
 assert.ok(stylesSrc.includes('position: fixed'), 'Bottom nav must be fixed positioned');
 assert.ok(stylesSrc.includes('bottom: 0'), 'Bottom nav must anchor to bottom: 0');
-assert.ok(stylesSrc.includes('z-index: 1000') || stylesSrc.includes('z-index:1000'), 'Bottom nav must have high z-index (1000)');
+assert.ok(stylesSrc.includes('var(--z-bottom-nav'), 'Bottom nav must bind z-index to canonical --z-bottom-nav token');
 assert.ok(stylesSrc.includes('height: 60px'), 'Bottom nav must define 60px fixed height');
 assert.ok(stylesSrc.includes('safe-area-inset-bottom'), 'Bottom nav must respect iOS safe-area-inset-bottom');
 assert.ok(stylesSrc.includes('.bnav-btn'), 'Missing .bnav-btn bottom nav button class');

@@ -94,7 +94,7 @@ function pickVoice(
   return pool.find(v => want.test(v.name) && !taken.has(v.name)) || pool.find(v => !taken.has(v.name)) || pool[0] || null;
 }
 
-export const ttsAvailable = (): boolean => typeof window !== 'undefined' && 'speechSynthesis' in window;
+export const ttsAvailable = (): boolean => AudioSynthesizer.isSpeechSupported();
 
 export interface Playback {
   stop(): void;
@@ -113,15 +113,15 @@ export interface PlaySectionOptions {
  * onLine fires as each line starts; onEnd when finished (not when stopped).
  */
 export function playSection(sec: ListeningSection, opts: PlaySectionOptions = {}): Playback {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+  if (!AudioSynthesizer.isSpeechSupported()) {
     opts.onEnd?.();
     return { stop() { } };
   }
 
-  const synth = window.speechSynthesis;
-  synth.cancel();
+  AudioSynthesizer.stopSpeech();
 
   const activeAccent = opts.accent || getResolvedAccent();
+  const cadenceModel = AudioSynthesizer.getCadenceModel(activeAccent);
   const shouldPlayAmbience = opts.roomAmbience ?? roomAmbienceEnabled;
   let roomStarted = false;
 
@@ -131,11 +131,11 @@ export function playSection(sec: ListeningSection, opts: PlaySectionOptions = {}
   }
 
   const taken = new Set<string>();
-  const map = new Map<string, { v: SpeechSynthesisVoice | null; pitch: number }>();
+  const map = new Map<string, { v: SpeechSynthesisVoice | null; pitch: number; lang: string }>();
   for (const sp of sec.speakers) {
     const v = pickVoice(sp.lang, sp.gender, taken, activeAccent);
     if (v) taken.add(v.name);
-    map.set(sp.name, { v, pitch: sp.gender === 'f' ? 1.1 : 0.9 });
+    map.set(sp.name, { v, pitch: sp.gender === 'f' ? 1.1 : 0.9, lang: v?.lang || sp.lang || cadenceModel.langPrefixes[0] || 'en-GB' });
   }
 
   let stopped = false;
@@ -152,23 +152,23 @@ export function playSection(sec: ListeningSection, opts: PlaySectionOptions = {}
     }
 
     const line = sec.script[i];
-    const u = new SpeechSynthesisUtterance(line.text);
     const m = map.get(line.speaker);
-    if (m?.v) {
-      u.voice = m.v;
-      u.lang = m.v.lang;
-    }
-    u.pitch = m?.pitch ?? 1;
     const userSpeed = getUserTtsSpeedMultiplier();
-    u.rate = opts.rate ?? (AudioSynthesizer.getCadenceModel(activeAccent).rate * userSpeed);
-    u.onstart = () => opts.onLine?.(i);
-    u.onend = () => {
+    const rate = opts.rate ?? (cadenceModel.rate * userSpeed);
+    const advance = () => {
       if (!stopped) sectionTimer = setTimeout(() => next(i + 1), 450);
     };
-    u.onerror = () => {
-      if (!stopped) sectionTimer = setTimeout(() => next(i + 1), 450);
-    };
-    synth.speak(u);
+
+    AudioSynthesizer.speak(line.text, {
+      accent: activeAccent,
+      voice: m?.v ?? null,
+      lang: m?.lang || cadenceModel.langPrefixes[0] || 'en-GB',
+      pitch: m?.pitch ?? 1,
+      rate,
+      onStart: () => opts.onLine?.(i),
+      onEnd: advance,
+      onError: advance
+    });
   };
 
   next(0);
@@ -180,7 +180,7 @@ export function playSection(sec: ListeningSection, opts: PlaySectionOptions = {}
         clearTimeout(sectionTimer);
         sectionTimer = null;
       }
-      synth.cancel();
+      AudioSynthesizer.stopSpeech();
       if (roomStarted && !roomAmbienceEnabled) {
         AudioSynthesizer.playExamRoomAmbience(false);
       }
@@ -206,13 +206,12 @@ export interface PlayTextOptions {
  * to avoid Chromium stalls and provide natural exam pacing.
  */
 export function playText(text: string, opts?: PlayTextOptions): Playback {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+  if (!AudioSynthesizer.isSpeechSupported()) {
     opts?.onEnd?.();
     return { stop() { } };
   }
 
-  const synth = window.speechSynthesis;
-  synth.cancel();
+  AudioSynthesizer.stopSpeech();
 
   const activeAccent = opts?.accent || getResolvedAccent();
   const cadenceModel = AudioSynthesizer.getCadenceModel(activeAccent);
@@ -246,17 +245,9 @@ export function playText(text: string, opts?: PlayTextOptions): Playback {
     }
 
     const chunk = chunks[current++];
-    const u = new SpeechSynthesisUtterance(chunk);
-    if (voice) {
-      u.voice = voice;
-      u.lang = voice.lang;
-    } else {
-      u.lang = cadenceModel.langPrefixes[0] || 'en-GB';
-    }
-
     const userSpeed = getUserTtsSpeedMultiplier();
-    u.rate = opts?.rate ?? (cadenceModel.rate * userSpeed);
-    u.pitch = opts?.pitch ?? cadenceModel.pitch;
+    const rate = opts?.rate ?? (cadenceModel.rate * userSpeed);
+    const pitch = opts?.pitch ?? cadenceModel.pitch;
 
     const lastChar = chunk.slice(-1);
     const isSentenceEnd = ['.', '!', '?'].includes(lastChar);
@@ -265,18 +256,21 @@ export function playText(text: string, opts?: PlayTextOptions): Playback {
       ? cadenceModel.periodPauseMs
       : (isClauseEnd ? cadenceModel.commaPauseMs : 150);
 
-    u.onend = () => {
-      if (!stopped) {
-        timer = setTimeout(speakNext, pauseMs);
-      }
-    };
-    u.onerror = () => {
+    const advance = () => {
       if (!stopped) {
         timer = setTimeout(speakNext, pauseMs);
       }
     };
 
-    synth.speak(u);
+    AudioSynthesizer.speak(chunk, {
+      accent: activeAccent,
+      voice,
+      lang: opts?.lang || voice?.lang || cadenceModel.langPrefixes[0] || 'en-GB',
+      rate,
+      pitch,
+      onEnd: advance,
+      onError: advance
+    });
   };
 
   speakNext();
@@ -288,7 +282,7 @@ export function playText(text: string, opts?: PlayTextOptions): Playback {
         clearTimeout(timer);
         timer = null;
       }
-      synth.cancel();
+      AudioSynthesizer.stopSpeech();
       if (roomStarted && !roomAmbienceEnabled) {
         AudioSynthesizer.playExamRoomAmbience(false);
       }
@@ -306,7 +300,5 @@ export function playText(text: string, opts?: PlayTextOptions): Playback {
 export function stopAll(): void {
   activePlaybacks.forEach(p => p.stop());
   activePlaybacks.clear();
-  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-    try { window.speechSynthesis.cancel(); } catch { }
-  }
+  AudioSynthesizer.stopSpeech();
 }

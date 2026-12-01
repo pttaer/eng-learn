@@ -1,5 +1,6 @@
 import { t } from '../core/i18n';
 import { AcousticHaptics } from '../core/acoustic-haptics';
+import { AudioSynthesizer } from '../core/audio-synthesizer';
 /**
  * Drills route: 36 Cambridge-style practice sets, a phonemic chart (Sounds) and a
  * business email builder (Email). Sets run in-place: answer, check, read the why.
@@ -106,7 +107,7 @@ export class DrillsDossier {
       return;
     }
     const chips = SKILLS.map(s => `
-      <button type="button" class="drill-chip" data-action="skill" data-value="${s.id}" aria-pressed="${this.skill === s.id}">${s.label}</button>`).join('');
+      <button type="button" class="drill-chip" data-action="skill" data-value="${s.id}" aria-pressed="${this.skill === s.id}">${t(('drills.skill_' + s.id) as any, undefined, s.label)}</button>`).join('');
     const list = this.sets.filter(s => this.skill === 'all' || s.skill === this.skill);
     const cards = list.map(s => `
       <article class="drill-card" data-action="open" data-value="${s.id}" style="cursor: pointer;" tabindex="0" role="button" aria-label="${esc(s.title)}">
@@ -182,7 +183,7 @@ export class DrillsDossier {
           <div class="drill-pair">
             <span class="drill-pair-left">${esc(p.left)}</span>
             <select class="drill-select" data-match="${item.id}" data-pair="${i}" aria-label="Match for ${esc(p.left)}" ${disabled}>
-              <option value="">Choose…</option>
+              <option value="">${t('drills.choose_option', undefined, 'Choose…')}</option>
               ${shown.map(r => `<option value="${esc(r)}" ${chosen[i] === r ? 'selected' : ''}>${esc(r)}</option>`).join('')}
             </select>
           </div>`).join('');
@@ -308,10 +309,6 @@ export class DrillsDossier {
   private stopPlayback(): void {
     this.playToken++;
     this.playingId = null;
-    try {
-      window.speechSynthesis?.cancel();
-    } catch {
-      // Speech API unavailable: nothing to stop.
-    }
+    AudioSynthesizer.stopSpeech();
   }
 }

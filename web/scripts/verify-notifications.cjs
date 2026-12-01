@@ -214,8 +214,8 @@ it('Verifies Settings Modal contains interactive notification toggle', () => {
 
   // Toggle button markup
   assert(code.includes('btn-notifications-toggle'), 'Settings modal must contain button with class btn-notifications-toggle');
-  assert(code.includes('Daily Review Alerts:'), 'Toggle button must display Daily Review Alerts text');
-  assert(code.includes('aria-pressed="${StorageManager.isNotificationsEnabled()}"'), 'Toggle button must reflect aria-pressed state');
+  assert(code.includes('Daily Review Alerts'), 'Toggle button must display Daily Review Alerts text');
+  assert(code.includes('role="switch" aria-checked="${notifEnabled}"') || code.includes('aria-pressed="${StorageManager.isNotificationsEnabled()}"'), 'Toggle button must reflect checked/pressed state');
 
   // Request permission invocation
   assert(code.includes('Notification.requestPermission()'), 'Toggle handler must call Notification.requestPermission()');

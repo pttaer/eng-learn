@@ -469,10 +469,14 @@ export class AudioSynthesizer {
   private static readonly MUTE_FLOOR = 0.0001;
   private static readonly NORMAL_GAIN = 0.45;
 
-  // Voice dialect cache for Web Speech API
+  // Voice dialect cache for Web Speech API & Native Android TTS bridge
   private static voices: SpeechSynthesisVoice[] = [];
   private static speechInitialized: boolean = false;
   private static activeUtterance: SpeechSynthesisUtterance | null = null;
+  private static nativeTtsCallbacks = new Map<string, { onStart?: () => void; onEnd?: () => void; onError?: () => void }>();
+  private static nativeTtsSeq: number = 0;
+  private static activeNativeUtteranceId: string | null = null;
+  private static nativeTtsListenerBound: boolean = false;
 
   /**
    * Initializes AudioContext, zero-latency priming listeners, and Web Speech subsystem.
@@ -523,7 +527,7 @@ export class AudioSynthesizer {
         await this.ensureActiveContext();
         if (this.ctx && this.ctx.state === 'running') {
           this.isPrimed = true;
-          unlockEvents.forEach((evt) => window.removeEventListener(evt, primeAudio));
+          unlockEvents.forEach((evt) => window.removeEventListener(evt, primeAudio, { capture: true }));
         }
       } catch (err) {
         console.warn('[AUDIO] Audio prime attempt failed:', err);
@@ -531,16 +535,27 @@ export class AudioSynthesizer {
     };
 
     unlockEvents.forEach((evt) => {
-      window.addEventListener(evt, primeAudio, { passive: true });
+      window.addEventListener(evt, primeAudio, { capture: true, passive: true });
     });
 
-    // Handle tab visibility resume
+    const resumeIfSuspended = () => {
+      if (this.ctx && this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+    };
+
+    // Handle tab visibility & Android WebView activity resume
     if (typeof document !== 'undefined') {
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible' && this.ctx && this.ctx.state === 'suspended') {
-          this.ctx.resume().catch(() => {});
+        if (document.visibilityState === 'visible') {
+          resumeIfSuspended();
         }
       });
+    }
+    if (typeof window !== 'undefined') {
+      window.addEventListener('focus', resumeIfSuspended, { passive: true });
+      window.addEventListener('pageshow', resumeIfSuspended, { passive: true });
+      window.addEventListener('es:resume', resumeIfSuspended);
     }
 
     this.initialized = true;
@@ -2185,40 +2200,135 @@ export class AudioSynthesizer {
     return this.getPreferredEnglishVoice();
   }
 
+  private static getNativeTtsBridge(): {
+    isTtsAvailable?: () => boolean;
+    speakText?: (text: string, langTag: string, rate: number, pitch: number, utteranceId: string) => void;
+    stopSpeak?: () => void;
+  } | null {
+    if (typeof window === 'undefined') return null;
+    const bridge = (window as any).AndroidWidgetBridge;
+    if (bridge && typeof bridge.speakText === 'function') {
+      if (typeof bridge.isTtsAvailable === 'function' && !bridge.isTtsAvailable()) {
+        return null;
+      }
+      return bridge;
+    }
+    return null;
+  }
+
+  private static ensureNativeTtsListener(): void {
+    if (this.nativeTtsListenerBound || typeof window === 'undefined') return;
+    this.nativeTtsListenerBound = true;
+    (window as any).__onNativeTtsEvent = (utteranceId: string, eventType: string) => {
+      const cb = this.nativeTtsCallbacks.get(utteranceId);
+      if (!cb) return;
+      if (eventType === 'start') {
+        cb.onStart?.();
+        return;
+      }
+      this.nativeTtsCallbacks.delete(utteranceId);
+      if (this.activeNativeUtteranceId === utteranceId) {
+        this.activeNativeUtteranceId = null;
+      }
+      if (eventType === 'error' && cb.onError) {
+        cb.onError();
+      } else {
+        cb.onEnd?.();
+      }
+    };
+  }
+
+  public static isSpeechSupported(): boolean {
+    if (this.getNativeTtsBridge()) return true;
+    return typeof window !== 'undefined' && 'speechSynthesis' in window;
+  }
+
   public static speak(
     text: string,
-    rateOrOptions: number | { rate?: number; pitch?: number; accent?: AccentCadenceType; onEnd?: () => void } = 0.95,
+    rateOrOptions:
+      | number
+      | {
+          rate?: number;
+          pitch?: number;
+          accent?: AccentCadenceType;
+          lang?: string;
+          voice?: SpeechSynthesisVoice | null;
+          onStart?: () => void;
+          onEnd?: () => void;
+          onError?: (err?: any) => void;
+        } = 0.95,
     maybeAccent?: AccentCadenceType
   ): void {
+    let rate = 0.95;
+    let pitch = 1.0;
+    let accent: AccentCadenceType = this.activeCadence;
+    let explicitLang: string | undefined;
+    let explicitVoice: SpeechSynthesisVoice | null | undefined;
+    let onStartCb: (() => void) | undefined;
+    let onEndCb: (() => void) | undefined;
+    let onErrorCb: ((err?: any) => void) | undefined;
+
+    if (typeof rateOrOptions === 'number') {
+      rate = rateOrOptions;
+      if (maybeAccent) accent = maybeAccent;
+    } else if (typeof rateOrOptions === 'object' && rateOrOptions !== null) {
+      if (rateOrOptions.accent) accent = rateOrOptions.accent;
+      const model = this.getCadenceModel(accent);
+      rate = rateOrOptions.rate ?? model.rate;
+      pitch = rateOrOptions.pitch ?? model.pitch;
+      explicitLang = rateOrOptions.lang;
+      explicitVoice = rateOrOptions.voice;
+      onStartCb = rateOrOptions.onStart;
+      onEndCb = rateOrOptions.onEnd;
+      onErrorCb = rateOrOptions.onError;
+    }
+
+    const nativeBridge = this.getNativeTtsBridge();
+    if (nativeBridge && typeof nativeBridge.speakText === 'function') {
+      try {
+        this.ensureNativeTtsListener();
+        this.nativeTtsCallbacks.clear();
+        const utteranceId = `ntts_${++this.nativeTtsSeq}`;
+        this.activeNativeUtteranceId = utteranceId;
+        this.nativeTtsCallbacks.set(utteranceId, {
+          onStart: onStartCb,
+          onEnd: onEndCb,
+          onError: onErrorCb
+        });
+        const model = this.getCadenceModel(accent);
+        const langTag = explicitLang || model.langPrefixes[0] || 'en-GB';
+        nativeBridge.speakText(text, langTag, rate, pitch, utteranceId);
+      } catch (err) {
+        console.warn('[SPEECH] Native Android TTS playback failed:', err);
+        onErrorCb ? onErrorCb() : onEndCb?.();
+      }
+      return;
+    }
+
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
       console.warn('[SPEECH] Web Speech API not supported in this environment.');
+      onErrorCb ? onErrorCb() : onEndCb?.();
       return;
     }
 
     try {
       window.speechSynthesis.cancel();
 
-      let rate = 0.95;
-      let pitch = 1.0;
-      let accent: AccentCadenceType = this.activeCadence;
-      let onEndCb: (() => void) | undefined;
-
-      if (typeof rateOrOptions === 'number') {
-        rate = rateOrOptions;
-        if (maybeAccent) accent = maybeAccent;
-      } else if (typeof rateOrOptions === 'object' && rateOrOptions !== null) {
-        if (rateOrOptions.accent) accent = rateOrOptions.accent;
-        const model = this.getCadenceModel(accent);
-        rate = rateOrOptions.rate ?? model.rate;
-        pitch = rateOrOptions.pitch ?? model.pitch;
-        onEndCb = rateOrOptions.onEnd;
-      }
-
       const UtteranceClass = (window as any).SpeechSynthesisUtterance || SpeechSynthesisUtterance;
       const utterance = new UtteranceClass(text);
-      const voice = this.getVoiceForAccent(accent) || this.getPreferredEnglishVoice();
+      const voice = explicitVoice ?? (this.getVoiceForAccent(accent) || this.getPreferredEnglishVoice());
 
-      if (voice) {
+      if (explicitVoice) {
+        utterance.voice = explicitVoice;
+        utterance.lang = explicitVoice.lang;
+      } else if (explicitLang) {
+        if (voice && voice.lang.toLowerCase().replace('_', '-').startsWith(explicitLang.toLowerCase().replace('_', '-').slice(0, 5))) {
+          utterance.voice = voice;
+          utterance.lang = voice.lang;
+        } else {
+          utterance.lang = explicitLang;
+        }
+      } else if (voice) {
         utterance.voice = voice;
         utterance.lang = voice.lang;
       } else {
@@ -2230,6 +2340,9 @@ export class AudioSynthesizer {
       utterance.pitch = pitch;
 
       this.activeUtterance = utterance;
+      if (onStartCb) {
+        utterance.onstart = () => onStartCb?.();
+      }
       utterance.onend = () => {
         this.activeUtterance = null;
         if (onEndCb) onEndCb();
@@ -2237,12 +2350,14 @@ export class AudioSynthesizer {
       utterance.onerror = (e: any) => {
         console.warn('[SPEECH] Playback error or cancelled:', e);
         this.activeUtterance = null;
-        if (onEndCb) onEndCb();
+        if (onErrorCb) onErrorCb(e);
+        else if (onEndCb) onEndCb();
       };
 
       window.speechSynthesis.speak(utterance);
     } catch (err) {
       console.warn('[SPEECH] Speech playback failed:', err);
+      onErrorCb ? onErrorCb() : onEndCb?.();
     }
   }
 
@@ -2260,17 +2375,15 @@ export class AudioSynthesizer {
       onEnd?: () => void;
     }
   ): { stop(): void } {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+    if (!this.isSpeechSupported()) {
       opts?.onEnd?.();
       return { stop() {} };
     }
 
-    const synth = window.speechSynthesis;
-    synth.cancel();
+    this.stopSpeech();
 
     const accent = opts?.accent || this.activeCadence;
     const model = this.getCadenceModel(accent);
-    const voice = this.getVoiceForAccent(accent);
     const rate = opts?.rate ?? model.rate;
     const pitch = opts?.pitch ?? model.pitch;
 
@@ -2289,19 +2402,6 @@ export class AudioSynthesizer {
       }
 
       const chunk = rawChunks[currentIdx++];
-      const UtteranceClass = (window as any).SpeechSynthesisUtterance || SpeechSynthesisUtterance;
-      const utterance = new UtteranceClass(chunk);
-      if (voice) {
-        utterance.voice = voice;
-        utterance.lang = voice.lang;
-      } else {
-        utterance.lang = model.langPrefixes[0] || 'en-GB';
-      }
-      utterance.rate = rate;
-      utterance.pitch = pitch;
-
-      this.activeUtterance = utterance;
-
       const lastChar = chunk.slice(-1);
       const isSentenceEnd = ['.', '!', '?'].includes(lastChar);
       const isClauseEnd = [',', ';', ':', '—', '-'].includes(lastChar);
@@ -2309,21 +2409,19 @@ export class AudioSynthesizer {
         ? model.periodPauseMs
         : (isClauseEnd ? model.commaPauseMs : 150);
 
-      utterance.onend = () => {
-        this.activeUtterance = null;
+      const onFinished = () => {
         if (!stopped) {
           timerId = setTimeout(speakNext, pauseDuration);
         }
       };
 
-      utterance.onerror = () => {
-        this.activeUtterance = null;
-        if (!stopped) {
-          timerId = setTimeout(speakNext, pauseDuration);
-        }
-      };
-
-      synth.speak(utterance);
+      this.speak(chunk, {
+        accent,
+        rate,
+        pitch,
+        onEnd: onFinished,
+        onError: onFinished
+      });
     };
 
     speakNext();
@@ -2335,8 +2433,7 @@ export class AudioSynthesizer {
           clearTimeout(timerId);
           timerId = null;
         }
-        synth.cancel();
-        this.activeUtterance = null;
+        this.stopSpeech();
       }
     };
   }
@@ -2346,6 +2443,14 @@ export class AudioSynthesizer {
   }
 
   public static stopSpeech(): void {
+    this.nativeTtsCallbacks.clear();
+    this.activeNativeUtteranceId = null;
+    const nativeBridge = this.getNativeTtsBridge();
+    if (nativeBridge && typeof nativeBridge.stopSpeak === 'function') {
+      try {
+        nativeBridge.stopSpeak();
+      } catch {}
+    }
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       try {
         window.speechSynthesis.cancel();

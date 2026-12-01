@@ -191,7 +191,11 @@ global.document = {
 global.window = {
   innerWidth: 1024,
   matchMedia: (query) => ({
-    matches: query.includes('max-width: 640px') ? global.window.innerWidth <= 640 : false
+    matches: query.includes('max-width: 768px')
+      ? global.window.innerWidth <= 768
+      : query.includes('max-width: 640px')
+        ? global.window.innerWidth <= 640
+        : false
   }),
   addEventListener: () => {},
   removeEventListener: () => {}
@@ -355,6 +359,20 @@ assert.ok(hudCss.includes('min-width: 44px'), 'Deck badges must specify min-widt
 // 3. Switcher buttons standard (>= 44px)
 assert.ok(hudCss.includes('.view-switch-btn'), 'hud-base.css must style .view-switch-btn');
 assert.ok(hudCss.includes('min-height: 44px'), 'Switcher buttons must specify min-height: 44px');
+
+// 4. Mobile Skill Deck corner CTA override in ux-c.css (>= 44x44px)
+const uxCCssPath = path.join(SRC, 'assets/styles/ux-c.css');
+const uxCCss = fs.readFileSync(uxCCssPath, 'utf8');
+const cornerCtaMatch = uxCCss.match(/\.deck-branch-card\s+\.btn-enter-dossier,\s*\.skill-arrow\s*\{[^}]*\}/);
+assert.ok(cornerCtaMatch, 'ux-c.css must define .deck-branch-card .btn-enter-dossier, .skill-arrow rule');
+assert.ok(
+  cornerCtaMatch[0].includes('44px'),
+  'ux-c.css corner CTA (.deck-branch-card .btn-enter-dossier) must enforce 44x44px touch target'
+);
+assert.ok(
+  !cornerCtaMatch[0].includes('32px'),
+  'ux-c.css corner CTA must not regress to 32px'
+);
 
 // Check rendered DOM cards touch elements
 const deckCards = deckEl.querySelectorAll('.deck-branch-card');

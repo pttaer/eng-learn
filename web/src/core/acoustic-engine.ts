@@ -343,12 +343,12 @@ export class AcousticEngine {
       this.currentExemplarAudio = new Audio(audioUrlOrText);
       if (onEnded) this.currentExemplarAudio.onended = onEnded;
       this.currentExemplarAudio.play().catch(() => {});
-    } else if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      const u = new SpeechSynthesisUtterance(audioUrlOrText);
-      u.lang = 'en-US';
-      u.rate = 0.95;
-      if (onEnded) u.onend = onEnded;
-      window.speechSynthesis.speak(u);
+    } else if (AudioSynthesizer.isSpeechSupported()) {
+      AudioSynthesizer.speak(audioUrlOrText, {
+        lang: 'en-US',
+        rate: 0.95,
+        onEnd: onEnded
+      });
     }
   }
 
@@ -357,9 +357,7 @@ export class AcousticEngine {
       this.currentExemplarAudio.pause();
       this.currentExemplarAudio = null;
     }
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
+    AudioSynthesizer.stopSpeech();
   }
 
   public dispose(): void {

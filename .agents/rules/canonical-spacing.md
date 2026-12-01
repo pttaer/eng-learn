@@ -13,12 +13,12 @@ From now on, all views across the application must strictly adhere to the paddin
 
 ```
 +--------------------------------------------------------------------------+
-|  HEADER: [Brand: IELTS 7.0]                  [Action: ← Back / Nav]      |  padding: 12px 24px;
-|  NAV TRACK: [ Pill 1 ] [ Pill 2 (active) ] [ Pill 3 ]                    |  gap: 8px; pill-pad: 8px 12px; radius: 8px;
+|  HEADER: [Brand: IELTS 7.0]                  [Action: ← Back / Nav]      |  padding: 12px 12px (mobile) / 12px 24px (desktop);
+|  NAV TRACK: [ Pill 1 ] [ Pill 2 (active) ] [ Pill 3 ]                    |  gap: 8px; pill-pad: 8px 12px; radius: 10px (--radius-btn);
 +--------------------------------------------------------------------------+
                                                                              
-  WORKSPACE CONTAINER (max-width: 1040px; margin: 0 auto; padding: 24px;)
-  All elements share strict flush-left alignment along the 24px inset.
+  WORKSPACE CONTAINER (max-width: 1040px; margin: 0 auto; padding: 12px mobile / 24px desktop;)
+  All elements share strict flush-left alignment along the screen inset (12px mobile / 24px desktop).
 
   [ H1 PAGE TITLE: Academic Writing ]                                        gap-below: 12px–16px (margin: 0)
   
@@ -53,14 +53,14 @@ From now on, all views across the application must strictly adhere to the paddin
    - Title, lead copy, hub action buttons, subheadings, and card edges **must strictly align to this same left margin**.
 2. **Card Surfaces (`.ie-card`, `.dossier-card`, etc.):**
    - Padding: **`16px`** on all sides.
-   - Border radius: **`12px`** (or `--radius-squircle-md`).
+   - Border radius: **`12px` (`--radius-lg`) or `16px` (`--radius-squircle-md`)**.
    - Border: `1px solid var(--border-hairline)` (0.04 to 0.08 subtle hairlines; avoid harsh 0.18 outlines).
    - Background: `var(--bg-card)`.
    - Internal gap: **`8px`** vertical rhythm between card title and secondary tags/metadata.
 3. **Interactive Controls & Buttons:**
    - Button padding: **`8px 18px`** (or `8px 16px` compact).
-   - Border radius: **`9px`** (for standard buttons and primary action bars) or `--radius-squircle-sm`.
-   - Navigation pills: **`8px 12px`** with **`8px`** border radius (or `--radius-pill`).
+   - Border radius: **`10px` (`--radius-btn` / `--radius-squircle-sm`)** for all buttons (single universal radius).
+   - Navigation pills: **`8px 12px`** with **`10px` (`--radius-btn`)** for interactive tab/filter buttons (or `--radius-pill: 9999px` for non-button pill badges).
    - Touch floor: Minimum **`44px`** tap height on touch/mobile viewports; fine-pointer desktop minimum **`38px`**.
 4. **Header Navigation:**
    - Bar padding: **`var(--space-12) var(--pad-screen-right) var(--space-12) var(--pad-screen-left)`**.
@@ -75,7 +75,7 @@ From now on, all views across the application must strictly adhere to the paddin
 - **Between Header / Title / Lead text:** `12px`–`16px` (zero margins on headings, spacing handled via container `gap`).
 - **Between Action Buttons:** `8px`–`12px`.
 - **Inside Cards (between title and metadata):** `8px`.
-- **Mobile Safe Dock Clearance:** `--safe-bottom-dock: 84px` (60px fixed bottom navigation + 24px buffer) + `env(safe-area-inset-bottom)` on views rendered under the bottom nav bar at `≤768px`.
+- **Mobile Safe Dock Clearance:** `--safe-bottom-dock: 84px` (fixed bottom navigation `.hud-bottom-nav` 60px in Main App / `.ie-bottom-nav` 64px in IELTS Suite, `--z-bottom-nav: 400`, plus 24px buffer) + `env(safe-area-inset-bottom)` on `#workspace-mount` and `.ie-main` at `≤768px`.
 
 ---
 
@@ -262,7 +262,7 @@ Mirrors §11 in [`docs/TYPOGRAPHY_SPACING_RULES.md`](file:///e:/Eng/docs/TYPOGRA
 
 ### 8. Badge & Pill Anti-Wrap Invariant
 - **Anti-Pattern (View cũ):** Inline badges, CEFR level chips, or category pills (`.skill-badge-pill`, `.hud-badge`, `.hud-pill`) lacking `white-space: nowrap`, causing words inside the oval to break awkwardly into 2–3 lines (e.g. `VOCABULARY &` / `COLLOCATIONS ·` / `A1` or `CELESTIAL` / `RADAR`).
-- **Enforced Solution (View mới):** Every badge or pill must strictly enforce `white-space: nowrap; flex-shrink: 0;` and use borderless background shifts (`border: none; background: var(--soft-gold, ...)`) to eliminate concentric double borders inside cards.
+- **Enforced Solution (View mới):** Every badge or pill must strictly enforce `white-space: nowrap; flex-shrink: 0;` and use borderless background shifts (`border: none; background: var(--accent-gold-soft, ...)`) to eliminate concentric double borders inside cards.
 
 ### 9. Defensive Assessment & Telemetry Rendering (No `undefined` / `NaN%`)
 - **Anti-Pattern (View cũ):** Directly interpolating caller data into telemetry or scorecard receipts (`${data.p1Correct} / 13` and `Math.round((data.p1Correct / 13) * 100)%`), outputting ugly `undefined / 13` and `NaN%` when detailed sub-scores are not passed, or jamming numbers into unspaced strings (`undefined/13undefined/13undefined/14`).
@@ -348,7 +348,7 @@ Mirrors §11 in [`docs/TYPOGRAPHY_SPACING_RULES.md`](file:///e:/Eng/docs/TYPOGRA
 
 ---
 
-## 16. Specification-to-Code Fidelity Mandate
+## 17. Specification-to-Code Fidelity Mandate
 
 - Never quote or document design tokens from memory or speculative design plans.
 - Always cross-reference exact names and values in [`web/src/assets/styles/variables.css`](file:///e:/Eng/web/src/assets/styles/variables.css) (`--shadow-tactile`, `--border-hairline`, `--pad-modal`, etc.) and implementation TypeScript engines.

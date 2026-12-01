@@ -24,8 +24,9 @@ import { StorageManager } from '../utils/storage';
 import { IeltsNav } from './nav/ielts-nav';
 import './nav/ielts-nav.css';
 
-// Initialize customized primary accent theme
+// Initialize customized primary accent theme & audio synthesizer
 AccentThemeManager.init();
+AudioSynthesizer.init();
 FloatingNote.init();
 
 (window as any).AudioSynthesizer = AudioSynthesizer;
@@ -294,7 +295,7 @@ function homeSuites(): HTMLElement {
       <span style="font-size: var(--font-body-compact, 13px); line-height: 1.45; color: var(--ink-secondary);">${s.desc}</span>
       ${s.subLink ? `
         <div class="ie-card-subpill-wrap" style="margin-top: 8px;">
-          <a class="ie-suite-subpill" href="${s.subLink}" style="display: inline-flex; align-items: center; gap: 6px; font-size: var(--font-kicker); font-weight: 600; padding: 4px 10px; border-radius: var(--radius-pill, 9999px); background: var(--bg-surface-sunk); color: var(--accent-cyan); text-decoration: none; border: 1px solid var(--border-hairline); min-height: 44px;">
+          <a class="ie-suite-subpill" href="${s.subLink}" style="display: inline-flex; align-items: center; gap: 6px; font-size: var(--font-kicker); font-weight: 600; padding: 4px 12px; border-radius: var(--radius-btn, 10px); background: var(--bg-surface-sunk); color: var(--accent-cyan); text-decoration: none; border: none; min-height: 44px;">
             <span>${s.subText}</span> →
           </a>
         </div>
@@ -322,15 +323,19 @@ const main = document.getElementById('ie-main')!;
 let cleanup: () => void = () => { };
 
 function renderHeader(): void {
+  const activeTheme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
   header.innerHTML = `
   <div class="ie-top-bar">
-    <a class="ie-back" href="./index.html"><span class="ie-back-arrow">←</span> <span class="ie-back-text">${t('ielts.back_to_singularity', undefined, 'English Singularity')}</span></a>
+    <a class="ie-back" href="./index.html" aria-label="${t('ielts.back_to_singularity', undefined, 'English Singularity')}"><span class="ie-back-arrow">←</span> <span class="ie-back-text">${t('ielts.back_to_singularity', undefined, 'English Singularity')}</span></a>
     <a class="ie-brand" href="#home">IELTS <b>7.0</b></a>
     <div class="ie-top-actions" style="margin-left: auto; display: flex; gap: 8px; align-items: center;">
       <div class="ie-lang-switch" role="group" aria-label="${t('ielts.toggle_lang', undefined, 'Select language (EN / VI)')}">
         <button type="button" class="ie-lang-pill ${I18n.getLocale() === 'en' ? 'is-active' : ''}" data-lang="en" aria-pressed="${I18n.getLocale() === 'en'}">EN</button>
         <button type="button" class="ie-lang-pill ${I18n.getLocale() === 'vi' ? 'is-active' : ''}" data-lang="vi" aria-pressed="${I18n.getLocale() === 'vi'}">VI</button>
       </div>
+      <button type="button" class="ie-btn ie-btn-sm ie-theme-toggle" title="${t('ielts.toggle_theme_aria', undefined, 'Toggle Dark / Light Theme')}" aria-label="${t('ielts.toggle_theme_aria', undefined, 'Toggle Dark / Light Theme')}" style="min-width: 44px; min-height: 44px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
+        ${icon(activeTheme === 'light' ? 'moon' : 'sun', 16)}
+      </button>
       <button type="button" class="ie-btn ie-btn-sm ie-btn-commute" title="${t('ielts.commute_tooltip', undefined, 'Hands-Free Commute Audio Loop')}" aria-label="${t('ielts.commute_tooltip', undefined, 'Hands-Free Commute Audio Loop')}" style="padding: 4px 10px; display: inline-flex; align-items: center; gap: 6px;">
         ${icon('headphones', 14)} <span class="ie-action-label" style="font-size: var(--font-kicker); font-weight: 700;">${t('ielts.audio_commute', undefined, 'AUDIO')}</span>
       </button>
@@ -381,6 +386,18 @@ function renderHeader(): void {
         document.documentElement.lang = targetLang;
       }
     });
+  });
+
+  header.querySelector('.ie-theme-toggle')?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('eng_theme', next); } catch { /* ignore */ }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', next === 'light' ? '#fafaf9' : '#080a0f');
+    const btn = header.querySelector('.ie-theme-toggle');
+    if (btn) btn.innerHTML = icon(next === 'light' ? 'moon' : 'sun', 16);
+    AudioSynthesizer.play('click');
+    HapticEngine.trigger('light');
   });
 
   header.querySelector('.ie-btn-commute')?.addEventListener('click', () => {

@@ -117,6 +117,15 @@
   mask-image: linear-gradient(90deg, transparent 0%, #000 32px) !important;
 }
 
+@media (pointer: coarse) {
+  .hud-scroll-arrow {
+    width: var(--touch-target-min, 44px);
+    height: var(--touch-target-min, 44px);
+    min-width: var(--touch-target-min, 44px);
+    min-height: var(--touch-target-min, 44px);
+  }
+}
+
 @media (max-width: 768px) {
   .hud-scroll-arrow {
     display: none !important;
@@ -129,4 +138,34 @@
     -webkit-mask-image: none !important;
     mask-image: none !important;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud-scroll-arrow,
+  .hud-scroll-arrow svg {
+    transition: none !important;
+  }
+
+  .hud-scroll-arrow.is-visible {
+    animation: none !important;
+  }
+
+  .hud-scroll-arrow:hover,
+  .hud-scroll-arrow:active {
+    transform: translateY(-50%) !important;
+  }
+}
+
+html[data-motion="reduce"] .hud-scroll-arrow,
+html[data-motion="reduce"] .hud-scroll-arrow svg {
+  transition: none !important;
+}
+
+html[data-motion="reduce"] .hud-scroll-arrow.is-visible {
+  animation: none !important;
+}
+
+html[data-motion="reduce"] .hud-scroll-arrow:hover,
+html[data-motion="reduce"] .hud-scroll-arrow:active {
+  transform: translateY(-50%) !important;
 }

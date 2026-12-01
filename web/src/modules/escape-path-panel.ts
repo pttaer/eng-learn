@@ -104,7 +104,7 @@ export function renderEscapePathPanel(): HTMLElement {
         <div class="radar-feedback-card" style="display: ${isDone ? 'block' : 'none'};">
           <div class="feedback-badge-good">✓ L1 TRAP NEUTRALIZED</div>
           <div class="radar-explanation-body">
-            <strong>Nguyên nhân L1:</strong> ${item.contrastiveL1Rationale}
+            <strong>${t('escape.l1_cause_label', undefined, 'L1 Transfer Cause:')}</strong> ${item.contrastiveL1Rationale}
           </div>
         </div>
 
@@ -130,7 +130,7 @@ export function renderEscapePathPanel(): HTMLElement {
           feedbackCard.innerHTML = `
             <div class="feedback-badge-good">✓ L1 TRANSFER TRAP NEUTRALIZED</div>
             <p class="radar-explanation-text"><strong>Linguistic Invalidation:</strong> ${tok.faultExplanation}</p>
-            <p class="radar-explanation-vn"><strong>Bản chất lỗi L1:</strong> ${item.contrastiveL1Rationale}</p>
+            <p class="radar-explanation-vn"><strong>${t('escape.l1_nature_label', undefined, 'L1 Error Nature:')}</strong> ${item.contrastiveL1Rationale}</p>
           `;
         } else {
           AcousticHaptics.nudge();
@@ -196,7 +196,7 @@ export function renderEscapePathPanel(): HTMLElement {
         <div class="jigsaw-feedback-card" style="display: ${isDone ? 'block' : 'none'};">
           <div class="feedback-badge-good">✓ FORMULAIC SEQUENCE VALIDATED</div>
           <p class="jigsaw-note-text"><strong>Frame Note:</strong> ${item.grammaticalFrameNote}</p>
-          <p class="jigsaw-vn-text"><strong>Thoát ly L1:</strong> ${item.vietnameseContrast}</p>
+          <p class="jigsaw-vn-text"><strong>${t('escape.l1_escape_label', undefined, 'L1 Contrast:')}</strong> ${item.vietnameseContrast}</p>
         </div>
 
         <div class="escape-footer-nav">
@@ -249,7 +249,7 @@ export function renderEscapePathPanel(): HTMLElement {
         feedback.innerHTML = `
           <div class="feedback-badge-good">✓ FORMULAIC SEQUENCE VALIDATED (NO L1 WORD-BY-WORD CALQUE)</div>
           <p class="jigsaw-note-text"><strong>Grammatical Frame:</strong> ${item.grammaticalFrameNote}</p>
-          <p class="jigsaw-vn-text"><strong>Thoát ly L1:</strong> ${item.vietnameseContrast}</p>
+          <p class="jigsaw-vn-text"><strong>${t('escape.l1_escape_label', undefined, 'L1 Contrast:')}</strong> ${item.vietnameseContrast}</p>
         `;
       } else {
         AcousticHaptics.nudge();
@@ -293,7 +293,7 @@ export function renderEscapePathPanel(): HTMLElement {
         <div class="bloated-sentence-box">
           <span class="kicker-muted">BLOATED CRAM-SCHOOL TEMPLATE (BAND 5.5 - 6.0):</span>
           <p class="bloated-text">"${item.bloatedSentence}"</p>
-          <div class="detected-cliche-pill">❌ Cliché detected: <strong>${item.detectedCliche}</strong></div>
+          <div class="detected-cliche-pill">❌ ${t('escape.cliche_detected', undefined, 'Cliché detected:')} <strong>${item.detectedCliche}</strong></div>
         </div>
 
         <div class="deslop-guidelines">
@@ -302,7 +302,7 @@ export function renderEscapePathPanel(): HTMLElement {
         </div>
 
         <div class="deslop-input-area">
-          <label for="deslop-textarea" class="kicker-muted">YOUR CONCISE ACADEMIC REWRITE (BAND 8.5+):</label>
+          <label for="deslop-textarea" class="kicker-muted">${t('escape.deslop_textarea_label', undefined, 'YOUR CONCISE ACADEMIC REWRITE (BAND 8.5+):')}</label>
           <textarea id="deslop-textarea" class="deslop-textarea" rows="2" placeholder="${t('escape.deslop_placeholder', { catalyst: item.catalystKeyword }, `Rewrite concisely without cram clichés using catalyst '${item.catalystKeyword}'...`)}"></textarea>
           <div class="deslop-action-bar">
             <button type="button" class="drill-btn evaluate-deslop-btn">${t('escape.evaluate_deslop', undefined, 'Evaluate De-Slop')}</button>
@@ -313,7 +313,7 @@ export function renderEscapePathPanel(): HTMLElement {
         <div class="deslop-feedback-card" style="display: ${isDone ? 'block' : 'none'};">
           <div class="feedback-badge-good">✓ DE-SLOP SUCCESSFUL</div>
           <p class="model-rewrite-box"><strong>Band 8.5 Model:</strong> "${item.exemplaryRewrite}"</p>
-          <p class="deslop-analysis-vn"><strong>Phân tích tinh gọn:</strong> ${item.vietnameseAnalysis}</p>
+          <p class="deslop-analysis-vn"><strong>${t('escape.deslop_analysis_label', undefined, 'Concision Analysis:')}</strong> ${item.vietnameseAnalysis}</p>
         </div>
 
         <div class="escape-footer-nav">
@@ -335,7 +335,7 @@ export function renderEscapePathPanel(): HTMLElement {
         feedback.innerHTML = `
           <div class="feedback-badge-good">✓ ${result.feedback}</div>
           <p class="model-rewrite-box"><strong>Band 8.5 Native Model:</strong> "${item.exemplaryRewrite}"</p>
-          <p class="deslop-analysis-vn"><strong>Phân tích học thuật:</strong> ${item.vietnameseAnalysis}</p>
+          <p class="deslop-analysis-vn"><strong>${t('escape.academic_analysis_label', undefined, 'Academic Analysis:')}</strong> ${item.vietnameseAnalysis}</p>
         `;
       } else {
         AcousticHaptics.nudge();

@@ -15,7 +15,7 @@
    - **Typeface 2 (`--font-mono` - JetBrains Mono / SF Mono):** Used for scientific telemetry, coordinate kickers, CEFR levels (`[B2]`), timers, card indices (`[01 / 20]`), syntax formulas, and keycap cues.
 3. **Fluid Clamping with Deterministic Mobile Fallbacks:** Typographic headers and container paddings use CSS `clamp()` to scale fluidly from compact mobile screens (360px–430px) to high-resolution desktop viewports (1440px+).
 4. **Fitts's Law & WCAG 2.2 AAA Touch Targets:** All interactive triggers (buttons, filter tabs, level chips, rating docks, modal dismiss triggers) MUST have a minimum tap area of **`44px × 44px`** (`--touch-target-min`) with at least `6px` hit spacing. The 44px floor applies to every touch device, including tablets at 769–1024px. Only fine-pointer desktops (`@media (hover: hover) and (pointer: fine)`) may drop to `36px`–`38px` min-height.
-5. **Mobile Safe Dock Clearance:** Views under the fixed mobile bottom navigation bar (`.hud-bottom-nav`, visible at ≤768px) keep a content inset of **`84px`** (`--safe-bottom-dock` = 60px nav + 24px gap), plus `env(safe-area-inset-bottom)` added at the call site. Above 768px the nav is hidden and the inset is `0`. Views without a fixed bottom bar (such as the IELTS suite) use `--pad-workspace` and no dock inset.
+5. **Mobile Safe Dock Clearance:** Views under the fixed mobile bottom navigation bar (`.hud-bottom-nav` 60px in the Main App and `.ie-bottom-nav` 64px in the IELTS Suite, both at `--z-bottom-nav: 400`, visible at ≤768px) keep a content inset of **`84px`** (`--safe-bottom-dock` = nav + buffer), plus `env(safe-area-inset-bottom)` added at the call site (`#workspace-mount` and `.ie-main`). Above 768px the bottom nav is hidden and the dock inset is `0`.
 6. **Mobile-First Breakpoints (Single Boundary):** Base styles are written for mobile. The only breakpoint boundary is **`768px`**: mobile is `max-width: 768px`, desktop overrides use `(width > 768px)`. `360px` is allowed only for small-phone tweaks. Do not add new `600`, `640`, `760`, `800`, `820`, `840`, or `900` queries. Existing ones fold into 768 only when that view is being edited.
 7. **Minimum Text & Input Size:** Smallest text is `--font-kicker` (`11px`). `9px` and `10px` literals are prohibited. Form `input`, `select`, and `textarea` use `font-size: max(16px, var(--font-body))` on mobile so iOS Safari does not zoom on focus.
 8. **Shared Workspace Skeleton & Containment:** All views share one structural skeleton: toolbars span the 1040px max workspace; cards and nav bars share one centered 760px column so outer edges align identically across views. Every view starts at the same top edge. Use `contain: layout style` for performance, but **never use `contain: size` on content slots** (preventing clipped text or overlapping siblings).
@@ -72,7 +72,7 @@ Padding is structured in 6 strict tiers to maintain clear elevation, breathing r
 > **Mandate:** All views across the application (Dossiers, Skill Tree, Placement Quiz, 12 Tenses, IELTS, Modals) must follow this visual spacing rhythm and padding rule.
 
 - **Workspace Inset:** Defined by single sources of truth `--pad-screen-left: 12px;` and `--pad-screen-right: 12px;` in `variables.css`. Page Title, Lead paragraph, Hub Buttons, Section Subheadings, and Cards align flush along the same left edge.
-- **Card Surface Geometry:** `padding: 16px` on all sides, `border-radius: 12px` (or `--radius-squircle-md`), `border: 1px solid var(--border-hairline)`, and `display: flex; flex-direction: column; gap: 8px`.
+- **Card Surface Geometry:** `padding: 16px` on all sides, `border-radius: 12px` (`--radius-lg`) or `16px` (`--radius-squircle-md`), `border: 1px solid var(--border-hairline)`, and `display: flex; flex-direction: column; gap: 8px`.
 - **Card Content Rhythm:** Bold card title (`<b>`) followed by an `8px` gap, then secondary metadata (`<span>` / `<small>`).
 - **Interactive Buttons:** `padding: 8px 18px`, `border-radius: 10px` (or `--radius-btn` / `--radius-squircle-sm`), stacked with `8px`–`12px` gap. Primary action button is filled with accent color (`var(--accent-cyan)` or lavender) with high-contrast text. All buttons share the exact same radius token `--radius-btn: 10px` regardless of button width.
 - **Section Separation:** `var(--gap-block)` (`12px` mobile / `16px`–`20px` desktop) between cards and between button stacks and section headers.
@@ -87,7 +87,7 @@ Padding is structured in 6 strict tiers to maintain clear elevation, breathing r
 
 2. **Tier 2: Workspace & Module Mounting Inset (`--pad-workspace`)**
    - **Formula:** `16px var(--pad-screen-right) 24px var(--pad-screen-left);`
-   - **Desktop & Mobile:** Automatically inherits `--pad-screen-left` and `--pad-screen-right`; mobile keeps `84px` bottom safe dock clearance (under the bottom nav only).
+   - **Desktop & Mobile:** Automatically inherits `--pad-screen-left` and `--pad-screen-right` (`12px` mobile / `24px` at `width > 768px`); mobile keeps `84px` bottom safe dock clearance on `#workspace-mount` and `.ie-main`.
 
 3. **Tier 3: Card & Surface Inset (`--pad-card`)**
    - **Desktop:** `24px` all sides
@@ -127,7 +127,7 @@ All elements must use dedicated semantic gap tokens to prevent uneven visual spa
 | **`--gap-group`** | `12px` (`0.75rem`) | `8px` (`0.50rem`) | Gap between related form fields, header elements | Between level chips and search bar in `.control-row` |
 | **`--gap-element`** | `8px` (`0.50rem`) | `6px` (`0.375rem`) | Spacing between small pills, chips, and tags | Items inside `.dossier-tabs`, `.tenses-family-tabs` |
 | **`--gap-inline`** | `4px` (`0.25rem`) | `4px` (`0.25rem`) | Spacing between inline icon and adjacent text label | Inside `.hud-btn`, `.ie-card-badge`, `.telemetry-item` |
-| **`--safe-bottom-dock`** | `0px` | `84px` | Safe scroll clearance above the fixed mobile navigation bar (60px nav + 24px gap) | Bottom padding for `#workspace-mount` (main app only); `env(safe-area-inset-bottom)` added at call site |
+| **`--safe-bottom-dock`** | `0px` | `84px` | Safe scroll clearance above the fixed mobile navigation bar (`.hud-bottom-nav` 60px / `.ie-bottom-nav` 64px + buffer) | Bottom padding for `#workspace-mount` (Main App) and `.ie-main` (IELTS Suite); `env(safe-area-inset-bottom)` added at call site |
 
 ---
 
@@ -379,7 +379,7 @@ The evolution of the mobile Skill Grid from an over-engineered control dashboard
 
 ### 8. Badge & Pill Anti-Wrap Invariant
 - **Anti-Pattern (View cũ):** Inline badges, CEFR level chips, or category pills (`.skill-badge-pill`, `.hud-badge`, `.hud-pill`) lacking `white-space: nowrap`, causing words inside the oval to break awkwardly into 2–3 lines (e.g. `VOCABULARY &` / `COLLOCATIONS ·` / `A1` or `CELESTIAL` / `RADAR`).
-- **Enforced Solution (View mới):** Every badge or pill must strictly enforce `white-space: nowrap; flex-shrink: 0;` and use borderless background shifts (`border: none; background: var(--soft-gold, ...)`) to eliminate concentric double borders inside cards.
+- **Enforced Solution (View mới):** Every badge or pill must strictly enforce `white-space: nowrap; flex-shrink: 0;` and use borderless background shifts (`border: none; background: var(--accent-gold-soft, ...)`) to eliminate concentric double borders inside cards.
 
 ### 9. Defensive Assessment & Telemetry Rendering (No `undefined` / `NaN%`)
 - **Anti-Pattern (View cũ):** Directly interpolating caller data into telemetry or scorecard receipts (`${data.p1Correct} / 13` and `Math.round((data.p1Correct / 13) * 100)%`), outputting ugly `undefined / 13` and `NaN%` when detailed sub-scores are not passed, or jamming numbers into unspaced strings (`undefined/13undefined/13undefined/14`).
@@ -465,7 +465,7 @@ The evolution of the mobile Skill Grid from an over-engineered control dashboard
 
 ---
 
-## 16. Git Provenance & Evolution History
+## 17. Git Provenance & Evolution History
 
 The master rules above synthesize the following milestone commits from git history:
 

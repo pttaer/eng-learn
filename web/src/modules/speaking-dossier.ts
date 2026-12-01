@@ -374,7 +374,7 @@ export class SpeakingDossier {
             </button>
 
             <div class="quick-response-box">
-              <input type="text" class="roleplay-text-input" placeholder="${t('speaking.roleplay_input_ph', undefined, 'Type or confirm spoken response here...')}" />
+              <input type="text" class="roleplay-text-input" aria-label="${t('speaking.roleplay_input_aria', undefined, 'Type or confirm spoken response')}" placeholder="${t('speaking.roleplay_input_ph', undefined, 'Type or confirm spoken response here...')}" />
               <button class="hud-btn btn-send-turn">${t('speaking.send_turn')}</button>
             </div>
           </div>
@@ -389,13 +389,13 @@ export class SpeakingDossier {
           </div>
           <div class="completion-grid">
             <div class="completion-col">
-              <h5>${icon('check', 13)} What Went Well</h5>
+              <h5>${icon('check', 13)} ${t('speaking.what_went_well', undefined, 'What Went Well')}</h5>
               <ul>
                 ${summary?.whatWentWell.map(w => `<li>${w}</li>`).join('') || ''}
               </ul>
             </div>
             <div class="completion-col">
-              <h5>${icon('target', 13)} Key Recasts &amp; Nuance</h5>
+              <h5>${icon('target', 13)} ${t('speaking.key_recasts', undefined, 'Key Recasts & Nuance')}</h5>
               ${summary?.keyErrors.length ? `
                 <ul class="error-recasts-list">
                   ${summary.keyErrors.map(e => `
@@ -406,8 +406,8 @@ export class SpeakingDossier {
             </div>
           </div>
           <div class="completion-footer">
-            <button class="hud-btn btn-replay-scenario">↺ Replay Scenario</button>
-            <button class="hud-btn btn-next-scenario">Next CEFR Scenario →</button>
+            <button class="hud-btn btn-replay-scenario">${t('speaking.replay_scenario', undefined, '↺ Replay Scenario')}</button>
+            <button class="hud-btn btn-next-scenario">${t('speaking.next_scenario', undefined, 'Next CEFR Scenario →')}</button>
           </div>
         </div>
       `}
@@ -791,8 +791,8 @@ export class SpeakingDossier {
             </div>
           </div>
           <div style="display: flex; gap: 8px; margin-top: 6px;">
-            <button type="button" class="hud-btn btn-timer-toggle" aria-label="${t('speaking.timer_toggle_aria', undefined, 'Start or pause timer')}" title="${t('speaking.timer_toggle_aria', undefined, 'Start or pause timer')}" style="padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); font-size: var(--font-kicker); display: inline-flex; align-items: center;">${this.isTimerRunning ? '⏸ Pause' : '▶ Start'}</button>
-            <button type="button" class="hud-btn btn-take-complete" aria-label="${t('speaking.stop_take_aria', undefined, 'Stop and finish take')}" title="${t('speaking.stop_take_aria', undefined, 'Stop and finish take')}" style="padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); font-size: var(--font-kicker); display: inline-flex; align-items: center;" ${!this.isTimerRunning ? 'disabled' : ''}>⏹ Stop</button>
+            <button type="button" class="hud-btn btn-timer-toggle" aria-label="${t('speaking.timer_toggle_aria', undefined, 'Start or pause timer')}" title="${t('speaking.timer_toggle_aria', undefined, 'Start or pause timer')}" style="padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); font-size: var(--font-kicker); display: inline-flex; align-items: center;">${this.isTimerRunning ? t('speaking.pause_btn', undefined, '⏸ Pause') : t('speaking.start_btn', undefined, '▶ Start')}</button>
+            <button type="button" class="hud-btn btn-take-complete" aria-label="${t('speaking.stop_take_aria', undefined, 'Stop and finish take')}" title="${t('speaking.stop_take_aria', undefined, 'Stop and finish take')}" style="padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); font-size: var(--font-kicker); display: inline-flex; align-items: center;" ${!this.isTimerRunning ? 'disabled' : ''}>${t('speaking.stop_btn', undefined, '⏹ Stop')}</button>
           </div>
         </div>
 
@@ -815,16 +815,16 @@ export class SpeakingDossier {
             <span>COLLOC: <strong>${perf.spottedCollocations}/${perf.totalCollocations}</strong></span>
           </div>
           <div class="post-take-actions" style="display: flex; flex-wrap: wrap; gap: 8px;">
-            <button type="button" class="hud-btn btn-play-exemplar" style="font-size: var(--font-kicker); padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center;">▶ Exemplar</button>
-            <button type="button" class="hud-btn btn-play-take" style="font-size: var(--font-kicker); padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center;">▶ Your Take</button>
-            <button type="button" class="hud-btn btn-stop-audio" style="font-size: var(--font-kicker); padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center;">⏹ Stop</button>
+            <button type="button" class="hud-btn btn-play-exemplar" style="font-size: var(--font-kicker); padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center;">${t('speaking.play_exemplar', undefined, '▶ Exemplar')}</button>
+            <button type="button" class="hud-btn btn-play-take" style="font-size: var(--font-kicker); padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center;">${t('speaking.play_take', undefined, '▶ Your Take')}</button>
+            <button type="button" class="hud-btn btn-stop-audio" style="font-size: var(--font-kicker); padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center;">${t('speaking.stop_btn', undefined, '⏹ Stop')}</button>
             ${this.currentRoundIdx < 2 ? `
               <button type="button" class="hud-btn btn-advance-round" style="font-size: var(--font-kicker); padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center; background: var(--accent-gold); color: var(--bg-canvas); font-weight: 700; border: none;">
-                Advance to Round ${this.currentRoundIdx + 2} (${this.rounds[this.currentRoundIdx + 1] / 60} min) ${icon('arrowRight')}
+                ${t('speaking.advance_round', { round: this.currentRoundIdx + 2, mins: this.rounds[this.currentRoundIdx + 1] / 60 }, `Advance to Round ${this.currentRoundIdx + 2} (${this.rounds[this.currentRoundIdx + 1] / 60} min)`)} ${icon('arrowRight')}
               </button>
             ` : `
               <button type="button" class="hud-btn btn-view-matrix" style="font-size: var(--font-kicker); padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center; background: var(--accent-gold); color: var(--bg-canvas); font-weight: 700; border: none;">
-                View 3-Round Compression Matrix ${icon('arrowRight')}
+                ${t('speaking.view_matrix', undefined, 'View 3-Round Compression Matrix')} ${icon('arrowRight')}
               </button>
             `}
           </div>
@@ -918,11 +918,11 @@ export class SpeakingDossier {
         <table class="compression-table">
           <thead>
             <tr>
-              <th>ROUND</th>
-              <th>ALLOTTED</th>
-              <th>TIME SPOKEN</th>
-              <th>SILENCE %</th>
-              <th>COLLOCATIONS ACTIVATED</th>
+              <th>${t('speaking.th_round', undefined, 'ROUND')}</th>
+              <th>${t('speaking.th_allotted', undefined, 'ALLOTTED')}</th>
+              <th>${t('speaking.th_time_spoken', undefined, 'TIME SPOKEN')}</th>
+              <th>${t('speaking.th_silence', undefined, 'SILENCE %')}</th>
+              <th>${t('speaking.th_collocations', undefined, 'COLLOCATIONS ACTIVATED')}</th>
             </tr>
           </thead>
           <tbody>
@@ -1797,7 +1797,7 @@ export class SpeakingDossier {
                 <button class="hud-btn btn-hear-examiner">${icon('volume', 12)} Hear Question</button>
               </div>
               <div style="display: flex; gap: 8px;">
-                <input type="text" class="ielts-text-fallback" placeholder="${t('speaking.type_fallback_ph', undefined, 'Or type your spoken response here...')}" style="flex: 1; padding: 8px 12px; background: rgba(0,0,0,0.3); border: 1px solid var(--border-hairline); border-radius: var(--radius-sm, 6px); color: var(--ink-primary);" />
+                <input type="text" class="ielts-text-fallback" aria-label="${t('speaking.type_fallback_aria', undefined, 'Type your spoken response')}" placeholder="${t('speaking.type_fallback_ph', undefined, 'Or type your spoken response here...')}" style="flex: 1; padding: 8px 12px; background: var(--bg-surface-sunk); border: 1px solid var(--border-hairline); border-radius: var(--radius-btn, 10px); color: var(--ink-primary);" />
                 <button class="hud-btn btn-submit-ielts-turn" style="background: var(--accent-gold); color: var(--bg-canvas); font-weight: 700; border: none; padding: 0 16px;">${t('speaking.send_turn', undefined, 'Send')}</button>
               </div>
             </div>
@@ -1830,7 +1830,7 @@ export class SpeakingDossier {
               </span>
             </div>
 
-            <textarea class="ielts-scratchpad" placeholder="Make quick notes here (e.g., neural interface, collaborative lab, high performance computing, societal impact)...">${this.ieltsCandidateNotes}</textarea>
+            <textarea class="ielts-scratchpad" aria-label="${t('speaking.scratchpad_aria', undefined, 'Preparation scratchpad notes')}" placeholder="${t('speaking.scratchpad_ph', undefined, 'Make quick notes here (key ideas, vocabulary, structure)...')}">${this.ieltsCandidateNotes}</textarea>
 
             <div style="margin-top: 12px; display: flex; justify-content: flex-end;">
               <button class="hud-btn btn-begin-monologue-early" style="background: var(--accent-gold); color: var(--bg-canvas); font-weight: 700; border: none; padding: 6px 16px;">
@@ -1890,7 +1890,7 @@ export class SpeakingDossier {
                 <button class="hud-btn btn-hear-examiner">${icon('volume', 12)} Hear Question</button>
               </div>
               <div style="display: flex; gap: 8px;">
-                <input type="text" class="ielts-text-fallback" placeholder="${t('speaking.type_fallback_ph', undefined, 'Or type your discursive response here...')}" style="flex: 1; padding: 8px 12px; background: rgba(0,0,0,0.3); border: 1px solid var(--border-hairline); border-radius: var(--radius-sm, 6px); color: var(--ink-primary);" />
+                <input type="text" class="ielts-text-fallback" aria-label="${t('speaking.type_fallback_aria', undefined, 'Type your spoken response')}" placeholder="${t('speaking.type_fallback_ph', undefined, 'Or type your discursive response here...')}" style="flex: 1; padding: 8px 12px; background: var(--bg-surface-sunk); border: 1px solid var(--border-hairline); border-radius: var(--radius-btn, 10px); color: var(--ink-primary);" />
                 <button class="hud-btn btn-submit-ielts-turn" style="background: var(--accent-gold); color: var(--bg-canvas); font-weight: 700; border: none; padding: 0 16px;">${t('speaking.send_turn', undefined, 'Send')}</button>
               </div>
             </div>

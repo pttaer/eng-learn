@@ -49,7 +49,12 @@ class AcousticHapticsEngine {
       return this.ctx;
     }
     const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    if (AudioCtx) this.ctx = new AudioCtx();
+    if (AudioCtx) {
+      this.ctx = new AudioCtx();
+      if (this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+    }
     return this.ctx;
   }
 

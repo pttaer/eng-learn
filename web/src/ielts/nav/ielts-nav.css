@@ -7,7 +7,7 @@
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   align-items: center;
-  z-index: var(--z-nav, 800);
+  z-index: var(--z-bottom-nav, 400);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
@@ -21,11 +21,12 @@
   background: transparent;
   border: none;
   cursor: pointer;
-  padding: 4px 0;
+  padding: 4px 2px;
   color: var(--ink-muted, #94a3b8);
   font: var(--font-kicker, 11px) var(--font-sans, system-ui, sans-serif);
-  letter-spacing: var(--font-kicker-spacing, 0.08em);
+  letter-spacing: 0.03em;
   text-transform: uppercase;
+  white-space: nowrap;
   transition: color 0.15s ease;
 }
 
@@ -39,7 +40,7 @@
   margin-bottom: 2px;
 }
 
-@media (min-width: 769px) {
+@media (width > 768px) {
   .ie-bottom-nav {
     display: none;
   }

@@ -274,7 +274,7 @@ export class LexiconDrawer {
       <div class="lexicon-drawer-header">
         <div class="lexicon-drawer-word-cluster">
           <div class="lexicon-drawer-badge" id="lexicon-drawer-badge" role="status">LEXICON // C2 MASTERY · TIER 3</div>
-          <h2 class="lexicon-drawer-word" id="lexicon-drawer-title">Word</h2>
+          <h2 class="lexicon-drawer-word" id="lexicon-drawer-title">${t('lexicon.word_label', undefined, 'Word')}</h2>
           <div class="lexicon-drawer-subhead">
             <button type="button" class="hud-btn lexicon-audio-btn" id="lexicon-audio-btn" aria-label="${t('tenses.listen_sentence_aria', undefined, 'Listen to pronunciation')}" title="${t('action.pronounce', undefined, 'Pronounce')}">
               <span aria-hidden="true">${icon('volume')}</span>
@@ -322,10 +322,10 @@ export class LexiconDrawer {
           <div class="lexicon-example-actions">
             <button type="button" class="lexicon-example-btn" id="lexicon-example-audio" aria-label="${t('lexicon.example_listen', undefined, 'Listen to example sentence')}">
               <span aria-hidden="true">${icon('volume')}</span>
-              <span>Listen</span>
+              <span>${t('action.listen', undefined, 'Listen')}</span>
             </button>
             <button type="button" class="lexicon-example-btn" id="lexicon-example-vn-toggle" aria-label="${t('lexicon.translate_sentence', undefined, 'Translate sentence')}">
-              <span>🇻🇳 Dịch câu</span>
+              <span>🇻🇳 ${t('lexicon.translate_btn_label', undefined, 'Translate sentence')}</span>
             </button>
           </div>
         </div>
@@ -842,21 +842,11 @@ export class LexiconDrawer {
   }
 
   /**
-   * Pronunciation synthesizer using native Web Speech API.
+   * Pronunciation synthesizer using unified AudioSynthesizer (Web Speech API or native Android TTS).
    */
   private playPronunciation(word: string): void {
     AudioSynthesizer.play('click');
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      try {
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(word);
-        utterance.lang = 'en-US';
-        utterance.rate = 0.9;
-        window.speechSynthesis.speak(utterance);
-      } catch {
-        // Speech synthesis unavailable
-      }
-    }
+    AudioSynthesizer.speak(word, { lang: 'en-US', rate: 0.9 });
   }
 
   public teardown(): void {

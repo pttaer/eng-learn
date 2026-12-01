@@ -77,21 +77,21 @@ function headerHtml(info: LevelInfo, summary: UsageSummary, streak: number): str
   const tier = tierIndex(info.level);
   const away = info.spanInLevel - info.progressInLevel;
   const tiers = TIER_ICONS.map((name, i) => `
-    <div style="width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: ${i <= tier ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.18)'}; color: ${i <= tier ? '#5b5fc7' : 'rgba(255,255,255,0.55)'};">${icon(name, 16)}</div>`).join('');
+    <div style="width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: ${i <= tier ? 'var(--accent-gold)' : 'var(--bg-surface-sunk)'}; color: ${i <= tier ? 'var(--ink-inverted)' : 'var(--ink-muted)'};">${icon(name, 16)}</div>`).join('');
   return `
-    <div style="background: linear-gradient(160deg, #8488e8 0%, #5b5fc7 100%); color: #fff; padding: 16px 20px 20px; text-align: center;">
-      <div style="font-size: var(--font-kicker); letter-spacing: var(--font-kicker-spacing); opacity: 0.85;">${t('achieve.title', undefined, 'ACHIEVEMENTS')}</div>
+    <div style="background: var(--bg-surface-elevated); color: var(--ink-primary); border-bottom: 1px solid var(--border-hairline); padding: 16px 20px 20px; text-align: center;">
+      <div style="font-size: var(--font-kicker); letter-spacing: var(--font-kicker-spacing); color: var(--accent-gold); font-weight: 700;">${t('achieve.title', undefined, 'ACHIEVEMENTS')}</div>
       <div style="font-size: var(--font-h1); font-weight: 300; line-height: 1.1; margin-top: 6px;">${info.xp.toLocaleString()}</div>
-      <div style="font-size: var(--font-kicker); letter-spacing: var(--font-kicker-spacing); opacity: 0.8;">${t('achieve.total_points', undefined, 'TOTAL POINTS')}</div>
+      <div style="font-size: var(--font-kicker); letter-spacing: var(--font-kicker-spacing); color: var(--ink-muted);">${t('achieve.total_points', undefined, 'TOTAL POINTS')}</div>
       <div style="display: flex; justify-content: flex-end; margin-top: 16px;">
-        <span style="font-size: var(--font-kicker); letter-spacing: 0.08em; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.2);">${away.toLocaleString()} ${t('achieve.points_away', undefined, 'POINTS AWAY')}</span>
+        <span style="font-size: var(--font-kicker); letter-spacing: 0.08em; padding: 4px 10px; border-radius: 999px; background: var(--accent-gold-soft); color: var(--accent-gold); font-weight: 600;">${away.toLocaleString()} ${t('achieve.points_away', undefined, 'POINTS AWAY')}</span>
       </div>
-      <div style="height: 6px; border-radius: 3px; background: rgba(255,255,255,0.3); margin-top: 6px; overflow: hidden;">
-        <div style="width: ${info.percentage}%; height: 100%; background: #fff; border-radius: 3px;"></div>
+      <div style="height: 6px; border-radius: 3px; background: var(--bg-surface-sunk); margin-top: 6px; overflow: hidden;">
+        <div style="width: ${info.percentage}%; height: 100%; background: var(--accent-gold); border-radius: 3px;"></div>
       </div>
       <div style="display: flex; justify-content: space-between; gap: 6px; margin-top: 14px;">${tiers}</div>
-      <div style="font-size: var(--font-kicker); letter-spacing: var(--font-kicker-spacing); margin-top: 8px; opacity: 0.9;">${t('rank.' + info.rankTitle.toLowerCase().replace(/\s+/g, '_'), undefined, info.rankTitle)}</div>
-      <div style="font-size: var(--font-body-compact); margin-top: 12px; opacity: 0.9;">${summary.hours.toFixed(1)} ${t('achieve.hours_in_app', undefined, 'h in app')} &middot; ${summary.answers} ${t('achieve.questions', undefined, 'questions')} &middot; ${Math.round(summary.todayMinutes)} ${t('achieve.min_today', undefined, 'min today')} &middot; ${streak}-${t('achieve.day_streak', undefined, 'day streak')}</div>
+      <div style="font-size: var(--font-kicker); letter-spacing: var(--font-kicker-spacing); margin-top: 8px; color: var(--ink-secondary); font-weight: 600;">${t('rank.' + info.rankTitle.toLowerCase().replace(/\s+/g, '_'), undefined, info.rankTitle)}</div>
+      <div style="font-size: var(--font-body-compact); margin-top: 12px; color: var(--ink-secondary);">${summary.hours.toFixed(1)} ${t('achieve.hours_in_app', undefined, 'h in app')} &middot; ${summary.answers} ${t('achieve.questions', undefined, 'questions')} &middot; ${Math.round(summary.todayMinutes)} ${t('achieve.min_today', undefined, 'min today')} &middot; ${streak}-${t('achieve.day_streak', undefined, 'day streak')}</div>
     </div>`;
 }
 

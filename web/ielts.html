@@ -3,17 +3,18 @@
 
 <head>
   <meta charset="UTF-8" />
+  <script>try { var d = document.documentElement, th = localStorage.getItem('eng_theme'); if (th === 'light' || th === 'dark') d.dataset.theme = th; if (localStorage.getItem('eng_motion') === 'reduce') d.dataset.motion = 'reduce'; var l = localStorage.getItem('eng_locale'); if (l === 'vi' || l === 'en') d.lang = l; } catch (e) { }</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>IELTS Academic 7.0</title>
-  <script>try { var l = localStorage.getItem('eng_locale'); if (l === 'vi' || l === 'en') document.documentElement.lang = l } catch (e) { }</script>
   <meta name="theme-color" content="#080a0f" />
-  <script>try { if (localStorage.getItem('eng_motion') === 'reduce') document.documentElement.dataset.motion = 'reduce' } catch (e) { }</script>
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="preload" href="./fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2"
     crossorigin />
   <link rel="stylesheet" href="./fonts/fonts.css" />
   <link rel="stylesheet" href="./src/assets/styles/variables.css" />
   <link rel="stylesheet" href="./src/assets/styles/hud-base.css" />
+  <link rel="stylesheet" href="./src/assets/styles/exam-cockpit.css" />
+  <link rel="stylesheet" href="./src/assets/styles/apple-toast.css" />
   <link rel="stylesheet" href="./src/core/scroll-affordance.css" />
   <link rel="stylesheet" href="./src/assets/styles/floating-note.css" />
   <link rel="stylesheet" href="./src/ielts/ielts.css" />

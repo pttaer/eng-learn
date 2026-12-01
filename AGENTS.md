@@ -10,12 +10,12 @@
 ## 1. UI/UX Design System Invariants
 
 1. **The Gold Standard Exemplar:** IELTS Academic Writing View ([`Mobile/1.0.0/37-mobile-ielts-writing.png`](file:///e:/Eng/Mobile/1.0.0/37-mobile-ielts-writing.png) / [`web/src/ielts/views/writing.ts`](file:///e:/Eng/web/src/ielts/views/writing.ts)) defines the canonical layout rhythm:
-   - Screen Inset: single source of truth `--pad-screen-left: 12px;` and `--pad-screen-right: 12px;` in `variables.css`.
-   - Card Surface: `padding: 16px`, `border-radius: 12px` (or `--radius-squircle-md`), `border: 1px solid var(--border-hairline)`, internal vertical gap `8px`.
+   - Screen Inset: single source of truth `--pad-screen-left: 12px;` and `--pad-screen-right: 12px;` (`24px` at `width > 768px`) in `variables.css`.
+   - Card Surface: `padding: 16px`, `border-radius: 12px` (`--radius-lg`) or `16px` (`--radius-squircle-md`), `border: 1px solid var(--border-hairline)`, internal vertical gap `8px`.
    - Buttons: `padding: 8px 18px`, `border-radius: 10px` (or `--radius-btn` / `--radius-squircle-sm`), stacked with `8px`–`12px` gap. Tap floor ≥ 44px on touch devices. All buttons share the exact same radius token `--radius-btn: 10px` regardless of button width.
    - Layout Skeleton: Toolbars span the 1040px max workspace; cards and nav bars share one centered 760px column.
 2. **Mobile-First & Breakpoints:** Base styles written for mobile. Exactly **one breakpoint boundary at 768px** (`max-width: 768px` for mobile, `(width > 768px)` for desktop). No arbitrary 600, 640, 800, 820, 840, or 900px queries.
-3. **Mobile Safe Dock Clearance:** Views under fixed bottom navigation keep `--safe-bottom-dock: 84px` + `env(safe-area-inset-bottom)` on ≤768px.
+3. **Mobile Safe Dock Clearance:** Views under fixed bottom navigation (both Main App `.hud-bottom-nav` 60px and IELTS Suite `.ie-bottom-nav` 64px, `--z-bottom-nav: 400`) keep `--safe-bottom-dock: 84px` + `env(safe-area-inset-bottom)` on `#workspace-mount` / `.ie-main` at ≤768px.
 4. **Touch Floor & Input Zoom Prevention:**
    - Every interactive element on mobile has `min-height: var(--touch-target-min, 44px); min-width: var(--touch-target-min, 44px)`.
    - Form inputs, selects, and textareas use `font-size: max(16px, var(--font-body))` on mobile to prevent iOS Safari auto-zoom on focus.
@@ -48,7 +48,7 @@
      - **Strict Flexbox Hierarchy:** Never set `height: auto !important; min-height: 100% !important;` on `#workspace-mount`. `#workspace-mount` must retain `flex: 1 1 auto; min-height: 0; height: 100%; max-height: 100%; overflow-y: auto;` so it remains strictly bound to `#app`'s visible flex container. Inner views (`.skill-tree-view`, `.skill-tree-shell`) declare `height: auto; min-height: min-content;`.
    - **iPhone 6 (375×667px) Resilience Test:** Every view must remain fully flexible and functional down to 375×667px with zero horizontal overflow, no clipped cards, and smooth vertical scrolling when content exceeds viewport height.
 10. **Badge & Pill Anti-Wrap Invariant:**
-    - Inline badges, CEFR level chips, or category pills (`.skill-badge-pill`, `.hud-badge`, `.hud-pill`) strictly declare `white-space: nowrap; flex-shrink: 0; border: none;` using Apple-calm subtle background shifts (`var(--soft-gold)`, etc.) to eliminate concentric double borders inside cards and prevent multi-line word breaks inside pills.
+    - Inline badges, CEFR level chips, or category pills (`.skill-badge-pill`, `.hud-badge`, `.hud-pill`) strictly declare `white-space: nowrap; flex-shrink: 0; border: none;` using Apple-calm subtle background shifts (`var(--accent-gold-soft)`, etc.) to eliminate concentric double borders inside cards and prevent multi-line word breaks inside pills.
 11. **Defensive Assessment Telemetry (No `undefined` / `NaN%`):**
     - All scorecard and exam receipt engines must defensively calculate finite numerical defaults from `rawScore` when detailed sub-scores or passage breakdowns are omitted. Never expose raw `undefined` or `NaN%` in UI receipts.
 12. **Modal Language & Action Button Consistency:**

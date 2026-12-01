@@ -19,7 +19,11 @@ declare global {
       postNotification?(title: string, body: string, route: string): void;
       scheduleNotification?(title: string, body: string, route: string, delayMs: number): void;
       consumeWidgetQuizScore?(): number;
+      isTtsAvailable?(): boolean;
+      speakText?(text: string, langTag: string, rate: number, pitch: number, utteranceId: string): void;
+      stopSpeak?(): void;
     };
+    __onNativeTtsEvent?: (utteranceId: string, eventType: string) => void;
   }
 }
 

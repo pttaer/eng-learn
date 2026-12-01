@@ -1,6 +1,7 @@
 import vocabData from '../data/vocab.json';
 import { SRSEngine, SRSCardState, SRSRating } from '../../core/srs-engine';
-import { ttsAvailable } from '../tts';
+import { ttsAvailable, stopAll as stopTtsAll } from '../tts';
+import { AudioSynthesizer } from '../../core/audio-synthesizer';
 import { esc, h } from '../ui';
 import { icon } from '../../utils/icons';
 import { t } from '../../core/i18n';
@@ -230,10 +231,7 @@ export function vocabView(root: HTMLElement): () => void {
     if (ttsAvailable()) {
       const say = h('button', 'ie-btn', t('vocab.btn_pronounce'));
       say.addEventListener('click', () => {
-        speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(v.word);
-        u.lang = 'en-GB';
-        speechSynthesis.speak(u);
+        AudioSynthesizer.speak(v.word, { lang: 'en-GB', rate: 0.9 });
       });
       actions.append(say);
     }
@@ -346,6 +344,6 @@ export function vocabView(root: HTMLElement): () => void {
   start();
 
   return () => {
-    if (ttsAvailable()) speechSynthesis.cancel();
+    stopTtsAll();
   };
 }

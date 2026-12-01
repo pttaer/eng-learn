@@ -624,7 +624,7 @@ export class NotificationCatalog {
           },
           {
             title: `⚡ Mistake Vault: ${ctx.mistakesCount} grammar slip-ups need rehabilitation`,
-            body: `Cognitive science: Correcting your own past mistakes yields 3x faster score gains than passive reading. Clear them now!`,
+            body: `Correcting your own past mistakes builds stronger recall than passive reading. Clear them now!`,
             route: '#mistakes'
           },
           {
@@ -1010,7 +1010,7 @@ export class NotificationCatalog {
       },
       {
         title: `🎯 Clear ${mistakeCount} error${mistakeCount > 1 ? 's' : ''} in your Mistake Vault!`,
-        body: `Fixing personal mistakes boosts scores 3x faster than passive study. 60-second recovery blitz!`
+        body: `Practicing your personal mistakes strengthens active recall faster than passive review. 60-second recovery blitz!`
       },
       {
         title: `⚡ Don't let "${cleanWord}" fossilize!`,

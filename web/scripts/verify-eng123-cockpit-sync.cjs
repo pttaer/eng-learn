@@ -8,7 +8,7 @@ console.log('[TEST] Starting ENG-123 Exam Cockpit & Profile Sync Verification...
 
 const WEB_ROOT = path.join(__dirname, '..');
 const DOSSIER_FILE = path.join(WEB_ROOT, 'src', 'modules', 'exam-cockpit-dossier.ts');
-const STYLES_FILE = path.join(WEB_ROOT, 'src', 'assets', 'styles', 'dossiers.css');
+const STYLES_FILE = path.join(WEB_ROOT, 'src', 'assets', 'styles', 'exam-cockpit.css');
 const MOCK_VIEW_FILE = path.join(WEB_ROOT, 'src', 'ielts', 'views', 'mock.ts');
 const HUD_FILE = path.join(WEB_ROOT, 'src', 'modules', 'header-hud.ts');
 
@@ -72,7 +72,7 @@ assert.ok(hudSrc.includes('btn-import-profile'), 'Header HUD must include btn-im
 assert.ok(hudSrc.includes('hud-profile-file-input'), 'Header HUD must include hud-profile-file-input file picker');
 assert.ok(hudSrc.includes('btn-profile-export'), 'Settings modal must include btn-profile-export');
 assert.ok(hudSrc.includes('btn-profile-import'), 'Settings modal must include btn-profile-import');
-assert.ok(hudSrc.includes('static exportUnifiedProfile()'), 'HeaderHUD must export static exportUnifiedProfile');
+assert.ok(hudSrc.includes('static exportUnifiedProfile('), 'HeaderHUD must export static exportUnifiedProfile');
 assert.ok(hudSrc.includes('static async importUnifiedProfile('), 'HeaderHUD must export static importUnifiedProfile');
 assert.ok(hudSrc.includes('static showStatusDialog('), 'HeaderHUD must export static showStatusDialog');
 assert.ok(hudSrc.includes('hud-status-dialog'), 'HeaderHUD must style/create hud-status-dialog');

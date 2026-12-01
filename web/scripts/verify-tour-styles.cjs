@@ -69,11 +69,12 @@ assert(
   'Spotlight border must be 2px solid var(--accent-gold)'
 );
 assert(
-  tourCss.includes('z-index: 100000') &&
-  tourCss.includes('z-index: 100001') &&
-  tourCss.includes('z-index: 100002') &&
-  tourCss.includes('z-index: 100003'),
-  'Z-Index hierarchy (overlay=100000, spotlight=100001, arrow=100002, card=100003) must be intact'
+  tourCss.includes('z-index: var(--z-toast, 1000)') &&
+  tourCss.includes('z-index: var(--z-tooltip, 1100)') &&
+  tourCss.includes('z-index: 1;') &&
+  tourCss.includes('z-index: 2;') &&
+  tourCss.includes('z-index: 3;'),
+  'Canonical --z-* token hierarchy (overlay=--z-toast, spotlight/arrow/card=1/2/3, highlighted=--z-tooltip) must be intact'
 );
 console.log('✓ GPU spotlight cutout, dark curtain shadow, and z-index hierarchy verified');
 

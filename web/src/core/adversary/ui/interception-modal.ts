@@ -5,6 +5,7 @@ import { AmbushController } from '../ambush-controller';
 import { AdversaryRegistry } from '../adversary-registry';
 import { AcousticHaptics } from '../../acoustic-haptics';
 import { normaliseAnswer } from '../../exercise-engine';
+import { t } from '../../i18n';
 
 export class InterceptionModal {
   private static overlay: HTMLElement | null = null;
@@ -63,18 +64,19 @@ export class InterceptionModal {
 
       <form id="interception-form" style="display: flex; flex-direction: column; gap: 12px;">
         <input type="text" id="interception-input" autocomplete="off" autocorrect="off" spellcheck="false"
-          placeholder="Type the precise correction..."
+          aria-label="${t('interception.input_aria', undefined, 'Type the precise correction')}"
+          placeholder="${t('interception.input_ph', undefined, 'Type the precise correction...')}"
           style="width: 100%; height: 44px; padding: 0 14px; border-radius: var(--radius-btn, 10px);
                  border: 1px solid var(--border-hairline, rgba(255,255,255,0.1)); background: var(--surface-recessed, #0b0f19);
-                 color: #fff; font-size: 15px; outline: none;" />
+                 color: #fff; font-size: max(16px, var(--font-body));" />
         <div style="display: flex; gap: 8px;">
           <button type="submit" style="flex: 1; height: 44px; border-radius: var(--radius-btn, 10px);
                   background: var(--accent, #6366f1); color: #fff; font-weight: 700; border: none; cursor: pointer;">
-            Verify Engram
+            ${t('interception.verify_btn', undefined, 'Verify Engram')}
           </button>
           <button type="button" id="interception-defer-btn" style="height: 44px; padding: 0 16px; border-radius: var(--radius-btn, 10px);
                   background: transparent; border: 1px solid var(--border-hairline, rgba(255,255,255,0.1)); color: var(--ink-muted, #94a3b8); cursor: pointer;">
-            Yield (Lapse)
+            ${t('interception.yield_btn', undefined, 'Yield (Lapse)')}
           </button>
         </div>
       </form>

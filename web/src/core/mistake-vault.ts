@@ -146,9 +146,9 @@ export class MistakeVault {
       </div>
 
       <!-- Hero L1 Vietnamese Trap Breaker Card (Elevated for High Engagement) -->
-      <div class="vault-hero-l1-card" style="margin-bottom: 16px; padding: 16px; background: linear-gradient(135deg, rgba(202, 138, 4, 0.12), rgba(165, 180, 252, 0.08)); border: 1px solid var(--accent-gold, #ca8a04); border-radius: var(--radius-squircle-md, 16px); box-shadow: 0 4px 16px rgba(0,0,0,0.25);">
+      <div class="vault-hero-l1-card" style="margin-bottom: 16px; padding: 16px; background: var(--bg-surface-sunk); border: none; border-radius: var(--radius-squircle-md, 16px);">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-          <span style="font-size: var(--font-kicker); font-weight: 700; color: var(--accent-gold); letter-spacing: 0.08em; text-transform: uppercase;">⚡ VIETNAMESE L1 TRAP BREAKER</span>
+          <span style="font-size: var(--font-kicker); font-weight: 700; color: var(--accent-gold); letter-spacing: 0.08em; text-transform: uppercase;">${t('vault.hero_kicker', undefined, '⚡ VIETNAMESE L1 TRAP BREAKER')}</span>
           <span style="font-size: 11px; font-weight: 700; background: rgba(202, 138, 4, 0.2); color: var(--accent-gold); padding: 2px 8px; border-radius: var(--radius-pill, 9999px);">${t('vault.classic_traps_count', { count: 11 }, '11 BẪY KINH ĐIỂN')}</span>
         </div>
         <h3 style="margin: 0 0 6px 0; font-size: 15px; font-weight: 700; color: var(--ink-primary); line-height: 1.3;">
@@ -272,7 +272,7 @@ export class MistakeVault {
           </div>
         ` : `
           <div class="drill-input-group">
-            <input type="text" class="vault-text-input" placeholder="${t('vault.input_placeholder', undefined, 'Type the canonical target formulation...')}" autofocus />
+            <input type="text" class="vault-text-input" aria-label="${t('vault.input_aria', undefined, 'Type the canonical target correction')}" placeholder="${t('vault.input_placeholder', undefined, 'Type the canonical target formulation...')}" autofocus />
             <button type="button" class="vault-btn-submit">${icon('check', 16)} ${t('common.verify', undefined, 'Verify')}</button>
           </div>
         `}
@@ -438,7 +438,7 @@ export class MistakeVault {
         <!-- 1-Thumb One-Touch Choice Options -->
         <div class="drill-options-grid" style="margin-bottom: 14px; display: grid; gap: 8px;">
           <div style="font-size: var(--font-kicker); font-weight: 700; color: var(--accent-gold); letter-spacing: 0.05em; text-transform: uppercase;">
-            CHỌN CÂU CHUẨN XÁC BẢN XỨ (ONE-TOUCH):
+            ${t('vault.select_native_one_touch', undefined, 'CHOOSE THE NATURAL NATIVE SENTENCE (ONE-TOUCH):')}
           </div>
           ${choiceOptions.map((opt, optIdx) => `
             <button type="button" class="vault-option-btn l1-option-btn" data-val="${opt}" style="min-height: 48px; border-radius: var(--radius-btn, 10px); padding: 10px 14px; font-size: var(--font-body-compact); text-align: left; display: flex; align-items: center; gap: 10px; line-height: 1.4; border: 1px solid var(--border-subtle); background: var(--bg-card); color: var(--ink-primary); cursor: pointer; touch-action: manipulation;">
@@ -454,7 +454,7 @@ export class MistakeVault {
         <details style="margin-top: 8px; margin-bottom: 12px;">
           <summary style="font-size: 12px; color: var(--ink-muted); cursor: pointer; padding: 4px 0;">${t('vault.keyboard_mode_summary', undefined, 'Hoặc tự gõ câu sửa (Keyboard mode)...')}</summary>
           <div class="drill-input-group" style="display: flex; gap: 8px; margin-top: 8px;">
-            <input type="text" class="vault-text-input l1-input" placeholder="${t('vault.input_l1_placeholder', undefined, 'Gõ câu tiếng Anh chuẩn xác...')}" style="min-height: 44px; flex: 1; padding: 0 12px; border-radius: var(--radius-btn, 10px); background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--ink-primary);" />
+            <input type="text" class="vault-text-input l1-input" aria-label="${t('vault.input_l1_aria', undefined, 'Type the natural English correction')}" placeholder="${t('vault.input_l1_placeholder', undefined, 'Gõ câu tiếng Anh chuẩn xác...')}" style="min-height: 44px; flex: 1; padding: 0 12px; border-radius: var(--radius-btn, 10px); background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--ink-primary);" />
             <button type="button" class="vault-btn-submit btn-verify-l1" style="min-height: 44px; border-radius: var(--radius-btn, 10px); padding: 0 16px; background: var(--accent-gold); color: #000; font-weight: 700; border: none; cursor: pointer;">${icon('check', 16)} ${t('common.verify', undefined, 'Kiểm tra')}</button>
           </div>
         </details>

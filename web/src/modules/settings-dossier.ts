@@ -180,7 +180,7 @@ export class SettingsDossier {
               </span>
             </div>
             <span class="hud-status-badge" style="font-size: var(--font-kicker); font-family: var(--font-mono); color: var(--accent-cyan, #38bdf8);">
-              LEVEL ${progression.level} (${progression.xp} XP)
+              ${t('settings.level_xp_badge', { level: progression.level, xp: progression.xp }, `LEVEL ${progression.level} (${progression.xp} XP)`)}
             </span>
           </div>
 
@@ -194,10 +194,11 @@ export class SettingsDossier {
           <!-- Level Buttons Track -->
           <div style="display: flex; flex-direction: column; gap: 8px;">
             <span style="font-size: var(--font-kicker); color: var(--ink-muted); font-weight: 600; text-transform: uppercase;">${t('settings.select_cefr_label', undefined, 'Select Active CEFR Level:')}</span>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 8px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px;">
               ${CEFR_ORDER.map(lvl => `
-                <button type="button" class="hud-btn btn-cefr-pill ${lvl === currentLevel ? 'active' : ''}" data-cefr="${lvl}" aria-pressed="${lvl === currentLevel}" style="min-height: var(--touch-target-min, 44px); padding: 8px 12px; justify-content: center; font-weight: 700; font-family: var(--font-mono);">
-                  ${lvl} <span style="font-size: 11px; font-weight: normal; margin-left: 4px; opacity: 0.85;">(${t('cefr.desc.' + lvl, undefined, CEFR_LABELS[lvl].split(' ').slice(1).join(' '))})</span>
+                <button type="button" class="hud-btn btn-cefr-pill ${lvl === currentLevel ? 'active' : ''}" data-cefr="${lvl}" aria-pressed="${lvl === currentLevel}" style="min-height: 52px; padding: 8px 6px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; font-family: var(--font-sans);">
+                  <span style="font-family: var(--font-mono); font-weight: 700; font-size: 13px; white-space: nowrap;">${lvl}</span>
+                  <span style="font-size: 11px; font-weight: 500; opacity: 0.85; white-space: nowrap;">${t('cefr.desc.' + lvl, undefined, CEFR_LABELS[lvl].split(' ').slice(1).join(' '))}</span>
                 </button>
               `).join('')}
             </div>
@@ -243,7 +244,7 @@ export class SettingsDossier {
               <label for="settings-target-exam-date" style="font-size: var(--font-body-compact); font-weight: 600; color: var(--ink-primary); display: flex; align-items: center; gap: 8px;">
                 ${icon('clock', 14)} ${t('settings.target_exam_date_label', undefined, 'Target IELTS Exam Date:')}
               </label>
-              <input type="date" id="settings-target-exam-date" value="${targetExamDate || ''}" class="hud-input" style="min-height: 42px; padding: 6px 12px; background: var(--bg-surface-elevated, #161c28); color: var(--ink-primary); border: 1px solid var(--border-hairline); border-radius: var(--radius-btn, 10px); font-family: var(--font-mono); font-size: 14px; cursor: pointer; color-scheme: dark;" />
+              <input type="date" id="settings-target-exam-date" value="${targetExamDate || ''}" class="hud-input" style="min-height: var(--touch-target-min, 44px); padding: 6px 12px; background: var(--bg-surface-elevated, #161c28); color: var(--ink-primary); border: 1px solid var(--border-hairline); border-radius: var(--radius-btn, 10px); font-family: var(--font-mono); font-size: max(16px, var(--font-body)); cursor: pointer;" />
             </div>
             <div style="font-size: 13px; font-family: var(--font-mono); color: var(--accent-cyan); display: flex; align-items: center; gap: 6px;">
               ${targetExamDate ? (
@@ -262,16 +263,16 @@ export class SettingsDossier {
             </div>
             <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
               <button type="button" class="hud-btn btn-time-budget-pill ${dailyTimeBudget === 15 ? 'active' : ''}" data-budget="15" style="min-height: 52px; padding: 6px 4px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px;">
-                <span style="font-weight: 700; font-size: 13px;">15 phút</span>
-                <span style="font-size: 11px; opacity: 0.8; font-weight: 500; white-space: nowrap;">${t('settings.time_15m_short', undefined, 'Nhanh')}</span>
+                <span style="font-weight: 700; font-size: 13px;">${t('settings.min_short', { n: 15 }, '15 mins')}</span>
+                <span style="font-size: 11px; opacity: 0.8; font-weight: 500; white-space: nowrap;">${t('settings.time_15m_short', undefined, 'Quick')}</span>
               </button>
               <button type="button" class="hud-btn btn-time-budget-pill ${dailyTimeBudget === 30 ? 'active' : ''}" data-budget="30" style="min-height: 52px; padding: 6px 4px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px;">
-                <span style="font-weight: 700; font-size: 13px;">30 phút</span>
-                <span style="font-size: 11px; opacity: 0.8; font-weight: 500; white-space: nowrap;">${t('settings.time_30m_short', undefined, 'Tiêu chuẩn')}</span>
+                <span style="font-weight: 700; font-size: 13px;">${t('settings.min_short', { n: 30 }, '30 mins')}</span>
+                <span style="font-size: 11px; opacity: 0.8; font-weight: 500; white-space: nowrap;">${t('settings.time_30m_short', undefined, 'Standard')}</span>
               </button>
               <button type="button" class="hud-btn btn-time-budget-pill ${dailyTimeBudget === 60 ? 'active' : ''}" data-budget="60" style="min-height: 52px; padding: 6px 4px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px;">
-                <span style="font-weight: 700; font-size: 13px;">60 phút</span>
-                <span style="font-size: 11px; opacity: 0.8; font-weight: 500; white-space: nowrap;">${t('settings.time_60m_short', undefined, 'Chuyên sâu')}</span>
+                <span style="font-weight: 700; font-size: 13px;">${t('settings.min_short', { n: 60 }, '60 mins')}</span>
+                <span style="font-size: 11px; opacity: 0.8; font-weight: 500; white-space: nowrap;">${t('settings.time_60m_short', undefined, 'Intensive')}</span>
               </button>
             </div>
           </div>
@@ -459,16 +460,16 @@ export class SettingsDossier {
             <div style="display: flex; flex-direction: column; gap: 6px;">
               <span style="font-size: var(--font-kicker); color: var(--ink-muted); font-weight: 600; text-transform: uppercase;">${t('settings.tts_speed_label', undefined, 'TTS Model Voice Speed:')}</span>
               <div style="display: flex; gap: 6px;">
-                <button type="button" class="hud-btn btn-tts-rate ${ttsRate === '0.85' ? 'active' : ''}" data-rate="0.85" style="flex: 1; min-height: 40px; justify-content: center; font-weight: 600;">0.85x</button>
-                <button type="button" class="hud-btn btn-tts-rate ${ttsRate === '1.0' ? 'active' : ''}" data-rate="1.0" style="flex: 1; min-height: 40px; justify-content: center; font-weight: 600;">${t('settings.tts_rate_normal', undefined, '1.0x (Standard)')}</button>
-                <button type="button" class="hud-btn btn-tts-rate ${ttsRate === '1.2' ? 'active' : ''}" data-rate="1.2" style="flex: 1; min-height: 40px; justify-content: center; font-weight: 600;">1.2x</button>
+                <button type="button" class="hud-btn btn-tts-rate ${ttsRate === '0.85' ? 'active' : ''}" data-rate="0.85" style="flex: 1; min-height: var(--touch-target-min, 44px); justify-content: center; font-weight: 600;">0.85x</button>
+                <button type="button" class="hud-btn btn-tts-rate ${ttsRate === '1.0' ? 'active' : ''}" data-rate="1.0" style="flex: 1; min-height: var(--touch-target-min, 44px); justify-content: center; font-weight: 600;">${t('settings.tts_rate_normal', undefined, '1.0x (Standard)')}</button>
+                <button type="button" class="hud-btn btn-tts-rate ${ttsRate === '1.2' ? 'active' : ''}" data-rate="1.2" style="flex: 1; min-height: var(--touch-target-min, 44px); justify-content: center; font-weight: 600;">1.2x</button>
               </div>
             </div>
 
             <!-- Acoustic Haptics Toggle -->
             <div style="display: flex; flex-direction: column; gap: 6px;">
               <span style="font-size: var(--font-kicker); color: var(--ink-muted); font-weight: 600; text-transform: uppercase;">${t('settings.haptics_label', undefined, 'Acoustic Haptics & Feedback:')}</span>
-              <button type="button" class="hud-btn btn-toggle-haptics ${hapticsEnabled ? 'active' : ''}" style="min-height: 40px; justify-content: center; font-weight: 600;">
+              <button type="button" class="hud-btn btn-toggle-haptics ${hapticsEnabled ? 'active' : ''}" style="min-height: var(--touch-target-min, 44px); justify-content: center; font-weight: 600;">
                 ${hapticsEnabled ? t('settings.haptics_status_on', undefined, 'Haptic Feedback: Enabled') : t('settings.haptics_status_off', undefined, 'Haptic Feedback: Off')}
               </button>
             </div>
@@ -492,8 +493,8 @@ export class SettingsDossier {
           </p>
 
           <div style="display: flex; flex-direction: column; gap: 10px;">
-            <button type="button" class="hud-btn btn-toggle-notifications ${notifEnabled ? 'active' : ''}" style="width: 100%; min-height: var(--touch-target-min, 44px); padding: 12px 16px; justify-content: center; font-weight: 700; white-space: normal; line-height: 1.35; text-align: center;">
-              ${icon('bell', 16)} <span style="margin-left: 8px;">${t('settings.notif_toggle_label', { status: notifEnabled ? t('settings.notif_status_on', undefined, 'ENABLED (ON)') : t('settings.notif_status_off', undefined, 'DISABLED (OFF)') }, `Daily Push Notifications: ${notifEnabled ? 'ENABLED (ON)' : 'DISABLED (OFF)'}`)}</span>
+            <button type="button" class="hud-btn btn-toggle-notifications ${notifEnabled ? 'active' : ''}" style="width: 100%; min-height: var(--touch-target-min, 44px); padding: 12px 16px; justify-content: center; gap: 8px; font-weight: 700; white-space: normal; line-height: 1.35; text-align: center;">
+              ${icon('bell', 16)}<span>${t('settings.notif_toggle_label', { status: notifEnabled ? t('settings.notif_status_on', undefined, 'ENABLED (ON)') : t('settings.notif_status_off', undefined, 'DISABLED (OFF)') }, `Daily Push Notifications: ${notifEnabled ? 'ENABLED (ON)' : 'DISABLED (OFF)'}`)}</span>
             </button>
 
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
@@ -509,7 +510,7 @@ export class SettingsDossier {
             </div>
 
             <!-- NOTIFICATION DIAGNOSTICS & LOG (F.4) -->
-            <details class="notif-diagnostics-section" ${this.diagnosticsOpen ? 'open' : ''} style="margin-top: 6px; padding: 12px; background: rgba(255, 255, 255, 0.02); border-radius: 8px; border: 1px solid var(--border-hairline);">
+            <details class="notif-diagnostics-section" ${this.diagnosticsOpen ? 'open' : ''} style="margin-top: 6px; padding: 12px; background: var(--bg-surface-sunk); border-radius: 8px; border: none;">
               <summary style="font-size: var(--font-body-compact, 13px); font-weight: 700; color: var(--accent-gold); cursor: pointer; display: flex; align-items: center; justify-content: space-between; user-select: none;">
                 <span>🛠️ ${t('settings.notif_debug_title', undefined, 'Notification Diagnostics & Schedule Log')}</span>
                 <span class="hud-badge" style="font-size: 11px; padding: 2px 8px; border-radius: var(--radius-pill, 9999px); background: ${notifPerm === 'granted' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)'}; color: ${notifPerm === 'granted' ? 'var(--good, #10b981)' : 'var(--critical, #ef4444)'}; font-family: var(--font-mono); font-weight: 600;">
@@ -535,11 +536,11 @@ export class SettingsDossier {
 
                 <!-- Action Buttons Stack -->
                 <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-                  <button type="button" class="hud-btn btn-test-notif-now" style="flex: 1; min-width: 140px; min-height: var(--touch-target-min, 44px); border-radius: var(--radius-btn, 10px); padding: 8px 12px; font-size: 12px; font-weight: 600; justify-content: center;">
-                    ${icon('bell', 14)}<span style="margin-left: 6px;">${t('settings.notif_btn_test_now', undefined, 'Test Immediate Alert')}</span>
+                  <button type="button" class="hud-btn btn-test-notif-now" style="flex: 1; min-width: 140px; min-height: var(--touch-target-min, 44px); border-radius: var(--radius-btn, 10px); padding: 8px 12px; font-size: 12px; font-weight: 600; justify-content: center; gap: 6px;">
+                    ${icon('bell', 14)}<span>${t('settings.notif_btn_test_now', undefined, 'Test Immediate Alert')}</span>
                   </button>
-                  <button type="button" class="hud-btn btn-test-notif-schedule" style="flex: 1; min-width: 140px; min-height: var(--touch-target-min, 44px); border-radius: var(--radius-btn, 10px); padding: 8px 12px; font-size: 12px; font-weight: 600; justify-content: center;">
-                    ${icon('clock', 14)}<span style="margin-left: 6px;">${t('settings.notif_btn_test_schedule', undefined, 'Test 5s Scheduled Alert')}</span>
+                  <button type="button" class="hud-btn btn-test-notif-schedule" style="flex: 1; min-width: 140px; min-height: var(--touch-target-min, 44px); border-radius: var(--radius-btn, 10px); padding: 8px 12px; font-size: 12px; font-weight: 600; justify-content: center; gap: 6px;">
+                    ${icon('clock', 14)}<span>${t('settings.notif_btn_test_schedule', undefined, 'Test 5s Scheduled Alert')}</span>
                   </button>
                   <button type="button" class="hud-btn btn-clear-notif-logs" style="min-height: var(--touch-target-min, 44px); border-radius: var(--radius-btn, 10px); padding: 8px 12px; font-size: 12px; font-weight: 600; color: var(--ink-secondary); justify-content: center;">
                     ${t('settings.notif_btn_clear_logs', undefined, 'Clear Log')}
@@ -557,9 +558,9 @@ export class SettingsDossier {
                       <div style="display: flex; flex-direction: column; gap: 2px;">
                         <span style="color: var(--accent-gold); font-weight: 600;">${log.title || 'Notification'}</span>
                         <span style="color: var(--ink-secondary);">${log.body || ''}</span>
-                        <span style="color: var(--ink-muted); font-size: 10px;">${new Date(log.timestamp).toLocaleTimeString()} • ${log.route || '#collocations'}</span>
+                        <span style="color: var(--ink-muted); font-size: 11px;">${new Date(log.timestamp).toLocaleTimeString()} • ${log.route || '#collocations'}</span>
                       </div>
-                      <span class="hud-badge" style="font-size: 10px; padding: 1px 5px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); color: var(--ink-secondary); text-transform: uppercase;">
+                      <span class="hud-badge" style="font-size: 11px; padding: 1px 5px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); color: var(--ink-secondary); text-transform: uppercase;">
                         ${log.mode || 'native'}
                       </span>
                     </div>
@@ -620,7 +621,7 @@ export class SettingsDossier {
               <span style="font-size: var(--font-kicker); color: var(--critical, #ef4444); font-weight: 700; text-transform: uppercase;">${t('settings.danger_zone_title', undefined, 'DANGER ZONE')}</span>
               <span style="font-size: 12px; color: var(--ink-secondary);">${t('settings.danger_zone_desc', undefined, 'Permanently erase all progress, flashcards, and telemetry to reset the application.')}</span>
             </div>
-            <button type="button" class="hud-btn btn-reset-data ${this.confirmingReset ? 'active' : ''}" style="min-height: var(--touch-target-min, 44px); padding: 8px 16px; font-weight: 700; color: var(--critical, #ef4444); border-color: var(--critical, #ef4444);">
+            <button type="button" class="hud-btn btn-reset-data ${this.confirmingReset ? 'active' : ''}" style="min-height: var(--touch-target-min, 44px); padding: 8px 16px; font-weight: 700; color: var(--ink-critical, #b91c1c); border-color: var(--critical-border, rgba(239, 68, 68, 0.35));">
               ${this.confirmingReset ? t('settings.btn_confirm_erase', undefined, '⚠ CONFIRM ERASE (Click again to proceed)') : t('settings.btn_erase_data', undefined, 'Erase All Application Data')}
             </button>
           </div>
@@ -914,9 +915,15 @@ export class SettingsDossier {
         this.confirmingReset = false;
         AudioSynthesizer.play('alarm');
         localStorage.clear();
-        alert('Toàn bộ dữ liệu học tập đã được làm mới. Ứng dụng sẽ tải lại.');
-        window.location.hash = '#tree';
-        window.location.reload();
+        HeaderHUD.showStatusDialog({
+          title: t('settings.reset_complete_title', undefined, 'DATA RESET COMPLETE'),
+          message: t('settings.reset_complete_msg', undefined, 'All study progress and cached data have been cleared. The app will now reload.'),
+          type: 'info',
+          onConfirm: () => {
+            window.location.hash = '#tree';
+            window.location.reload();
+          }
+        });
       }
       return;
     }
@@ -1020,7 +1027,11 @@ export class SettingsDossier {
           StorageManager.setNotificationsEnabled(true);
           AudioSynthesizer.play('absorb');
         } else if (Notification.permission === 'denied') {
-          alert('Quyền thông báo hiện bị chặn trong trình duyệt của bạn.\nVui lòng mở cài đặt trang web trên thanh địa chỉ để cấp quyền.');
+          HeaderHUD.showStatusDialog({
+            title: t('settings.notif_blocked_title', undefined, 'NOTIFICATIONS BLOCKED'),
+            message: t('settings.notif_blocked_msg', undefined, "Notification permission is blocked in your browser.\nPlease enable notifications in your browser's address bar site settings."),
+            type: 'error'
+          });
           StorageManager.setNotificationsEnabled(false);
         } else {
           try {

@@ -40,7 +40,7 @@ export class IeltsNav {
   }
 
   private render(): void {
-    this.el.innerHTML = `<nav class="ie-bottom-nav" role="tablist" aria-label="IELTS Navigation">${
+    this.el.innerHTML = `<nav class="ie-bottom-nav" role="tablist" aria-label="${t('ielts_nav_aria', undefined, 'IELTS Navigation')}">${
       TABS.map(tab => `<button type="button" class="ie-bnav-btn${tab.id === this.active ? ' active' : ''}"
         data-route="${tab.id}" role="tab" aria-selected="${tab.id === this.active}">
         <span class="ie-bnav-icon">${icon(tab.icon, 20)}</span>

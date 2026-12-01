@@ -499,13 +499,14 @@ export class SkillTreeView {
       nodesSvg += `
         <g transform="translate(${cx}, ${cy})"><g class="constellation-node ${cursorClass}" data-node-id="${node.id}" data-level="${node.level}" style="cursor: pointer;" tabindex="0" role="button" aria-label="${node.title} (${status})">
           <title>${node.title} (Level ${node.level} - CEFR ${node.cefrLevel})</title>
+          <circle cx="0" cy="0" r="40" fill="transparent" class="node-hit-area" />
           ${haloSvg}
           <circle cx="0" cy="0" r="14" fill="${circleFill}" stroke="${circleStroke}" stroke-width="${strokeWidth}" class="node-circle" />
           <text x="0" y="4" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="${textFill}">
             ${symbol}
           </text>
           ${status === 'locked' ? `<g transform="translate(-6, -6)" style="color: var(--ink-muted)">${icon('lock', 12)}</g>` : ''}
-          <text x="0" y="${labelAbove.has(node.id) ? (line2 ? -29.5 : -19) : 24}" text-anchor="middle" font-family="var(--font-sans)" font-size="9.5" font-weight="600" fill="${status === 'locked' ? 'var(--ink-muted)' : 'var(--ink-secondary)'}" class="node-title-label">
+          <text x="0" y="${labelAbove.has(node.id) ? (line2 ? -30.5 : -20) : 25}" text-anchor="middle" font-family="var(--font-sans)" font-size="11" font-weight="600" fill="${status === 'locked' ? 'var(--ink-muted)' : 'var(--ink-secondary)'}" class="node-title-label">
             <tspan x="0" dy="0">${line1}</tspan>
             ${line2 ? `<tspan x="0" dy="10.5">${line2}</tspan>` : ''}
           </text>

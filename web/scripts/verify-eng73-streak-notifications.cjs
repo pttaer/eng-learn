@@ -27,9 +27,9 @@ console.log('✓ Suite 2: Streak pill click navigation to #tree/workout verified
 
 // 3. Settings Modal: Notification Toggle Switch
 assert(headerHudTs.includes('btn-notifications-toggle'), 'header-hud.ts must include .btn-notifications-toggle in settings modal');
-assert(headerHudTs.includes('Daily Review Alerts:') || headerHudTs.includes('settings.daily_review_alerts'), 'header-hud.ts must include "Daily Review Alerts:" label');
-assert(headerHudTs.includes('StorageManager.isNotificationsEnabled()') && (headerHudTs.includes('daily_review_alerts') || headerHudTs.includes('Daily Review Alerts')),
-  'header-hud.ts must render "🔔 Daily Review Alerts: ON / OFF" switch based on StorageManager');
+assert(headerHudTs.includes('Daily Review Alerts') || headerHudTs.includes('settings.daily_alerts'), 'header-hud.ts must include "Daily Review Alerts" label');
+assert(headerHudTs.includes('StorageManager.isNotificationsEnabled()') && (headerHudTs.includes('daily_alerts') || headerHudTs.includes('Daily Review Alerts')),
+  'header-hud.ts must render "Daily Review Alerts" switch based on StorageManager');
 assert(headerHudTs.includes('StorageManager.setNotificationsEnabled'),
   'header-hud.ts must persist notification toggle state via StorageManager');
 console.log('✓ Suite 3: Notification permission toggle switch in settings modal verified');

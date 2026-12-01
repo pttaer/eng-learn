@@ -285,9 +285,10 @@ export class WritingDossier {
 
             <textarea
               class="copywork-input"
+              aria-label="${t('writing.reconstruct_aria', undefined, 'Reconstruct master sentence from memory')}"
               rows="6"
               placeholder="${t('writing.reconstruct_placeholder', undefined, 'Reconstruct the complete master sentence from memory...')}"
-              style="width: 100%; font-family: var(--font-sans); font-size: max(16px, var(--font-h3)); line-height: 1.65; padding: 16px; border: 1px solid transparent; border-radius: var(--radius-squircle-sm, 10px); box-sizing: border-box; resize: vertical; outline: none; background: var(--bg-surface-sunk); color: var(--ink-primary);"
+              style="width: 100%; font-family: var(--font-sans); font-size: max(16px, var(--font-h3)); line-height: 1.65; padding: 16px; border: 1px solid transparent; border-radius: var(--radius-squircle-sm, 10px); box-sizing: border-box; resize: vertical; background: var(--bg-surface-sunk); color: var(--ink-primary);"
             >${this.typedContent}</textarea>
 
             <div class="typing-telemetry-bar" style="display: flex; justify-content: space-between; align-items: center; margin: 12px 0 20px 0; font-family: var(--font-mono); font-size: var(--font-body-compact); color: var(--ink-muted);">
@@ -515,12 +516,7 @@ export class WritingDossier {
     // Step 1: Speak Model
     this.container.querySelector('.btn-speak-model')?.addEventListener('click', () => {
       AudioSynthesizer.play('click');
-      if ('speechSynthesis' in window) {
-        const u = new SpeechSynthesisUtterance(item.masterSentence);
-        u.lang = 'en-US';
-        u.rate = 0.95;
-        window.speechSynthesis.speak(u);
-      }
+      AudioSynthesizer.speak(item.masterSentence, { lang: 'en-US', rate: 0.95 });
     });
 
     // Step 1 -> Step 2

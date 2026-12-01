@@ -333,7 +333,10 @@ html[data-theme="light"] .apple-glass {
   .branch-bar,
   .ie-progress-fill,
   .ie-progress-bar-inner,
-  .hud-progress-fill {
+  .hud-progress-fill,
+  .reading-paragraph,
+  .paragraph-dimmed,
+  .paragraph-focused {
     transition: none !important;
   }
 }
@@ -419,6 +422,9 @@ html[data-motion="reduce"] .progress-bar-fill,
 html[data-motion="reduce"] .branch-bar,
 html[data-motion="reduce"] .ie-progress-fill,
 html[data-motion="reduce"] .ie-progress-bar-inner,
-html[data-motion="reduce"] .hud-progress-fill {
+html[data-motion="reduce"] .hud-progress-fill,
+html[data-motion="reduce"] .reading-paragraph,
+html[data-motion="reduce"] .paragraph-dimmed,
+html[data-motion="reduce"] .paragraph-focused {
   transition: none !important;
 }

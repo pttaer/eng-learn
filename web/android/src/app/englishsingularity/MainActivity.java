@@ -4,17 +4,23 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
 import android.util.Log;
 import android.webkit.ConsoleMessage;
 import android.webkit.JavascriptInterface;
+import android.webkit.PermissionRequest;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import java.util.Locale;
 import org.json.JSONObject;
 
 /**
@@ -25,9 +31,22 @@ public class MainActivity extends Activity {
     private static final String TAG = "ES-WEB";
     private static final int FILE_REQUEST = 1001;
     private static final int PERMISSION_REQUEST_NOTIFICATIONS = 102;
+    private static final int PERMISSION_REQUEST_AUDIO = 103;
 
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
+    private PermissionRequest pendingAudioPermissionRequest;
+
+    private TextToSpeech tts;
+    private final Object ttsLock = new Object();
+    private boolean ttsReady = false;
+    private boolean ttsInitializing = false;
+    private String activeUtteranceId = null;
+    private String pendingText = null;
+    private String pendingLang = "en-US";
+    private float pendingRate = 1.0f;
+    private float pendingPitch = 1.0f;
+    private String pendingUtteranceId = null;
 
     public class WidgetBridge {
         @JavascriptInterface
@@ -147,17 +166,202 @@ public class MainActivity extends Activity {
                 Log.e(TAG, "Error opening notification settings", e);
             }
         }
+
+        @JavascriptInterface
+        public boolean isTtsAvailable() {
+            return true;
+        }
+
+        @JavascriptInterface
+        public void speakText(String text, String langTag, float rate, float pitch, String utteranceId) {
+            speakNative(text, langTag, rate, pitch, utteranceId);
+        }
+
+        @JavascriptInterface
+        public void stopSpeak() {
+            stopNativeSpeak();
+        }
+    }
+
+    private void initNativeTts() {
+        synchronized (ttsLock) {
+            if (tts != null || ttsInitializing) return;
+            ttsInitializing = true;
+            tts = new TextToSpeech(getApplicationContext(), new TextToSpeech.OnInitListener() {
+                @Override
+                public void onInit(int status) {
+                    String queuedText = null;
+                    String queuedLang = null;
+                    float queuedRate = 1.0f;
+                    float queuedPitch = 1.0f;
+                    String queuedId = null;
+
+                    synchronized (ttsLock) {
+                        ttsInitializing = false;
+                        if (status == TextToSpeech.SUCCESS && tts != null) {
+                            ttsReady = true;
+                            tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                                @Override
+                                public void onStart(String utteranceId) {
+                                    notifyTtsEvent(utteranceId, "start");
+                                }
+
+                                @Override
+                                public void onDone(String utteranceId) {
+                                    notifyTtsEvent(utteranceId, "end");
+                                }
+
+                                @Override
+                                public void onError(String utteranceId) {
+                                    notifyTtsEvent(utteranceId, "error");
+                                }
+
+                                @Override
+                                public void onError(String utteranceId, int errorCode) {
+                                    notifyTtsEvent(utteranceId, "error");
+                                }
+                            });
+                            if (pendingText != null) {
+                                queuedText = pendingText;
+                                queuedLang = pendingLang;
+                                queuedRate = pendingRate;
+                                queuedPitch = pendingPitch;
+                                queuedId = pendingUtteranceId;
+                                pendingText = null;
+                                pendingUtteranceId = null;
+                            }
+                        } else {
+                            ttsReady = false;
+                            if (pendingUtteranceId != null) {
+                                queuedId = pendingUtteranceId;
+                                pendingText = null;
+                                pendingUtteranceId = null;
+                            }
+                        }
+                    }
+
+                    if (queuedText != null) {
+                        speakNative(queuedText, queuedLang, queuedRate, queuedPitch, queuedId);
+                    } else if (queuedId != null) {
+                        notifyTtsEvent(queuedId, "error");
+                    }
+                }
+            });
+        }
+    }
+
+    private void notifyTtsEvent(final String utteranceId, final String eventType) {
+        if (utteranceId == null || webView == null) return;
+        synchronized (ttsLock) {
+            if (("end".equals(eventType) || "error".equals(eventType))
+                    && activeUtteranceId != null
+                    && !utteranceId.equals(activeUtteranceId)) {
+                return;
+            }
+            if ("end".equals(eventType) || "error".equals(eventType)) {
+                if (utteranceId.equals(activeUtteranceId)) {
+                    activeUtteranceId = null;
+                }
+            }
+        }
+        final String safeId = utteranceId.replaceAll("[^a-zA-Z0-9_-]", "");
+        final String safeEvt = eventType.replaceAll("[^a-zA-Z0-9_-]", "");
+        final String js = "try{window.__onNativeTtsEvent&&window.__onNativeTtsEvent('" + safeId + "','" + safeEvt + "');}catch(e){}";
+        webView.post(new Runnable() {
+            @Override
+            public void run() {
+                if (webView != null) {
+                    webView.evaluateJavascript(js, null);
+                }
+            }
+        });
+    }
+
+    private void applyTtsLocale(TextToSpeech engine, String langTag) {
+        String normalized = (langTag != null && !langTag.trim().isEmpty())
+            ? langTag.trim().replace('_', '-')
+            : "en-US";
+        Locale target = Locale.forLanguageTag(normalized);
+        int res = engine.setLanguage(target);
+        if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
+            String lower = normalized.toLowerCase(Locale.ROOT);
+            if (lower.startsWith("en-gb") || lower.startsWith("en-au") || lower.startsWith("en-in") || lower.startsWith("en-sg")) {
+                res = engine.setLanguage(Locale.UK);
+            }
+            if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
+                res = engine.setLanguage(Locale.US);
+            }
+            if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
+                engine.setLanguage(Locale.getDefault());
+            }
+        }
+    }
+
+    private void speakNative(String text, String langTag, float rate, float pitch, String utteranceId) {
+        final String safeId = (utteranceId != null && !utteranceId.isEmpty())
+            ? utteranceId
+            : ("nat_" + System.currentTimeMillis());
+
+        if (text == null || text.trim().isEmpty()) {
+            synchronized (ttsLock) {
+                activeUtteranceId = safeId;
+            }
+            notifyTtsEvent(safeId, "end");
+            return;
+        }
+
+        float clampedRate = Math.max(0.25f, Math.min(3.0f, rate > 0f ? rate : 1.0f));
+        float clampedPitch = Math.max(0.5f, Math.min(2.0f, pitch > 0f ? pitch : 1.0f));
+
+        synchronized (ttsLock) {
+            activeUtteranceId = safeId;
+            if (!ttsReady || tts == null) {
+                pendingText = text;
+                pendingLang = langTag;
+                pendingRate = clampedRate;
+                pendingPitch = clampedPitch;
+                pendingUtteranceId = safeId;
+                initNativeTts();
+                return;
+            }
+            try {
+                applyTtsLocale(tts, langTag);
+                tts.setSpeechRate(clampedRate);
+                tts.setPitch(clampedPitch);
+                tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, safeId);
+            } catch (Exception e) {
+                Log.e(TAG, "Native TTS speak failed", e);
+                notifyTtsEvent(safeId, "error");
+            }
+        }
+    }
+
+    private void stopNativeSpeak() {
+        synchronized (ttsLock) {
+            activeUtteranceId = null;
+            pendingText = null;
+            pendingUtteranceId = null;
+            if (tts != null && ttsReady) {
+                try {
+                    tts.stop();
+                } catch (Exception ignored) {}
+            }
+        }
     }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        setVolumeControlStream(AudioManager.STREAM_MUSIC);
+
         // Debug build only: lets Chrome DevTools attach to the WebView for testing
         WebView.setWebContentsDebuggingEnabled(true);
 
         webView = new WebView(this);
         setContentView(webView);
+
+        initNativeTts();
 
         // Auto-request POST_NOTIFICATIONS on Android 13+ (API 33+) so notifications are never silently blocked
         checkAndRequestNotificationPermission();
@@ -166,6 +370,7 @@ public class MainActivity extends Activity {
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);   // localStorage holds all progress
         settings.setAllowFileAccess(true);
+        settings.setMediaPlaybackRequiresUserGesture(false);
 
         // Bridge to receive streak & vocabulary telemetry from the web app
         webView.addJavascriptInterface(new WidgetBridge(), "AndroidWidgetBridge");
@@ -199,6 +404,36 @@ public class MainActivity extends Activity {
                     return false;
                 }
                 return true;
+            }
+
+            @Override
+            public void onPermissionRequest(final PermissionRequest request) {
+                if (request == null) return;
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        boolean wantsAudio = false;
+                        for (String res : request.getResources()) {
+                            if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(res)) {
+                                wantsAudio = true;
+                                break;
+                            }
+                        }
+                        if (!wantsAudio) {
+                            request.deny();
+                            return;
+                        }
+                        if (checkSelfPermission("android.permission.RECORD_AUDIO") == PackageManager.PERMISSION_GRANTED) {
+                            request.grant(request.getResources());
+                        } else {
+                            if (pendingAudioPermissionRequest != null) {
+                                try { pendingAudioPermissionRequest.deny(); } catch (Exception ignored) {}
+                            }
+                            pendingAudioPermissionRequest = request;
+                            requestPermissions(new String[]{"android.permission.RECORD_AUDIO"}, PERMISSION_REQUEST_AUDIO);
+                        }
+                    }
+                });
             }
         });
 
@@ -354,6 +589,15 @@ public class MainActivity extends Activity {
             } else {
                 Log.d(TAG, "POST_NOTIFICATIONS denied by user");
             }
+        } else if (requestCode == PERMISSION_REQUEST_AUDIO) {
+            if (pendingAudioPermissionRequest != null) {
+                if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                    pendingAudioPermissionRequest.grant(pendingAudioPermissionRequest.getResources());
+                } else {
+                    pendingAudioPermissionRequest.deny();
+                }
+                pendingAudioPermissionRequest = null;
+            }
         }
     }
 
@@ -370,5 +614,33 @@ public class MainActivity extends Activity {
         webView.onResume();
         NotificationHelper.cancelPendingReminders(this);
         NotificationHelper.scheduleCircadianCadence(this);
+        if (webView != null) {
+            webView.post(new Runnable() {
+                @Override
+                public void run() {
+                    if (webView != null) {
+                        webView.evaluateJavascript("try{window.dispatchEvent(new Event('es:resume'));}catch(e){}", null);
+                    }
+                }
+            });
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        synchronized (ttsLock) {
+            activeUtteranceId = null;
+            pendingText = null;
+            pendingUtteranceId = null;
+            ttsReady = false;
+            if (tts != null) {
+                try {
+                    tts.stop();
+                    tts.shutdown();
+                } catch (Exception ignored) {}
+                tts = null;
+            }
+        }
+        super.onDestroy();
     }
 }

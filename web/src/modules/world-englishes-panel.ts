@@ -33,7 +33,7 @@ export function renderWorldEnglishesPanel(): HTMLElement {
         <div class="world-head-row">
           <div>
             <span class="drill-kicker">CROSS-BORDER COMPREHENSION // WORLD ENGLISHES</span>
-            <h3 class="world-title">Decoding Global Accents & Connected Speech</h3>
+            <h3 class="world-title">${t('world.title', undefined, 'Decoding Global Accents & Connected Speech')}</h3>
           </div>
         </div>
 
@@ -44,10 +44,10 @@ export function renderWorldEnglishesPanel(): HTMLElement {
 
         <div class="world-mode-bar" role="tablist">
           <button type="button" class="world-mode-btn ${currentMode === 'matrix' ? 'active' : ''}" data-mode="matrix">
-            🌐 1. Dialect Cross-Comparator (US / UK / AU / IN)
+            ${t('world.mode_matrix', undefined, '🌐 1. Dialect Cross-Comparator (US / UK / AU / IN)')}
           </button>
           <button type="button" class="world-mode-btn ${currentMode === 'ghosts' ? 'active' : ''}" data-mode="ghosts">
-            👻 2. Ghost Word Hunter (Connected Speech Demasking)
+            ${t('world.mode_ghosts', undefined, '👻 2. Ghost Word Hunter (Connected Speech Demasking)')}
           </button>
         </div>
 
@@ -196,9 +196,9 @@ export function renderWorldEnglishesPanel(): HTMLElement {
         </div>
 
         <div class="ghost-audio-controls">
-          <button type="button" class="drill-btn play-connected-btn">▶ Listen Connected (1.0x)</button>
-          <button type="button" class="drill-btn play-stretched-btn">🐢 Listen Stretched (0.8x)</button>
-          <button type="button" class="drill-btn demask-toggle-btn">${ghostsRevealed ? 'Hide Ghost Words' : '👻 Reveal Ghost Words'}</button>
+          <button type="button" class="drill-btn play-connected-btn">${t('world.listen_connected', undefined, '▶ Listen Connected (1.0x)')}</button>
+          <button type="button" class="drill-btn play-stretched-btn">${t('world.listen_stretched', undefined, '🐢 Listen Stretched (0.8x)')}</button>
+          <button type="button" class="drill-btn demask-toggle-btn">${ghostsRevealed ? t('world.hide_ghosts', undefined, 'Hide Ghost Words') : t('world.reveal_ghosts', undefined, '👻 Reveal Ghost Words')}</button>
         </div>
 
         <div class="ghost-demask-body" style="display: ${ghostsRevealed ? 'block' : 'none'};">

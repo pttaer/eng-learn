@@ -318,7 +318,7 @@ export class FloatingNote {
         <button type="button" class="floating-cat-chip" data-cat="ielts">${t('note.cat_ielts', undefined, '🎯 IELTS')}</button>
         <button type="button" class="floating-cat-chip" data-cat="vocab">${t('note.cat_vocab', undefined, '📚 Vocab')}</button>
         <button type="button" class="floating-cat-chip" data-cat="grammar">${t('note.cat_grammar', undefined, '⚡ Grammar')}</button>
-        <button type="button" class="floating-cat-chip" data-cat="ideas">${t('note.cat_ideas', undefined, '✨ Ideas')}</button>
+        <button type="button" class="floating-cat-chip" data-cat="ideas">${t('note.cat_ideas', undefined, '💡 Ideas')}</button>
       </div>
 
       <div class="floating-note-tabs-strip" id="floating-note-tabs-strip"></div>
@@ -853,7 +853,7 @@ export class FloatingNote {
       case 'vocab': return '📚';
       case 'grammar': return '⚡';
       case 'ielts': return '🎯';
-      case 'ideas': return '✨';
+      case 'ideas': return '💡';
       default: return '📝';
     }
   }

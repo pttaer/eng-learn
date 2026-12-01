@@ -1,6 +1,6 @@
 import strategyData from '../data/strategy.json';
 import { esc, h } from '../ui';
-import { ttsAvailable } from '../tts';
+import { stopAll as stopTtsAll } from '../tts';
 import { icon } from '../../utils/icons';
 import { t } from '../../core/i18n';
 import { illustration } from '../../utils/illustrations';
@@ -889,6 +889,6 @@ export function strategyView(root: HTMLElement): () => void {
   renderCards();
 
   return () => {
-    if (ttsAvailable()) speechSynthesis.cancel();
+    stopTtsAll();
   };
 }
