@@ -1192,8 +1192,8 @@
     letter-spacing: 0.02em !important;
     width: 100% !important;
     border-radius: var(--radius-btn, 10px) !important;
-    background: var(--accent-lavender, #a5b4fc) !important;
-    color: #0b0f19 !important;
+    background: var(--cta-bg, #43479b) !important;
+    color: var(--cta-fg, #f8fafc) !important;
     border: none !important;
     box-shadow: none !important;
     box-sizing: border-box !important;
@@ -2238,7 +2238,7 @@
   flex-shrink: 0;
 }
 
-.mobile-sheet-row .row-val + .row-chev {
+.mobile-sheet-row .row-val+.row-chev {
   margin-left: 8px;
 }
 
@@ -2617,6 +2617,7 @@ html[data-cognitive-mode="cockpit"] .gentle-only {
   outline: none !important;
   box-shadow: none !important;
 }
+
 .completion-receipt-card.placement-quiz-card .hud-btn,
 .completion-receipt-card.placement-quiz-card .placement-option,
 .completion-receipt-card.placement-quiz-card .placement-skip {
@@ -2634,4 +2635,4 @@ html[data-cognitive-mode="cockpit"] .gentle-only {
   -webkit-line-clamp: unset !important;
   line-clamp: unset !important;
   max-width: 100% !important;
-}
+}

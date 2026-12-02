@@ -567,17 +567,19 @@ export class NotificationEngine {
     toast.setAttribute('aria-live', 'polite'); // aria-live="polite"
     toast.style.cssText = [
       'pointer-events: auto',
-      'background: var(--bg-card, #121622)',
-      'color: var(--text-primary, #f8fafc)',
-      'border: 1px solid var(--accent-gold, #ca8a04)',
-      'border-radius: 8px',
+      'background: var(--bg-surface-elevated, #182030)',
+      'backdrop-filter: blur(16px)',
+      '-webkit-backdrop-filter: blur(16px)',
+      'color: var(--ink-primary, #f8fafc)',
+      'border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.12))',
+      'border-radius: var(--radius-squircle-md, 14px)',
       'padding: 12px 16px',
-      'box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 0 15px rgba(202, 138, 4, 0.15)',
+      'box-shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.45)',
       'cursor: pointer',
       'display: flex',
       'align-items: flex-start',
       'gap: 12px',
-      'font-family: Inter, -apple-system, sans-serif',
+      'font-family: var(--font-sans)',
       'transition: opacity 0.3s ease, transform 0.3s ease'
     ].join(';');
 

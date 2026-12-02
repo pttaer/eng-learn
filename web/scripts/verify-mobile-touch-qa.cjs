@@ -88,7 +88,7 @@ async function runMobileTouchQA() {
 
   await page.evaluateOnNewDocument(() => {
     localStorage.setItem('eng_onboarding_completed', 'true');
-    localStorage.setItem('singularity_notifications_enabled', 'false');
+    localStorage.setItem('eng_notifications_enabled', 'false');
     const todayStr = new Date().toISOString().slice(0, 10);
     const state = {
       version: 4,
@@ -96,6 +96,7 @@ async function runMobileTouchQA() {
       skillLevels: { vocab: 'B2', grammar: 'B2', reading: 'B2', listening: 'B2', writing: 'B2', speaking: 'B2' },
       placementDone: true,
       soundMuted: false,
+      notificationsEnabled: false,
       cardStates: {},
       streak: { currentStreak: 5, longestStreak: 12, lastActiveDate: todayStr },
       habitProgress: {},

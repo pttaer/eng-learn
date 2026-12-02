@@ -475,7 +475,7 @@ export class HeaderHUD {
         </div>
         <div class="level-picker-grid" style="width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px;">
           ${CEFR_ORDER.map(l => `
-            <button class="hud-btn level-option ${l === current ? 'active' : ''}" data-level="${l}" aria-pressed="${l === current}" style="width: 100%; box-sizing: border-box; justify-content: flex-start; padding: 10px 12px; font-weight: 600; min-height: 48px; ${l === current ? 'background: var(--accent-gold) !important; color: #080a0f !important; font-weight: 700;' : ''}">
+            <button class="hud-btn level-option ${l === current ? 'active' : ''}" data-level="${l}" aria-pressed="${l === current}" style="width: 100%; box-sizing: border-box; justify-content: flex-start; padding: 10px 12px; font-weight: 600; min-height: 48px; ${l === current ? 'background: var(--btn-active-bg) !important; color: var(--btn-active-fg) !important; border-color: var(--btn-active-border) !important; font-weight: 700;' : ''}">
               <span style="font-family: var(--font-mono); font-weight: 800; font-size: 13px; margin-right: 6px;">${l}</span>
               <span style="font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${t('cefr.desc.' + l, undefined, CEFR_LABELS[l])}</span>
             </button>
