@@ -49,6 +49,9 @@ public class SingularityWidgetProvider extends AppWidgetProvider {
     public static final String PREF_QUESTS_TOTAL = "quests_total_count";
     public static final String PREF_QUESTS_JSON = "daily_quests_json";
     public static final String PREF_CUSTOM_WORDS_JSON = "custom_words_json";
+    public static final String PREF_CEFR_LEVEL = "cefr_level";
+    public static final String PREF_GUIDE_TIER = "guide_tier";
+    public static final String PREF_REVIEWS_COUNT = "reviews_count";
 
     public static class WordCardData {
         public final String word;
@@ -121,6 +124,9 @@ public class SingularityWidgetProvider extends AppWidgetProvider {
     public static final String ACTION_OPEN_HABITS = "app.englishsingularity.ACTION_OPEN_HABITS";
     public static final String ACTION_OPEN_QUIZ = "app.englishsingularity.ACTION_OPEN_QUIZ";
     public static final String ACTION_OPEN_TREE = "app.englishsingularity.ACTION_OPEN_TREE";
+    public static final String ACTION_OPEN_SKILLS = "app.englishsingularity.ACTION_OPEN_SKILLS";
+    public static final String ACTION_OPEN_WORDS = "app.englishsingularity.ACTION_OPEN_WORDS";
+    public static final String ACTION_OPEN_ME = "app.englishsingularity.ACTION_OPEN_ME";
 
     private static PendingIntent createActivityPendingIntent(Context context, String action, int requestCode) {
         Intent intent = new Intent(context, MainActivity.class);
@@ -444,6 +450,15 @@ public class SingularityWidgetProvider extends AppWidgetProvider {
             String word, String phonetic, String meaning, String example, String tags, boolean isCompact) {
         RemoteViews views = new RemoteViews(context.getPackageName(), layoutId);
         SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        String appLocale = prefs.getString("app_locale", "en");
+        boolean isVietnamese = "vi".equalsIgnoreCase(appLocale) ||
+            (progress != null && (progress.contains("Cấp") || progress.contains("Nhiệm vụ") || progress.contains("chuỗi") || progress.contains("thẻ")));
+        String cefrLevel = prefs.getString(PREF_CEFR_LEVEL, "C2");
+        if (cefrLevel == null || cefrLevel.trim().isEmpty()) cefrLevel = "C2";
+        cefrLevel = cefrLevel.trim().toUpperCase(Locale.US);
+        int guideTier = prefs.getInt(PREF_GUIDE_TIER, 3);
+        int reviewsCount = prefs.getInt(PREF_REVIEWS_COUNT, 1);
+        boolean isFirstRunStarter = (guideTier <= 1 && reviewsCount == 0);
 
         // Streak pill (compact: "🔥 12d", standard: "🔥 12-Day Streak") - one tap jumps to Habits / Daily Quests
         String streakText;
@@ -475,8 +490,8 @@ public class SingularityWidgetProvider extends AppWidgetProvider {
             switch (activeTab) {
                 case 1: activeRootAction = ACTION_OPEN_QUIZ; break;
                 case 2: activeRootAction = ACTION_OPEN_HABITS; break;
-                case 3: activeRootAction = ACTION_OPEN_IELTS; break;
-                default: activeRootAction = ACTION_OPEN_VOCAB; break;
+                case 3: activeRootAction = ACTION_OPEN_SKILLS; break;
+                default: activeRootAction = isFirstRunStarter ? ACTION_OPEN_TREE : ACTION_OPEN_VOCAB; break;
             }
             views.setOnClickPendingIntent(R.id.widget_root, createActivityPendingIntent(context, activeRootAction, 200));
 
@@ -537,13 +552,16 @@ public class SingularityWidgetProvider extends AppWidgetProvider {
             views.setOnClickPendingIntent(R.id.widget_meaning, createActivityPendingIntent(context, ACTION_OPEN_VOCAB, 213));
             views.setOnClickPendingIntent(R.id.widget_example, createActivityPendingIntent(context, ACTION_OPEN_VOCAB, 214));
 
-            String cefrTag = "C2 ACADEMIC";
+            String cefrBadgeSuffix = isFirstRunStarter
+                ? (isVietnamese ? " KHỞI ĐẦU" : " STARTER")
+                : (isVietnamese ? " HỌC THUẬT" : " ACADEMIC");
+            String cefrTag = cefrLevel + cefrBadgeSuffix;
             if (tags != null && tags.contains("CEFR:")) {
                 try {
                     int idx = tags.indexOf("CEFR:");
                     String part = tags.substring(idx + 5).trim();
                     String level = part.split("[^A-Za-z0-9]")[0];
-                    if (!level.isEmpty()) cefrTag = level.toUpperCase() + " ACADEMIC";
+                    if (!level.isEmpty()) cefrTag = level.toUpperCase(Locale.US) + cefrBadgeSuffix;
                 } catch (Exception ignored) {}
             }
 
@@ -590,10 +608,6 @@ public class SingularityWidgetProvider extends AppWidgetProvider {
             audioSentenceIntent.putExtra("sentence_to_speak", example);
             views.setOnClickPendingIntent(R.id.widget_btn_audio_sentence, PendingIntent.getBroadcast(
                 context, 501, audioSentenceIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-
-            String appLocale = prefs.getString("app_locale", "en");
-            boolean isVietnamese = "vi".equalsIgnoreCase(appLocale) ||
-                (progress != null && (progress.contains("Cấp") || progress.contains("Nhiệm vụ") || progress.contains("chuỗi") || progress.contains("thẻ")));
 
             // Collocations & Synonyms Tag Block
             boolean hasTags = tags != null && !tags.trim().isEmpty();
@@ -721,6 +735,7 @@ public class SingularityWidgetProvider extends AppWidgetProvider {
             }
 
             views.setTextViewText(R.id.widget_quiz_question, quizWord + "  " + quizPhonetic);
+            views.setTextViewText(R.id.widget_quiz_badge_cefr, cefrLevel + " QUIZ");
             String scoreText = isVietnamese
                 ? ("🧠 " + quizScore + " Đúng (+" + (quizScore * 10) + " XP)")
                 : ("🧠 " + quizScore + " Correct (+" + (quizScore * 10) + " XP)");
@@ -891,9 +906,25 @@ public class SingularityWidgetProvider extends AppWidgetProvider {
             views.setOnClickPendingIntent(R.id.widget_tile_listening, createActivityPendingIntent(context, ACTION_OPEN_LISTENING, 412));
             views.setOnClickPendingIntent(R.id.widget_tile_speaking, createActivityPendingIntent(context, ACTION_OPEN_SPEAKING, 413));
 
-            // Universal bottom deep links
+            // Universal bottom deep links synchronized with 4-Tab iOS Hubs & GMTK starter flow
+            String ctaAction = ACTION_OPEN_VOCAB;
+            String ctaLabel = isVietnamese ? "Học tiếp" : "Study";
+            if (activeTab == 1) {
+                ctaAction = ACTION_OPEN_QUIZ;
+                ctaLabel = isVietnamese ? "Tốc biến" : "Blitz";
+            } else if (activeTab == 2) {
+                ctaAction = guideTier < 3 ? ACTION_OPEN_ME : ACTION_OPEN_HABITS;
+                ctaLabel = guideTier < 3 ? (isVietnamese ? "Hồ sơ" : "Me") : (isVietnamese ? "Nhiệm vụ" : "Quests");
+            } else if (activeTab == 3) {
+                ctaAction = ACTION_OPEN_SKILLS;
+                ctaLabel = isVietnamese ? "Kỹ năng" : "Skills";
+            } else if (isFirstRunStarter) {
+                ctaAction = ACTION_OPEN_TREE;
+                ctaLabel = isVietnamese ? "Bắt đầu" : "Starter";
+            }
+            views.setTextViewText(R.id.widget_btn_vocab, ctaLabel);
             views.setOnClickPendingIntent(R.id.widget_kicker, createActivityPendingIntent(context, ACTION_OPEN_TREE, 250));
-            views.setOnClickPendingIntent(R.id.widget_btn_vocab, createActivityPendingIntent(context, ACTION_OPEN_VOCAB, 300));
+            views.setOnClickPendingIntent(R.id.widget_btn_vocab, createActivityPendingIntent(context, ctaAction, 300));
             views.setOnClickPendingIntent(R.id.widget_btn_ielts, createActivityPendingIntent(context, ACTION_OPEN_IELTS, 400));
 
         } else {
@@ -904,9 +935,10 @@ public class SingularityWidgetProvider extends AppWidgetProvider {
             views.setTextViewText(R.id.widget_phonetic, phonetic);
             views.setTextViewText(R.id.widget_meaning, meaning);
 
-            // Direct one-tap deep links to Vocabulary Dossier
-            views.setOnClickPendingIntent(R.id.widget_root, createActivityPendingIntent(context, ACTION_OPEN_VOCAB, 200));
-            views.setOnClickPendingIntent(R.id.widget_card_content, createActivityPendingIntent(context, ACTION_OPEN_VOCAB, 203));
+            String compactAction = isFirstRunStarter ? ACTION_OPEN_TREE : ACTION_OPEN_VOCAB;
+            // Direct one-tap deep links to Vocabulary Dossier (or Starter Today view for brand-new learners)
+            views.setOnClickPendingIntent(R.id.widget_root, createActivityPendingIntent(context, compactAction, 200));
+            views.setOnClickPendingIntent(R.id.widget_card_content, createActivityPendingIntent(context, compactAction, 203));
             views.setOnClickPendingIntent(R.id.widget_word, createActivityPendingIntent(context, ACTION_OPEN_VOCAB, 204));
             views.setOnClickPendingIntent(R.id.widget_phonetic, createActivityPendingIntent(context, ACTION_OPEN_VOCAB, 205));
             views.setOnClickPendingIntent(R.id.widget_meaning, createActivityPendingIntent(context, ACTION_OPEN_VOCAB, 206));
@@ -923,7 +955,7 @@ public class SingularityWidgetProvider extends AppWidgetProvider {
                 String tip = prefs.getString("notification_tip", "");
                 String displayProgress = (hook != null && !hook.trim().isEmpty()) ? hook : ((tip != null && !tip.trim().isEmpty()) ? tip : progress);
                 views.setTextViewText(R.id.widget_progress, displayProgress);
-                views.setOnClickPendingIntent(R.id.widget_progress, createActivityPendingIntent(context, ACTION_OPEN_HABITS, 202));
+                views.setOnClickPendingIntent(R.id.widget_progress, createActivityPendingIntent(context, isFirstRunStarter ? ACTION_OPEN_TREE : ACTION_OPEN_HABITS, 202));
 
                 boolean hasExample = example != null && !example.trim().isEmpty();
                 views.setViewVisibility(R.id.widget_example, hasExample ? View.VISIBLE : View.GONE);
@@ -932,7 +964,8 @@ public class SingularityWidgetProvider extends AppWidgetProvider {
                     views.setOnClickPendingIntent(R.id.widget_example, createActivityPendingIntent(context, ACTION_OPEN_VOCAB, 207));
                 }
 
-                views.setOnClickPendingIntent(R.id.widget_btn_vocab, createActivityPendingIntent(context, ACTION_OPEN_VOCAB, 300));
+                views.setTextViewText(R.id.widget_btn_vocab, isFirstRunStarter ? (isVietnamese ? "Bắt đầu" : "Starter") : (isVietnamese ? "Học tiếp" : "Study"));
+                views.setOnClickPendingIntent(R.id.widget_btn_vocab, createActivityPendingIntent(context, compactAction, 300));
                 views.setOnClickPendingIntent(R.id.widget_btn_ielts, createActivityPendingIntent(context, ACTION_OPEN_IELTS, 400));
             }
         }

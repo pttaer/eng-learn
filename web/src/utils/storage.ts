@@ -349,6 +349,9 @@ export class StorageManager {
     const state = this.loadState();
     state.learnerLevel = level;
     this.saveState(state);
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('eng:level-changed', { detail: { level } }));
+    }
   }
 
   public static saveState(state: AppStorageState): void {

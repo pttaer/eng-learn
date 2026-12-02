@@ -9,6 +9,7 @@ import { StorageManager } from '../utils/storage';
 import { SRSEngine } from './srs-engine';
 import { I18n, LOCALE_EVENT } from './i18n';
 import { NotificationCatalog } from './notification-catalog';
+import { getDiscoveryTier } from './progressive-guide';
 import collocationsData from '../assets/data/collocations.json';
 import lexiconData from '../assets/data/lexicon-dictionary.json';
 
@@ -50,6 +51,9 @@ export interface WidgetPayload {
   notification_tip?: string;
   locale?: string;
   level?: number;
+  cefr_level?: string;
+  guide_tier?: 1 | 2 | 3;
+  reviews_count?: number;
   completed_quests?: number;
   quests_total?: number;
   quests?: {
@@ -139,7 +143,90 @@ const FALLBACK_WORDS: WidgetCustomWord[] = [
     definition: 'Dealing with things sensibly and realistically based on practical results.',
     vietnamese: 'thực tế, thực dụng, trọng tính khả thi',
     example: '“They adopted a pragmatic approach to resolve the complex dilemma.”',
-    tags: 'Collocations: pragmatic approach, pragmatic solution  •  Synonyms: practical, sensible'
+    tags: 'CEFR: C1  •  Collocations: pragmatic approach, pragmatic solution'
+  }
+];
+
+const STARTER_WORDS: WidgetCustomWord[] = [
+  {
+    word: 'Adapt',
+    phonetic: '/əˈdæpt/ • v',
+    definition: 'To change your behavior or ideas to fit a new situation.',
+    vietnamese: 'thích nghi, điều chỉnh cho phù hợp',
+    example: '“Students adapt quickly when practice stays short and clear.”',
+    tags: 'CEFR: B1  •  Collocations: adapt to, adapt quickly'
+  },
+  {
+    word: 'Focus',
+    phonetic: '/ˈfəʊ.kəs/ • v/n',
+    definition: 'To give full attention to one specific task or idea.',
+    vietnamese: 'tập trung, trọng tâm',
+    example: '“Five minutes of focus builds stronger memory than one tired hour.”',
+    tags: 'CEFR: A2  •  Collocations: stay focused, main focus'
+  },
+  {
+    word: 'Improve',
+    phonetic: '/ɪmˈpruːv/ • v',
+    definition: 'To become better or make something better step by step.',
+    vietnamese: 'cải thiện, tiến bộ hơn',
+    example: '“Reading aloud each morning will steadily improve your fluency.”',
+    tags: 'CEFR: A2  •  Collocations: improve skills, steadily improve'
+  },
+  {
+    word: 'Reliable',
+    phonetic: '/rɪˈlaɪ.ə.bəl/ • adj',
+    definition: 'Able to be trusted to work well or do what is promised.',
+    vietnamese: 'đáng tin cậy, ổn định',
+    example: '“A daily 5-card habit is the most reliable way to build vocabulary.”',
+    tags: 'CEFR: B1  •  Collocations: reliable method, reliable source'
+  },
+  {
+    word: 'Explore',
+    phonetic: '/ɪkˈsplɔːr/ • v',
+    definition: 'To examine or try out a new subject, place, or skill.',
+    vietnamese: 'khám phá, tìm hiểu',
+    example: '“You can explore extra labs whenever you feel ready.”',
+    tags: 'CEFR: A2  •  Collocations: explore ideas, explore further'
+  },
+  {
+    word: 'Balance',
+    phonetic: '/ˈbæl.əns/ • n/v',
+    definition: 'A steady state where different parts exist in healthy amounts.',
+    vietnamese: 'sự cân bằng, giữ cân đối',
+    example: '“Good communication keeps a clear balance between speed and accuracy.”',
+    tags: 'CEFR: B1  •  Collocations: strike a balance, healthy balance'
+  },
+  {
+    word: 'Clarify',
+    phonetic: '/ˈklær.ɪ.faɪ/ • v',
+    definition: 'To make an idea or statement easier to understand.',
+    vietnamese: 'làm rõ, giải thích rõ ràng',
+    example: '“One concrete example can clarify a difficult grammar rule.”',
+    tags: 'CEFR: B1  •  Collocations: clarify a point, help clarify'
+  },
+  {
+    word: 'Curious',
+    phonetic: '/ˈkjʊə.ri.əs/ • adj',
+    definition: 'Eager to learn, ask questions, or understand new things.',
+    vietnamese: 'tò mò, ham học hỏi',
+    example: '“Curious learners notice useful phrases in everyday conversations.”',
+    tags: 'CEFR: A2  •  Collocations: stay curious, curious mind'
+  },
+  {
+    word: 'Support',
+    phonetic: '/səˈpɔːt/ • v/n',
+    definition: 'To help, encourage, or give evidence for something.',
+    vietnamese: 'hỗ trợ, ủng hộ, dẫn chứng',
+    example: '“Short hints support recall without giving away the answer too soon.”',
+    tags: 'CEFR: A2  •  Collocations: support an argument, daily support'
+  },
+  {
+    word: 'Effective',
+    phonetic: '/ɪˈfek.tɪv/ • adj',
+    definition: 'Producing the result you want clearly and successfully.',
+    vietnamese: 'hiệu quả, có tác dụng tốt',
+    example: '“Active recall is far more effective than passively rereading notes.”',
+    tags: 'CEFR: B1  •  Collocations: effective habit, cost-effective'
   }
 ];
 
@@ -185,6 +272,19 @@ export class WidgetBridge {
     if (typeof window !== 'undefined') {
       window.addEventListener('eng:progress-update', () => {
         this.sync();
+      });
+
+      window.addEventListener('eng:guide-changed', () => {
+        this.sync(this.lastWord);
+      });
+
+      window.addEventListener('eng:level-changed', () => {
+        this.sync();
+      });
+
+      window.addEventListener('es:resume', () => {
+        this.claimWidgetQuizXp();
+        this.sync(this.lastWord);
       });
 
       // Real-time widget update on language change
@@ -235,7 +335,7 @@ export class WidgetBridge {
    * Builds an active queue of up to 15 personalized words for the widget
    * based on the learner's overdue SRS cards and current progress.
    */
-  public getPersonalizedWordsQueue(isVi: boolean): WidgetCustomWord[] {
+  public getPersonalizedWordsQueue(isVi: boolean, useStarterPool: boolean = false): WidgetCustomWord[] {
     const queue: WidgetCustomWord[] = [];
     const seenWords = new Set<string>();
     const seenMeanings = new Set<string>();
@@ -307,8 +407,9 @@ export class WidgetBridge {
       console.warn('[WidgetBridge] Failed to load personalized SRS cards:', e);
     }
 
-    // Complement with high-utility curated fallback words to guarantee at least 10 words
-    for (const fb of FALLBACK_WORDS) {
+    // Complement with CEFR-matched curated fallback words to guarantee at least 10 words
+    const fallbackPool = useStarterPool ? [...STARTER_WORDS, ...FALLBACK_WORDS] : FALLBACK_WORDS;
+    for (const fb of fallbackPool) {
       if (queue.length >= 15) break;
       const baseDef = (fb.definition || fb.meaning || '').trim();
       const meaningKey = baseDef.toLowerCase();
@@ -409,7 +510,13 @@ export class WidgetBridge {
 
       const curiosityTip = NotificationCatalog.getWidgetCuriosityTip(isVi ? 'vi' : 'en');
 
-      const personalizedQueue = this.getPersonalizedWordsQueue(isVi);
+      const appState = StorageManager.loadState();
+      const cefrLevel = appState.learnerLevel || 'A1';
+      const reviewsCount = appState.totalCardsReviewed || 0;
+      const guideTier = getDiscoveryTier();
+      const useStarterPool = guideTier === 1 && (cefrLevel === 'A1' || cefrLevel === 'A2' || cefrLevel === 'B1');
+
+      const personalizedQueue = this.getPersonalizedWordsQueue(isVi, useStarterPool);
       if (customWord && customWord.word) {
         personalizedQueue.unshift(customWord);
       }
@@ -421,13 +528,17 @@ export class WidgetBridge {
         notification_hook: hook,
         locale: isVi ? 'vi' : 'en',
         level,
+        cefr_level: cefrLevel,
+        guide_tier: guideTier,
+        reviews_count: reviewsCount,
         completed_quests: completedQuests,
         quests_total: questItems.length > 0 ? questItems.length : 3,
         quests: questItems,
         words: personalizedQueue
       };
 
-      const wordToSync = customWord || this.lastWord || personalizedQueue[0] || FALLBACK_WORDS[0];
+      const defaultFallback = useStarterPool ? STARTER_WORDS[0] : FALLBACK_WORDS[0];
+      const wordToSync = customWord || this.lastWord || personalizedQueue[0] || defaultFallback;
       if (wordToSync && wordToSync.word) {
         payload.word = wordToSync.word;
         payload.phonetic = wordToSync.phonetic || '';

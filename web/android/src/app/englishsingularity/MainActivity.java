@@ -74,6 +74,15 @@ public class MainActivity extends Activity {
                 if (obj.has("level")) {
                     editor.putInt(SingularityWidgetProvider.PREF_LEVEL, obj.optInt("level", 1));
                 }
+                if (obj.has("cefr_level")) {
+                    editor.putString(SingularityWidgetProvider.PREF_CEFR_LEVEL, obj.optString("cefr_level", "A1"));
+                }
+                if (obj.has("guide_tier")) {
+                    editor.putInt(SingularityWidgetProvider.PREF_GUIDE_TIER, obj.optInt("guide_tier", 1));
+                }
+                if (obj.has("reviews_count")) {
+                    editor.putInt(SingularityWidgetProvider.PREF_REVIEWS_COUNT, obj.optInt("reviews_count", 0));
+                }
                 if (obj.has("completed_quests")) {
                     editor.putInt(SingularityWidgetProvider.PREF_COMPLETED_QUESTS, obj.optInt("completed_quests", 0));
                 }
@@ -474,6 +483,12 @@ public class MainActivity extends Activity {
                 return "file:///android_asset/index.html#speaking";
             } else if (SingularityWidgetProvider.ACTION_OPEN_TREE.equals(action)) {
                 return "file:///android_asset/index.html#tree";
+            } else if (SingularityWidgetProvider.ACTION_OPEN_SKILLS.equals(action)) {
+                return "file:///android_asset/index.html#skills";
+            } else if (SingularityWidgetProvider.ACTION_OPEN_WORDS.equals(action)) {
+                return "file:///android_asset/index.html#words";
+            } else if (SingularityWidgetProvider.ACTION_OPEN_ME.equals(action)) {
+                return "file:///android_asset/index.html#me";
             }
         }
         return "file:///android_asset/" + defaultPage;
@@ -536,6 +551,12 @@ public class MainActivity extends Activity {
                 navigateToTarget("index.html", "#speaking");
             } else if (SingularityWidgetProvider.ACTION_OPEN_TREE.equals(action)) {
                 navigateToTarget("index.html", "#tree");
+            } else if (SingularityWidgetProvider.ACTION_OPEN_SKILLS.equals(action)) {
+                navigateToTarget("index.html", "#skills");
+            } else if (SingularityWidgetProvider.ACTION_OPEN_WORDS.equals(action)) {
+                navigateToTarget("index.html", "#words");
+            } else if (SingularityWidgetProvider.ACTION_OPEN_ME.equals(action)) {
+                navigateToTarget("index.html", "#me");
             }
         }
     }
