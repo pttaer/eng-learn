@@ -156,9 +156,9 @@ html[data-theme="dark"] {
   --space-64: 64px;
   --space-96: 96px;
 
-  /* Typography Stack */
-  --font-mono: 'JetBrains Mono', 'SF Mono', 'Courier New', monospace;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  /* Typography Stack (iOS resolves -apple-system/SF Pro + ui-monospace/SF Mono natively; Android/Windows fall back to offline Inter + JetBrains Mono) */
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', 'Courier New', monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
   /* Legacy size scale: aliased to the spec tokens above so nothing bypasses them */
   --text-2xs: var(--font-kicker);
@@ -464,6 +464,20 @@ html[data-theme="light"] {
 
 ::-webkit-scrollbar-corner {
   background: transparent;
+}
+
+/* Explicit Font Presets (User-selectable for Android/Web; Auto defaults to native SF Pro on iOS) */
+html[data-font="inter"] {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Courier New', monospace;
+}
+
+html[data-font="jakarta"] {
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+html[data-font="vietnam"] {
+  --font-sans: 'Be Vietnam Pro', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
 /* Canonical Desktop Inset Tier (Single 768px Breakpoint Invariant) */

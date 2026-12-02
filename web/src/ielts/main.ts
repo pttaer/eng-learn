@@ -15,6 +15,7 @@ import * as ieltsTts from './tts';
 import { icon, IconName } from '../utils/icons';
 import { I18n, t } from '../core/i18n';
 import { AccentThemeManager } from '../core/accent-theme';
+import { FontManager } from '../core/font-preset';
 import { FloatingNote } from '../modules/floating-note';
 import { NotificationEngine } from '../core/notification-engine';
 import { isIeltsTestInProgress, showIeltsConfirmDialog } from './confirm-dialog';
@@ -24,8 +25,9 @@ import { StorageManager } from '../utils/storage';
 import { IeltsNav } from './nav/ielts-nav';
 import './nav/ielts-nav.css';
 
-// Initialize customized primary accent theme & audio synthesizer
+// Initialize customized primary accent theme, font preset & audio synthesizer
 AccentThemeManager.init();
+FontManager.init();
 AudioSynthesizer.init();
 FloatingNote.init();
 

@@ -55,6 +55,7 @@ import { ConstellationEngine } from './modules/constellation-engine';
 import { ScrollAffordance } from './core/scroll-affordance';
 import { syncAndroidWidget, WidgetBridge } from './core/widget-bridge';
 import { I18n, t, LOCALE_EVENT } from './core/i18n';
+import { FontManager } from './core/font-preset';
 import collocationsData from './assets/data/collocations.json';
 import { AdversaryRegistry } from './core/adversary/adversary-registry';
 import { AmbushController } from './core/adversary/ambush-controller';
@@ -130,9 +131,11 @@ class App {
   constructor() {
     this.workspaceMount = document.getElementById('workspace-mount')!;
 
-    // 0. Initialize theme
+    // 0. Initialize theme & font preset
     const savedTheme = localStorage.getItem('eng_theme') || 'dark';
     document.documentElement.setAttribute('data-theme', savedTheme);
+    FontManager.init();
+    (window as any).FontManager = FontManager;
     if (localStorage.getItem('eng_motion') === 'reduce') document.documentElement.dataset.motion = 'reduce';
 
     // 1. Initialize Subsystems

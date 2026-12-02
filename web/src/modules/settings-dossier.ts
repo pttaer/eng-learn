@@ -26,6 +26,7 @@ import { icon } from '../utils/icons';
 import { Cefr, CEFR_ORDER, CEFR_LABELS } from '../core/cefr';
 import { I18n, t } from '../core/i18n';
 import { AccentThemeManager, ACCENT_THEMES, AccentThemeId } from '../core/accent-theme';
+import { FontManager, FONT_PRESETS, FontPresetId } from '../core/font-preset';
 import { FloatingNote } from './floating-note';
 import { NotificationEngine } from '../core/notification-engine';
 import { illustration } from '../utils/illustrations';
@@ -144,6 +145,7 @@ export class SettingsDossier {
     const dailyTimeBudget = StorageManager.getDailyTimeBudget();
     const weaknessFirst = StorageManager.isWeaknessFirstEnabled();
     const currentAccent = AccentThemeManager.getTheme();
+    const currentFont = FontManager.getPreset();
     const ieltsAccent = localStorage.getItem('eng_ielts_accent') || 'uk-rp';
 
     const telemetry = this.calculateStorageUsage();
@@ -374,6 +376,29 @@ export class SettingsDossier {
                     <button type="button" class="hud-btn btn-accent-swatch ${isCurrent ? 'active' : ''}" data-accent="${themeKey}" aria-pressed="${isCurrent}" style="min-height: var(--touch-target-min, 44px); padding: 8px 10px; justify-content: flex-start; gap: 8px; font-weight: 600; font-size: 13px;">
                       <span style="display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: ${item.swatch}; box-shadow: 0 0 8px ${item.swatch}; flex-shrink: 0;"></span>
                       <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${item.label.split(' ')[0]}</span>
+                    </button>
+                  `;
+      }).join('')}
+              </div>
+            </div>
+
+            <!-- Font Preset Selector (Android customization; Auto resolves SF Pro on iOS) -->
+            <div style="display: flex; flex-direction: column; gap: 8px; grid-column: 1 / -1; margin-top: 6px;">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px;">
+                <span style="font-size: var(--font-kicker); color: var(--ink-muted); font-weight: 600; text-transform: uppercase;">
+                  ${t('settings.font_preset_label', undefined, 'Interface Typography (Font):')}
+                </span>
+                <span style="font-size: 11px; color: var(--ink-muted);">
+                  ${t('settings.font_preset_hint', undefined, 'Auto uses native SF Pro on iOS')}
+                </span>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px;">
+                ${FONT_PRESETS.map(preset => {
+        const isCurrent = currentFont === preset.id;
+        return `
+                    <button type="button" class="hud-btn btn-font-preset ${isCurrent ? 'active' : ''}" data-font-preset="${preset.id}" aria-pressed="${isCurrent}" style="min-height: 60px; padding: 10px 10px; flex-direction: column; gap: 3px; text-align: center; font-family: ${preset.sampleFontFamily};">
+                      <span style="font-size: 13.5px; font-weight: 700; line-height: 1.25;">${t(preset.nameKey, undefined, preset.defaultName)}</span>
+                      <span style="font-size: 11px; font-weight: 500; opacity: 0.78; line-height: 1.3;">${t(preset.descKey, undefined, preset.defaultDesc)}</span>
                     </button>
                   `;
       }).join('')}
@@ -721,6 +746,16 @@ export class SettingsDossier {
       AudioSynthesizer.play('click');
       HapticEngine.trigger('selection');
       AccentThemeManager.setTheme(swatchBtn.dataset.accent as AccentThemeId);
+      this.draw();
+      return;
+    }
+
+    // Font Preset Switcher
+    const fontBtn = target.closest('.btn-font-preset') as HTMLElement | null;
+    if (fontBtn && fontBtn.dataset.fontPreset) {
+      AudioSynthesizer.play('click');
+      HapticEngine.trigger('selection');
+      FontManager.setPreset(fontBtn.dataset.fontPreset as FontPresetId);
       this.draw();
       return;
     }
