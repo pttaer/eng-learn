@@ -154,13 +154,14 @@
   }
 
   .card-header-bar {
-    flex-wrap: wrap;
-    gap: 6px;
+    flex-wrap: nowrap;
+    gap: 8px;
   }
 
   .card-meta-left {
-    flex-wrap: wrap;
-    gap: 4px 8px;
+    flex-wrap: nowrap;
+    min-width: 0;
+    gap: 6px;
   }
 }
 

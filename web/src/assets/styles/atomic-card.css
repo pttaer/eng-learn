@@ -433,16 +433,17 @@
     gap: 6px;
     min-width: 0;
     flex: 1 1 auto;
-  }
-
-  .card-meta-left {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    overflow: hidden;
   }
 
   .card-meta-left .telemetry-badge {
     font-size: 11px;
     white-space: nowrap;
-    flex-shrink: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    flex: 0 1 auto;
   }
 
   .card-badge-status,
@@ -473,12 +474,17 @@
   .btn-audio-speak {
     min-width: var(--touch-target-min);
     min-height: var(--touch-target-min);
-    padding: 2px 8px;
+    padding: 0 10px;
     font-size: var(--font-kicker);
     border-radius: var(--radius-btn, 10px);
     white-space: nowrap;
     gap: 4px;
     flex-shrink: 0;
+  }
+
+  .card-audio-btn .audio-label,
+  .btn-audio-speak .audio-label {
+    display: none;
   }
 
   .card-bottom-dock,

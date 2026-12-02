@@ -140,7 +140,7 @@ export class AtomicCard {
       </div>
       <div class="card-meta-right header-right">
         <span class="card-index-counter">${config.indexStr}</span>
-        ${config.audioText ? `<button type="button" class="card-audio-btn btn-audio-speak" aria-label="${t('card.audio_aria', undefined, 'Listen to pronunciation of prompt')}" title="${t('card.audio_title', undefined, 'Listen (P)')}">${icon('volume')} ${t('card.audio', undefined, 'AUDIO')}</button>` : ''}
+        ${config.audioText ? `<button type="button" class="card-audio-btn btn-audio-speak" aria-label="${t('card.audio_aria', undefined, 'Listen to pronunciation of prompt')}" title="${t('card.audio_title', undefined, 'Listen (P)')}">${icon('volume')} <span class="audio-label">${t('card.audio', undefined, 'AUDIO')}</span></button>` : ''}
       </div>
     `;
 
@@ -227,7 +227,7 @@ export class AtomicCard {
       </div>
       <div class="card-meta-right header-right">
         <span class="card-index-counter">${config.indexStr}</span>
-        ${config.audioText ? `<button type="button" class="card-audio-btn btn-audio-speak" aria-label="${t('card.audio_aria', undefined, 'Listen to pronunciation of prompt')}" title="${t('card.audio_title', undefined, 'Listen (P)')}">${icon('volume')} ${t('card.audio', undefined, 'AUDIO')}</button>` : ''}
+        ${config.audioText ? `<button type="button" class="card-audio-btn btn-audio-speak" aria-label="${t('card.audio_aria', undefined, 'Listen to pronunciation of prompt')}" title="${t('card.audio_title', undefined, 'Listen (P)')}">${icon('volume')} <span class="audio-label">${t('card.audio', undefined, 'AUDIO')}</span></button>` : ''}
       </div>
     `;
 

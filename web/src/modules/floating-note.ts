@@ -352,9 +352,6 @@ export class FloatingNote {
           <span id="fn-char-count">0 chars</span>
         </div>
         <div class="floating-note-telemetry-right">
-          <button type="button" class="floating-note-turn-off-link" id="fn-footer-turn-off" title="${t('note.turn_off_title', undefined, 'Turn off floating note (re-enable in Settings)')}">
-            ${icon('power', 11)} <span>${t('note.turn_off', undefined, 'Tắt ghi chú')}</span>
-          </button>
           <span id="fn-save-status"><span class="save-status-dot"></span>${t('note.saved', undefined, 'Saved')}</span>
         </div>
       </footer>
@@ -430,7 +427,6 @@ export class FloatingNote {
       );
     };
     this.windowEl.querySelector('#fn-btn-turn-off')?.addEventListener('click', handleTurnOff);
-    this.windowEl.querySelector('#fn-footer-turn-off')?.addEventListener('click', handleTurnOff);
 
     // 4. Categories filter click
     this.categoriesEl.addEventListener('click', (e) => {
@@ -752,7 +748,9 @@ export class FloatingNote {
     setTimeout(() => {
       this.textareaEl.setSelectionRange(0, 0);
       this.textareaEl.scrollTop = 0;
-      this.textareaEl.focus();
+      if (window.innerWidth > 768) {
+        this.textareaEl.focus();
+      }
     }, 50);
 
     AcousticHaptics.tap();

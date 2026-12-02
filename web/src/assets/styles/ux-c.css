@@ -2328,29 +2328,11 @@ html[data-cognitive-mode="cockpit"] .gentle-only {
     box-sizing: border-box !important;
   }
 
-  /* Compact Reading Skim Timer Card */
+  /* Compact Reading Skim Timer Card — canonical layout lives in dossiers.css */
   .skim-timer-panel {
     padding: 10px 12px !important;
     gap: 8px !important;
     flex-wrap: wrap !important;
-  }
-
-  .skim-timer-actions {
-    display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important;
-    width: 100% !important;
-    gap: 8px !important;
-  }
-
-  .skim-timer-actions .hud-btn {
-    min-height: var(--touch-target-min, 44px) !important;
-    padding: 6px 10px !important;
-    border-radius: var(--radius-btn, 10px) !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    white-space: normal !important;
-    line-height: 1.2 !important;
-    text-align: center !important;
   }
 
   /* Collocations SRS / Lexicon mode switcher side-by-side with 50/50 uniform distribution */

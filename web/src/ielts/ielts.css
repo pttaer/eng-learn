@@ -569,6 +569,16 @@ sup {
   z-index: 4;
 }
 
+.ie-passage .ie-testbar,
+.ie-card .ie-testbar,
+.ie-passage > details {
+  position: static;
+  border: none !important;
+  background: var(--bg-surface-sunk);
+  box-shadow: none;
+  border-radius: var(--radius-btn, 10px);
+}
+
 .ie-clock {
   font-family: var(--font-mono);
   font-size: var(--text-lg);
@@ -4267,32 +4277,55 @@ sup {
   gap: var(--space-16);
   flex-wrap: wrap;
   padding: var(--space-12) var(--space-16);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
-  border-radius: 12px;
+  background: var(--bg-surface-sunk);
+  border: none;
+  border-radius: var(--radius-squircle-md, 16px);
 }
 
 .ie-hud-metric {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  flex-wrap: nowrap;
+}
+
+.ie-hud-metric-readout {
+  display: inline-flex;
   align-items: baseline;
   gap: var(--space-8);
-  flex-wrap: nowrap;
+  white-space: nowrap;
+  min-width: 0;
 }
 
 .ie-hud-num {
   font-family: var(--font-mono);
-  font-size: var(--text-lg);
+  font-size: var(--font-h2, 20px);
   font-weight: 800;
-  color: #a5b4fc;
+  color: var(--ink-primary);
   white-space: nowrap !important;
   display: inline-flex;
 }
 
 .ie-hud-label {
-  font-size: var(--text-xs);
-  color: var(--ink-secondary);
+  font-size: var(--font-kicker);
+  color: var(--ink-muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ie-hud-mode-chip {
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold);
+  border: none;
+  font-size: var(--font-kicker, 11px);
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill, 9999px);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .ie-hud-actions {
@@ -5815,16 +5848,18 @@ sup {
     flex-direction: column;
     align-items: stretch;
     gap: 12px;
-    padding: 12px 14px;
-    border-radius: 12px;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-hairline);
+    padding: 14px;
+    border-radius: var(--radius-squircle-md, 16px);
+    background: var(--bg-surface-sunk);
+    border: none;
   }
 
   .ie-hud-metric {
     display: flex;
-    align-items: baseline;
+    align-items: center;
+    justify-content: space-between;
     gap: 8px;
+    width: 100%;
   }
 
   .ie-hud-actions {
@@ -5847,8 +5882,8 @@ sup {
     font-size: var(--text-xs) !important;
     font-weight: 600 !important;
     border-radius: var(--radius-btn, 10px) !important;
-    background: var(--bg-surface-sunk, rgba(255, 255, 255, 0.05)) !important;
-    border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.12)) !important;
+    background: var(--bg-card) !important;
+    border: none !important;
     color: var(--ink-primary) !important;
     min-height: var(--touch-target-min, 44px) !important;
   }
