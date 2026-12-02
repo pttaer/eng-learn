@@ -6,6 +6,8 @@ import { SRSEngine } from '../core/srs-engine';
 import { StorageManager } from '../utils/storage';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import listeningData from '../assets/data/listening.json';
+import { t } from '../core/i18n';
+import { illustration } from '../utils/illustrations';
 
 export type ListeningMode = 'passive' | 'cloze';
 
@@ -37,17 +39,26 @@ const STOP_WORDS = new Set([
   'same', 'than', 'too', 'very', 'can', 'will', 'just', 'should', 'now'
 ]);
 
+export function cleanListeningWord(text: string): string {
+  return text
+    .trim()
+    .toLowerCase()
+    .replace(/[’‘]/g, "'")
+    .replace(/[“”]/g, '"')
+    .replace(/[^a-z0-9']/g, '');
+}
+
 /**
  * Extracts and tokenizes a passage into normal text and blanked cloze keywords.
  */
 export function parseClozeTokens(audioText: string, explicitGaps?: string[]): { tokens: ClozeToken[]; totalGaps: number } {
   const rawWords = audioText.split(/\s+/).filter(Boolean);
   const explicitSet = explicitGaps && explicitGaps.length > 0
-    ? new Set(explicitGaps.map(g => g.toLowerCase().trim()))
+    ? new Set(explicitGaps.map(g => cleanListeningWord(g)))
     : null;
 
   const parsed = rawWords.map((raw) => {
-    const clean = raw.toLowerCase().replace(/[^a-z0-9']/g, '');
+    const clean = cleanListeningWord(raw);
     const m = raw.match(/([^a-zA-Z0-9']+)$/);
     const trailingPunct = m ? m[1] : '';
     return { raw, clean, trailingPunct };
@@ -133,6 +144,9 @@ export class ListeningDossier {
       this.applyLevel();
       if (this.container.isConnected) this.render();
     });
+    window.addEventListener('eng:locale-changed', () => {
+      if (this.container.isConnected) this.render();
+    });
   }
 
   private applyLevel(): void {
@@ -189,7 +203,7 @@ export class ListeningDossier {
     const { tokens } = this.getClozeTokens(currentItem);
     const token = tokens.find(t => t.type === 'blank' && t.gapIndex === gapIndex);
     if (!token) return false;
-    const cleanUser = userVal.trim().toLowerCase().replace(/[^a-z0-9']/g, '');
+    const cleanUser = cleanListeningWord(userVal);
     return cleanUser === token.cleanWord;
   }
 
@@ -203,7 +217,7 @@ export class ListeningDossier {
     tokens.forEach(t => {
       if (t.type === 'blank' && t.gapIndex !== undefined) {
         const userVal = this.userGapInputs.get(t.gapIndex) || '';
-        const cleanUser = userVal.trim().toLowerCase().replace(/[^a-z0-9']/g, '');
+        const cleanUser = cleanListeningWord(userVal);
         if (cleanUser === t.cleanWord) {
           correct++;
         }
@@ -216,29 +230,44 @@ export class ListeningDossier {
 
   public render(): HTMLElement {
     this.container.innerHTML = `
-      <div class="dossier-control-bar">
-        <div class="dossier-tabs" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-          <span class="telemetry-label">[PILLAR 03 // ACTIVE TRANSCRIPTION & PHONETICS]</span>
-          <div class="listening-mode-cluster" role="tablist" aria-label="Listening Mode">
-            <button type="button" class="hud-btn mode-tab ${this.currentMode === 'passive' ? 'active' : ''}" data-mode="passive" aria-pressed="${this.currentMode === 'passive'}">
-              📖 Passive Passages
-            </button>
-            <button type="button" class="hud-btn mode-tab ${this.currentMode === 'cloze' ? 'active' : ''}" data-mode="cloze" aria-pressed="${this.currentMode === 'cloze'}">
-              ✍️ Cloze Transcription
-            </button>
+      <!-- Acoustic Studio Hero Banner -->
+      <div class="app-hero-banner listening-hero-banner" style="margin-bottom: var(--space-12, 12px);">
+        <div class="app-hero-banner-content">
+          <span class="telemetry-label" style="color: var(--accent-gold); font-size: var(--font-kicker); font-family: var(--font-mono); font-weight: 700;">
+            ${t('listening.title')} · ${t('listening.active_transcription')}
+          </span>
+          <h2 style="margin: 0; font-size: var(--font-h3, 16px); font-weight: 700; color: var(--ink-primary); line-height: 1.3;">
+            ${this.currentMode === 'cloze' ? t('listening.cloze_transcription') : t('listening.passive_passages')}
+          </h2>
+          <div style="font-size: var(--font-kicker); color: var(--ink-secondary); display: flex; gap: 8px; flex-wrap: wrap;">
+            <span>CEFR ${this.activeLevel}</span>
+            <span>•</span>
+            <span>${this.currentMode === 'cloze' ? t('listening.active_cloze') : t('listening.three_pass_protocol')}</span>
           </div>
         </div>
-        ${levelRowHtml(this.allPassages, this.activeLevel)}
-        <div class="dossier-status-pill">
-          <span class="telemetry-value">${this.currentMode === 'cloze' ? 'ACTIVE CLOZE GAP-FILL' : '3-PASS ACTIVE PROTOCOL'}</span>
+        <div class="app-hero-banner-art">
+          ${illustration('podcast-listener', { size: 'banner', ariaLabel: t('listening.title') })}
         </div>
       </div>
-      <div class="dossier-card-slot"></div>
-      <div class="dossier-nav-bar">
-        <button class="hud-btn nav-btn-prev" ${this.currentIndex === 0 ? 'disabled' : ''}>${icon('arrowLeft')} Prev Passage</button>
-        <span class="telemetry-value card-counter">Passage ${this.currentIndex + 1} / ${this.passages.length}</span>
-        <button class="hud-btn nav-btn-next" ${this.currentIndex >= this.passages.length - 1 ? 'disabled' : ''}>Next Passage ${icon('arrowRight')}</button>
+
+      <div class="dossier-control-bar">
+        <div class="listening-header-row">
+          <span class="telemetry-label">${t('listening.active_transcription')}</span>
+          <div class="dossier-status-pill">
+            <span class="telemetry-value">${this.currentMode === 'cloze' ? t('listening.active_cloze') : t('listening.three_pass_protocol')}</span>
+          </div>
+        </div>
+        <div class="listening-mode-cluster" role="tablist" aria-label="${t('listening.mode_cluster_aria', undefined, 'Listening Mode')}">
+          <button type="button" class="hud-btn mode-tab ${this.currentMode === 'passive' ? 'active' : ''}" data-mode="passive" aria-pressed="${this.currentMode === 'passive'}">
+            ${icon('headphones', 13)} <span class="tab-label">${t('listening.passive_passages')}</span>
+          </button>
+          <button type="button" class="hud-btn mode-tab ${this.currentMode === 'cloze' ? 'active' : ''}" data-mode="cloze" aria-pressed="${this.currentMode === 'cloze'}">
+            ${icon('edit', 13)} <span class="tab-label">${t('listening.cloze_transcription')}</span>
+          </button>
+        </div>
+        ${levelRowHtml(this.allPassages, this.activeLevel)}
       </div>
+      <div class="dossier-card-slot"></div>
     `;
 
     this.bindEvents();
@@ -262,22 +291,6 @@ export class ListeningDossier {
         }
       });
     });
-
-    this.container.querySelector('.nav-btn-prev')?.addEventListener('click', () => {
-      if (this.currentIndex > 0) {
-        this.currentIndex -= 1;
-        this.userGapInputs.clear();
-        this.renderCurrentCard();
-      }
-    });
-
-    this.container.querySelector('.nav-btn-next')?.addEventListener('click', () => {
-      if (this.currentIndex < this.passages.length - 1) {
-        this.currentIndex += 1;
-        this.userGapInputs.clear();
-        this.renderCurrentCard();
-      }
-    });
   }
 
   private renderCurrentCard(): void {
@@ -286,7 +299,15 @@ export class ListeningDossier {
     slot.innerHTML = '';
 
     if (this.passages.length === 0) {
-      slot.innerHTML = '<div class="empty-state-notice">No passages available for this level.</div>';
+      slot.innerHTML = `
+        <div class="empty-state-notice">
+          <div class="app-illustration-wrap" style="margin-bottom: var(--space-12, 12px);">
+            ${illustration('no-data', { size: 'empty', ariaLabel: t('reading.no_passages', undefined, 'No passages available for this level.') })}
+          </div>
+          <div class="telemetry-label">[NO CONTENT]</div>
+          <p>${t('reading.no_passages', undefined, 'No passages available for this level.')}</p>
+        </div>
+      `;
       return;
     }
 
@@ -309,6 +330,7 @@ export class ListeningDossier {
       category: this.currentMode === 'cloze' ? 'CLOZE TRANSCRIPTION' : 'PHONETICS',
       indexStr: `${String(this.currentIndex + 1).padStart(2, '0')} / ${String(this.passages.length).padStart(2, '0')}`,
       statusBadge,
+      hideFrontRating: true,
       front: {
         customContent: frontEl,
         mainText: item.title
@@ -334,28 +356,23 @@ export class ListeningDossier {
 
     this.currentCardHandle = cardHandle;
     slot.appendChild(cardHandle.element);
-
-    const counter = this.container.querySelector('.card-counter');
-    if (counter) {
-      counter.textContent = `Passage ${this.currentIndex + 1} / ${this.passages.length}`;
-    }
   }
 
   private renderPassiveFront(item: ListeningPassage): HTMLElement {
     const frontEl = document.createElement('div');
     frontEl.className = 'listening-front';
     frontEl.innerHTML = `
-      <div class="card-prompt-label">Pass 1 & 2 · Active Audio Transcription</div>
-      <div style="font-family: var(--font-sans); font-size: 15px; font-weight: 600; margin-bottom: 8px;">
-        Topic: ${item.title}
+      <div class="card-prompt-label">${t('listening.pass_transcription', undefined, 'Pass 1 & 2 · Active Transcription')}</div>
+      <div style="font-family: var(--font-sans); font-size: var(--font-body); font-weight: 600; margin-bottom: 8px;">
+        ${t('listening.topic_label', undefined, 'Topic')}: ${item.title}
       </div>
-      <div style="display: flex; gap: 8px; margin-bottom: 12px;">
-        <button type="button" class="hud-btn btn-play-audio" style="font-size: 11px; padding: 4px 10px;">▶ Play 1.0x</button>
-        <button type="button" class="hud-btn btn-play-slow" style="font-size: 11px; padding: 4px 10px;">⏵ Play 0.8x</button>
+      <div style="display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;">
+        <button type="button" class="hud-btn btn-play-audio" style="font-size: var(--font-kicker); padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center; border: none; background: var(--bg-surface-sunk);">${t('listening.play_normal', undefined, '▶ Play 1.0x')}</button>
+        <button type="button" class="hud-btn btn-play-slow" style="font-size: var(--font-kicker); padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center; border: none; background: var(--bg-surface-sunk);">${t('listening.play_slow', undefined, '⏵ Play 0.8x')}</button>
       </div>
-      <textarea class="listening-transcribe-box" placeholder="Pass 2: Transcribe word-for-word here..." rows="3" style="width: 100%; font-family: var(--font-mono); font-size: 12px; padding: 10px; border: 1px solid var(--border-subtle); background: var(--bg-surface-sunk); color: var(--ink-primary); border-radius: 6px; outline: none; resize: none; box-sizing: border-box;"></textarea>
-      <div style="font-family: var(--font-mono); font-size: 10px; color: var(--ink-muted); margin-top: 6px;">
-        Listen at least twice before pressing Space / Flip to reveal phonetic analysis.
+      <textarea class="listening-transcribe-box" aria-label="${t('listening.transcribe_aria', undefined, 'Transcribe spoken audio word-for-word')}" placeholder="${t('listening.transcribe_ph', undefined, 'Pass 2: Transcribe word-for-word here...')}" rows="3" style="width: 100%; font-family: var(--font-mono); font-size: max(16px, var(--font-body)); padding: 10px; border: none; background: var(--bg-surface-sunk); color: var(--ink-primary); border-radius: var(--radius-squircle-sm, 10px); resize: none; box-sizing: border-box;"></textarea>
+      <div style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-muted); margin-top: 6px;">
+        ${t('listening.flip_hint', undefined, 'Listen at least twice before flipping the card to reveal phonetic analysis.')}
       </div>
     `;
 
@@ -387,26 +404,26 @@ export class ListeningDossier {
     frontEl.innerHTML = `
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
         <div class="card-prompt-label">
-          CLOZE TRANSCRIPTION // CEFR ${item.cefrLevel}
+          ${t('listening.cloze_title', undefined, 'CLOZE TRANSCRIPTION')} // CEFR ${item.cefrLevel}
         </div>
-        <div class="cloze-progress-badge" style="font-family: var(--font-mono); font-size: 11px;">
-          GAPS: <span class="cloze-correct-count" style="font-weight: 700; color: ${isComplete ? 'var(--good)' : 'var(--accent-gold)'};">${score.correct}</span> / <span class="cloze-total-count">${totalGaps}</span> (${score.percentage}%)
+        <div class="cloze-progress-badge" style="font-family: var(--font-mono); font-size: var(--font-kicker);">
+          ${t('listening.gaps_label', undefined, 'GAPS:')} <span class="cloze-correct-count" style="font-weight: 700; color: ${isComplete ? 'var(--good)' : 'var(--accent-gold)'};">${score.correct}</span> / <span class="cloze-total-count">${totalGaps}</span> (${score.percentage}%)
         </div>
       </div>
 
-      <div style="font-family: var(--font-sans); font-size: 15px; font-weight: 600; margin-bottom: 12px; color: var(--ink-primary);">
-        Topic: ${item.title}
+      <div style="font-family: var(--font-sans); font-size: var(--font-body); font-weight: 600; margin-bottom: 12px; color: var(--ink-primary);">
+        ${t('listening.topic_label', undefined, 'Topic')}: ${item.title}
       </div>
 
       <!-- Audio Player Strip with Speed Controls -->
       <div class="cloze-player-strip">
         <div style="display: flex; align-items: center; gap: 6px;">
-          <button type="button" class="hud-btn btn-cloze-play" style="font-size: 11px; padding: 4px 12px; font-weight: 700; background: var(--accent-gold); color: var(--bg-canvas); border: none;">
-            ▶ Play Audio
+          <button type="button" class="hud-btn btn-cloze-play" style="font-size: var(--font-kicker); padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center; font-weight: 700; background: var(--accent-gold); color: var(--bg-canvas); border: none;">
+            ${t('listening.play_audio', undefined, '▶ Play Audio')}
           </button>
         </div>
         <div class="speed-control-group">
-          <span style="font-family: var(--font-mono); font-size: 10px; color: var(--ink-muted); margin-right: 4px;">SPEED:</span>
+          <span style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-muted); margin-right: 4px;">${t('listening.speed_label', undefined, 'SPEED:')}</span>
           <button type="button" class="hud-btn btn-speed ${Math.abs(this.playbackSpeed - 0.8) < 0.01 ? 'active-speed' : ''}" data-speed="0.8" aria-pressed="${Math.abs(this.playbackSpeed - 0.8) < 0.01}">0.8x</button>
           <button type="button" class="hud-btn btn-speed ${Math.abs(this.playbackSpeed - 1.0) < 0.01 ? 'active-speed' : ''}" data-speed="1.0" aria-pressed="${Math.abs(this.playbackSpeed - 1.0) < 0.01}">1.0x</button>
           <button type="button" class="hud-btn btn-speed ${Math.abs(this.playbackSpeed - 1.2) < 0.01 ? 'active-speed' : ''}" data-speed="1.2" aria-pressed="${Math.abs(this.playbackSpeed - 1.2) < 0.01}">1.2x</button>
@@ -419,19 +436,19 @@ export class ListeningDossier {
       </div>
 
       <!-- Hint & Reset Controls -->
-      <div style="display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted);">
+      <div style="display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-muted);">
         <div>
-          Listen closely & transcribe the missing phonetic words.
+          ${t('listening.transcribe_missing', undefined, 'Listen closely & transcribe the missing phonetic words.')}
         </div>
-        <div style="display: flex; gap: 6px;">
-          <button type="button" class="hud-btn btn-cloze-hint" style="font-size: 10px; padding: 2px 8px;">💡 Hint</button>
-          <button type="button" class="hud-btn btn-cloze-reset" style="font-size: 10px; padding: 2px 8px;">↺ Reset</button>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="hud-btn btn-cloze-hint" style="font-size: var(--font-kicker); padding: 8px 12px; min-height: 44px; border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center;">${icon('lightbulb', 11)} ${t('listening.hint_btn', undefined, 'Hint')}</button>
+          <button type="button" class="hud-btn btn-cloze-reset" style="font-size: var(--font-kicker); padding: 8px 12px; min-height: 44px; border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center;">↺ ${t('listening.reset_btn', undefined, 'Reset')}</button>
         </div>
       </div>
 
       <!-- Completion Celebration Banner -->
       <div class="cloze-completion-banner" style="display: ${isComplete ? 'block' : 'none'};">
-        ★ ALL GAPS CORRECT (100% ACCURACY)! Press Space or Flip to review IPA & connected speech.
+        ${t('listening.all_gaps_correct', undefined, '☆ ALL GAPS CORRECT (100% ACCURACY)! Press Space or Flip to review IPA & connected speech.')}
       </div>
     `;
 
@@ -447,7 +464,7 @@ export class ListeningDossier {
 
       const idx = token.gapIndex ?? 0;
       const currentVal = this.userGapInputs.get(idx) || '';
-      const cleanUser = currentVal.trim().toLowerCase().replace(/[^a-z0-9']/g, '');
+      const cleanUser = cleanListeningWord(currentVal);
 
       let statusClass = '';
       if (cleanUser.length > 0) {
@@ -489,7 +506,7 @@ export class ListeningDossier {
     inputs.forEach(input => {
       input.addEventListener('input', () => {
         const gapIdx = parseInt(input.dataset.gapIndex || '0', 10);
-        const target = (input.dataset.answer || '').toLowerCase();
+        const target = cleanListeningWord(input.dataset.answer || '');
         const userVal = input.value;
         this.userGapInputs.set(gapIdx, userVal);
 
@@ -497,7 +514,7 @@ export class ListeningDossier {
         const pitchMod = 0.94 + Math.random() * 0.12;
         AudioSynthesizer.playMechanicalClick(pitchMod);
 
-        const clean = userVal.trim().toLowerCase().replace(/[^a-z0-9']/g, '');
+        const clean = cleanListeningWord(userVal);
         const wasCorrect = input.classList.contains('is-correct');
 
         if (clean.length === 0) {
@@ -511,8 +528,8 @@ export class ListeningDossier {
             // Auto-advance focus to next incomplete gap
             for (const otherInput of Array.from(inputs)) {
               const otherIdx = parseInt(otherInput.dataset.gapIndex || '0', 10);
-              const otherClean = (this.userGapInputs.get(otherIdx) || '').trim().toLowerCase().replace(/[^a-z0-9']/g, '');
-              const otherTarget = (otherInput.dataset.answer || '').toLowerCase();
+              const otherClean = cleanListeningWord(this.userGapInputs.get(otherIdx) || '');
+              const otherTarget = cleanListeningWord(otherInput.dataset.answer || '');
               if (otherClean !== otherTarget) {
                 otherInput.focus();
                 break;
@@ -563,8 +580,8 @@ export class ListeningDossier {
       e.stopPropagation();
       for (const input of Array.from(inputs)) {
         const gapIdx = parseInt(input.dataset.gapIndex || '0', 10);
-        const target = (input.dataset.answer || '').toLowerCase();
-        const currentClean = (this.userGapInputs.get(gapIdx) || '').trim().toLowerCase().replace(/[^a-z0-9']/g, '');
+        const target = cleanListeningWord(input.dataset.answer || '');
+        const currentClean = cleanListeningWord(this.userGapInputs.get(gapIdx) || '');
         if (currentClean !== target && target.length > 0) {
           const hint = target.slice(0, Math.min(2, target.length));
           input.value = hint;
@@ -603,15 +620,15 @@ export class ListeningDossier {
       : `"${this.escapeHTML(item.audioText)}"`;
 
     backEl.innerHTML = `
-      <div class="card-prompt-label">Pass 3 · Phonetic Gap Analysis & Transcript</div>
-      <div class="card-main-text" style="font-size: 15px; font-weight: 600; line-height: 1.6; margin-bottom: 10px;">
+      <div class="card-prompt-label">${t('listening.pass3_title', undefined, 'Pass 3 · Phonetic Gap Analysis & Transcript')}</div>
+      <div class="card-main-text" style="font-size: var(--font-body); font-weight: 600; line-height: 1.6; margin-bottom: 10px;">
         ${transcriptHtml}
       </div>
-      <div class="card-ipa-text" style="font-size: 11px; margin-bottom: 8px; background: var(--bg-surface-sunk); color: var(--accent-gold); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 6px 10px; font-family: var(--font-mono);">
+      <div class="card-ipa-text" style="font-size: var(--font-kicker); margin-bottom: 8px; background: var(--bg-surface-sunk); color: var(--accent-gold); border: 1px solid var(--border-subtle); border-radius: var(--radius-squircle-sm, 10px); padding: 6px 10px; font-family: var(--font-mono);">
         IPA: ${this.escapeHTML(item.ipa)}
       </div>
-      <div style="font-family: var(--font-mono); font-size: 11px; line-height: 1.4; border-top: 1px dashed var(--border-hairline); padding-top: 6px;">
-        <strong>CONNECTED SPEECH PHENOMENA:</strong><br />
+      <div style="font-family: var(--font-mono); font-size: var(--font-kicker); line-height: 1.4; border-top: 1px solid var(--border-hairline); padding-top: 6px;">
+        <strong>${t('listening.connected_speech_label', undefined, 'CONNECTED SPEECH PHENOMENA:')}</strong><br />
         ${this.escapeHTML(item.traps)}
       </div>
     `;
@@ -654,5 +671,10 @@ export class ListeningDossier {
       return true;
     }
     return false;
+  }
+
+  public teardown(): void {
+    this.currentCardHandle = null;
+    this.userGapInputs.clear();
   }
 }

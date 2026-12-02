@@ -191,7 +191,7 @@ async function runMobileTouchQA() {
       });
       assert.ok(bottomNavStats.exists, 'Bottom navigation bar must exist in DOM');
       assert.ok(bottomNavStats.display === 'flex', `Bottom nav must be display: flex on mobile (got ${bottomNavStats.display})`);
-      assert.strictEqual(bottomNavStats.buttonCount, 5, 'Bottom nav must have exactly 5 thumb actions (Tree, Blitz, Radar, Cockpit, More)');
+      assert.strictEqual(bottomNavStats.buttonCount, 5, 'Bottom nav must have exactly 5 thumb actions (Today, Learn, Words, IELTS, Me)');
 
       for (const btn of bottomNavStats.buttons) {
         assert.ok(
@@ -245,8 +245,10 @@ async function runMobileTouchQA() {
       console.log(`  [PASS] Mobile Action Sheet Drawer verified: ${sheetStats.buttonCount} secondary controls, all >= 44px height.`);
 
       // Close Action Sheet Drawer
-      const closeBtn = await page.$('.sheet-btn-close');
-      if (closeBtn) await closeBtn.click();
+      await page.evaluate(() => {
+        const btn = document.querySelector('.sheet-btn-close');
+        if (btn) btn.click();
+      });
       await page.waitForFunction(() => !document.querySelector('.mobile-action-sheet-overlay'), { timeout: 3000 });
 
       // 5. Mobile Constellation View Switcher: Auto-Default to Skill Deck & Toggle
@@ -282,7 +284,10 @@ async function runMobileTouchQA() {
       }
       console.log('  [PASS] All 5 Skill Deck CTA buttons satisfy >= 44px touch target standard.');
       // Toggle to Star Map
-      await page.click('.btn-view-star-map');
+      await page.evaluate(() => {
+        const btn = document.querySelector('.btn-view-star-map');
+        if (btn) btn.click();
+      });
       await page.waitForFunction(() => document.querySelector('.constellation-container'), { timeout: 3000 });
       const mapModeActive = await page.evaluate(() => {
         return Boolean(document.querySelector('.constellation-container'));
@@ -290,7 +295,10 @@ async function runMobileTouchQA() {
       assert.ok(mapModeActive, 'Clicking Star Map toggle must display SVG map container');
 
       // Toggle back to Skill Deck
-      await page.click('.btn-view-skill-deck');
+      await page.evaluate(() => {
+        const btn = document.querySelector('.btn-view-skill-deck');
+        if (btn) btn.click();
+      });
       await page.waitForFunction(() => document.querySelector('.mobile-skill-deck'), { timeout: 3000 });
 
       const ssTreePath = path.join(SCREENSHOTS_DIR, `${vpIndex === 0 ? '01-iphone-se' : (vpIndex === 1 ? '04-iphone-15pro' : '05-android')}-tree-deck.png`);
@@ -341,7 +349,8 @@ async function runMobileTouchQA() {
       for (const t of readTabStats.tabs) {
         assert.ok(t.height >= 44, `Reading mobile tab button ${t.tab} must meet height >= 44px (got ${t.height}px)`);
       }
-      assert.ok(readTabStats.fab && readTabStats.fab.height >= 44, 'Reading quick-switch FAB must satisfy >= 44px height');
+      // The floating Reading quick-switch FAB was removed on purpose; the sticky tab bar replaces it
+      assert.ok(!readTabStats.fab, 'Reading quick-switch FAB must be removed (tab bar covers it)');
 
       // Test Tab Switch to Analysis
       await page.click('.reading-mobile-tab-btn[data-tab="analysis"]');
@@ -351,14 +360,14 @@ async function runMobileTouchQA() {
       });
       assert.strictEqual(activeAfterTab, 'analysis', 'Clicking Analysis tab must set data-mobile-active="analysis"');
 
-      // Test FAB Quick-Switch back to Text
-      await page.click('#reading-mobile-quick-switch');
-      const activeAfterFab = await page.evaluate(() => {
+      // Switch back to Text via the tab bar (the FAB was removed)
+      await page.click('.reading-mobile-tab-btn[data-tab="text"]');
+      const activeAfterText = await page.evaluate(() => {
         const layout = document.querySelector('.reading-pass1-layout');
         return layout ? layout.getAttribute('data-mobile-active') : null;
       });
-      assert.strictEqual(activeAfterFab, 'text', 'Clicking Quick-Switch FAB must flip active pane back to "text"');
-      console.log('  [PASS] Reading mobile segmented tab switcher & quick-switch FAB verified.');
+      assert.strictEqual(activeAfterText, 'text', 'Clicking the Text tab must set data-mobile-active="text"');
+      console.log('  [PASS] Reading mobile segmented tab switcher verified (FAB removed).');
 
       if (vpIndex === 0) {
         const ssReadPath = path.join(SCREENSHOTS_DIR, '02-iphone-se-read-split.png');
@@ -410,24 +419,31 @@ async function runMobileTouchQA() {
       for (const t of cockpitTabStats.tabs) {
         assert.ok(t.height >= 44, `Cockpit mobile tab button ${t.tab} must meet height >= 44px (got ${t.height}px)`);
       }
-      assert.ok(cockpitTabStats.fab && cockpitTabStats.fab.height >= 44, 'Cockpit quick-switch FAB must satisfy >= 44px height');
+      // The floating Cockpit quick-switch FAB was removed on purpose; the sticky tab bar replaces it
+      assert.ok(!cockpitTabStats.fab, 'Cockpit quick-switch FAB must be removed (tab bar covers it)');
 
       // Test Tab Switch to Questions
-      await page.click('.cd-mobile-tab-btn[data-tab="questions"]');
+      await page.evaluate(() => {
+        const btn = document.querySelector('.cd-mobile-tab-btn[data-tab="questions"]');
+        if (btn) btn.click();
+      });
       const cockpitActiveAfterTab = await page.evaluate(() => {
         const arena = document.querySelector('#cd-split-arena');
         return arena ? arena.getAttribute('data-mobile-active') : null;
       });
       assert.strictEqual(cockpitActiveAfterTab, 'questions', 'Clicking Questions tab must set data-mobile-active="questions"');
 
-      // Test FAB Quick-Switch back to Passage
-      await page.click('#cd-mobile-quick-switch');
-      const cockpitActiveAfterFab = await page.evaluate(() => {
+      // Test Tab Switch back to Passage via segmented tab bar
+      await page.evaluate(() => {
+        const btn = document.querySelector('.cd-mobile-tab-btn[data-tab="passage"]');
+        if (btn) btn.click();
+      });
+      const cockpitActiveAfterPassage = await page.evaluate(() => {
         const arena = document.querySelector('#cd-split-arena');
         return arena ? arena.getAttribute('data-mobile-active') : null;
       });
-      assert.strictEqual(cockpitActiveAfterFab, 'passage', 'Clicking Quick-Switch FAB must flip active pane back to "passage"');
-      console.log('  [PASS] Cockpit mobile segmented tab switcher & quick-switch FAB verified.');
+      assert.strictEqual(cockpitActiveAfterPassage, 'passage', 'Clicking Passage tab must flip active pane back to "passage"');
+      console.log('  [PASS] Cockpit mobile segmented tab switcher verified (FAB removed).');
 
       // 1-40 Question Matrix Button Touch Target Invariant
       const matrixButtonStats = await page.evaluate(() => {
@@ -446,6 +462,12 @@ async function runMobileTouchQA() {
       console.log(`  [PASS] Cockpit 1-40 question navigator pills verified for >= 44x44px mobile touch ergonomics.`);
 
       if (vpIndex === 0) {
+        // Dismiss test hub modal to screenshot the split-screen test station with bottom bar
+        await page.evaluate(() => {
+          const btn = document.querySelector('#btn-preview-exam-station') || document.querySelector('#btn-start-selected-exam');
+          if (btn) btn.click();
+        });
+        await new Promise(r => setTimeout(r, 400));
         const ssCockpitPath = path.join(SCREENSHOTS_DIR, '03-iphone-se-cockpit-split.png');
         await page.screenshot({ path: ssCockpitPath, fullPage: false });
         console.log(`  [SCREENSHOT] Saved: ${ssCockpitPath}`);

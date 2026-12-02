@@ -1,7 +1,9 @@
 import { PlacementQuiz } from './modules/placement-quiz';
 import { MultiSkillQuizModal } from './modules/multi-skill-quiz-modal';
 import { icon } from './utils/icons';
+import { illustration } from './utils/illustrations';
 import { AudioSynthesizer } from './core/audio-synthesizer';
+import { AcousticHaptics } from './core/acoustic-haptics';
 import { CursorTracker } from './core/cursor-tracker';
 import { PerspectiveCanvas } from './core/perspective-canvas';
 import { Router, RouteId } from './core/router';
@@ -26,11 +28,17 @@ import { ProgressionEngine } from './core/progression-engine';
 import { ProgressionModal } from './modules/progression-modal';
 import { ZenMode } from './core/zen-mode';
 import { LexiconDrawer } from './modules/lexicon-drawer';
+import { FloatingNote } from './modules/floating-note';
 import { BlitzDossier } from './modules/blitz-dossier';
 import { MediationDossier } from './modules/mediation-dossier';
+import { DrillsDossier } from './modules/drills-dossier';
 import { AnalyticsDossier } from './modules/analytics-dossier';
 import { ExamCockpitDossier } from './modules/exam-cockpit-dossier';
+import { SettingsDossier } from './modules/settings-dossier';
 import { SerlGauntletEngine } from './core/serl-gauntlet-engine';
+import { HapticEngine } from './core/haptic-engine';
+import { CommuteAudioPlayer } from './core/commute-audio-player';
+import { MistakeVault } from './core/mistake-vault';
 import { CardTiltController, NebulaCanvas } from './core/perspective-canvas';
 import { NotificationEngine } from './core/notification-engine';
 import { UsageTracker } from './core/usage-tracker';
@@ -38,10 +46,20 @@ import { AmbientMusicEngine, ambientMusicEngine } from './core/ambient-music-eng
 import { ProfileSyncEngine } from './core/profile-sync-engine';
 import { SpeechEvaluator } from './core/speech-evaluator';
 import { ConstellationEngine } from './modules/constellation-engine';
+import { ScrollAffordance } from './core/scroll-affordance';
+import { syncAndroidWidget, WidgetBridge } from './core/widget-bridge';
+import { I18n, t, LOCALE_EVENT } from './core/i18n';
 import collocationsData from './assets/data/collocations.json';
+import { AdversaryRegistry } from './core/adversary/adversary-registry';
+import { AmbushController } from './core/adversary/ambush-controller';
+import { InterceptionModal } from './core/adversary/ui/interception-modal';
 
 // Expose engines to window for automated headless testing & telemetry inspection
 (window as any).AudioSynthesizer = AudioSynthesizer;
+(window as any).AcousticHaptics = AcousticHaptics;
+(window as any).HapticEngine = HapticEngine;
+(window as any).CommuteAudioPlayer = CommuteAudioPlayer;
+(window as any).MistakeVault = MistakeVault;
 (window as any).MotionEngine = MotionEngine;
 (window as any).ParticleCanvas = ParticleCanvas;
 (window as any).SpotlightTour = SpotlightTour;
@@ -49,13 +67,20 @@ import collocationsData from './assets/data/collocations.json';
 (window as any).ProgressionModal = ProgressionModal;
 (window as any).ZenMode = ZenMode;
 (window as any).LexiconDrawer = LexiconDrawer;
+(window as any).FloatingNote = FloatingNote;
 (window as any).BlitzDossier = BlitzDossier;
 (window as any).MediationDossier = MediationDossier;
 (window as any).AnalyticsDossier = AnalyticsDossier;
 (window as any).ExamCockpitDossier = ExamCockpitDossier;
+(window as any).SettingsDossier = SettingsDossier;
 (window as any).SerlGauntletEngine = SerlGauntletEngine;
 (window as any).MultiSkillQuizModal = MultiSkillQuizModal;
+(window as any).PlacementQuiz = PlacementQuiz;
 (window as any).StorageManager = StorageManager;
+(window as any).AdversaryRegistry = AdversaryRegistry;
+(window as any).AmbushController = AmbushController;
+(window as any).InterceptionModal = InterceptionModal;
+(window as any).HeaderHUD = HeaderHUD;
 (window as any).ProfileSyncEngine = ProfileSyncEngine;
 (window as any).SpeechEvaluator = SpeechEvaluator;
 (window as any).ConstellationEngine = ConstellationEngine;
@@ -64,6 +89,9 @@ import collocationsData from './assets/data/collocations.json';
 (window as any).NotificationEngine = NotificationEngine;
 (window as any).AmbientMusicEngine = AmbientMusicEngine;
 (window as any).ambientMusicEngine = ambientMusicEngine;
+(window as any).WidgetBridge = WidgetBridge;
+(window as any).I18n = I18n;
+(window as any).t = t;
 
 class App {
   private router: Router;
@@ -83,8 +111,10 @@ class App {
   private missionLog: MissionLog;
   private blitzDossier: BlitzDossier;
   private mediationDossier: MediationDossier;
+  private drillsDossier: DrillsDossier;
   private analyticsDossier: AnalyticsDossier;
   private examCockpit: ExamCockpitDossier;
+  private settingsDossier: SettingsDossier;
 
   private workspaceMount: HTMLElement;
   private activeDossierHandle: any = null;
@@ -100,16 +130,19 @@ class App {
     // 1. Initialize Subsystems
     AudioSynthesizer.init();
     AmbientMusicEngine.init();
+    AcousticHaptics.bindInteractiveElements(document);
     CursorTracker.init();
     ZenMode.init();
     LexiconDrawer.init();
+    FloatingNote.init();
     CardTiltController.init();
 
-    // Global Micro-Interactions: Tactile audio feedback on button clicks
+    // Global Micro-Interactions: Tactile audio & haptic feedback on button clicks
     document.addEventListener('click', (e) => {
       const target = (e.target as HTMLElement)?.closest('button, .hud-btn, .dock-btn, .compass-menu-item, .branch-summary-card');
       if (target) {
         AudioSynthesizer.play('click');
+        HapticEngine.trigger('light');
       }
     }, { capture: true });
 
@@ -127,6 +160,7 @@ class App {
 
     this.cornerCompass = new CornerCompass();
     document.getElementById('compass-mount')?.appendChild(this.cornerCompass.getElement());
+    (window as any).CornerCompass = this.cornerCompass;
 
     // 3. Initialize Study Dossiers (Skill Tree + 6 Pillars + Habits + Mediation + Analytics)
     this.skillTreeView = new SkillTreeView();
@@ -142,8 +176,11 @@ class App {
     this.missionLog = new MissionLog();
     this.blitzDossier = new BlitzDossier();
     this.mediationDossier = new MediationDossier();
+    this.drillsDossier = new DrillsDossier();
     this.analyticsDossier = new AnalyticsDossier();
     this.examCockpit = new ExamCockpitDossier();
+    this.settingsDossier = new SettingsDossier();
+    (window as any).__singularityApp = this;
 
     // Bind Completion Rituals
     this.examCockpit.onTestSubmitted = () => {
@@ -201,8 +238,34 @@ class App {
 
     // 4. Initialize Router
     this.router = new Router();
+    this.router.setBeforeNavigate(async (toRoute) => {
+      if (this.activeDossierHandle && typeof this.activeDossierHandle.canDeactivate === 'function') {
+        const allowed = await this.activeDossierHandle.canDeactivate(toRoute);
+        if (!allowed) return false;
+      }
+      return true;
+    });
+    this.router.setBeforeNavigate(async (toRoute, _fromRoute) => {
+      if (this.activeDossierHandle && typeof this.activeDossierHandle.canDeactivate === 'function') {
+        const allowed = await this.activeDossierHandle.canDeactivate(toRoute);
+        if (!allowed) return false;
+      }
+      return true;
+    });
     this.bindNavigation();
     this.bindKeyboardShortcuts();
+    ScrollAffordance.initGlobalObserver();
+
+    // 4.1 Initialize I18n DOM localization & listen for locale changes
+    I18n.localizeDom(document.body);
+    window.addEventListener(LOCALE_EVENT, () => {
+      I18n.localizeDom(document.body);
+      I18n.localizeDom(this.workspaceMount);
+      const currentRoute = this.router.getCurrentRoute();
+      if (currentRoute) {
+        this.headerHud.updateTelemetry(currentRoute);
+      }
+    });
 
     // 5. First run: placement quiz, then the Spotlight Onboarding Tour prompt
     const promptTour = () => {
@@ -214,8 +277,18 @@ class App {
         }, 700);
       }
     };
-    if (StorageManager.isPlacementDone()) promptTour();
-    else setTimeout(() => PlacementQuiz.open(promptTour), 300);
+
+    const hasQuizHash = window.location.hash === '#placement' || window.location.hash === '#quiz';
+    const hasMistakesHash = window.location.hash === '#mistakes';
+    if (hasQuizHash) {
+      setTimeout(() => PlacementQuiz.open(promptTour), 300);
+    } else if (hasMistakesHash) {
+      setTimeout(() => MistakeVault.open(), 300);
+    } else if (StorageManager.isPlacementDone()) {
+      promptTour();
+    } else {
+      setTimeout(() => PlacementQuiz.open(promptTour), 300);
+    }
   }
 
   private bindNavigation(): void {
@@ -263,6 +336,26 @@ class App {
       this.router.navigate('cockpit');
     };
 
+    // Header Settings navigation
+    this.headerHud.onNavigateToSettings = () => {
+      this.router.navigate('settings');
+    };
+
+    // Bottom nav IELTS: leaving the page must still respect the active dossier's exit guard
+    this.headerHud.onOpenIelts = async () => {
+      const handle = this.activeDossierHandle;
+      if (handle && typeof handle.canDeactivate === 'function' && !(await handle.canDeactivate('tree'))) return;
+      const target = './' + 'ielts.html';
+      window.location.assign(target);
+    };
+
+    this.headerHud.onLaunchExternalApp = (appId) => {
+      if (appId === 'ielts') {
+        const target = './' + appId + '.html';
+        window.location.assign(target);
+      }
+    };
+
     // Route listener
     this.router.onRoute((route) => {
       this.handleRouteChange(route);
@@ -270,15 +363,42 @@ class App {
   }
 
   private handleRouteChange(route: RouteId): void {
+    AudioSynthesizer.play('whoosh');
     MotionEngine.cancelAll();
+    AudioSynthesizer.stopSpeech();
+    AudioSynthesizer.stopFocusHum();
+    AudioSynthesizer.playExamRoomAmbience(false);
+    if (ZenMode.isActive()) {
+      ZenMode.setZenMode(false);
+    }
+    PlacementQuiz.close();
+    MultiSkillQuizModal.closeActive();
+    LexiconDrawer.close();
+    MistakeVault.close();
+    CommuteAudioPlayer.close();
+    SpotlightTour.close();
+    ParticleCanvas.clear();
+    HeaderHUD.setContextualDock(null);
+
+    // Clean up any stray modals or floating toasts attached to document.body
+    document.querySelectorAll('.completion-modal-overlay, .hud-modal-overlay, #skill-node-modal, #tour-welcome-toast, #hud-confirm-dialog').forEach(el => el.remove());
+
     if (this.activeDossierHandle && typeof this.activeDossierHandle.teardown === 'function') {
-      this.activeDossierHandle.teardown();
+      try {
+        this.activeDossierHandle.teardown();
+      } catch (err) {
+        console.warn('[ROUTER] Active dossier teardown error:', err);
+      }
     }
     this.headerHud.updateTelemetry(route);
     this.workspaceMount.innerHTML = '';
     this.workspaceMount.classList.remove('tree-mode');
     this.workspaceMount.classList.remove('cockpit-mode');
     this.activeDossierHandle = null;
+
+    window.scrollTo(0, 0);
+    this.workspaceMount.scrollTop = 0;
+    this.workspaceMount.scrollLeft = 0;
 
     if (route === 'singularity') {
       this.perspectiveCanvas.setVisible(true);
@@ -342,6 +462,10 @@ class App {
         this.workspaceMount.appendChild(this.mediationDossier.render());
         this.activeDossierHandle = this.mediationDossier;
         break;
+      case 'drills':
+        this.workspaceMount.appendChild(this.drillsDossier.render());
+        this.activeDossierHandle = this.drillsDossier;
+        break;
       case 'analytics':
         this.workspaceMount.appendChild(this.analyticsDossier.render());
         this.activeDossierHandle = this.analyticsDossier;
@@ -351,10 +475,16 @@ class App {
         this.workspaceMount.appendChild(this.examCockpit.render());
         this.activeDossierHandle = this.examCockpit;
         break;
+      case 'settings':
+        this.workspaceMount.appendChild(this.settingsDossier.render());
+        this.activeDossierHandle = this.settingsDossier;
+        break;
       default:
         break;
     }
 
+    I18n.localizeDom(this.workspaceMount);
+    ScrollAffordance.scan(this.workspaceMount);
     MotionEngine.fadeSlideIn(this.workspaceMount, 'up');
   }
 
@@ -428,7 +558,7 @@ class App {
   }
 
   private showCompletionReceipt(moduleName: string): void {
-    AudioSynthesizer.play('absorb');
+    AudioSynthesizer.play('celebration');
 
     const state = StorageManager.loadState();
     const modal = document.createElement('div');
@@ -436,35 +566,62 @@ class App {
 
     modal.innerHTML = `
       <div class="completion-receipt-card">
-        <div class="telemetry-label" style="margin-bottom: 8px;">[MISSION DIRECTIVE COMPLETE]</div>
-        <h2 style="font-family: var(--font-mono); font-size: 20px; font-weight: 700; margin-bottom: 16px;">
+        <div class="app-illustration-wrap" style="margin-bottom: var(--space-12, 12px);">
+          ${illustration('completed', { size: 'card', ariaLabel: t('completion.directive_complete', undefined, 'MISSION DIRECTIVE COMPLETE') })}
+        </div>
+        <div class="telemetry-label" style="margin-bottom: 8px;">${t('completion.directive_complete', undefined, 'MISSION COMPLETED')}</div>
+        <h2 style="font-family: var(--font-mono); font-size: var(--font-h2); font-weight: 700; margin-bottom: 16px;">
           ${moduleName}
         </h2>
-        <div style="border-top: 1px solid #000000; border-bottom: 1px solid #000000; width: 100%; padding: 16px 0; margin-bottom: 20px; display: flex; justify-content: space-around;">
+        <div style="border-top: 1px solid rgba(255, 255, 255, 0.12); border-bottom: 1px solid rgba(255, 255, 255, 0.12); width: 100%; padding: 16px 0; margin-bottom: 20px; display: flex; justify-content: space-around;">
           <div>
-            <div class="telemetry-label">STREAK</div>
-            <div class="telemetry-value" style="font-size: 18px;">${state.streak.currentStreak} DAYS</div>
+            <div class="telemetry-label">${t('nav.daily_streak', undefined, 'STREAK')}</div>
+            <div class="telemetry-value" style="font-size: var(--font-h3);">${state.streak.currentStreak} ${t('common.days', undefined, 'DAYS')}</div>
           </div>
           <div>
-            <div class="telemetry-label">TOTAL REVIEWS</div>
-            <div class="telemetry-value" style="font-size: 18px;">${state.totalCardsReviewed}</div>
+            <div class="telemetry-label">${t('completion.total_reviews', undefined, 'TOTAL REVIEWS')}</div>
+            <div class="telemetry-value" style="font-size: var(--font-h3);">${state.totalCardsReviewed}</div>
           </div>
         </div>
-        <p style="font-size: 13px; line-height: 1.4; margin-bottom: 24px;">
-          Neural engrams indexed and synchronized into browser memory. All spaced repetition intervals successfully updated.
+        <p style="font-size: var(--font-body-compact); line-height: 1.4; margin-bottom: 24px;">
+          ${t('completion.receipt_desc', undefined, 'Neural engrams indexed and synchronized into browser memory. All spaced repetition intervals successfully updated.')}
         </p>
-        <button class="hud-btn btn-receipt-close" style="width: 100%; justify-content: center; padding: 10px 0;">
-          [ RETURN TO SINGULARITY CORE ]
-        </button>
+        <div class="apple-modal-footer">
+          <button type="button" class="apple-bottom-close-btn btn-receipt-close">
+            ${t('common.close', undefined, 'Close')}
+          </button>
+        </div>
       </div>
     `;
 
-    const closeBtn = modal.querySelector('.btn-receipt-close');
-    closeBtn?.addEventListener('click', () => {
-      AudioSynthesizer.play('click');
+    const cleanup = () => {
+      window.removeEventListener('keydown', onKeyDown);
       modal.remove();
+    };
+
+    const closeModal = () => {
+      AudioSynthesizer.play('click');
+      cleanup();
       this.router.navigate('singularity');
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        closeModal();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closeModal();
+      }
     });
+
+    const closeBtn = modal.querySelector('.btn-receipt-close');
+    closeBtn?.addEventListener('click', closeModal);
 
     document.body.appendChild(modal);
   }
@@ -479,17 +636,17 @@ class App {
     toast.innerHTML = `
       <div class="toast-title">
         <span>${icon('compass', 16)}</span>
-        <span>ORIENTATION ADVISORY</span>
+        <span>${t('tour.welcome_title', undefined, 'ORIENTATION ADVISORY')}</span>
       </div>
       <p class="toast-desc">
-        Welcome to English Singularity. Would you like a 60-second interactive guided tour of your command telemetry, skill tree, and habit loop?
+        ${t('tour.welcome_desc', undefined, 'Welcome to English Singularity. Would you like a 60-second interactive guided tour of your command telemetry, skill tree, and habit loop?')}
       </p>
       <div class="toast-actions">
-        <button class="hud-btn btn-toast-dismiss" style="padding: 4px 10px; font-size: 11px;">
-          DISMISS
+        <button class="hud-btn btn-toast-dismiss" style="padding: 4px 10px; font-size: var(--font-kicker);">
+          ${t('common.dismiss', undefined, 'DISMISS')}
         </button>
-        <button class="hud-btn btn-toast-start" style="padding: 4px 12px; font-size: 11px; font-weight: 700; color: var(--accent-gold); border-color: var(--accent-gold);">
-          START TOUR ${icon('arrowRight')}
+        <button class="hud-btn btn-toast-start" style="padding: 4px 12px; font-size: var(--font-kicker); font-weight: 700; color: var(--accent-gold); border-color: var(--accent-gold);">
+          ${t('tour.start_tour', undefined, 'START TOUR')} ${icon('arrowRight')}
         </button>
       </div>
     `;
@@ -516,4 +673,15 @@ document.addEventListener('DOMContentLoaded', () => {
   registerServiceWorker();
   NotificationEngine.schedulePeriodicCheck();
   UsageTracker.start();
+  syncAndroidWidget();
+
+  // Cognitive Adversarial Flash Audit Interception Check
+  setTimeout(() => {
+    try {
+      const candidate = AmbushController.getCandidate();
+      if (candidate) {
+        InterceptionModal.launch(candidate);
+      }
+    } catch {}
+  }, 3500);
 });

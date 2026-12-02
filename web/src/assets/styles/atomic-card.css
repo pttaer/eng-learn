@@ -5,9 +5,9 @@
    ========================================================================== */
 
 :root {
-  --card-width-fluid: clamp(340px, 92vw, 760px);
-  --card-height-fluid: clamp(420px, 58vh, 520px);
-  --card-padding-fluid: clamp(16px, 3.5vw, 32px);
+  --card-width-fluid: 100%;
+  --card-height-fluid: auto;
+  --card-padding-fluid: var(--pad-card, clamp(14px, 2.5vw, 24px));
 }
 
 /* Slot as Container Context */
@@ -24,7 +24,7 @@
   perspective: 1200px;
   width: var(--card-width-fluid);
   max-width: 760px;
-  min-height: var(--card-height-fluid);
+  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -34,22 +34,26 @@
 .atomic-card-container {
   position: relative;
   width: 100%;
-  min-height: var(--card-height-fluid);
+  min-height: 0;
   transform-style: preserve-3d;
   transition: transform var(--duration-fast) var(--ease-snappy);
   user-select: none;
   contain: layout style;
-  touch-action: manipulation;
+  /* Horizontal drags are swipe-rating; vertical stays native scroll */
+  touch-action: pan-y pinch-zoom;
 }
 
+/* Both faces share one grid cell, so the card is as tall as its taller face */
 .atomic-card-inner,
 .atomic-card-flipper {
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   width: 100%;
-  height: 100%;
-  min-height: inherit;
+  height: auto;
+  min-height: 0;
   transform-style: preserve-3d;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.46s var(--spring-bounce, cubic-bezier(0.34, 1.56, 0.64, 1));
   will-change: transform;
 }
 
@@ -60,25 +64,23 @@
 
 /* Card Faces */
 .card-face {
-  position: absolute;
-  top: 0;
-  left: 0;
+  position: relative;
+  grid-area: 1 / 1;
   width: 100%;
-  height: 100%;
-  min-height: inherit;
+  height: auto;
+  min-height: 0;
   background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: 8px;
+  border: 1px solid var(--border-hairline, rgba(255, 255, 255, 0.08));
+  border-radius: var(--radius-squircle-md, 16px);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   padding: var(--card-padding-fluid);
   box-sizing: border-box;
-  box-shadow: var(--shadow-card);
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  box-shadow: var(--shadow-ambient, var(--shadow-card));
+  overflow: visible;
   touch-action: manipulation;
 }
 
@@ -87,30 +89,28 @@
   transform: rotateY(180deg);
 }
 
-/* Architectural Corner Notches */
-.card-face::before {
-  content: '';
+/* Hide non-showing face to prevent stretching */
+.atomic-card-flipper:not(.is-flipped) > .card-face-back,
+.atomic-card-flipper:not(.is-flipped) > .face-back,
+.atomic-card-inner:not(.is-flipped) > .card-face-back,
+.atomic-card-inner:not(.is-flipped) > .face-back {
   position: absolute;
-  top: -1px;
-  left: -1px;
-  width: 8px;
-  height: 8px;
-  border-top: 2px solid var(--accent-gold);
-  border-left: 2px solid var(--accent-gold);
-  pointer-events: none;
+  top: 0;
+  left: 0;
+  width: 100%;
 }
 
-.card-face::after {
-  content: '';
+.atomic-card-flipper.is-flipped > .card-face-front,
+.atomic-card-flipper.is-flipped > .face-front,
+.atomic-card-inner.is-flipped > .card-face-front,
+.atomic-card-inner.is-flipped > .face-front {
   position: absolute;
-  bottom: -1px;
-  right: -1px;
-  width: 8px;
-  height: 8px;
-  border-bottom: 2px solid var(--accent-gold);
-  border-right: 2px solid var(--accent-gold);
-  pointer-events: none;
+  top: 0;
+  left: 0;
+  width: 100%;
 }
+
+
 
 /* Zone 1: Top Telemetry Header */
 .card-header-bar,
@@ -134,12 +134,17 @@
 
 .card-badge-status,
 .card-status-badge {
-  padding: 2px 8px;
+  padding: 3px 8px;
   font-size: var(--text-2xs);
-  border: 1px solid var(--ink-primary);
+  border: none !important;
+  background: var(--accent-gold-soft, rgba(165, 180, 252, 0.16));
+  color: var(--accent-gold, #a5b4fc);
+  border-radius: var(--radius-btn, 10px);
   text-transform: uppercase;
   font-weight: 700;
   letter-spacing: 0.05em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .card-meta-right,
@@ -151,22 +156,29 @@
 
 .card-audio-btn,
 .btn-audio-speak {
-  background: transparent;
-  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface-sunk, rgba(255, 255, 255, 0.06));
+  border: none;
+  border-radius: var(--radius-btn, 10px);
   min-width: 44px;
   min-height: 44px;
   padding: 4px 10px;
   font-size: var(--text-xs);
   font-family: var(--font-mono);
   cursor: pointer;
-  outline: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-4);
-  transition: all var(--duration-micro);
+  transition: background-color var(--duration-micro), color var(--duration-micro), transform var(--duration-micro);
   box-sizing: border-box;
   touch-action: manipulation;
+}
+
+.card-audio-btn:focus-visible,
+.btn-audio-speak:focus-visible {
+  outline: 2px solid var(--focus-ring-inner);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--focus-ring-outer);
 }
 
 .card-audio-btn:hover,
@@ -188,43 +200,130 @@
 
 .card-prompt-label {
   font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--ink-muted);
+  font-size: var(--font-kicker, 11px);
+  font-weight: 700;
+  letter-spacing: var(--font-kicker-spacing, 0.08em);
+  color: var(--accent-gold);
   text-transform: uppercase;
   margin-bottom: var(--space-8);
 }
 
-.card-main-text {
+/* Front Target Stimulus */
+.card-main-text,
+.card-stimulus-text {
   font-family: var(--font-sans);
-  font-size: clamp(20px, 3.2vw, 28px);
-  font-weight: 700;
-  line-height: 1.35;
+  font-size: var(--font-learn-stimulus, clamp(20px, 3.8vw, 24px));
+  font-weight: var(--font-learn-stimulus-weight, 700);
+  line-height: var(--font-learn-stimulus-line, 1.25);
   color: var(--ink-primary);
+  letter-spacing: -0.015em;
   word-break: break-word;
 }
 
-.card-sub-text {
-  font-family: var(--font-sans);
-  font-size: var(--text-base);
-  line-height: 1.6;
-  color: var(--ink-secondary);
-  margin-top: var(--space-12);
+.card-resolution-text {
+  font-size: var(--font-learn-def, 15px);
+  font-weight: 400;
+  line-height: var(--font-learn-def-line, 1.6);
+  white-space: pre-line;
 }
 
+/* Front Context Sentence / Example */
+.card-sub-text,
+.card-context-text {
+  font-family: var(--font-sans);
+  font-size: var(--font-learn-example, 14.5px);
+  line-height: var(--font-learn-example-line, 1.6);
+  color: var(--ink-secondary);
+  margin-top: var(--space-10);
+  max-width: 62ch;
+}
+
+/* Phonetic / IPA Scaffolding */
 .card-ipa-text,
 .card-phonetic-text {
   font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  color: var(--ink-muted);
+  font-size: var(--font-learn-scaffold, 13px);
+  color: var(--accent-cyan);
   margin-top: var(--space-6);
+  letter-spacing: 0.02em;
+}
+
+/* Back Structured Semantic Definition */
+.card-definition-box {
+  margin-top: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-definition-text {
+  font-family: var(--font-sans);
+  font-size: var(--font-learn-def, 15px);
+  line-height: var(--font-learn-def-line, 1.6);
+  color: var(--ink-primary);
+  margin: 0;
+  max-width: 64ch;
+}
+
+/* Back Structured Vietnamese Translation (Diacritic Safe) */
+.card-vietnamese-box {
+  margin-top: var(--space-10);
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--accent-cyan, #a5b4fc) 10%, transparent);
+  border-radius: var(--radius-sm, 8px);
+  border-left: 3px solid var(--accent-cyan, #a5b4fc);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-vietnamese-text {
+  font-family: var(--font-sans);
+  font-size: var(--font-learn-vn, 15px);
+  font-weight: var(--font-learn-vn-weight, 600);
+  line-height: var(--font-learn-vn-line, 1.6);
+  color: var(--ink-primary);
+  margin: 0;
+}
+
+/* Back Structured Example Box */
+.card-example-box {
+  margin-top: var(--space-10);
+  padding: 8px 12px;
+  background: var(--bg-surface-sunk);
+  border-radius: var(--radius-sm, 8px);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-example-text {
+  font-family: var(--font-sans);
+  font-size: var(--font-learn-example, 14px);
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  margin: 0;
 }
 
 .card-explanation {
   font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  line-height: 1.5;
+  font-size: var(--font-learn-def, 14.5px);
+  line-height: 1.55;
   color: var(--ink-secondary);
   margin-top: var(--space-8);
+}
+
+.card-morphology-box {
+  font-family: var(--font-mono);
+  font-size: var(--font-learn-scaffold, 12.5px);
+  line-height: 1.5;
+  color: var(--ink-muted);
+  margin-top: var(--space-10);
+  padding-top: var(--space-8);
+  border-top: 1px dashed var(--border-hairline);
+  white-space: pre-line;
 }
 
 /* Zone 5: Universal Bottom Dock & Rating Bar */
@@ -238,6 +337,7 @@
   border-top: 1px solid var(--border-hairline);
   padding-top: var(--space-16);
   gap: var(--space-12);
+  margin-top: auto;
 }
 
 .dock-btn {
@@ -246,21 +346,26 @@
   min-width: 44px;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: 6px;
+  border-radius: var(--radius-btn, 10px);
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--ink-primary);
   cursor: pointer;
-  outline: none;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-8);
   box-shadow: var(--shadow-btn);
-  transition: all var(--duration-fast) var(--ease-snappy);
+  transition: background-color var(--duration-fast) var(--ease-snappy), border-color var(--duration-fast) var(--ease-snappy), color var(--duration-fast) var(--ease-snappy), transform var(--duration-fast) var(--ease-snappy), box-shadow var(--duration-fast) var(--ease-snappy);
   box-sizing: border-box;
   touch-action: manipulation;
+}
+
+.dock-btn:focus-visible {
+  outline: 2px solid var(--focus-ring-inner);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--focus-ring-outer);
 }
 
 .dock-btn:hover {
@@ -289,6 +394,10 @@
 
 .dock-btn-flip {
   flex: 1.4;
+  border: none !important;
+  background: var(--accent-gold) !important;
+  color: var(--bg-canvas) !important;
+  font-weight: 700 !important;
 }
 
 /* ==========================================================================
@@ -300,30 +409,102 @@
     padding: 16px;
   }
 
+  .card-body,
+  .card-content-slot {
+    padding-bottom: 64px !important;
+  }
+
   .card-header-bar,
   .card-header-hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 6px;
+    width: 100%;
+    border-bottom: 1px solid var(--border-hairline);
+    padding-bottom: 8px;
+  }
+
+  .card-meta-left,
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .card-meta-left {
     flex-wrap: wrap;
-    gap: 8px;
+  }
+
+  .card-meta-left .telemetry-badge {
+    font-size: 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .card-badge-status,
   .card-status-badge {
-    font-size: 10px;
+    font-size: var(--font-kicker);
     padding: 2px 6px;
+    border: none !important;
+    border-radius: var(--radius-btn, 10px) !important;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .card-meta-right,
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+
+  .card-index-counter {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .card-audio-btn,
+  .btn-audio-speak {
+    min-width: var(--touch-target-min);
+    min-height: var(--touch-target-min);
+    padding: 2px 8px;
+    font-size: var(--font-kicker);
+    border-radius: var(--radius-btn, 10px);
+    white-space: nowrap;
+    gap: 4px;
+    flex-shrink: 0;
   }
 
   .card-bottom-dock,
   .card-action-dock,
   .card-rating-dock {
-    flex-direction: column;
-    gap: 8px;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 6px;
     width: 100%;
+    position: relative;
+    margin-top: auto;
+    background: transparent;
+    padding-top: 10px;
+    padding-bottom: 2px;
   }
 
   .dock-btn,
   .card-rating-dock .hud-btn {
-    width: 100%;
-    min-height: 48px;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    padding: 6px 8px;
+    font-size: var(--font-body-compact);
+    line-height: 1.2;
+    white-space: nowrap !important;
+    text-align: center;
   }
 }
 
@@ -388,4 +569,41 @@
     display: none !important;
     opacity: 0 !important;
   }
+}
+
+/* ==========================================================================
+   MOBILE GESTURE SWIPE DECK HINTS (ENG-MOBILE-1)
+   ========================================================================== */
+.card-swipe-hint {
+  position: absolute;
+  top: 18px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-family: var(--font-mono, monospace);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.card-swipe-hint.hint-left {
+  left: 18px;
+  background: rgba(239, 68, 68, 0.25);
+  border: 1.5px solid var(--critical, #ef4444);
+  color: #fca5a5;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.card-swipe-hint.hint-right {
+  right: 18px;
+  background: rgba(34, 197, 94, 0.25);
+  border: 1.5px solid var(--good, #22c55e);
+  color: #86efac;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }

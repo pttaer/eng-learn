@@ -4,58 +4,149 @@
    Authoritative Mandate: WCAG 2.2 AAA & Game-like Sci-Fi HUD
    ========================================================================== */
 
-:root, html[data-theme="dark"] {
+:root,
+html[data-theme="dark"] {
   color-scheme: dark;
   --page: #080a0f;
+  --scrim: rgba(5, 7, 13, 0.82);
+  --modal-backdrop: rgba(5, 7, 13, 0.78);
+  --modal-backdrop-blur: 12px;
+  --modal-backdrop-filter: blur(12px);
   --bg-canvas: #080a0f;
   --bg-surface: #111622;
+  --bg-surface-modal: #0e131f;
+  --bg-surface-elevated: #182030;
+  --bg-surface-raised: #1e293b;
+  --bg-sunk: #0d121c;
   --bg-card: #182030;
+  --bg-card-hover: #1e293b;
   --bg-surface-sunk: #0d121c;
   --bg-inverted: #f8fafc;
   --bg-paper: #111622;
+  --surface-card: var(--bg-card);
+  --surface-card-hover: var(--bg-card-hover);
+  --surface-elevated: var(--bg-surface-elevated);
 
   --ink-primary: #f8fafc;
   --ink-secondary: #cbd5e1;
   --ink-muted: #94a3b8;
   --ink-inverted: #080a0f;
+  --ink-on-surface: var(--ink-primary);
+  --text-secondary: var(--ink-secondary);
+  --text-muted: var(--ink-muted);
 
   /* Constellation & Star Accents */
+  --accent: var(--accent-gold);
   --accent-gold: #a5b4fc;
   --accent-gold-soft: rgba(165, 180, 252, 0.16);
   --accent-star: #c4b5fd;
   --accent-star-glow: rgba(196, 181, 253, 0.45);
-  --accent-cyan: #38bdf8;
-  --accent-cyan-soft: rgba(56, 189, 248, 0.16);
+  --accent-lavender: #c4b5fd;
+  --accent-purple: #c4b5fd;
+  --accent-amber: #fbbf24;
+  --color-primary: #6366f1;
+  --danger: var(--critical);
+  --accent-cyan: #a5b4fc;
+  --accent-cyan-soft: rgba(165, 180, 252, 0.16);
+  --cyan: #a5b4fc;
+  --cyan-soft: rgba(165, 180, 252, 0.16);
+  --undraw-accent: var(--accent-gold, #a5b4fc);
+  --undraw-shadow: drop-shadow(0 4px 20px rgba(165, 180, 252, 0.12));
+  --undraw-circle-bg: rgba(165, 180, 252, 0.05);
+  --undraw-card-bg: #141c2c;
+  --undraw-screen-bg: #0f1523;
+  --undraw-paper-bg: rgba(255, 255, 255, 0.04);
 
-  /* Status Tokens */
+  /* Status Tokens & WCAG 2.2 AAA Contrast Pairs (Dark Mode) */
   --good: #34d399;
   --good-soft: rgba(52, 211, 153, 0.16);
+  --good-border: rgba(52, 211, 153, 0.35);
   --warning: #fbbf24;
   --warning-soft: rgba(251, 191, 36, 0.16);
+  --warning-border: rgba(251, 191, 36, 0.35);
   --critical: #f87171;
   --critical-soft: rgba(248, 113, 113, 0.16);
+  --critical-border: rgba(248, 113, 113, 0.35);
+  --info: #60a5fa;
+  --info-soft: rgba(96, 165, 250, 0.16);
+  --info-border: rgba(96, 165, 250, 0.35);
+
+  /* Semantic Ink on Status (High Contrast Text) */
+  --ink-good: #34d399;
+  --ink-warning: #fbbf24;
+  --ink-critical: #f87171;
+  --ink-info: #60a5fa;
+  --ink-on-good: #064e3b;
+  --ink-on-warning: #78350f;
+  --ink-on-critical: #ffffff;
+  --ink-on-info: #ffffff;
+
+  /* Skeleton Loading & Shimmer Tokens (Dark Mode) */
+  --shimmer-base: rgba(255, 255, 255, 0.05);
+  --shimmer-highlight: rgba(255, 255, 255, 0.12);
 
   /* Architectural Borders & Lines */
-  --border-hairline: rgba(255, 255, 255, 0.10);
-  --border-subtle: rgba(255, 255, 255, 0.18);
-  --border-solid: rgba(255, 255, 255, 0.32);
+  --border-hairline: rgba(255, 255, 255, 0.06);
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-solid: rgba(255, 255, 255, 0.24);
   --border-width: 1px;
+
+  /* Canonical Border Radius Hierarchy & Continuous Squircles */
+  --radius-xs: 4px;
+  /* Micro badges, pills, small tags */
+  --radius-sm: 6px;
+  /* Form controls, inputs, buttons, search bars, tabs */
+  --radius: 8px;
+  /* Standard cards, HUD panels, dossier containers */
+  --radius-md: 8px;
+  /* Alias for standard card/panel radius */
+  --radius-lg: 12px;
+  /* Modals, feature dialogs, hero cards */
+  --radius-xl: 16px;
+  /* Outer containers, action sheets */
+  --radius-full: 9999px;
+  /* Pill buttons, avatar rings */
+  --radius-pill: 9999px;
+  /* Canonical pill alias */
+  --radius-squircle-sm: 10px;
+  --radius-btn: 10px;
+  /* Canonical unified button radius */
+  --radius-squircle-md: 16px;
+  --radius-squircle-lg: 24px;
 
   /* Elevation Shadows & Luminous Glows */
   --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.55), 0 0 1px rgba(255, 255, 255, 0.14);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.72), 0 0 1px rgba(255, 255, 255, 0.14);
   --shadow-glow: 0 0 16px rgba(165, 180, 252, 0.25);
   --shadow-btn: 0 2px 8px rgba(0, 0, 0, 0.40);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-ambient: 0 8px 32px -4px rgba(0, 0, 0, 0.35), 0 2px 8px -2px rgba(0, 0, 0, 0.20);
+  --shadow-tactile: 0 2px 8px -1px rgba(0, 0, 0, 0.25);
+
+  /* Spring Physics & Kinematics */
+  --spring-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --spring-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --spring-press: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --spring-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Touch Target & Ergonomics (WCAG 2.2 AAA & Fitts's Law) */
   --touch-target-min: 44px;
   --focus-ring-inner: #a5b4fc;
   --focus-ring-outer: #080a0f;
 
+  /* Minimal Universal Scrollbar Tokens */
+  --scrollbar-size: 8px;
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.22);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.45);
+
   /* 8pt Spatial Scale & Hygiene Tokens */
   --space-2: 2px;
   --space-4: 4px;
   --space-6: 6px;
   --space-8: 8px;
+  --space-10: 10px;
   --space-12: 12px;
   --space-16: 16px;
   --space-20: 20px;
@@ -69,15 +160,126 @@
   --font-mono: 'JetBrains Mono', 'SF Mono', 'Courier New', monospace;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
-  /* Scaled-Up Typographic Hierarchy */
-  --text-2xs: 11px;
-  --text-xs: 13px;
-  --text-sm: 15px;
-  --text-base: 18px;
-  --text-lg: 22px;
-  --text-xl: 28px;
-  --text-2xl: 36px;
-  --text-3xl: 48px;
+  /* Legacy size scale: aliased to the spec tokens above so nothing bypasses them */
+  --text-2xs: var(--font-kicker);
+  --text-xs: var(--font-body-compact);
+  --font-caption: var(--font-body-compact);
+  --text-sm: var(--font-body);
+  --text-base: var(--font-h3);
+  --text-lg: var(--font-h1);
+  --text-xl: var(--font-h1);
+  --text-2xl: var(--font-h1);
+  --text-3xl: var(--font-h1);
+
+  /* ========================================================================
+     CANONICAL TYPOGRAPHY RULES: HEADER & CONTENT HIERARCHY
+     ======================================================================== */
+  /* H1: Display / Hero / Page Header */
+  --font-h1: clamp(22px, 3.5vw, 28px);
+  --font-h1-line: 1.25;
+  --font-h1-weight: 700;
+
+  /* H2: Dossier / Module / Pillar Banner */
+  --font-h2: clamp(15px, 2.5vw, 20px);
+  --font-h2-line: 1.3;
+  --font-h2-weight: 700;
+
+  /* H3: Card Title / Section Heading */
+  --font-h3: clamp(16px, 2vw, 18px);
+  --font-h3-line: 1.35;
+  --font-h3-weight: 600;
+
+  /* H4: Subheading / Field Group / Item Cue */
+  --font-h4: clamp(14px, 1.6vw, 15px);
+  --font-h4-line: 1.4;
+  --font-h4-weight: 600;
+
+  /* Kicker / Overline / Telemetry Label */
+  --font-kicker: 11px;
+  --font-kicker-line: 1.2;
+  --font-kicker-weight: 700;
+  --font-kicker-spacing: 0.08em;
+
+  /* Body Prose (Reading & Articles) */
+  --font-body: clamp(15px, 1.8vw, 16px);
+  --font-body-line: 1.65;
+
+  /* Body Compact (Explanations & Helper Text) */
+  --font-body-compact: 13px;
+  --font-body-compact-line: 1.5;
+
+  /* Focus Prompt (Flashcard Cue & Tense Sentence) */
+  --font-prompt: clamp(18px, 3vw, 22px);
+  --font-prompt-line: 1.4;
+  --font-prompt-weight: 600;
+
+  /* ========================================================================
+     CANONICAL LEARNING VIEW TYPOGRAPHY SCALE (COGNITIVE READABILITY SPEC)
+     Optimized for retention, saccadic rhythm, visual hierarchy & diacritics
+     ======================================================================== */
+  /* Tier 1: Target Stimulus (Focal word, lexical target, cloze blank target) */
+  --font-learn-stimulus: clamp(20px, 3.8vw, 24px);
+  --font-learn-stimulus-line: 1.25;
+  --font-learn-stimulus-weight: 700;
+
+  /* Tier 2: Focus Prompt Sentence (Grammar challenge, tense prompt, drill cue) */
+  --font-learn-prompt: clamp(17px, 2.4vw, 20px);
+  --font-learn-prompt-line: 1.5;
+  --font-learn-prompt-weight: 600;
+
+  /* Tier 3: Reading Prose (Reading passages, model essays, article content) */
+  --font-learn-prose: clamp(15.5px, 1.8vw, 16.5px);
+  --font-learn-prose-line: 1.72;
+  --font-learn-prose-weight: 400;
+
+  /* Tier 4: Semantic Definition (English dictionary explanation) */
+  --font-learn-def: 15px;
+  --font-learn-def-line: 1.6;
+  --font-learn-def-weight: 400;
+
+  /* Tier 5: Vietnamese Translation (Diacritic-safe line-height & weight) */
+  --font-learn-vn: 15px;
+  --font-learn-vn-line: 1.6;
+  --font-learn-vn-weight: 600;
+
+  /* Tier 6: Context Sentence & Exemplar (In-situ example) */
+  --font-learn-example: 14.5px;
+  --font-learn-example-line: 1.6;
+
+  /* Tier 7: Scaffolding, IPA, Morphology & Formulas */
+  --font-learn-scaffold: 13px;
+  --font-learn-scaffold-line: 1.45;
+
+  /* ========================================================================
+     CANONICAL PADDING RULES (DESKTOP & MOBILE TIERS)
+     Single source of truth for app-wide left and right padding
+     ======================================================================== */
+  --pad-screen-left: 12px;
+  --pad-screen-right: 12px;
+  --pad-screen-x: var(--pad-screen-left);
+  --pad-screen: var(--pad-screen-left);
+  --pad-workspace-left: var(--pad-screen-left);
+  --pad-workspace-right: var(--pad-screen-right);
+  --pad-workspace: 16px var(--pad-screen-right) 24px var(--pad-screen-left);
+  --pad-card: clamp(14px, 2.5vw, 24px);
+  --pad-card-compact: clamp(10px, 1.8vw, 16px);
+  --pad-modal: clamp(16px, 3vw, 28px);
+  --pad-btn: 8px 18px;
+  --pad-btn-compact: 6px 12px;
+  --pad-chip: 4px 10px;
+  --pad-input: 10px 14px;
+
+  /* ========================================================================
+     CANONICAL SPACING & GAP RULES (4px / 8px SPATIAL RHYTHM)
+     ======================================================================== */
+  --gap-section: clamp(16px, 2.5vw, 32px);
+  --gap-block: clamp(12px, 1.5vw, 20px);
+  --gap-group: clamp(8px, 1vw, 12px);
+  --gap-element: clamp(6px, 0.6vw, 8px);
+  --gap-micro: 4px;
+  --gap-inline: 4px;
+  --bottom-nav-height: 60px;
+  --safe-bottom-dock: 84px;
 
   /* Motion & Dynamics (Composite Only) */
   --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
@@ -86,44 +288,113 @@
   --duration-fast: 180ms;
   --duration-normal: 260ms;
 
-  /* HUD Specific Z-Indices */
+  /* Zen Immersion Focus Mode Tokens (Dark Mode) */
+  --zen-bg: #030303;
+  --zen-vignette: #090d16;
+  --zen-vignette-soft: rgba(9, 13, 22, 0.85);
+  --zen-pill-bg: rgba(10, 14, 23, 0.92);
+
+  /* ========================================================================
+     CANONICAL Z-INDEX HIERARCHY SCALE
+     Predictable stacking context preventing arbitrary numbers (9999, 100005)
+     ======================================================================== */
+  --z-sunk: -1;
+  --z-base: 0;
   --z-canvas-bg: 1;
+  --z-surface: 5;
   --z-hud-base: 10;
-  --z-card-layer: 50;
-  --z-modal-lens: 100;
+  --z-sticky: 100;
+  --z-card-layer: 200;
+  --z-bottom-nav: 400;
+  --z-dropdown: 500;
+  --z-drawer: 600;
+  --z-modal-backdrop: 800;
+  --z-modal: 900;
+  --z-modal-lens: 900;
+  --z-toast: 1000;
+  --z-tooltip: 1100;
   --z-cursor: 9999;
 }
 
 html[data-theme="light"] {
   color-scheme: light;
   --page: #fafaf9;
+  --scrim: rgba(255, 255, 255, 0.92);
+  --modal-backdrop: rgba(255, 255, 255, 0.82);
+  --modal-backdrop-blur: 12px;
+  --modal-backdrop-filter: blur(12px);
   --bg-canvas: #fafaf9;
   --bg-surface: #ffffff;
+  --bg-surface-modal: #ffffff;
+  --bg-surface-elevated: #f1f5f9;
+  --bg-surface-raised: #f8fafc;
+  --bg-sunk: #f1f5f9;
   --bg-card: #ffffff;
+  --bg-card-hover: #e2e8f0;
   --bg-surface-sunk: #f1f5f9;
   --bg-inverted: #111111;
   --bg-paper: #fafaf9;
+  --surface-card: var(--bg-card);
+  --surface-card-hover: var(--bg-card-hover);
+  --surface-elevated: var(--bg-surface-elevated);
 
   --ink-primary: #0f172a;
   --ink-secondary: #334155;
   --ink-muted: #435166;
   --ink-inverted: #fafaf9;
+  --ink-on-surface: var(--ink-primary);
+  --text-secondary: var(--ink-secondary);
+  --text-muted: var(--ink-muted);
 
   /* Constellation & Star Accents */
+  --accent: var(--accent-gold);
   --accent-gold: #5b5bd6;
   --accent-gold-soft: rgba(91, 91, 214, 0.10);
   --accent-star: #8b8ff0;
   --accent-star-glow: rgba(139, 143, 240, 0.35);
-  --accent-cyan: #0284c7;
-  --accent-cyan-soft: rgba(2, 132, 199, 0.12);
+  --accent-lavender: #6d28d9;
+  --accent-purple: #6d28d9;
+  --accent-amber: #d97706;
+  --color-primary: #5b5bd6;
+  --danger: var(--critical);
+  --accent-cyan: #5b5bd6;
+  --accent-cyan-soft: rgba(91, 91, 214, 0.12);
+  --cyan: #5b5bd6;
+  --cyan-soft: rgba(91, 91, 214, 0.12);
+  --undraw-accent: var(--accent-gold, #5b5bd6);
+  --undraw-shadow: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.06));
+  --undraw-circle-bg: #f1f5f9;
+  --undraw-card-bg: #f8fafc;
+  --undraw-screen-bg: #ffffff;
+  --undraw-paper-bg: #ffffff;
 
-  /* Status Tokens */
+  /* Status Tokens & WCAG 2.2 AAA Contrast Pairs (Light Mode) */
   --good: #10b981;
   --good-soft: rgba(16, 185, 129, 0.12);
+  --good-border: rgba(16, 185, 129, 0.35);
   --warning: #f59e0b;
   --warning-soft: rgba(245, 158, 11, 0.12);
+  --warning-border: rgba(245, 158, 11, 0.35);
   --critical: #ef4444;
   --critical-soft: rgba(239, 68, 68, 0.12);
+  --critical-border: rgba(239, 68, 68, 0.35);
+  --info: #2563eb;
+  --info-soft: rgba(37, 99, 235, 0.10);
+  --info-border: rgba(37, 99, 235, 0.30);
+
+  /* Semantic Ink on Status (Light Mode WCAG 4.5:1+ Floor) */
+  --ink-good: #047857;
+  --ink-warning: #92400e;
+  --ink-critical: #b91c1c;
+  --ink-info: #1d4ed8;
+  --ink-on-good: #ffffff;
+  --ink-on-warning: #ffffff;
+  --ink-on-critical: #ffffff;
+  --ink-on-info: #ffffff;
+
+  /* Skeleton Loading & Shimmer Tokens (Light Mode) */
+  --shimmer-base: rgba(15, 23, 42, 0.06);
+  --shimmer-highlight: rgba(15, 23, 42, 0.14);
 
   /* Architectural Borders & Lines */
   --border-hairline: rgba(15, 23, 42, 0.10);
@@ -131,11 +402,79 @@ html[data-theme="light"] {
   --border-solid: #0f172a;
   --border-width: 1px;
 
+  /* Canonical Border Radius Hierarchy */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
   /* Elevation Shadows & Luminous Glows */
   --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --shadow-modal: 0 24px 64px rgba(15, 23, 42, 0.16), 0 0 1px rgba(15, 23, 42, 0.12);
   --shadow-glow: 0 0 12px rgba(91, 91, 214, 0.18);
   --shadow-btn: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
 
   --focus-ring-inner: #0f172a;
   --focus-ring-outer: #ffffff;
+
+  /* Minimal Universal Scrollbar Tokens (Light Mode) */
+  --scrollbar-thumb: rgba(15, 23, 42, 0.20);
+  --scrollbar-thumb-hover: rgba(15, 23, 42, 0.45);
+
+  /* Zen Immersion Focus Mode Tokens (Light Mode) */
+  --zen-bg: #fafaf9;
+  --zen-vignette: #fafaf9;
+  --zen-vignette-soft: rgba(250, 250, 249, 0.88);
+  --zen-pill-bg: rgba(255, 255, 255, 0.92);
+}
+
+/* ========================================================================
+   CANONICAL MINIMAL SCROLLBAR RULES
+   Sleek, transparent, non-intrusive pill scrollbars for all scrollable areas
+   ======================================================================== */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+::-webkit-scrollbar {
+  width: var(--scrollbar-size, 8px);
+  height: var(--scrollbar-size, 8px);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track, transparent);
+  margin: 4px 0;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: var(--radius-full, 9999px);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Canonical Desktop Inset Tier (Single 768px Breakpoint Invariant) */
+@media (width > 768px) {
+  :root {
+    --pad-screen-left: 24px;
+    --pad-screen-right: 24px;
+    --pad-screen-x: 24px;
+    --pad-screen: 24px;
+    --pad-workspace-left: 24px;
+    --pad-workspace-right: 24px;
+    --pad-workspace: 24px 24px 32px 24px;
+  }
 }

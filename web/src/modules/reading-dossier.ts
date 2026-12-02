@@ -7,6 +7,8 @@ import { StorageManager } from '../utils/storage';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { SkillTreeEngine } from '../core/skill-tree-engine';
 import readingData from '../assets/data/reading.json';
+import { t } from '../core/i18n';
+import { ExtensiveReaderDossier } from './extensive-reader-dossier';
 
 export interface ReadingArticle {
   id: string;
@@ -58,6 +60,27 @@ export interface ArticlePassConfig {
   badge: string;
   instruction: string;
 }
+
+export const getReadingPassBadge = (pass: ReadingPass): string => {
+  if (pass === 1) return t('reading.pass1_badge');
+  if (pass === 2) return t('reading.pass2_badge');
+  if (pass === 3) return t('reading.pass3_badge');
+  return t('reading.pass4_badge');
+};
+
+export const getReadingPassTitle = (pass: ReadingPass): string => {
+  if (pass === 1) return t('reading.pass1_title');
+  if (pass === 2) return t('reading.pass2_title');
+  if (pass === 3) return t('reading.pass3_title');
+  return t('reading.pass4_title');
+};
+
+export const getReadingPassInstruction = (pass: ReadingPass): string => {
+  if (pass === 1) return t('reading.pass1_instruction');
+  if (pass === 2) return t('reading.pass2_instruction');
+  if (pass === 3) return t('reading.pass3_instruction');
+  return t('reading.pass4_instruction');
+};
 
 export const READING_PASS_CONFIGS: ArticlePassConfig[] = [
   {
@@ -365,16 +388,10 @@ export class ReadingDossier {
       btn.classList.toggle('is-active', isCur);
       btn.setAttribute('aria-selected', String(isCur));
     });
-
-    const fab = this.container.querySelector('#reading-mobile-quick-switch') as HTMLElement | null;
-    if (fab) {
-      const label = fab.querySelector('.fab-label');
-      if (label) {
-        label.textContent = this.mobileActiveTab === 'text' ? 'Switch to Analysis' : 'Switch to Text';
-      }
-      fab.setAttribute('aria-label', this.mobileActiveTab === 'text' ? 'Switch to Analysis' : 'Switch to Text');
-    }
   }
+
+  private readingMode: 'intensive' | 'extensive' = 'intensive';
+  private extensiveReader: ExtensiveReaderDossier;
 
   constructor() {
     this.container = document.createElement('div');
@@ -382,6 +399,7 @@ export class ReadingDossier {
     this.allArticles = (readingData as any).articles as ReadingArticle[];
     this.activeLevel = defaultLevel(this.allArticles, StorageManager.getSkillLevel('reading'));
     this.articles = this.allArticles.filter(a => a.cefrLevel === this.activeLevel);
+    this.extensiveReader = new ExtensiveReaderDossier();
     window.addEventListener('learner-level-change', () => this.setLevel(defaultLevel(this.allArticles, StorageManager.getSkillLevel('reading'))));
   }
 
@@ -391,49 +409,93 @@ export class ReadingDossier {
     this.currentArticleIndex = 0;
     this.currentPass = 1;
     this.miningCardIndex = 0;
+    this.extensiveReader.setLevel(level);
     if (this.container.isConnected) this.render();
   }
 
   public render(): HTMLElement {
+    if (this.readingMode === 'extensive') {
+      this.container.innerHTML = `
+        <div class="dossier-control-bar reading-control-bar">
+          <div class="reading-controls-primary">
+            <div class="reading-mode-bar" role="group" aria-label="Reading mode">
+              <button class="hud-btn btn-mode-intensive" title="${t('reading.mode_intensive_title', undefined, 'Intensive (4-Pass)')}">${t('reading.mode_intensive', undefined, '🔬 Intensive')}</button>
+              <button class="hud-btn btn-mode-extensive active" title="${t('reading.mode_extensive_title', undefined, 'Extensive (Comprehensible Input)')}">${t('reading.mode_extensive', undefined, '📖 Extensive')}</button>
+            </div>
+          </div>
+        </div>
+        <div class="extensive-container-slot"></div>
+      `;
+      const slot = this.container.querySelector('.extensive-container-slot') as HTMLElement;
+      slot.appendChild(this.extensiveReader.render());
+      this.bindModeEvents();
+      return this.container;
+    }
+
     const article = this.articles[this.currentArticleIndex];
 
     this.container.innerHTML = `
-      <div class="dossier-control-bar">
-        <div class="dossier-tabs article-tabs" role="tablist" aria-label="Articles">
+      <div class="dossier-control-bar reading-control-bar">
+        <div class="reading-mode-bar" role="group" aria-label="Reading mode">
+          <button class="hud-btn btn-mode-intensive active" title="${t('reading.mode_intensive_title', undefined, 'Intensive (4-Pass)')}">${t('reading.mode_intensive', undefined, '🔬 Intensive')}</button>
+          <button class="hud-btn btn-mode-extensive" title="${t('reading.mode_extensive_title', undefined, 'Extensive (Comprehensible Input)')}">${t('reading.mode_extensive', undefined, '📖 Extensive')}</button>
+        </div>
+
+        <div class="dossier-tabs article-tabs" role="tablist" aria-label="${t('reading.articles')}">
           ${this.articles.map((art, idx) => `
             <button role="tab" aria-selected="${idx === this.currentArticleIndex}" tabindex="${idx === this.currentArticleIndex ? '0' : '-1'}" class="hud-btn article-tab ${idx === this.currentArticleIndex ? 'active' : ''}" data-idx="${idx}" title="${this.escapeHtml(art.title)}" aria-label="Article ${idx + 1}: ${this.escapeHtml(art.title)}">
-              Art 0${idx + 1}: ${art.title}
+              <span class="art-num">Art 0${idx + 1}</span><span class="art-sep">: </span><span class="art-title">${this.escapeHtml(art.title)}</span>
             </button>
           `).join('')}
         </div>
+
         ${levelRowHtml(this.allArticles, this.activeLevel)}
-        <div class="article-meta-telemetry reading-meta-telemetry">
-          <span class="telemetry-value">CEFR: ${article.cefrLevel}</span>
-          <span class="telemetry-value">WORDS: ${article.wordCount}</span>
-          <span class="telemetry-value">${article.readingTime.toUpperCase()}</span>
+
+        <div class="article-meta-telemetry reading-meta-telemetry" aria-label="Article telemetry">
+          <span class="telemetry-value reading-meta-words">${t('reading.words_count', { count: article.wordCount })}</span>
+          <span class="reading-meta-dot" aria-hidden="true">•</span>
+          <span class="telemetry-value reading-meta-time">${this.formatReadingTime(article.readingTime)}</span>
         </div>
       </div>
 
       <!-- Stepped 4-Pass Cognitive Scaffolding Header -->
-      <div class="reading-pass-stepper" role="tablist" aria-label="Reading passes">
+      <div class="reading-pass-stepper" role="tablist" aria-label="Reading passes" data-i18n-aria-label="reading.reading_passes">
         ${READING_PASS_CONFIGS.map(cfg => {
-          const isActive = cfg.pass === this.currentPass;
-          const isCompleted = cfg.pass < this.currentPass;
-          const statusPrefix = isCompleted ? '✓ ' : '';
-          return `
+      const isActive = cfg.pass === this.currentPass;
+      const isCompleted = cfg.pass < this.currentPass;
+      const statusPrefix = isCompleted ? '✓ ' : '';
+      return `
             <button role="tab" id="reading-pass-tab-${cfg.pass}" aria-controls="reading-pass-panel" aria-selected="${isActive}" tabindex="${isActive ? '0' : '-1'}" class="stepper-step ${isActive ? 'active' : ''} ${isCompleted ? 'completed' : ''}" data-pass="${cfg.pass}" aria-label="Pass ${cfg.pass}: ${cfg.badge}">
-              <span class="step-badge">${statusPrefix}${cfg.badge}</span>
+              <span class="step-badge">${statusPrefix}${getReadingPassBadge(cfg.pass)}</span>
             </button>
           `;
-        }).join('<span class="stepper-arrow" aria-hidden="true">→</span>')}
+    }).join('<span class="stepper-arrow" aria-hidden="true">→</span>')}
       </div>
 
       <div class="reading-content-slot" id="reading-pass-panel" role="tabpanel" aria-labelledby="reading-pass-tab-${this.currentPass}"></div>
     `;
 
+    this.bindModeEvents();
     this.bindEvents();
     this.renderCurrentPass();
     return this.container;
+  }
+
+  private bindModeEvents(): void {
+    this.container.querySelector('.btn-mode-intensive')?.addEventListener('click', () => {
+      if (this.readingMode !== 'intensive') {
+        this.readingMode = 'intensive';
+        this.extensiveReader.stopAudio();
+        this.render();
+      }
+    });
+    this.container.querySelector('.btn-mode-extensive')?.addEventListener('click', () => {
+      if (this.readingMode !== 'extensive') {
+        this.readingMode = 'extensive';
+        this.clearSkimTimer();
+        this.render();
+      }
+    });
   }
 
   public switchPass(pass: ReadingPass, focusTab: boolean = false): void {
@@ -666,7 +728,7 @@ export class ReadingDossier {
     }
 
     slot.innerHTML = `
-      <div class="vocab-drawer" role="dialog" aria-label="Vocabulary definition for ${this.escapeHtml(info.targetWord)}">
+      <div class="vocab-drawer" role="dialog" aria-label="${t('reading.vocab_def_aria', { word: info.targetWord }, `Vocabulary definition for ${info.targetWord}`)}">
         <div class="vocab-drawer-header">
           <div class="vocab-drawer-title-cluster">
             <span class="telemetry-label">Lexical Target · Footnote</span>
@@ -674,22 +736,22 @@ export class ReadingDossier {
             <span class="vocab-drawer-pos">${this.escapeHtml(info.partOfSpeech)}${info.ipa ? ` • ${this.escapeHtml(info.ipa)}` : ''}</span>
           </div>
           <div class="vocab-drawer-actions">
-            <button type="button" class="hud-btn btn-vocab-speak" title="Listen to pronunciation">${icon('volume')} Listen</button>
-            <button type="button" class="hud-btn btn-close-drawer" title="Close drawer" aria-label="Close vocabulary drawer">✕ Close</button>
+            <button type="button" class="hud-btn btn-vocab-speak" title="${t('action.pronounce', undefined, 'Listen to pronunciation')}">${icon('volume')} ${t('common.listen', undefined, 'Listen')}</button>
+            <button type="button" class="hud-btn btn-close-drawer" title="${t('reading.close_drawer_tooltip', undefined, 'Close drawer')}" aria-label="${t('reading.close_drawer_aria', undefined, 'Close vocabulary drawer')}">${t('common.close_cross', undefined, '✕ Close')}</button>
           </div>
         </div>
         <div class="vocab-drawer-body">
           <div class="vocab-drawer-field">
-            <span class="vocab-field-label">ENGLISH DEFINITION</span>
+            <span class="vocab-field-label">${t('reading.english_definition', undefined, 'ENGLISH DEFINITION')}</span>
             <p class="vocab-field-value">${this.escapeHtml(info.definition)}</p>
           </div>
           <div class="vocab-drawer-field vocab-vietnamese-field">
-            <span class="vocab-field-label">VIETNAMESE EQUIVALENT & NUANCE</span>
+            <span class="vocab-field-label">${t('reading.vietnamese_meaning', undefined, 'VIETNAMESE MEANING')}</span>
             <p class="vocab-field-value vietnamese-meaning">${this.escapeHtml(info.vietnamese)}</p>
           </div>
           ${info.collocations && info.collocations.length > 0 ? `
             <div class="vocab-drawer-field">
-              <span class="vocab-field-label">COLLOCATION PARTNERS</span>
+              <span class="vocab-field-label">${t('reading.collocation_partners', undefined, 'COLLOCATION PARTNERS')}</span>
               <div class="vocab-colloc-tags">
                 ${info.collocations.map(c => `<span class="colloc-pill">${this.escapeHtml(c)}</span>`).join('')}
               </div>
@@ -697,10 +759,15 @@ export class ReadingDossier {
           ` : ''}
           ${info.etymology ? `
             <div class="vocab-drawer-field">
-              <span class="vocab-field-label">ETYMOLOGY & ROOTS</span>
-              <p class="vocab-field-value" style="font-size: 11px; font-style: italic; color: var(--ink-muted);">${this.escapeHtml(info.etymology)}</p>
+              <span class="vocab-field-label">${t('reading.etymology_roots', undefined, 'ETYMOLOGY & ROOTS')}</span>
+              <p class="vocab-field-value" style="font-size: var(--font-kicker); font-style: italic; color: var(--ink-muted);">${this.escapeHtml(info.etymology)}</p>
             </div>
           ` : ''}
+          <div class="apple-modal-footer">
+            <button type="button" class="apple-bottom-close-btn btn-close-drawer" aria-label="${t('common.close', undefined, 'Close')}">
+              ${t('common.close', undefined, 'Close')}
+            </button>
+          </div>
         </div>
       </div>
     `;
@@ -709,9 +776,20 @@ export class ReadingDossier {
       AudioSynthesizer.speak(info.targetWord);
     });
 
-    slot.querySelector('.btn-close-drawer')?.addEventListener('click', () => {
-      this.closeVocabDrawer();
+    slot.querySelectorAll('.btn-close-drawer').forEach(btn => {
+      btn.addEventListener('click', () => {
+        this.closeVocabDrawer();
+      });
     });
+  }
+
+  private formatReadingTime(timeStr: string): string {
+    if (!timeStr) return '';
+    return timeStr
+      .replace(/\bmin\b/i, t('common.minute_short', undefined, 'min'))
+      .replace(/\(Intensive\)/i, `(${t('reading.mode_intensive_label', undefined, 'Intensive')})`)
+      .replace(/\(Extensive\)/i, `(${t('reading.mode_extensive_label', undefined, 'Extensive')})`)
+      .toUpperCase();
   }
 
   private escapeHtml(str: string): string {
@@ -759,43 +837,44 @@ export class ReadingDossier {
     slot.innerHTML = `
       <!-- Pass 1 Skim Timer & Focus Mode Bar -->
       <div class="skim-timer-bar">
-        <div>
-          <span>SKIM COUNTDOWN: </span>
-          <strong class="timer-display-text val-time" role="timer" aria-live="polite" aria-atomic="true" style="font-size: 13px;">00:${String(this.skimSecondsRemaining).padStart(2, '0')}</strong>
+        <div class="skim-timer-info">
+          <span class="skim-timer-label-full">${t('reading.skim_countdown', undefined, 'SKIM COUNTDOWN:')} </span>
+          <span class="skim-timer-label-compact" aria-hidden="true">⏱ </span>
+          <strong class="timer-display-text val-time" role="timer" aria-live="polite" aria-atomic="true">${String(Math.floor(this.skimSecondsRemaining / 60)).padStart(2, '0')}:${String(this.skimSecondsRemaining % 60).padStart(2, '0')}</strong>
         </div>
-        <div style="display: flex; gap: 8px;">
-          <button class="hud-btn btn-toggle-timer" style="padding: 4px 12px; font-size: 11px;">
-            ${this.isSkimTimerRunning ? '⏸ Pause Timer' : '⏱ Start 60s Skim'}
+        <div class="skim-timer-actions">
+          <button type="button" class="hud-btn btn-toggle-timer ${this.isSkimTimerRunning ? 'is-running' : ''}">
+            ${this.isSkimTimerRunning ? t('reading.pause_timer', undefined, '⏸ Pause Timer') : t('reading.start_skim', undefined, '⏱ Start 60s Skim')}
           </button>
-          <button class="hud-btn btn-toggle-focus" style="padding: 4px 12px; font-size: 11px;">
-            ${this.isFocusModeActive ? icon('eye') + ' Unblur Detail' : icon('target') + ' Focus Headings'}
+          <button type="button" class="hud-btn btn-toggle-focus ${this.isFocusModeActive ? 'is-active' : ''}">
+            ${this.isFocusModeActive ? icon('eye') + ' ' + t('reading.unblur_detail', undefined, 'Unblur Detail') : icon('target') + ' ' + t('reading.focus_headings', undefined, 'Focus Headings')}
           </button>
         </div>
       </div>
- 
+
       <!-- Mobile Segmented Split-Screen Tab Switcher (<= 768px) -->
-      <nav class="reading-mobile-tab-bar" role="tablist" aria-label="Reading Mobile View Switcher">
-        <button 
-          type="button" 
-          class="reading-mobile-tab-btn ${this.mobileActiveTab === 'text' ? 'is-active' : ''}" 
-          data-tab="text" 
-          role="tab" 
+      <nav class="reading-mobile-tab-bar" role="tablist" aria-label="${t('reading.mobile_view_switcher_aria', undefined, 'Reading Mobile View Switcher')}">
+        <button
+          type="button"
+          class="reading-mobile-tab-btn ${this.mobileActiveTab === 'text' ? 'is-active' : ''}"
+          data-tab="text"
+          role="tab"
           aria-selected="${this.mobileActiveTab === 'text'}"
         >
-          📖 Reading Text
+          ${icon('book', 14)} ${t('reading.tab_text', undefined, 'Reading Text')}
         </button>
-        <button 
-          type="button" 
-          class="reading-mobile-tab-btn ${this.mobileActiveTab === 'analysis' ? 'is-active' : ''}" 
-          data-tab="analysis" 
-          role="tab" 
+        <button
+          type="button"
+          class="reading-mobile-tab-btn ${this.mobileActiveTab === 'analysis' ? 'is-active' : ''}"
+          data-tab="analysis"
+          role="tab"
           aria-selected="${this.mobileActiveTab === 'analysis'}"
         >
-          🔍 Analysis & Exercises
+          ${icon('search', 14)} ${t('reading.tab_analysis', undefined, 'Analysis & Exercises')}
         </button>
       </nav>
 
-      <div class="reading-pass1-layout" data-mobile-active="${this.mobileActiveTab}" style="display: flex; gap: 24px; width: 100%; align-items: flex-start;">
+      <div class="reading-pass1-layout" data-mobile-active="${this.mobileActiveTab}" style="display: flex; gap: 24px; width: 100%; align-items: flex-start; overflow-y: auto;">
         <!-- Calm Document Reader (Strict 68ch measure & relaxed 1.75 line-height) -->
         <article class="calm-reader reading-text-pane" style="max-width: 68ch;">
           <div class="reading-header">
@@ -808,23 +887,23 @@ export class ReadingDossier {
           </div>
 
           <div class="pass-progression-bar">
-            <button class="hud-btn btn-proceed-next" style="padding: 8px 18px; font-weight: 700;">
+            <button class="hud-btn btn-proceed-next" style="padding: 8px 16px; font-weight: 700;">
               Proceed to Pass 2: Skeleton ${icon('arrowRight')}
             </button>
           </div>
         </article>
 
-        <aside class="reading-sidebar-pane" style="width: 320px; display: flex; flex-direction: column; gap: 16px;">
+        <aside class="reading-sidebar-pane" style="width: 100%; max-width: 320px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px;">
           <!-- Dedicated Vocabulary Drawer Slot -->
           <div class="vocab-drawer-slot"></div>
 
           <div class="reading-sidebar-card">
-            <div class="telemetry-label">Thesis Gist</div>
-            <p class="reading-gist-text" style="font-size: 13px; line-height: 1.5; margin-top: 6px;">${data.thesisGist}</p>
+            <div class="telemetry-label">${t('reading.thesis_gist', undefined, 'Thesis Gist')}</div>
+            <p class="reading-gist-text" style="font-size: var(--font-body-compact); line-height: 1.5; margin-top: 6px;">${data.thesisGist}</p>
           </div>
 
           <div class="reading-sidebar-card">
-            <div class="telemetry-label">Marked Lexical Targets (${data.markedLexicalTargets.length})</div>
+            <div class="telemetry-label">${t('reading.marked_targets', undefined, 'Marked Lexical Targets')} (${data.markedLexicalTargets.length})</div>
             <div class="reading-tag-cloud">
               ${data.markedLexicalTargets.map((t: string) => `
                 <button type="button" class="reading-tag vocab-chip" data-word="${this.escapeHtml(t)}">
@@ -835,12 +914,12 @@ export class ReadingDossier {
           </div>
 
           <div class="reading-sidebar-card">
-            <div class="telemetry-label" style="margin-bottom: 8px;">COMPREHENSION CHECKS</div>
+            <div class="telemetry-label" style="margin-bottom: 8px;">${t('reading.comprehension_checks', undefined, 'COMPREHENSION CHECKS')}</div>
             ${data.comprehensionChecks.map((check: any, idx: number) => `
               <div class="comp-check-item">
                 <div class="comp-question">${idx + 1}. ${check.question}</div>
                 <details class="comp-answer-reveal">
-                  <summary class="hud-btn-link" style="cursor: pointer; color: var(--accent-gold); font-weight: 600;">Reveal Verification</summary>
+                  <summary class="hud-btn-link" style="cursor: pointer; color: var(--accent-gold); font-weight: 600;">${t('reading.reveal_verification', undefined, 'Reveal Verification')}</summary>
                   <p class="comp-answer">${check.answer}</p>
                 </details>
               </div>
@@ -848,18 +927,6 @@ export class ReadingDossier {
           </div>
         </aside>
       </div>
-
-      <!-- Floating Quick-Switch Pill (Mobile <= 768px, >=48x48px Touch Target) -->
-      <button 
-        type="button" 
-        class="reading-mobile-quick-switch-fab" 
-        id="reading-mobile-quick-switch"
-        title="Flip between reading text and analysis"
-        aria-label="${this.mobileActiveTab === 'text' ? 'Switch to Analysis' : 'Switch to Text'}"
-      >
-        <span class="fab-icon">⚡</span>
-        <span class="fab-label">${this.mobileActiveTab === 'text' ? 'Switch to Analysis' : 'Switch to Text'}</span>
-      </button>
     `;
 
     // Render initial drawer state
@@ -885,12 +952,6 @@ export class ReadingDossier {
       });
     });
 
-    // Mobile Floating Quick-Switch Pill
-    const fabBtn = slot.querySelector('#reading-mobile-quick-switch');
-    fabBtn?.addEventListener('click', () => {
-      AudioSynthesizer.play('click');
-      this.toggleMobileActiveTab();
-    });
 
     // Bind clickable vocabulary targets in reading text
     const vocabTargets = slot.querySelectorAll('.vocab-target');
@@ -930,19 +991,23 @@ export class ReadingDossier {
       if (this.isSkimTimerRunning) {
         if (this.skimTimerInterval) clearInterval(this.skimTimerInterval);
         this.isSkimTimerRunning = false;
-        toggleTimerBtn.textContent = '▶ Resume Skim';
+        toggleTimerBtn.classList.remove('is-running');
+        toggleTimerBtn.textContent = t('reading.resume_skim', undefined, '▶ Resume Skim');
       } else {
         this.isSkimTimerRunning = true;
-        toggleTimerBtn.textContent = '⏸ Pause Timer';
+        toggleTimerBtn.classList.add('is-running');
+        toggleTimerBtn.textContent = t('reading.pause_timer', undefined, '⏸ Pause Timer');
         this.skimTimerInterval = setInterval(() => {
           if (this.skimSecondsRemaining > 0) {
             this.skimSecondsRemaining -= 1;
-            if (timerText) timerText.textContent = `00:${String(this.skimSecondsRemaining).padStart(2, '0')}`;
+            if (timerText) timerText.textContent = `${String(Math.floor(this.skimSecondsRemaining / 60)).padStart(2, '0')}:${String(this.skimSecondsRemaining % 60).padStart(2, '0')}`;
           } else {
             clearInterval(this.skimTimerInterval);
             this.isSkimTimerRunning = false;
             AudioSynthesizer.play('chime');
-            toggleTimerBtn.textContent = '✓ Skim Completed';
+            toggleTimerBtn.classList.remove('is-running');
+            toggleTimerBtn.classList.add('is-completed');
+            toggleTimerBtn.textContent = t('reading.skim_completed', undefined, '✓ Skim Completed');
           }
         }, 1000);
       }
@@ -953,10 +1018,12 @@ export class ReadingDossier {
       this.isFocusModeActive = !this.isFocusModeActive;
       if (this.isFocusModeActive) {
         readingBody?.classList.add('skim-focused');
-        toggleFocusBtn.innerHTML = icon('eye') + ' Unblur Detail';
+        toggleFocusBtn.classList.add('is-active');
+        toggleFocusBtn.innerHTML = icon('eye') + ' ' + t('reading.unblur_detail', undefined, 'Unblur Detail');
       } else {
         readingBody?.classList.remove('skim-focused');
-        toggleFocusBtn.innerHTML = icon('target') + ' Focus Headings';
+        toggleFocusBtn.classList.remove('is-active');
+        toggleFocusBtn.innerHTML = icon('target') + ' ' + t('reading.focus_headings', undefined, 'Focus Headings');
       }
     });
 
@@ -1020,7 +1087,7 @@ export class ReadingDossier {
         </div>
 
         <div class="pass-progression-bar">
-          <button class="hud-btn btn-proceed-next" style="padding: 8px 18px; font-weight: 700;">
+          <button class="hud-btn btn-proceed-next" style="padding: 8px 16px; font-weight: 700;">
             Proceed to Pass 3: Lexical Mining ${icon('arrowRight')}
           </button>
         </div>
@@ -1051,7 +1118,7 @@ export class ReadingDossier {
         <div class="mining-card-mount"></div>
 
         <div class="pass-progression-bar" style="margin-top: 16px;">
-          <button class="hud-btn btn-proceed-next" style="padding: 8px 18px; font-weight: 700;">
+          <button class="hud-btn btn-proceed-next" style="padding: 8px 16px; font-weight: 700;">
             Proceed to Pass 4: Critical Synthesis ${icon('arrowRight')}
           </button>
         </div>
@@ -1080,7 +1147,9 @@ export class ReadingDossier {
       },
       back: {
         promptLabel: 'DEFINITION & ETYMOLOGY',
-        mainText: `${item.definition}\n\nVietnamese: "${item.vietnamese}"`,
+        definition: item.definition,
+        vietnamese: item.vietnamese,
+        example: item.contextSentence,
         subText: `Collocations: ${item.collocations.join(', ')} • ${item.etymology}`,
         ipa: item.ipa
       },
@@ -1144,13 +1213,13 @@ export class ReadingDossier {
         </div>
 
         <div class="synthesis-card">
-          <div class="telemetry-label">Reverse-Engineering Reconstruction Prompt</div>
+          <div class="telemetry-label">${t('reading.reconstruction_prompt_label', undefined, 'Reverse-Engineering Reconstruction Prompt')}</div>
           <p class="synthesis-reconstruction-prompt" style="max-width: 68ch; line-height: 1.62;">
             ${synthesis.reconstructionPrompt || 'Close this dossier. In your notebook or writing buffer, reconstruct the central thesis of the article in exactly 3 complex sentences utilizing at least 3 of the mined vocabulary items.'}
           </p>
           <div style="margin-top: 16px;">
-            <button class="hud-btn btn-finish-reading" style="padding: 10px 20px; font-weight: 700; background: var(--accent-gold); color: var(--bg-canvas); border: none; box-shadow: var(--shadow-glow);">
-              Complete Intensive Pass & Log to Record
+            <button class="hud-btn btn-finish-reading" style="width: 100%; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 10px 20px; font-weight: 700; background: var(--accent-gold); color: var(--bg-canvas); border: none; border-radius: var(--radius-btn, 10px); box-shadow: var(--shadow-glow);">
+              ${t('reading.btn_complete_pass', undefined, 'Complete Intensive Pass & Log to Record')}
             </button>
           </div>
         </div>
@@ -1221,5 +1290,11 @@ export class ReadingDossier {
       }
     }
     return false;
+  }
+
+  public teardown(): void {
+    this.clearSkimTimer();
+    this.closeVocabDrawer();
+    this.currentCardHandle = null;
   }
 }

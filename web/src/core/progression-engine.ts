@@ -7,7 +7,12 @@
  */
 
 import { AudioSynthesizer } from './audio-synthesizer';
+import { AcousticHaptics } from './acoustic-haptics';
 import { StorageManager } from '../utils/storage';
+import { WorldStateEngine } from './goap/world-state';
+import { GoalArbiter } from './goap/goal-arbiter';
+import { GoapPlanner } from './goap/planner';
+import { DEFAULT_GOAP_ACTIONS } from './goap/action-bank';
 
 export interface DailyQuest {
   id: string;
@@ -75,6 +80,31 @@ export const DEFAULT_DAILY_QUESTS: DailyQuest[] = [
   }
 ];
 
+export function generateDynamicQuests(): DailyQuest[] {
+  try {
+    const ws = WorldStateEngine.getCurrentState(20);
+    const goal = GoalArbiter.selectGoal(ws);
+    const plan = GoapPlanner.plan(ws, goal, DEFAULT_GOAP_ACTIONS);
+
+    if (plan && plan.actions.length > 0) {
+      return plan.actions.slice(0, 3).map((act, idx) => ({
+        id: `quest_goap_${act.id}_${idx}`,
+        title: act.title,
+        description: `Complete ${act.title} to overcome ${ws.weakestSkill} bottlenecks`,
+        current: 0,
+        target: act.id === 'act_srs_review' ? 15 : (act.id === 'act_mistake_blitz' ? 2 : 1),
+        xpReward: 50 + idx * 25,
+        completed: false,
+        category: act.id.replace('act_', '')
+      }));
+    }
+  } catch {
+    // Safe degrade to defaults if planner unavailable
+  }
+
+  return structuredClone(DEFAULT_DAILY_QUESTS);
+}
+
 export function getTodayString(): string {
   const d = new Date();
   const year = d.getFullYear();
@@ -91,6 +121,9 @@ export function getYesterdayString(): string {
   const day = String(d.getDate()).padStart(2, '0');
   return `${year}-${month}-${day}`;
 }
+
+export const getDaysBetween = (d1: string, d2: string): number =>
+  (!d1 || !d2) ? 999 : Math.round(Math.abs(Date.parse(d2) - Date.parse(d1)) / 864e5);
 
 export function calculateLevelFromXP(xp: number): number {
   const validXp = Math.max(0, xp || 0);
@@ -168,13 +201,13 @@ export class ProgressionEngine {
               lastQuestDate: parsed.lastQuestDate || getTodayString(),
               quests: Array.isArray(parsed.quests) && parsed.quests.length === 3
                 ? parsed.quests
-                : JSON.parse(JSON.stringify(DEFAULT_DAILY_QUESTS))
+                : generateDynamicQuests()
             };
 
             // Check if day changed to reset daily quests
             const today = getTodayString();
             if (loadedState.lastQuestDate && loadedState.lastQuestDate !== today) {
-              loadedState.quests = JSON.parse(JSON.stringify(DEFAULT_DAILY_QUESTS));
+              loadedState.quests = generateDynamicQuests();
               loadedState.lastQuestDate = today;
             }
 
@@ -205,7 +238,7 @@ export class ProgressionEngine {
       streak: initialStreak,
       lastActiveDate: initialLastActive,
       lastQuestDate: getTodayString(),
-      quests: JSON.parse(JSON.stringify(DEFAULT_DAILY_QUESTS))
+      quests: generateDynamicQuests()
     };
 
     this.persist(defaultState);
@@ -263,7 +296,16 @@ export class ProgressionEngine {
     } else if (!this.state.lastActiveDate) {
       this.state.streak = 1;
     } else {
-      this.state.streak = 1;
+      const daysDiff = getDaysBetween(this.state.lastActiveDate, today);
+      if (daysDiff === 2) {
+        // Rest Day Shield: Missed exactly 1 day. Preserve streak continuity!
+        this.state.streak += 1;
+        try {
+          AcousticHaptics.chime();
+        } catch { }
+      } else {
+        this.state.streak = 1;
+      }
     }
 
     this.state.lastActiveDate = today;
@@ -311,15 +353,21 @@ export class ProgressionEngine {
 
     // Normalize category
     const cat = category.toLowerCase().trim();
+    const ALIASES: Record<string, string[]> = {
+      srs: ['colloc', 'vocab', 'srs', 'flashcard', 'srs_review'],
+      srs_review: ['colloc', 'vocab', 'srs', 'flashcard', 'srs_review'],
+      mistake_blitz: ['mistake', 'mistake_blitz', 'serl', 'rehab'],
+      listening_traps: ['listening', 'listening_traps', 'speech'],
+      weakness_drill: ['drill', 'drills', 'weakness_drill'],
+      franklin_studio: ['writing', 'copywork', 'franklin_studio'],
+      studio: ['speech', 'speaking', 'listening', 'grammar', 'studio'],
+      copywork: ['writing', 'copywork']
+    };
 
     for (const quest of this.state.quests) {
       if (quest.completed) continue;
 
-      const matches =
-        quest.category === cat ||
-        (quest.category === 'srs' && (cat === 'colloc' || cat === 'vocab' || cat === 'srs' || cat === 'flashcard')) ||
-        (quest.category === 'studio' && (cat === 'speech' || cat === 'speaking' || cat === 'listening' || cat === 'grammar' || cat === 'studio')) ||
-        (quest.category === 'copywork' && (cat === 'writing' || cat === 'copywork'));
+      const matches = quest.category === cat || (ALIASES[quest.category]?.includes(cat) ?? false);
 
       if (matches) {
         quest.current = Math.min(quest.target, quest.current + amount);
@@ -336,7 +384,12 @@ export class ProgressionEngine {
 
     if (completedAny) {
       try {
-        AudioSynthesizer.play('absorb');
+        const allCompletedNow = this.state.quests.every(q => q.completed);
+        if (allCompletedNow) {
+          AcousticHaptics.chime();
+        } else {
+          AudioSynthesizer.play('absorb');
+        }
         if (typeof window !== 'undefined' && (window as any).ParticleCanvas) {
           (window as any).ParticleCanvas.burst();
         }
@@ -352,7 +405,7 @@ export class ProgressionEngine {
   }
 
   public resetDailyQuests(): void {
-    this.state.quests = JSON.parse(JSON.stringify(DEFAULT_DAILY_QUESTS));
+    this.state.quests = generateDynamicQuests();
     this.state.lastQuestDate = getTodayString();
     this.persist(this.state);
     this.notifyListeners();
@@ -365,7 +418,7 @@ export class ProgressionEngine {
       streak: 0,
       lastActiveDate: '',
       lastQuestDate: getTodayString(),
-      quests: JSON.parse(JSON.stringify(DEFAULT_DAILY_QUESTS))
+      quests: generateDynamicQuests()
     };
     this.persist(this.state);
     this.notifyListeners();

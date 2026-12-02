@@ -1,0 +1,167 @@
+/**
+ * Email tab: business email builder. Pick a scenario, slide between informal, neutral and
+ * formal versions of the same email, and build a draft by tapping phrase tiles.
+ */
+
+import emailData from '../assets/data/email-builder.json';
+import { t } from '../core/i18n';
+import { AcousticHaptics } from '../core/acoustic-haptics';
+
+type Register = 'informal' | 'neutral' | 'formal';
+
+interface Tile { category: string; phrase: string; register: Register }
+interface Scenario { id: string; title: string; recipient: string; goal: string; registers: Record<Register, string> }
+
+const REGISTERS: Register[] = ['informal', 'neutral', 'formal'];
+const REGISTER_LABEL: Record<Register, string> = { informal: 'Informal', neutral: 'Neutral', formal: 'Formal' };
+const CATEGORIES = ['Opening', 'Context', 'The ask', 'Softening', 'Sign-off'];
+
+const esc = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
+
+const data = emailData as { tiles: Tile[]; scenarios: Scenario[] };
+
+// Kept at module level so the draft and selections survive tab switches within the session.
+let scenarioIndex = 0;
+let registerIndex = 1;
+let draft = '';
+
+function fallbackCopy(text: string): void {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.top = '-9999px';
+  ta.style.left = '-9999px';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+  } catch {
+    // ignore
+  }
+  document.body.removeChild(ta);
+}
+
+export function renderEmailBuilder(): HTMLElement {
+  const root = document.createElement('div');
+  root.className = 'email-builder';
+  const scenario = data.scenarios[scenarioIndex];
+  const register = REGISTERS[registerIndex];
+
+  const scenarioButtons = data.scenarios.map((s, i) => `
+    <button type="button" class="drill-chip" data-scenario="${i}" aria-pressed="${i === scenarioIndex}">${esc(s.title)}</button>`).join('');
+
+  const tiles = CATEGORIES.map(cat => {
+    const items = data.tiles.filter(t => t.category === cat);
+    return `<section class="email-tile-group"><h3 class="drill-kicker">${esc(cat)}</h3><div class="email-tiles">${items.map(t => `
+      <button type="button" class="email-tile email-tile-${t.register}" data-phrase="${esc(t.phrase)}">${esc(t.phrase)}</button>`).join('')}</div></section>`;
+  }).join('');
+
+  root.innerHTML = `
+    <p class="drill-note">${t('email.goal_label', undefined, 'Goal')}: ${esc(scenario.goal)} • ${t('email.to_label', undefined, 'To')}: ${esc(scenario.recipient)}</p>
+    <div class="drill-chips" role="group" aria-label="${t('email.scenario_chips_aria', undefined, 'Select scenario')}">${scenarioButtons}</div>
+    <div class="email-register">
+      <label class="drill-kicker" for="email-register-slider">${t('email.tone_label', undefined, 'Tone')}: <span class="drill-mono" data-register-label>${REGISTER_LABEL[register]}</span></label>
+      <input type="range" id="email-register-slider" class="email-slider" min="0" max="2" step="1" value="${registerIndex}" aria-valuetext="${REGISTER_LABEL[register]}">
+      <div class="email-register-scale drill-mono"><span>${t('email.reg_informal', undefined, 'Informal')}</span><span>${t('email.reg_neutral', undefined, 'Neutral')}</span><span>${t('email.reg_formal', undefined, 'Formal')}</span></div>
+    </div>
+    <pre class="email-sample" data-sample>${esc(scenario.registers[register])}</pre>
+    <h3 class="drill-kicker">${t('email.phrase_tiles', undefined, 'Phrase tiles')}</h3>
+    ${tiles}
+    <label class="drill-kicker" for="email-draft">${t('email.your_draft', undefined, 'Your draft')}</label>
+    <textarea id="email-draft" class="email-draft" rows="6" placeholder="${t('email.placeholder', undefined, 'Tap tiles to build your email')}">${esc(draft)}</textarea>
+    <div class="drill-actions" style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+      <button type="button" class="drill-btn" data-copy style="display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+        <span class="copy-icon" aria-hidden="true" style="font-size: 16px;">📋</span>
+        <span class="copy-label">${t('email.copy_draft', undefined, 'Copy draft')}</span>
+      </button>
+      <button type="button" class="drill-btn drill-btn-ghost" data-clear>${t('email.clear_draft', undefined, 'Clear draft')}</button>
+      <span class="email-copy-feedback" aria-live="polite" style="font-size: var(--font-kicker); font-family: var(--font-mono); color: var(--accent-gold); opacity: 0; transition: opacity 0.2s ease;"></span>
+    </div>`;
+
+  root.addEventListener('click', e => {
+    const target = (e.target as HTMLElement).closest<HTMLElement>('[data-scenario], [data-phrase], [data-clear], [data-copy]');
+    if (!target) return;
+    if (target.dataset.scenario !== undefined) {
+      AcousticHaptics.tap();
+      scenarioIndex = Number(target.dataset.scenario);
+      rerender(root);
+      return;
+    }
+    if (target.dataset.phrase !== undefined) {
+      AcousticHaptics.tap();
+      const area = root.querySelector('#email-draft') as HTMLTextAreaElement;
+      draft = (draft ? draft.replace(/\s*$/, ' ') : '') + target.dataset.phrase;
+      area.value = draft;
+      area.focus();
+      return;
+    }
+    if (target.dataset.copy !== undefined) {
+      const area = root.querySelector('#email-draft') as HTMLTextAreaElement;
+      const textToCopy = (area ? area.value : draft) || draft;
+      if (!textToCopy.trim()) {
+        AcousticHaptics.nudge();
+        return;
+      }
+      const copyBtn = root.querySelector('[data-copy]') as HTMLElement | null;
+      const copyIcon = copyBtn?.querySelector('.copy-icon') as HTMLElement | null;
+      const copyLabel = copyBtn?.querySelector('.copy-label') as HTMLElement | null;
+      const feedback = root.querySelector('.email-copy-feedback') as HTMLElement | null;
+
+      const onSuccess = () => {
+        AcousticHaptics.chime();
+        if (copyIcon) copyIcon.textContent = '✓';
+        if (copyLabel) copyLabel.textContent = t('email.copied', undefined, 'Copied!');
+        if (feedback) {
+          feedback.textContent = `✓ ${t('email.copied', undefined, 'Copied!')}`;
+          feedback.style.opacity = '1';
+        }
+        setTimeout(() => {
+          if (copyIcon) copyIcon.textContent = '📋';
+          if (copyLabel) copyLabel.textContent = t('email.copy_draft', undefined, 'Copy draft');
+          if (feedback) feedback.style.opacity = '0';
+        }, 2000);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy).then(onSuccess).catch(() => {
+          fallbackCopy(textToCopy);
+          onSuccess();
+        });
+      } else {
+        fallbackCopy(textToCopy);
+        onSuccess();
+      }
+      return;
+    }
+    if (target.dataset.clear !== undefined) {
+      AcousticHaptics.tap();
+      draft = '';
+      const area = root.querySelector('#email-draft') as HTMLTextAreaElement;
+      if (area) area.value = '';
+      return;
+    }
+  });
+
+  root.addEventListener('input', e => {
+    const target = e.target as HTMLElement;
+    if (target.id === 'email-draft') {
+      draft = (target as HTMLTextAreaElement).value;
+    } else if (target.id === 'email-register-slider') {
+      // Update in place so the slider keeps focus while dragging.
+      registerIndex = Number((target as HTMLInputElement).value);
+      const register = REGISTERS[registerIndex];
+      (target as HTMLInputElement).setAttribute('aria-valuetext', REGISTER_LABEL[register]);
+      (root.querySelector('[data-register-label]') as HTMLElement).textContent = REGISTER_LABEL[register];
+      (root.querySelector('[data-sample]') as HTMLElement).textContent = data.scenarios[scenarioIndex].registers[register];
+    }
+  });
+
+  return root;
+}
+
+function rerender(root: HTMLElement): void {
+  const parent = root.parentElement;
+  const fresh = renderEmailBuilder();
+  if (parent) parent.replaceChild(fresh, root);
+}

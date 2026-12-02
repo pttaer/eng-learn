@@ -9,6 +9,8 @@ import { Cefr, srsTier } from '../core/cefr';
 import { levelsWithContent, defaultLevel, levelChipsHtml } from '../core/level-filter';
 import { SkillTreeEngine } from '../core/skill-tree-engine';
 import { feedback } from '../core/feedback';
+import { t } from '../core/i18n';
+import { illustration } from '../utils/illustrations';
 
 export type GrammarMode = string;
 
@@ -65,6 +67,9 @@ export class GrammarDossier {
       this.filterDeck();
       if (this.container.isConnected) this.render();
     });
+    window.addEventListener('eng:locale-changed', () => {
+      if (this.container.isConnected) this.render();
+    });
   }
 
   private modesAtLevel(): GrammarMode[] {
@@ -85,31 +90,51 @@ export class GrammarDossier {
     const modes = this.modesAtLevel();
 
     this.container.innerHTML = `
+      <!-- Grammar Codex Hero Banner -->
+      <div class="app-hero-banner grammar-hero-banner" style="margin-bottom: var(--space-12, 12px);">
+        <div class="app-hero-banner-content">
+          <span class="telemetry-label" style="color: var(--accent-gold); font-size: var(--font-kicker); font-family: var(--font-mono); font-weight: 700;">
+            ${t('grammar.title', undefined, 'GRAMMAR CODEX & GAUNTLET')}
+          </span>
+          <h2 style="margin: 0; font-size: var(--font-h3, 16px); font-weight: 700; color: var(--ink-primary); line-height: 1.3;">
+            ${modeTitles[this.activeMode] || prettyMode(this.activeMode)}
+          </h2>
+          <div style="font-size: var(--font-kicker); color: var(--ink-secondary); display: flex; gap: 8px; flex-wrap: wrap;">
+            <span>CEFR ${this.activeLevel}</span>
+            <span>•</span>
+            <span>NODE ${this.currentIndex + 1} / ${Math.max(1, this.currentList.length)}</span>
+          </div>
+        </div>
+        <div class="app-hero-banner-art">
+          ${illustration('grammar', { size: 'banner', ariaLabel: t('grammar.title', undefined, 'Grammar Codex') })}
+        </div>
+      </div>
+
       <div class="dossier-control-bar">
         <div class="dossier-tabs grammar-mode-tabs">
-          <button type="button" class="hud-btn btn-jump-tenses" style="border-color: var(--accent-gold); color: var(--accent-gold); font-weight: 700;">
-            ${icon('zap')} ✦ 12 TENSES MASTER VAULT
+          <button type="button" class="hud-btn btn-jump-tenses" style="background: var(--accent-gold-soft); border-color: transparent; color: var(--accent-gold); font-weight: 700; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;">
+            ${icon('clock', 13)} ${t('dossier.twelve_verb_tenses')}
           </button>
           ${modes.map(m => `<button class="hud-btn mode-tab ${this.activeMode === m ? 'active' : ''}" data-mode="${m}">${MODE_TABS[m] || prettyMode(m)}</button>`).join('')}
         </div>
 
         <div class="grammar-level-selector">
-          <span class="telemetry-label" style="margin-right: 8px;">LEVEL:</span>
+          <span class="telemetry-label" style="margin-right: 8px;">${t('category.level')}:</span>
           ${levelChipsHtml(levelsWithContent(this.allDeck), this.activeLevel)}
         </div>
       </div>
 
       <div class="vocab-telemetry-banner">
         <div class="telemetry-item">
-          <span class="telemetry-label">SYNTACTIC DRILL RUN</span>
-          <span class="telemetry-value streak-counter">${this.reviewCountInRun} TRANSFORMATIONS</span>
+          <span class="telemetry-label">${t('grammar.syntactic_drill_run', undefined, 'SYNTACTIC DRILL RUN')}</span>
+          <span class="telemetry-value streak-counter">${this.reviewCountInRun} ${t('grammar.transformations', undefined, 'TRANSFORMATIONS')}</span>
         </div>
         <div class="telemetry-item">
-          <span class="telemetry-label">COGNITIVE LOAD FACTOR</span>
-          <span class="telemetry-value">${this.activeLevel === 'C1' || this.activeLevel === 'C2' ? 'EF 2.30 (HIGH COGNITIVE)' : 'EF 2.50 (CANONICAL)'}</span>
+          <span class="telemetry-label">${t('grammar.cognitive_load_factor', undefined, 'COGNITIVE LOAD FACTOR')}</span>
+          <span class="telemetry-value">${this.activeLevel === 'C1' || this.activeLevel === 'C2' ? t('grammar.tier_advanced', undefined, 'Advanced Tier') : t('grammar.tier_standard', undefined, 'Standard Tier')}</span>
         </div>
         <div class="telemetry-item">
-          <span class="telemetry-label">SYNTAX CLASSIFIER</span>
+          <span class="telemetry-label">${t('grammar.syntax_classifier', undefined, 'SYNTAX CLASSIFIER')}</span>
           <span class="telemetry-value">${modeTitles[this.activeMode] || prettyMode(this.activeMode).toUpperCase()}</span>
         </div>
       </div>
@@ -117,9 +142,9 @@ export class GrammarDossier {
       <div class="dossier-card-slot"></div>
 
       <div class="dossier-nav-bar">
-        <button class="hud-btn nav-btn-prev">${icon('arrowLeft')} Prev</button>
-        <span class="telemetry-value card-counter">SYNTAX NODE ${this.currentIndex + 1} / ${Math.max(1, this.currentList.length)}</span>
-        <button class="hud-btn nav-btn-next">Next ${icon('arrowRight')}</button>
+        <button class="hud-btn nav-btn-prev">${icon('arrowLeft')} ${t('action.prev')}</button>
+        <span class="telemetry-value card-counter">${t('grammar.syntax_node_counter', { current: this.currentIndex + 1, total: Math.max(1, this.currentList.length) }, `SYNTAX NODE ${this.currentIndex + 1} / ${Math.max(1, this.currentList.length)}`)}</span>
+        <button class="hud-btn nav-btn-next">${t('action.next')} ${icon('arrowRight')}</button>
       </div>
     `;
 
@@ -177,7 +202,7 @@ export class GrammarDossier {
     this.renderCurrentCard();
     const counter = this.container.querySelector('.card-counter');
     if (counter) {
-      counter.textContent = `SYNTAX NODE [ ${this.currentIndex + 1} / ${Math.max(1, this.currentList.length)} ]`;
+      counter.textContent = t('grammar.syntax_node_counter', { current: this.currentIndex + 1, total: Math.max(1, this.currentList.length) }, `SYNTAX NODE ${this.currentIndex + 1} / ${Math.max(1, this.currentList.length)}`);
     }
   }
 
@@ -189,8 +214,11 @@ export class GrammarDossier {
     if (this.currentList.length === 0) {
       slot.innerHTML = `
         <div class="empty-state-notice">
+          <div class="app-illustration-wrap" style="margin-bottom: var(--space-12, 12px);">
+            ${illustration('no-data', { size: 'empty', ariaLabel: t('vocab.empty_tier') })}
+          </div>
           <div class="telemetry-label">[TIER DEPLETED]</div>
-          <p>No grammar items available for this mode and difficulty level.</p>
+          <p>${t('vocab.empty_tier')}</p>
         </div>
       `;
       return;
@@ -204,40 +232,40 @@ export class GrammarDossier {
       statusBadge = srsState.repetitions >= 3 ? 'MASTERED' : 'REVIEW';
     }
 
-    const categoryLabel = `${item.mode.replace('_', ' ')} [${item.cefrLevel}]`;
+    const categoryLabel = `${prettyMode(item.mode)} · ${item.cefrLevel}`;
 
     // FRONT: Prompt sentence, Cue, Formula Bar, and Interactive Transformation Console (ENG-60)
     const frontEl = document.createElement('div');
     frontEl.className = 'grammar-front-content';
     frontEl.innerHTML = `
-      <div class="card-prompt-label">SYNTACTIC TRANSFORMATION // ${item.title.toUpperCase()}</div>
-      <div class="card-main-text" style="font-size: 16px; line-height: 1.62; font-weight: 500; max-width: 68ch; margin: 10px 0;">
+      <div class="card-prompt-label">SYNTAX // ${item.title.toUpperCase()}</div>
+      <div class="card-main-text" style="font-family: var(--font-sans); font-size: var(--font-learn-prompt, clamp(17px, 2.5vw, 20px)); line-height: var(--font-learn-prompt-line, 1.55); font-weight: 600; max-width: 68ch; margin: 10px 0; letter-spacing: -0.01em;">
         "${item.promptSentence}"
       </div>
-      <div class="card-sub-text" style="font-family: var(--font-mono); font-size: 12px; margin-bottom: 8px;">
+      <div class="card-sub-text" style="font-family: var(--font-mono); font-size: var(--font-body-compact); margin-bottom: 8px;">
         CUE: ${item.grammaticalCue}
       </div>
       <div class="grammar-formula-bar" style="margin-bottom: 12px;">
-        [ STEP-BY-STEP SYNTACTIC FORMULA ]: ${item.formula}
+        [ ${t('grammar.formula_step', undefined, 'STEP-BY-STEP SYNTACTIC FORMULA')} ]: ${item.formula}
       </div>
 
       <!-- Interactive Syntactic Transformation Console (ENG-60) -->
       <div class="grammar-transform-console">
         <label for="grammar-transform-input" class="telemetry-label" style="display: block; margin-bottom: 6px;">
-          [ ACTIVE SYNTACTIC TRANSFORMATION INPUT ]:
+          [ ${t('grammar.active_input', undefined, 'SYNTACTIC TRANSFORMATION (OPTIONAL BEFORE FLIP)')} ]:
         </label>
         <div class="grammar-input-row">
           <input
             type="text"
             class="grammar-transform-input"
             id="grammar-transform-input"
-            placeholder="Type transformed syntactic resolution (or press Space to flip)..."
+            placeholder="${t('placeholder.type_response')}"
             autocomplete="off"
             spellcheck="false"
-            aria-label="Type transformed syntactic resolution"
+            aria-label="${t('grammar.transform_input_aria', undefined, 'Type transformed syntactic resolution')}"
           />
-          <button type="button" class="hud-btn grammar-verify-btn" aria-label="Verify Transformation">
-            ${icon('zap', 14)} [ Verify Transformation ]
+          <button type="button" class="hud-btn grammar-verify-btn" aria-label="${t('grammar.verify_transformation_aria', undefined, 'Verify Transformation')}" data-i18n="grammar.verify_transformation">
+            ${icon('zap', 14)} [ ${t('grammar.verify_transformation', undefined, 'Verify Transformation')} ]
           </button>
         </div>
         <div class="grammar-diff-feedback grammar-diff-preview" aria-live="polite"></div>
@@ -252,14 +280,14 @@ export class GrammarDossier {
     const repairDiffHtml = this.formatRepairDiffHtml(diffTokens);
 
     backEl.innerHTML = `
-      <div class="card-prompt-label">TARGET RESOLUTION // ${item.title.toUpperCase()}</div>
-      <div class="card-main-text" style="font-size: 16px; line-height: 1.62; font-weight: 700; max-width: 68ch; margin: 10px 0;">
+      <div class="card-prompt-label">${t('grammar.target_resolution', undefined, 'TARGET RESOLUTION')} // ${item.title.toUpperCase()}</div>
+      <div class="card-main-text" style="font-family: var(--font-sans); font-size: var(--font-learn-prompt, clamp(17px, 2.5vw, 20px)); line-height: var(--font-learn-prompt-line, 1.55); font-weight: 700; max-width: 68ch; margin: 10px 0; letter-spacing: -0.01em;">
         "${item.targetTransformation}"
       </div>
 
       <!-- Syntactic Repair Diff -->
       <div class="grammar-repair-diff-box">
-        <div class="telemetry-label" style="margin-bottom: 4px;">[SYNTACTIC REPAIR DIFF: BASELINE → TRANSFORMED]</div>
+        <div class="telemetry-label" style="margin-bottom: 4px;">${t('grammar.repair_diff_title', undefined, 'SYNTACTIC REPAIR DIFF: BASELINE → TRANSFORMED')}</div>
         <div class="repair-diff-content" style="line-height: 1.8;">
           ${repairDiffHtml}
         </div>
@@ -267,25 +295,25 @@ export class GrammarDossier {
 
       <!-- Formula Bar -->
       <div class="grammar-formula-bar">
-        [ STEP-BY-STEP SYNTACTIC MATRIX ]: ${item.formula}
+        ${t('grammar.syntactic_matrix_step', undefined, 'STEP-BY-STEP SYNTACTIC MATRIX')}: ${item.formula}
       </div>
 
       <!-- Vietnamese Comparative Syntax Drawer -->
       <div class="grammar-vietnamese-callout">
-        <strong>[VIETNAMESE L1 COMPARATIVE INTERFERENCE]:</strong>
+        <strong style="white-space: normal; overflow-wrap: anywhere;">${t('grammar.l1_interference', undefined, 'VIETNAMESE L1 COMPARATIVE INTERFERENCE')}:</strong>
         ${item.vietnamese}
       </div>
 
       <!-- Rhetorical Analysis -->
       <div class="grammar-analysis-box" style="margin-top: 8px;">
-        <span class="telemetry-label">[RHETORICAL & SYNTACTIC ANALYSIS]:</span>
-        <p style="font-size: 13px; line-height: 1.5; margin-top: 4px;">${item.analysis}</p>
+        <span class="telemetry-label">${t('grammar.rhetorical_analysis', undefined, 'RHETORICAL & SYNTACTIC ANALYSIS')}:</span>
+        <p style="font-size: var(--font-body-compact); line-height: 1.5; margin-top: 4px;">${item.analysis}</p>
       </div>
 
       <!-- Contrastive Advanced Register Exemplar -->
       <div class="grammar-exemplar-box" style="margin-top: 8px;">
-        <span class="telemetry-label">[CONTRASTIVE EXEMPLAR IN ADVANCED REGISTER]:</span>
-        <blockquote style="font-style: italic; border-left: 2px solid var(--accent-gold); padding-left: 10px; margin: 6px 0; font-size: 13px; line-height: 1.5;">
+        <span class="telemetry-label">${t('grammar.contrastive_exemplar', undefined, 'CONTRASTIVE EXEMPLAR IN ADVANCED REGISTER')}:</span>
+        <blockquote style="font-style: italic; border-left: 2px solid var(--accent-gold); padding-left: 10px; margin: 6px 0; font-size: var(--font-body-compact); line-height: 1.5;">
           "${item.exemplarContext}"
         </blockquote>
       </div>
@@ -297,6 +325,7 @@ export class GrammarDossier {
       category: categoryLabel,
       indexStr: `[ ${this.currentIndex + 1} / ${this.currentList.length} ]`,
       statusBadge,
+      hideFrontRating: true,
       front: {
         customContent: frontEl,
         mainText: item.promptSentence
@@ -340,17 +369,20 @@ export class GrammarDossier {
         return;
       }
 
-      const diffTokens = computeDiffTokens(userText, targetText);
+      const cleanUser = userText.replace(/[’‘]/g, "'").replace(/[“”]/g, '"');
+      const cleanTarget = targetText.replace(/[’‘]/g, "'").replace(/[“”]/g, '"');
+
+      const diffTokens = computeDiffTokens(cleanUser, cleanTarget);
       let matchCount = 0;
       for (const token of diffTokens) {
         if (token.type === 'match') {
           matchCount += token.value.length;
         }
       }
-      const maxLen = Math.max(targetText.length, userText.length);
+      const maxLen = Math.max(cleanTarget.length, cleanUser.length);
       const accuracyPct = maxLen === 0 ? 100 : Math.round((matchCount / maxLen) * 100);
-      const isCaseInsensitiveExact = userText.toLowerCase() === targetText.toLowerCase() ||
-        userText.toLowerCase().replace(/[.,!?;:]$/, '') === targetText.toLowerCase().replace(/[.,!?;:]$/, '');
+      const isCaseInsensitiveExact = cleanUser.toLowerCase() === cleanTarget.toLowerCase() ||
+        cleanUser.toLowerCase().replace(/[.,!?;:]$/, '') === cleanTarget.toLowerCase().replace(/[.,!?;:]$/, '');
       const isSuccess = isCaseInsensitiveExact || accuracyPct >= 90;
 
       const diffHtml = this.formatInlineDiffHtml(diffTokens);
@@ -474,7 +506,7 @@ export class GrammarDossier {
     this.renderCurrentCard();
     const counter = this.container.querySelector('.card-counter');
     if (counter) {
-      counter.textContent = `SYNTAX NODE [ ${this.currentIndex + 1} / ${Math.max(1, this.currentList.length)} ]`;
+      counter.textContent = t('grammar.syntax_node_counter', { current: this.currentIndex + 1, total: Math.max(1, this.currentList.length) }, `SYNTAX NODE ${this.currentIndex + 1} / ${Math.max(1, this.currentList.length)}`);
     }
   }
 

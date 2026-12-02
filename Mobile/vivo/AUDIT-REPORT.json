@@ -1,0 +1,3902 @@
+[
+  {
+    "screen": "01-onboarding-placement/01-placement-intro-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn placement-start btn-start-placement apple-press",
+    "height": 44,
+    "width": 294,
+    "text": "Bắt đầu (khoảng 2 phút)"
+  },
+  {
+    "screen": "01-onboarding-placement/01-placement-intro-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn placement-skip apple-press",
+    "height": 43,
+    "width": 294,
+    "text": "Bỏ qua và bắt đầu ở A1"
+  },
+  {
+    "screen": "01-onboarding-placement/02-placement-question-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn placement-option apple-press",
+    "height": 43,
+    "width": 294,
+    "text": "1.\ncửa hàng"
+  },
+  {
+    "screen": "01-onboarding-placement/02-placement-question-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn placement-option apple-press",
+    "height": 43,
+    "width": 294,
+    "text": "2.\ncửa ra vào"
+  },
+  {
+    "screen": "01-onboarding-placement/02-placement-question-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn placement-option apple-press",
+    "height": 43,
+    "width": 294,
+    "text": "3.\nnhà bếp"
+  },
+  {
+    "screen": "01-onboarding-placement/02-placement-question-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn placement-option apple-press",
+    "height": 43,
+    "width": 294,
+    "text": "4.\ncái ghế"
+  },
+  {
+    "screen": "01-onboarding-placement/02-placement-question-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn placement-skip apple-press",
+    "height": 43,
+    "width": 294,
+    "text": "Bỏ qua bài khảo sát"
+  },
+  {
+    "screen": "02-navigation-hud/05-settings-dossier-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-toggle-haptics active",
+    "height": 40,
+    "width": 302,
+    "text": "Đang bật âm thanh & rung cảm ứng"
+  },
+  {
+    "screen": "02-navigation-hud/05-settings-dossier-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-toggle-haptics active",
+    "height": 40,
+    "width": 302,
+    "text": "Đang bật âm thanh & rung cảm ứng"
+  },
+  {
+    "screen": "02-navigation-hud/05-settings-dossier-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-toggle-haptics active",
+    "height": 40,
+    "width": 302,
+    "text": "Đang bật âm thanh & rung cảm ứng"
+  },
+  {
+    "screen": "02-navigation-hud/06b-multiskill-assessment-intro-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-toggle-haptics active",
+    "height": 40,
+    "width": 302,
+    "text": "Đang bật âm thanh & rung cảm ứng"
+  },
+  {
+    "screen": "02-navigation-hud/06b-multiskill-assessment-intro-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-toggle-haptics active",
+    "height": 40,
+    "width": 302,
+    "text": "Đang bật âm thanh & rung cảm ứng"
+  },
+  {
+    "screen": "02-navigation-hud/06b-multiskill-assessment-intro-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-toggle-haptics active",
+    "height": 40,
+    "width": 302,
+    "text": "Đang bật âm thanh & rung cảm ứng"
+  },
+  {
+    "screen": "02-navigation-hud/06c-multiskill-assessment-question-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-toggle-haptics active",
+    "height": 40,
+    "width": 302,
+    "text": "Đang bật âm thanh & rung cảm ứng"
+  },
+  {
+    "screen": "02-navigation-hud/06c-multiskill-assessment-question-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn quiz-exit-btn apple-press",
+    "height": 43,
+    "width": 59,
+    "text": "Thoát"
+  },
+  {
+    "screen": "02-navigation-hud/06c-multiskill-assessment-question-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn quiz-skip-stage-btn apple-press",
+    "height": 43,
+    "width": 294,
+    "text": "Bỏ qua chặng →"
+  },
+  {
+    "screen": "02-navigation-hud/06c-multiskill-assessment-question-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-toggle-haptics active",
+    "height": 40,
+    "width": 302,
+    "text": "Đang bật âm thanh & rung cảm ứng"
+  },
+  {
+    "screen": "02-navigation-hud/06c-multiskill-assessment-question-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn quiz-exit-btn apple-press",
+    "height": 43,
+    "width": 59,
+    "text": "Thoát"
+  },
+  {
+    "screen": "02-navigation-hud/06c-multiskill-assessment-question-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn quiz-skip-stage-btn apple-press",
+    "height": 43,
+    "width": 294,
+    "text": "Bỏ qua chặng →"
+  },
+  {
+    "screen": "02-navigation-hud/06c-multiskill-assessment-question-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-toggle-haptics active",
+    "height": 40,
+    "width": 302,
+    "text": "Đang bật âm thanh & rung cảm ứng"
+  },
+  {
+    "screen": "02-navigation-hud/06c-multiskill-assessment-question-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn quiz-exit-btn apple-press",
+    "height": 43,
+    "width": 59,
+    "text": "Thoát"
+  },
+  {
+    "screen": "02-navigation-hud/06c-multiskill-assessment-question-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn quiz-skip-stage-btn apple-press",
+    "height": 43,
+    "width": 294,
+    "text": "Bỏ qua chặng →"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-toggle-haptics active",
+    "height": 40,
+    "width": 302,
+    "text": "Đang bật âm thanh & rung cảm ứng"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "B1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn active",
+    "height": 38,
+    "width": 41,
+    "text": "B2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "B1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "B2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn active",
+    "height": 38,
+    "width": 41,
+    "text": "C1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "B1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn active",
+    "height": 38,
+    "width": 41,
+    "text": "B2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "B1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn active",
+    "height": 38,
+    "width": 41,
+    "text": "B2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "B1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn active",
+    "height": 38,
+    "width": 41,
+    "text": "B2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "B1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn active",
+    "height": 38,
+    "width": 41,
+    "text": "B2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-toggle-haptics active",
+    "height": 40,
+    "width": 302,
+    "text": "Đang bật âm thanh & rung cảm ứng"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "B1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn active",
+    "height": 38,
+    "width": 41,
+    "text": "B2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "B1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "B2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn active",
+    "height": 38,
+    "width": 41,
+    "text": "C1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "B1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn active",
+    "height": 38,
+    "width": 41,
+    "text": "B2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "B1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn active",
+    "height": 38,
+    "width": 41,
+    "text": "B2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "B1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn active",
+    "height": 38,
+    "width": 41,
+    "text": "B2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "B1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn active",
+    "height": 38,
+    "width": 41,
+    "text": "B2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-toggle-haptics active",
+    "height": 40,
+    "width": 302,
+    "text": "Đang bật âm thanh & rung cảm ứng"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "B1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn active",
+    "height": 38,
+    "width": 41,
+    "text": "B2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "B1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "B2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn active",
+    "height": 38,
+    "width": 41,
+    "text": "C1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "B1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn active",
+    "height": 38,
+    "width": 41,
+    "text": "B2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "B1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn active",
+    "height": 38,
+    "width": 41,
+    "text": "B2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "B1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn active",
+    "height": 38,
+    "width": 41,
+    "text": "B2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "A2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "B1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn active",
+    "height": 38,
+    "width": 41,
+    "text": "B2"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C1"
+  },
+  {
+    "screen": "02-navigation-hud/06-celestial-radar-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "skill-level-btn ",
+    "height": 38,
+    "width": 41,
+    "text": "C2"
+  },
+  {
+    "screen": "02-navigation-hud/07-rpg-progression-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-toggle-haptics active",
+    "height": 40,
+    "width": 302,
+    "text": "Đang bật âm thanh & rung cảm ứng"
+  },
+  {
+    "screen": "02-navigation-hud/07-rpg-progression-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-toggle-haptics active",
+    "height": 40,
+    "width": 302,
+    "text": "Đang bật âm thanh & rung cảm ứng"
+  },
+  {
+    "screen": "02-navigation-hud/07-rpg-progression-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-toggle-haptics active",
+    "height": 40,
+    "width": 302,
+    "text": "Đang bật âm thanh & rung cảm ứng"
+  },
+  {
+    "screen": "02-navigation-hud/08-mistake-vault-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-toggle-haptics active",
+    "height": 40,
+    "width": 302,
+    "text": "Đang bật âm thanh & rung cảm ứng"
+  },
+  {
+    "screen": "02-navigation-hud/08-mistake-vault-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-toggle-haptics active",
+    "height": 40,
+    "width": 302,
+    "text": "Đang bật âm thanh & rung cảm ứng"
+  },
+  {
+    "screen": "02-navigation-hud/08-mistake-vault-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-toggle-haptics active",
+    "height": 40,
+    "width": 302,
+    "text": "Đang bật âm thanh & rung cảm ứng"
+  },
+  {
+    "screen": "02-navigation-hud/11-corner-compass-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step active ",
+    "height": 32,
+    "width": 163,
+    "text": "01 ĐỌC LƯỚT"
+  },
+  {
+    "screen": "02-navigation-hud/11-corner-compass-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "02 BỘ KHUNG"
+  },
+  {
+    "screen": "02-navigation-hud/11-corner-compass-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "03 TỪ VỰNG"
+  },
+  {
+    "screen": "02-navigation-hud/11-corner-compass-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "04 TỔNG HỢP"
+  },
+  {
+    "screen": "02-navigation-hud/11-corner-compass-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "compass-btn-close btn-modal-close",
+    "height": 21,
+    "width": 15,
+    "text": "✕"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step active ",
+    "height": 32,
+    "width": 163,
+    "text": "01 ĐỌC LƯỚT"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "02 BỘ KHUNG"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "03 TỪ VỰNG"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "04 TỔNG HỢP"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "pill-btn ",
+    "height": 38,
+    "width": 48,
+    "text": "2s"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "pill-btn is-active",
+    "height": 38,
+    "width": 48,
+    "text": "3s"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "pill-btn ",
+    "height": 38,
+    "width": 48,
+    "text": "4s"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "pill-btn ",
+    "height": 38,
+    "width": 48,
+    "text": "0.8x"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "pill-btn is-active",
+    "height": 38,
+    "width": 48,
+    "text": "1.0x"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "pill-btn ",
+    "height": 38,
+    "width": 48,
+    "text": "1.2x"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step active ",
+    "height": 32,
+    "width": 163,
+    "text": "01 ĐỌC LƯỚT"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "02 BỘ KHUNG"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "03 TỪ VỰNG"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "04 TỔNG HỢP"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "pill-btn ",
+    "height": 38,
+    "width": 48,
+    "text": "2s"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "pill-btn is-active",
+    "height": 38,
+    "width": 48,
+    "text": "3s"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "pill-btn ",
+    "height": 38,
+    "width": 48,
+    "text": "4s"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "pill-btn ",
+    "height": 38,
+    "width": 48,
+    "text": "0.8x"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "pill-btn is-active",
+    "height": 38,
+    "width": 48,
+    "text": "1.0x"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "pill-btn ",
+    "height": 38,
+    "width": 48,
+    "text": "1.2x"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step active ",
+    "height": 32,
+    "width": 163,
+    "text": "01 ĐỌC LƯỚT"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "02 BỘ KHUNG"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "03 TỪ VỰNG"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "04 TỔNG HỢP"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "pill-btn ",
+    "height": 38,
+    "width": 48,
+    "text": "2s"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "pill-btn is-active",
+    "height": 38,
+    "width": 48,
+    "text": "3s"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "pill-btn ",
+    "height": 38,
+    "width": 48,
+    "text": "4s"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "pill-btn ",
+    "height": 38,
+    "width": 48,
+    "text": "0.8x"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "pill-btn is-active",
+    "height": 38,
+    "width": 48,
+    "text": "1.0x"
+  },
+  {
+    "screen": "02-navigation-hud/12-commute-player-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "pill-btn ",
+    "height": 38,
+    "width": 48,
+    "text": "1.2x"
+  },
+  {
+    "screen": "02-navigation-hud/13-level-picker-modal-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step active ",
+    "height": 32,
+    "width": 163,
+    "text": "01 ĐỌC LƯỚT"
+  },
+  {
+    "screen": "02-navigation-hud/13-level-picker-modal-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "02 BỘ KHUNG"
+  },
+  {
+    "screen": "02-navigation-hud/13-level-picker-modal-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "03 TỪ VỰNG"
+  },
+  {
+    "screen": "02-navigation-hud/13-level-picker-modal-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "04 TỔNG HỢP"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step active ",
+    "height": 32,
+    "width": 163,
+    "text": "01 ĐỌC LƯỚT"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "02 BỘ KHUNG"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "03 TỪ VỰNG"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "04 TỔNG HỢP"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-cat-chip active",
+    "height": 38,
+    "width": 59,
+    "text": "Tất cả"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-cat-chip",
+    "height": 38,
+    "width": 95,
+    "text": "💡 Động não"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-cat-chip",
+    "height": 38,
+    "width": 90,
+    "text": "⚡ Mục tiêu"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-cat-chip",
+    "height": 38,
+    "width": 86,
+    "text": "✂️ Tối giản"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-cat-chip",
+    "height": 38,
+    "width": 73,
+    "text": "🎯 IELTS"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-cat-chip",
+    "height": 38,
+    "width": 88,
+    "text": "📚 Từ vựng"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-cat-chip",
+    "height": 38,
+    "width": 96,
+    "text": "⚡ Ngữ pháp"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-cat-chip",
+    "height": 38,
+    "width": 86,
+    "text": "✨ Ý tưởng"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-note-tab-item active",
+    "height": 24,
+    "width": 161,
+    "text": "💡\n        Sổ tay ghi chú học tập"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-note-tool-btn btn-template",
+    "height": 57,
+    "width": 42,
+    "text": "💡 Dàn ý"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-note-tool-btn",
+    "height": 43,
+    "width": 48,
+    "text": "☑ Ô kiểm"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-note-tool-btn",
+    "height": 36,
+    "width": 55,
+    "text": "**B**"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-note-tool-btn",
+    "height": 43,
+    "width": 42,
+    "text": "🗑 Xóa"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-note-turn-off-link",
+    "height": 22,
+    "width": 128,
+    "text": "Tắt ghi chú nổi"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step active ",
+    "height": 32,
+    "width": 163,
+    "text": "01 ĐỌC LƯỚT"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "02 BỘ KHUNG"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "03 TỪ VỰNG"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "04 TỔNG HỢP"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-cat-chip active",
+    "height": 38,
+    "width": 59,
+    "text": "Tất cả"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-cat-chip",
+    "height": 38,
+    "width": 95,
+    "text": "💡 Động não"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-cat-chip",
+    "height": 38,
+    "width": 90,
+    "text": "⚡ Mục tiêu"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-cat-chip",
+    "height": 38,
+    "width": 86,
+    "text": "✂️ Tối giản"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-cat-chip",
+    "height": 38,
+    "width": 73,
+    "text": "🎯 IELTS"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-cat-chip",
+    "height": 38,
+    "width": 88,
+    "text": "📚 Từ vựng"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-cat-chip",
+    "height": 38,
+    "width": 96,
+    "text": "⚡ Ngữ pháp"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-cat-chip",
+    "height": 38,
+    "width": 86,
+    "text": "✨ Ý tưởng"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-note-tab-item active",
+    "height": 24,
+    "width": 161,
+    "text": "💡\n        Sổ tay ghi chú học tập"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-note-tool-btn btn-template",
+    "height": 57,
+    "width": 42,
+    "text": "💡 Dàn ý"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-note-tool-btn",
+    "height": 43,
+    "width": 48,
+    "text": "☑ Ô kiểm"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-note-tool-btn",
+    "height": 36,
+    "width": 55,
+    "text": "**B**"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-note-tool-btn",
+    "height": 43,
+    "width": 42,
+    "text": "🗑 Xóa"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-note-turn-off-link",
+    "height": 22,
+    "width": 128,
+    "text": "Tắt ghi chú nổi"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step active ",
+    "height": 32,
+    "width": 163,
+    "text": "01 ĐỌC LƯỚT"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "02 BỘ KHUNG"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "03 TỪ VỰNG"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "04 TỔNG HỢP"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-cat-chip active",
+    "height": 38,
+    "width": 59,
+    "text": "Tất cả"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-cat-chip",
+    "height": 38,
+    "width": 95,
+    "text": "💡 Động não"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-cat-chip",
+    "height": 38,
+    "width": 90,
+    "text": "⚡ Mục tiêu"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-cat-chip",
+    "height": 38,
+    "width": 86,
+    "text": "✂️ Tối giản"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-cat-chip",
+    "height": 38,
+    "width": 73,
+    "text": "🎯 IELTS"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-cat-chip",
+    "height": 38,
+    "width": 88,
+    "text": "📚 Từ vựng"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-cat-chip",
+    "height": 38,
+    "width": 96,
+    "text": "⚡ Ngữ pháp"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-cat-chip",
+    "height": 38,
+    "width": 86,
+    "text": "✨ Ý tưởng"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-note-tab-item active",
+    "height": 24,
+    "width": 161,
+    "text": "💡\n        Sổ tay ghi chú học tập"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-note-tool-btn btn-template",
+    "height": 57,
+    "width": 42,
+    "text": "💡 Dàn ý"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-note-tool-btn",
+    "height": 43,
+    "width": 48,
+    "text": "☑ Ô kiểm"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-note-tool-btn",
+    "height": 36,
+    "width": 55,
+    "text": "**B**"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-note-tool-btn",
+    "height": 43,
+    "width": 42,
+    "text": "🗑 Xóa"
+  },
+  {
+    "screen": "02-navigation-hud/14-floating-scratchpad-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "floating-note-turn-off-link",
+    "height": 22,
+    "width": 128,
+    "text": "Tắt ghi chú nổi"
+  },
+  {
+    "screen": "03-four-pillars/01-reading-pass1-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step active ",
+    "height": 32,
+    "width": 163,
+    "text": "01 ĐỌC LƯỚT"
+  },
+  {
+    "screen": "03-four-pillars/01-reading-pass1-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "02 BỘ KHUNG"
+  },
+  {
+    "screen": "03-four-pillars/01-reading-pass1-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "03 TỪ VỰNG"
+  },
+  {
+    "screen": "03-four-pillars/01-reading-pass1-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "04 TỔNG HỢP"
+  },
+  {
+    "screen": "03-four-pillars/01-reading-pass1-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step active ",
+    "height": 32,
+    "width": 163,
+    "text": "01 ĐỌC LƯỚT"
+  },
+  {
+    "screen": "03-four-pillars/01-reading-pass1-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "02 BỘ KHUNG"
+  },
+  {
+    "screen": "03-four-pillars/01-reading-pass1-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "03 TỪ VỰNG"
+  },
+  {
+    "screen": "03-four-pillars/01-reading-pass1-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "04 TỔNG HỢP"
+  },
+  {
+    "screen": "03-four-pillars/01-reading-pass1-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step active ",
+    "height": 32,
+    "width": 163,
+    "text": "01 ĐỌC LƯỚT"
+  },
+  {
+    "screen": "03-four-pillars/01-reading-pass1-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "02 BỘ KHUNG"
+  },
+  {
+    "screen": "03-four-pillars/01-reading-pass1-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "03 TỪ VỰNG"
+  },
+  {
+    "screen": "03-four-pillars/01-reading-pass1-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "stepper-step  ",
+    "height": 32,
+    "width": 163,
+    "text": "04 TỔNG HỢP"
+  },
+  {
+    "screen": "04-mastery-foundations/06-tenses-drill-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn active",
+    "height": 42,
+    "width": 332,
+    "text": "Luyện"
+  },
+  {
+    "screen": "04-mastery-foundations/06-tenses-drill-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn ",
+    "height": 42,
+    "width": 332,
+    "text": "Thử thách"
+  },
+  {
+    "screen": "04-mastery-foundations/06-tenses-drill-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn ",
+    "height": 42,
+    "width": 332,
+    "text": "Cẩm nang"
+  },
+  {
+    "screen": "04-mastery-foundations/06-tenses-drill-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-switch-grammar",
+    "height": 28,
+    "width": 171,
+    "text": "<\nCú pháp Nâng cao (B2–C2)"
+  },
+  {
+    "screen": "04-mastery-foundations/06-tenses-drill-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn active",
+    "height": 42,
+    "width": 332,
+    "text": "Luyện"
+  },
+  {
+    "screen": "04-mastery-foundations/06-tenses-drill-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn ",
+    "height": 42,
+    "width": 332,
+    "text": "Thử thách"
+  },
+  {
+    "screen": "04-mastery-foundations/06-tenses-drill-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn ",
+    "height": 42,
+    "width": 332,
+    "text": "Cẩm nang"
+  },
+  {
+    "screen": "04-mastery-foundations/06-tenses-drill-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-switch-grammar",
+    "height": 28,
+    "width": 171,
+    "text": "<\nCú pháp Nâng cao (B2–C2)"
+  },
+  {
+    "screen": "04-mastery-foundations/07-tenses-codex-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn ",
+    "height": 42,
+    "width": 332,
+    "text": "Luyện"
+  },
+  {
+    "screen": "04-mastery-foundations/07-tenses-codex-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn ",
+    "height": 42,
+    "width": 332,
+    "text": "Thử thách"
+  },
+  {
+    "screen": "04-mastery-foundations/07-tenses-codex-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn active",
+    "height": 42,
+    "width": 332,
+    "text": "Cẩm nang"
+  },
+  {
+    "screen": "04-mastery-foundations/07-tenses-codex-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-switch-grammar",
+    "height": 28,
+    "width": 171,
+    "text": "<\nCú pháp Nâng cao (B2–C2)"
+  },
+  {
+    "screen": "04-mastery-foundations/07-tenses-codex-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn ",
+    "height": 42,
+    "width": 332,
+    "text": "Luyện"
+  },
+  {
+    "screen": "04-mastery-foundations/07-tenses-codex-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn ",
+    "height": 42,
+    "width": 332,
+    "text": "Thử thách"
+  },
+  {
+    "screen": "04-mastery-foundations/07-tenses-codex-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn active",
+    "height": 42,
+    "width": 332,
+    "text": "Cẩm nang"
+  },
+  {
+    "screen": "04-mastery-foundations/07-tenses-codex-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-switch-grammar",
+    "height": 28,
+    "width": 171,
+    "text": "<\nCú pháp Nâng cao (B2–C2)"
+  },
+  {
+    "screen": "04-mastery-foundations/07-tenses-codex-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn ",
+    "height": 42,
+    "width": 332,
+    "text": "Luyện"
+  },
+  {
+    "screen": "04-mastery-foundations/07-tenses-codex-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn ",
+    "height": 42,
+    "width": 332,
+    "text": "Thử thách"
+  },
+  {
+    "screen": "04-mastery-foundations/07-tenses-codex-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn active",
+    "height": 42,
+    "width": 332,
+    "text": "Cẩm nang"
+  },
+  {
+    "screen": "04-mastery-foundations/07-tenses-codex-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-switch-grammar",
+    "height": 28,
+    "width": 171,
+    "text": "<\nCú pháp Nâng cao (B2–C2)"
+  },
+  {
+    "screen": "04-mastery-foundations/08-tenses-gauntlet-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn ",
+    "height": 42,
+    "width": 332,
+    "text": "Luyện"
+  },
+  {
+    "screen": "04-mastery-foundations/08-tenses-gauntlet-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn active",
+    "height": 42,
+    "width": 332,
+    "text": "Thử thách"
+  },
+  {
+    "screen": "04-mastery-foundations/08-tenses-gauntlet-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn ",
+    "height": 42,
+    "width": 332,
+    "text": "Cẩm nang"
+  },
+  {
+    "screen": "04-mastery-foundations/08-tenses-gauntlet-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-switch-grammar",
+    "height": 28,
+    "width": 171,
+    "text": "<\nCú pháp Nâng cao (B2–C2)"
+  },
+  {
+    "screen": "04-mastery-foundations/08-tenses-gauntlet-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn ",
+    "height": 42,
+    "width": 332,
+    "text": "Luyện"
+  },
+  {
+    "screen": "04-mastery-foundations/08-tenses-gauntlet-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn active",
+    "height": 42,
+    "width": 332,
+    "text": "Thử thách"
+  },
+  {
+    "screen": "04-mastery-foundations/08-tenses-gauntlet-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn ",
+    "height": 42,
+    "width": 332,
+    "text": "Cẩm nang"
+  },
+  {
+    "screen": "04-mastery-foundations/08-tenses-gauntlet-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-switch-grammar",
+    "height": 28,
+    "width": 171,
+    "text": "<\nCú pháp Nâng cao (B2–C2)"
+  },
+  {
+    "screen": "04-mastery-foundations/08b-tenses-gauntlet-scorecard-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn ",
+    "height": 42,
+    "width": 332,
+    "text": "Luyện"
+  },
+  {
+    "screen": "04-mastery-foundations/08b-tenses-gauntlet-scorecard-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn active",
+    "height": 42,
+    "width": 332,
+    "text": "Thử thách"
+  },
+  {
+    "screen": "04-mastery-foundations/08b-tenses-gauntlet-scorecard-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn ",
+    "height": 42,
+    "width": 332,
+    "text": "Cẩm nang"
+  },
+  {
+    "screen": "04-mastery-foundations/08b-tenses-gauntlet-scorecard-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-switch-grammar",
+    "height": 28,
+    "width": 171,
+    "text": "<\nCú pháp Nâng cao (B2–C2)"
+  },
+  {
+    "screen": "04-mastery-foundations/08b-tenses-gauntlet-scorecard-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn ",
+    "height": 42,
+    "width": 332,
+    "text": "Luyện"
+  },
+  {
+    "screen": "04-mastery-foundations/08b-tenses-gauntlet-scorecard-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn active",
+    "height": 42,
+    "width": 332,
+    "text": "Thử thách"
+  },
+  {
+    "screen": "04-mastery-foundations/08b-tenses-gauntlet-scorecard-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn ",
+    "height": 42,
+    "width": 332,
+    "text": "Cẩm nang"
+  },
+  {
+    "screen": "04-mastery-foundations/08b-tenses-gauntlet-scorecard-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-switch-grammar",
+    "height": 28,
+    "width": 171,
+    "text": "<\nCú pháp Nâng cao (B2–C2)"
+  },
+  {
+    "screen": "04-mastery-foundations/08b-tenses-gauntlet-scorecard-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn ",
+    "height": 42,
+    "width": 332,
+    "text": "Luyện"
+  },
+  {
+    "screen": "04-mastery-foundations/08b-tenses-gauntlet-scorecard-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn active",
+    "height": 42,
+    "width": 332,
+    "text": "Thử thách"
+  },
+  {
+    "screen": "04-mastery-foundations/08b-tenses-gauntlet-scorecard-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn ",
+    "height": 42,
+    "width": 332,
+    "text": "Cẩm nang"
+  },
+  {
+    "screen": "04-mastery-foundations/08b-tenses-gauntlet-scorecard-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-switch-grammar",
+    "height": 28,
+    "width": 171,
+    "text": "<\nCú pháp Nâng cao (B2–C2)"
+  },
+  {
+    "screen": "04-mastery-foundations/09-lexicon-drawer-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn ",
+    "height": 42,
+    "width": 332,
+    "text": "Luyện"
+  },
+  {
+    "screen": "04-mastery-foundations/09-lexicon-drawer-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn active",
+    "height": 42,
+    "width": 332,
+    "text": "Thử thách"
+  },
+  {
+    "screen": "04-mastery-foundations/09-lexicon-drawer-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn ",
+    "height": 42,
+    "width": 332,
+    "text": "Cẩm nang"
+  },
+  {
+    "screen": "04-mastery-foundations/09-lexicon-drawer-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-switch-grammar",
+    "height": 28,
+    "width": 171,
+    "text": "<\nCú pháp Nâng cao (B2–C2)"
+  },
+  {
+    "screen": "04-mastery-foundations/09-lexicon-drawer-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn ",
+    "height": 42,
+    "width": 332,
+    "text": "Luyện"
+  },
+  {
+    "screen": "04-mastery-foundations/09-lexicon-drawer-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn active",
+    "height": 42,
+    "width": 332,
+    "text": "Thử thách"
+  },
+  {
+    "screen": "04-mastery-foundations/09-lexicon-drawer-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn ",
+    "height": 42,
+    "width": 332,
+    "text": "Cẩm nang"
+  },
+  {
+    "screen": "04-mastery-foundations/09-lexicon-drawer-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-switch-grammar",
+    "height": 28,
+    "width": 171,
+    "text": "<\nCú pháp Nâng cao (B2–C2)"
+  },
+  {
+    "screen": "04-mastery-foundations/09-lexicon-drawer-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn ",
+    "height": 42,
+    "width": 332,
+    "text": "Luyện"
+  },
+  {
+    "screen": "04-mastery-foundations/09-lexicon-drawer-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn active",
+    "height": 42,
+    "width": 332,
+    "text": "Thử thách"
+  },
+  {
+    "screen": "04-mastery-foundations/09-lexicon-drawer-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn view-toggle-btn ",
+    "height": 42,
+    "width": 332,
+    "text": "Cẩm nang"
+  },
+  {
+    "screen": "04-mastery-foundations/09-lexicon-drawer-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "hud-btn btn-switch-grammar",
+    "height": 28,
+    "width": 171,
+    "text": "<\nCú pháp Nâng cao (B2–C2)"
+  },
+  {
+    "screen": "05-speed-mediation-habits/07-exam-cockpit-band-modal-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "cd-modal-action-btn btn-review-exam apple-press",
+    "height": 43,
+    "width": 260,
+    "text": "Xem lại câu trả lời"
+  },
+  {
+    "screen": "05-speed-mediation-habits/07-exam-cockpit-band-modal-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "cd-modal-action-btn btn-retake-exam apple-press",
+    "height": 43,
+    "width": 260,
+    "text": "Làm lại bài thi"
+  },
+  {
+    "screen": "05-speed-mediation-habits/07-exam-cockpit-band-modal-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "cd-modal-action-btn btn-hub-return apple-press",
+    "height": 43,
+    "width": 260,
+    "text": "Danh mục bài thi"
+  },
+  {
+    "screen": "05-speed-mediation-habits/07-exam-cockpit-band-modal-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "apple-bottom-close-btn btn-close-report apple-press",
+    "height": 44,
+    "width": 260,
+    "text": "Đóng báo cáo kết quả"
+  },
+  {
+    "screen": "06-ielts-academic/01-ielts-overview-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/01-ielts-overview-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/01b-ielts-band-readiness-report-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/01b-ielts-band-readiness-report-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/02-ielts-diagnostic-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/02-ielts-diagnostic-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/02-ielts-diagnostic-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/02-ielts-diagnostic-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/02-ielts-diagnostic-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/02-ielts-diagnostic-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/02b-ielts-diagnostic-taxonomy-report-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/02b-ielts-diagnostic-taxonomy-report-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/02b-ielts-diagnostic-taxonomy-report-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/02b-ielts-diagnostic-taxonomy-report-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/02b-ielts-diagnostic-taxonomy-report-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/02b-ielts-diagnostic-taxonomy-report-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/03-ielts-reading-timed-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/03-ielts-reading-timed-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/03-ielts-reading-timed-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/03-ielts-reading-timed-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/03-ielts-reading-timed-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/03-ielts-reading-timed-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/03b-ielts-reading-test-result-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/03b-ielts-reading-test-result-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/04-ielts-reading-attack-drills-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/04-ielts-reading-attack-drills-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/04-ielts-reading-attack-drills-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/04-ielts-reading-attack-drills-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/04-ielts-reading-attack-drills-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/04-ielts-reading-attack-drills-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/05-ielts-listening-audio-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/05-ielts-listening-audio-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/05-ielts-listening-audio-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/05-ielts-listening-audio-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/05-ielts-listening-audio-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/05-ielts-listening-audio-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/05b-ielts-listening-test-result-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/05b-ielts-listening-test-result-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/06-ielts-listening-traps-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/06-ielts-listening-traps-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/06-ielts-listening-traps-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/06-ielts-listening-traps-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/07-ielts-writing-prompts-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/07-ielts-writing-prompts-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/07-ielts-writing-prompts-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/07-ielts-writing-prompts-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/07-ielts-writing-prompts-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/07-ielts-writing-prompts-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/08-ielts-writing-blueprints-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/08-ielts-writing-blueprints-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/08-ielts-writing-blueprints-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/08-ielts-writing-blueprints-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/08-ielts-writing-blueprints-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/08-ielts-writing-blueprints-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/09-ielts-speaking-prompts-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/09-ielts-speaking-prompts-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/10-ielts-speaking-simulator-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/10-ielts-speaking-simulator-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/10-ielts-speaking-simulator-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/10-ielts-speaking-simulator-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/10b-ielts-speaking-assessment-feedback-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/10b-ielts-speaking-assessment-feedback-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/10b-ielts-speaking-assessment-feedback-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/10b-ielts-speaking-assessment-feedback-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/10b-ielts-speaking-assessment-feedback-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/10b-ielts-speaking-assessment-feedback-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/11-ielts-vocab-lexicon-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/11-ielts-vocab-lexicon-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/12-ielts-strategy-codex-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/12-ielts-strategy-codex-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/12-ielts-strategy-codex-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/12-ielts-strategy-codex-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/12-ielts-strategy-codex-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/12-ielts-strategy-codex-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/13-ielts-mock-exam-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/13-ielts-mock-exam-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/13-ielts-mock-exam-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/13-ielts-mock-exam-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/13-ielts-mock-exam-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/13-ielts-mock-exam-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/14-ielts-study-path-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/14-ielts-study-path-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/14-ielts-study-path-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/14-ielts-study-path-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/15-ielts-strategy-modal-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/15-ielts-strategy-modal-top",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/15-ielts-strategy-modal-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/15-ielts-strategy-modal-mid",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  },
+  {
+    "screen": "06-ielts-academic/15-ielts-strategy-modal-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill ",
+    "height": 28,
+    "width": 36,
+    "text": "EN"
+  },
+  {
+    "screen": "06-ielts-academic/15-ielts-strategy-modal-bottom",
+    "severity": "LOW",
+    "type": "TOUCH_TARGET_SUB_44PX",
+    "tag": "BUTTON",
+    "className": "ie-lang-pill is-active",
+    "height": 28,
+    "width": 33,
+    "text": "VI"
+  }
+]

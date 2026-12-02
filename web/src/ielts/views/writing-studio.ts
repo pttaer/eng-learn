@@ -1,5 +1,10 @@
 import { countdown, esc, fmtTime, h } from '../ui';
 import { validateFourSentenceParagraph, ParagraphEvaluation } from '../writing-heuristics';
+import { icon } from '../../utils/icons';
+import { illustration } from '../../utils/illustrations';
+import { HapticEngine } from '../../core/haptic-engine';
+import { AudioSynthesizer } from '../../core/audio-synthesizer';
+import { t } from '../../core/i18n';
 
 export interface DiffWordToken {
   type: 'match' | 'insert' | 'delete';
@@ -505,7 +510,7 @@ export const TASK2_ARCHITECTURES: Task2EssayArchitecture[] = [
 ];
 
 export function writingStudioView(root: HTMLElement): () => void {
-  let activeTab: 'task1' | 'task2' = 'task1';
+  let activeTab: 'task1' | 'task2' | 'clauses' = 'task1';
   let activeT1Index = 0;
   let activeT2Index = 0;
 
@@ -514,20 +519,30 @@ export function writingStudioView(root: HTMLElement): () => void {
   const shell = h('div', 'ie-writing-studio-shell');
 
   // Studio Header
-  const header = h('div', 'ie-studio-header');
+  const header = h('div', 'app-hero-banner ie-studio-header');
   header.innerHTML = `
-    <div class="ie-studio-title-block">
-      <span class="ie-studio-badge">KEINO CAMPBELL BAND 7+ SUITE</span>
-      <h1 class="ie-title">Interactive Writing Studio</h1>
-      <p class="ie-lead">Master Task 1 with 6 progressive visual blueprints (strictly enforcing the 2-Sentence Overview zero-data rule), and architect Task 2 with 5 discursive architectures validated by the 4-sentence formula and Myers semantic diff.</p>
+    <div class="app-hero-banner-content ie-studio-title-block">
+      <span class="ie-studio-badge" style="align-self: flex-start;">${t('wstudio.badge', undefined, 'KEINO CAMPBELL BAND 7+ SUITE')}</span>
+      <h1 class="ie-title">${t('wstudio.title', undefined, 'Interactive Writing Studio')}</h1>
+      <details class="ie-theory-details">
+        <summary>${t('wstudio.principles_summary', undefined, 'Task 1 &amp; Task 2 Architecture Principles')}</summary>
+        <p class="ie-lead">${t('wstudio.principles_desc', undefined, 'Master Task 1 with 6 progressive visual blueprints (strictly enforcing the 2-Sentence Overview zero-data rule), architect Task 2 with 5 discursive architectures validated by Myers semantic diff, and drill syntactic clause formulas with the Tactical Clause Builder.')}</p>
+      </details>
+    </div>
+    <div class="app-hero-banner-art">
+      ${illustration('essay-writing', { size: 'banner', ariaLabel: 'Interactive Writing Studio' })}
     </div>
   `;
 
   // Top Mode Switcher
   const modeSwitcher = h('div', 'ie-studio-mode-tabs');
-  const t1TabBtn = h('button', 'ie-tab is-on', '📊 Task 1 Blueprint Studio (6 Visuals)');
-  const t2TabBtn = h('button', 'ie-tab', '🏛️ Task 2 4-Sentence Essay Architect (5 Blueprints)');
-  modeSwitcher.append(t1TabBtn, t2TabBtn);
+  const t1TabBtn = h('button', 'ie-tab is-on');
+  t1TabBtn.innerHTML = `${icon('layers', 13)} ${t('wstudio.tab_task1', undefined, 'Task 1 Visuals (6)')}`;
+  const t2TabBtn = h('button', 'ie-tab');
+  t2TabBtn.innerHTML = `${icon('edit', 13)} ${t('wstudio.tab_task2', undefined, 'Task 2 Essays (5)')}`;
+  const clauseTabBtn = h('button', 'ie-tab');
+  clauseTabBtn.innerHTML = `${icon('target', 13)} ${t('wstudio.tab_clauses', undefined, 'Clause Builder')}`;
+  modeSwitcher.append(t1TabBtn, t2TabBtn, clauseTabBtn);
 
   const contentArea = h('div', 'ie-studio-content');
 
@@ -538,6 +553,7 @@ export function writingStudioView(root: HTMLElement): () => void {
     activeTab = 'task1';
     t1TabBtn.classList.add('is-on');
     t2TabBtn.classList.remove('is-on');
+    clauseTabBtn.classList.remove('is-on');
     renderStudio();
   });
 
@@ -545,24 +561,349 @@ export function writingStudioView(root: HTMLElement): () => void {
     activeTab = 'task2';
     t2TabBtn.classList.add('is-on');
     t1TabBtn.classList.remove('is-on');
+    clauseTabBtn.classList.remove('is-on');
     renderStudio();
   });
+
+  clauseTabBtn.addEventListener('click', () => {
+    activeTab = 'clauses';
+    clauseTabBtn.classList.add('is-on');
+    t1TabBtn.classList.remove('is-on');
+    t2TabBtn.classList.remove('is-on');
+    renderStudio();
+  });
+
+  function renderClauseBuilderStudio(container: HTMLElement): void {
+    const FORMULAS = [
+      {
+        id: 'concession',
+        title: 'Formula 1: Concession & Pivot',
+        badge: '[Subordinate Concession] + [Counter-Claim]',
+        description: 'Concede an opposing viewpoint with nuance before pivoting to an empirical counter-claim.',
+        slot1Label: '1. Subordinate Concession Clause',
+        slot1Tokens: [
+          'Although proponents argue that economic growth is paramount,',
+          'While it is frequently asserted that technology isolates individuals,',
+          'Even though rapid urbanization brings undeniable conveniences,'
+        ],
+        slot2Label: '2. Counter-Claim / Empirical Pivot',
+        slot2Tokens: [
+          'compelling empirical evidence indicates that environmental degradation inflicts irreversible harm.',
+          'careful societal analysis reveals that online communities foster profound global solidarity.',
+          'the resulting depletion of green spaces severely degrades urban residents\' physical wellbeing.'
+        ],
+        trapTokens: [
+          'but however this is completely untrue,',
+          'despite of popular opinions held by elders,',
+          'so therefore governments must immediately stop it,'
+        ],
+        trapNotes: [
+          'Two contrast linkers ("but", "however") in one clause. Use one.',
+          '"Despite" takes no "of": write "despite popular opinions".',
+          'Two consequence linkers ("so", "therefore") in one clause. Use one.'
+        ]
+      },
+      {
+        id: 'causal',
+        title: 'Formula 2: Causal Premise & Systemic Impact',
+        badge: '[Causal Premise] + [Systemic Outcome]',
+        description: 'Articulate structural cause-and-effect with high lexical density without simplistic linkers.',
+        slot1Label: '1. Causal Premise Clause',
+        slot1Tokens: [
+          'Given that automation continuously displaces repetitive manual labour,',
+          'In light of unprecedented global temperatures,',
+          'Since public healthcare infrastructure is severely overburdened,'
+        ],
+        slot2Label: '2. Systemic Outcome / Impact',
+        slot2Tokens: [
+          'policymakers must prioritize comprehensive digital reskilling initiatives.',
+          'international governing bodies must enforce stringent renewable energy mandates.',
+          'preventative medical education should be integrated into standard school curricula.'
+        ],
+        trapTokens: [
+          'due to the fact that governments fails to act,',
+          'so because of this problem happens everywhere,',
+          'and this makes everything become very bad,'
+        ],
+        trapNotes: [
+          'Subject-verb agreement: "governments" is plural, so the verb is "fail".',
+          'Two cause linkers ("so", "because of") in one clause. Use one.',
+          '"And" joins main clauses; slot 1 needs a subordinating linker.'
+        ]
+      },
+      {
+        id: 'inversion',
+        title: 'Formula 3: Conditional Inversion',
+        badge: '[Inverted Condition] + [Hypothetical Result]',
+        description: 'Invert the auxiliary in conditional clauses, e.g. "Had governments acted earlier".',
+        slot1Label: '1. Inverted Condition Clause',
+        slot1Tokens: [
+          'Had governments enforced stricter emissions targets earlier,',
+          'Were subsidies redirected towards public transit infrastructure,',
+          'Should municipal authorities fail to curb industrial runoff,'
+        ],
+        slot2Label: '2. Hypothetical / Modal Result',
+        slot2Tokens: [
+          'the severity of contemporary ecological crises would be substantially mitigated.',
+          'metropolitan carbon footprints would decline dramatically within five years.',
+          'surrounding aquatic ecosystems face imminent catastrophic collapse.'
+        ],
+        trapTokens: [
+          'if had governments done this earlier,',
+          'if they would invest more money into trains,',
+          'maybe the environment will be better tomorrow,'
+        ],
+        trapNotes: [
+          'Inversion replaces "if": "Had governments..." takes no "if".',
+          'No "would" in an if-clause. Use the past simple: "if they invested more".',
+          'A complete main clause with no subordinator cannot fill slot 1. "Maybe" is informal hedging.'
+        ]
+      },
+      {
+        id: 'policy',
+        title: 'Formula 4: Policy Intervention & Long-term Remedy',
+        badge: '[Actionable Policy] + [Long-term Impact]',
+        description: 'Synthesize actionable proposals for Task 2 recommendations and concluding solutions.',
+        slot1Label: '1. Policy / Action Clause',
+        slot1Tokens: [
+          'By subsidizing sustainable agricultural practices,',
+          'Through instituting rigorous transparency regulations in corporate governance,',
+          'Via targeted educational grants for underprivileged communities,'
+        ],
+        slot2Label: '2. Long-Term Societal Remedy',
+        slot2Tokens: [
+          'nations can simultaneously safeguard domestic food security and protect vital topsoil.',
+          'financial regulatory bodies can effectively preempt speculative economic crises.',
+          'developing economies can systematically narrow persistent socioeconomic divides.'
+        ],
+        trapTokens: [
+          'by subsidize sustainable farming,',
+          'in order for solving problems easily,',
+          'to making sure that citizens are happy,'
+        ],
+        trapNotes: [
+          '"By" takes a gerund: "by subsidizing", not "by subsidize".',
+          '"In order to" takes a bare verb: "in order to solve", not "in order for solving".',
+          '"To" takes a bare verb: "to make sure", not "to making sure".'
+        ]
+      }
+    ];
+
+    let activeFormulaIdx = 0;
+    let selectedTokens: string[] = [];
+
+    const arena = h('div', 'ie-clause-builder-arena');
+
+    function renderActiveFormula(): void {
+      const f = FORMULAS[activeFormulaIdx];
+
+      arena.innerHTML = `
+        <div class="ie-tabs ie-formula-tabs" style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px;">
+          ${FORMULAS.map((_, idx) => `
+            <button type="button" class="ie-tab ${idx === activeFormulaIdx ? 'is-on' : ''}" data-idx="${idx}">
+              Formula ${idx + 1}
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="ie-clause-formula-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <span class="ie-clause-formula-badge">${f.badge}</span>
+            <span class="ie-skill-badge" style="background: var(--accent-gold); color: var(--bg-canvas); font-weight: 700;">${t('wstudio.clause_drill_badge', undefined, 'CLAUSE DRILL')}</span>
+          </div>
+          <h2 style="font-size: 17px; margin: 4px 0;">${f.title}</h2>
+          <p style="font-size: 13px; color: var(--ink-secondary); margin: 0; line-height: 1.4;">${f.description}</p>
+        </div>
+
+        <div class="ie-clause-workspace-card">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="ie-clause-slot-label">${t('wstudio.assembled_slot_label', undefined, 'ASSEMBLED SENTENCE SLOT')}</span>
+            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted);">${selectedTokens.length} Tokens</span>
+          </div>
+
+          <div class="ie-clause-assembled-box ${selectedTokens.length > 0 ? 'has-tokens' : ''}">
+            ${selectedTokens.length > 0 ? selectedTokens.map(tok => `
+              <span class="ie-clause-token-pill">
+                <span>${esc(tok)}</span>
+              </span>
+            `).join(' ') : `
+              <span class="ie-clause-placeholder-text">${t('wstudio.clause_ph', undefined, 'Tap tokens from the banks below to construct your academic sentence formula...')}</span>
+            `}
+          </div>
+
+          <div class="ie-clause-actions-row">
+            <button type="button" class="ie-btn ie-btn-sm ie-btn-undo" ${selectedTokens.length === 0 ? 'disabled' : ''}>
+              ${icon('skipBack', 14)} ${t('wstudio.btn_undo_token', undefined, 'Undo Token')}
+            </button>
+            <button type="button" class="ie-btn ie-btn-sm ie-btn-reset" ${selectedTokens.length === 0 ? 'disabled' : ''}>
+              ${icon('rotateCcw', 14)} ${t('wstudio.btn_reset_slot', undefined, 'Reset Slot')}
+            </button>
+            <button type="button" class="ie-btn ie-btn-sm ie-btn-primary ie-btn-verify" ${selectedTokens.length === 0 ? 'disabled' : ''} style="margin-left: auto;">
+              ${icon('check', 14)} ${t('wstudio.btn_verify_syntax', undefined, 'Verify Clause Syntax')}
+            </button>
+          </div>
+
+          <div class="ie-clause-feedback-mount"></div>
+        </div>
+
+        <div class="ie-clause-workspace-card">
+          <div class="ie-clause-bank-group">
+            <span class="ie-clause-slot-label">${f.slot1Label}</span>
+            <div class="ie-clause-tokens-list">
+              ${f.slot1Tokens.map(tok => `
+                <button type="button" class="ie-token-tap-btn ${selectedTokens.includes(tok) ? 'is-selected' : ''}" data-tok="${esc(tok)}">
+                  ${esc(tok)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="ie-clause-bank-group">
+            <span class="ie-clause-slot-label">${f.slot2Label}</span>
+            <div class="ie-clause-tokens-list">
+              ${f.slot2Tokens.map(tok => `
+                <button type="button" class="ie-token-tap-btn ${selectedTokens.includes(tok) ? 'is-selected' : ''}" data-tok="${esc(tok)}">
+                  ${esc(tok)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="ie-clause-bank-group">
+            <span class="ie-clause-slot-label" style="color: var(--critical, #ef4444);">Distractor &amp; Trap Tokens (Common Errors)</span>
+            <div class="ie-clause-tokens-list">
+              ${f.trapTokens.map(tok => `
+                <button type="button" class="ie-token-tap-btn is-trap ${selectedTokens.includes(tok) ? 'is-selected' : ''}" data-tok="${esc(tok)}">
+                  ${esc(tok)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Event Bindings
+      arena.querySelectorAll('.ie-formula-tabs .ie-tab').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          activeFormulaIdx = Number((e.currentTarget as HTMLElement).dataset.idx);
+          selectedTokens = [];
+          HapticEngine.trigger('selection');
+          renderActiveFormula();
+        });
+      });
+
+      arena.querySelectorAll('.ie-token-tap-btn:not(.is-selected)').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const tok = (e.currentTarget as HTMLElement).dataset.tok;
+          if (tok && !selectedTokens.includes(tok)) {
+            selectedTokens.push(tok);
+            HapticEngine.trigger('light');
+            AudioSynthesizer.play('click');
+            renderActiveFormula();
+          }
+        });
+      });
+
+      arena.querySelector('.ie-btn-undo')?.addEventListener('click', () => {
+        if (selectedTokens.length > 0) {
+          selectedTokens.pop();
+          HapticEngine.trigger('light');
+          renderActiveFormula();
+        }
+      });
+
+      arena.querySelector('.ie-btn-reset')?.addEventListener('click', () => {
+        selectedTokens = [];
+        HapticEngine.trigger('selection');
+        renderActiveFormula();
+      });
+
+      const feedbackMount = arena.querySelector('.ie-clause-feedback-mount');
+      arena.querySelector('.ie-btn-verify')?.addEventListener('click', () => {
+        if (!feedbackMount) return;
+        const sentence = selectedTokens.join(' ').trim();
+
+        // 1. Check double connectors trap (e.g. although ... but)
+        if (/\b(although|even though|though)\b.*\b(but|however)\b/i.test(sentence)) {
+          HapticEngine.trigger('warning');
+          AudioSynthesizer.play('alarm');
+          feedbackMount.innerHTML = `
+            <div class="ie-clause-feedback-card is-warning">
+              <b>⚠️ REDUNDANT CONNECTOR TRAP:</b> "Although" and "but" cannot govern the same sentence clause. Subordinate clauses already establish concession; remove "but".
+            </div>
+          `;
+          return;
+        }
+
+        // 2. Check trap tokens
+        const trapIdx = f.trapTokens.findIndex(t => selectedTokens.includes(t));
+        if (trapIdx !== -1) {
+          HapticEngine.trigger('warning');
+          AudioSynthesizer.play('alarm');
+          feedbackMount.innerHTML = `
+            <div class="ie-clause-feedback-card is-warning">
+              <b>✗ TRAP TOKEN:</b> ${f.trapNotes[trapIdx]}
+            </div>
+          `;
+          return;
+        }
+
+        // 3. Structure: exactly one slot-1 clause, then one slot-2 clause, in that order
+        const [first, second] = selectedTokens;
+        if (selectedTokens.length !== 2 || !f.slot1Tokens.includes(first) || !f.slot2Tokens.includes(second)) {
+          HapticEngine.trigger('warning');
+          feedbackMount.innerHTML = `
+            <div class="ie-clause-feedback-card is-warning">
+              <b>⚠️ STRUCTURE INCOMPLETE:</b> Select one prefix clause from slot 1, then one outcome or counter-claim from slot 2, in that order.
+            </div>
+          `;
+          return;
+        }
+
+        // 4. Shape check passed. Says nothing about band; band needs a full paragraph.
+        HapticEngine.trigger('success');
+        AudioSynthesizer.play('chime');
+        feedbackMount.innerHTML = `
+          <div class="ie-clause-feedback-card is-success">
+            <b>✓ STRUCTURE CHECK PASSED:</b> Subordinate clause followed by main clause. This checks the shape of the formula only.
+          </div>
+        `;
+      });
+    }
+
+    renderActiveFormula();
+    container.innerHTML = '';
+    container.appendChild(arena);
+  }
 
   function renderStudio(): void {
     contentArea.innerHTML = '';
     if (activeTab === 'task1') {
       renderTask1Studio(contentArea);
-    } else {
+    } else if (activeTab === 'task2') {
       renderTask2Studio(contentArea);
+    } else {
+      renderClauseBuilderStudio(contentArea);
     }
   }
 
   function renderTask1Studio(container: HTMLElement): void {
     const bp = TASK1_BLUEPRINTS[activeT1Index] || TASK1_BLUEPRINTS[0];
 
+    const KIND_LABELS: Record<string, { full: string; short: string }> = {
+      line: { full: t('ielts.chart_line_full', undefined, 'Line Graph'), short: t('ielts.chart_line_short', undefined, 'Line') },
+      bar: { full: t('ielts.chart_bar_full', undefined, 'Bar Chart'), short: t('ielts.chart_bar_short', undefined, 'Bar') },
+      pie: { full: t('ielts.chart_pie_full', undefined, 'Pie Chart'), short: t('ielts.chart_pie_short', undefined, 'Pie') },
+      table: { full: t('ielts.chart_table_full', undefined, 'Data Table'), short: t('ielts.chart_table_short', undefined, 'Table') },
+      process: { full: t('ielts.chart_process_full', undefined, 'Process Diagram'), short: t('ielts.chart_process_short', undefined, 'Process') },
+      map: { full: t('ielts.chart_map_full', undefined, 'Map Comparison'), short: t('ielts.chart_map_short', undefined, 'Map') }
+    };
+
     const visualTabs = h('div', 'ie-tabs ie-visual-tabs');
     TASK1_BLUEPRINTS.forEach((item, idx) => {
-      const btn = h('button', `ie-tab ${idx === activeT1Index ? 'is-on' : ''}`, `${item.kind.toUpperCase()}: ${item.title.split(':')[0]}`);
+      const labels = KIND_LABELS[item.kind.toLowerCase()] || { full: item.kind, short: item.kind };
+      const btn = h('button', `ie-tab ${idx === activeT1Index ? 'is-on' : ''}`);
+      btn.innerHTML = `<span class="ie-tab-full">${labels.full}</span><span class="ie-tab-short">${labels.short}</span>`;
       btn.addEventListener('click', () => {
         activeT1Index = idx;
         renderTask1Studio(container);
@@ -575,13 +916,14 @@ export function writingStudioView(root: HTMLElement): () => void {
       <div class="ie-bp-prompt-card">
         <div class="ie-bp-header-row">
           <span class="ie-skill-badge">TASK 1 // ${bp.kind.toUpperCase()}</span>
-          <button type="button" class="ie-btn ie-btn-sm ie-load-t1-model">Load Band 8.5 Model Blueprint</button>
+          <button type="button" class="ie-btn ie-btn-sm ie-load-t1-model"><span class="ie-model-btn-full">${t('wstudio.btn_load_t1_model', undefined, 'Load Band 8.5 Model Blueprint')}</span><span class="ie-model-btn-short">${t('wstudio.btn_load_model_short', undefined, 'Band 8.5 Model')}</span></button>
         </div>
         <h2 class="ie-sub">${esc(bp.title)}</h2>
         <p class="ie-prompt-text"><b>Prompt:</b> ${esc(bp.prompt)}</p>
-        <div class="ie-data-brief-box">
-          <b>📊 Visual Data Digest:</b> <span>${esc(bp.dataBrief)}</span>
-        </div>
+        <details class="ie-data-brief-box">
+          <summary><b>📊 ${t('wstudio.data_digest', undefined, 'Visual Data Digest')}</b></summary>
+          <span>${esc(bp.dataBrief)}</span>
+        </details>
       </div>
 
       <div class="ie-t1-steps-grid">
@@ -590,15 +932,15 @@ export function writingStudioView(root: HTMLElement): () => void {
           <div class="ie-step-head">
             <span class="ie-step-n">1</span>
             <div>
-              <b>Step 1: Paraphrased Introduction</b>
-              <p class="ie-note">One single clear sentence identifying metric, categories, and timeframe.</p>
+              <b>${t('wstudio.step1_title', undefined, 'Step 1: Paraphrased Introduction')}</b>
+              <p class="ie-note">${t('wstudio.step1_note', undefined, 'One single clear sentence identifying metric, categories, and timeframe.')}</p>
             </div>
           </div>
           <div class="ie-testbar ie-t1-intro-timer">
             <span class="ie-clock">01:00</span>
-            <button type="button" class="ie-btn ie-btn-sm ie-t1-intro-start">Start 60-second paraphrase</button>
+            <button type="button" class="ie-btn ie-btn-sm ie-t1-intro-start">${t('wstudio.btn_start_intro_timer', undefined, 'Start 60-second paraphrase')}</button>
           </div>
-          <textarea class="ie-textarea ie-t1-intro-input" placeholder="The line graph illustrates..."></textarea>
+          <textarea class="ie-textarea ie-t1-intro-input" aria-label="${t('wstudio.step1_title', undefined, 'Step 1: Paraphrased Introduction')}" placeholder="${t('wstudio.intro_ph', undefined, 'The line graph illustrates...')}"></textarea>
           <div class="ie-step-feedback ie-intro-feedback"></div>
         </div>
 
@@ -607,16 +949,16 @@ export function writingStudioView(root: HTMLElement): () => void {
           <div class="ie-step-head">
             <span class="ie-step-n">2</span>
             <div>
-              <b>Step 2: Two-Sentence Overview (Strict Zero-Data Rule)</b>
-              <p class="ie-note">Sentence 1: Dominant trend. Sentence 2: Key contrast. STRICTLY 0 RAW FIGURES!</p>
+              <b>${t('wstudio.step2_title', undefined, 'Step 2: Two-Sentence Overview (Strict Zero-Data Rule)')}</b>
+              <p class="ie-note">${t('wstudio.step2_note', undefined, 'Sentence 1: Dominant trend. Sentence 2: Key contrast. STRICTLY 0 RAW FIGURES!')}</p>
             </div>
           </div>
-          <textarea class="ie-textarea ie-t1-overview-input" placeholder="Overall, it is evident that [dominant trend]... In stark contrast, [key anomaly]..."></textarea>
+          <textarea class="ie-textarea ie-t1-overview-input" aria-label="${t('wstudio.step2_title', undefined, 'Step 2: Two-Sentence Overview')}" placeholder="${t('writing.overview_placeholder', undefined, 'Overall, it is evident that [dominant trend]... In stark contrast, [key anomaly]...')}"></textarea>
           <div class="ie-step-feedback ie-overview-feedback">
             <ul class="ie-checklist-items">
-              <li class="chk-numbers">Checking for raw data figures...</li>
-              <li class="chk-trend">Checking for primary trend...</li>
-              <li class="chk-contrast">Checking for contrast / anomaly...</li>
+              <li class="chk-numbers">${t('wstudio.checking_numbers', undefined, 'Checking for raw data figures...')}</li>
+              <li class="chk-trend">${t('wstudio.checking_trend', undefined, 'Checking for primary trend...')}</li>
+              <li class="chk-contrast">${t('wstudio.checking_contrast', undefined, 'Checking for contrast / anomaly...')}</li>
             </ul>
           </div>
         </div>
@@ -626,11 +968,11 @@ export function writingStudioView(root: HTMLElement): () => void {
           <div class="ie-step-head">
             <span class="ie-step-n">3</span>
             <div>
-              <b>Step 3: Body Paragraph 1 (Primary Data Group)</b>
-              <p class="ie-note">Group 2-3 dominant trajectories. Detail starting figures, change rates, and peaks.</p>
+              <b>${t('wstudio.step3_title', undefined, 'Step 3: Body Paragraph 1 (Primary Data Group)')}</b>
+              <p class="ie-note">${t('wstudio.step3_note', undefined, 'Group 2-3 dominant trajectories. Detail starting figures, change rates, and peaks.')}</p>
             </div>
           </div>
-          <textarea class="ie-textarea ie-t1-body1-input" placeholder="Regarding the primary categories..."></textarea>
+          <textarea class="ie-textarea ie-t1-body1-input" aria-label="${t('wstudio.step3_title', undefined, 'Step 3: Body Paragraph 1')}" placeholder="${t('writing.body1_placeholder', undefined, 'Regarding the primary categories...')}"></textarea>
           <div class="ie-step-feedback ie-body1-feedback"></div>
         </div>
 
@@ -639,38 +981,38 @@ export function writingStudioView(root: HTMLElement): () => void {
           <div class="ie-step-head">
             <span class="ie-step-n">4</span>
             <div>
-              <b>Step 4: Body Paragraph 2 (Secondary Contrasts)</b>
-              <p class="ie-note">Detail remaining categories, minor fluctuations, or static figures with prepositions.</p>
+              <b>${t('wstudio.step4_title', undefined, 'Step 4: Body Paragraph 2 (Secondary Contrasts)')}</b>
+              <p class="ie-note">${t('wstudio.step4_note', undefined, 'Detail remaining categories, minor fluctuations, or static figures with prepositions.')}</p>
             </div>
           </div>
-          <textarea class="ie-textarea ie-t1-body2-input" placeholder="By contrast, figures for..."></textarea>
+          <textarea class="ie-textarea ie-t1-body2-input" aria-label="${t('wstudio.step4_title', undefined, 'Step 4: Body Paragraph 2')}" placeholder="${t('writing.body2_placeholder', undefined, 'By contrast, figures for...')}"></textarea>
           <div class="ie-step-feedback ie-body2-feedback"></div>
         </div>
       </div>
 
       <!-- Vocabulary Palette for Active Blueprint -->
       <div class="ie-vocab-palette">
-        <h4>🎨 Academic Lexicon Palette for ${esc(bp.kind.toUpperCase())} (Click to Insert)</h4>
+        <h4>🎨 ${t('writing.academic_lexicon_palette', { kind: esc(bp.kind.toUpperCase()) }, `Academic Lexicon Palette for ${esc(bp.kind.toUpperCase())} (Click to Insert)`)}</h4>
         <div class="ie-vocab-group">
-          <span class="ie-vocab-label">Trend &amp; Transform Verbs:</span>
+          <span class="ie-vocab-label">${t('writing.trend_transform_verbs', undefined, 'Trend & Transform Verbs:')}</span>
           <div class="ie-chips">
             ${bp.vocab.verbs.map(v => `<button type="button" class="ie-chip" data-word="${v}">${esc(v)}</button>`).join('')}
           </div>
         </div>
         <div class="ie-vocab-group">
-          <span class="ie-vocab-label">Degree &amp; Sequence Adverbs:</span>
+          <span class="ie-vocab-label">${t('writing.degree_sequence_adverbs', undefined, 'Degree & Sequence Adverbs:')}</span>
           <div class="ie-chips">
             ${bp.vocab.adverbs.map(a => `<button type="button" class="ie-chip" data-word="${a}">${esc(a)}</button>`).join('')}
           </div>
         </div>
         <div class="ie-vocab-group">
-          <span class="ie-vocab-label">Prepositions of Change &amp; Location:</span>
+          <span class="ie-vocab-label">${t('writing.prepositions_change_loc', undefined, 'Prepositions of Change & Location:')}</span>
           <div class="ie-chips">
             ${bp.vocab.prepositions.map(p => `<button type="button" class="ie-chip" data-word="${p}">${esc(p)}</button>`).join('')}
           </div>
         </div>
         <div class="ie-vocab-group">
-          <span class="ie-vocab-label">Quantifiers &amp; Proportions:</span>
+          <span class="ie-vocab-label">${t('writing.quantifiers_proportions', undefined, 'Quantifiers & Proportions:')}</span>
           <div class="ie-chips">
             ${bp.vocab.quantifiers.map(q => `<button type="button" class="ie-chip" data-word="${q}">${esc(q)}</button>`).join('')}
           </div>
@@ -680,14 +1022,14 @@ export function writingStudioView(root: HTMLElement): () => void {
       <!-- Assembled Report Console -->
       <div class="ie-assembled-console">
         <div class="ie-assembled-head">
-          <h3>📄 Complete Assembled Task 1 Report</h3>
+          <h3>📄 ${t('wstudio.assembled_title', undefined, 'Complete Assembled Task 1 Report')}</h3>
           <div class="ie-assembled-metrics">
             <span class="ie-t1-total-words">0 / 150 words</span>
-            <button type="button" class="ie-btn ie-btn-sm ie-copy-report">Copy Complete Report</button>
+            <button type="button" class="ie-btn ie-btn-sm ie-copy-report">${t('wstudio.btn_copy_report', undefined, 'Copy Complete Report')}</button>
           </div>
         </div>
         <div class="ie-assembled-preview">
-          <p class="ie-preview-placeholder">Draft the 4 steps above to assemble your complete report in real-time.</p>
+          <p class="ie-preview-placeholder">${t('wstudio.assembled_ph', undefined, 'Draft the 4 steps above to assemble your complete report in real-time.')}</p>
         </div>
       </div>
     `;
@@ -737,10 +1079,10 @@ export function writingStudioView(root: HTMLElement): () => void {
       const oVal = validateTask1Overview(overviewInput.value);
       overviewFeedback.innerHTML = `
         <ul class="ie-checklist-items">
-          <li class="${oVal.hasNumbers ? 'is-invalid' : 'is-valid'}">${oVal.hasNumbers ? '⚠️ Raw numbers detected (forbidden in overview)!' : '✓ Zero Raw Numbers Rule satisfied.'}</li>
+          <li class="${oVal.hasNumbers ? 'is-invalid' : 'is-valid'}">${oVal.hasNumbers ? t('wstudio.chk_numbers_invalid') : t('wstudio.chk_numbers_valid')}</li>
           <li class="${oVal.sentenceCount === 2 ? 'is-valid' : 'is-warn'}">${oVal.sentenceCount} / 2 Sentences</li>
-          <li class="${oVal.hasTrend ? 'is-valid' : 'is-invalid'}">${oVal.hasTrend ? '✓ Main trend articulated' : '✗ Missing main trend'}</li>
-          <li class="${oVal.hasContrast ? 'is-valid' : 'is-invalid'}">${oVal.hasContrast ? '✓ Key contrast / anomaly articulated' : '✗ Missing key contrast'}</li>
+          <li class="${oVal.hasTrend ? 'is-valid' : 'is-invalid'}">${oVal.hasTrend ? t('wstudio.chk_trend_valid') : t('wstudio.chk_trend_invalid')}</li>
+          <li class="${oVal.hasContrast ? 'is-valid' : 'is-invalid'}">${oVal.hasContrast ? t('wstudio.chk_contrast_valid') : t('wstudio.chk_contrast_invalid')}</li>
         </ul>
       `;
 
@@ -756,7 +1098,7 @@ export function writingStudioView(root: HTMLElement): () => void {
       wordCountBadge.className = `ie-t1-total-words ${totalWords >= 150 ? 'is-good' : 'is-low'}`;
 
       if (!combined) {
-        previewEl.innerHTML = '<p class="ie-preview-placeholder">Draft the 4 steps above to assemble your complete report in real-time.</p>';
+        previewEl.innerHTML = `<p class="ie-preview-placeholder">${t('wstudio.assembled_ph')}</p>`;
       } else {
         previewEl.innerHTML = [p1, p2, p3, p4]
           .filter(Boolean)
@@ -785,8 +1127,8 @@ export function writingStudioView(root: HTMLElement): () => void {
       copyBtn.addEventListener('click', () => {
         const text = [introInput.value, overviewInput.value, body1Input.value, body2Input.value].filter(Boolean).join('\n\n');
         navigator.clipboard.writeText(text).then(() => {
-          copyBtn.textContent = '✓ Copied!';
-          setTimeout(() => { copyBtn.textContent = 'Copy Complete Report'; }, 2000);
+          copyBtn.textContent = t('wstudio.copied');
+          setTimeout(() => { copyBtn.textContent = t('wstudio.btn_copy_report'); }, 2000);
         });
       });
     }
@@ -797,9 +1139,18 @@ export function writingStudioView(root: HTMLElement): () => void {
   function renderTask2Studio(container: HTMLElement): void {
     const arch = TASK2_ARCHITECTURES[activeT2Index] || TASK2_ARCHITECTURES[0];
 
+    const ARCH_NAMES = [
+      'Opinion',
+      'Discussion',
+      'Advantage',
+      'Problems',
+      'Two-Part'
+    ];
+
     const archTabs = h('div', 'ie-tabs ie-arch-tabs');
     TASK2_ARCHITECTURES.forEach((item, idx) => {
-      const btn = h('button', `ie-tab ${idx === activeT2Index ? 'is-on' : ''}`, `${item.title.split(':')[0]}`);
+      const label = ARCH_NAMES[idx] || item.title.split(':')[0];
+      const btn = h('button', `ie-tab ${idx === activeT2Index ? 'is-on' : ''}`, label);
       btn.addEventListener('click', () => {
         activeT2Index = idx;
         renderTask2Studio(container);
@@ -812,12 +1163,12 @@ export function writingStudioView(root: HTMLElement): () => void {
       <div class="ie-arch-prompt-card">
         <div class="ie-bp-header-row">
           <span class="ie-skill-badge">TASK 2 // ${arch.type.toUpperCase()}</span>
-          <button type="button" class="ie-btn ie-btn-sm ie-load-t2-model">Load Band 8.5 Model Essay</button>
+          <button type="button" class="ie-btn ie-btn-sm ie-load-t2-model"><span class="ie-model-btn-full">${t('wstudio.btn_load_t2_model')}</span><span class="ie-model-btn-short">${t('wstudio.btn_load_model_short', undefined, 'Band 8.5 Model')}</span></button>
         </div>
         <h2 class="ie-sub">${esc(arch.title)}</h2>
         <p class="ie-prompt-text"><b>Prompt:</b> ${esc(arch.prompt)}</p>
         <div class="ie-data-brief-box">
-          <b>📐 Architectural Blueprint:</b> <span>${esc(arch.architectureGuide)}</span>
+          <b>📐 ${t('wstudio.arch_blueprint')}</b> <span>${esc(arch.architectureGuide)}</span>
         </div>
       </div>
 
@@ -825,15 +1176,15 @@ export function writingStudioView(root: HTMLElement): () => void {
         <!-- Introduction -->
         <div class="ie-section-box">
           <div class="ie-section-head">
-            <b>1. Introduction (Paraphrase + Clear Thesis Stance)</b>
+            <b>${t('wstudio.t2_step1')}</b>
           </div>
-          <textarea class="ie-textarea ie-t2-intro" placeholder="State background context and direct thesis stance..."></textarea>
+          <textarea class="ie-textarea ie-t2-intro" aria-label="${t('wstudio.t2_step1', undefined, 'Task 2 Introduction')}" placeholder="${t('writing.intro_placeholder', undefined, 'State background context and direct thesis stance...')}"></textarea>
         </div>
 
         <!-- Body Paragraph 1 (4-Sentence Formula) -->
         <div class="ie-section-box ie-body-architect-box">
           <div class="ie-section-head">
-            <b>2. Body Paragraph 1 (Keino Campbell 4-Sentence Formula)</b>
+            <b>${t('wstudio.t2_step2')}</b>
             <div class="ie-body-badges ie-b1-badges">
               <span class="ie-eval-badge ie-b1-topic">S1: Topic</span>
               <span class="ie-eval-badge ie-b1-expl">S2: Explanation</span>
@@ -842,14 +1193,14 @@ export function writingStudioView(root: HTMLElement): () => void {
               <span class="ie-eval-badge ie-b1-band">Band 6.0</span>
             </div>
           </div>
-          <textarea class="ie-textarea ie-t2-b1" placeholder="Sentence 1 (Claim)... Sentence 2 (Causal explanation)... Sentence 3 (Concrete evidence)... Sentence 4 (Concluding impact)..."></textarea>
+          <textarea class="ie-textarea ie-t2-b1" aria-label="${t('wstudio.t2_step2', undefined, 'Task 2 Body Paragraph 1')}" placeholder="${t('writing.b1_placeholder', undefined, 'Sentence 1 (Claim)... Sentence 2 (Causal explanation)... Sentence 3 (Concrete evidence)... Sentence 4 (Concluding impact)...')}"></textarea>
           <div class="ie-body-feedback ie-b1-feedback"></div>
         </div>
 
         <!-- Body Paragraph 2 (4-Sentence Formula) -->
         <div class="ie-section-box ie-body-architect-box">
           <div class="ie-section-head">
-            <b>3. Body Paragraph 2 (Keino Campbell 4-Sentence Formula)</b>
+            <b>${t('wstudio.t2_step3')}</b>
             <div class="ie-body-badges ie-b2-badges">
               <span class="ie-eval-badge ie-b2-topic">S1: Topic</span>
               <span class="ie-eval-badge ie-b2-expl">S2: Explanation</span>
@@ -858,16 +1209,16 @@ export function writingStudioView(root: HTMLElement): () => void {
               <span class="ie-eval-badge ie-b2-band">Band 6.0</span>
             </div>
           </div>
-          <textarea class="ie-textarea ie-t2-b2" placeholder="Sentence 1 (Second main claim)... Sentence 2 (Causal logic)... Sentence 3 (Concrete example)... Sentence 4 (Concluding impact)..."></textarea>
+          <textarea class="ie-textarea ie-t2-b2" aria-label="${t('wstudio.t2_step3', undefined, 'Task 2 Body Paragraph 2')}" placeholder="${t('writing.b2_placeholder', undefined, 'Sentence 1 (Second main claim)... Sentence 2 (Causal logic)... Sentence 3 (Concrete example)... Sentence 4 (Concluding impact)...')}"></textarea>
           <div class="ie-body-feedback ie-b2-feedback"></div>
         </div>
 
         <!-- Conclusion -->
         <div class="ie-section-box">
           <div class="ie-section-head">
-            <b>4. Conclusion (Thesis Synthesis)</b>
+            <b>${t('wstudio.t2_step4')}</b>
           </div>
-          <textarea class="ie-textarea ie-t2-concl" placeholder="In conclusion, reiterate main positions without introducing brand new points..."></textarea>
+          <textarea class="ie-textarea ie-t2-concl" aria-label="${t('wstudio.t2_step4', undefined, 'Task 2 Conclusion')}" placeholder="${t('writing.concl_placeholder', undefined, 'In conclusion, reiterate main positions without introducing brand new points...')}"></textarea>
         </div>
       </div>
 
@@ -875,18 +1226,18 @@ export function writingStudioView(root: HTMLElement): () => void {
       <div class="ie-diff-console">
         <div class="ie-diff-header">
           <div>
-            <h3>🔍 Myers Semantic Diff (Candidate vs Band 8.5 Model)</h3>
-            <p class="ie-note">Word-level LCS comparison against the authentic Band 8.5 exemplar model.</p>
+            <h3>${icon('search', 15)} ${t('wstudio.diff_title')}</h3>
+            <p class="ie-note">${t('wstudio.diff_desc')}</p>
           </div>
-          <button type="button" class="ie-btn ie-btn-sm ie-run-diff">Execute Word Diff Analysis</button>
+          <button type="button" class="ie-btn ie-btn-sm ie-run-diff">${t('wstudio.btn_run_diff')}</button>
         </div>
         <div class="ie-diff-legend">
-          <span class="diff-legend-item"><i class="leg-match"></i> Shared Vocabulary (Match)</span>
-          <span class="diff-legend-item"><i class="leg-insert"></i> Your Phrasing (Insertion)</span>
-          <span class="diff-legend-item"><i class="leg-delete"></i> Band 8.5 Benchmark (Omission)</span>
+          <span class="diff-legend-item"><i class="leg-match"></i> ${t('wstudio.diff_match')}</span>
+          <span class="diff-legend-item"><i class="leg-insert"></i> ${t('wstudio.diff_insert')}</span>
+          <span class="diff-legend-item"><i class="leg-delete"></i> ${t('wstudio.diff_delete')}</span>
         </div>
         <div class="ie-diff-stream-box">
-          <p class="ie-diff-empty">Click "Execute Word Diff Analysis" to compare your essay draft with the Band 8.5 model.</p>
+          <p class="ie-diff-empty">${t('wstudio.diff_empty')}</p>
         </div>
       </div>
     `;
@@ -969,7 +1320,7 @@ export function writingStudioView(root: HTMLElement): () => void {
         const candidate = [introInp.value, b1Inp.value, b2Inp.value, conclInp.value].filter(Boolean).join(' ');
 
         if (!candidate.trim()) {
-          diffStream.innerHTML = '<p class="ie-note">Please enter your essay draft above or load the model before executing diff.</p>';
+          diffStream.innerHTML = `<p class="ie-note">${t('wstudio.enter_draft_prompt', undefined, 'Please enter your essay draft above or load the model before executing diff.')}</p>`;
           return;
         }
 
@@ -981,16 +1332,16 @@ export function writingStudioView(root: HTMLElement): () => void {
         const renderedDiff = diffTokens
           .map(tok => {
             if (tok.type === 'match') return `<span class="diff-word-match">${esc(tok.value)}</span>`;
-            if (tok.type === 'insert') return `<span class="diff-word-insert" title="Your unique phrasing">${esc(tok.value)}</span>`;
-            return `<span class="diff-word-delete" title="Omitted Band 8.5 benchmark">${esc(tok.value)}</span>`;
+            if (tok.type === 'insert') return `<span class="diff-word-insert" title="${t('writing.diff_insert_title', undefined, 'Your unique phrasing')}">${esc(tok.value)}</span>`;
+            return `<span class="diff-word-delete" title="${t('writing.diff_delete_title', undefined, 'Omitted Band 8.5 benchmark')}">${esc(tok.value)}</span>`;
           })
           .join(' ');
 
         diffStream.innerHTML = `
           <div class="ie-diff-stats">
-            <span>Lexical Overlap: <b>${overlapPct}%</b></span>
-            <span>Total Diff Tokens: <b>${total}</b></span>
-            <span>Shared Word Anchors: <b>${matches}</b></span>
+            <span>${t('writing.lexical_overlap', undefined, 'Lexical Overlap:')} <b>${overlapPct}%</b></span>
+            <span>${t('writing.total_diff_tokens', undefined, 'Total Diff Tokens:')} <b>${total}</b></span>
+            <span>${t('writing.shared_word_anchors', undefined, 'Shared Word Anchors:')} <b>${matches}</b></span>
           </div>
           <div class="ie-diff-tokens-stream">${renderedDiff}</div>
         `;

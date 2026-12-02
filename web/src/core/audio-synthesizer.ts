@@ -1,5 +1,6 @@
 import { StorageManager } from '../utils/storage';
 import { HapticEngine } from './haptic-engine';
+import { AcousticHaptics } from './acoustic-haptics';
 
 export type SoundEffectType =
   | 'click'
@@ -23,7 +24,19 @@ export type SoundEffectType =
   | 'mechanical-click'
   | 'keystroke'
   | 'streak-chime'
-  | 'xp-pickup';
+  | 'xp-pickup'
+  | 'success-chord'
+  | 'nudge'
+  | 'bubble-pop'
+  | 'sparkle'
+  | 'quest-victory'
+  | 'whoosh'
+  | 'toggle-on'
+  | 'toggle-off'
+  | 'unlock'
+  | 'celebration'
+  | 'heartbeat'
+  | 'card-draw';
 
 export type SoundEffect = SoundEffectType;
 
@@ -113,7 +126,7 @@ export interface MinimalPairItem {
   focusHint: string;
 }
 
-export type AccentCadenceType = 'uk-rp' | 'general-american' | 'australian' | 'scottish';
+export type AccentCadenceType = 'uk-rp' | 'general-american' | 'australian' | 'scottish' | 'indian' | 'singaporean';
 
 export interface AccentCadenceModel {
   id: AccentCadenceType;
@@ -171,6 +184,28 @@ export const ACCENT_CADENCE_MODELS: Record<AccentCadenceType, AccentCadenceModel
     commaPauseMs: 260,
     periodPauseMs: 450,
     description: 'Scottish cadence featuring distinct prosodic lilts, rolling rhythmic cadences, and extended clause boundaries.'
+  },
+  'indian': {
+    id: 'indian',
+    label: 'Indian English',
+    langPrefixes: ['en-IN', 'en_IN'],
+    preferredVoiceNames: [/ravi/i, /heera/i, /veena/i, /priya/i, /neerja/i, /kalpana/i, /india/i, /hindi/i],
+    rate: 0.96,
+    pitch: 1.04,
+    commaPauseMs: 180,
+    periodPauseMs: 340,
+    description: 'Indian English cadence with syllable-timed rhythm, retroflex stops, and minimal vowel reduction.'
+  },
+  'singaporean': {
+    id: 'singaporean',
+    label: 'Singaporean / SEA English',
+    langPrefixes: ['en-SG', 'en_SG'],
+    preferredVoiceNames: [/singapore/i, /asian/i],
+    rate: 1.02,
+    pitch: 1.02,
+    commaPauseMs: 160,
+    periodPauseMs: 320,
+    description: 'Southeast Asian English cadence with crisp, rapid syllable timing and distinctive prosody.'
   }
 };
 
@@ -434,10 +469,14 @@ export class AudioSynthesizer {
   private static readonly MUTE_FLOOR = 0.0001;
   private static readonly NORMAL_GAIN = 0.45;
 
-  // Voice dialect cache for Web Speech API
+  // Voice dialect cache for Web Speech API & Native Android TTS bridge
   private static voices: SpeechSynthesisVoice[] = [];
   private static speechInitialized: boolean = false;
   private static activeUtterance: SpeechSynthesisUtterance | null = null;
+  private static nativeTtsCallbacks = new Map<string, { onStart?: () => void; onEnd?: () => void; onError?: () => void }>();
+  private static nativeTtsSeq: number = 0;
+  private static activeNativeUtteranceId: string | null = null;
+  private static nativeTtsListenerBound: boolean = false;
 
   /**
    * Initializes AudioContext, zero-latency priming listeners, and Web Speech subsystem.
@@ -448,6 +487,7 @@ export class AudioSynthesizer {
     // Restore saved volume and mute states
     try {
       this.isMuted = StorageManager.isSoundMuted();
+      AcousticHaptics.setMuted(this.isMuted);
       const savedVol = localStorage.getItem('eng_master_volume');
       if (savedVol !== null) {
         const parsed = parseFloat(savedVol);
@@ -487,7 +527,7 @@ export class AudioSynthesizer {
         await this.ensureActiveContext();
         if (this.ctx && this.ctx.state === 'running') {
           this.isPrimed = true;
-          unlockEvents.forEach((evt) => window.removeEventListener(evt, primeAudio));
+          unlockEvents.forEach((evt) => window.removeEventListener(evt, primeAudio, { capture: true }));
         }
       } catch (err) {
         console.warn('[AUDIO] Audio prime attempt failed:', err);
@@ -495,16 +535,27 @@ export class AudioSynthesizer {
     };
 
     unlockEvents.forEach((evt) => {
-      window.addEventListener(evt, primeAudio, { passive: true });
+      window.addEventListener(evt, primeAudio, { capture: true, passive: true });
     });
 
-    // Handle tab visibility resume
+    const resumeIfSuspended = () => {
+      if (this.ctx && this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+    };
+
+    // Handle tab visibility & Android WebView activity resume
     if (typeof document !== 'undefined') {
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible' && this.ctx && this.ctx.state === 'suspended') {
-          this.ctx.resume().catch(() => {});
+        if (document.visibilityState === 'visible') {
+          resumeIfSuspended();
         }
       });
+    }
+    if (typeof window !== 'undefined') {
+      window.addEventListener('focus', resumeIfSuspended, { passive: true });
+      window.addEventListener('pageshow', resumeIfSuspended, { passive: true });
+      window.addEventListener('es:resume', resumeIfSuspended);
     }
 
     this.initialized = true;
@@ -540,6 +591,7 @@ export class AudioSynthesizer {
         this.musicGain.connect(this.masterGain);
         this.voiceGain.connect(this.masterGain);
         this.masterGain.connect(this.ctx.destination);
+        AcousticHaptics.attachAudioContext(this.ctx, this.sfxGain || this.masterGain);
 
         // Track context state transitions
         this.ctx.addEventListener('statechange', () => {
@@ -641,6 +693,7 @@ export class AudioSynthesizer {
     try {
       localStorage.setItem('eng_master_muted', String(this.isMuted));
     } catch {}
+    AcousticHaptics.setMuted(this.isMuted);
     return this.isMuted;
   }
 
@@ -650,6 +703,7 @@ export class AudioSynthesizer {
     try {
       localStorage.setItem('eng_master_muted', String(this.isMuted));
     } catch {}
+    AcousticHaptics.setMuted(this.isMuted);
   }
 
   public static isMute(): boolean {
@@ -823,6 +877,53 @@ export class AudioSynthesizer {
         break;
       case 'xp-pickup':
         this.dispatchXpPickup();
+        break;
+      case 'success-chord':
+        this.playSuccessChord(t);
+        HapticEngine.trigger('success');
+        break;
+      case 'nudge':
+        this.playNudge(t);
+        HapticEngine.trigger('warning');
+        break;
+      case 'bubble-pop':
+        this.playBubblePop(t);
+        HapticEngine.trigger('selection');
+        break;
+      case 'sparkle':
+        this.playSparkle(t);
+        HapticEngine.trigger('light');
+        break;
+      case 'whoosh':
+        AcousticHaptics.whoosh();
+        break;
+      case 'toggle-on':
+        AcousticHaptics.toggle(true);
+        HapticEngine.trigger('selection');
+        break;
+      case 'toggle-off':
+        AcousticHaptics.toggle(false);
+        HapticEngine.trigger('selection');
+        break;
+      case 'unlock':
+        AcousticHaptics.unlock();
+        HapticEngine.trigger('success');
+        break;
+      case 'celebration':
+        AcousticHaptics.celebration();
+        HapticEngine.trigger('success');
+        break;
+      case 'heartbeat':
+        AcousticHaptics.heartbeat();
+        HapticEngine.trigger('warning');
+        break;
+      case 'card-draw':
+        AcousticHaptics.cardDraw();
+        HapticEngine.trigger('light');
+        break;
+      case 'quest-victory':
+        this.playQuestVictory(t);
+        HapticEngine.trigger('success');
         break;
       default:
         break;
@@ -1043,16 +1144,18 @@ export class AudioSynthesizer {
   }
 
   /**
-   * Tactile 8-10ms micro-click with triangle wave and exponential decay.
+   * Tactile 8-10ms micro-click with anti-fatigue micro-pitch variance.
    */
   private static playTactileMicroClick(t: number): void {
     if (!this.ctx || !this.masterGain) return;
     const osc = this.ctx.createOscillator();
     const gain = this.ctx.createGain();
 
+    // Subtle ±3% micro-variance to eliminate robotic ear fatigue
+    const jitter = 0.97 + Math.random() * 0.06;
     osc.type = 'triangle';
-    osc.frequency.setValueAtTime(1200, t);
-    osc.frequency.exponentialRampToValueAtTime(300, t + 0.008);
+    osc.frequency.setValueAtTime(1200 * jitter, t);
+    osc.frequency.exponentialRampToValueAtTime(300 * jitter, t + 0.008);
 
     gain.gain.setValueAtTime(this.EPSILON, t);
     gain.gain.exponentialRampToValueAtTime(0.28, t + 0.001);
@@ -1063,6 +1166,166 @@ export class AudioSynthesizer {
 
     osc.start(t);
     osc.stop(t + 0.014);
+  }
+
+  /**
+   * Harmonious Pythagorean Just Intonation C-Major Success Chord:
+   * C5 (523.25Hz), E5 5:4 (654.06Hz), G5 3:2 (784.88Hz), C6 2:1 (1046.50Hz)
+   * Provides immediate, pleasant dopamine reward for cognitive reinforcement.
+   */
+  private static playSuccessChord(t: number): void {
+    if (!this.ctx || !this.masterGain) return;
+    const notes = [
+      { freq: 523.25, delay: 0.00, dur: 0.28, peak: 0.18 }, // C5
+      { freq: 654.06, delay: 0.035, dur: 0.30, peak: 0.20 }, // E5
+      { freq: 784.88, delay: 0.07, dur: 0.34, peak: 0.22 },  // G5
+      { freq: 1046.50, delay: 0.11, dur: 0.40, peak: 0.25 }  // C6
+    ];
+
+    notes.forEach(({ freq, delay, dur, peak }) => {
+      const osc = this.ctx!.createOscillator();
+      const gain = this.ctx!.createGain();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, t + delay);
+
+      const nStart = t + delay;
+      const nEnd = nStart + dur;
+
+      gain.gain.setValueAtTime(this.EPSILON, nStart);
+      gain.gain.exponentialRampToValueAtTime(peak, nStart + 0.004);
+      gain.gain.exponentialRampToValueAtTime(this.EPSILON, nEnd - 0.004);
+
+      osc.connect(gain);
+      gain.connect(this.masterGain!);
+
+      osc.start(nStart);
+      osc.stop(nEnd);
+    });
+  }
+
+  /**
+   * Gentle, compassionate retry cue (F4 349.23Hz down to D4 293.66Hz):
+   * Soft warm lowpass filtered triangle tone that signals an incorrect attempt
+   * with zero stress/cortisol induction.
+   */
+  private static playNudge(t: number): void {
+    if (!this.ctx || !this.masterGain) return;
+    const osc = this.ctx.createOscillator();
+    const filter = this.ctx.createBiquadFilter();
+    const gain = this.ctx.createGain();
+
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(349.23, t);
+    osc.frequency.exponentialRampToValueAtTime(293.66, t + 0.16);
+
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(800, t);
+
+    gain.gain.setValueAtTime(this.EPSILON, t);
+    gain.gain.exponentialRampToValueAtTime(0.24, t + 0.003);
+    gain.gain.exponentialRampToValueAtTime(this.EPSILON, t + 0.18);
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(this.masterGain);
+
+    osc.start(t);
+    osc.stop(t + 0.19);
+  }
+
+  /**
+   * Organic bubble pop (550Hz -> 1350Hz in 14ms):
+   * Perfect tactile cue for chip selection and option toggles.
+   */
+  private static playBubblePop(t: number): void {
+    if (!this.ctx || !this.masterGain) return;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(550, t);
+    osc.frequency.exponentialRampToValueAtTime(1350, t + 0.014);
+
+    gain.gain.setValueAtTime(this.EPSILON, t);
+    gain.gain.exponentialRampToValueAtTime(0.25, t + 0.001);
+    gain.gain.exponentialRampToValueAtTime(this.EPSILON, t + 0.014);
+
+    osc.connect(gain);
+    gain.connect(this.masterGain);
+
+    osc.start(t);
+    osc.stop(t + 0.016);
+  }
+
+  /**
+   * Crystalline star sparkle arpeggio:
+   */
+  private static playSparkle(t: number): void {
+    if (!this.ctx || !this.masterGain) return;
+    const notes = [
+      { freq: 1046.50, delay: 0.00, dur: 0.22, peak: 0.15 },
+      { freq: 1318.51, delay: 0.045, dur: 0.22, peak: 0.16 },
+      { freq: 1567.98, delay: 0.09, dur: 0.24, peak: 0.18 },
+      { freq: 2093.00, delay: 0.135, dur: 0.30, peak: 0.20 }
+    ];
+
+    notes.forEach(({ freq, delay, dur, peak }) => {
+      const osc = this.ctx!.createOscillator();
+      const gain = this.ctx!.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, t + delay);
+
+      const nStart = t + delay;
+      const nEnd = nStart + dur;
+
+      gain.gain.setValueAtTime(this.EPSILON, nStart);
+      gain.gain.exponentialRampToValueAtTime(peak, nStart + 0.003);
+      gain.gain.exponentialRampToValueAtTime(this.EPSILON, nEnd - 0.004);
+
+      osc.connect(gain);
+      gain.connect(this.masterGain!);
+
+      osc.start(nStart);
+      osc.stop(nEnd);
+    });
+  }
+
+  /**
+   * Majestic Quest Victory celebration fanfare:
+   * Ascending C-E-G-B-C brass-like harmonic fanfare with warm presence.
+   */
+  private static playQuestVictory(t: number): void {
+    if (!this.ctx || !this.masterGain) return;
+    const chords = [
+      { freq: 523.25, delay: 0.00, dur: 0.18, peak: 0.22 }, // C5
+      { freq: 654.06, delay: 0.08, dur: 0.18, peak: 0.24 }, // E5
+      { freq: 784.88, delay: 0.16, dur: 0.22, peak: 0.26 }, // G5
+      { freq: 987.77, delay: 0.24, dur: 0.24, peak: 0.28 }, // B5
+      { freq: 1046.50, delay: 0.34, dur: 0.45, peak: 0.32 } // C6
+    ];
+
+    chords.forEach(({ freq, delay, dur, peak }) => {
+      const osc = this.ctx!.createOscillator();
+      const gain = this.ctx!.createGain();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, t + delay);
+
+      const nStart = t + delay;
+      const nEnd = nStart + dur;
+
+      gain.gain.setValueAtTime(this.EPSILON, nStart);
+      gain.gain.exponentialRampToValueAtTime(peak, nStart + 0.006);
+      gain.gain.exponentialRampToValueAtTime(this.EPSILON, nEnd - 0.006);
+
+      osc.connect(gain);
+      gain.connect(this.masterGain!);
+
+      osc.start(nStart);
+      osc.stop(nEnd);
+    });
   }
 
   /**
@@ -1937,40 +2200,135 @@ export class AudioSynthesizer {
     return this.getPreferredEnglishVoice();
   }
 
+  private static getNativeTtsBridge(): {
+    isTtsAvailable?: () => boolean;
+    speakText?: (text: string, langTag: string, rate: number, pitch: number, utteranceId: string) => void;
+    stopSpeak?: () => void;
+  } | null {
+    if (typeof window === 'undefined') return null;
+    const bridge = (window as any).AndroidWidgetBridge;
+    if (bridge && typeof bridge.speakText === 'function') {
+      if (typeof bridge.isTtsAvailable === 'function' && !bridge.isTtsAvailable()) {
+        return null;
+      }
+      return bridge;
+    }
+    return null;
+  }
+
+  private static ensureNativeTtsListener(): void {
+    if (this.nativeTtsListenerBound || typeof window === 'undefined') return;
+    this.nativeTtsListenerBound = true;
+    (window as any).__onNativeTtsEvent = (utteranceId: string, eventType: string) => {
+      const cb = this.nativeTtsCallbacks.get(utteranceId);
+      if (!cb) return;
+      if (eventType === 'start') {
+        cb.onStart?.();
+        return;
+      }
+      this.nativeTtsCallbacks.delete(utteranceId);
+      if (this.activeNativeUtteranceId === utteranceId) {
+        this.activeNativeUtteranceId = null;
+      }
+      if (eventType === 'error' && cb.onError) {
+        cb.onError();
+      } else {
+        cb.onEnd?.();
+      }
+    };
+  }
+
+  public static isSpeechSupported(): boolean {
+    if (this.getNativeTtsBridge()) return true;
+    return typeof window !== 'undefined' && 'speechSynthesis' in window;
+  }
+
   public static speak(
     text: string,
-    rateOrOptions: number | { rate?: number; pitch?: number; accent?: AccentCadenceType; onEnd?: () => void } = 0.95,
+    rateOrOptions:
+      | number
+      | {
+          rate?: number;
+          pitch?: number;
+          accent?: AccentCadenceType;
+          lang?: string;
+          voice?: SpeechSynthesisVoice | null;
+          onStart?: () => void;
+          onEnd?: () => void;
+          onError?: (err?: any) => void;
+        } = 0.95,
     maybeAccent?: AccentCadenceType
   ): void {
+    let rate = 0.95;
+    let pitch = 1.0;
+    let accent: AccentCadenceType = this.activeCadence;
+    let explicitLang: string | undefined;
+    let explicitVoice: SpeechSynthesisVoice | null | undefined;
+    let onStartCb: (() => void) | undefined;
+    let onEndCb: (() => void) | undefined;
+    let onErrorCb: ((err?: any) => void) | undefined;
+
+    if (typeof rateOrOptions === 'number') {
+      rate = rateOrOptions;
+      if (maybeAccent) accent = maybeAccent;
+    } else if (typeof rateOrOptions === 'object' && rateOrOptions !== null) {
+      if (rateOrOptions.accent) accent = rateOrOptions.accent;
+      const model = this.getCadenceModel(accent);
+      rate = rateOrOptions.rate ?? model.rate;
+      pitch = rateOrOptions.pitch ?? model.pitch;
+      explicitLang = rateOrOptions.lang;
+      explicitVoice = rateOrOptions.voice;
+      onStartCb = rateOrOptions.onStart;
+      onEndCb = rateOrOptions.onEnd;
+      onErrorCb = rateOrOptions.onError;
+    }
+
+    const nativeBridge = this.getNativeTtsBridge();
+    if (nativeBridge && typeof nativeBridge.speakText === 'function') {
+      try {
+        this.ensureNativeTtsListener();
+        this.nativeTtsCallbacks.clear();
+        const utteranceId = `ntts_${++this.nativeTtsSeq}`;
+        this.activeNativeUtteranceId = utteranceId;
+        this.nativeTtsCallbacks.set(utteranceId, {
+          onStart: onStartCb,
+          onEnd: onEndCb,
+          onError: onErrorCb
+        });
+        const model = this.getCadenceModel(accent);
+        const langTag = explicitLang || model.langPrefixes[0] || 'en-GB';
+        nativeBridge.speakText(text, langTag, rate, pitch, utteranceId);
+      } catch (err) {
+        console.warn('[SPEECH] Native Android TTS playback failed:', err);
+        onErrorCb ? onErrorCb() : onEndCb?.();
+      }
+      return;
+    }
+
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
       console.warn('[SPEECH] Web Speech API not supported in this environment.');
+      onErrorCb ? onErrorCb() : onEndCb?.();
       return;
     }
 
     try {
       window.speechSynthesis.cancel();
 
-      let rate = 0.95;
-      let pitch = 1.0;
-      let accent: AccentCadenceType = this.activeCadence;
-      let onEndCb: (() => void) | undefined;
-
-      if (typeof rateOrOptions === 'number') {
-        rate = rateOrOptions;
-        if (maybeAccent) accent = maybeAccent;
-      } else if (typeof rateOrOptions === 'object' && rateOrOptions !== null) {
-        if (rateOrOptions.accent) accent = rateOrOptions.accent;
-        const model = this.getCadenceModel(accent);
-        rate = rateOrOptions.rate ?? model.rate;
-        pitch = rateOrOptions.pitch ?? model.pitch;
-        onEndCb = rateOrOptions.onEnd;
-      }
-
       const UtteranceClass = (window as any).SpeechSynthesisUtterance || SpeechSynthesisUtterance;
       const utterance = new UtteranceClass(text);
-      const voice = this.getVoiceForAccent(accent) || this.getPreferredEnglishVoice();
+      const voice = explicitVoice ?? (this.getVoiceForAccent(accent) || this.getPreferredEnglishVoice());
 
-      if (voice) {
+      if (explicitVoice) {
+        utterance.voice = explicitVoice;
+        utterance.lang = explicitVoice.lang;
+      } else if (explicitLang) {
+        if (voice && voice.lang.toLowerCase().replace('_', '-').startsWith(explicitLang.toLowerCase().replace('_', '-').slice(0, 5))) {
+          utterance.voice = voice;
+          utterance.lang = voice.lang;
+        } else {
+          utterance.lang = explicitLang;
+        }
+      } else if (voice) {
         utterance.voice = voice;
         utterance.lang = voice.lang;
       } else {
@@ -1982,6 +2340,9 @@ export class AudioSynthesizer {
       utterance.pitch = pitch;
 
       this.activeUtterance = utterance;
+      if (onStartCb) {
+        utterance.onstart = () => onStartCb?.();
+      }
       utterance.onend = () => {
         this.activeUtterance = null;
         if (onEndCb) onEndCb();
@@ -1989,12 +2350,14 @@ export class AudioSynthesizer {
       utterance.onerror = (e: any) => {
         console.warn('[SPEECH] Playback error or cancelled:', e);
         this.activeUtterance = null;
-        if (onEndCb) onEndCb();
+        if (onErrorCb) onErrorCb(e);
+        else if (onEndCb) onEndCb();
       };
 
       window.speechSynthesis.speak(utterance);
     } catch (err) {
       console.warn('[SPEECH] Speech playback failed:', err);
+      onErrorCb ? onErrorCb() : onEndCb?.();
     }
   }
 
@@ -2012,17 +2375,15 @@ export class AudioSynthesizer {
       onEnd?: () => void;
     }
   ): { stop(): void } {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+    if (!this.isSpeechSupported()) {
       opts?.onEnd?.();
       return { stop() {} };
     }
 
-    const synth = window.speechSynthesis;
-    synth.cancel();
+    this.stopSpeech();
 
     const accent = opts?.accent || this.activeCadence;
     const model = this.getCadenceModel(accent);
-    const voice = this.getVoiceForAccent(accent);
     const rate = opts?.rate ?? model.rate;
     const pitch = opts?.pitch ?? model.pitch;
 
@@ -2041,19 +2402,6 @@ export class AudioSynthesizer {
       }
 
       const chunk = rawChunks[currentIdx++];
-      const UtteranceClass = (window as any).SpeechSynthesisUtterance || SpeechSynthesisUtterance;
-      const utterance = new UtteranceClass(chunk);
-      if (voice) {
-        utterance.voice = voice;
-        utterance.lang = voice.lang;
-      } else {
-        utterance.lang = model.langPrefixes[0] || 'en-GB';
-      }
-      utterance.rate = rate;
-      utterance.pitch = pitch;
-
-      this.activeUtterance = utterance;
-
       const lastChar = chunk.slice(-1);
       const isSentenceEnd = ['.', '!', '?'].includes(lastChar);
       const isClauseEnd = [',', ';', ':', '—', '-'].includes(lastChar);
@@ -2061,21 +2409,19 @@ export class AudioSynthesizer {
         ? model.periodPauseMs
         : (isClauseEnd ? model.commaPauseMs : 150);
 
-      utterance.onend = () => {
-        this.activeUtterance = null;
+      const onFinished = () => {
         if (!stopped) {
           timerId = setTimeout(speakNext, pauseDuration);
         }
       };
 
-      utterance.onerror = () => {
-        this.activeUtterance = null;
-        if (!stopped) {
-          timerId = setTimeout(speakNext, pauseDuration);
-        }
-      };
-
-      synth.speak(utterance);
+      this.speak(chunk, {
+        accent,
+        rate,
+        pitch,
+        onEnd: onFinished,
+        onError: onFinished
+      });
     };
 
     speakNext();
@@ -2087,8 +2433,7 @@ export class AudioSynthesizer {
           clearTimeout(timerId);
           timerId = null;
         }
-        synth.cancel();
-        this.activeUtterance = null;
+        this.stopSpeech();
       }
     };
   }
@@ -2098,6 +2443,14 @@ export class AudioSynthesizer {
   }
 
   public static stopSpeech(): void {
+    this.nativeTtsCallbacks.clear();
+    this.activeNativeUtteranceId = null;
+    const nativeBridge = this.getNativeTtsBridge();
+    if (nativeBridge && typeof nativeBridge.stopSpeak === 'function') {
+      try {
+        nativeBridge.stopSpeak();
+      } catch {}
+    }
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       try {
         window.speechSynthesis.cancel();

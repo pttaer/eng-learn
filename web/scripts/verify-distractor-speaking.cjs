@@ -162,11 +162,16 @@ const speakingMod = load('views/speaking.ts', {
   '../data/speaking.json': require('../src/ielts/data/speaking.json'),
   '../ui': mockUi,
   '../../core/acoustic-engine': mockAcoustic,
-  '../tts': { playText: () => ({ stop: () => {} }), ttsAvailable: () => true },
+  '../../utils/icons': { icon: () => '<svg></svg>' },
+  '../../utils/illustrations': { illustration: () => '<svg class="app-illustration size-banner"></svg>' },
+  '../tts': { playText: () => ({ stop: () => {} }), stopAll: () => {}, ttsAvailable: () => true },
+  '../../core/audio-synthesizer': { AudioSynthesizer: { play: () => {}, speak: () => {}, stopSpeech: () => {}, isSpeechSupported: () => true } },
   './speaking-simulator': { speakingSimulatorView: () => () => {} },
   '../progress': { addAttempt: () => {} },
   '../fluency': { fluency: () => null, fluencyNote: () => '' },
-  '../writing-heuristics': { DESCRIPTORS: {}, RUBRIC: { speaking: [] } }
+  '../writing-heuristics': { DESCRIPTORS: {}, RUBRIC: { speaking: [] } },
+  '../../core/i18n': { t: (k, p, d) => d || k, I18n: { getLocale: () => 'en', onLocaleChange: () => () => {} } },
+  './writing': { renderPreFlightChecklist: () => mockUi.h('div', 'preflight', '') }
 });
 
 

@@ -3,9 +3,13 @@ import { icon } from '../utils/icons';
 import { SRSEngine } from '../core/srs-engine';
 import { StorageManager } from '../utils/storage';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
+import { HeaderHUD } from './header-hud';
 import vocabularyData from '../assets/data/vocabulary.json';
 import { Cefr, srsTier } from '../core/cefr';
 import { levelsWithContent, defaultLevel, levelChipsHtml } from '../core/level-filter';
+import { UndoManager } from '../core/undo-manager';
+import { AcousticHaptics } from '../core/acoustic-haptics';
+import { t } from '../core/i18n';
 
 export type VocabMode = string;
 
@@ -16,6 +20,13 @@ const MODE_TABS: Record<string, string> = {
 };
 
 const prettyMode = (m: string) => m.split('_').map(w => w.charAt(0) + w.slice(1).toLowerCase()).join(' ');
+
+const getModeLabel = (m: string): string => {
+  if (m === 'ROOT_FORGE') return t('vocab.root_forge');
+  if (m === 'CEFR_ASCENT') return t('vocab.cefr_ascent');
+  if (m === 'PARTICLE_LAB') return t('vocab.particle_lab');
+  return (MODE_TABS[m] || prettyMode(m)).replace(/^Mode [A-C]: /, '');
+};
 
 export interface VocabItem {
   id: string;
@@ -54,6 +65,9 @@ export class VocabularyDossier {
       this.filterDeck();
       if (this.container.isConnected) this.render();
     });
+    window.addEventListener('eng:locale-changed', () => {
+      if (this.container.isConnected) this.render();
+    });
   }
 
   private modesAtLevel(): VocabMode[] {
@@ -72,39 +86,50 @@ export class VocabularyDossier {
 
   public render(): HTMLElement {
     const modes = this.modesAtLevel();
+    const totalCount = Math.max(1, this.currentList.length);
+    const progressPct = Math.min(100, Math.round(((this.currentIndex + 1) / totalCount) * 100));
+
     this.container.innerHTML = `
-      <div class="dossier-control-bar">
-        <div class="dossier-tabs vocab-mode-tabs">
-          ${modes.map(m => `<button class="hud-btn mode-tab ${this.activeMode === m ? 'active' : ''}" data-mode="${m}">${MODE_TABS[m] || prettyMode(m)}</button>`).join('')}
+      <div class="vocab-apple-header">
+        <!-- Segmented Mode Control -->
+        <div class="vocab-segmented-control" role="tablist" aria-label="${t('vocab.title')}">
+          ${modes.map(m => `
+            <button class="vocab-seg-btn mode-tab ${this.activeMode === m ? 'is-active' : ''}" data-mode="${m}" role="tab" aria-selected="${this.activeMode === m}">
+              ${getModeLabel(m)}
+            </button>
+          `).join('')}
         </div>
 
-        <div class="vocab-level-selector">
-          <span class="telemetry-label" style="margin-right: 8px;">LEVEL:</span>
-          ${levelChipsHtml(levelsWithContent(this.allDeck), this.activeLevel)}
+        <!-- CEFR Level Chips & Progress Strip -->
+        <div class="vocab-meta-bar">
+          <div class="vocab-level-chips" role="radiogroup" aria-label="${t('action.filter_level')}">
+            ${levelChipsHtml(levelsWithContent(this.allDeck), this.activeLevel)}
+          </div>
+          <div class="vocab-progress-badge">
+            <span class="vocab-count-indicator"><strong class="card-counter">${t('vocab.card_counter', { current: this.currentIndex + 1, total: totalCount })}</strong></span><span class="vocab-counter-divider" style="opacity: 0.4; margin: 0 6px;">·</span><span class="streak-counter">${t('vocab.reviewed_count', { count: this.reviewCountInRun })}</span>
+          </div>
+        </div>
+
+        <!-- Hairline Progress Bar -->
+        <div class="vocab-progress-track" role="progressbar" aria-valuenow="${progressPct}" aria-valuemin="0" aria-valuemax="100">
+          <div class="vocab-progress-fill" style="width: ${progressPct}%;"></div>
         </div>
       </div>
 
-      <div class="vocab-telemetry-banner">
-        <div class="telemetry-item">
-          <span class="telemetry-label">ROGUELIKE RUN ENCOUNTERS</span>
-          <span class="telemetry-value streak-counter">${this.reviewCountInRun} CARDS</span>
-        </div>
-        <div class="telemetry-item">
-          <span class="telemetry-label">TIER LOAD MODIFIER</span>
-          <span class="telemetry-value">${this.activeLevel === 'C1' || this.activeLevel === 'C2' ? 'EF 2.30 (HIGH COGNITIVE)' : 'EF 2.50 (CANONICAL)'}</span>
-        </div>
-        <div class="telemetry-item">
-          <span class="telemetry-label">REMIND DROP STATUS</span>
-          <span class="telemetry-value remind-status-indicator">ACTIVE (10% PROBABILITY)</span>
-        </div>
-      </div>
-
+      <!-- Flashcard Slot -->
       <div class="dossier-card-slot"></div>
 
-      <div class="dossier-nav-bar">
-        <button class="hud-btn nav-btn-prev">${icon('arrowLeft')} Prev</button>
-        <span class="telemetry-value card-counter">NODE ${this.currentIndex + 1} / ${Math.max(1, this.currentList.length)}</span>
-        <button class="hud-btn nav-btn-next">Next ${icon('arrowRight')}</button>
+      <!-- Minimal Apple Navigation Bar -->
+      <div class="vocab-apple-nav">
+        <button type="button" class="vocab-nav-btn nav-btn-prev" aria-label="${t('vocab.prev')} (←)">
+          ${icon('arrowLeft', 14)} <span>${t('vocab.prev')}</span>
+        </button>
+        <div class="vocab-hints-pill">
+          <span>${t('vocab.shortcut_hint')}</span>
+        </div>
+        <button type="button" class="vocab-nav-btn nav-btn-next" aria-label="${t('vocab.next')} (→)">
+          <span>${t('vocab.next')}</span> ${icon('arrowRight', 14)}
+        </button>
       </div>
     `;
 
@@ -152,13 +177,38 @@ export class VocabularyDossier {
 
   private navigateCard(delta: number): void {
     if (this.currentList.length === 0) return;
+    AcousticHaptics.tap();
     this.activeRemindCard = null; // Clear surprise status on manual step
     this.currentIndex = (this.currentIndex + delta + this.currentList.length) % this.currentList.length;
     this.renderCurrentCard();
+    this.updateProgressCounters();
+  }
+
+  private updateProgressCounters(): void {
+    const totalCount = Math.max(1, this.currentList.length);
     const counter = this.container.querySelector('.card-counter');
     if (counter) {
-      counter.textContent = `NODE [ ${this.currentIndex + 1} / ${Math.max(1, this.currentList.length)} ]`;
+      counter.textContent = t('vocab.card_counter', { current: this.currentIndex + 1, total: totalCount });
     }
+    const streakEl = this.container.querySelector('.streak-counter');
+    if (streakEl) {
+      streakEl.textContent = t('vocab.reviewed_count', { count: this.reviewCountInRun });
+    }
+    const fill = this.container.querySelector('.vocab-progress-fill') as HTMLElement | null;
+    if (fill) {
+      const pct = Math.min(100, Math.round(((this.currentIndex + 1) / totalCount) * 100));
+      fill.style.width = `${pct}%`;
+    }
+  }
+
+  private escapeHtml(raw: any): string {
+    if (raw === undefined || raw === null) return '';
+    return String(raw)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
 
   private renderCurrentCard(): void {
@@ -170,7 +220,7 @@ export class VocabularyDossier {
       slot.innerHTML = `
         <div class="empty-state-notice">
           <div class="telemetry-label">[TIER DEPLETED]</div>
-          <p>No cards available for this mode and difficulty level.</p>
+          <p>${t('vocab.empty_tier')}</p>
         </div>
       `;
       return;
@@ -185,21 +235,86 @@ export class VocabularyDossier {
       statusBadge = srsState.repetitions >= 3 ? 'MASTERED' : 'REVIEW';
     }
 
-    let categoryLabel = `${item.mode.replace('_', ' ')} [${item.cefrLevel}]`;
+    let categoryLabel = `${item.mode.replace('_', ' ')} · ${item.cefrLevel}`;
     if (isRemind) {
-      categoryLabel = `SURPRISE FLASH REMIND`;
+      categoryLabel = t('vocab.surprise_remind');
     }
 
     let backSubText = '';
     if (item.mode === 'ROOT_FORGE') {
-      const b = item.breakdown;
-      backSubText = `Prefix: ${b.prefix} • Root: ${b.root} • Suffix: ${b.suffix}\nFamily: ${b.derivationalFamily.join(', ')}\n${b.morphologyAnalysis}`;
+      const b = item.breakdown || {};
+      const familyChips = Array.isArray(b.derivationalFamily)
+        ? b.derivationalFamily.map((fam: string) => `<span class="morph-chip">${this.escapeHtml(fam)}</span>`).join(' ')
+        : this.escapeHtml(b.derivationalFamily || '—');
+
+      backSubText = `
+        <div class="morph-breakdown-box">
+          <div class="morph-item morph-prefix">
+            <span class="morph-label">Prefix</span>
+            <span class="morph-val">${this.escapeHtml(b.prefix || 'None')}</span>
+          </div>
+          <div class="morph-item morph-root">
+            <span class="morph-label">Root</span>
+            <span class="morph-val highlight-root">${this.escapeHtml(b.root || '—')}</span>
+          </div>
+          <div class="morph-item morph-suffix">
+            <span class="morph-label">Suffix</span>
+            <span class="morph-val">${this.escapeHtml(b.suffix || 'None')}</span>
+          </div>
+          <div class="morph-item morph-family">
+            <span class="morph-label">Family</span>
+            <span class="morph-val morph-chips">${familyChips}</span>
+          </div>
+          <div class="morph-item morph-analysis">
+            <span class="morph-label">Core Analysis</span>
+            <span class="morph-val">${this.escapeHtml(b.morphologyAnalysis || '—')}</span>
+          </div>
+        </div>
+      `;
     } else if (item.mode === 'CEFR_ASCENT') {
-      const b = item.breakdown;
-      backSubText = `CEFR: ${b.cefrRank} • Register: ${b.register}\nCollocates: ${b.collocates}\nSynonyms: ${b.synonyms.join(', ')}`;
+      const b = item.breakdown || {};
+      const synonymsChips = Array.isArray(b.synonyms)
+        ? b.synonyms.map((syn: string) => `<span class="morph-chip">${this.escapeHtml(syn)}</span>`).join(' ')
+        : this.escapeHtml(b.synonyms || '—');
+
+      backSubText = `
+        <div class="morph-breakdown-box">
+          <div class="morph-item">
+            <span class="morph-label">CEFR</span>
+            <span class="morph-val">${this.escapeHtml(b.cefrRank || '')} · ${this.escapeHtml(b.register || '')}</span>
+          </div>
+          <div class="morph-item">
+            <span class="morph-label">Collocates</span>
+            <span class="morph-val">${this.escapeHtml(Array.isArray(b.collocates) ? b.collocates.join(', ') : (b.collocates || '—'))}</span>
+          </div>
+          <div class="morph-item morph-family">
+            <span class="morph-label">Synonyms</span>
+            <span class="morph-val morph-chips">${synonymsChips}</span>
+          </div>
+        </div>
+      `;
     } else if (item.mode === 'PARTICLE_LAB') {
-      const b = item.breakdown;
-      backSubText = `Verb: ${b.verb} • Particle: [ ${b.particle} ]\nArchetype: ${b.semanticArchetype}\nLogic: ${b.particleLogic}`;
+      const b = item.breakdown || {};
+      backSubText = `
+        <div class="morph-breakdown-box">
+          <div class="morph-item">
+            <span class="morph-label">Verb</span>
+            <span class="morph-val">${this.escapeHtml(b.verb || '—')}</span>
+          </div>
+          <div class="morph-item morph-root">
+            <span class="morph-label">Particle</span>
+            <span class="morph-val highlight-root">[ ${this.escapeHtml(b.particle || '—')} ]</span>
+          </div>
+          <div class="morph-item">
+            <span class="morph-label">Archetype</span>
+            <span class="morph-val">${this.escapeHtml(b.semanticArchetype || '—')}</span>
+          </div>
+          <div class="morph-item morph-analysis">
+            <span class="morph-label">Logic</span>
+            <span class="morph-val">${this.escapeHtml(b.particleLogic || '—')}</span>
+          </div>
+        </div>
+      `;
     }
 
     this.currentCardHandle = AtomicCard.create({
@@ -208,14 +323,15 @@ export class VocabularyDossier {
       category: categoryLabel,
       indexStr: `[ ${this.currentIndex + 1} / ${this.currentList.length} ]`,
       statusBadge,
+      hideFrontRating: true,
       front: {
-        promptLabel: isRemind ? 'RETRIEVAL ENGRAM CHECK' : 'CHALLENGE // RECALL & DECONSTRUCT',
+        promptLabel: isRemind ? t('vocab.engram_check', undefined, 'RETRIEVAL ENGRAM CHECK') : t('vocab.prompt_label', undefined, 'CHALLENGE · RECALL & DECONSTRUCT'),
         mainText: item.wordOrChunk,
         subText: item.contextSentence
       },
       back: {
-        promptLabel: 'SEMANTIC MATRIX & MORPHOLOGY',
-        mainText: `${item.definition}\n\nVietnamese: "${item.vietnamese}"`,
+        promptLabel: t('vocab.semantic_matrix', undefined, 'SEMANTIC MATRIX & MORPHOLOGY'),
+        mainText: `${item.definition}\n\n${t('feedback.vietnamese_translation')}: "${item.vietnamese}"`,
         subText: backSubText,
         ipa: item.ipa
       },
@@ -226,6 +342,9 @@ export class VocabularyDossier {
     });
 
     slot.appendChild(this.currentCardHandle.element);
+
+    // Keep global mobile bottom dock cleanly visible instead of overriding with duplicate actions
+    HeaderHUD.setContextualDock(null);
   }
 
   private handleRate(cardId: string, rating: 'again' | 'good', cardLevel: number): void {
@@ -233,11 +352,22 @@ export class VocabularyDossier {
     const nextCardState = SRSEngine.rateCard(srsState, cardId, rating, cardLevel);
     StorageManager.setCardState(cardId, nextCardState);
 
+    const prevIndex = this.currentIndex;
+    UndoManager.register(t('vocab.rated_undo'), () => {
+      const state = StorageManager.loadState();
+      if (srsState) {
+        state.cardStates[cardId] = srsState;
+      } else {
+        delete state.cardStates[cardId];
+      }
+      StorageManager.saveState(state);
+      this.reviewCountInRun = Math.max(0, this.reviewCountInRun - 1);
+      this.currentIndex = prevIndex;
+      this.renderCurrentCard();
+      this.updateProgressCounters();
+    });
+
     this.reviewCountInRun += 1;
-    const streakEl = this.container.querySelector('.streak-counter');
-    if (streakEl) {
-      streakEl.textContent = `${this.reviewCountInRun} CARDS`;
-    }
 
     // Roguelike surprise encounter logic:
     // Approximately every 7-10 reviews, roll chance to drop a Remind Card if not currently in one
@@ -272,10 +402,7 @@ export class VocabularyDossier {
     }
 
     this.renderCurrentCard();
-    const counter = this.container.querySelector('.card-counter');
-    if (counter) {
-      counter.textContent = `NODE [ ${this.currentIndex + 1} / ${Math.max(1, this.currentList.length)} ]`;
-    }
+    this.updateProgressCounters();
   }
 
   public handleGlobalKey(key: string): boolean {
@@ -302,5 +429,9 @@ export class VocabularyDossier {
       }
     }
     return false;
+  }
+
+  public teardown(): void {
+    HeaderHUD.setContextualDock(null);
   }
 }

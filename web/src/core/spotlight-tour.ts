@@ -1,5 +1,6 @@
 import { AudioSynthesizer } from './audio-synthesizer';
 import { ParticleCanvas } from './particle-canvas';
+import { t } from './i18n';
 
 export interface TourStep {
   target: string;
@@ -13,18 +14,18 @@ export interface TourStep {
 export const TOUR_STEPS: TourStep[] = [
   {
     target: '.hud-telemetry-cluster',
-    fallbackTarget: '.app-header',
+    fallbackTarget: '.hud-brand-title',
     title: 'Neural Engram Telemetry',
     desc: 'Track your daily study streak, overall C2 Summit completion percentage, and active SM-2 retention rate across all 1,000 collocations and grammar rules.',
-    badge: 'STEP 1 OF 6 // DIRECTIVE HUD',
+    badge: 'DIRECTIVE HUD',
     route: 'tree'
   },
   {
     target: '.workout-banner',
     fallbackTarget: '#workout-banner',
-    title: "★ Today's 15-Minute Workout",
+    title: "Today's 15-Minute Workout",
     desc: 'Your mandatory daily tripartite cognitive workout: 10 Spaced Collocations, 1 Benjamin Franklin MEAL Copywork, and 1 Nation 4-3-2 Speaking take.',
-    badge: 'STEP 2 OF 6 // ROUTINE',
+    badge: 'DAILY ROUTINE',
     route: 'tree'
   },
   {
@@ -32,15 +33,15 @@ export const TOUR_STEPS: TourStep[] = [
     fallbackTarget: '#constellation-svg',
     title: 'Prerequisite Constellation Matrix',
     desc: 'Navigate 25 engram nodes spanning 5 levels of linguistic sophistication. Master foundational tier 1 perks to illuminate pathways toward the C2 Summit.',
-    badge: 'STEP 3 OF 6 // SKILL TREE',
+    badge: 'SKILL TREE',
     route: 'tree'
   },
   {
     target: '.constellation-node[data-node-id="voc-1"]',
     fallbackTarget: '.constellation-node',
-    title: '★ Perk Engram & Gated Criteria',
+    title: 'Perk Skills & Gated Criteria',
     desc: 'Click any star node to inspect syllabus objectives, required prerequisite skills, and retention metrics before launching targeted drills.',
-    badge: 'STEP 4 OF 6 // ENGRAM PERK',
+    badge: 'ENGRAM PERK',
     route: 'tree'
   },
   {
@@ -48,7 +49,7 @@ export const TOUR_STEPS: TourStep[] = [
     fallbackTarget: '.constellation-footer-grid',
     title: 'The 5 Mastery Disciplines',
     desc: 'Syntactic Architecture, Lexical Precision, Rhetoric & Copywork, Prosody Fluency, and Epistemic Deconstruction. Click any pillar to jump directly into its dedicated studio.',
-    badge: 'STEP 5 OF 6 // DISCIPLINES',
+    badge: 'DISCIPLINES',
     route: 'tree'
   },
   {
@@ -56,7 +57,7 @@ export const TOUR_STEPS: TourStep[] = [
     fallbackTarget: '.header-actions',
     title: 'Sensory Settings & Backup Sync',
     desc: 'Toggle Pythagorean Just-Intonation procedural soundscapes, export your JSON progress backup, or restore across multiple desktop and mobile devices.',
-    badge: 'STEP 6 OF 6 // SYSTEM',
+    badge: 'SYSTEM SETTINGS',
     route: 'tree'
   }
 ];
@@ -68,6 +69,7 @@ export class SpotlightTour {
   private static spotlight: HTMLElement | null = null;
   private static arrow: HTMLElement | null = null;
   private static card: HTMLElement | null = null;
+  private static currentTargetEl: HTMLElement | null = null;
   private static currentStepIndex = 0;
   private static active = false;
   private static steps: TourStep[] = ONBOARDING_TOUR_STEPS;
@@ -124,11 +126,15 @@ export class SpotlightTour {
         <div class="tour-arrow" id="tourArrow">←</div>
         <div class="tour-card" id="tourCard">
           <div class="tour-card-header">
-            <span class="tour-step-badge" id="tourStepBadge">Step 1 of 6</span>
-            <button class="tour-card-close" id="tourCloseBtn" aria-label="Close Spotlight Tour (Esc)" title="Close (Esc)">✕</button>
+            <div class="tour-step-badge" id="tourStepBadge">
+            <span class="tour-step-pill" id="tourStepPill">${t('tour.step_badge', { step: 1, total: 6 }, 'Step 1 of 6')}</span>
+            <span class="tour-step-divider" id="tourStepDivider" aria-hidden="true">·</span>
+            <span class="tour-step-kicker" id="tourStepKicker" style="display: none;"></span>
           </div>
-          <div class="tour-card-title" id="tourTitle">Tour Title</div>
-          <p class="tour-card-desc" id="tourDesc">Tour description text</p>
+            <button class="tour-card-close" id="tourCloseBtn" aria-label="${t('tour.close_title', undefined, 'Close Spotlight Tour (Esc)')}" title="${t('tour.close_title', undefined, 'Close (Esc)')}">✕</button>
+          </div>
+          <div class="tour-card-title" id="tourTitle">${t('tour.default_title', undefined, 'Feature Tour')}</div>
+          <p class="tour-card-desc" id="tourDesc">${t('tour.default_desc', undefined, 'Discover key study tools and workflows.')}</p>
           <div class="tour-card-footer">
             <div class="tour-progress-hud">
               <div class="tour-mini-track">
@@ -136,10 +142,10 @@ export class SpotlightTour {
               </div>
               <span class="tour-step-count" id="tourStepCount">1 / 6</span>
             </div>
-            <div style="display:flex;gap:6px;">
-              <button class="ctrl" id="tourPrevBtn">← Previous</button>
-              <button class="ctrl" id="tourSkipBtn">Skip</button>
-              <button class="ctrl ctrl-primary" id="tourNextBtn">Next →</button>
+            <div class="tour-card-actions">
+              <button class="ctrl" id="tourPrevBtn" style="display: none;">${t('tour.btn_prev', undefined, '← Previous')}</button>
+              <button class="ctrl" id="tourSkipBtn">${t('tour.btn_skip', undefined, 'Skip')}</button>
+              <button class="ctrl ctrl-primary" id="tourNextBtn">${t('tour.btn_next', undefined, 'Next →')}</button>
             </div>
           </div>
         </div>
@@ -156,7 +162,10 @@ export class SpotlightTour {
     const closeBtn = overlay.querySelector('#tourCloseBtn');
     if (closeBtn) closeBtn.addEventListener('click', () => this.close());
 
-    const skipBtn = overlay.querySelector('#tourSkipBtn');
+    const skipBtn = overlay.querySelector('#tourSkipBtn') as HTMLElement | null;
+    if (skipBtn) skipBtn.textContent = t('tour.btn_skip', undefined, 'Skip');
+    const closeBtnEl = overlay.querySelector('#tourCloseBtn');
+    if (closeBtnEl) closeBtnEl.setAttribute('title', t('tour.close_title', undefined, 'Close (Esc)'));
     if (skipBtn) skipBtn.addEventListener('click', () => this.close());
 
     const prevBtn = overlay.querySelector('#tourPrevBtn');
@@ -255,6 +264,11 @@ export class SpotlightTour {
     if (!this.active) return;
     this.active = false;
 
+    if (this.currentTargetEl) {
+      this.currentTargetEl.classList.remove('tour-highlighted-target');
+      this.currentTargetEl = null;
+    }
+
     if (this.overlay) {
       this.overlay.classList.remove('open');
     }
@@ -307,18 +321,30 @@ export class SpotlightTour {
     const totalSteps = this.steps.length;
     const stepNumber = this.currentStepIndex + 1;
 
-    // Update Step Badge
-    const badgeEl = this.overlay.querySelector('#tourStepBadge');
-    if (badgeEl) {
-      badgeEl.textContent = step.badge ? `${step.badge} • Step ${stepNumber}/${totalSteps}` : `Step ${stepNumber} of ${totalSteps}`;
+    // Update Step Badge & Header Meta
+    const badgeEl = this.overlay.querySelector('#tourStepBadge') as HTMLElement | null;
+    const pillEl = this.overlay.querySelector('#tourStepPill') as HTMLElement | null;
+    const kickerEl = this.overlay.querySelector('#tourStepKicker') as HTMLElement | null;
+    const dividerEl = this.overlay.querySelector('#tourStepDivider') as HTMLElement | null;
+
+    const stepLabel = t('tour.step_of', { current: stepNumber, total: totalSteps }, `Step ${stepNumber} of ${totalSteps}`);
+    const badgeText = step.badge ? t('tour.badge_' + step.badge.toLowerCase().replace(/[^a-z0-9]+/g, '_'), undefined, step.badge) : '';
+
+    if (pillEl && kickerEl) {
+      pillEl.textContent = stepLabel;
+      kickerEl.textContent = badgeText;
+      kickerEl.style.display = badgeText ? 'inline' : 'none';
+      if (dividerEl) dividerEl.style.display = badgeText ? 'inline' : 'none';
+    } else if (badgeEl) {
+      badgeEl.textContent = badgeText ? `${stepLabel} · ${badgeText}` : stepLabel;
     }
 
     // Update Title & Desc
     const titleEl = this.overlay.querySelector('#tourTitle');
-    if (titleEl) titleEl.textContent = step.title;
+    if (titleEl) titleEl.textContent = t(`tour.step${stepNumber}_title`, undefined, step.title);
 
     const descEl = this.overlay.querySelector('#tourDesc');
-    if (descEl) descEl.textContent = step.desc;
+    if (descEl) descEl.textContent = t(`tour.step${stepNumber}_desc`, undefined, step.desc);
 
     // Update Mini Progress Bar HUD
     const miniBar = this.overlay.querySelector('#tourMiniBar') as HTMLElement | null;
@@ -335,13 +361,14 @@ export class SpotlightTour {
     // Navigation buttons state
     const prevBtn = this.overlay.querySelector('#tourPrevBtn') as HTMLElement | null;
     if (prevBtn) {
-      prevBtn.style.visibility = this.currentStepIndex === 0 ? 'hidden' : 'visible';
+      prevBtn.style.display = this.currentStepIndex === 0 ? 'none' : 'inline-flex';
+      prevBtn.textContent = t('tour.btn_prev', undefined, '← Previous');
     }
 
     const nextBtn = this.overlay.querySelector('#tourNextBtn') as HTMLElement | null;
     if (nextBtn) {
       const isLast = this.currentStepIndex === totalSteps - 1;
-      nextBtn.textContent = isLast ? 'Finish' : 'Next →';
+      nextBtn.textContent = isLast ? t('tour.btn_finish', undefined, 'Finish') : t('tour.btn_next', undefined, 'Next →');
     }
 
     // Position spotlight and arrow with animation frame
@@ -372,6 +399,11 @@ export class SpotlightTour {
     const minTop = 14;
     const maxTop = Math.max(14, window.innerHeight - cardHeight - 16);
 
+    if (this.currentTargetEl && this.currentTargetEl !== targetEl) {
+      this.currentTargetEl.classList.remove('tour-highlighted-target');
+      this.currentTargetEl = null;
+    }
+
     let rect = targetEl ? targetEl.getBoundingClientRect() : null;
 
     // If target element is hidden, detached, or zero-sized: center card and hide spotlight
@@ -385,6 +417,10 @@ export class SpotlightTour {
 
     spotlight.style.display = 'block';
     arrow.style.display = 'block';
+    if (targetEl) {
+      targetEl.classList.add('tour-highlighted-target');
+      this.currentTargetEl = targetEl;
+    }
 
     // Clamp spotlight dimensions so massive containers don't cover whole viewport
     const maxSpotlightH = Math.min(rect.height + pad * 2, Math.max(120, window.innerHeight - 80));

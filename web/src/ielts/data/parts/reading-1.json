@@ -44,35 +44,55 @@
     "type": "tfng",
     "prompt": "Gutenberg's press was adapted from equipment used in making wine and olive oil.",
     "answer": "TRUE",
-    "why": "Paragraph A: \"combined with a screw press adapted from existing wine and olive presses\". The press itself came from wine and olive presses, so the statement agrees."
+    "why": "Paragraph A: \"combined with a screw press adapted from existing wine and olive presses\". The press itself came from wine and olive presses, so the statement agrees.",
+    "evidence": {
+     "paraIndex": 0,
+     "start": 555,
+     "end": 627,
+     "evidenceText": "combined with a screw press adapted from existing wine and olive presses"
+    }
    },
    {
     "id": "r01-q02",
     "type": "tfng",
     "prompt": "Most of the Gutenberg Bibles that were originally printed survive today.",
     "answer": "FALSE",
-    "why": "Paragraph B: \"Approximately 49 copies of the original 180 printed Gutenberg Bibles are known to survive today\". 49 out of 180 is well under half, so the statement is contradicted."
+    "why": "Paragraph B: \"Approximately 49 copies of the original 180 printed Gutenberg Bibles are known to survive today\". 49 out of 180 is well under half, so the statement is contradicted.",
+    "evidence": {
+     "paraIndex": 1,
+     "start": 513,
+     "end": 608,
+     "evidenceText": "Approximately 49 copies of the original 180 printed Gutenberg Bibles are known to survive today"
+    }
    },
    {
     "id": "r01-q03",
     "type": "tfng",
     "prompt": "William Caxton learned the skills of printing in Germany.",
     "answer": "NOT GIVEN",
-    "why": "Paragraph C only says \"William Caxton established the first printing press in 1476 at Westminster\". Where he learned printing is never mentioned, so it is NOT GIVEN."
+    "why": "Paragraph C only says \"William Caxton established the first printing press in 1476 at Westminster\". Where he learned printing is never mentioned, so it is NOT GIVEN.",
+    "evidence": null
    },
    {
     "id": "r01-q04",
     "type": "tfng",
     "prompt": "Book prices rose during the century after printing spread across Europe.",
     "answer": "FALSE",
-    "why": "Paragraph C: \"The costs of producing books fell dramatically, with prices decreasing by up to 80 percent within a century\". Prices fell, which contradicts the statement."
+    "why": "Paragraph C: \"The costs of producing books fell dramatically, with prices decreasing by up to 80 percent within a century\". Prices fell, which contradicts the statement.",
+    "evidence": {
+     "paraIndex": 2,
+     "start": 605,
+     "end": 712,
+     "evidenceText": "The costs of producing books fell dramatically, with prices decreasing by up to 80 percent within a century"
+    }
    },
    {
     "id": "r01-q05",
     "type": "tfng",
     "prompt": "Benjamin Franklin built the first printing press in North America.",
     "answer": "NOT GIVEN",
-    "why": "Paragraph E says only that \"Benjamin Franklin's work in 18th-century Philadelphia advanced printing techniques\". Nothing says whose press came first in North America."
+    "why": "Paragraph E says only that \"Benjamin Franklin's work in 18th-century Philadelphia advanced printing techniques\". Nothing says whose press came first in North America.",
+    "evidence": null
    },
    {
     "id": "r01-q06",
@@ -88,7 +108,13 @@
      "vii. The cost of training new printers"
     ],
     "answer": "i",
-    "why": "Paragraph B describes Gutenberg's earliest output: \"The earliest printed books produced by Gutenberg were remarkable for their quality and precision\". Heading i fits; nothing here is about cost or censorship."
+    "why": "Paragraph B describes Gutenberg's earliest output: \"The earliest printed books produced by Gutenberg were remarkable for their quality and precision\". Heading i fits; nothing here is about cost or censorship.",
+    "evidence": {
+     "paraIndex": 1,
+     "start": 0,
+     "end": 96,
+     "evidenceText": "The earliest printed books produced by Gutenberg were remarkable for their quality and precision"
+    }
    },
    {
     "id": "r01-q07",
@@ -104,7 +130,13 @@
      "vii. The cost of training new printers"
     ],
     "answer": "ii",
-    "why": "Paragraph C: \"By 1480, printing presses had been established in more than 110 cities and towns\". The paragraph traces the spread of printing from place to place, so heading ii."
+    "why": "Paragraph C: \"By 1480, printing presses had been established in more than 110 cities and towns\". The paragraph traces the spread of printing from place to place, so heading ii.",
+    "evidence": {
+     "paraIndex": 2,
+     "start": 88,
+     "end": 168,
+     "evidenceText": "By 1480, printing presses had been established in more than 110 cities and towns"
+    }
    },
    {
     "id": "r01-q08",
@@ -120,7 +152,13 @@
      "vii. The cost of training new printers"
     ],
     "answer": "iv",
-    "why": "Paragraph E: \"The Times of London adopted the first steam-powered printing press\" and this allowed \"newspapers to emerge as a dominant medium of mass communication\". Heading iv covers both."
+    "why": "Paragraph E: \"The Times of London adopted the first steam-powered printing press\" and this allowed \"newspapers to emerge as a dominant medium of mass communication\". Heading iv covers both.",
+    "evidence": {
+     "paraIndex": 4,
+     "start": 289,
+     "end": 355,
+     "evidenceText": "The Times of London adopted the first steam-powered printing press"
+    }
    },
    {
     "id": "r01-q09",
@@ -136,7 +174,13 @@
      "vii. The cost of training new printers"
     ],
     "answer": "v",
-    "why": "Paragraph G: \"it also created new challenges and debates that persist to the present day\", then lists copyright, false information and loss of memorisation. Heading v."
+    "why": "Paragraph G: \"it also created new challenges and debates that persist to the present day\", then lists copyright, false information and loss of memorisation. Heading v.",
+    "evidence": {
+     "paraIndex": 6,
+     "start": 66,
+     "end": 140,
+     "evidenceText": "it also created new challenges and debates that persist to the present day"
+    }
    },
    {
     "id": "r01-q10",
@@ -145,7 +189,13 @@
     "answer": [
      "months"
     ],
-    "why": "Paragraph A: \"a process that could take months to complete a single volume\"."
+    "why": "Paragraph A: \"a process that could take months to complete a single volume\".",
+    "evidence": {
+     "paraIndex": 0,
+     "start": 249,
+     "end": 309,
+     "evidenceText": "a process that could take months to complete a single volume"
+    }
    },
    {
     "id": "r01-q11",
@@ -154,17 +204,28 @@
     "answer": [
      "Westminster"
     ],
-    "why": "Paragraph C: \"William Caxton established the first printing press in 1476 at Westminster\"."
+    "why": "Paragraph C: \"William Caxton established the first printing press in 1476 at Westminster\".",
+    "evidence": {
+     "paraIndex": 2,
+     "start": 216,
+     "end": 290,
+     "evidenceText": "William Caxton established the first printing press in 1476 at Westminster"
+    }
    },
    {
     "id": "r01-q12",
     "type": "sentence",
     "prompt": "Robert's continuous machine made it possible to mass-produce relatively ______ paper.",
     "answer": [
-     "inexpensive",
-     "inexpensive paper"
+     "inexpensive"
     ],
-    "why": "Paragraph F: \"enabling mass production of relatively inexpensive paper\"."
+    "why": "Paragraph F: \"enabling mass production of relatively inexpensive paper\".",
+    "evidence": {
+     "paraIndex": 5,
+     "start": 263,
+     "end": 319,
+     "evidenceText": "enabling mass production of relatively inexpensive paper"
+    }
    },
    {
     "id": "r01-q13",
@@ -177,7 +238,13 @@
      "D. readers in different places could refer to the same pages."
     ],
     "answer": "D",
-    "why": "Paragraph D: \"different readers across Europe could reference the same page numbers and exact passages\". A is a point from paragraph C, not the reason given here; B is not stated; C is contradicted, since authorities \"attempted to control it through censorship and licensing\"."
+    "why": "Paragraph D: \"different readers across Europe could reference the same page numbers and exact passages\". A is a point from paragraph C, not the reason given here; B is not stated; C is contradicted, since authorities \"attempted to control it through censorship and licensing\".",
+    "evidence": {
+     "paraIndex": 3,
+     "start": 288,
+     "end": 376,
+     "evidenceText": "different readers across Europe could reference the same page numbers and exact passages"
+    }
    }
   ]
  },
@@ -226,28 +293,47 @@
     "type": "tfng",
     "prompt": "The temperature difference between cities and the countryside is greatest during the day.",
     "answer": "FALSE",
-    "why": "Paragraph A: the difference \"becomes particularly pronounced during nighttime hours when cities retain heat accumulated during the day\". Night, not day, so FALSE."
+    "why": "Paragraph A: the difference \"becomes particularly pronounced during nighttime hours when cities retain heat accumulated during the day\". Night, not day, so FALSE.",
+    "evidence": {
+     "paraIndex": 0,
+     "start": 288,
+     "end": 393,
+     "evidenceText": "becomes particularly pronounced during nighttime hours when cities retain heat accumulated during the day"
+    }
    },
    {
     "id": "r02-q02",
     "type": "tfng",
     "prompt": "The urban heat island effect was first noticed in London.",
     "answer": "TRUE",
-    "why": "Paragraph A: \"Scientists first observed this phenomenon in London during the 1820s\"."
+    "why": "Paragraph A: \"Scientists first observed this phenomenon in London during the 1820s\".",
+    "evidence": {
+     "paraIndex": 0,
+     "start": 542,
+     "end": 610,
+     "evidenceText": "Scientists first observed this phenomenon in London during the 1820s"
+    }
    },
    {
     "id": "r02-q03",
     "type": "tfng",
     "prompt": "Heat islands are more severe in tropical cities than in cities with cooler climates.",
     "answer": "NOT GIVEN",
-    "why": "Paragraph A says the effect \"varies significantly depending on city size, building density, vegetation cover, industrial activity, and local climate conditions\", but never compares tropical and cooler cities."
+    "why": "Paragraph A says the effect \"varies significantly depending on city size, building density, vegetation cover, industrial activity, and local climate conditions\", but never compares tropical and cooler cities.",
+    "evidence": null
    },
    {
     "id": "r02-q04",
     "type": "tfng",
     "prompt": "Higher temperatures in cities make some kinds of air pollution worse.",
     "answer": "TRUE",
-    "why": "Paragraph C: \"higher temperatures accelerate the formation of ground-level ozone and other pollutants harmful to respiratory health\"."
+    "why": "Paragraph C: \"higher temperatures accelerate the formation of ground-level ozone and other pollutants harmful to respiratory health\".",
+    "evidence": {
+     "paraIndex": 2,
+     "start": 663,
+     "end": 780,
+     "evidenceText": "higher temperatures accelerate the formation of ground-level ozone and other pollutants harmful to respiratory health"
+    }
    },
    {
     "id": "r02-q05",
@@ -264,7 +350,13 @@
      "H"
     ],
     "answer": "E",
-    "why": "Paragraph E: cool roofs \"reflect 60 to 90 percent of incident solar radiation compared to conventional dark roofs that reflect only 5 to 25 percent\"."
+    "why": "Paragraph E: cool roofs \"reflect 60 to 90 percent of incident solar radiation compared to conventional dark roofs that reflect only 5 to 25 percent\".",
+    "evidence": {
+     "paraIndex": 4,
+     "start": 154,
+     "end": 276,
+     "evidenceText": "reflect 60 to 90 percent of incident solar radiation compared to conventional dark roofs that reflect only 5 to 25 percent"
+    }
    },
    {
     "id": "r02-q06",
@@ -281,7 +373,13 @@
      "H"
     ],
     "answer": "D",
-    "why": "Paragraph D: \"Los Angeles targeting 6 million new trees by 2050\"."
+    "why": "Paragraph D: \"Los Angeles targeting 6 million new trees by 2050\".",
+    "evidence": {
+     "paraIndex": 3,
+     "start": 367,
+     "end": 416,
+     "evidenceText": "Los Angeles targeting 6 million new trees by 2050"
+    }
    },
    {
     "id": "r02-q07",
@@ -298,7 +396,13 @@
      "H"
     ],
     "answer": "C",
-    "why": "Paragraph C: \"with elderly populations and those with pre-existing health conditions facing disproportionate risk\"."
+    "why": "Paragraph C: \"with elderly populations and those with pre-existing health conditions facing disproportionate risk\".",
+    "evidence": {
+     "paraIndex": 2,
+     "start": 504,
+     "end": 603,
+     "evidenceText": "with elderly populations and those with pre-existing health conditions facing disproportionate risk"
+    }
    },
    {
     "id": "r02-q08",
@@ -306,9 +410,16 @@
     "prompt": "Table, Tree planting (Los Angeles): aims to raise canopy cover from 20 percent to ______ percent.",
     "answer": [
      "35",
-     "35 percent"
+     "35 percent",
+     "35%"
     ],
-    "why": "Paragraph D: \"to increase canopy coverage from the current 20 percent to 35 percent\"."
+    "why": "Paragraph D: \"to increase canopy coverage from the current 20 percent to 35 percent\".",
+    "evidence": {
+     "paraIndex": 3,
+     "start": 417,
+     "end": 486,
+     "evidenceText": "to increase canopy coverage from the current 20 percent to 35 percent"
+    }
    },
    {
     "id": "r02-q09",
@@ -317,7 +428,13 @@
     "answer": [
      "heating demand"
     ],
-    "why": "Paragraph E: \"reduced solar absorption may increase heating demand during winter months\"."
+    "why": "Paragraph E: \"reduced solar absorption may increase heating demand during winter months\".",
+    "evidence": {
+     "paraIndex": 4,
+     "start": 710,
+     "end": 783,
+     "evidenceText": "reduced solar absorption may increase heating demand during winter months"
+    }
    },
    {
     "id": "r02-q10",
@@ -327,18 +444,30 @@
      "non-residential",
      "non residential"
     ],
-    "why": "Paragraph E: \"California has mandated cool roof requirements for non-residential buildings since 1992\"."
+    "why": "Paragraph E: \"California has mandated cool roof requirements for non-residential buildings since 1992\".",
+    "evidence": {
+     "paraIndex": 4,
+     "start": 464,
+     "end": 551,
+     "evidenceText": "California has mandated cool roof requirements for non-residential buildings since 1992"
+    }
    },
    {
     "id": "r02-q11",
     "type": "table",
-    "prompt": "Table, Water features: a 2 to 3 °C drop in heat occurs within ______ meters.",
+    "prompt": "Table, Water features: a 2 to 3 °C drop in temperature occurs within ______ meters.",
     "answer": [
      "500",
      "500 meters",
      "500 metres"
     ],
-    "why": "Paragraph F: \"temperature reductions of 2 to 3 degrees Celsius within 500 meters of substantial water features\"."
+    "why": "Paragraph F: \"temperature reductions of 2 to 3 degrees Celsius within 500 meters of substantial water features\".",
+    "evidence": {
+     "paraIndex": 5,
+     "start": 644,
+     "end": 740,
+     "evidenceText": "temperature reductions of 2 to 3 degrees Celsius within 500 meters of substantial water features"
+    }
    },
    {
     "id": "r02-q12",
@@ -351,7 +480,13 @@
      "D. It depends on international agreements between governments."
     ],
     "answer": "B",
-    "why": "Paragraph G: combined strategies \"can achieve cumulative temperature reductions exceeding individual strategy outcomes\". A is the opposite; C is not stated; D is contradicted in paragraph H, which says mitigation \"can be implemented through local action\"."
+    "why": "Paragraph G: combined strategies \"can achieve cumulative temperature reductions exceeding individual strategy outcomes\". A is the opposite; C is not stated; D is contradicted in paragraph H, which says mitigation \"can be implemented through local action\".",
+    "evidence": {
+     "paraIndex": 6,
+     "start": 267,
+     "end": 351,
+     "evidenceText": "can achieve cumulative temperature reductions exceeding individual strategy outcomes"
+    }
    },
    {
     "id": "r02-q13",
@@ -364,7 +499,13 @@
      "D. it needs no new technology or planning changes."
     ],
     "answer": "A",
-    "why": "Paragraph H: local mitigation \"can produce measurable results within years rather than decades\". B and D are not stated (paragraph G even mentions \"Financial incentives\"), and C is never claimed."
+    "why": "Paragraph H: local mitigation \"can produce measurable results within years rather than decades\". B and D are not stated (paragraph G even mentions \"Financial incentives\"), and C is never claimed.",
+    "evidence": {
+     "paraIndex": 7,
+     "start": 610,
+     "end": 673,
+     "evidenceText": "can produce measurable results within years rather than decades"
+    }
    }
   ]
  },
@@ -413,35 +554,60 @@
     "type": "tfng",
     "prompt": "Flavell was the first person to discuss ideas related to metacognition.",
     "answer": "FALSE",
-    "why": "Paragraph A: Flavell introduced the term in 1976, \"though related concepts had been discussed by earlier philosophers and psychologists\". Others discussed the ideas before him."
+    "why": "Paragraph A: Flavell introduced the term in 1976, \"though related concepts had been discussed by earlier philosophers and psychologists\". Others discussed the ideas before him.",
+    "evidence": {
+     "paraIndex": 0,
+     "start": 235,
+     "end": 319,
+     "evidenceText": "though related concepts had been discussed by earlier philosophers and psychologists"
+    }
    },
    {
     "id": "r03-q02",
     "type": "tfng",
     "prompt": "Metacognitive skills developed in one subject can help learning in other subjects.",
     "answer": "TRUE",
-    "why": "Paragraph A: \"metacognitive skills have been shown to transfer across different domains\"."
+    "why": "Paragraph A: \"metacognitive skills have been shown to transfer across different domains\".",
+    "evidence": {
+     "paraIndex": 0,
+     "start": 847,
+     "end": 920,
+     "evidenceText": "metacognitive skills have been shown to transfer across different domains"
+    }
    },
    {
     "id": "r03-q03",
     "type": "tfng",
     "prompt": "People with little knowledge of a subject tend to underestimate how much they understand.",
     "answer": "FALSE",
-    "why": "Paragraph B: such people \"tend to overestimate their understanding\". Overestimate, not underestimate."
+    "why": "Paragraph B: such people \"tend to overestimate their understanding\". Overestimate, not underestimate.",
+    "evidence": {
+     "paraIndex": 1,
+     "start": 855,
+     "end": 895,
+     "evidenceText": "tend to overestimate their understanding"
+    }
    },
    {
     "id": "r03-q04",
     "type": "tfng",
     "prompt": "The think-aloud protocol was originally designed for teaching mathematics.",
     "answer": "NOT GIVEN",
-    "why": "Paragraph D describes \"the think-aloud protocol, wherein learners verbalize their thoughts while solving problems or reading text\" but says nothing about where or for which subject it was first designed."
+    "why": "Paragraph D describes \"the think-aloud protocol, wherein learners verbalize their thoughts while solving problems or reading text\" but says nothing about where or for which subject it was first designed.",
+    "evidence": null
    },
    {
     "id": "r03-q05",
     "type": "tfng",
     "prompt": "Experts in one field are not necessarily good at monitoring their thinking in a different field.",
     "answer": "TRUE",
-    "why": "Paragraph G: \"expertise does not automatically confer metacognitive accuracy across different domains\"."
+    "why": "Paragraph G: \"expertise does not automatically confer metacognitive accuracy across different domains\".",
+    "evidence": {
+     "paraIndex": 6,
+     "start": 358,
+     "end": 445,
+     "evidenceText": "expertise does not automatically confer metacognitive accuracy across different domains"
+    }
    },
    {
     "id": "r03-q06",
@@ -450,7 +616,13 @@
     "answer": [
      "planning"
     ],
-    "why": "Paragraph C: \"planning, which involves selecting learning goals and identifying strategies before beginning a task\"."
+    "why": "Paragraph C: \"planning, which involves selecting learning goals and identifying strategies before beginning a task\".",
+    "evidence": {
+     "paraIndex": 2,
+     "start": 76,
+     "end": 176,
+     "evidenceText": "planning, which involves selecting learning goals and identifying strategies before beginning a task"
+    }
    },
    {
     "id": "r03-q07",
@@ -459,16 +631,29 @@
     "answer": [
      "monitoring"
     ],
-    "why": "Paragraph C: \"monitoring, which involves tracking progress and maintaining awareness of understanding during learning\"."
+    "why": "Paragraph C: \"monitoring, which involves tracking progress and maintaining awareness of understanding during learning\".",
+    "evidence": {
+     "paraIndex": 2,
+     "start": 178,
+     "end": 281,
+     "evidenceText": "monitoring, which involves tracking progress and maintaining awareness of understanding during learning"
+    }
    },
    {
     "id": "r03-q08",
     "type": "summary",
     "prompt": "Summary: Effective learners often pause to check their ______.",
     "answer": [
-     "understanding"
+     "understanding",
+     "comprehension"
     ],
-    "why": "Paragraph C: \"effective learners engage in continuous monitoring of comprehension, frequently pausing to check understanding\"."
+    "why": "Paragraph C: \"effective learners engage in continuous monitoring of comprehension, frequently pausing to check understanding\".",
+    "evidence": {
+     "paraIndex": 2,
+     "start": 424,
+     "end": 534,
+     "evidenceText": "effective learners engage in continuous monitoring of comprehension, frequently pausing to check understanding"
+    }
    },
    {
     "id": "r03-q09",
@@ -477,7 +662,13 @@
     "answer": [
      "evaluation"
     ],
-    "why": "Paragraph C: \"evaluation, which involves assessing whether objectives have been achieved\"."
+    "why": "Paragraph C: \"evaluation, which involves assessing whether objectives have been achieved\".",
+    "evidence": {
+     "paraIndex": 2,
+     "start": 287,
+     "end": 361,
+     "evidenceText": "evaluation, which involves assessing whether objectives have been achieved"
+    }
    },
    {
     "id": "r03-q10",
@@ -485,10 +676,15 @@
     "prompt": "Which brain area is implicated in tracking an individual's own cognitive states?",
     "answer": [
      "anterior prefrontal cortex",
-     "the anterior prefrontal cortex",
      "prefrontal cortex"
     ],
-    "why": "Paragraph H: \"including the anterior prefrontal cortex, which appears involved in monitoring one's own mental states\"."
+    "why": "Paragraph H: \"including the anterior prefrontal cortex, which appears involved in monitoring one's own mental states\".",
+    "evidence": {
+     "paraIndex": 7,
+     "start": 336,
+     "end": 438,
+     "evidenceText": "including the anterior prefrontal cortex, which appears involved in monitoring one's own mental states"
+    }
    },
    {
     "id": "r03-q11",
@@ -497,19 +693,31 @@
     "answer": [
      "seven",
      "age seven",
-     "7"
+     "7",
+     "age 7"
     ],
-    "why": "Paragraph F: \"Young children, typically under age seven, show limited metacognitive awareness\"."
+    "why": "Paragraph F: \"Young children, typically under age seven, show limited metacognitive awareness\".",
+    "evidence": {
+     "paraIndex": 5,
+     "start": 505,
+     "end": 584,
+     "evidenceText": "Young children, typically under age seven, show limited metacognitive awareness"
+    }
    },
    {
     "id": "r03-q12",
     "type": "short",
     "prompt": "What specific training approach enhances subject expertise alongside specialized self-monitoring skills?",
     "answer": [
-     "deliberate practice",
-     "deliberate"
+     "deliberate practice"
     ],
-    "why": "Paragraph G: \"Deliberate practice facilitates development of both domain knowledge and domain-specific metacognitive skills\"."
+    "why": "Paragraph G: \"Deliberate practice facilitates development of both domain knowledge and domain-specific metacognitive skills\".",
+    "evidence": {
+     "paraIndex": 6,
+     "start": 650,
+     "end": 759,
+     "evidenceText": "Deliberate practice facilitates development of both domain knowledge and domain-specific metacognitive skills"
+    }
    },
    {
     "id": "r03-q13",
@@ -522,7 +730,13 @@
      "D. They discourage students from asking their teachers questions."
     ],
     "answer": "C",
-    "why": "Paragraph E: some environments \"may impair metacognitive development by removing the necessity for learners to actively monitor their own understanding\". A is contradicted (adaptive systems give \"real-time feedback\"); B and D are not mentioned."
+    "why": "Paragraph E: some environments \"may impair metacognitive development by removing the necessity for learners to actively monitor their own understanding\". A is contradicted (adaptive systems give \"real-time feedback\"); B and D are not mentioned.",
+    "evidence": {
+     "paraIndex": 4,
+     "start": 261,
+     "end": 380,
+     "evidenceText": "may impair metacognitive development by removing the necessity for learners to actively monitor their own understanding"
+    }
    },
    {
     "id": "r03-q14",
@@ -530,12 +744,18 @@
     "prompt": "Students who received explicit metacognitive instruction improved their standardized test performance by",
     "options": [
      "A. between 10 and 40 percent.",
-     "B. less than 10 percent in total.",
-     "C. exactly 40 percent in every case.",
-     "D. more than 40 percent in most trials."
+     "B. between 1 and 10 percent.",
+     "C. between 20 and 40 percent.",
+     "D. between 10 and 60 percent."
     ],
     "answer": "A",
-    "why": "Paragraph D: \"showed improvements ranging from 10 to 40 percent in standardized test performance\". The figure is a range, so B, C and D are all wrong."
+    "why": "Paragraph D: \"showed improvements ranging from 10 to 40 percent in standardized test performance\". B, C and D give the wrong lower or upper limit.",
+    "evidence": {
+     "paraIndex": 3,
+     "start": 732,
+     "end": 814,
+     "evidenceText": "showed improvements ranging from 10 to 40 percent in standardized test performance"
+    }
    }
   ]
  },
@@ -584,28 +804,47 @@
     "type": "tfng",
     "prompt": "Writing developed separately in at least three different regions.",
     "answer": "TRUE",
-    "why": "Paragraph A: \"writing emerged independently in at least three distinct regions during the 4th and 3rd millennia BCE\"."
+    "why": "Paragraph A: \"writing emerged independently in at least three distinct regions during the 4th and 3rd millennia BCE\".",
+    "evidence": {
+     "paraIndex": 0,
+     "start": 175,
+     "end": 276,
+     "evidenceText": "writing emerged independently in at least three distinct regions during the 4th and 3rd millennia BCE"
+    }
    },
    {
     "id": "r04-q02",
     "type": "tfng",
     "prompt": "Cuneiform was first used mainly for religious texts.",
     "answer": "FALSE",
-    "why": "Paragraph B: cuneiform was \"initially used to record economic transactions and administrative information\". Its first use was economic and administrative."
+    "why": "Paragraph B: cuneiform was \"initially used to record economic transactions and administrative information\". Its first use was economic and administrative.",
+    "evidence": {
+     "paraIndex": 1,
+     "start": 376,
+     "end": 453,
+     "evidenceText": "initially used to record economic transactions and administrative information"
+    }
    },
    {
     "id": "r04-q03",
     "type": "tfng",
     "prompt": "Women in ancient Egypt were forbidden by law to learn to write.",
     "answer": "NOT GIVEN",
-    "why": "Paragraph C says the scribal class was \"predominantly male and associated with temples and administration\". Mostly male does not tell us whether women were legally forbidden; no law is mentioned."
+    "why": "Paragraph C says the scribal class was \"predominantly male and associated with temples and administration\". Mostly male does not tell us whether women were legally forbidden; no law is mentioned.",
+    "evidence": null
    },
    {
     "id": "r04-q04",
     "type": "tfng",
     "prompt": "The Greek alphabet included signs for vowels.",
     "answer": "TRUE",
-    "why": "Paragraph E: the Greek alphabet was \"derived from the Phoenician system with added vowel signs\"."
+    "why": "Paragraph E: the Greek alphabet was \"derived from the Phoenician system with added vowel signs\".",
+    "evidence": {
+     "paraIndex": 4,
+     "start": 716,
+     "end": 773,
+     "evidenceText": "derived from the Phoenician system with added vowel signs"
+    }
    },
    {
     "id": "r04-q05",
@@ -619,7 +858,13 @@
      "E. Chinese characters"
     ],
     "answer": "C",
-    "why": "Paragraph D: the Indus civilisation used \"a distinctive writing system that remains only partially deciphered\"."
+    "why": "Paragraph D: the Indus civilisation used \"a distinctive writing system that remains only partially deciphered\".",
+    "evidence": {
+     "paraIndex": 3,
+     "start": 87,
+     "end": 154,
+     "evidenceText": "a distinctive writing system that remains only partially deciphered"
+    }
    },
    {
     "id": "r04-q06",
@@ -633,7 +878,13 @@
      "E. Chinese characters"
     ],
     "answer": "A",
-    "why": "Paragraph B: the name refers to \"characteristic marks created by pressing a reed stylus into clay tablets\", from the Latin word for wedge."
+    "why": "Paragraph B: the name refers to \"characteristic marks created by pressing a reed stylus into clay tablets\", from the Latin word for wedge.",
+    "evidence": {
+     "paraIndex": 1,
+     "start": 207,
+     "end": 279,
+     "evidenceText": "characteristic marks created by pressing a reed stylus into clay tablets"
+    }
    },
    {
     "id": "r04-q07",
@@ -647,7 +898,13 @@
      "E. Chinese characters"
     ],
     "answer": "D",
-    "why": "Paragraph E: \"The Phoenician alphabet, consisting of approximately 22 signs representing consonant sounds\"."
+    "why": "Paragraph E: \"The Phoenician alphabet, consisting of approximately 22 signs representing consonant sounds\".",
+    "evidence": {
+     "paraIndex": 4,
+     "start": 346,
+     "end": 437,
+     "evidenceText": "The Phoenician alphabet, consisting of approximately 22 signs representing consonant sounds"
+    }
    },
    {
     "id": "r04-q08",
@@ -661,12 +918,18 @@
      "E. Chinese characters"
     ],
     "answer": "E",
-    "why": "Paragraph F: \"the standardization efforts of Qin Dynasty (221-206 BCE), which established consistency across the empire\"."
+    "why": "Paragraph F: \"the standardization efforts of Qin Dynasty (221-206 BCE), which established consistency across the empire\".",
+    "evidence": {
+     "paraIndex": 5,
+     "start": 732,
+     "end": 837,
+     "evidenceText": "the standardization efforts of Qin Dynasty (221-206 BCE), which established consistency across the empire"
+    }
    },
    {
     "id": "r04-q09",
     "type": "features",
-    "prompt": "stayed mainly logographic for more than three thousand years",
+    "prompt": "kept a mainly logographic form for over 3,000 years until alphabets appeared",
     "options": [
      "A. Cuneiform",
      "B. Egyptian hieroglyphs",
@@ -675,7 +938,13 @@
      "E. Chinese characters"
     ],
     "answer": "B",
-    "why": "Paragraph C: Egyptian hieroglyphics \"maintained a predominantly logographic structure throughout their history, persisting with remarkable consistency for over 3,000 years\"."
+    "why": "Paragraph C: Egyptian hieroglyphics \"maintained a predominantly logographic structure throughout their history, persisting with remarkable consistency for over 3,000 years until alphabetic writing systems emerged\". Chinese characters were not displaced (paragraph F).",
+    "evidence": {
+     "paraIndex": 2,
+     "start": 382,
+     "end": 557,
+     "evidenceText": "maintained a predominantly logographic structure throughout their history, persisting with remarkable consistency for over 3,000 years until alphabetic writing systems emerged"
+    }
    },
    {
     "id": "r04-q10",
@@ -684,7 +953,13 @@
     "answer": [
      "proper names"
     ],
-    "why": "Paragraph G: it \"relied on recognizing phonetic components and identifying proper names that could be compared across scripts\"."
+    "why": "Paragraph G: it \"relied on recognizing phonetic components and identifying proper names that could be compared across scripts\".",
+    "evidence": {
+     "paraIndex": 6,
+     "start": 368,
+     "end": 476,
+     "evidenceText": "relied on recognizing phonetic components and identifying proper names that could be compared across scripts"
+    }
    },
    {
     "id": "r04-q11",
@@ -693,7 +968,13 @@
     "answer": [
      "Greek"
     ],
-    "why": "Paragraph G: \"revealed the script represented an early form of Greek\"."
+    "why": "Paragraph G: \"revealed the script represented an early form of Greek\".",
+    "evidence": {
+     "paraIndex": 6,
+     "start": 656,
+     "end": 710,
+     "evidenceText": "revealed the script represented an early form of Greek"
+    }
    },
    {
     "id": "r04-q12",
@@ -706,7 +987,13 @@
      "D. Its script contained well over a thousand distinct signs in total."
     ],
     "answer": "B",
-    "why": "Paragraph D: the distribution and consistency of the script \"suggests that centralized administration existed during this period\". A is wrong (the script is found on \"Over 4,000 seals\"); C is only what \"Some scholars propose\"; D is contradicted by \"approximately 400 to 600 distinct signs\"."
+    "why": "Paragraph D: the distribution and consistency of the script \"suggests that centralized administration existed during this period\". A is wrong (the script is found on \"Over 4,000 seals\"); C is only what \"Some scholars propose\"; D is contradicted by \"approximately 400 to 600 distinct signs\".",
+    "evidence": {
+     "paraIndex": 3,
+     "start": 741,
+     "end": 808,
+     "evidenceText": "suggests that centralized administration existed during this period"
+    }
    },
    {
     "id": "r04-q13",
@@ -719,7 +1006,13 @@
      "D. It increased the number of signs writers needed to master."
     ],
     "answer": "C",
-    "why": "Paragraph E: it \"substantially reduced the cognitive burden required for literacy compared to logographic systems\". A is contradicted by paragraph F; B and D are the opposite of what is said."
+    "why": "Paragraph E: it \"substantially reduced the cognitive burden required for literacy compared to logographic systems\". A is contradicted by paragraph F; B and D are the opposite of what is said.",
+    "evidence": {
+     "paraIndex": 4,
+     "start": 439,
+     "end": 535,
+     "evidenceText": "substantially reduced the cognitive burden required for literacy compared to logographic systems"
+    }
    }
   ]
  },
@@ -735,7 +1028,7 @@
    },
    {
     "label": "B",
-    "text": "Dutch commercial expansion was laid during the late 16th century when religious conflict in the Spanish Netherlands created conditions for merchant migration to the north. The northern provinces, organized as the Dutch Republic following the Peace of Westphalia in 1648, possessed superior geography for maritime commerce due to their coastal location and extensive river systems. The Dutch developed superior navigational technologies, including more accurate maps and improved compass designs. The fluyt, a specialized merchant vessel designed in the 1590s and perfected during the 17th century, exemplified Dutch technological innovation. The fluyt featured deep cargo holds and high sides, enabling it to carry more cargo with smaller crews than competing vessels. This innovation reduced shipping costs by up to 50 percent compared to Spanish galleons, providing Dutch merchants with decisive advantages."
+    "text": "The foundations of Dutch commercial expansion were laid during the late 16th century when religious conflict in the Spanish Netherlands created conditions for merchant migration to the north. The northern provinces, organized as the Dutch Republic following the Peace of Westphalia in 1648, possessed superior geography for maritime commerce due to their coastal location and extensive river systems. The Dutch developed superior navigational technologies, including more accurate maps and improved compass designs. The fluyt, a specialized merchant vessel designed in the 1590s and perfected during the 17th century, exemplified Dutch technological innovation. The fluyt featured deep cargo holds and high sides, enabling it to carry more cargo with smaller crews than competing vessels. This innovation reduced shipping costs by up to 50 percent compared to Spanish galleons, providing Dutch merchants with decisive advantages."
    },
    {
     "label": "C",
@@ -768,28 +1061,47 @@
     "type": "ynng",
     "prompt": "The Dutch case shows that economic dominance cannot last without continuing innovation.",
     "answer": "YES",
-    "why": "Paragraph A: the decline \"underscores the temporary nature of economic hegemony and the dependence of commercial systems on continuous innovation\"."
+    "why": "Paragraph A: the decline \"underscores the temporary nature of economic hegemony and the dependence of commercial systems on continuous innovation\".",
+    "evidence": {
+     "paraIndex": 0,
+     "start": 887,
+     "end": 1006,
+     "evidenceText": "underscores the temporary nature of economic hegemony and the dependence of commercial systems on continuous innovation"
+    }
    },
    {
     "id": "r05-q02",
     "type": "ynng",
     "prompt": "The Dutch spice trade was carried out largely without the use of force.",
     "answer": "NO",
-    "why": "Paragraph G: \"The VOC monopolized spice trade through military force\", and the writer calls it \"a brutal example of colonial exploitation involving systematic violence\"."
+    "why": "Paragraph G: \"The VOC monopolized spice trade through military force\", and the writer calls it \"a brutal example of colonial exploitation involving systematic violence\".",
+    "evidence": {
+     "paraIndex": 6,
+     "start": 158,
+     "end": 212,
+     "evidenceText": "The VOC monopolized spice trade through military force"
+    }
    },
    {
     "id": "r05-q03",
     "type": "ynng",
     "prompt": "The art of the Dutch Golden Age was finer than that of the Italian Renaissance.",
     "answer": "NOT GIVEN",
-    "why": "Paragraph A only says \"The wealth generated during the Golden Age funded artistic masterpieces and architectural achievements\". No comparison with Italian art is made."
+    "why": "Paragraph A only says \"The wealth generated during the Golden Age funded artistic masterpieces and architectural achievements\". No comparison with Italian art is made.",
+    "evidence": null
    },
    {
     "id": "r05-q04",
     "type": "ynng",
     "prompt": "New ways of organising business mattered as much to Dutch success as new technology did.",
     "answer": "YES",
-    "why": "Paragraph C: \"Institutional innovations constituted equally important contributors to Dutch commercial success as technological developments\"."
+    "why": "Paragraph C: \"Institutional innovations constituted equally important contributors to Dutch commercial success as technological developments\".",
+    "evidence": {
+     "paraIndex": 2,
+     "start": 0,
+     "end": 126,
+     "evidenceText": "Institutional innovations constituted equally important contributors to Dutch commercial success as technological developments"
+    }
    },
    {
     "id": "r05-q05",
@@ -798,7 +1110,13 @@
     "answer": [
      "1590s"
     ],
-    "why": "Paragraph B: \"a specialized merchant vessel designed in the 1590s\"."
+    "why": "Paragraph B: \"a specialized merchant vessel designed in the 1590s\".",
+    "evidence": {
+     "paraIndex": 1,
+     "start": 527,
+     "end": 578,
+     "evidenceText": "a specialized merchant vessel designed in the 1590s"
+    }
    },
    {
     "id": "r05-q06",
@@ -809,7 +1127,13 @@
      "50",
      "50%"
     ],
-    "why": "Paragraph B: \"This innovation reduced shipping costs by up to 50 percent compared to Spanish galleons\"."
+    "why": "Paragraph B: \"This innovation reduced shipping costs by up to 50 percent compared to Spanish galleons\".",
+    "evidence": {
+     "paraIndex": 1,
+     "start": 789,
+     "end": 876,
+     "evidenceText": "This innovation reduced shipping costs by up to 50 percent compared to Spanish galleons"
+    }
    },
    {
     "id": "r05-q07",
@@ -818,7 +1142,13 @@
     "answer": [
      "1611"
     ],
-    "why": "Paragraph E: \"hosting the world's first stock exchange, established in 1611\"."
+    "why": "Paragraph E: \"hosting the world's first stock exchange, established in 1611\".",
+    "evidence": {
+     "paraIndex": 4,
+     "start": 130,
+     "end": 191,
+     "evidenceText": "hosting the world's first stock exchange, established in 1611"
+    }
    },
    {
     "id": "r05-q08",
@@ -828,7 +1158,13 @@
      "cargo value",
      "the cargo value"
     ],
-    "why": "Paragraph F: \"Insurance costs typically ranged from 3 to 8 percent of cargo value\"."
+    "why": "Paragraph F: \"Insurance costs typically ranged from 3 to 8 percent of cargo value\".",
+    "evidence": {
+     "paraIndex": 5,
+     "start": 313,
+     "end": 380,
+     "evidenceText": "Insurance costs typically ranged from 3 to 8 percent of cargo value"
+    }
    },
    {
     "id": "r05-q09",
@@ -845,7 +1181,13 @@
      "H"
     ],
     "answer": "D",
-    "why": "Paragraph D: \"establishing settlements in North America including New Amsterdam (subsequently New York)\"."
+    "why": "Paragraph D: \"establishing settlements in North America including New Amsterdam (subsequently New York)\".",
+    "evidence": {
+     "paraIndex": 3,
+     "start": 525,
+     "end": 614,
+     "evidenceText": "establishing settlements in North America including New Amsterdam (subsequently New York)"
+    }
    },
    {
     "id": "r05-q10",
@@ -862,7 +1204,13 @@
      "H"
     ],
     "answer": "B",
-    "why": "Paragraph B: \"The fluyt featured deep cargo holds and high sides, enabling it to carry more cargo with smaller crews\"."
+    "why": "Paragraph B: \"The fluyt featured deep cargo holds and high sides, enabling it to carry more cargo with smaller crews\".",
+    "evidence": {
+     "paraIndex": 1,
+     "start": 662,
+     "end": 764,
+     "evidenceText": "The fluyt featured deep cargo holds and high sides, enabling it to carry more cargo with smaller crews"
+    }
    },
    {
     "id": "r05-q11",
@@ -879,7 +1227,13 @@
      "H"
     ],
     "answer": "F",
-    "why": "Paragraph F: bills of exchange \"enabled merchants to conduct international commerce without physically transporting bullion\"."
+    "why": "Paragraph F: bills of exchange \"enabled merchants to conduct international commerce without physically transporting bullion\".",
+    "evidence": {
+     "paraIndex": 5,
+     "start": 426,
+     "end": 517,
+     "evidenceText": "enabled merchants to conduct international commerce without physically transporting bullion"
+    }
    },
    {
     "id": "r05-q12",
@@ -889,10 +1243,16 @@
      "A. It lacked the governmental and military powers granted to the VOC.",
      "B. Its fleet was destroyed by the British navy in the Atlantic.",
      "C. New Amsterdam proved too costly for the company to run.",
-     "D. Atlantic trade had different competitive conditions."
+     "D. The Atlantic was a different kind of market to compete in."
     ],
     "answer": "D",
-    "why": "Paragraph D: \"The WIC's failure reflected different competitive conditions in Atlantic trade.\" A, B and C are never given as reasons."
+    "why": "Paragraph D: \"The WIC's failure reflected different competitive conditions in Atlantic trade.\" A, B and C are never given as reasons.",
+    "evidence": {
+     "paraIndex": 3,
+     "start": 398,
+     "end": 477,
+     "evidenceText": "The WIC's failure reflected different competitive conditions in Atlantic trade."
+    }
    },
    {
     "id": "r05-q13",
@@ -905,7 +1265,13 @@
      "D. a collapse in spice prices"
     ],
     "answer": "D",
-    "why": "Paragraph H lists \"rising military expenditures, institutional rigidity of aging merchant families, and competitive challenges from Britain and France\". Spice prices are not mentioned as a cause."
+    "why": "Paragraph H lists \"rising military expenditures, institutional rigidity of aging merchant families, and competitive challenges from Britain and France\". Spice prices are not mentioned as a cause.",
+    "evidence": {
+     "paraIndex": 7,
+     "start": 122,
+     "end": 253,
+     "evidenceText": "rising military expenditures, institutional rigidity of aging merchant families, and competitive challenges from Britain and France"
+    }
    }
   ]
  },
@@ -963,7 +1329,13 @@
      "vii. Why bats hear better than whales"
     ],
     "answer": "i",
-    "why": "Paragraph B: the clicks \"originate in specialized structures within the nasal cavity\", and the melon focuses \"echolocation clicks into a directional beam\". Production and focusing, so heading i."
+    "why": "Paragraph B: the clicks \"originate in specialized structures within the nasal cavity\", and the melon focuses \"echolocation clicks into a directional beam\". Production and focusing, so heading i.",
+    "evidence": {
+     "paraIndex": 1,
+     "start": 193,
+     "end": 252,
+     "evidenceText": "originate in specialized structures within the nasal cavity"
+    }
    },
    {
     "id": "r06-q02",
@@ -979,7 +1351,13 @@
      "vii. Why bats hear better than whales"
     ],
     "answer": "ii",
-    "why": "Paragraph C: \"The reception of echolocation signals involves equally specialized anatomical structures and neural mechanisms\". Heading ii."
+    "why": "Paragraph C: \"The reception of echolocation signals involves equally specialized anatomical structures and neural mechanisms\". Heading ii.",
+    "evidence": {
+     "paraIndex": 2,
+     "start": 0,
+     "end": 110,
+     "evidenceText": "The reception of echolocation signals involves equally specialized anatomical structures and neural mechanisms"
+    }
    },
    {
     "id": "r06-q03",
@@ -995,7 +1373,13 @@
      "vii. Why bats hear better than whales"
     ],
     "answer": "iii",
-    "why": "Paragraph D: toothed whales \"employ echolocation systems substantially different from dolphins, adapted to deep-diving lifestyles\". Heading iii."
+    "why": "Paragraph D: toothed whales \"employ echolocation systems substantially different from dolphins, adapted to deep-diving lifestyles\". Heading iii.",
+    "evidence": {
+     "paraIndex": 3,
+     "start": 105,
+     "end": 205,
+     "evidenceText": "employ echolocation systems substantially different from dolphins, adapted to deep-diving lifestyles"
+    }
    },
    {
     "id": "r06-q04",
@@ -1011,35 +1395,60 @@
      "vii. Why bats hear better than whales"
     ],
     "answer": "iv",
-    "why": "Paragraph G covers how \"water temperature and salinity substantially influence the acoustic properties of seawater\" and \"Acoustic interference from anthropogenic noise\". Heading iv."
+    "why": "Paragraph G covers how \"water temperature and salinity substantially influence the acoustic properties of seawater\" and \"Acoustic interference from anthropogenic noise\". Heading iv.",
+    "evidence": {
+     "paraIndex": 6,
+     "start": 32,
+     "end": 122,
+     "evidenceText": "water temperature and salinity substantially influence the acoustic properties of seawater"
+    }
    },
    {
     "id": "r06-q05",
     "type": "tfng",
     "prompt": "The ancestors of whales and dolphins lived on land.",
     "answer": "TRUE",
-    "why": "Paragraph A: \"The ancestors of cetaceans (whales and dolphins) were terrestrial mammals\"."
+    "why": "Paragraph A: \"The ancestors of cetaceans (whales and dolphins) were terrestrial mammals\".",
+    "evidence": {
+     "paraIndex": 0,
+     "start": 408,
+     "end": 481,
+     "evidenceText": "The ancestors of cetaceans (whales and dolphins) were terrestrial mammals"
+    }
    },
    {
     "id": "r06-q06",
     "type": "tfng",
     "prompt": "Scientists understand echolocation in marine mammals better than echolocation on land.",
     "answer": "FALSE",
-    "why": "Paragraph A: marine echolocation \"rivals terrestrial echolocation in complexity and sensory acuity, yet remains substantially less understood by scientists\"."
+    "why": "Paragraph A: marine echolocation \"rivals terrestrial echolocation in complexity and sensory acuity, yet remains substantially less understood by scientists\".",
+    "evidence": {
+     "paraIndex": 0,
+     "start": 889,
+     "end": 1010,
+     "evidenceText": "rivals terrestrial echolocation in complexity and sensory acuity, yet remains substantially less understood by scientists"
+    }
    },
    {
     "id": "r06-q07",
     "type": "tfng",
     "prompt": "Dolphins have to stop clicking in order to hear the returning echoes.",
     "answer": "FALSE",
-    "why": "Paragraph C: the routing \"enables dolphins to receive echoes while simultaneously transmitting new echolocation clicks\"."
+    "why": "Paragraph C: the routing \"enables dolphins to receive echoes while simultaneously transmitting new echolocation clicks\".",
+    "evidence": {
+     "paraIndex": 2,
+     "start": 281,
+     "end": 373,
+     "evidenceText": "enables dolphins to receive echoes while simultaneously transmitting new echolocation clicks"
+    }
    },
    {
     "id": "r06-q08",
     "type": "tfng",
     "prompt": "Giant squid make up most of what sperm whales eat.",
     "answer": "NOT GIVEN",
-    "why": "Paragraph E says sperm whales capture \"prey including giant squid weighing up to 1,000 kilograms\", but never says what share of their diet giant squid make up."
+    "why": "Paragraph E says sperm whales capture \"prey including giant squid weighing up to 1,000 kilograms\", but never says what share of their diet giant squid make up.",
+    "evidence": null
    },
    {
     "id": "r06-q09",
@@ -1049,7 +1458,13 @@
      "higher",
      "higher frequency"
     ],
-    "why": "Paragraph F: \"Coastal species typically employ higher frequency echolocation, providing superior resolution for detecting small objects at short distances\"."
+    "why": "Paragraph F: \"Coastal species typically employ higher frequency echolocation, providing superior resolution for detecting small objects at short distances\".",
+    "evidence": {
+     "paraIndex": 5,
+     "start": 163,
+     "end": 303,
+     "evidenceText": "Coastal species typically employ higher frequency echolocation, providing superior resolution for detecting small objects at short distances"
+    }
    },
    {
     "id": "r06-q10",
@@ -1058,7 +1473,13 @@
     "answer": [
      "intermediate"
     ],
-    "why": "Paragraph F: \"River dolphins employ intermediate frequencies optimized for navigation in turbid waters\"."
+    "why": "Paragraph F: \"River dolphins employ intermediate frequencies optimized for navigation in turbid waters\".",
+    "evidence": {
+     "paraIndex": 5,
+     "start": 384,
+     "end": 472,
+     "evidenceText": "River dolphins employ intermediate frequencies optimized for navigation in turbid waters"
+    }
    },
    {
     "id": "r06-q11",
@@ -1067,7 +1488,13 @@
     "answer": [
      "turbid"
     ],
-    "why": "Paragraph F: \"intermediate frequencies optimized for navigation in turbid waters\"."
+    "why": "Paragraph F: \"intermediate frequencies optimized for navigation in turbid waters\".",
+    "evidence": {
+     "paraIndex": 5,
+     "start": 406,
+     "end": 472,
+     "evidenceText": "intermediate frequencies optimized for navigation in turbid waters"
+    }
    },
    {
     "id": "r06-q12",
@@ -1080,7 +1507,13 @@
      "D. It produces the clicking sounds in the nasal cavity."
     ],
     "answer": "B",
-    "why": "Paragraph B: the melon \"functions as a biological acoustic lens, focusing echolocation clicks into a directional beam\". C is done by \"specialized fatty channels\" in the lower jaw; D happens in \"the phonic lips and monkey lips structures\"; A is not mentioned."
+    "why": "Paragraph B: the melon \"functions as a biological acoustic lens, focusing echolocation clicks into a directional beam\". C is done by \"specialized fatty channels\" in the lower jaw; D happens in \"the phonic lips and monkey lips structures\"; A is not mentioned.",
+    "evidence": {
+     "paraIndex": 1,
+     "start": 812,
+     "end": 905,
+     "evidenceText": "functions as a biological acoustic lens, focusing echolocation clicks into a directional beam"
+    }
    },
    {
     "id": "r06-q13",
@@ -1093,20 +1526,32 @@
      "D. They need the sounds mainly for communicating over long distances."
     ],
     "answer": "C",
-    "why": "Paragraph D: sperm whales use \"5 to 15 kilohertz, reducing attenuation in deep ocean environments\". Attenuation means loss of strength. A, B and D are not stated as the reason."
+    "why": "Paragraph D: sperm whales use \"5 to 15 kilohertz, reducing attenuation in deep ocean environments\". Attenuation means loss of strength. A, B and D are not stated as the reason.",
+    "evidence": {
+     "paraIndex": 3,
+     "start": 363,
+     "end": 429,
+     "evidenceText": "5 to 15 kilohertz, reducing attenuation in deep ocean environments"
+    }
    },
    {
     "id": "r06-q14",
     "type": "mcq",
     "prompt": "According to paragraph H, research on marine echolocation has already helped to",
     "options": [
-     "A. design autonomous underwater vehicles.",
-     "B. cut the costs of commercial shipping routes.",
-     "C. slow down the rate of ocean acidification.",
-     "D. cure hearing loss in human patients today."
+     "A. shape the building of underwater robots and sonar imaging equipment.",
+     "B. cut the costs of commercial shipping routes across the entire ocean.",
+     "C. slow down the rate of ocean acidification in shallow seas.",
+     "D. cure hearing loss in human patients who have been treated."
     ],
     "answer": "A",
-    "why": "Paragraph H: \"Biosonar systems inspired by marine mammal echolocation have informed the design of acoustic imaging devices and autonomous underwater vehicles\". D is only something research \"may provide insights\" into; B and C are not achievements of the research."
+    "why": "Paragraph H: \"Biosonar systems inspired by marine mammal echolocation have informed the design of acoustic imaging devices and autonomous underwater vehicles\". D is only something research \"may provide insights\" into; B and C are not achievements of the research.",
+    "evidence": {
+     "paraIndex": 7,
+     "start": 117,
+     "end": 260,
+     "evidenceText": "Biosonar systems inspired by marine mammal echolocation have informed the design of acoustic imaging devices and autonomous underwater vehicles"
+    }
    }
   ]
  }

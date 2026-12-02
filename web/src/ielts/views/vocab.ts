@@ -1,8 +1,12 @@
 import vocabData from '../data/vocab.json';
-import iotVocabData from '../../assets/data/iot-vocabulary.json';
 import { SRSEngine, SRSCardState, SRSRating } from '../../core/srs-engine';
-import { ttsAvailable } from '../tts';
+import { ttsAvailable, stopAll as stopTtsAll } from '../tts';
+import { AudioSynthesizer } from '../../core/audio-synthesizer';
 import { esc, h } from '../ui';
+import { icon } from '../../utils/icons';
+import { t } from '../../core/i18n';
+import { StorageManager } from '../../utils/storage';
+import { illustration } from '../../utils/illustrations';
 
 interface VocabItem {
   id: string;
@@ -23,22 +27,6 @@ interface VocabItem {
 const KEY = 'IELTS_VOCAB_SRS';
 const DECK_CORE = vocabData as VocabItem[];
 
-// Format IOT items into compatible VocabItem structures
-const DECK_IOT: VocabItem[] = (iotVocabData as any[]).map((it, idx) => ({
-  id: it.id || `iot-${idx}`,
-  topic: it.topic || 'General Academic',
-  word: it.word,
-  pos: it.pos || 'noun',
-  band: it.band || 7.0,
-  use: ['writing', 'speaking', 'reading'],
-  definition: it.definition || '',
-  collocations: Array.isArray(it.collocations) ? it.collocations : [],
-  paraphrases: [],
-  example: it.example || '',
-  vietnamese: it.vietnamese || '',
-  cefrLevel: it.cefrLevel || 'B2'
-}));
-
 function load(): Record<string, SRSCardState> {
   try {
     return JSON.parse(localStorage.getItem(KEY) || '{}') || {};
@@ -57,93 +45,133 @@ function save(s: Record<string, SRSCardState>): void {
 
 // Band 7.5+ items start with the engine's harder ease factor.
 const level = (v: VocabItem): number => (v.band >= 7.5 ? 3 : 1);
-const SESSION = 20;
+const getSessionSize = (): number => ({ 15: 10, 60: 35 }[StorageManager.getDailyTimeBudget()] ?? 20);
 
 export function vocabView(root: HTMLElement): () => void {
   let states = load();
-  let activeDeckKey = 'core'; // 'core' | 'iot' | 'combined'
   let activeTopic = 'all';
   let activeBand = 'all';
   let searchQuery = '';
   let queue: VocabItem[] = [];
 
-  const titleHeader = h('h1', 'ie-title', 'IELTS Academic Vocabulary & Collocations Codex');
-  const leadDesc = h(
-    'p',
-    'ie-lead',
-    'Master high-yield academic vocabulary and authentic collocations across 171 topics. Backed by SuperMemo-2 Spaced Repetition (SRS) to guarantee long-term retention for Bands 7.0–8.5+.'
+  const heroBanner = h(
+    'div',
+    'app-hero-banner ielts-vocab-hero',
+    `<div class="app-hero-banner-content">` +
+      `<span class="telemetry-label" style="color: var(--accent-gold); font-size: var(--font-kicker); font-family: var(--font-mono); font-weight: 700;">` +
+        `${esc(t('ielts.kicker_vocab', undefined, 'IELTS ACADEMIC · VOCABULARY & COLLOCATIONS'))}` +
+      `</span>` +
+      `<h1 class="ie-title" style="margin: 0; font-size: var(--font-h1); line-height: 1.25;">${esc(t('ielts.vocab_title', undefined, 'IELTS Academic Vocabulary & Collocations'))}</h1>` +
+      `<p class="ie-lead" style="margin: 0; font-size: var(--font-body-compact); color: var(--ink-secondary); line-height: 1.5;">${esc(t('ielts.vocab_lead', undefined, '1,502 high-yield academic vocabulary items across 20 core topics with authentic collocations and spaced repetition.'))}</p>` +
+    `</div>` +
+    `<div class="app-hero-banner-art">` +
+      `${illustration('knowledge', { size: 'banner', ariaLabel: 'Academic Vocabulary' })}` +
+    `</div>`
   );
-
-  // Deck selector row
-  const deckSwitcher = h('div', 'ie-mode-switcher');
-  const btnCore = h(
-    'button',
-    'ie-mode-btn is-active',
-    `🎯 Core Mock Deck (${DECK_CORE.length.toLocaleString()})`
-  );
-  const btnIot = h(
-    'button',
-    'ie-mode-btn',
-    `🌐 IOT Topic Lexicon (${DECK_IOT.length.toLocaleString()})`
-  );
-  const btnCombined = h(
-    'button',
-    'ie-mode-btn',
-    `⚡ All Combined (${(DECK_CORE.length + DECK_IOT.length).toLocaleString()})`
-  );
-
-  deckSwitcher.append(btnCore, btnIot, btnCombined);
+  heroBanner.style.marginBottom = 'var(--space-12, 12px)';
 
   // Controls bar
-  const bar = h('div', 'ie-testbar');
-  
+  const bar = h('div', 'ie-vocab-controls');
+
+  const selectsRow = h('div', 'ie-vocab-selects-row');
+
   // Topic Select
   const topicSelect = h('select', 'ie-select ie-vselect');
   topicSelect.setAttribute('aria-label', 'Topic');
 
+  // Star Topic button for priority domain focus
+  const starTopicBtn = h('button', 'ie-btn ie-star-topic-btn') as HTMLButtonElement;
+  starTopicBtn.type = 'button';
+  starTopicBtn.setAttribute('aria-label', 'Star active topic for priority focus');
+  starTopicBtn.style.padding = '0 12px';
+  starTopicBtn.style.minWidth = '44px';
+  starTopicBtn.style.minHeight = '44px';
+  starTopicBtn.style.fontSize = '16px';
+  starTopicBtn.style.display = 'inline-flex';
+  starTopicBtn.style.alignItems = 'center';
+  starTopicBtn.style.justifyContent = 'center';
+  starTopicBtn.title = 'Star topic for priority domain focus';
+
   // Band Select
-  const bandSelect = h('select', 'ie-select');
+  const bandSelect = h('select', 'ie-select ie-vband');
   bandSelect.setAttribute('aria-label', 'Target Band');
   bandSelect.innerHTML = `
-    <option value="all">All Target Bands (6.5 - 8.5)</option>
-    <option value="6.5">Band 6.5</option>
-    <option value="7.0">Band 7.0</option>
-    <option value="7.5">Band 7.5+</option>
+    <option value="all">${t('vocab.all_bands')}</option>
+    <option value="6.5">${t('vocab.band_65')}</option>
+    <option value="7.0">${t('vocab.band_70')}</option>
+    <option value="7.5">${t('vocab.band_75')}</option>
   `;
 
+  selectsRow.append(topicSelect, starTopicBtn, bandSelect);
+
   // Search input
-  const searchInput = h('input', 'ie-input') as HTMLInputElement;
+  const searchInput = h('input', 'ie-input ie-vsearch') as HTMLInputElement;
   searchInput.type = 'search';
-  searchInput.placeholder = 'Search words, collocations, or Vietnamese...';
-  searchInput.style.maxWidth = '260px';
+  searchInput.placeholder = t('vocab.search_ph');
 
   const stats = h('span', 'ie-note ie-vstats');
   stats.setAttribute('aria-live', 'polite');
 
-  bar.append(topicSelect, bandSelect, searchInput, stats);
+  bar.append(selectsRow, searchInput, stats);
 
   const stage = h('div', 'ie-vstage');
-  root.append(titleHeader, leadDesc, deckSwitcher, bar, stage);
+  root.append(heroBanner, bar, stage);
 
   function getActiveDeck(): VocabItem[] {
-    if (activeDeckKey === 'core') return DECK_CORE;
-    if (activeDeckKey === 'iot') return DECK_IOT;
-    return [...DECK_CORE, ...DECK_IOT];
+    return DECK_CORE;
   }
 
-  function updateTopicOptions(): void {
+  function updateStarBtnState(): void {
+    if (activeTopic === 'all' || activeTopic === 'starred') {
+      starTopicBtn.disabled = true;
+      starTopicBtn.style.opacity = '0.4';
+      starTopicBtn.innerHTML = icon('star', 16);
+      starTopicBtn.style.color = 'inherit';
+      starTopicBtn.title = 'Select a specific topic to toggle star focus';
+    } else {
+      starTopicBtn.disabled = false;
+      starTopicBtn.style.opacity = '1';
+      const isStarred = StorageManager.isTopicStarred(activeTopic);
+      starTopicBtn.innerHTML = icon('star', 16);
+      starTopicBtn.style.color = isStarred ? 'var(--accent-gold, #f59e0b)' : 'inherit';
+      const svg = starTopicBtn.querySelector('svg');
+      if (svg) svg.setAttribute('fill', isStarred ? 'currentColor' : 'none');
+      starTopicBtn.title = isStarred ? `Unstar "${activeTopic}" focus` : `Star "${activeTopic}" for priority focus`;
+    }
+  }
+
+  function updateTopicOptions(keepTopic?: string): void {
     const deck = getActiveDeck();
     const topics = [...new Set(deck.map(v => v.topic))].sort();
-    topicSelect.innerHTML = `<option value="all">All Topics (${topics.length})</option>${topics
-      .map(t => `<option value="${t}">${t[0].toUpperCase() + t.slice(1)}</option>`)
+    const starred = StorageManager.getStarredVocabTopics();
+
+    const starredOpt = starred.length > 0
+      ? `<option value="starred">☆ Starred Domains (${starred.length})</option>`
+      : '';
+
+    topicSelect.innerHTML = `<option value="all">${t('vocab.all_topics')}</option>${starredOpt}${topics
+      .map(t => {
+        const isStar = starred.includes(t.toLowerCase());
+        return `<option value="${t}">${isStar ? '☆ ' : ''}${t[0].toUpperCase() + t.slice(1)}</option>`;
+      })
       .join('')}`;
-    topicSelect.value = 'all';
-    activeTopic = 'all';
+
+    if (keepTopic && (keepTopic === 'starred' || topics.includes(keepTopic))) {
+      topicSelect.value = keepTopic;
+      activeTopic = keepTopic;
+    } else {
+      topicSelect.value = 'all';
+      activeTopic = 'all';
+    }
+    updateStarBtnState();
   }
 
   function getFilteredPool(): VocabItem[] {
     let pool = getActiveDeck();
-    if (activeTopic !== 'all') {
+    if (activeTopic === 'starred') {
+      const starred = StorageManager.getStarredVocabTopics();
+      pool = pool.filter(v => starred.includes(v.topic.toLowerCase()));
+    } else if (activeTopic !== 'all') {
       pool = pool.filter(v => v.topic === activeTopic);
     }
     if (activeBand !== 'all') {
@@ -168,7 +196,11 @@ export function vocabView(root: HTMLElement): () => void {
     const now = Date.now();
     const seen = p.filter(v => states[v.id]);
     const due = seen.filter(v => states[v.id].dueDate <= now).length;
-    stats.textContent = `${p.length.toLocaleString()} words · ${due} due reviews · ${p.length - seen.length} unstudied`;
+    stats.textContent = t('vocab.stats_format', {
+      total: p.length.toLocaleString(),
+      due: due.toString(),
+      unstudied: (p.length - seen.length).toString()
+    });
   };
 
   function next(): void {
@@ -179,9 +211,9 @@ export function vocabView(root: HTMLElement): () => void {
       const done = h(
         'div',
         'ie-vcard',
-        '<b>Session round complete!</b><p class="ie-note">You have reviewed all due cards for this deck batch. Come back later for spaced reviews or launch another round.</p>'
+        `<b>${t('vocab.session_complete_title')}</b><p class="ie-note">${t('vocab.session_complete_note')}</p>`
       );
-      const more = h('button', 'ie-btn ie-btn-primary', 'Launch Next Round (20 Words)');
+      const more = h('button', 'ie-btn ie-btn-primary', t('vocab.btn_launch_next_round'));
       more.addEventListener('click', start);
       done.append(more);
       stage.append(done);
@@ -189,26 +221,22 @@ export function vocabView(root: HTMLElement): () => void {
     }
 
     const card = h('article', 'ie-vcard');
-    const tags = `<span class="ie-vtags">${esc(v.pos)} · band ${v.band.toFixed(1)} ${
-      v.cefrLevel ? `(${v.cefrLevel})` : ''
-    } · ${esc(v.topic)}</span>`;
+    const tags = `<span class="ie-vtags">${esc(v.pos)} · band ${v.band.toFixed(1)} ${v.cefrLevel ? `(${v.cefrLevel})` : ''
+      } · ${esc(v.topic)}</span>`;
     card.innerHTML = `${tags}<h2 class="ie-vword">${esc(
       v.word
-    )}</h2><p class="ie-note">Recall the definition, Vietnamese meaning, and academic collocations, then reveal.</p>`;
+    )}</h2><p class="ie-note">${t('vocab.recall_hint')}</p>`;
 
     const actions = h('div', 'ie-vactions');
     if (ttsAvailable()) {
-      const say = h('button', 'ie-btn', '🔊 Pronounce');
+      const say = h('button', 'ie-btn', t('vocab.btn_pronounce'));
       say.addEventListener('click', () => {
-        speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(v.word);
-        u.lang = 'en-GB';
-        speechSynthesis.speak(u);
+        AudioSynthesizer.speak(v.word, { lang: 'en-GB', rate: 0.9 });
       });
       actions.append(say);
     }
 
-    const reveal = h('button', 'ie-btn ie-btn-primary', 'Reveal Meaning & Collocations');
+    const reveal = h('button', 'ie-btn ie-btn-primary', t('vocab.btn_reveal'));
     actions.append(reveal);
     card.append(actions);
     stage.append(card);
@@ -220,21 +248,19 @@ export function vocabView(root: HTMLElement): () => void {
 
       let vnBlock = '';
       if (v.vietnamese) {
-        vnBlock = `<p style="color: var(--accent-cyan); font-weight: 600; margin-bottom: var(--space-6);">🇻🇳 ${esc(
-          v.vietnamese
-        )}</p>`;
+        vnBlock = `<div class="ie-vvn">🇻🇳 ${esc(v.vietnamese)}</div>`;
       }
 
       let collocBlock = '';
       if (v.collocations && v.collocations.length > 0) {
-        collocBlock = `<dt>Academic Collocations</dt><dd style="color: var(--ink-primary); font-weight: 500;">${v.collocations
-          .map(c => `<span style="display:inline-block; padding: 2px 8px; margin: 2px; border-radius: 6px; background: rgba(56, 189, 248, 0.12); color: var(--accent-cyan);">${esc(c)}</span>`)
-          .join(' ')}</dd>`;
+        collocBlock = `<dt>${t('vocab.academic_collocations')}</dt><dd style="color: var(--ink-primary); font-weight: 500; display: flex; flex-wrap: wrap; gap: 4px 6px;">${v.collocations
+          .map(c => `<span style="display:inline-block; padding: 2px 8px; border-radius: var(--radius-pill, 9999px); background: rgba(56, 189, 248, 0.12); color: var(--accent-cyan); white-space: nowrap; flex-shrink: 0; border: none;">${esc(c)}</span>`)
+          .join('')}</dd>`;
       }
 
       let paraBlock = '';
       if (v.paraphrases && v.paraphrases.length > 0) {
-        paraBlock = `<dt>Exam Paraphrases</dt><dd>${v.paraphrases.map(esc).join(' · ')}</dd>`;
+        paraBlock = `<dt>${t('vocab.exam_paraphrases')}</dt><dd>${v.paraphrases.map(esc).join(' · ')}</dd>`;
       }
 
       card.append(
@@ -259,8 +285,8 @@ export function vocabView(root: HTMLElement): () => void {
         return b;
       };
 
-      const good = ask('I knew it (Easy)', 'good');
-      rate.append(ask('Review Again (Hard)', 'again'), good);
+      const good = ask(t('vocab.btn_knew_easy'), 'good');
+      rate.append(ask(t('vocab.btn_review_again'), 'again'), good);
       card.append(rate);
       good.focus();
     });
@@ -269,40 +295,38 @@ export function vocabView(root: HTMLElement): () => void {
   function start(): void {
     states = load();
     const pool = getFilteredPool();
-    queue = SRSEngine.getDueCards(pool, states, SESSION);
+    queue = SRSEngine.getDueCards(pool, states, getSessionSize());
+
+    // Weakness-First Focus: Prioritize items with recorded lapses or lower ease factors
+    if (StorageManager.isWeaknessFirstEnabled()) {
+      queue.sort((a, b) => {
+        const stateA = states[a.id];
+        const stateB = states[b.id];
+        const lapsesA = (stateA?.totalLapses || stateA?.lapses || 0);
+        const lapsesB = (stateB?.totalLapses || stateB?.lapses || 0);
+        if (lapsesA !== lapsesB) {
+          return lapsesB - lapsesA; // items with higher lapses first
+        }
+        const efA = stateA?.easeFactor ?? 2.5;
+        const efB = stateB?.easeFactor ?? 2.5;
+        return efA - efB; // lower ease factor (harder) first
+      });
+    }
+
     next();
   }
 
-  // Bind Switchers
-  btnCore.addEventListener('click', () => {
-    activeDeckKey = 'core';
-    btnCore.classList.add('is-active');
-    btnIot.classList.remove('is-active');
-    btnCombined.classList.remove('is-active');
-    updateTopicOptions();
-    start();
-  });
-
-  btnIot.addEventListener('click', () => {
-    activeDeckKey = 'iot';
-    btnIot.classList.add('is-active');
-    btnCore.classList.remove('is-active');
-    btnCombined.classList.remove('is-active');
-    updateTopicOptions();
-    start();
-  });
-
-  btnCombined.addEventListener('click', () => {
-    activeDeckKey = 'combined';
-    btnCombined.classList.add('is-active');
-    btnCore.classList.remove('is-active');
-    btnIot.classList.remove('is-active');
-    updateTopicOptions();
+  starTopicBtn.addEventListener('click', () => {
+    if (activeTopic === 'all' || activeTopic === 'starred') return;
+    StorageManager.toggleStarredVocabTopic(activeTopic);
+    updateStarBtnState();
+    updateTopicOptions(activeTopic);
     start();
   });
 
   topicSelect.addEventListener('change', () => {
     activeTopic = topicSelect.value;
+    updateStarBtnState();
     start();
   });
 
@@ -320,6 +344,6 @@ export function vocabView(root: HTMLElement): () => void {
   start();
 
   return () => {
-    if (ttsAvailable()) speechSynthesis.cancel();
+    stopTtsAll();
   };
 }

@@ -1,7 +1,9 @@
 import { Cefr, CEFR_LABELS, CEFR_ORDER } from '../core/cefr';
 import { PlacementQuestion, buildQuestions, placeLevel, PASS_MARK, QUESTIONS_PER_LEVEL } from '../core/placement';
 import { StorageManager } from '../utils/storage';
-import { AudioSynthesizer } from '../core/audio-synthesizer';
+import { AcousticHaptics } from '../core/acoustic-haptics';
+import { t } from '../core/i18n';
+import { illustration } from '../utils/illustrations';
 import vocabularyData from '../assets/data/vocabulary.json';
 import collocationsData from '../assets/data/collocations.json';
 import diagnosticData from '../assets/data/diagnostic-questions.json';
@@ -20,9 +22,19 @@ export class PlacementQuiz {
   private opener: HTMLElement | null;
   private onDone: () => void;
   private keyHandler: (e: KeyboardEvent) => void;
+  private static activeInstance: PlacementQuiz | null = null;
 
   public static open(onDone: () => void = () => {}): void {
-    new PlacementQuiz(onDone);
+    this.close();
+    this.activeInstance = new PlacementQuiz(onDone);
+  }
+
+  public static close(): void {
+    if (this.activeInstance) {
+      document.removeEventListener('keydown', this.activeInstance.keyHandler, true);
+      this.activeInstance.overlay.remove();
+      this.activeInstance = null;
+    }
   }
 
   private constructor(onDone: () => void) {
@@ -57,60 +69,65 @@ export class PlacementQuiz {
   }
 
   private card(inner: string): void {
-    this.overlay.innerHTML = `<div class="completion-receipt-card" style="max-width: 520px; width: 90%;">${inner}</div>`;
+    this.overlay.innerHTML = `<div class="completion-receipt-card placement-quiz-card squircle-md" style="max-width: 520px; width: 100%; max-height: calc(100dvh - 32px); overflow-y: auto; text-align: left; align-items: stretch; box-sizing: border-box; border-radius: var(--radius-squircle-md, 16px); box-shadow: var(--shadow-ambient);">${inner}</div>`;
   }
 
   private renderIntro(): void {
     this.card(`
-      <div class="telemetry-label" style="margin-bottom: var(--space-8);">FIND YOUR LEVEL</div>
-      <p style="font-size: 14px; line-height: 1.5; margin-bottom: var(--space-16); color: var(--ink-secondary);">
-        Answer a few quick questions and the app will start you at the right CEFR level (A1 to C2). It stops as soon as
-        questions get too hard. You can change your level at any time.
+      <div class="app-illustration-wrap" style="margin-bottom: var(--space-16, 16px);">
+        ${illustration('learning', { size: 'card', ariaLabel: t('placement.title', undefined, 'FIND YOUR STARTING POINT') })}
+      </div>
+      <div class="telemetry-label" style="margin-bottom: var(--space-8); color: var(--accent-gold); font-weight: 700;">${t('placement.title', undefined, 'FIND YOUR STARTING POINT')}</div>
+      <p style="font-size: var(--font-h4); line-height: 1.6; margin: 0 0 var(--space-20, 20px) 0; color: var(--ink-secondary);">
+        ${t('placement.intro', undefined, 'Takes about 2 minutes with gentle exploratory questions (from A1 to C2). The test stops dynamically as soon as questions exceed your pace so you never feel exhausted. You can adjust your level anytime.')}
       </p>
-      <div style="width: 100%; display: flex; flex-direction: column; gap: var(--space-8);">
-        <button class="hud-btn placement-start" style="width: 100%; justify-content: center; padding: 12px 0; font-weight: 700;">Start (about 2 minutes)</button>
-        <button class="hud-btn placement-skip" style="width: 100%; justify-content: center; padding: 10px 0;">Skip and start at A1</button>
+      <div class="action-stack placement-actions-cluster" style="width: 100%; display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
+        <button class="hud-btn placement-start btn-start-placement apple-press" style="width: 100%; justify-content: center; min-height: 44px; padding: 12px 0; font-weight: 700; border: none; background: var(--accent-gold, #a5b4fc); color: #080a0f; border-radius: var(--radius-btn, 10px);">${t('placement.start_btn', undefined, 'Start (~2 mins)')}</button>
+        <button class="hud-btn placement-skip apple-press" style="width: 100%; justify-content: center; min-height: 44px; padding: 10px 0; border: none; background: var(--bg-surface-sunk, rgba(255, 255, 255, 0.04)); color: var(--ink-secondary); border-radius: var(--radius-btn, 10px);">${t('placement.skip_to_a1', undefined, 'Skip and start at A1')}</button>
       </div>
     `);
     this.overlay.querySelector('.placement-start')?.addEventListener('click', () => this.renderQuestion());
     this.overlay.querySelector('.placement-skip')?.addEventListener('click', () => this.skip());
-    (this.overlay.querySelector('.placement-start') as HTMLElement | null)?.focus();
   }
 
   private renderQuestion(): void {
     const q = this.questions[this.index];
     if (!q) return this.renderResult();
     const badgeMap: Record<string, string> = {
-      vocab: '[ VOCAB ]',
-      collocation: '[ COLLOCATION ]',
-      grammar: '[ GRAMMAR ]',
-      reading: '[ READING ]'
+      vocab: `[ ${t('dossier.vocab', undefined, 'VOCABULARY').toUpperCase()} ]`,
+      collocation: `[ ${t('dossier.collocations', undefined, 'COLLOCATIONS').toUpperCase()} ]`,
+      grammar: `[ ${t('dossier.grammar', undefined, 'GRAMMAR').toUpperCase()} ]`,
+      reading: `[ ${t('dossier.reading', undefined, 'READING').toUpperCase()} ]`
     };
     const badgeText = badgeMap[q.kind] || `[ ${q.kind.toUpperCase()} ]`;
     this.card(`
-      <div class="telemetry-label" style="margin-bottom: var(--space-8); display: flex; align-items: center; justify-content: space-between;">
-        <span>QUESTION ${this.index + 1} / ${this.questions.length} &middot; ${q.level}</span>
-        <span class="hud-badge placement-skill-badge" style="letter-spacing: 0.05em; font-weight: 700; color: var(--gold-primary, #ca8a04);">${badgeText}</span>
+      <div class="telemetry-label" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; margin-bottom: var(--space-8);">
+        <span>${t('placement.question_header', { current: this.index + 1, total: this.questions.length, level: q.level }, `QUESTION ${this.index + 1} / ${this.questions.length} · LEVEL ${q.level}`)}</span>
+        <span class="hud-badge placement-skill-badge" style="letter-spacing: 0.08em; font-weight: 700; color: var(--gold-primary, #ca8a04); text-transform: uppercase; white-space: nowrap; flex-shrink: 0; border: none;">${badgeText}</span>
       </div>
-      <div style="font-size: 20px; font-weight: 700; margin-bottom: var(--space-4);">${this.escape(q.prompt)}</div>
-      ${q.context ? `<div style="font-size: 13px; color: var(--ink-secondary); margin-bottom: var(--space-16);">${this.escape(q.context)}</div>` : '<div style="margin-bottom: var(--space-16);"></div>'}
-      <div role="group" aria-label="Choose the answer" style="width: 100%; display: flex; flex-direction: column; gap: var(--space-8);">
-        ${q.options.map((o, i) => `<button class="hud-btn placement-option" data-i="${i}" style="width: 100%; box-sizing: border-box; justify-content: flex-start; padding: 10px 14px; text-align: left; white-space: normal; height: auto; text-transform: none;">${i + 1}. ${this.escape(o)}</button>`).join('')}
+      <div class="placement-prompt-title" style="font-size: var(--font-h3); font-weight: 700; line-height: 1.35; margin: 0 0 ${q.context ? 'var(--space-8)' : 'var(--space-16)'} 0; color: var(--ink-primary);">${this.escape(q.prompt)}</div>
+      ${q.context ? `<div class="placement-context-box" style="font-size: var(--font-body-compact); color: var(--ink-secondary); line-height: 1.5; margin: 0 0 var(--space-16) 0;">${this.escape(q.context)}</div>` : ''}
+      <div role="group" aria-label="${t('quiz.choose_answer_aria', undefined, 'Choose the answer')}" class="action-stack" style="width: 100%; display: flex; flex-direction: column; gap: 12px; margin-top: 14px;">
+        ${q.options.map((o, i) => `<button class="hud-btn placement-option apple-press" data-i="${i}" style="width: 100%; box-sizing: border-box; justify-content: flex-start; padding: 12px 14px; text-align: left; white-space: normal; min-height: 44px; text-transform: none; border: none; background: var(--bg-surface-sunk, rgba(255, 255, 255, 0.04)); color: var(--ink-primary); border-radius: var(--radius-btn, 10px); font-family: var(--font-sans); font-size: var(--font-body-compact); line-height: 1.4; display: inline-flex; align-items: center; gap: 8px;"><strong style="font-family: var(--font-mono); flex-shrink: 0;">${i + 1}.</strong> <span>${this.escape(o)}</span></button>`).join('')}
       </div>
-      <button class="hud-btn placement-skip" style="width: 100%; justify-content: center; padding: 8px 0; margin-top: var(--space-16);">Skip the quiz</button>
+      <button class="hud-btn placement-skip apple-press" style="width: 100%; justify-content: center; min-height: 44px; padding: 8px 0; margin-top: 18px; border: none; background: transparent; color: var(--ink-muted); border-radius: var(--radius-btn, 10px);">${t('placement.skip_survey', undefined, 'Skip diagnostic quiz')}</button>
     `);
     this.overlay.querySelectorAll<HTMLElement>('.placement-option').forEach(btn => {
       btn.addEventListener('click', () => this.answer(Number(btn.dataset.i)));
     });
     this.overlay.querySelector('.placement-skip')?.addEventListener('click', () => this.skip());
-    (this.overlay.querySelector('.placement-option') as HTMLElement | null)?.focus();
   }
 
   private answer(choice: number): void {
     const q = this.questions[this.index];
     this.asked[q.level] = (this.asked[q.level] ?? 0) + 1;
-    if (choice === q.answer) this.correct[q.level] = (this.correct[q.level] ?? 0) + 1;
-    AudioSynthesizer.play('click');
+    const isCorrect = choice === q.answer;
+    if (isCorrect) {
+      this.correct[q.level] = (this.correct[q.level] ?? 0) + 1;
+      AcousticHaptics.tap();
+    } else {
+      AcousticHaptics.nudge();
+    }
 
     // After the last question of a level: stop at the first level that is not passed
     if (this.asked[q.level] === QUESTIONS_PER_LEVEL && (this.correct[q.level] ?? 0) < PASS_MARK) {
@@ -121,18 +138,21 @@ export class PlacementQuiz {
     this.renderQuestion();
   }
 
-  private renderResult(): void {
+  public renderResult(): void {
     const level = placeLevel(this.correct);
     this.card(`
-      <div class="telemetry-label" style="margin-bottom: var(--space-8);">YOUR LEVEL</div>
-      <div style="font-size: 24px; font-weight: 700; margin-bottom: var(--space-8);">${CEFR_LABELS[level]}</div>
-      <p style="font-size: 14px; color: var(--ink-secondary); margin-bottom: var(--space-16);">
-        This is a balanced 24-question multi-skill diagnostic estimate (Vocabulary, Collocations, Grammar, and Reading). Pick another level if it feels too easy or too hard.
+      <div class="app-illustration-wrap" style="margin-bottom: var(--space-16, 16px);">
+        ${illustration('completed', { size: 'card', ariaLabel: `${t('placement.your_level', undefined, 'YOUR LEVEL')}: ${level}` })}
+      </div>
+      <div class="telemetry-label" style="margin-bottom: var(--space-8);">${t('placement.your_level', undefined, 'YOUR LEVEL')}</div>
+      <div style="font-size: var(--font-h1); font-weight: 700; margin-bottom: var(--space-8);">${CEFR_LABELS[level]}</div>
+      <p style="font-size: var(--font-h4); color: var(--ink-secondary); margin-bottom: var(--space-16);">
+        ${t('placement.result_desc', undefined, 'This is a balanced 24-question multi-skill diagnostic estimate (Vocabulary, Collocations, Grammar, and Reading). Pick another level if it feels too easy or too hard.')}
       </p>
-      <div style="width: 100%; display: flex; flex-direction: column; gap: var(--space-8);">
-        <button class="hud-btn placement-accept" style="width: 100%; justify-content: center; padding: 12px 0; font-weight: 700;">Start at ${level}</button>
-        <div style="display: flex; flex-wrap: wrap; gap: var(--space-8); justify-content: center;">
-          ${CEFR_ORDER.filter(l => l !== level).map(l => `<button class="hud-btn placement-pick" data-level="${l}" style="padding: 6px 12px;">${l}</button>`).join('')}
+      <div class="action-stack placement-actions-cluster" style="width: 100%; display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
+        <button class="hud-btn placement-accept" style="width: 100%; justify-content: center; min-height: 44px; padding: 12px 0; font-weight: 700; border: none; background: var(--accent-gold, #a5b4fc); color: #080a0f; border-radius: var(--radius-btn, 10px);">${t('placement.start_at', { level }, `Start at ${level}`)}</button>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px 10px; justify-content: center; margin-top: 6px;">
+          ${CEFR_ORDER.filter(l => l !== level).map(l => `<button class="hud-btn placement-pick" data-level="${l}" style="padding: 6px 14px; min-height: 44px; min-width: 44px; border: 1px solid var(--border-hairline); border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center; justify-content: center;">${l}</button>`).join('')}
         </div>
       </div>
     `);
@@ -140,7 +160,6 @@ export class PlacementQuiz {
     this.overlay.querySelectorAll<HTMLElement>('.placement-pick').forEach(b => {
       b.addEventListener('click', () => this.finish(b.dataset.level as Cefr));
     });
-    (this.overlay.querySelector('.placement-accept') as HTMLElement | null)?.focus();
   }
 
   private skip(): void {
@@ -153,6 +172,7 @@ export class PlacementQuiz {
     window.dispatchEvent(new CustomEvent('learner-level-change'));
     document.removeEventListener('keydown', this.keyHandler, true);
     this.overlay.remove();
+    PlacementQuiz.activeInstance = null;
     this.opener?.focus();
     this.onDone();
   }
@@ -161,3 +181,6 @@ export class PlacementQuiz {
     return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 }
+
+(window as any).PlacementQuiz = PlacementQuiz;
+

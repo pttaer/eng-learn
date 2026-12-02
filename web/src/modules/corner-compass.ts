@@ -1,4 +1,20 @@
 import { AudioSynthesizer } from '../core/audio-synthesizer';
+import { AcousticHaptics } from '../core/acoustic-haptics';
+import { t } from '../core/i18n';
+
+const COMPASS_ROUTES: [string, string, string, string][] = [
+  ['singularity', '00', 'nav.singularity', 'CORE'],
+  ['read', '01', 'dossier.reading', 'READ'],
+  ['write', '02', 'dossier.writing', 'WRITE'],
+  ['listen', '03', 'dossier.listening', 'LISTEN'],
+  ['speak', '04', 'dossier.speaking', 'SPEAK'],
+  ['vocab', '05', 'dossier.vocab', 'VOCAB'],
+  ['colloc', '06', 'dossier.collocations', 'COLLOC'],
+  ['grammar', '07', 'dossier.grammar', 'GRAMMAR'],
+  ['tenses', '08', 'dossier.twelve_tenses', 'TENSES'],
+  ['habits', '09', 'nav.habits', 'HABITS'],
+  ['drills', '10', 'nav.drills', 'DRILLS']
+];
 
 export class CornerCompass {
   private element: HTMLElement;
@@ -13,45 +29,24 @@ export class CornerCompass {
     this.element.className = 'corner-compass-container interactive';
 
     this.element.innerHTML = `
+      <div class="compass-backdrop"></div>
       <div class="compass-radial-menu" inert>
-        <button class="compass-menu-item" data-route="singularity" title="Return to Urchin Singularity">
-          <span class="compass-item-code">00</span>
-          <span class="compass-item-label">CORE</span>
-        </button>
-        <button class="compass-menu-item" data-route="read" title="Intensive Reading & Sentence Mining">
-          <span class="compass-item-code">01</span>
-          <span class="compass-item-label">READ</span>
-        </button>
-        <button class="compass-menu-item" data-route="write" title="Franklin Copywork">
-          <span class="compass-item-code">02</span>
-          <span class="compass-item-label">WRITE</span>
-        </button>
-        <button class="compass-menu-item" data-route="listen" title="Active Transcription">
-          <span class="compass-item-code">03</span>
-          <span class="compass-item-label">LISTEN</span>
-        </button>
-        <button class="compass-menu-item" data-route="speak" title="4-3-2 Fluency Drill">
-          <span class="compass-item-code">04</span>
-          <span class="compass-item-label">SPEAK</span>
-        </button>
-        <button class="compass-menu-item" data-route="vocab" title="Roguelike Vocabulary Engine">
-          <span class="compass-item-code">05</span>
-          <span class="compass-item-label">VOCAB</span>
-        </button>
-        <button class="compass-menu-item" data-route="colloc" title="Collocations Vault">
-          <span class="compass-item-code">06</span>
-          <span class="compass-item-label">COLLOC</span>
-        </button>
-        <button class="compass-menu-item" data-route="grammar" title="C1/C2 Advanced Syntactic Matrix">
-          <span class="compass-item-code">07</span>
-          <span class="compass-item-label">GRAMMAR</span>
-        </button>
-        <button class="compass-menu-item" data-route="habits" title="30-Day Mission Log">
-          <span class="compass-item-code">08</span>
-          <span class="compass-item-label">HABITS</span>
-        </button>
+        <div class="compass-mobile-header">
+          <div class="telemetry-label" style="color: var(--accent-gold); display: flex; align-items: center; gap: 6px; font-weight: 700;">
+            🧭 ${t('compass.quick_nav_title', undefined, '7-PILLAR QUICK NAVIGATION')}
+          </div>
+          <button type="button" class="compass-btn-close btn-modal-close" aria-label="${t('common.close', undefined, 'Close')}">✕</button>
+        </div>
+        <div class="compass-menu-items-grid">
+          ${COMPASS_ROUTES.map(([route, code, key, def], idx) => `
+            <button class="compass-menu-item${idx === 0 ? ' item-hero' : ''}" data-route="${route}" title="${t(`compass.${route}_title`, undefined, def)}">
+              <span class="compass-item-code">${code}</span>
+              <span class="compass-item-label">${t(key, undefined, def)}</span>
+            </button>
+          `).join('')}
+        </div>
       </div>
-      <div class="compass-trigger" title="Toggle HUD Quick-Nav">
+      <div class="compass-trigger" title="${t('compass.toggle_nav', undefined, 'Toggle HUD Quick-Nav')}">
         <canvas class="compass-canvas" width="60" height="60"></canvas>
       </div>
     `;
@@ -62,6 +57,7 @@ export class CornerCompass {
     this.applySafePositioning();
     this.bindEvents();
     this.bindTouchInteractions();
+    this.bindActivityListeners();
     this.startMiniUrchinLoop();
   }
 
@@ -69,7 +65,7 @@ export class CornerCompass {
     // Elevate above iOS Home Indicator and dynamic gesture areas with safe-area fallback
     this.element.style.position = 'fixed';
     this.element.style.bottom = 'max(24px, calc(env(safe-area-inset-bottom, 0px) + 16px))';
-    this.element.style.right = 'max(24px, calc(env(safe-area-inset-right, 0px) + 16px))';
+    this.element.style.right = 'max(var(--pad-screen-right, 12px), calc(env(safe-area-inset-right, 0px) + 16px))';
     this.element.style.zIndex = 'var(--z-modal-lens, 90)';
     this.element.style.userSelect = 'none';
     (this.element.style as any).webkitUserSelect = 'none';
@@ -115,6 +111,26 @@ export class CornerCompass {
     return this.element;
   }
 
+  public openMenu(): void {
+    const trigger = this.element.querySelector('.compass-trigger') as HTMLElement | null;
+    const menu = this.element.querySelector('.compass-radial-menu') as HTMLElement;
+    this.isMenuOpen = true;
+    this.element.classList.add('compass-active');
+    trigger?.setAttribute('aria-expanded', 'true');
+    menu?.classList.add('menu-open');
+    if (menu) (menu as any).inert = false;
+  }
+
+  public closeMenu(): void {
+    const trigger = this.element.querySelector('.compass-trigger') as HTMLElement | null;
+    const menu = this.element.querySelector('.compass-radial-menu') as HTMLElement;
+    this.isMenuOpen = false;
+    this.element.classList.remove('compass-active');
+    trigger?.setAttribute('aria-expanded', 'false');
+    menu?.classList.remove('menu-open');
+    if (menu) (menu as any).inert = true;
+  }
+
   private bindEvents(): void {
     const trigger = this.element.querySelector('.compass-trigger') as HTMLElement | null;
     const menu = this.element.querySelector('.compass-radial-menu') as HTMLElement;
@@ -123,10 +139,13 @@ export class CornerCompass {
       e.stopPropagation();
       this.isMenuOpen = !this.isMenuOpen;
       trigger?.setAttribute('aria-expanded', String(this.isMenuOpen));
+      AcousticHaptics.tap();
       AudioSynthesizer.play('click');
       if (this.isMenuOpen) {
+        this.element.classList.add('compass-active');
         menu.classList.add('menu-open'); (menu as HTMLElement).inert = false;
       } else {
+        this.element.classList.remove('compass-active');
         menu.classList.remove('menu-open'); (menu as HTMLElement).inert = true;
       }
     };
@@ -144,6 +163,7 @@ export class CornerCompass {
       item.addEventListener('click', (e) => {
         e.stopPropagation();
         const route = (item as HTMLElement).dataset.route || 'singularity';
+        AcousticHaptics.tap();
         AudioSynthesizer.play('void-open');
         this.isMenuOpen = false;
         trigger?.setAttribute('aria-expanded', 'false');
@@ -153,6 +173,16 @@ export class CornerCompass {
           this.onNavigate(route);
         }
       });
+    });
+
+    // Close menu when clicking backdrop or close button
+    this.element.querySelector('.compass-backdrop')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.closeMenu();
+    });
+    this.element.querySelector('.compass-btn-close')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.closeMenu();
     });
 
     // Close menu when clicking outside
@@ -167,6 +197,36 @@ export class CornerCompass {
 
   private animId: number | null = null;
   private motionObserver: MutationObserver | null = null;
+  private isVisibleState: boolean = true;
+  private lastActiveTime: number = typeof Date !== 'undefined' ? Date.now() : 0;
+  private userActiveBound: boolean = false;
+
+  private bindActivityListeners(): void {
+    if (this.userActiveBound || typeof window === 'undefined') return;
+    this.userActiveBound = true;
+    const onActive = () => {
+      this.lastActiveTime = Date.now();
+      if (this.isVisibleState && this.animId === null && !this.isReducedMotion()) {
+        this.startMiniUrchinLoop();
+      }
+    };
+    ['pointermove', 'touchstart', 'keydown', 'wheel'].forEach(evt => {
+      window.addEventListener(evt, onActive, { passive: true });
+    });
+    this.element.addEventListener('pointerenter', onActive, { passive: true });
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          if (this.animId !== null) {
+            cancelAnimationFrame(this.animId);
+            this.animId = null;
+          }
+        } else if (this.isVisibleState && !this.isReducedMotion()) {
+          onActive();
+        }
+      });
+    }
+  }
 
   public isReducedMotion(): boolean {
     if (typeof document === 'undefined') return false;
@@ -225,6 +285,15 @@ export class CornerCompass {
       if (this.isReducedMotion()) {
         this.animId = null;
         this.drawMiniUrchin();
+        return;
+      }
+      if (typeof document !== 'undefined' && document.hidden) {
+        this.animId = null;
+        return;
+      }
+      if (!this.isMenuOpen && Date.now() - this.lastActiveTime > 3500) {
+        // Zero-CPU idle suspension: pause spinning when user is idle
+        this.animId = null;
         return;
       }
       this.angleOffset += 0.02;
@@ -288,6 +357,7 @@ export class CornerCompass {
   }
 
   public setVisible(visible: boolean): void {
+    this.isVisibleState = visible;
     this.element.style.display = visible ? 'block' : 'none';
     if (!visible) {
       if (this.animId !== null) {
@@ -295,6 +365,8 @@ export class CornerCompass {
         this.animId = null;
       }
     } else {
+      this.lastActiveTime = Date.now();
+      this.bindActivityListeners();
       if (!this.isReducedMotion() && this.animId === null) {
         this.startMiniUrchinLoop();
       } else if (this.isReducedMotion()) {

@@ -196,7 +196,7 @@ it('Verifies Header HUD streak pill markup and click handler in header-hud.ts', 
 
   // Streak pill markup
   assert(code.includes('btn-streak-pill'), 'header-hud.ts must render button with class btn-streak-pill');
-  assert(code.includes('🔥 ${currentStreak}d'), 'streak pill must display 🔥 ${currentStreak}d format');
+  assert(code.includes('${currentStreak}d') && (code.includes("icon('flame'") || code.includes('🔥')), 'streak pill must display flame + ${currentStreak}d format');
   assert(code.includes('aria-label="Daily Streak: ${currentStreak} days"'), 'streak pill must have descriptive aria-label');
 
   // Streak pill click handler
@@ -214,8 +214,8 @@ it('Verifies Settings Modal contains interactive notification toggle', () => {
 
   // Toggle button markup
   assert(code.includes('btn-notifications-toggle'), 'Settings modal must contain button with class btn-notifications-toggle');
-  assert(code.includes('Daily Review Alerts:'), 'Toggle button must display Daily Review Alerts text');
-  assert(code.includes('aria-pressed="${StorageManager.isNotificationsEnabled()}"'), 'Toggle button must reflect aria-pressed state');
+  assert(code.includes('Daily Review Alerts'), 'Toggle button must display Daily Review Alerts text');
+  assert(code.includes('role="switch" aria-checked="${notifEnabled}"') || code.includes('aria-pressed="${StorageManager.isNotificationsEnabled()}"'), 'Toggle button must reflect checked/pressed state');
 
   // Request permission invocation
   assert(code.includes('Notification.requestPermission()'), 'Toggle handler must call Notification.requestPermission()');

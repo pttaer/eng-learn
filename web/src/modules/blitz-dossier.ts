@@ -19,6 +19,9 @@ import { feedback } from '../core/feedback';
 import collocationsData from '../assets/data/collocations.json';
 import vocabularyData from '../assets/data/vocabulary.json';
 import { pickDecoys, meaningsOverlap } from '../core/decoys';
+import { I18n, t } from '../core/i18n';
+import { HeaderHUD } from './header-hud';
+import { illustration } from '../utils/illustrations';
 
 /** Verbs whose collocations are worth blanking; phrases starting with a noun or adjective are skipped. */
 const BLANKABLE_VERBS = new Set(['make', 'take', 'have', 'do', 'get', 'give', 'keep', 'pay', 'break', 'catch', 'set', 'run', 'hold', 'reach', 'draw', 'gain', 'raise', 'bear', 'bring', 'meet', 'lose', 'miss', 'tell', 'say', 'play', 'strike', 'cut', 'save', 'spend', 'waste', 'follow', 'pose', 'conduct', 'carry', 'attract', 'commit', 'launch', 'exert', 'render']);
@@ -196,40 +199,43 @@ export class BlitzDossier {
   private renderReadyScreen(): void {
     this.container.innerHTML = `
       <div class="blitz-ready-card" role="dialog" aria-labelledby="blitz-ready-title">
-        <div class="blitz-badge-cluster">
-          <span class="blitz-glow-badge">${icon('zap', 12)} ROGUELIKE SPEED RUN</span>
-          <span class="blitz-high-score-badge">HIGH SCORE: <strong>${this.highScore.toLocaleString()} PTS</strong></span>
+        <div class="app-illustration-wrap" style="margin-bottom: var(--space-12, 12px);">
+          ${illustration('ready-set-go', { size: 'card', ariaLabel: t('blitz.subtitle') })}
         </div>
 
-        <h1 class="blitz-ready-title" id="blitz-ready-title">60-SECOND RAPID BLITZ</h1>
+        <div class="blitz-badge-cluster">
+          <span class="blitz-glow-badge">${icon('zap', 12)} ${t('blitz.rapid_recall', undefined, 'Rapid Recall Drill')}</span>
+          <span class="blitz-high-score-badge">${t('blitz.best_score', undefined, 'Best Score:')} <strong>${this.highScore.toLocaleString()} pts</strong></span>
+        </div>
+
+        <h1 class="blitz-ready-title" id="blitz-ready-title">${t('blitz.subtitle')}</h1>
         <p class="blitz-ready-desc">
-          Push your linguistic intuition to absolute cognitive limits. 60 seconds of high-velocity collocation
-          and C2 lexical recall. Chain correct answers to trigger exponential combo multipliers!
+          ${t('blitz.ready_desc', undefined, 'Test your lexical fluency with a timed rapid-recall session. 60 seconds of high-frequency collocation and advanced vocabulary practice. Chain correct answers to build your streak multiplier!')}
         </p>
 
         <div class="blitz-mechanics-grid">
           <div class="blitz-mechanic-card">
             <div class="mechanic-icon">${icon('clock', 22)}</div>
-            <div class="mechanic-title">60s Clock</div>
-            <div class="mechanic-detail">Non-stop rapid-fire decision timer. Clock ticks down continuously.</div>
+            <div class="mechanic-title">${t('blitz.clock_60s', undefined, '60s Clock')}</div>
+            <div class="mechanic-detail">${t('blitz.mechanic_clock_desc', undefined, 'Non-stop rapid-fire decision timer. Clock ticks down continuously.')}</div>
           </div>
           <div class="blitz-mechanic-card">
             <div class="mechanic-icon">${icon('flame', 22)}</div>
-            <div class="mechanic-title">Combo Multipliers</div>
-            <div class="mechanic-detail">5 Streak = 2x • 10 Streak = 3x • 15+ Streak = 4x Max Surge.</div>
+            <div class="mechanic-title">${t('blitz.streak_multipliers', undefined, 'Streak Multipliers')}</div>
+            <div class="mechanic-detail">${t('blitz.mechanic_streak_desc', undefined, '5 Streak = 2x • 10 Streak = 3x • 15+ Streak = 4x Max Surge.')}</div>
           </div>
-          <div class="blitz-mechanic-card">
+          <div class="blitz-mechanic-card mechanic-hotkeys">
             <div class="mechanic-icon">${icon('keyboard', 22)}</div>
-            <div class="mechanic-title">Instant Hotkeys</div>
-            <div class="mechanic-detail">Press <kbd>[1]</kbd> or <kbd>[←]</kbd> for Left • <kbd>[2]</kbd> or <kbd>[→]</kbd> for Right.</div>
+            <div class="mechanic-title">${t('blitz.instant_hotkeys', undefined, 'Instant Hotkeys')}</div>
+            <div class="mechanic-detail">${t('blitz.hotkeys_detail', undefined, 'Press [1] or [←] for Left • [2] or [→] for Right.')}</div>
           </div>
         </div>
 
         <div class="blitz-ready-actions">
-          <button type="button" class="hud-btn blitz-start-btn" id="blitz-start-btn" aria-label="Start 60-Second Blitz Drill">
-            ${icon('zap')} START BLITZ DRILL
+          <button type="button" class="hud-btn blitz-start-btn" id="blitz-start-btn" aria-label="${t('blitz.start_aria', undefined, 'Start 60-Second Blitz Drill')}">
+            ${icon('zap')} ${t('blitz.start')}
           </button>
-          <span class="blitz-hotkey-hint">Press <kbd>Space</kbd> or <kbd>Enter</kbd> to Launch</span>
+          <span class="blitz-hotkey-hint">${t('blitz.launch_hint', undefined, 'Press Space or Enter to Launch')}</span>
         </div>
       </div>
     `;
@@ -250,11 +256,11 @@ export class BlitzDossier {
     const progressOffset = CIRCUMFERENCE - (this.timeRemaining / BLITZ_DURATION_SECONDS) * CIRCUMFERENCE;
 
     this.container.innerHTML = `
-      <div class="blitz-arena-shell" role="region" aria-label="Active Blitz Sprint">
+      <div class="blitz-arena-shell" role="region" aria-label="${t('blitz.arena_aria', undefined, 'Active Blitz Sprint')}">
         <!-- Top Telemetry Strip -->
         <header class="blitz-hud-strip">
           <div class="blitz-hud-metric">
-            <span class="metric-label">SCORE</span>
+            <span class="metric-label">${t('blitz.score_label', undefined, 'SCORE')}</span>
             <span class="metric-value metric-score" id="blitz-score-val">${this.score.toLocaleString()}</span>
           </div>
 
@@ -278,7 +284,7 @@ export class BlitzDossier {
           </div>
 
           <div class="blitz-hud-metric text-right">
-            <span class="metric-label">ACCURACY</span>
+            <span class="metric-label">${t('blitz.accuracy_label', undefined, 'ACCURACY')}</span>
             <span class="metric-value metric-accuracy" id="blitz-accuracy-val">${accuracy}%</span>
           </div>
         </header>
@@ -286,8 +292,8 @@ export class BlitzDossier {
         <!-- Combo Gauge Multiplier -->
         <div class="blitz-combo-gauge-container">
           <div class="blitz-combo-pill multiplier-${multiplier}" id="blitz-combo-pill">
-            <span class="multiplier-text">${multiplier}X MULTIPLIER</span>
-            <span class="streak-text">${icon('flame', 12)} ${this.streak} STREAK</span>
+            <span class="multiplier-text">${multiplier}X ${t('blitz.multiplier_label', undefined, 'MULTIPLIER')}</span>
+            <span class="streak-text">${icon('flame', 12)} ${this.streak} ${t('blitz.streak_label', undefined, 'STREAK')}</span>
           </div>
         </div>
 
@@ -357,43 +363,47 @@ export class BlitzDossier {
 
     this.container.innerHTML = `
       <div class="blitz-summary-card" role="dialog" aria-labelledby="blitz-summary-title">
-        <div class="summary-badge-strip">
-          <span class="blitz-glow-badge">BLITZ RUN CONCLUDED</span>
-          ${stats.isNewHighScore ? `<span class="blitz-new-record-badge">${icon('trophy', 12)} NEW ALL-TIME HIGH SCORE!</span>` : ''}
+        <div class="app-illustration-wrap" style="margin-bottom: var(--space-12, 12px);">
+          ${illustration(stats.isNewHighScore ? 'special-occasion' : 'completed', { size: 'card', ariaLabel: stats.isNewHighScore ? t('blitz.new_high_score', undefined, 'NEW ALL-TIME HIGH SCORE!') : t('blitz.sprint_complete', undefined, 'SPRINT COMPLETE') })}
         </div>
 
-        <h1 class="blitz-summary-title" id="blitz-summary-title">SPRINT COMPLETE</h1>
+        <div class="summary-badge-strip">
+          <span class="blitz-glow-badge">${t('blitz.concluded', undefined, 'BLITZ RUN CONCLUDED')}</span>
+          ${stats.isNewHighScore ? `<span class="blitz-new-record-badge">${icon('trophy', 12)} ${t('blitz.new_high_score', undefined, 'NEW ALL-TIME HIGH SCORE!')}</span>` : ''}
+        </div>
+
+        <h1 class="blitz-summary-title" id="blitz-summary-title">${t('blitz.sprint_complete', undefined, 'SPRINT COMPLETE')}</h1>
         <div class="summary-score-hero">
           <div class="hero-score-number">${stats.score.toLocaleString()}</div>
-          <div class="hero-score-label">TOTAL SCORE POINTS</div>
+          <div class="hero-score-label">${t('blitz.total_score', undefined, 'TOTAL SCORE POINTS')}</div>
         </div>
 
         <div class="summary-stats-grid">
           <div class="summary-stat-box">
-            <span class="stat-label">ACCURACY</span>
+            <span class="stat-label">${t('blitz.stat_accuracy', undefined, 'ACCURACY')}</span>
             <span class="stat-val highlight-green">${stats.accuracy}%</span>
-            <span class="stat-sub">${stats.correctCount} / ${stats.totalAnswered} Correct</span>
+            <span class="stat-sub">${stats.correctCount} / ${stats.totalAnswered} ${t('blitz.correct_count', undefined, 'Correct')}</span>
           </div>
 
           <div class="summary-stat-box">
-            <span class="stat-label">MAX COMBO</span>
+            <span class="stat-label">${t('blitz.max_combo', undefined, 'MAX COMBO')}</span>
             <span class="stat-val highlight-gold">${stats.maxStreak} ${icon('flame', 12)}</span>
-            <span class="stat-sub">Peak Multiplier</span>
+            <span class="stat-sub">${t('blitz.peak_multiplier', undefined, 'Peak Multiplier')}</span>
           </div>
 
           <div class="summary-stat-box">
-            <span class="stat-label">XP REWARD</span>
+            <span class="stat-label">${t('blitz.xp_reward', undefined, 'XP REWARD')}</span>
             <span class="stat-val highlight-purple">+${stats.xpEarned} XP</span>
-            <span class="stat-sub">Dispatched to RPG Hub</span>
+            <span class="stat-sub">${t('blitz.dispatched_rpg', undefined, 'Dispatched to RPG Hub')}</span>
           </div>
         </div>
 
         <div class="summary-action-cluster">
-          <button type="button" class="hud-btn blitz-action-btn btn-restart-blitz" id="btn-restart-blitz" aria-label="Play Another Blitz Run">
-            ${icon('zap')} PLAY AGAIN
+          <button type="button" class="hud-btn blitz-action-btn btn-restart-blitz" id="btn-restart-blitz" aria-label="${t('blitz.play_again_aria', undefined, 'Play Another Blitz Run')}">
+            ${icon('zap')} ${t('blitz.play_again', undefined, 'PLAY AGAIN')}
           </button>
-          <button type="button" class="hud-btn blitz-action-btn btn-return-tree" id="btn-return-tree" aria-label="Return to Constellation Skill Tree">
-            ${icon('compass')} BACK TO TREE
+          <button type="button" class="hud-btn blitz-action-btn btn-return-tree" id="btn-return-tree" aria-label="${t('blitz.back_to_tree_aria', undefined, 'Return to Constellation Skill Tree')}">
+            ${icon('compass')} ${t('blitz.back_to_tree', undefined, 'BACK TO TREE')}
           </button>
         </div>
       </div>
@@ -598,7 +608,7 @@ export class BlitzDossier {
       const mult = this.getMultiplier();
       comboPillEl.className = `blitz-combo-pill multiplier-${mult}`;
       comboPillEl.innerHTML = `
-        <span class="multiplier-text">${mult}X MULTIPLIER</span>
+        <span class="multiplier-text">${mult}X ${t('blitz.multiplier_label', undefined, 'MULTIPLIER')}</span>
         <span class="streak-text">${icon('flame', 12)} ${this.streak} STREAK</span>
       `;
     }
@@ -620,7 +630,7 @@ export class BlitzDossier {
       const roll = Math.random();
       const prompt = roll < 0.40 ? this.collocationStemPrompt()
         : roll < 0.70 ? this.collocationMeaningPrompt()
-        : this.vocabDefinitionPrompt();
+          : this.vocabDefinitionPrompt();
       if (prompt) return prompt;
     }
 
@@ -777,11 +787,28 @@ export class BlitzDossier {
     }
   }
 
+  public async canDeactivate(): Promise<boolean> {
+    if (this.state !== 'RUNNING') return true;
+    const isVi = I18n.getLocale() === 'vi';
+    return HeaderHUD.showConfirmDialog({
+      title: isVi ? 'XÁC NHẬN THOÁT BLITZ' : 'EXIT SPEED BLITZ',
+      message: isVi
+        ? 'Bạn đang trong lượt chạy Speed Blitz 60 giây. Nếu thoát lúc này, kết quả của vòng chơi sẽ bị huỷ.\nBạn có chắc chắn muốn thoát không?'
+        : 'A 60-second Speed Blitz sprint is in progress. Exiting now will cancel this run.\nAre you sure you want to exit?',
+      confirmText: isVi ? 'Thoát' : 'Exit',
+      cancelText: isVi ? 'Tiếp tục' : 'Continue',
+      type: 'warning'
+    });
+  }
+
   public teardown(): void {
     this.teardownTimer();
     if (this.keyListener) {
       document.removeEventListener('keydown', this.keyListener);
       this.keyListener = null;
+    }
+    if (this.state === 'RUNNING') {
+      this.state = 'READY';
     }
   }
 

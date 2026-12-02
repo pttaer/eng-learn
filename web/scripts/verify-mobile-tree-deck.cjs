@@ -191,7 +191,11 @@ global.document = {
 global.window = {
   innerWidth: 1024,
   matchMedia: (query) => ({
-    matches: query.includes('max-width: 640px') ? global.window.innerWidth <= 640 : false
+    matches: query.includes('max-width: 768px')
+      ? global.window.innerWidth <= 768
+      : query.includes('max-width: 640px')
+        ? global.window.innerWidth <= 640
+        : false
   }),
   addEventListener: () => {},
   removeEventListener: () => {}
@@ -245,7 +249,8 @@ const constellationEngineMod = load('modules/constellation-engine.ts', {
   '../utils/storage': storageMod,
   '../core/cefr': cefrMod,
   '../core/router': {},
-  '../utils/icons': iconsMod
+  '../utils/icons': iconsMod,
+  '../core/i18n': { t: (k, p, d) => d || k, I18n: { getLocale: () => 'en', onLocaleChange: () => () => {} } }
 });
 const { ConstellationEngine } = constellationEngineMod;
 
@@ -256,6 +261,7 @@ const skillTreeViewMod = load('modules/skill-tree-view.ts', {
   '../core/skill-tree-engine': treeEngineMod,
   '../core/router': {},
   '../core/audio-synthesizer': { AudioSynthesizer: { play: () => {} } },
+  '../core/i18n': { t: (k, p, d) => d || k, I18n: { getLocale: () => 'en', onLocaleChange: () => () => {} } },
   '../core/motion-engine': {
     MotionEngine: {
       drawSvgLines: () => {},
@@ -354,15 +360,27 @@ assert.ok(hudCss.includes('min-width: 44px'), 'Deck badges must specify min-widt
 assert.ok(hudCss.includes('.view-switch-btn'), 'hud-base.css must style .view-switch-btn');
 assert.ok(hudCss.includes('min-height: 44px'), 'Switcher buttons must specify min-height: 44px');
 
+// 4. Mobile Skill Deck corner CTA override in ux-c.css (>= 44x44px)
+const uxCCssPath = path.join(SRC, 'assets/styles/ux-c.css');
+const uxCCss = fs.readFileSync(uxCCssPath, 'utf8');
+const cornerCtaMatch = uxCCss.match(/\.deck-branch-card\s+\.btn-enter-dossier,\s*\.skill-arrow\s*\{[^}]*\}/);
+assert.ok(cornerCtaMatch, 'ux-c.css must define .deck-branch-card .btn-enter-dossier, .skill-arrow rule');
+assert.ok(
+  cornerCtaMatch[0].includes('44px'),
+  'ux-c.css corner CTA (.deck-branch-card .btn-enter-dossier) must enforce 44x44px touch target'
+);
+assert.ok(
+  !cornerCtaMatch[0].includes('32px'),
+  'ux-c.css corner CTA must not regress to 32px'
+);
+
 // Check rendered DOM cards touch elements
 const deckCards = deckEl.querySelectorAll('.deck-branch-card');
 for (const card of deckCards) {
   const ctaBtn = card.querySelector('.btn-enter-dossier');
   assert.ok(ctaBtn, 'Each deck card must contain a prominent .btn-enter-dossier CTA button');
-  const perks = card.querySelectorAll('.deck-perk-badge');
-  assert.ok(perks.length > 0, 'Each deck card must list unlocked perks as badges');
-  const workouts = card.querySelectorAll('.deck-workout-badge');
-  assert.ok(workouts.length > 0, 'Each deck card must list workout tasks as badges');
+  const countText = card.querySelector('.deck-perks-count-text');
+  assert.ok(countText, 'Each deck card must list lessons/perks count');
 }
 
 console.log('PASSED: All touch CTA buttons and badges satisfy >= 44x44px touch targets.\n');
