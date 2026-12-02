@@ -619,7 +619,7 @@ const htmlContent = `<!DOCTYPE html>
       <div class="home-date">Tuesday, October 27</div>
     </div>
 
-    <!-- EXPANDED TABBED WIDGET (Active on Home Screen) -->
+    <!-- EXPANDED TABBED WIDGET (Active on Home Screen: Tier 1 Starter Sync) -->
     <div class="singularity-widget">
       <!-- File Explorer Folder Tabs Header (Strictly Equal 25% Grid) -->
       <div class="widget-folder-tab-bar">
@@ -633,15 +633,15 @@ const htmlContent = `<!DOCTYPE html>
       <div class="widget-folder-body">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px;">
           <div style="display: flex; align-items: center;">
-            <span class="widget-streak-badge">🔥 12-Day Streak</span>
-            <span class="widget-badge-cefr">C2 ACADEMIC</span>
+            <span class="widget-streak-badge">🔥 0-Day Streak</span>
+            <span class="widget-badge-cefr">B1 STARTER</span>
           </div>
           <button class="widget-btn-next">Next ↻</button>
         </div>
 
         <div class="widget-word-line">
-          <span class="widget-word">Ephemeral</span>
-          <span class="widget-phonetic">/ɪˈfem.ər.əl/ • adj</span>
+          <span class="widget-word">Adapt</span>
+          <span class="widget-phonetic">/əˈdæpt/ • v</span>
         </div>
 
         <!-- Dual Audio + Active Recall Controls -->
@@ -651,19 +651,19 @@ const htmlContent = `<!DOCTYPE html>
           <button class="widget-util-btn secondary" title="Toggle active recall mask">👁 Hide</button>
         </div>
 
-        <div class="widget-meaning">Lasting for only a short period of time; fleeting or transient.</div>
+        <div class="widget-meaning">To change your behavior or ideas to fit a new situation.</div>
 
-        <div class="widget-example">“Fame in the digital era is intensely ephemeral, vanishing as swiftly as it emerges.”</div>
+        <div class="widget-example">“Students adapt quickly when practice stays short and clear.”</div>
 
         <div class="widget-tags-box">
-          Collocations: ephemeral nature, ephemeral pleasure &bull; Synonyms: transient, fleeting
+          CEFR: B1 &bull; Collocations: adapt to, adapt quickly
         </div>
       </div>
 
       <div class="widget-footer">
-        <span class="widget-kicker">C2 ACADEMIC • SRS</span>
+        <span class="widget-kicker">ENGLISH SINGULARITY • TIER 1</span>
         <div class="widget-actions">
-          <button class="widget-btn">Study</button>
+          <button class="widget-btn">Starter</button>
           <button class="widget-btn ielts">IELTS</button>
         </div>
       </div>
@@ -814,7 +814,7 @@ const htmlContent = `<!DOCTYPE html>
         <div class="widget-footer" style="margin-top: 4px; padding-top: 3px;">
           <span class="widget-kicker">SINGULARITY</span>
           <div class="widget-actions">
-            <button class="widget-btn" style="padding: 2px 6px;">Quiz</button>
+            <button class="widget-btn" style="padding: 2px 6px;">Blitz</button>
             <button class="widget-btn ielts" style="padding: 2px 6px;">IELTS</button>
           </div>
         </div>
@@ -912,7 +912,7 @@ const htmlContent = `<!DOCTYPE html>
         <div class="widget-footer" style="margin-top: 4px; padding-top: 3px;">
           <span class="widget-kicker">SINGULARITY</span>
           <div class="widget-actions">
-            <button class="widget-btn" style="padding: 2px 6px;">Studios</button>
+            <button class="widget-btn" style="padding: 2px 6px;">Skills</button>
             <button class="widget-btn ielts" style="padding: 2px 6px;">IELTS</button>
           </div>
         </div>
