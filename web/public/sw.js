@@ -4,7 +4,7 @@
  * Cache-First for App Shell | Stale-While-Revalidate for Assets & Fonts
  */
 
-const CACHE_VERSION = 'v1.1.0';
+const CACHE_VERSION = 'v1.2.0';
 const SHELL_CACHE = `stark-shell-${CACHE_VERSION}`;
 const ASSETS_CACHE = `stark-assets-${CACHE_VERSION}`;
 const MAX_ASSET_ENTRIES = 120;

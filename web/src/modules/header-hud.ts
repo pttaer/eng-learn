@@ -158,16 +158,16 @@ export class HeaderHUD {
 
       <nav class="hud-desktop-nav" aria-label="${t('nav.primary_nav_aria', undefined, 'Primary Navigation')}">
         <button type="button" class="hud-nav-tab ${tab === 'today' ? 'is-active' : ''}" data-route="tree">
-          ${icon('sparkles', 16)} <span>${t('nav.today', undefined, 'Today')}</span>
+          ${icon('sparkles', 16, { variant: tab === 'today' ? 'solid' : 'outline' })} <span>${t('nav.today', undefined, 'Today')}</span>
         </button>
         <button type="button" class="hud-nav-tab ${tab === 'skills' ? 'is-active' : ''}" data-route="skills">
-          ${icon('book', 16)} <span>${t('nav.skills', undefined, 'Skills')}</span>
+          ${icon('book', 16, { variant: tab === 'skills' ? 'solid' : 'outline' })} <span>${t('nav.skills', undefined, 'Skills')}</span>
         </button>
         <button type="button" class="hud-nav-tab ${tab === 'words' ? 'is-active' : ''}" data-route="words">
-          ${icon('layers', 16)} <span>${t('nav.words', undefined, 'Words')}</span>
+          ${icon('layers', 16, { variant: tab === 'words' ? 'solid' : 'outline' })} <span>${t('nav.words', undefined, 'Words')}</span>
         </button>
         <button type="button" class="hud-nav-tab ${tab === 'me' ? 'is-active' : ''}" data-route="me">
-          ${icon('user', 16)} <span>${t('nav.me', undefined, 'Me')}</span>
+          ${icon('user', 16, { variant: tab === 'me' ? 'solid' : 'outline' })} <span>${t('nav.me', undefined, 'Me')}</span>
         </button>
       </nav>
 
@@ -186,19 +186,19 @@ export class HeaderHUD {
 
       <nav class="hud-bottom-nav" aria-label="${t('nav.mobile_menu', undefined, 'Mobile Bottom Navigation')}">
         <button class="bnav-btn bnav-tree ${tab === 'today' ? 'is-active btn-route-active' : ''}" data-route="tree" aria-label="${t('nav.today', undefined, 'Today')}" title="${t('nav.today', undefined, 'Today')}">
-          <span class="bnav-icon">${icon('sparkles', 20)}</span>
+          <span class="bnav-icon">${icon('sparkles', 20, { variant: tab === 'today' ? 'solid' : 'outline' })}</span>
           <span class="bnav-label">${t('nav.today', undefined, 'Today')}</span>
         </button>
         <button class="bnav-btn bnav-skills ${tab === 'skills' ? 'is-active btn-route-active' : ''}" data-route="skills" aria-label="${t('nav.skills', undefined, 'Skills')}" title="${t('nav.skills', undefined, 'Skills')}">
-          <span class="bnav-icon">${icon('book', 20)}</span>
+          <span class="bnav-icon">${icon('book', 20, { variant: tab === 'skills' ? 'solid' : 'outline' })}</span>
           <span class="bnav-label">${t('nav.skills', undefined, 'Skills')}</span>
         </button>
         <button class="bnav-btn bnav-words ${tab === 'words' ? 'is-active btn-route-active' : ''}" data-route="words" aria-label="${t('nav.words', undefined, 'Words')}" title="${t('nav.words', undefined, 'Words')}">
-          <span class="bnav-icon">${icon('layers', 20)}</span>
+          <span class="bnav-icon">${icon('layers', 20, { variant: tab === 'words' ? 'solid' : 'outline' })}</span>
           <span class="bnav-label">${t('nav.words', undefined, 'Words')}</span>
         </button>
         <button class="bnav-btn bnav-me ${tab === 'me' ? 'is-active btn-route-active' : ''}" data-route="me" aria-label="${t('nav.me', undefined, 'Me')}" title="${t('nav.me', undefined, 'Me')}">
-          <span class="bnav-icon">${icon('user', 20)}</span>
+          <span class="bnav-icon">${icon('user', 20, { variant: tab === 'me' ? 'solid' : 'outline' })}</span>
           <span class="bnav-label">${t('nav.me', undefined, 'Me')}</span>
         </button>
       </nav>
@@ -445,7 +445,6 @@ export class HeaderHUD {
 
     this.element.querySelectorAll<HTMLElement>('.bnav-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        this.paintBnav(btn);
         const route = btn.dataset.route as RouteId;
         if (route) navigateTo(route);
       });

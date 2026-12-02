@@ -95,7 +95,7 @@ function buildRowsHtml(rows: HubRowSpec[]): string {
       : '';
     return `
       <button type="button" class="ios-grouped-row ${row.rowClass || ''}" data-row-id="${row.id}">
-        <span class="ios-row-icon is-tone-${row.tone || 'indigo'}" aria-hidden="true">${icon(row.iconName, 17, { variant: 'duotone' })}</span>
+        <span class="ios-row-icon is-tone-${row.tone || 'indigo'}" aria-hidden="true">${icon(row.iconName, 17, { variant: 'duotone', strokeWidth: 1.85 })}</span>
         <span class="ios-row-main">
           <span class="ios-row-title-line">
             <span class="ios-row-title">${row.title}</span>
