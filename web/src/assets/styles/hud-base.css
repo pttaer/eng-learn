@@ -176,6 +176,19 @@ svg.icon,
   stroke: var(--accent-gold);
 }
 
+svg.icon .icon-fill {
+  fill: none;
+  transition: fill 0.16s ease, fill-opacity 0.16s ease;
+}
+
+svg.icon.icon--duotone .icon-fill,
+.bnav-btn.is-active .bnav-icon svg .icon-fill,
+.hud-nav-tab.is-active svg.icon .icon-fill,
+.hud-btn.active svg.icon .icon-fill {
+  fill: currentColor;
+  fill-opacity: 0.16;
+}
+
 .hud-btn.active svg.icon,
 .filter-tab.active svg.icon,
 .mode-tab.active svg.icon {
@@ -1953,8 +1966,8 @@ body.zen-active,
   .bnav-btn:hover,
   .bnav-btn:active {
     color: var(--accent-gold);
-    background: rgba(212, 160, 23, 0.12);
-    border-color: rgba(212, 160, 23, 0.35);
+    background: var(--accent-gold-soft);
+    border-color: transparent;
   }
 
   .bnav-btn.is-active {
@@ -3525,10 +3538,68 @@ body:has(.floating-note-window.is-open) .toast-container {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: none;
   flex-shrink: 0;
   color: var(--accent-gold);
+  background: var(--accent-gold-soft);
+}
+
+.ios-row-icon.is-tone-indigo {
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold);
+}
+
+.ios-row-icon.is-tone-sky {
+  background: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+}
+
+.ios-row-icon.is-tone-emerald {
+  background: rgba(52, 211, 153, 0.14);
+  color: #34d399;
+}
+
+.ios-row-icon.is-tone-amber {
+  background: rgba(251, 191, 36, 0.14);
+  color: #fbbf24;
+}
+
+.ios-row-icon.is-tone-rose {
+  background: rgba(251, 113, 133, 0.14);
+  color: #fb7185;
+}
+
+.ios-row-icon.is-tone-neutral {
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--ink-secondary);
+}
+
+html[data-theme="light"] .ios-row-icon.is-tone-sky {
+  background: rgba(2, 132, 199, 0.12);
+  color: #0284c7;
+}
+
+html[data-theme="light"] .ios-row-icon.is-tone-emerald {
+  background: rgba(5, 150, 105, 0.12);
+  color: #059669;
+}
+
+html[data-theme="light"] .ios-row-icon.is-tone-amber {
+  background: rgba(217, 119, 6, 0.12);
+  color: #b45309;
+}
+
+html[data-theme="light"] .ios-row-icon.is-tone-rose {
+  background: rgba(225, 29, 72, 0.12);
+  color: #be123c;
+}
+
+html[data-theme="light"] .ios-row-icon.is-tone-neutral {
+  background: rgba(15, 23, 42, 0.07);
+  color: var(--ink-secondary);
 }
 
 .ios-row-main {
@@ -3571,6 +3642,7 @@ body:has(.floating-note-window.is-open) .toast-container {
   display: inline-flex;
   align-items: center;
   color: var(--ink-muted);
+  opacity: 0.55;
   flex-shrink: 0;
 }
 

@@ -20,11 +20,14 @@ import { FloatingNote } from './floating-note';
 import { MultiSkillQuizModal } from './multi-skill-quiz-modal';
 import { ProgressionModal } from './progression-modal';
 
+type HubIconTone = 'indigo' | 'sky' | 'emerald' | 'amber' | 'rose' | 'neutral';
+
 interface HubRowSpec {
   id: string;
   title: string;
   subtitle?: string;
   iconName: IconName;
+  tone?: HubIconTone;
   featureId?: GuideFeatureId;
   valueText?: string;
   route?: RouteId;
@@ -92,7 +95,7 @@ function buildRowsHtml(rows: HubRowSpec[]): string {
       : '';
     return `
       <button type="button" class="ios-grouped-row ${row.rowClass || ''}" data-row-id="${row.id}">
-        <span class="ios-row-icon" aria-hidden="true">${icon(row.iconName, 18)}</span>
+        <span class="ios-row-icon is-tone-${row.tone || 'indigo'}" aria-hidden="true">${icon(row.iconName, 17, { variant: 'duotone' })}</span>
         <span class="ios-row-main">
           <span class="ios-row-title-line">
             <span class="ios-row-title">${row.title}</span>
@@ -101,7 +104,7 @@ function buildRowsHtml(rows: HubRowSpec[]): string {
           ${row.subtitle ? `<span class="ios-row-subtitle">${row.subtitle}</span>` : ''}
         </span>
         ${valueHtml}
-        <span class="ios-row-chev" aria-hidden="true">${icon('chevronRight', 16)}</span>
+        <span class="ios-row-chev" aria-hidden="true">${icon('chevronRight', 15)}</span>
       </button>
     `;
   }).join('');
@@ -222,6 +225,7 @@ export class SkillsHubView extends BaseHubView {
         id: 'read',
         featureId: 'read',
         iconName: 'book',
+        tone: 'sky',
         route: 'read',
         title: t('hub.skill_read_title', undefined, 'Reading'),
         subtitle: t('hub.skill_read_desc', undefined, '4-pass articles, 60s skimming & extensive reader'),
@@ -230,6 +234,7 @@ export class SkillsHubView extends BaseHubView {
         id: 'write',
         featureId: 'write',
         iconName: 'edit',
+        tone: 'indigo',
         route: 'write',
         title: t('hub.skill_write_title', undefined, 'Writing'),
         subtitle: t('hub.skill_write_desc', undefined, 'Guided sentence rewriting & line-by-line diff'),
@@ -238,6 +243,7 @@ export class SkillsHubView extends BaseHubView {
         id: 'listen',
         featureId: 'listen',
         iconName: 'headphones',
+        tone: 'emerald',
         route: 'listen',
         title: t('hub.skill_listen_title', undefined, 'Listening'),
         subtitle: t('hub.skill_listen_desc', undefined, 'Active dictation loops with speed controls'),
@@ -246,6 +252,7 @@ export class SkillsHubView extends BaseHubView {
         id: 'speak',
         featureId: 'speak',
         iconName: 'mic',
+        tone: 'amber',
         route: 'speak',
         title: t('hub.skill_speak_title', undefined, 'Speaking'),
         subtitle: t('hub.skill_speak_desc', undefined, '4-3-2 timed speaking fluency rounds'),
@@ -254,6 +261,7 @@ export class SkillsHubView extends BaseHubView {
         id: 'mediate',
         featureId: 'mediate',
         iconName: 'scale',
+        tone: 'sky',
         route: 'mediate',
         title: t('hub.skill_mediate_title', undefined, 'Mediation'),
         subtitle: t('hub.skill_mediate_desc', undefined, 'Summarize messages, tables & polite tone'),
@@ -264,7 +272,8 @@ export class SkillsHubView extends BaseHubView {
       {
         id: 'drills',
         featureId: 'drills',
-        iconName: 'note',
+        iconName: 'fileText',
+        tone: 'indigo',
         route: 'drills',
         title: t('hub.lab_drills_title', undefined, 'Cambridge Drills'),
         subtitle: t('hub.lab_drills_desc', undefined, '36 short focused sets across all skills'),
@@ -272,7 +281,8 @@ export class SkillsHubView extends BaseHubView {
       {
         id: 'escape',
         featureId: 'escape',
-        iconName: 'compass',
+        iconName: 'languages',
+        tone: 'rose',
         route: 'escape',
         title: t('hub.lab_escape_title', undefined, 'Escape Path'),
         subtitle: t('hub.lab_escape_desc', undefined, 'Spot literal VN-English habits & natural rephrasing'),
@@ -280,7 +290,8 @@ export class SkillsHubView extends BaseHubView {
       {
         id: 'sounds',
         featureId: 'sounds',
-        iconName: 'volume',
+        iconName: 'audioLines',
+        tone: 'emerald',
         route: 'sounds',
         title: t('hub.lab_sounds_title', undefined, 'Sounds & Accents'),
         subtitle: t('hub.lab_sounds_desc', undefined, 'Interactive IPA chart & World Englishes'),
@@ -288,7 +299,8 @@ export class SkillsHubView extends BaseHubView {
       {
         id: 'email',
         featureId: 'email',
-        iconName: 'layers',
+        iconName: 'mail',
+        tone: 'amber',
         route: 'email',
         title: t('hub.lab_email_title', undefined, 'Email Builder'),
         subtitle: t('hub.lab_email_desc', undefined, 'Structured workplace emails & polite phrasing'),
@@ -337,6 +349,7 @@ export class WordsHubView extends BaseHubView {
         id: 'vocab',
         featureId: 'vocab',
         iconName: 'layers',
+        tone: 'indigo',
         route: 'vocab',
         title: t('hub.words_vocab_title', undefined, 'Academic Vocabulary'),
         subtitle: t('hub.words_vocab_desc', undefined, 'Root families, pronunciation & spaced flashcards'),
@@ -345,6 +358,7 @@ export class WordsHubView extends BaseHubView {
         id: 'colloc',
         featureId: 'colloc',
         iconName: 'grid',
+        tone: 'sky',
         route: 'colloc',
         title: t('hub.words_colloc_title', undefined, 'Collocations'),
         subtitle: t('hub.words_colloc_desc', undefined, '1,000 high-frequency natural word pairs'),
@@ -353,6 +367,7 @@ export class WordsHubView extends BaseHubView {
         id: 'grammar',
         featureId: 'grammar',
         iconName: 'landmark',
+        tone: 'emerald',
         route: 'grammar',
         title: t('hub.words_grammar_title', undefined, 'Grammar & 12 Tenses'),
         subtitle: t('hub.words_grammar_desc', undefined, 'Syntax drills, timelines & tense challenge'),
@@ -361,6 +376,7 @@ export class WordsHubView extends BaseHubView {
         id: 'blitz',
         featureId: 'blitz',
         iconName: 'zap',
+        tone: 'amber',
         route: 'blitz',
         title: t('hub.words_blitz_title', undefined, '60-Second Blitz'),
         subtitle: t('hub.words_blitz_desc', undefined, 'Rapid timed recall sprint'),
@@ -371,6 +387,7 @@ export class WordsHubView extends BaseHubView {
       {
         id: 'mistake-vault',
         iconName: 'target',
+        tone: 'rose',
         title: t('hub.words_vault_title', undefined, 'Mistake Vault'),
         subtitle: t('hub.words_vault_desc', undefined, 'Review items you missed recently'),
         action: () => MistakeVault.open(),
@@ -428,7 +445,8 @@ export class MeHubView extends BaseHubView {
       {
         id: 'analytics',
         featureId: 'analytics',
-        iconName: 'layers',
+        iconName: 'chart',
+        tone: 'indigo',
         route: 'analytics',
         title: t('hub.me_analytics_title', undefined, 'Skill Analytics & SERL'),
         subtitle: t('hub.me_analytics_desc', undefined, '6-skill balance radar & recovery drills'),
@@ -436,7 +454,8 @@ export class MeHubView extends BaseHubView {
       {
         id: 'habits',
         featureId: 'habits',
-        iconName: 'flame',
+        iconName: 'calendar',
+        tone: 'emerald',
         route: 'habits',
         title: t('hub.me_habits_title', undefined, '30-Day Habit Log'),
         subtitle: t('hub.me_habits_desc', undefined, 'Track daily consistency milestones'),
@@ -444,6 +463,7 @@ export class MeHubView extends BaseHubView {
       {
         id: 'radar-check',
         iconName: 'compass',
+        tone: 'sky',
         title: t('hub.me_radar_title', undefined, 'Quick Skill Check'),
         subtitle: t('hub.me_radar_desc', undefined, 'Short multi-skill diagnostic snapshot'),
         action: () => MultiSkillQuizModal.open('radar'),
@@ -455,13 +475,15 @@ export class MeHubView extends BaseHubView {
         id: 'cockpit',
         featureId: 'cockpit',
         iconName: 'graduationCap',
+        tone: 'amber',
         route: 'cockpit',
         title: t('hub.me_cockpit_title', undefined, 'CD-IELTS Exam Station'),
         subtitle: t('hub.me_cockpit_desc', undefined, 'Timed computer-delivered practice tests'),
       },
       {
         id: 'ielts-suite',
-        iconName: 'arrowRight',
+        iconName: 'rocket',
+        tone: 'indigo',
         title: t('hub.me_ielts_suite_title', undefined, 'Open Standalone IELTS App'),
         subtitle: t('hub.me_ielts_suite_desc', undefined, 'Dedicated IELTS Academic Reading, Writing & Mock suite'),
         action: () => {
@@ -471,6 +493,7 @@ export class MeHubView extends BaseHubView {
       {
         id: 'commute-audio',
         iconName: 'headphones',
+        tone: 'sky',
         title: t('hub.me_commute_title', undefined, 'Hands-Free Commute Audio'),
         subtitle: t('hub.me_commute_desc', undefined, 'Continuous listening loop for commuting'),
         action: () => CommuteAudioPlayer.open(),
@@ -478,6 +501,7 @@ export class MeHubView extends BaseHubView {
       {
         id: 'quick-notes',
         iconName: 'note',
+        tone: 'amber',
         title: t('hub.me_notes_title', undefined, 'Study Notes'),
         subtitle: t('hub.me_notes_desc', undefined, 'Open floating quick study pad'),
         action: () => FloatingNote.open(),
@@ -487,7 +511,8 @@ export class MeHubView extends BaseHubView {
     const prefRows: HubRowSpec[] = [
       {
         id: 'settings',
-        iconName: 'settings',
+        iconName: 'sliders',
+        tone: 'neutral',
         route: 'settings',
         rowClass: 'ios-hub-row-settings',
         title: t('settings.title', undefined, 'Settings & Backup'),
@@ -496,6 +521,7 @@ export class MeHubView extends BaseHubView {
       {
         id: 'lang-toggle',
         iconName: 'globe',
+        tone: 'sky',
         title: t('settings.language_label', undefined, 'Interface Language'),
         valueText: I18n.getLocale() === 'en' ? 'English' : 'Tiếng Việt',
         action: () => {
@@ -506,6 +532,7 @@ export class MeHubView extends BaseHubView {
       {
         id: 'theme-toggle',
         iconName: isDark ? 'sun' : 'moon',
+        tone: 'amber',
         title: t('nav.theme_toggle', undefined, 'Appearance'),
         valueText: isDark ? t('settings.dark', undefined, 'Dark') : t('settings.light', undefined, 'Light'),
         action: () => {
@@ -518,6 +545,7 @@ export class MeHubView extends BaseHubView {
       {
         id: 'budget-toggle',
         iconName: 'clock',
+        tone: 'emerald',
         title: t('drawer.time_budget_label', undefined, 'Daily Study Budget'),
         valueText: `${timeBudget}m`,
         action: () => {
@@ -528,6 +556,7 @@ export class MeHubView extends BaseHubView {
       {
         id: 'zen-toggle',
         iconName: 'eye',
+        tone: 'indigo',
         title: t('nav.zen_immersion_mode', undefined, 'Zen Focus Mode'),
         valueText: ZenMode.isZen() ? t('nav.active', undefined, 'On') : t('nav.off', undefined, 'Off'),
         action: () => {

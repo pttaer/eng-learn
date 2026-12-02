@@ -537,7 +537,7 @@ export class SettingsDossier {
             <!-- NOTIFICATION DIAGNOSTICS & LOG (F.4) -->
             <details class="notif-diagnostics-section" ${this.diagnosticsOpen ? 'open' : ''} style="margin-top: 6px; padding: 12px; background: var(--bg-surface-sunk); border-radius: 8px; border: none;">
               <summary style="font-size: var(--font-body-compact, 13px); font-weight: 700; color: var(--accent-gold); cursor: pointer; display: flex; align-items: center; justify-content: space-between; user-select: none;">
-                <span>🛠️ ${t('settings.notif_debug_title', undefined, 'Notification Diagnostics & Schedule Log')}</span>
+                <span style="display: inline-flex; align-items: center; gap: 6px;">${icon('wrench', 14)}<span>${t('settings.notif_debug_title', undefined, 'Notification Diagnostics & Schedule Log')}</span></span>
                 <span class="hud-badge" style="font-size: 11px; padding: 2px 8px; border-radius: var(--radius-pill, 9999px); background: ${notifPerm === 'granted' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)'}; color: ${notifPerm === 'granted' ? 'var(--good, #10b981)' : 'var(--critical, #ef4444)'}; font-family: var(--font-mono); font-weight: 600;">
                   ${notifPerm.toUpperCase()}
                 </span>
