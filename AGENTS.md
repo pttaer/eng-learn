@@ -1,6 +1,7 @@
 # English Singularity & Academic IELTS - Workspace Guidelines
 
 > **Authority:** Native Antigravity agent configuration and operational invariants.  
+> **Strategic Product Priority:** [`.agents/rules/mobile-first-priority.md`](file:///e:/Eng/.agents/rules/mobile-first-priority.md) — **Mobile-First is our primary focus (phone & Android companion come before desktop).**  
 > **Canonical Design Spec:** [`docs/TYPOGRAPHY_SPACING_RULES.md`](file:///e:/Eng/docs/TYPOGRAPHY_SPACING_RULES.md)  
 > **Agent Layout Rule:** [`.agents/rules/canonical-spacing.md`](file:///e:/Eng/.agents/rules/canonical-spacing.md)  
 > **Agent Localization Rule:** [`.agents/rules/universal-localization.md`](file:///e:/Eng/.agents/rules/universal-localization.md)

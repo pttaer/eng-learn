@@ -65,3 +65,8 @@ Added 10:51 alongside ADR-001 above. Both writers share this checkout; neither f
 - **Context**: In `dossiers.css:505`, `.skill-node-card .skill-node-close-btn` hardcoded `width: 32px !important; height: 32px !important;` without a touch floor on touch viewports, violating the 44×44px WCAG 2.2 AAA tap target standard.
 - **Rule**: AGENTS.md § 1.4 & canonical-spacing.md § 11, § 12 (Touch Target Below 44px on Touch Devices: `min-height: var(--touch-target-min)`; smaller only under `(hover: hover) and (pointer: fine)`).
 - **Decision**: Set base mobile touch target to `var(--touch-target-min, 44px)` and restricted 32px compact dimensions strictly to `@media (hover: hover) and (pointer: fine)`.
+
+## ADR-011: Mobile-First Product & Engineering Focus Directive
+- **Context**: As Singularity evolves (4-tab iOS Hub consolidation, GMTK progressive discovery, offline Android WebView + Home Screen Widget), desktop-centric layouts or feature overload directly hurt core phone usability.
+- **Rule**: [`.agents/rules/mobile-first-priority.md`](file:///e:/Eng/.agents/rules/mobile-first-priority.md), [`AGENTS.md`](file:///e:/Eng/AGENTS.md), and [`CLAUDE.md`](file:///e:/Eng/CLAUDE.md).
+- **Decision**: Formally establish **Mobile-First** as the top product and engineering priority across the workspace: every feature, IA change, CSS baseline (`≤768px`), Android Widget/WebView integration, and visual verification gate (`npm run test:mobile`, phone screenshots) prioritizes smartphone ergonomics (`360×800` / `375×812` / `375×667`) first, with desktop (`>768px`) treated strictly as a responsive adaptation.

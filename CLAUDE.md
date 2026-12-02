@@ -1,5 +1,8 @@
 # Project rules
 
+## Strategic Priority: Mobile-First Focus
+- **Primary Platform Rule:** Strictly follow [`.agents/rules/mobile-first-priority.md`](file:///e:/Eng/.agents/rules/mobile-first-priority.md). This project is **Mobile-First**: design, IA, progressive disclosure, interactive ergonomics, native Android widget/WebView parity, and visual QA prioritize phone viewports (`360×800`, `375×812`, `375×667` floor) first; desktop (`>768px`) is only a clean responsive scale-up.
+
 ## UI spacing & layout consistency
 - Canonical Specification: Strictly follow [`docs/TYPOGRAPHY_SPACING_RULES.md`](file:///e:/Eng/docs/TYPOGRAPHY_SPACING_RULES.md) and [`.agents/rules/canonical-spacing.md`](file:///e:/Eng/.agents/rules/canonical-spacing.md).
 - Reference Exemplar (Gold Standard): The IELTS Academic Writing Hub view (`Mobile/1.0.0/37-mobile-ielts-writing.png`) defines the canonical padding & spacing rule for all views across the app: 12px mobile / 24px desktop (`>768px`) screen/workspace inset with flush-left alignment, 16px all-around card padding with 12px (`--radius-lg`) or 16px (`--radius-squircle-md`) border radius, 8px internal card gap, 8px-12px button gaps with 10px radius (`--radius-btn`), and 12px-20px section/block rhythms.
