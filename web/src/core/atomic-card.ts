@@ -2,6 +2,7 @@ import { icon } from '../utils/icons';
 import { AudioSynthesizer } from './audio-synthesizer';
 import { HapticEngine } from './haptic-engine';
 import { AcousticHaptics } from './acoustic-haptics';
+import { hasSeenTip, markTipSeen } from './progressive-guide';
 import { t } from './i18n';
 
 export interface AtomicCardConfig {
@@ -306,6 +307,24 @@ export class AtomicCard {
 
     const backDock = document.createElement('div');
     backDock.className = 'card-bottom-dock card-rating-dock';
+    const showFirstFlipHint = (() => {
+      try {
+        if (typeof localStorage !== 'undefined' && localStorage.getItem('eng_onboarding_completed') === 'true') {
+          return false;
+        }
+      } catch {}
+      return !hasSeenTip('srs-flip');
+    })();
+    const jitHintEl = showFirstFlipHint ? document.createElement('div') : null;
+    if (jitHintEl) {
+      jitHintEl.className = 'card-jit-rating-hint';
+      jitHintEl.textContent = t(
+        'guide.jit_srs_rating',
+        undefined,
+        'Tip: Tap Again if you hesitated (>3s); tap Good to space the next review further out.'
+      );
+    }
+
     backDock.innerHTML = `
       <button type="button" class="dock-btn dock-btn-again btn-rate-again" aria-label="${t('card.again_aria', undefined, 'Rate repetition Again: failed recall, reset interval')}"><span style="color: var(--critical); font-weight: 800;">✗</span> ${t('card.again', undefined, 'Again')} <span class="kbd-badge">1</span></button>
       <button type="button" class="dock-btn dock-btn-flip btn-flip-back" aria-label="${t('card.flip_return_aria', undefined, 'Flip card back to prompt face')}"><span style="color: var(--accent-gold); font-weight: 800;">⟳</span> ${t('card.flip_return', undefined, 'Flip Return')} <span class="kbd-badge">SPACE</span></button>
@@ -314,6 +333,8 @@ export class AtomicCard {
 
     backDock.querySelector('.btn-rate-again')?.addEventListener('click', (e) => {
       e.stopPropagation();
+      markTipSeen('srs-flip');
+      jitHintEl?.remove();
       doRate('again');
     });
 
@@ -324,6 +345,8 @@ export class AtomicCard {
 
     backDock.querySelector('.btn-rate-good')?.addEventListener('click', (e) => {
       e.stopPropagation();
+      markTipSeen('srs-flip');
+      jitHintEl?.remove();
       doRate('good');
     });
 
@@ -335,6 +358,7 @@ export class AtomicCard {
 
     faceBack.appendChild(backHeader);
     faceBack.appendChild(backBody);
+    if (jitHintEl) faceBack.appendChild(jitHintEl);
     faceBack.appendChild(backDock);
 
     flipper.appendChild(faceFront);

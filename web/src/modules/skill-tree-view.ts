@@ -20,6 +20,8 @@ import { NebulaCanvas } from '../core/perspective-canvas';
 import { ConstellationEngine } from './constellation-engine';
 import type { Cefr } from '../core/cefr';
 import { t } from '../core/i18n';
+import { getDiscoveryTier, renderWelcomeStarterBanner } from '../core/progressive-guide';
+import { PlacementQuiz } from './placement-quiz';
 
 /** Hides a node label when it would overlap a label or node circle already kept (by level priority). */
 function hideCollidingLabels(svg: SVGElement): void {
@@ -140,9 +142,11 @@ function hideCollidingLabels(svg: SVGElement): void {
 export class SkillTreeView {
   private container: HTMLElement;
   private nebulaCanvas: NebulaCanvas | null = null;
-  private viewMode: 'map' | 'deck' = 'map';
+  private viewMode: 'map' | 'deck' | '3d' = 'map';
+  private showAllStarterDeck: boolean = false;
   private panZoomTeardown: (() => void) | null = null;
   public onNavigate?: (route: RouteId) => void;
+  public on3DModeChange?: (active: boolean) => void;
 
   constructor() {
     this.container = document.createElement('div');
@@ -155,22 +159,58 @@ export class SkillTreeView {
     });
   }
 
-  public getViewMode(): 'map' | 'deck' {
+  public getViewMode(): 'map' | 'deck' | '3d' {
     return this.viewMode;
   }
 
-  public setViewMode(mode: 'map' | 'deck'): void {
-    if (this.viewMode === mode) return;
+  public setViewMode(mode: 'map' | 'deck' | '3d'): void {
+    const changed = this.viewMode !== mode;
     this.viewMode = mode;
-    this.render();
+    this.on3DModeChange?.(mode === '3d');
+    if (changed && this.container.isConnected) {
+      this.render();
+    }
   }
 
   public render(): HTMLElement {
     const progress = SkillTreeEngine.calculateSummitProgress();
+    if (this.viewMode === '3d') {
+      if (this.nebulaCanvas) {
+        this.nebulaCanvas.destroy();
+        this.nebulaCanvas = null;
+      }
+      if (this.panZoomTeardown) {
+        this.panZoomTeardown();
+        this.panZoomTeardown = null;
+      }
+      this.container.innerHTML = `
+        <div class="skill-tree-shell view-mode-3d" style="width: 100%; max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; pointer-events: none;">
+          <div style="pointer-events: auto;">${this.renderViewSwitcher()}</div>
+        </div>
+      `;
+      const starterMount = this.container.querySelector('.starter-banner-mount');
+    const starterBanner = renderWelcomeStarterBanner(
+      () => {
+        window.dispatchEvent(new CustomEvent('learner-level-change'));
+      },
+      () => PlacementQuiz.open(),
+      () => this.onNavigate?.('vocab')
+    );
+    if (starterMount && starterBanner) {
+      starterMount.appendChild(starterBanner);
+    }
+
+    this.bindEvents();
+      this.on3DModeChange?.(true);
+      return this.container;
+    }
+
+    this.on3DModeChange?.(false);
 
     this.container.innerHTML = `
       <div class="skill-tree-shell ${this.viewMode === 'deck' ? 'view-mode-deck' : 'view-mode-map'}" style="width: 100%; max-width: 1200px; height: 100%; margin: 0 auto; display: flex; flex-direction: column; justify-content: ${this.viewMode === 'deck' ? 'flex-start' : 'space-between'}; box-sizing: border-box;">
-        <!-- 1. Unified Command Header & Today's 15-Minute Workout -->
+        <div class="starter-banner-mount"></div>
+        <!-- 1. Unified Command Header & Today's Short Workout -->
         ${this.renderWorkoutBanner()}
 
         <!-- View Switcher Toggle: [ 🌌 Star Map ] | [ 📱 Skill Deck ] -->
@@ -195,6 +235,18 @@ export class SkillTreeView {
         `}
       </div>
     `;
+
+    const starterMount = this.container.querySelector('.starter-banner-mount');
+    const starterBanner = renderWelcomeStarterBanner(
+      () => {
+        window.dispatchEvent(new CustomEvent('learner-level-change'));
+      },
+      () => PlacementQuiz.open(),
+      () => this.onNavigate?.('vocab')
+    );
+    if (starterMount && starterBanner) {
+      starterMount.appendChild(starterBanner);
+    }
 
     this.bindEvents();
 
@@ -576,12 +628,17 @@ export class SkillTreeView {
         <button class="view-switch-btn btn-view-star-map ${this.viewMode === 'map' ? 'active' : ''}" data-view="map" role="tab" aria-selected="${this.viewMode === 'map'}" aria-label="Switch to Star Map View">
           <span class="btn-icon">${icon('compass', 16)}</span> <span class="btn-text">${t('tree.star_map', undefined, 'Star Map')}</span>
         </button>
+        <button class="view-switch-btn btn-view-3d-core ${this.viewMode === '3d' ? 'active' : ''}" data-view="3d" role="tab" aria-selected="${this.viewMode === '3d'}" aria-label="Switch to 3D Core View">
+          <span class="btn-icon">${icon('sparkles', 16)}</span> <span class="btn-text">${t('tree.mode_3d', undefined, '3D Core')}</span>
+        </button>
       </div>
     `;
   }
 
   private renderMobileSkillDeck(): string {
-    const branches = ConstellationEngine.getMobileDeckBranches();
+    const allBranches = ConstellationEngine.getMobileDeckBranches();
+    const isStarter = getDiscoveryTier() === 1 && !this.showAllStarterDeck && allBranches.length > 3;
+    const branches = isStarter ? allBranches.slice(0, 3) : allBranches;
 
     return `
       <div class="mobile-skill-deck" role="region" aria-label="Skill Grid Roadmap">
@@ -637,6 +694,13 @@ export class SkillTreeView {
             </div>
           `).join('')}
         </div>
+        ${isStarter ? `
+          <div class="deck-starter-expand">
+            <button type="button" class="btn-expand-all-branches">
+              ${t('guide.expand_branches', { count: allBranches.length }, `Showing starter path · Show all ${allBranches.length} areas`)}
+            </button>
+          </div>
+        ` : ''}
       </div>
     `;
   }
@@ -655,7 +719,7 @@ export class SkillTreeView {
     this.container.querySelectorAll('.view-switch-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
-        const targetView = (btn as HTMLElement).dataset.view as 'map' | 'deck';
+        const targetView = (btn as HTMLElement).dataset.view as 'map' | 'deck' | '3d';
         if (targetView && targetView !== this.viewMode) {
           AudioSynthesizer.play('click');
           this.setViewMode(targetView);
@@ -673,6 +737,12 @@ export class SkillTreeView {
           this.onNavigate(route);
         }
       });
+    });
+
+    this.container.querySelector('.btn-expand-all-branches')?.addEventListener('click', () => {
+      AudioSynthesizer.play('click');
+      this.showAllStarterDeck = true;
+      this.render();
     });
 
     // Enter Dossier 48px CTA buttons in mobile skill deck

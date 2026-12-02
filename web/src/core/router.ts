@@ -1,4 +1,61 @@
-export type RouteId = 'tree' | 'read' | 'write' | 'listen' | 'speak' | 'vocab' | 'colloc' | 'grammar' | 'tenses' | 'habits' | 'singularity' | 'blitz' | 'mediate' | 'analytics' | 'cockpit' | 'drills' | 'settings';
+export type RouteId =
+  | 'tree'
+  | 'skills'
+  | 'words'
+  | 'me'
+  | 'read'
+  | 'write'
+  | 'listen'
+  | 'speak'
+  | 'vocab'
+  | 'colloc'
+  | 'grammar'
+  | 'tenses'
+  | 'habits'
+  | 'singularity'
+  | 'blitz'
+  | 'mediate'
+  | 'analytics'
+  | 'cockpit'
+  | 'drills'
+  | 'escape'
+  | 'sounds'
+  | 'email'
+  | 'settings';
+
+export type HubTabId = 'tree' | 'skills' | 'words' | 'me';
+export type ParentHubId = Exclude<HubTabId, 'tree'>;
+
+const PARENT_HUB_MAP: Record<RouteId, ParentHubId | null> = {
+  tree: null,
+  singularity: null,
+  skills: null,
+  words: null,
+  me: null,
+  read: 'skills',
+  write: 'skills',
+  listen: 'skills',
+  speak: 'skills',
+  mediate: 'skills',
+  drills: 'skills',
+  escape: 'skills',
+  sounds: 'skills',
+  email: 'skills',
+  vocab: 'words',
+  colloc: 'words',
+  grammar: 'words',
+  tenses: 'words',
+  blitz: 'words',
+  analytics: 'me',
+  habits: 'me',
+  cockpit: 'me',
+  settings: 'me',
+};
+
+/** Resolve which primary iOS Hub owns a detail route (null for root tabs). */
+export function getParentHub(route: RouteId): ParentHubId | null {
+  return PARENT_HUB_MAP[route] ?? null;
+}
 
 export type RouteChangeHandler = (route: RouteId) => void;
 export type RouteNavigationGuard = (toRoute: RouteId, fromRoute: RouteId) => boolean | Promise<boolean>;
@@ -25,7 +82,14 @@ export class Router {
 
   private matchHash(raw: string): RouteId {
     const rawHash = raw.replace(/^#\/?/, '').toLowerCase();
-    const validRoutes: RouteId[] = ['tree', 'read', 'write', 'listen', 'speak', 'vocab', 'colloc', 'grammar', 'tenses', 'habits', 'singularity', 'blitz', 'mediate', 'analytics', 'cockpit', 'drills', 'settings'];
+    const validRoutes: RouteId[] = [
+      'tree', 'skills', 'words', 'me',
+      'read', 'write', 'listen', 'speak',
+      'vocab', 'colloc', 'grammar', 'tenses',
+      'habits', 'singularity', 'blitz', 'mediate',
+      'analytics', 'cockpit', 'drills', 'escape',
+      'sounds', 'email', 'settings',
+    ];
 
     const aliases: Record<string, RouteId> = {
       'reading': 'read',
@@ -34,6 +98,9 @@ export class Router {
       'speaking': 'speak',
       'collocations': 'colloc',
       'collocation': 'colloc',
+      'accents': 'sounds',
+      'profile': 'me',
+      'progress': 'me',
       'mistakes': 'tree'
     };
     return validRoutes.find(r => r === rawHash) || aliases[rawHash] || 'tree';

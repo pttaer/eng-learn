@@ -13,51 +13,51 @@ export interface TourStep {
 
 export const TOUR_STEPS: TourStep[] = [
   {
-    target: '.hud-telemetry-cluster',
+    target: '.hud-desktop-nav, .hud-bottom-nav, .hud-telemetry-cluster',
     fallbackTarget: '.hud-brand-title',
-    title: 'Neural Engram Telemetry',
-    desc: 'Track your daily study streak, overall C2 Summit completion percentage, and active SM-2 retention rate across all 1,000 collocations and grammar rules.',
-    badge: 'DIRECTIVE HUD',
+    title: 'Simple 4-Tab Navigation',
+    desc: 'Switch directly between Today, Skills, Words, and your Profile & Progress without digging through menus.',
+    badge: 'NAVIGATION',
     route: 'tree'
   },
   {
     target: '.workout-banner',
     fallbackTarget: '#workout-banner',
-    title: "Today's 15-Minute Workout",
-    desc: 'Your mandatory daily tripartite cognitive workout: 10 Spaced Collocations, 1 Benjamin Franklin MEAL Copywork, and 1 Nation 4-3-2 Speaking take.',
-    badge: 'DAILY ROUTINE',
+    title: "Today's Short Workout",
+    desc: 'Three focused daily tasks tailored to your level—vocab review, copywork, and a quick speaking round.',
+    badge: 'DAILY PLAN',
     route: 'tree'
   },
   {
     target: '.constellation-container',
-    fallbackTarget: '#constellation-svg',
-    title: 'Prerequisite Constellation Matrix',
-    desc: 'Navigate 25 engram nodes spanning 5 levels of linguistic sophistication. Master foundational tier 1 perks to illuminate pathways toward the C2 Summit.',
-    badge: 'SKILL TREE',
+    fallbackTarget: '.mobile-skill-deck, #constellation-svg',
+    title: 'Learning Roadmap',
+    desc: 'Switch between the simple Skill Grid and full interactive Star Map as you build mastery step by step.',
+    badge: 'ROADMAP',
     route: 'tree'
   },
   {
     target: '.constellation-node[data-node-id="voc-1"]',
-    fallbackTarget: '.constellation-node',
-    title: 'Perk Skills & Gated Criteria',
-    desc: 'Click any star node to inspect syllabus objectives, required prerequisite skills, and retention metrics before launching targeted drills.',
-    badge: 'ENGRAM PERK',
+    fallbackTarget: '.deck-branch-card, .constellation-node',
+    title: 'Skill Nodes & Practice',
+    desc: 'Tap any skill group or node to see what it trains and jump straight into a short session.',
+    badge: 'TOPICS',
     route: 'tree'
   },
   {
     target: '.branches-summary-grid',
-    fallbackTarget: '.constellation-footer-grid',
-    title: 'The 5 Mastery Disciplines',
-    desc: 'Syntactic Architecture, Lexical Precision, Rhetoric & Copywork, Prosody Fluency, and Epistemic Deconstruction. Click any pillar to jump directly into its dedicated studio.',
+    fallbackTarget: '.deck-carousel-track, .constellation-footer-grid',
+    title: 'Core Areas Unlocked Gradually',
+    desc: 'Start with Vocabulary and Core Skills first; Grammar, Mediation, Analytics, and Exam tools appear as you practice.',
     badge: 'DISCIPLINES',
     route: 'tree'
   },
   {
     target: '.hud-actions',
-    fallbackTarget: '.header-actions',
-    title: 'Sensory Settings & Backup Sync',
-    desc: 'Toggle Pythagorean Just-Intonation procedural soundscapes, export your JSON progress backup, or restore across multiple desktop and mobile devices.',
-    badge: 'SYSTEM SETTINGS',
+    fallbackTarget: '.btn-settings, .bnav-me',
+    title: 'Theme, Audio & Backups',
+    desc: 'Customize light/dark mode, interface language, focus sound, and export or restore your local backup anytime.',
+    badge: 'PREFERENCES',
     route: 'tree'
   }
 ];
@@ -187,9 +187,13 @@ export class SpotlightTour {
     this.initDOM();
     if (!this.overlay) return;
 
-    // Navigate to constellation tree route if needed
-    if (window.location.hash !== '#tree' && window.location.hash !== '') {
+    // Navigate to constellation tree route if needed (allow async hashchange settle to re-measure targets)
+    const navigated = window.location.hash !== '#tree' && window.location.hash !== '';
+    if (navigated) {
       window.location.hash = '#tree';
+      window.setTimeout(() => {
+        if (this.active) this.renderCurrentStep();
+      }, 90);
     }
 
     this.currentStepIndex = 0;

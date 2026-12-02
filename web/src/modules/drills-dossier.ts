@@ -50,6 +50,7 @@ export class DrillsDossier {
   private readonly root = document.createElement('div');
   private readonly sets = (drillData as unknown as DrillSetFile).sets;
   private tab: Tab = 'drills';
+  private standaloneMode: boolean = false;
   private skill: DrillSkill | 'all' = 'all';
   private active: DrillSet | null = null;
   private responses: Record<string, DrillResponse> = {};
@@ -79,19 +80,60 @@ export class DrillsDossier {
     return this.root;
   }
 
+  public openLab(tab: Tab, standalone: boolean = true): void {
+    this.tab = tab;
+    this.standaloneMode = standalone;
+    if (tab !== 'drills') {
+      this.active = null;
+      this.stopPlayback();
+    }
+    if (this.root.isConnected) {
+      this.draw();
+    }
+  }
+
   public teardown(): void {
     this.stopPlayback();
   }
 
   private draw(): void {
+    const isSoundsPair = this.standaloneMode && (this.tab === 'sounds' || this.tab === 'accents');
+    const visibleTabs = isSoundsPair
+      ? [
+          ...TABS.filter(tabItem => tabItem.id === 'sounds'),
+          ...TABS.filter(tabItem => tabItem.id === 'accents'),
+        ]
+      : this.standaloneMode
+        ? []
+        : TABS;
+
+    const headerTitle = (() => {
+      if (!this.standaloneMode) return t('drills.head_title', undefined, 'Practice sets');
+      switch (this.tab) {
+        case 'escape': return t('drills.tab_escape', undefined, 'Escape Path');
+        case 'sounds':
+        case 'accents': return t('hub.lab_sounds_title', undefined, 'Sounds & Accents');
+        case 'email': return t('drills.tab_email', undefined, 'Email Builder');
+        default: return t('drills.head_title', undefined, 'Practice sets');
+      }
+    })();
+
+    const tabsHtml = visibleTabs.length > 0
+      ? isSoundsPair
+        ? `<div class="ios-segmented-control drills-sounds-switch" role="tablist">${visibleTabs.map(tTab => `
+            <button type="button" role="tab" class="ios-seg-btn ${tTab.id === this.tab ? 'is-active' : ''}" data-action="tab" data-value="${tTab.id}" aria-selected="${tTab.id === this.tab}">${t(('drills.tab_' + tTab.id) as any, undefined, tTab.label)}</button>`).join('')}
+          </div>`
+        : `<div class="drills-tabs" role="tablist">${visibleTabs.map(tTab => `
+            <button type="button" role="tab" class="drill-tab" data-action="tab" data-value="${tTab.id}" aria-selected="${tTab.id === this.tab}">${t(('drills.tab_' + tTab.id) as any, undefined, tTab.label)}</button>`).join('')}
+          </div>`
+      : '';
+
     this.root.innerHTML = `
       <header class="drills-head">
         <span class="drill-kicker">${t('drills.head_kicker', undefined, 'DRILLS')}</span>
-        <h2 class="drills-title">${t('drills.head_title', undefined, 'Practice sets')}</h2>
+        <h2 class="drills-title">${headerTitle}</h2>
       </header>
-      <div class="drills-tabs" role="tablist">${TABS.map(tTab => `
-        <button type="button" role="tab" class="drill-tab" data-action="tab" data-value="${tTab.id}" aria-selected="${tTab.id === this.tab}">${t(('drills.tab_' + tTab.id) as any, undefined, tTab.label)}</button>`).join('')}
-      </div>
+      ${tabsHtml}
       <section class="drills-panel" role="tabpanel"></section>`;
     const panel = this.root.querySelector('.drills-panel') as HTMLElement;
     if (this.tab === 'drills') this.renderDrills(panel);

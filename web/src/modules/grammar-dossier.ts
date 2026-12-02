@@ -11,6 +11,7 @@ import { SkillTreeEngine } from '../core/skill-tree-engine';
 import { feedback } from '../core/feedback';
 import { t } from '../core/i18n';
 import { illustration } from '../utils/illustrations';
+import { TensesDossier } from './tenses-dossier';
 
 export type GrammarMode = string;
 
@@ -54,12 +55,17 @@ export class GrammarDossier {
   private currentIndex: number = 0;
   private reviewCountInRun: number = 0;
   private currentCardHandle: any = null;
+  private activeSection: 'syntax' | 'tenses' = 'syntax';
+  private tensesDossier: TensesDossier;
   public onBatchComplete?: () => void;
 
   constructor() {
     this.container = document.createElement('div');
     this.container.className = 'dossier-workspace dossier-grammar interactive';
     this.allDeck = grammarData as GrammarItem[];
+    this.tensesDossier = new TensesDossier();
+    this.tensesDossier.onNavigateBackToGrammar = () => this.setSection('syntax');
+    this.tensesDossier.onBatchComplete = () => this.onBatchComplete?.();
     this.activeLevel = defaultLevel(this.allDeck, StorageManager.getSkillLevel('grammar'));
     this.filterDeck();
     window.addEventListener('learner-level-change', () => {
@@ -70,6 +76,22 @@ export class GrammarDossier {
     window.addEventListener('eng:locale-changed', () => {
       if (this.container.isConnected) this.render();
     });
+  }
+
+  public setSection(section: 'syntax' | 'tenses'): void {
+    if (this.activeSection === section) return;
+    this.activeSection = section;
+    if (this.container.isConnected) {
+      this.render();
+    }
+  }
+
+  public getSection(): 'syntax' | 'tenses' {
+    return this.activeSection;
+  }
+
+  public teardown(): void {
+    this.tensesDossier.teardown();
   }
 
   private modesAtLevel(): GrammarMode[] {
@@ -85,11 +107,41 @@ export class GrammarDossier {
     this.currentIndex = 0;
   }
 
+  private sectionSwitcherHtml(): string {
+    return `
+      <div class="grammar-section-bar">
+        <div class="ios-segmented-control grammar-mode-switch" role="tablist" aria-label="${t('grammar.section_switch_aria', undefined, 'Grammar Section')}">
+          <button type="button" class="ios-seg-btn ${this.activeSection === 'syntax' ? 'is-active' : ''}" data-section="syntax" role="tab" aria-selected="${this.activeSection === 'syntax'}">
+            ${t('grammar.section_syntax', undefined, 'Syntax Rules')}
+          </button>
+          <button type="button" class="ios-seg-btn ${this.activeSection === 'tenses' ? 'is-active' : ''}" data-section="tenses" role="tab" aria-selected="${this.activeSection === 'tenses'}">
+            ${t('grammar.section_tenses', undefined, '12 Tenses')}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
   public render(): HTMLElement {
+    if (this.activeSection === 'tenses') {
+      this.container.innerHTML = `
+        ${this.sectionSwitcherHtml()}
+        <div class="grammar-tenses-host"></div>
+      `;
+      const host = this.container.querySelector('.grammar-tenses-host');
+      if (host) {
+        host.appendChild(this.tensesDossier.render());
+      }
+      this.bindSectionSwitch();
+      return this.container;
+    }
+
     const modeTitles = MODE_TITLES;
     const modes = this.modesAtLevel();
 
     this.container.innerHTML = `
+      ${this.sectionSwitcherHtml()}
+
       <!-- Grammar Codex Hero Banner -->
       <div class="app-hero-banner grammar-hero-banner" style="margin-bottom: var(--space-12, 12px);">
         <div class="app-hero-banner-content">
@@ -112,9 +164,6 @@ export class GrammarDossier {
 
       <div class="dossier-control-bar">
         <div class="dossier-tabs grammar-mode-tabs">
-          <button type="button" class="hud-btn btn-jump-tenses" style="background: var(--accent-gold-soft); border-color: transparent; color: var(--accent-gold); font-weight: 700; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;">
-            ${icon('clock', 13)} ${t('dossier.twelve_verb_tenses')}
-          </button>
           ${modes.map(m => `<button class="hud-btn mode-tab ${this.activeMode === m ? 'active' : ''}" data-mode="${m}">${MODE_TABS[m] || prettyMode(m)}</button>`).join('')}
         </div>
 
@@ -148,18 +197,25 @@ export class GrammarDossier {
       </div>
     `;
 
+    this.bindSectionSwitch();
     this.bindEvents();
     this.renderCurrentCard();
     return this.container;
   }
 
-  private bindEvents(): void {
-    // 12 Tenses Vault button
-    this.container.querySelector('.btn-jump-tenses')?.addEventListener('click', () => {
-      AudioSynthesizer.play('click');
-      window.location.hash = '#tenses';
+  private bindSectionSwitch(): void {
+    this.container.querySelectorAll('.grammar-mode-switch .ios-seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = (btn as HTMLElement).dataset.section as 'syntax' | 'tenses';
+        if (target && target !== this.activeSection) {
+          AudioSynthesizer.play('click');
+          this.setSection(target);
+        }
+      });
     });
+  }
 
+  private bindEvents(): void {
     // Mode tabs
     const modeTabs = this.container.querySelectorAll('.mode-tab');
     modeTabs.forEach(tab => {
