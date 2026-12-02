@@ -11,8 +11,10 @@ const headerTs = fs.readFileSync(path.join(__dirname, '../src/modules/header-hud
 assert(routerTs.includes("'tree'"), "router.ts must include 'tree' in RouteId");
 assert(routerTs.includes("matched = validRoutes.find(r => r === rawHash) || 'tree'") || routerTs.includes("|| 'tree'"), "router.ts must default to 'tree'");
 
-// 2. Assert header has back button logic
-assert(headerTs.includes('btn-back-tree') || headerTs.includes('backToTree'), "header-hud.ts must render back-to-tree button");
+const iosHubsTs = fs.readFileSync(path.join(__dirname, '../src/modules/ios-hubs.ts'), 'utf-8');
+
+// 2. Assert header + iOS back bar navigation and clean brand title
+assert(headerTs.includes('hud-desktop-nav') && iosHubsTs.includes('renderIosBackBar'), "header-hud.ts and ios-hubs.ts must provide 4-tab nav and back bar");
 assert(headerTs.includes('ENGLISH MASTERY'), "header-hud.ts must feature 'ENGLISH MASTERY' brand title");
 assert(!headerTs.includes('STARK // ENG SINGULARITY'), "header-hud.ts must not have sci-fi Stark branding");
 

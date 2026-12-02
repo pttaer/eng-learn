@@ -21,17 +21,12 @@ const stylesSrc = fs.readFileSync(STYLES_FILE, 'utf8');
 // 2. Mobile Viewport (<= 768px) Header Streamlining in CSS
 assert.ok(stylesSrc.includes('@media (max-width: 768px)'), 'hud-base.css must define @media (max-width: 768px)');
 assert.ok(
-  stylesSrc.includes('btn-mobile-menu-drawer') && stylesSrc.includes('display: none'),
-  '.btn-mobile-menu-drawer must be hidden on desktop viewports by default'
+  stylesSrc.includes('.hud-desktop-nav') && stylesSrc.includes('display: none !important'),
+  '.hud-desktop-nav must be hidden on mobile viewports'
 );
 assert.ok(
-  stylesSrc.includes('button:not(.btn-streak-pill):not(.btn-mobile-menu-drawer)') ||
-  stylesSrc.includes('.hud-actions > button:not(.btn-streak-pill)'),
-  'Must hide top row action buttons on mobile except streak pill and drawer trigger'
-);
-assert.ok(
-  stylesSrc.includes('.btn-mobile-menu-drawer') && stylesSrc.includes('display: inline-flex !important'),
-  '.btn-mobile-menu-drawer must be displayed on mobile viewports'
+  stylesSrc.includes('.hud-header .hud-actions>button:not(.btn-streak-pill)'),
+  'Must hide utility action buttons on mobile except streak pill'
 );
 console.log('✓ 2. Header streamlining on mobile (<=768px) verified in hud-base.css.');
 
@@ -48,58 +43,42 @@ console.log('✓ 3. Fixed mobile bottom navigation bar CSS geometry verified.');
 // 4. Touch Ergonomics & 48px / 44px Target Audit
 assert.ok(
   stylesSrc.includes('min-height: 48px') || stylesSrc.includes('min-width: 48px') || stylesSrc.includes('height: 48px'),
-  'Bottom nav buttons and mobile drawer trigger must enforce >= 48px touch targets'
+  'Bottom nav buttons must enforce >= 48px touch targets'
 );
 assert.ok(
-  hudSrc.includes('btn-mobile-menu-drawer'),
-  'HeaderHUD must render .btn-mobile-menu-drawer trigger button'
+  !hudSrc.includes('btn-mobile-menu-drawer'),
+  'Duplicate hamburger .btn-mobile-menu-drawer must remain removed in 4-tab iOS layout'
 );
 console.log('✓ 4. Touch target minimums (>=44x44px and 48px touch zone) verified.');
 
-// 5. Bottom Navigation Bar HTML & 5 Primary Thumb Actions
+// 5. Bottom Navigation Bar HTML & 4 Primary Direct Tabs
 assert.ok(hudSrc.includes('class="hud-bottom-nav"'), 'HeaderHUD.render() must include .hud-bottom-nav element');
-assert.ok(hudSrc.includes('bnav-tree'), 'Missing [ Today ] primary bottom thumb action');
-assert.ok(hudSrc.includes('bnav-learn'), 'Missing [ Learn ] primary bottom thumb action');
-assert.ok(hudSrc.includes('bnav-words'), 'Missing [ Words ] primary bottom thumb action');
-assert.ok(hudSrc.includes('bnav-ielts'), 'Missing [ IELTS ] primary bottom thumb action');
-assert.ok(hudSrc.includes('bnav-me'), 'Missing [ Me ] primary bottom thumb action');
+assert.ok(hudSrc.includes('class="hud-desktop-nav"'), 'HeaderHUD.render() must include .hud-desktop-nav element');
+assert.ok(hudSrc.includes('bnav-tree'), 'Missing [ Today ] primary bottom tab');
+assert.ok(hudSrc.includes('bnav-skills'), 'Missing [ Skills ] primary bottom tab');
+assert.ok(hudSrc.includes('bnav-words'), 'Missing [ Words ] primary bottom tab');
+assert.ok(hudSrc.includes('bnav-me'), 'Missing [ Me ] primary bottom tab');
 
-// Verify all 5 buttons have aria-label
-['bnav-tree', 'bnav-learn', 'bnav-words', 'bnav-ielts', 'bnav-me'].forEach(cls => {
+// Verify all 4 buttons have aria-label
+['bnav-tree', 'bnav-skills', 'bnav-words', 'bnav-me'].forEach(cls => {
   const match = hudSrc.match(new RegExp(`<button[^>]*class="[^"]*${cls}[^"]*"[^>]*aria-label="([^"]+)"`));
   assert.ok(match && match[1], `Bottom nav button .${cls} must possess an explicit aria-label`);
 });
-console.log('✓ 5. 5 Primary thumb-zone actions (Today, Learn, Words, IELTS, Me) with ARIA labels verified.');
+console.log('✓ 5. 4 Primary direct tabs (Today, Skills, Words, Me) with ARIA labels verified.');
 
-// 6. Navigation Event Handlers in HeaderHUD
-assert.ok(hudSrc.includes('bnavTree'), 'Missing bnavTree listener binding');
-assert.ok(hudSrc.includes('bnavLearn'), 'Missing bnavLearn listener binding');
-assert.ok(hudSrc.includes('bnavWords'), 'Missing bnavWords listener binding');
-assert.ok(hudSrc.includes('bnavIelts'), 'Missing bnavIelts listener binding');
-assert.ok(hudSrc.includes('bnavMe'), 'Missing bnavMe listener binding');
-assert.ok(hudSrc.includes('mobileDrawerBtn'), 'Missing mobileDrawerBtn listener binding');
-console.log('✓ 6. Mobile bottom nav & drawer click handlers verified in HeaderHUD.bindEvents().');
+// 6. Direct Navigation Handlers & Removed Legacy Modals
+assert.ok(hudSrc.includes('.bnav-btn') && hudSrc.includes('.hud-nav-tab'), 'Missing direct navigation handlers for mobile & desktop tabs');
+assert.ok(!hudSrc.includes('openRouteSheet('), 'Legacy openRouteSheet modal must remain removed');
+assert.ok(!hudSrc.includes('openMobileActionSheet('), 'Legacy 16-row openMobileActionSheet must remain removed');
+console.log('✓ 6. Direct 4-tab iOS handlers & zero duplicate drawer/sheet verified.');
 
-// 7. Mobile Action Sheet Drawer Architecture & Accessibility
-assert.ok(hudSrc.includes('openMobileActionSheet'), 'HeaderHUD must declare openMobileActionSheet() method');
-assert.ok(hudSrc.includes("'role', 'dialog'") || hudSrc.includes('role="dialog"'), 'Action sheet must have role="dialog"');
-assert.ok(hudSrc.includes("'aria-modal', 'true'") || hudSrc.includes('aria-modal="true"'), 'Action sheet must declare aria-modal="true"');
-assert.ok(hudSrc.includes("'aria-label'") || hudSrc.includes('aria-label='), 'Action sheet must have aria-label');
+// 7. iOS Hubs Module Contract Check
+const hubsFile = path.join(WEB_ROOT, 'src', 'modules', 'ios-hubs.ts');
+assert.ok(fs.existsSync(hubsFile), 'Missing ios-hubs.ts');
+const hubsSrc = fs.readFileSync(hubsFile, 'utf8');
+assert.ok(hubsSrc.includes('SkillsHubView') && hubsSrc.includes('WordsHubView') && hubsSrc.includes('MeHubView'), 'ios-hubs.ts must define all 3 Hub views');
+assert.ok(hubsSrc.includes('renderIosBackBar'), 'ios-hubs.ts must define renderIosBackBar()');
+console.log('✓ 7. iOS Inset Grouped Hubs & Back Bar architecture verified.');
 
-// Secondary controls in drawer:
-assert.ok(hudSrc.includes('sheet-btn-theme'), 'Missing theme toggle in action sheet');
-assert.ok(hudSrc.includes('sheet-btn-sound'), 'Missing sound toggle in action sheet');
-assert.ok(hudSrc.includes('sheet-btn-music'), 'Missing ambient music control in action sheet');
-assert.ok(hudSrc.includes('sheet-btn-zen'), 'Missing zen mode toggle in action sheet');
-assert.ok(hudSrc.includes('sheet-btn-tour'), 'Missing tour trigger in action sheet');
-assert.ok(hudSrc.includes('sheet-btn-export'), 'Missing export profile in action sheet');
-assert.ok(hudSrc.includes('sheet-btn-import'), 'Missing import profile in action sheet');
-assert.ok(hudSrc.includes('sheet-btn-settings'), 'Missing settings button in action sheet');
-assert.ok(hudSrc.includes('sheet-btn-close'), 'Missing close button in action sheet');
-
-// Check min-height 48px on sheet buttons
-assert.ok(hudSrc.includes('min-height: 48px'), 'Action sheet buttons must enforce min-height 48px');
-console.log('✓ 7. Mobile Action Sheet Drawer (9 secondary controls, 48px height, ARIA dialog) verified.');
-
-console.log('\n[SUCCESS] ENG-125 Mobile Bottom Navigation & Action Sheet Drawer 100% VERIFIED!\n');
+console.log('\n[SUCCESS] 4-Tab iOS Navigation & Grouped Hubs 100% VERIFIED!\n');
 process.exit(0);

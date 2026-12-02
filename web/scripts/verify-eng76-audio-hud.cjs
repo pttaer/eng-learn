@@ -33,18 +33,20 @@ assert(ambientEngineSource.includes('synthwave-drive'), 'Must support synthwave-
 
 console.log('✓ ambient-music-engine.ts API verified.');
 
-// 2. Check header-hud.ts
+// 2. Check settings-dossier.ts & header-hud.ts audio integration
 const headerHudPath = path.join(__dirname, '../src/modules/header-hud.ts');
+const settingsDossierPath = path.join(__dirname, '../src/modules/settings-dossier.ts');
 assert(fs.existsSync(headerHudPath), 'header-hud.ts must exist');
+assert(fs.existsSync(settingsDossierPath), 'settings-dossier.ts must exist');
 const headerHudSource = fs.readFileSync(headerHudPath, 'utf8');
+const settingsSource = fs.readFileSync(settingsDossierPath, 'utf8');
 
-assert(headerHudSource.includes('btn-ambient-music'), 'HeaderHUD must render .btn-ambient-music button');
-assert(headerHudSource.includes('sfx-volume-slider'), 'Settings modal must contain #sfx-volume-slider');
-assert(headerHudSource.includes('music-volume-slider'), 'Settings modal must contain #music-volume-slider');
-assert(headerHudSource.includes('music-mode-select'), 'Settings modal must contain #music-mode-select');
-assert(headerHudSource.includes('ambientMusicEngine.cycleMode'), 'HeaderHUD must wire cycleMode on click');
-assert(headerHudSource.includes('AudioSynthesizer.setMasterVolume'), 'Settings modal must wire SFX volume slider');
-assert(headerHudSource.includes('ambientMusicEngine.setMusicVolume'), 'Settings modal must wire Music volume slider');
+assert(headerHudSource.includes('btn-sound-toggle'), 'HeaderHUD must render .btn-sound-toggle');
+assert(settingsSource.includes('settings-sfx-slider'), 'SettingsDossier must contain #settings-sfx-slider');
+assert(settingsSource.includes('settings-music-slider'), 'SettingsDossier must contain #settings-music-slider');
+assert(settingsSource.includes('settings-soundscape-select'), 'SettingsDossier must contain #settings-soundscape-select');
+assert(settingsSource.includes('AudioSynthesizer.setMasterVolume'), 'SettingsDossier must wire SFX volume slider');
+assert(settingsSource.includes('ambientMusicEngine.setMusicVolume'), 'SettingsDossier must wire Music volume slider');
 
 console.log('✓ header-hud.ts integration verified.');
 

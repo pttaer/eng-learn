@@ -314,8 +314,8 @@ assert.ok(uxC.includes('html[data-cognitive-mode="cockpit"]'), 'CSS must declare
 
 const headerHud = fs.readFileSync(path.join(MODULES, 'header-hud.ts'), 'utf8');
 assert.ok(
-  headerHud.includes('btn-cognitive-mode-toggle') && headerHud.includes('<span class="btn-label">'),
-  'Header HUD must wrap cognitive toggle label in btn-label for mobile compactness'
+  headerHud.includes('hud-desktop-nav') && headerHud.includes('hud-bottom-nav') && headerHud.includes('<span class="btn-label">'),
+  'Header HUD must wrap desktop utility labels in btn-label for mobile compactness'
 );
 
 console.log('✓ Design system invariants verified.\n');

@@ -97,11 +97,12 @@ assert.ok(stylesSrc.includes('.cd-drag-resizer'), 'Missing .cd-drag-resizer clas
 assert.ok(stylesSrc.includes(':focus-visible'), 'Missing WCAG AAA focus visible ring styles in dossiers.css');
 console.log('  [PASS] CSS architecture & 100dvh viewport locking verified.');
 
-// 11. Assert Header HUD Integration
+// 11. Assert Me Hub & Header HUD Integration
+const hubsSrc = fs.readFileSync(path.join(WEB_ROOT, 'src', 'modules', 'ios-hubs.ts'), 'utf8');
 assert.ok(hudSrc.includes("cockpit: 'IELTS COCKPIT'"), 'ROUTE_NAMES must contain cockpit route');
-assert.ok(hudSrc.includes('btn-ielts-cockpit'), 'Header HUD must have btn-ielts-cockpit button');
+assert.ok(hubsSrc.includes("route: 'cockpit'"), 'Me Hub must expose CD-IELTS Exam Station cockpit route');
 assert.ok(hudSrc.includes('onNavigateToCockpit'), 'Header HUD must declare onNavigateToCockpit');
-console.log('  [PASS] Header HUD launch button & route label verified.');
+console.log('  [PASS] Me Hub & Header HUD cockpit integration verified.');
 
 // 12. Assert Router Integration
 assert.ok(routerSrc.includes("'cockpit'"), 'Router RouteId & validRoutes must include cockpit');

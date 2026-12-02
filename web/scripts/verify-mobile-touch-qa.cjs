@@ -191,7 +191,7 @@ async function runMobileTouchQA() {
       });
       assert.ok(bottomNavStats.exists, 'Bottom navigation bar must exist in DOM');
       assert.ok(bottomNavStats.display === 'flex', `Bottom nav must be display: flex on mobile (got ${bottomNavStats.display})`);
-      assert.strictEqual(bottomNavStats.buttonCount, 5, 'Bottom nav must have exactly 5 thumb actions (Today, Learn, Words, IELTS, Me)');
+      assert.strictEqual(bottomNavStats.buttonCount, 4, 'Bottom nav must have exactly 4 thumb actions (Today, Skills, Words, Me)');
 
       for (const btn of bottomNavStats.buttons) {
         assert.ok(
@@ -199,57 +199,34 @@ async function runMobileTouchQA() {
           `Bottom nav button ${btn.ariaLabel} must meet >= 44x44px touch target (got ${btn.width}x${btn.height}px)`
         );
       }
-      console.log(`  [PASS] Fixed Mobile Bottom Navigation verified: 5 thumb actions, all >= 44x44px touch targets.`);
+      console.log(`  [PASS] Fixed Mobile Bottom Navigation verified: 4 thumb actions, all >= 44x44px touch targets.`);
 
-      // 4. Mobile Menu Drawer & Action Sheet Touch Targets (>= 44px)
-      const mobileDrawerTrigger = await page.$('.btn-mobile-menu-drawer');
-      assert.ok(mobileDrawerTrigger, '.btn-mobile-menu-drawer trigger must exist in DOM');
-      const drawerTriggerBox = await mobileDrawerTrigger.boundingBox();
-      assert.ok(
-        drawerTriggerBox.width >= 44 && drawerTriggerBox.height >= 44,
-        `Mobile menu drawer trigger must meet >= 44x44px touch target (got ${drawerTriggerBox.width}x${drawerTriggerBox.height}px)`
-      );
-
-      // Open Action Sheet Drawer
-      await mobileDrawerTrigger.click();
-      await page.waitForSelector('.mobile-action-sheet-overlay', { timeout: 3000 });
-
-      const sheetStats = await page.evaluate(() => {
-        const overlay = document.querySelector('.mobile-action-sheet-overlay');
-        const sheet = document.querySelector('.mobile-action-sheet');
-        if (!overlay || !sheet) return { open: false };
-        const buttons = Array.from(sheet.querySelectorAll('button'));
-        const buttonBoxes = buttons.map(b => {
-          const rect = b.getBoundingClientRect();
-          return {
-            text: b.textContent.trim().slice(0, 30),
-            width: Math.round(rect.width),
-            height: Math.round(rect.height)
-          };
-        });
+      // 4. Direct Tab -> iOS Hub -> Pushed Detail Back Bar Touch Targets (>= 44px)
+      await page.click('.bnav-skills');
+      await page.waitForSelector('.ios-hub-shell .ios-grouped-row', { timeout: 3000 });
+      const hubStats = await page.evaluate(() => {
+        const rows = Array.from(document.querySelectorAll('.ios-hub-shell .ios-grouped-row'));
         return {
-          open: true,
-          buttonCount: buttons.length,
-          buttons: buttonBoxes
+          rowCount: rows.length,
+          rows: rows.map(r => {
+            const rect = r.getBoundingClientRect();
+            return { text: (r.textContent || '').trim().slice(0, 30), height: Math.round(rect.height), width: Math.round(rect.width) };
+          })
         };
       });
-      assert.ok(sheetStats.open, 'Mobile Action Sheet Drawer must open on click');
-      assert.ok(sheetStats.buttonCount >= 8, `Action sheet must contain secondary controls (got ${sheetStats.buttonCount})`);
-
-      for (const btn of sheetStats.buttons) {
-        assert.ok(
-          btn.height >= 44,
-          `Action sheet button "${btn.text}" must meet min-height >= 44px (got ${btn.height}px)`
-        );
+      assert.ok(hubStats.rowCount >= 4, `Skills Hub must render grouped rows (got ${hubStats.rowCount})`);
+      for (const row of hubStats.rows) {
+        assert.ok(row.height >= 44, `Hub row "${row.text}" must meet >= 44px height (got ${row.height}px)`);
       }
-      console.log(`  [PASS] Mobile Action Sheet Drawer verified: ${sheetStats.buttonCount} secondary controls, all >= 44px height.`);
-
-      // Close Action Sheet Drawer
-      await page.evaluate(() => {
-        const btn = document.querySelector('.sheet-btn-close');
-        if (btn) btn.click();
-      });
-      await page.waitForFunction(() => !document.querySelector('.mobile-action-sheet-overlay'), { timeout: 3000 });
+      await page.click('.ios-grouped-row[data-row-id="read"]');
+      await page.waitForSelector('.ios-back-bar .ios-back-btn', { timeout: 3000 });
+      const backBox = await (await page.$('.ios-back-bar .ios-back-btn')).boundingBox();
+      assert.ok(backBox.height >= 44 && backBox.width >= 44, `iOS Back button must meet >= 44x44px touch target (got ${backBox.width}x${backBox.height}px)`);
+      await page.click('.ios-back-bar .ios-back-btn');
+      await page.waitForSelector('.ios-hub-shell', { timeout: 3000 });
+      await page.click('.bnav-tree');
+      await page.waitForSelector('.constellation-view-switcher', { timeout: 3000 });
+      console.log(`  [PASS] Direct iOS Hub -> Push -> < Back verified: ${hubStats.rowCount} grouped rows + back button all >= 44px.`);
 
       // 5. Mobile Constellation View Switcher: Auto-Default to Skill Deck & Toggle
       const deckModeStats = await page.evaluate(() => {

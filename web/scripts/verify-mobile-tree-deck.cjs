@@ -262,6 +262,11 @@ const skillTreeViewMod = load('modules/skill-tree-view.ts', {
   '../core/router': {},
   '../core/audio-synthesizer': { AudioSynthesizer: { play: () => {} } },
   '../core/i18n': { t: (k, p, d) => d || k, I18n: { getLocale: () => 'en', onLocaleChange: () => () => {} } },
+  '../core/progressive-guide': {
+    getDiscoveryTier: () => 3,
+    renderWelcomeStarterBanner: () => null,
+  },
+  './placement-quiz': { PlacementQuiz: { open: () => {} } },
   '../core/motion-engine': {
     MotionEngine: {
       drawSvgLines: () => {},

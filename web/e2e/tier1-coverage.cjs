@@ -36,7 +36,7 @@ async function runTier1(ctx) {
   const desktopIeltsPage = await createConfiguredPage(browser, { viewport: desktopVp, theme: 'dark', locale: 'en' });
 
   try {
-    // FA-01: Main Shell, HUD, Bottom Nav & Compass
+    // FA-01: Main Shell, HUD & 4-Tab iOS Bottom/Desktop Nav
     if (!filter || 'FA-01'.toLowerCase().includes(filter)) {
       await navigateToRoute(mobileMainPage, baseUrl, 'index.html', '#tree', { readySelector: '.hud-header' });
       const mShell = await mobileMainPage.evaluate(() => {
@@ -45,51 +45,51 @@ async function runTier1(ctx) {
         const bnav = document.querySelector('.hud-bottom-nav');
         const bnavVis = Boolean(bnav && getComputedStyle(bnav).display !== 'none');
         const bnavTabs = document.querySelectorAll('.hud-bottom-nav .bnav-btn').length;
-        const compass = document.querySelector('.corner-compass, #compass-mount > *');
-        const compassHidden = !compass || getComputedStyle(compass).display === 'none';
+        const dnav = document.querySelector('.hud-desktop-nav');
+        const dnavHidden = !dnav || getComputedStyle(dnav).display === 'none';
         const bnavZ = bnav ? (parseInt(getComputedStyle(bnav).zIndex, 10) || 0) : 0;
-        return { hdrVis: Boolean(hdr), visBtns, bnavVis, bnavTabs, compassHidden, bnavZ };
+        return { hdrVis: Boolean(hdr), visBtns, bnavVis, bnavTabs, dnavHidden, bnavZ };
       });
       await navigateToRoute(desktopMainPage, baseUrl, 'index.html', '#vocab', { readySelector: '.dossier-vocabulary' });
       const dShell = await desktopMainPage.evaluate(() => {
         const bnav = document.querySelector('.hud-bottom-nav');
         const bnavHidden = !bnav || getComputedStyle(bnav).display === 'none';
-        const compass = document.querySelector('.corner-compass, #compass-mount > *');
-        const compassVis = Boolean(compass && getComputedStyle(compass).display !== 'none');
-        return { bnavHidden, compassVis };
+        const dnav = document.querySelector('.hud-desktop-nav');
+        const dnavTabs = document.querySelectorAll('.hud-desktop-nav .hud-nav-tab').length;
+        const dnavVis = Boolean(dnav && getComputedStyle(dnav).display !== 'none');
+        return { bnavHidden, dnavVis, dnavTabs };
       });
       results.push(makeResult('FA-01', 'main-shell-chrome', [
         { name: 'hud-header-visible', ok: mShell.hdrVis, detail: `header=${mShell.hdrVis}` },
-        { name: 'mobile-header-compact-actions', ok: mShell.visBtns <= 4, detail: `visibleActionButtons=${mShell.visBtns}` },
-        { name: 'mobile-bottom-nav-5-tabs', ok: mShell.bnavVis && mShell.bnavTabs >= 5, detail: `visible=${mShell.bnavVis}, tabs=${mShell.bnavTabs}` },
-        { name: 'compass-hidden-mobile-visible-desktop', ok: mShell.compassHidden && dShell.compassVis, detail: `mobileHidden=${mShell.compassHidden}, desktopVis=${dShell.compassVis}` },
+        { name: 'mobile-header-compact-actions', ok: mShell.visBtns <= 2, detail: `visibleActionButtons=${mShell.visBtns}` },
+        { name: 'mobile-bottom-nav-4-tabs', ok: mShell.bnavVis && mShell.bnavTabs === 4, detail: `visible=${mShell.bnavVis}, tabs=${mShell.bnavTabs}` },
+        { name: 'desktop-4-tab-nav-visible', ok: mShell.dnavHidden && dShell.dnavVis && dShell.dnavTabs === 4, detail: `mobileHidden=${mShell.dnavHidden}, desktopVis=${dShell.dnavVis}, desktopTabs=${dShell.dnavTabs}` },
         { name: 'bottom-nav-hidden-desktop', ok: dShell.bnavHidden, detail: `desktopNavHidden=${dShell.bnavHidden}` },
         { name: 'bottom-nav-z-scale', ok: mShell.bnavZ <= 400, detail: `zIndex=${mShell.bnavZ} (expected <=400)` },
       ]));
     }
 
-    // FA-02: Main Overlays smoke check (Action Sheet + Floating Note)
+    // FA-02: Main Overlays & iOS Hub-to-Push Back Bar smoke check
     if (!filter || 'FA-02'.toLowerCase().includes(filter)) {
-      await navigateToRoute(mobileMainPage, baseUrl, 'index.html', '#tree', { readySelector: '.hud-header' });
-      const sheetCheck = await mobileMainPage.evaluate(() => {
-        const trigger = document.querySelector('.btn-mobile-menu-drawer, .bnav-me');
-        if (trigger) trigger.click();
-        const sheet = document.querySelector('#mobile-action-sheet, .mobile-action-sheet');
-        const close = document.querySelector('.sheet-btn-close');
-        const hasSheet = Boolean(sheet);
-        const hasClose = Boolean(close);
-        if (close) close.click();
+      await mobileMainPage.bringToFront();
+      await navigateToRoute(mobileMainPage, baseUrl, 'index.html', '#skills', { readySelector: '.ios-hub-shell' });
+      await mobileMainPage.evaluate(() => document.querySelector('.ios-grouped-row[data-row-id="read"]')?.click());
+      await mobileMainPage.waitForSelector('.ios-back-bar .ios-back-btn', { timeout: 3000 });
+      const backBarPresent = await mobileMainPage.evaluate(() => Boolean(document.querySelector('.ios-back-bar .ios-back-btn')));
+      await mobileMainPage.evaluate(() => document.querySelector('.ios-back-bar .ios-back-btn')?.click());
+      await mobileMainPage.waitForSelector('.ios-hub-shell', { timeout: 3000 });
+      const bubbleCheck = await mobileMainPage.evaluate(() => {
         const bubble = document.querySelector('#floating-note-bubble');
         const bubbleText = bubble ? bubble.textContent || '' : '';
-        return { hasSheet, hasClose, hasBubble: Boolean(bubble), bubbleHasSparkle: /✨/.test(bubbleText) };
+        return { hasBubble: Boolean(bubble), bubbleHasSparkle: /✨/.test(bubbleText), hubRestored: Boolean(document.querySelector('.ios-hub-shell')) };
       });
       const scan = await runCoreDomScan(mobileMainPage, { viewport: mobileVp, theme: 'dark', locale: 'en' });
       const s = summarizeProbeChecks(scan, { id: 'overlays' }, mobileMainPage.__e2eErrors);
-      results.push(makeResult('FA-02', 'main-overlays-smoke', [
+      results.push(makeResult('FA-02', 'main-overlays-and-hubs-smoke', [
         s.errors,
-        { name: 'action-sheet-opens-and-closes', ok: sheetCheck.hasSheet && sheetCheck.hasClose, detail: `sheet=${sheetCheck.hasSheet}, close=${sheetCheck.hasClose}` },
-        { name: 'floating-note-bubble-present', ok: sheetCheck.hasBubble, detail: `hasBubble=${sheetCheck.hasBubble}` },
-        { name: 'no-sparkle-ornaments', ok: !sheetCheck.bubbleHasSparkle, detail: `sparkle=${sheetCheck.bubbleHasSparkle}` },
+        { name: 'ios-hub-push-and-back', ok: backBarPresent && bubbleCheck.hubRestored, detail: `backBar=${backBarPresent}, hubRestored=${bubbleCheck.hubRestored}` },
+        { name: 'floating-note-bubble-present', ok: bubbleCheck.hasBubble, detail: `hasBubble=${bubbleCheck.hasBubble}` },
+        { name: 'no-sparkle-ornaments', ok: !bubbleCheck.bubbleHasSparkle, detail: `sparkle=${bubbleCheck.bubbleHasSparkle}` },
         s.zScale,
         s.telemetryAndOrnaments,
       ]));

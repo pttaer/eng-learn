@@ -61,13 +61,14 @@ it('Verifies blitz route registration in router.ts', () => {
   assert(code.includes("validRoutes: RouteId[] = [") && code.includes("'blitz'"), "validRoutes array must include 'blitz'");
 });
 
-// 3. Header HUD Trigger Button
-it('Verifies [ ⚡ BLITZ ] trigger button in header-hud.ts', () => {
+// 3. Words Hub & Header HUD Route Wiring
+it('Verifies 60-Second Blitz trigger in Words Hub and HeaderHUD hook', () => {
   const hudPath = path.join(__dirname, '..', 'src/modules/header-hud.ts');
+  const hubsPath = path.join(__dirname, '..', 'src/modules/ios-hubs.ts');
   const code = fs.readFileSync(hudPath, 'utf8');
+  const hubsCode = fs.readFileSync(hubsPath, 'utf8');
 
-  assert(code.includes('btn-blitz'), "header-hud.ts must contain button with class 'btn-blitz'");
-  assert(code.includes('BLITZ'), "header-hud.ts button text must include 'BLITZ'");
+  assert(hubsCode.includes("route: 'blitz'"), "ios-hubs.ts must expose blitz route in WordsHubView");
   assert(code.includes('onNavigateToBlitz'), "header-hud.ts must expose onNavigateToBlitz callback");
 });
 
