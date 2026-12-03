@@ -1,0 +1,18 @@
+{
+  "skill": "writing",
+  "test_id": "ielts-mock-test-2024-september-t3-writing",
+  "tasks": [
+    {
+      "task": 1,
+      "title": "Writing Task 1",
+      "prompt": "The table below shows information about age, average income per person and population below the poverty line in three states in the USA. Summarize the information by selecting and reporting the main features, and make comparisons where relevant. You should spend about 20 minutes on this task. You should write at least 150 words.",
+      "image_url": "https://cdn1.ieltsonlinetests.com/2025-02/image-3.png"
+    },
+    {
+      "task": 2,
+      "title": "Writing Task 2",
+      "prompt": "Some people believe government should spend money 💰 on building train 🚊 and subway lines to reduce traffic congestion. Others think that building more and wider roads is the better way to reduce traffic congestion. Discuss both views and give your opinion. You should spend about 40 minutes on this task. You should write at least 250 words.",
+      "image_url": ""
+    }
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2024-t3-listening",
+  "audio_url": "https://www.youtube.com/watch?v=-nMhVYrOf70",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN ONE WORD OR A NUMBER for each answer. WESTLEY PUBLIC LIBRARYMEMBERSHIP APPLICATION FORM FULL NAME Peter Adrien [1] ADDRESS Flat 5 53 [2] Street Finsbury POSTCODE [3] DATE OF BIRTH 8th July [4] HOME TEL none MOBILE TEL [5] PROOF OF RESIDENCE PROVIDED a letter",
+      "answer": "Camden",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript confirms the name is Peter Adrian Camden. P: Peter Adrian Camden."
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN ONE WORD OR A NUMBER for each answer. WESTLEY PUBLIC LIBRARYMEMBERSHIP APPLICATION FORM FULL NAME Peter Adrien [1] ADDRESS Flat 5 53 [2] Street Finsbury POSTCODE [3] DATE OF BIRTH 8th July [4] HOME TEL none MOBILE TEL [5] PROOF OF RESIDENCE PROVIDED a letter",
+      "answer": "Green",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states the address as Flat 5, 53 Green Street, Finsbury. P: Flat 553 Green street, Finsbury."
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN ONE WORD OR A NUMBER for each answer. WESTLEY PUBLIC LIBRARYMEMBERSHIP APPLICATION FORM FULL NAME Peter Adrien [1] ADDRESS Flat 5 53 [2] Street Finsbury POSTCODE [3] DATE OF BIRTH 8th July [4] HOME TEL none MOBILE TEL [5] PROOF OF RESIDENCE PROVIDED a letter",
+      "answer": "7434",
+      "why": "Nghe từ đây Locate Giải thích Report The postcode is given as 7 4 3 4 in the audioscript. P: 7424.. I..I mean, sorry, 7 4 3 4."
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN ONE WORD OR A NUMBER for each answer. WESTLEY PUBLIC LIBRARYMEMBERSHIP APPLICATION FORM FULL NAME Peter Adrien [1] ADDRESS Flat 5 53 [2] Street Finsbury POSTCODE [3] DATE OF BIRTH 8th July [4] HOME TEL none MOBILE TEL [5] PROOF OF RESIDENCE PROVIDED a letter",
+      "answer": "1976",
+      "why": "Nghe từ đây Locate Giải thích Report The year of birth in the audioscript is 1976, whereas the answer is not given. P: 8th of July, 1976."
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN ONE WORD OR A NUMBER for each answer. WESTLEY PUBLIC LIBRARYMEMBERSHIP APPLICATION FORM FULL NAME Peter Adrien [1] ADDRESS Flat 5 53 [2] Street Finsbury POSTCODE [3] DATE OF BIRTH 8th July [4] HOME TEL none MOBILE TEL [5] PROOF OF RESIDENCE PROVIDED a letter",
+      "answer": "06634 982 746",
+      "why": "Nghe từ đây Locate Giải thích Report The mobile number is correctly stated as 06634 982 746 in the audioscript. P: The code’s 06634 and the number’s then 982 746."
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "A,D,F",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript confirms that Peter likes mysteries, historical novels, and wildlife books. P: I’m very keen on mysteries...Historical novels interest me too...I quite like books on animals too..."
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "A,D,F",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "A,D,F",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "[9]",
+      "answer": "free",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript clearly states that joining the library is free. W: The library is free unless you want to rent out some of our videos or DVDs."
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "[10]",
+      "answer": "6 dollars",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript clearly states that DVDs are 6 dollars. \"DVDs are six dollars. You must leave us a deposit for $60 of$60 as well. That’s returnable of course.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "gap_fill",
+      "prompt": "[11]",
+      "answer": "burns",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions burns as a reason for needing blood transfusions. \"Blood transfusions are often needed for victims of things such as accidents and burns...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "gap_fill",
+      "prompt": "[12]",
+      "answer": "organ transplants",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript includes organ transplants as a reason for needing blood transfusions. \"Blood transfusions are often needed for victims of things such as accidents and burns, heart surgery, organ transplants...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "gap_fill",
+      "prompt": "[13]",
+      "answer": "cancer",
+      "why": "Locate Giải thích Report Cancer is specifically mentioned as one of the conditions requiring blood transfusions. \"... patients receiving treatment for leukaemia, cancer or other diseases.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "gap_fill",
+      "prompt": "[14]",
+      "answer": "premature babies",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript explicitly states premature babies as among those needing blood. \"Thousands of accident victims, cancer patients, premature babies and countless others...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "gap_fill",
+      "prompt": "Complete the 2 sets of notes below. Write NO MORE THAN THREE WORDS OR A NUMBER for each answer. Blood Types of Blood O, A, B + AB Component Parts PART ROLE red blood cells carry [15] to cells white blood cells help patients’ [16] platelets blood clotting plasma [17] the other blood parts GIVING BLOOD DAYS Wednesday + next 2 days WHERE Westley General Hospital. [18] Department WHEN Between 9.00am and [19] - MUST be healthy - be [20] or over - weigh more than 110 pounds - have had no tattoos this year - have not donated blood within past 56 days",
+      "answer": "oxygen",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states that the main function of red blood cells is to carry oxygen to the cells. \"Its main function is to carry oxygen to cells.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "gap_fill",
+      "prompt": "Complete the 2 sets of notes below. Write NO MORE THAN THREE WORDS OR A NUMBER for each answer. Blood Types of Blood O, A, B + AB Component Parts PART ROLE red blood cells carry [15] to cells white blood cells help patients’ [16] platelets blood clotting plasma [17] the other blood parts GIVING BLOOD DAYS Wednesday + next 2 days WHERE Westley General Hospital. [18] Department WHEN Between 9.00am and [19] - MUST be healthy - be [20] or over - weigh more than 110 pounds - have had no tattoos this year - have not donated blood within past 56 days",
+      "answer": "immune",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states that white blood cells are the most important part of the body's immune system. \"White blood cells are the most important part of the body’s immune system...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "gap_fill",
+      "prompt": "Complete the 2 sets of notes below. Write NO MORE THAN THREE WORDS OR A NUMBER for each answer. Blood Types of Blood O, A, B + AB Component Parts PART ROLE red blood cells carry [15] to cells white blood cells help patients’ [16] platelets blood clotting plasma [17] the other blood parts GIVING BLOOD DAYS Wednesday + next 2 days WHERE Westley General Hospital. [18] Department WHEN Between 9.00am and [19] - MUST be healthy - be [20] or over - weigh more than 110 pounds - have had no tattoos this year - have not donated blood within past 56 days",
+      "answer": "carrying",
+      "why": "Nghe từ đây Locate Giải thích Report Plasma is described as what carries the other parts of blood around. \"Finally, plasma is what carries the other parts of blood around...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "gap_fill",
+      "prompt": "Complete the 2 sets of notes below. Write NO MORE THAN THREE WORDS OR A NUMBER for each answer. Blood Types of Blood O, A, B + AB Component Parts PART ROLE red blood cells carry [15] to cells white blood cells help patients’ [16] platelets blood clotting plasma [17] the other blood parts GIVING BLOOD DAYS Wednesday + next 2 days WHERE Westley General Hospital. [18] Department WHEN Between 9.00am and [19] - MUST be healthy - be [20] or over - weigh more than 110 pounds - have had no tattoos this year - have not donated blood within past 56 days",
+      "answer": "Outpatients",
+      "why": "Nghe từ đây Locate Giải thích Report The location for giving blood is the Outpatients Department at Westley General Hospital. \"...at Westley General Hospital at the Outpatients Department.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "gap_fill",
+      "prompt": "Complete the 2 sets of notes below. Write NO MORE THAN THREE WORDS OR A NUMBER for each answer. Blood Types of Blood O, A, B + AB Component Parts PART ROLE red blood cells carry [15] to cells white blood cells help patients’ [16] platelets blood clotting plasma [17] the other blood parts GIVING BLOOD DAYS Wednesday + next 2 days WHERE Westley General Hospital. [18] Department WHEN Between 9.00am and [19] - MUST be healthy - be [20] or over - weigh more than 110 pounds - have had no tattoos this year - have not donated blood within past 56 days",
+      "answer": "4.30pm",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript indicates the time window to donate blood is from 9.00am to 4.30pm. \"Come along between 9am and 4.30pm...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "gap_fill",
+      "prompt": "Complete the 2 sets of notes below. Write NO MORE THAN THREE WORDS OR A NUMBER for each answer. Blood Types of Blood O, A, B + AB Component Parts PART ROLE red blood cells carry [15] to cells white blood cells help patients’ [16] platelets blood clotting plasma [17] the other blood parts GIVING BLOOD DAYS Wednesday + next 2 days WHERE Westley General Hospital. [18] Department WHEN Between 9.00am and [19] - MUST be healthy - be [20] or over - weigh more than 110 pounds - have had no tattoos this year - have not donated blood within past 56 days",
+      "answer": "17 years",
+      "why": "Nghe từ đây Locate Giải thích Report The minimum age for donating blood is stated as 17 years. \"Donors must be in generally good health, be at least 17 years of age...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS OR A NUMBER for each answer. Computer Labs The 4 labs below can be used by undergraduates. Other computer labs can only be used by postgraduates and [21] Lab Locations Wimborne Johnson Building Franklin Computer Sciences Building Salisbury [22] Court Johnson Building Reservations [23] a day unless computers are free Write reservation in book [24] (Penalty for erasing someone else’s reservation – 1 year ban) User Name jamessmith2 Password [25] Printing Pick up print outs from [26] in Franklin Costs [27]",
+      "answer": "staff",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript clearly states that other labs can only be used by \"staff and postgraduates. \" The others can only be used by the staff and postgraduates."
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS OR A NUMBER for each answer. Computer Labs The 4 labs below can be used by undergraduates. Other computer labs can only be used by postgraduates and [21] Lab Locations Wimborne Johnson Building Franklin Computer Sciences Building Salisbury [22] Court Johnson Building Reservations [23] a day unless computers are free Write reservation in book [24] (Penalty for erasing someone else’s reservation – 1 year ban) User Name jamessmith2 Password [25] Printing Pick up print outs from [26] in Franklin Costs [27]",
+      "answer": "library",
+      "why": "Locate Giải thích Report The audioscript specifies that the Salisbury lab is located \"in the library.\" Salisbury is in the library."
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS OR A NUMBER for each answer. Computer Labs The 4 labs below can be used by undergraduates. Other computer labs can only be used by postgraduates and [21] Lab Locations Wimborne Johnson Building Franklin Computer Sciences Building Salisbury [22] Court Johnson Building Reservations [23] a day unless computers are free Write reservation in book [24] (Penalty for erasing someone else’s reservation – 1 year ban) User Name jamessmith2 Password [25] Printing Pick up print outs from [26] in Franklin Costs [27]",
+      "answer": "2 hours",
+      "why": "Nghe từ đây Locate Giải thích Report It is mentioned that time can be reserved for \"2 hours daily.\" ...you can reserve your time on a computer in that for 2 hours daily."
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS OR A NUMBER for each answer. Computer Labs The 4 labs below can be used by undergraduates. Other computer labs can only be used by postgraduates and [21] Lab Locations Wimborne Johnson Building Franklin Computer Sciences Building Salisbury [22] Court Johnson Building Reservations [23] a day unless computers are free Write reservation in book [24] (Penalty for erasing someone else’s reservation – 1 year ban) User Name jamessmith2 Password [25] Printing Pick up print outs from [26] in Franklin Costs [27]",
+      "answer": "in pen",
+      "why": "Nghe từ đây Locate Giải thích Report Users are advised to write reservations \"in pen.\" ...be sure to always write your name in the reservation book in pen..."
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS OR A NUMBER for each answer. Computer Labs The 4 labs below can be used by undergraduates. Other computer labs can only be used by postgraduates and [21] Lab Locations Wimborne Johnson Building Franklin Computer Sciences Building Salisbury [22] Court Johnson Building Reservations [23] a day unless computers are free Write reservation in book [24] (Penalty for erasing someone else’s reservation – 1 year ban) User Name jamessmith2 Password [25] Printing Pick up print outs from [26] in Franklin Costs [27]",
+      "answer": "biology",
+      "why": "Nghe từ đây Locate Giải thích Report James decides on the password \"biology\" from the audioscript. I think I'll choose biology, as that's the subject that I'm studying..."
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS OR A NUMBER for each answer. Computer Labs The 4 labs below can be used by undergraduates. Other computer labs can only be used by postgraduates and [21] Lab Locations Wimborne Johnson Building Franklin Computer Sciences Building Salisbury [22] Court Johnson Building Reservations [23] a day unless computers are free Write reservation in book [24] (Penalty for erasing someone else’s reservation – 1 year ban) User Name jamessmith2 Password [25] Printing Pick up print outs from [26] in Franklin Costs [27]",
+      "answer": "tray",
+      "why": "Nghe từ đây Locate Giải thích Report It is stated that printouts will be left \"in a tray in Franklin.\" ...it will be left in a tray in Franklin..."
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS OR A NUMBER for each answer. Computer Labs The 4 labs below can be used by undergraduates. Other computer labs can only be used by postgraduates and [21] Lab Locations Wimborne Johnson Building Franklin Computer Sciences Building Salisbury [22] Court Johnson Building Reservations [23] a day unless computers are free Write reservation in book [24] (Penalty for erasing someone else’s reservation – 1 year ban) User Name jamessmith2 Password [25] Printing Pick up print outs from [26] in Franklin Costs [27]",
+      "answer": "nothing, free",
+      "why": "Nghe từ đây Locate Giải thích Report Printing is now free according to the audioscript excerpt. ...although last year it cost 3 pence per page, now it doesn’t cost you anything."
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letters A, B, C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letters A, B, C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letters A, B, C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "gap_fill",
+      "prompt": "No deaths (bar 1 from passenger misadventure) since its launch in [31]",
+      "answer": "1964",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states there has been \"never a death on the bullet train system since its inception in 1964, other than that caused by deliberate passenger misadventure.\" This matches the answer \"1964.\" \"...there has never been a death on the bullet train system since it’s inception in 1964, other than that caused by deliberate passenger misadventure.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "gap_fill",
+      "prompt": "Holds world train record for the [32] of 261.8 kph.",
+      "answer": "fastest average speed",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions the \"fastest average speed between two station stops, which was 261.8 kph.\" The provided answer \"fastest average speed\" is incorrect in this context because the question asks for a specific term defining the type of record. \"...the fastest average speed between two station stops, which was 261.8 kph...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "All bullet trains for 1 year were a total of [33] late.",
+      "answer": "12 seconds",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states \"the total time that all bullet trains were late by was 12 seconds,\" which does not match the answer \"1 year.\" The number or statistical figure should be the total time they were late, i.e., \"12 seconds.\" \"In one year, the total time that all bullets trains were late by was 12 seconds!\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "Nozomi trains stop at the [34] Hikari stop more frequently.",
+      "answer": "most important stations",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states \"Hikari trains stop a little bit more frequently than Nozomi trains.\" This indicates that the Nozomi trains would stop less frequently compared to the Kodama and Hikari at the most important stations. \"Hikari trains stop a little bit more frequently than Nozomi trains...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "Kodama trains stop at [35]",
+      "answer": "all stations",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript clarifies that \"Kodama trains stop at all stations,\" which matches the answer \"all stations.\" \"Kodama trains stop at all stations and they are the local trains among bullet trains.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "French TGV locomotives pull the T6V trains from both ends using a [36]",
+      "answer": "centralized",
+      "why": "Nghe từ đây Locate Giải thích Report The script states that the French TGV \"runs on a centralised power system,\" not a \"locomotive.\" The correct component mentioned should be \"centralised power system.\" \"The French “Train a Grande Vitesse” or TGV runs on a centralised power system...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "Japanese ground is unsuitable for the TGV type of train because it is [37] and the tracks frequently curve horizontally and vertically.",
+      "answer": "flimsy",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript explains that the TGV system is \"unsuitable in Japan where the ground is flimsy,\" which matches the answer \"flimsy.\" \"...it is unsuitable in Japan where the ground is flimsy and the tracks full of curves...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "An extra advantage of the Japanese electric car system is that it can act as a [38]",
+      "answer": "brake",
+      "why": "Nghe từ đây Locate Giải thích Report The excerpt mentions that one advantage of the Japanese electric car system is that \"the motor functions as a brake,\" aligning with the answer \"brake.\" \"One of the advantages of the electric car system is that the motor functions as a brake to reduce the speed of the train.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "Even after the power supply is cut off in the electric car system, electricity is still produced by [39]",
+      "answer": "magnetic Induction",
+      "why": "Nghe từ đây Locate Giải thích Report The text details that electricity is \"generated by magnetic induction,\" matching the answer \"magnetic induction.\" \"...the wheels continue revolving, keeping the motors rotating, resulting in electricity generation by magnetic induction.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t3-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "Huge improvements in power, operability and safety administration have been made possible by advances in [40]",
+      "answer": "semiconductor technologies",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript indicates that improvements were made possible by \"progress achieved recently in semiconductor technologies,\" which fits with the answer \"semiconductor technologies.\" \"In addition, by virtue of the remarkable progress achieved recently in semiconductor technologies, the electric train system has undergone tremendous improvements...\""
+    }
+  ]
+}

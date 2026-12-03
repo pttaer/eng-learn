@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2024-august-t2-listening",
+  "audio_url": "https://www.youtube.com/watch?v=Y0ZSsgpQwT4",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below write ONE WORD ONLY for each answer. NOTES OF CUSTOMER INFORMATION example information source: Included services Sydney arrival date: Accommodation criteria: answer found in the brochure [1] and accommodation 15th of [2] [3]",
+      "answer": "flights",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below write ONE WORD ONLY for each answer. NOTES OF CUSTOMER INFORMATION example information source: Included services Sydney arrival date: Accommodation criteria: answer found in the brochure [1] and accommodation 15th of [2] [3]",
+      "answer": "April",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below write ONE WORD ONLY for each answer. NOTES OF CUSTOMER INFORMATION example information source: Included services Sydney arrival date: Accommodation criteria: answer found in the brochure [1] and accommodation 15th of [2] [3]",
+      "answer": "cheapest",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN THREE WORDS OR A NUMBER for each answer. BOOKING INFORMATION Room type: [4] Credit card holder: [5] Total cost for one night: [6]",
+      "answer": "non-smoking",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN THREE WORDS OR A NUMBER for each answer. BOOKING INFORMATION Room type: [4] Credit card holder: [5] Total cost for one night: [6]",
+      "answer": "John A. Smyth",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN THREE WORDS OR A NUMBER for each answer. BOOKING INFORMATION Room type: [4] Credit card holder: [5] Total cost for one night: [6]",
+      "answer": "110 dollars",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "The [7] is within walking distance of the accommodation",
+      "answer": "Cultural Centre",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "The customer books [8]",
+      "answer": "camel ride",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "Aboriginals stone carvings are in the [9]",
+      "answer": "desert",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "The Dreamtime can be experienced beneath the [10]",
+      "answer": "stars",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "gap_fill",
+      "prompt": "Volunteer workers must be at least [11] years old",
+      "answer": "18",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "gap_fill",
+      "prompt": "Job applicants should not have [12]",
+      "answer": "police records",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "gap_fill",
+      "prompt": "Job applicants are asked to submit [13] and [14]",
+      "answer": "references",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "gap_fill",
+      "prompt": "Job applicants are asked to submit [13] and [14]",
+      "answer": "(recent) CV",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "gap_fill",
+      "prompt": "The employer will pay the expenses of [15] and phone calls.",
+      "answer": "transportation",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "gap_fill",
+      "prompt": "Complete the table below Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer People need help Duties Requirement for volunteers Service Time Wheelchair users Drive clients to scenic locations - Excellent health - must own a First Aid certificate from the [16] [17] The blind Read books to blind people - Read English clearly - No [18] is an advantage Monday mornings [19] Take care of them on holiday - have knowledge of basic first aid - good health - can elevate to a maximum of [20] 1 week in August",
+      "answer": "Red Cross",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "gap_fill",
+      "prompt": "Complete the table below Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer People need help Duties Requirement for volunteers Service Time Wheelchair users Drive clients to scenic locations - Excellent health - must own a First Aid certificate from the [16] [17] The blind Read books to blind people - Read English clearly - No [18] is an advantage Monday mornings [19] Take care of them on holiday - have knowledge of basic first aid - good health - can elevate to a maximum of [20] 1 week in August",
+      "answer": "Tuesday afternoons",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "gap_fill",
+      "prompt": "Complete the table below Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer People need help Duties Requirement for volunteers Service Time Wheelchair users Drive clients to scenic locations - Excellent health - must own a First Aid certificate from the [16] [17] The blind Read books to blind people - Read English clearly - No [18] is an advantage Monday mornings [19] Take care of them on holiday - have knowledge of basic first aid - good health - can elevate to a maximum of [20] 1 week in August",
+      "answer": "foreign accent",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "gap_fill",
+      "prompt": "Complete the table below Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer People need help Duties Requirement for volunteers Service Time Wheelchair users Drive clients to scenic locations - Excellent health - must own a First Aid certificate from the [16] [17] The blind Read books to blind people - Read English clearly - No [18] is an advantage Monday mornings [19] Take care of them on holiday - have knowledge of basic first aid - good health - can elevate to a maximum of [20] 1 week in August",
+      "answer": "Disabled Children",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "gap_fill",
+      "prompt": "Complete the table below Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer People need help Duties Requirement for volunteers Service Time Wheelchair users Drive clients to scenic locations - Excellent health - must own a First Aid certificate from the [16] [17] The blind Read books to blind people - Read English clearly - No [18] is an advantage Monday mornings [19] Take care of them on holiday - have knowledge of basic first aid - good health - can elevate to a maximum of [20] 1 week in August",
+      "answer": "75",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "gap_fill",
+      "prompt": "Agricultural work is having an [21] effect on the environment.",
+      "answer": "adverse",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "gap_fill",
+      "prompt": "Too much farming operation has caused a serious problem, which is called [22]",
+      "answer": "deforestation",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "gap_fill",
+      "prompt": "Many places now seem to look like desert rather than [23]",
+      "answer": "jungle",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "gap_fill",
+      "prompt": "One proof the article had pointed out to show that things can hardly grow in some areas is the [24]",
+      "answer": "soil samples",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "gap_fill",
+      "prompt": "The relation between the number of farmers and the acreage of woodland is [25]",
+      "answer": "inverse",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "gap_fill",
+      "prompt": "One reason for plants cannot grow is that the earth contains too much [26]",
+      "answer": "saline",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "gap_fill",
+      "prompt": "Researchers have carried out a test to show the [27] of the solution.",
+      "answer": "ionisation",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "gap_fill",
+      "prompt": "The possible range of salinity to grow plants is [28]",
+      "answer": "narrow",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "gap_fill",
+      "prompt": "The [29] in Dr Horst's books are useful and worth studying.",
+      "answer": "photographs",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "gap_fill",
+      "prompt": "The student needs a [30] to do his presentation",
+      "answer": "map",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "gap_fill",
+      "prompt": "Bees that help with pollination benefit flowers and [31]",
+      "answer": "fruit trees",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "gap_fill",
+      "prompt": "Bees produce wax that can be made into candles and [32]",
+      "answer": "polish",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "Dragonflies primarily eat [33]",
+      "answer": "mosquitoes",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "Insects in summer can be harmful because they can carry such deadly diseases as malaria, [34] and sleeping sickness",
+      "answer": "yellow fever",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "Harmful insects may destroy crops, clothes, furniture, and even the [35]",
+      "answer": "(whole) building",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "a) They are effective on a [36]",
+      "answer": "small scale",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "b) They Can bring harm to [37]",
+      "answer": "humans",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "c) Insects become [38] to the chemicals quickly.",
+      "answer": "resistant",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "These Methods are [39] than chemical methods of eliminating harmful insects.",
+      "answer": "cheaper",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t2-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "In order to control the breeding of insects, one needs to understand the insects’ [40]",
+      "answer": "life cycle",
+      "why": "Nghe từ đây Locate Report"
+    }
+  ]
+}

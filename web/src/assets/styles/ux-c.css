@@ -1127,6 +1127,7 @@
     align-items: center !important;
     justify-content: flex-start !important;
     gap: 8px !important;
+    font-family: inherit !important;
     font-size: 12.5px !important;
     color: var(--ink-secondary) !important;
     line-height: 1.2 !important;
@@ -1135,7 +1136,10 @@
     min-height: var(--touch-target-min, 44px) !important;
     height: auto !important;
     padding: 6px 8px !important;
+    background: transparent !important;
+    border: none !important;
     border-radius: var(--radius-btn, 10px) !important;
+    text-align: left !important;
     box-sizing: border-box !important;
     cursor: pointer !important;
     flex-shrink: 0 !important;

@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2024-january-t2-listening",
+  "audio_url": "https://www.youtube.com/watch?v=x8iLEjrOlRc",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "Peter and Mary’s diet will be both sensible and [1]",
+      "answer": "Practical",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states their diet will be sensible and practical. Peter: \"That’s right, sensible, and practical...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "Every two months, they can eat [2]",
+      "answer": "Pizza(s)",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states they can eat pizza once every two months, not more than once. Marry: \"No. I said once every two months...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "On Saturdays, they will go [3]",
+      "answer": "(light) walking",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript indicates they will go hiking on Sundays, not Saturdays. On Saturdays, it's light walking. Mary: \"...allowing Saturdays for the light walking exercise...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "This coming Saturday, they will go to [4]",
+      "answer": "Pine Park",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions that they will go to Pine Park this Saturday. Mary: \"This Saturday we’ll visit Pine Park.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "In every meal, there will be [5]",
+      "answer": "Fruit juice",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states that fruit juice will be a part of every meal. Mary: \"The only common factor is the fruit juice...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "multiple_choice",
+      "prompt": "",
+      "answer": "B",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript suggests both Peter and Mary prefer biscuits on Tuesdays. Peter: \"Okay, well, I’ll go for the biscuits.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "I",
+      "why": "Nghe từ đây Locate Giải thích Report Peter wants to eat ice cream on Thursdays, and the audioscript supports this. Peter: \"...I’ll eat the ice cream on Thursdays...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "multiple_choice",
+      "prompt": "",
+      "answer": "C",
+      "why": "Nghe từ đây Locate Giải thích Report Mary prefers chocolate on Thursdays as long as Peter picks ice cream. Mary: \"...I’ll have the chocolate.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "multiple_choice",
+      "prompt": "",
+      "answer": "B",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript reflects that Peter wants biscuits on Sundays, not chocolate. Peter: \"...I want biscuits again...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "I",
+      "why": "Nghe từ đây Locate Giải thích Report Mary states she will have ice cream on Sunday to finish the week. Mary: \"...with ice cream to finish the week...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "gap_fill",
+      "prompt": "Complete the table. Write NO MORE THAN TWO WORDS for each answer. Advantages of Stanfield Childcare Centre Detail Another Detail 1 Walls are [11] includes the [12] 2 Teachers are able to teach a [13] There are many special [14] 3 They [15] Surfaces daily. procedures to limit the spread of [16]",
+      "answer": "Padded",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript confirms that every room has padded walls at the center. \"...every room has padded walls.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "gap_fill",
+      "prompt": "Complete the table. Write NO MORE THAN TWO WORDS for each answer. Advantages of Stanfield Childcare Centre Detail Another Detail 1 Walls are [11] includes the [12] 2 Teachers are able to teach a [13] There are many special [14] 3 They [15] Surfaces daily. procedures to limit the spread of [16]",
+      "answer": "Corners",
+      "why": "Nghe từ đây Locate Giải thích Report Corners are mentioned as padded, thus including these in the advantages. \"This padding extends around all corners...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "gap_fill",
+      "prompt": "Complete the table. Write NO MORE THAN TWO WORDS for each answer. Advantages of Stanfield Childcare Centre Detail Another Detail 1 Walls are [11] includes the [12] 2 Teachers are able to teach a [13] There are many special [14] 3 They [15] Surfaces daily. procedures to limit the spread of [16]",
+      "answer": "Special skill",
+      "why": "Nghe từ đây Locate Giải thích Report All staff have a special skill which they teach, aligning with the answer. \"...all of them have a special skill, which they can impart to your child...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "gap_fill",
+      "prompt": "Complete the table. Write NO MORE THAN TWO WORDS for each answer. Advantages of Stanfield Childcare Centre Detail Another Detail 1 Walls are [11] includes the [12] 2 Teachers are able to teach a [13] There are many special [14] 3 They [15] Surfaces daily. procedures to limit the spread of [16]",
+      "answer": "Learning toys",
+      "why": "Nghe từ đây Locate Giải thích Report Learning toys are noted as a special feature for developing potential. \"...we have a wealth of learning toys, specially designed to develop your child's potential.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "gap_fill",
+      "prompt": "Complete the table. Write NO MORE THAN TWO WORDS for each answer. Advantages of Stanfield Childcare Centre Detail Another Detail 1 Walls are [11] includes the [12] 2 Teachers are able to teach a [13] There are many special [14] 3 They [15] Surfaces daily. procedures to limit the spread of [16]",
+      "answer": "Disinfect",
+      "why": "Nghe từ đây Locate Giải thích Report The script states that surfaces are disinfected daily. \"...we disinfect every surface at the end of every day...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "gap_fill",
+      "prompt": "Complete the table. Write NO MORE THAN TWO WORDS for each answer. Advantages of Stanfield Childcare Centre Detail Another Detail 1 Walls are [11] includes the [12] 2 Teachers are able to teach a [13] There are many special [14] 3 They [15] Surfaces daily. procedures to limit the spread of [16]",
+      "answer": "Germs",
+      "why": "Nghe từ đây Locate Giải thích Report Measures to limit the spread of germs are discussed. \"...if we feel your child is sick, we ask him or her to wear a face mask to ensure germs are not transmitted.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "multiple_choice",
+      "prompt": "[17] has her own children?",
+      "answer": "C",
+      "why": "Nghe từ đây Locate Giải thích Report Cathy is mentioned to have her own family, supporting the answer. \"...and Cathy has her own family — two little girls...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "multiple_choice",
+      "prompt": "[18] often sleeps at the center?",
+      "answer": "A",
+      "why": "Locate Giải thích Report Andrea is noted for sometimes spending nights at the center. \"...nothing can compare to Andrea, who will sometimes spend the night here...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "multiple_choice",
+      "prompt": "[19] is good with shy children?",
+      "answer": "C",
+      "why": "Locate Giải thích Report Cathy is actually stated to be the one who deals with shy children, not Bella. \"...we let Cathy, though, deal with the particularly quiet and introverted children...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "multiple_choice",
+      "prompt": "[20] is a good cook?",
+      "answer": "B",
+      "why": "Locate Giải thích Report Bella is noted for making homemade cakes, supporting the answer. \"...Cathy often gets these from Bella, who can make some of the best in town.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "gap_fill",
+      "prompt": "Complete the flowchart. Write ONE WORD ONLY for each answer. Foundation for Essay Writing Decide on [21] you like. ↓ Focus on [22] area of interest. ↓ Write [23] statement. ↓ Create [24] ↓ Ensure this [25] clearly",
+      "answer": "Topic",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript advises Eric to \"start with a topic\" he wants to explore. Ms Harris: \"Start with a topic, but not one that I necessarily suggest, but one that you want to explore.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "gap_fill",
+      "prompt": "Complete the flowchart. Write ONE WORD ONLY for each answer. Foundation for Essay Writing Decide on [21] you like. ↓ Focus on [22] area of interest. ↓ Write [23] statement. ↓ Create [24] ↓ Ensure this [25] clearly",
+      "answer": "Current",
+      "why": "Nghe từ đây Locate Giải thích Report The script states to \"break it into various current areas of discussion and relevance.\" Ms Harris: \"Break it into various current areas of discussion and relevance.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "gap_fill",
+      "prompt": "Complete the flowchart. Write ONE WORD ONLY for each answer. Foundation for Essay Writing Decide on [21] you like. ↓ Focus on [22] area of interest. ↓ Write [23] statement. ↓ Create [24] ↓ Ensure this [25] clearly",
+      "answer": "Thesis",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions Eric needs to \"think of a thesis\" and provide a \"thesis statement.\" Ms Harris: \"You’ll have to think of a thesis, and this statement could be of several types.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "gap_fill",
+      "prompt": "Complete the flowchart. Write ONE WORD ONLY for each answer. Foundation for Essay Writing Decide on [21] you like. ↓ Focus on [22] area of interest. ↓ Write [23] statement. ↓ Create [24] ↓ Ensure this [25] clearly",
+      "answer": "Outline",
+      "why": "Nghe từ đây Locate Giải thích Report An outline is necessary for clear and organized writing, as stated by Ms. Harris. Ms Harris: \"If your essay is going to be clear, it needs to be logical and organised, and this means you’ll need an outline.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "gap_fill",
+      "prompt": "Complete the flowchart. Write ONE WORD ONLY for each answer. Foundation for Essay Writing Decide on [21] you like. ↓ Focus on [22] area of interest. ↓ Write [23] statement. ↓ Create [24] ↓ Ensure this [25] clearly",
+      "answer": "Progress",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions the outline must show a \"sense of progress.\" Ms Harris: \"... there must be a sense of progress, in, more or less, a straight line, towards a goal.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "gap_fill",
+      "prompt": "There are several [26] involved in producing a good essay. The writer must think independently and give [27] examples as support, each one with a reference (which is a [28] ). The formatting must follow the [29] issued by the university, as well as the word count decided by the lecturer, although it can vary by [30]",
+      "answer": "Aspects",
+      "why": "Nghe từ đây Locate Giải thích Report Ms. Harris says, \"there are many aspects to consider,\" which aligns with the answer. Ms Harris: \"Oh, there are many aspects to consider...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "gap_fill",
+      "prompt": "There are several [26] involved in producing a good essay. The writer must think independently and give [27] examples as support, each one with a reference (which is a [28] ). The formatting must follow the [29] issued by the university, as well as the word count decided by the lecturer, although it can vary by [30]",
+      "answer": "Real-life",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript requires \"examples from real-life\" to illustrate points. Ms Harris: \"... you need examples, from real-life, to illustrate your points or sub-points.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "gap_fill",
+      "prompt": "There are several [26] involved in producing a good essay. The writer must think independently and give [27] examples as support, each one with a reference (which is a [28] ). The formatting must follow the [29] issued by the university, as well as the word count decided by the lecturer, although it can vary by [30]",
+      "answer": "Necessity",
+      "why": "Nghe từ đây Locate Giải thích Report The script regards a reference as an \"academic necessity,\" but does not define \"necessity.\" Ms Harris: \"That’s an academic necessity, without which your writing will automatically fail.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "gap_fill",
+      "prompt": "There are several [26] involved in producing a good essay. The writer must think independently and give [27] examples as support, each one with a reference (which is a [28] ). The formatting must follow the [29] issued by the university, as well as the word count decided by the lecturer, although it can vary by [30]",
+      "answer": "Style guide",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript refers to the \"university style guide.\" Ms Harris: \"...as written in the university style guide...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "gap_fill",
+      "prompt": "There are several [26] involved in producing a good essay. The writer must think independently and give [27] examples as support, each one with a reference (which is a [28] ). The formatting must follow the [29] issued by the university, as well as the word count decided by the lecturer, although it can vary by [30]",
+      "answer": "10%",
+      "why": "Nghe từ đây Locate Giải thích Report Ms. Harris mentions the essay can vary by 10% either way in terms of word count. Ms Harris: \"...perhaps 10% either way should be acceptable.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "Complete the notes. Write ONE WORD OR A NUMBER for each answer. Nicolaus Copernicus started the Copernican [34] his book published the year he was [35] and then passed away This book generated little [36] Other scientists Galileo was persecuted. [37] was killed. even the sun believed to be in [38] Modern geocentrism based on the [39] Believers also support creationism. [40] of Americans believe in this.",
+      "answer": "Revolution",
+      "why": "Nghe từ đây Locate Giải thích Report The answer \"Revolution\" is correct because the audioscript refers to the \"Copernican revolution\" in relation to Copernicus. \"This event is sometimes referred to as the Copernican revolution.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "Complete the notes. Write ONE WORD OR A NUMBER for each answer. Nicolaus Copernicus started the Copernican [34] his book published the year he was [35] and then passed away This book generated little [36] Other scientists Galileo was persecuted. [37] was killed. even the sun believed to be in [38] Modern geocentrism based on the [39] Believers also support creationism. [40] of Americans believe in this.",
+      "answer": "Sick",
+      "why": "Nghe từ đây Locate Giải thích Report The word \"sick\" is correct as Copernicus published his book when he was sick and dying. \"...he wailed until the last year of his life, when he was sick and dying...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "Complete the notes. Write ONE WORD OR A NUMBER for each answer. Nicolaus Copernicus started the Copernican [34] his book published the year he was [35] and then passed away This book generated little [36] Other scientists Galileo was persecuted. [37] was killed. even the sun believed to be in [38] Modern geocentrism based on the [39] Believers also support creationism. [40] of Americans believe in this.",
+      "answer": "Attention",
+      "why": "Nghe từ đây Locate Giải thích Report \"Attention\" is accurate since the book received scant attention after its publication. \"...the book received scant attention in the subsequent decades...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "Complete the notes. Write ONE WORD OR A NUMBER for each answer. Nicolaus Copernicus started the Copernican [34] his book published the year he was [35] and then passed away This book generated little [36] Other scientists Galileo was persecuted. [37] was killed. even the sun believed to be in [38] Modern geocentrism based on the [39] Believers also support creationism. [40] of Americans believe in this.",
+      "answer": "Bruno",
+      "why": "Nghe từ đây Locate Giải thích Report The name \"Bruno\" is correct because Giordano Bruno was mentioned as being persecuted. \"...a fellow Italian, with the surname Bruno, Giordano Bruno, who was burnt at the stake...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "Complete the notes. Write ONE WORD OR A NUMBER for each answer. Nicolaus Copernicus started the Copernican [34] his book published the year he was [35] and then passed away This book generated little [36] Other scientists Galileo was persecuted. [37] was killed. even the sun believed to be in [38] Modern geocentrism based on the [39] Believers also support creationism. [40] of Americans believe in this.",
+      "answer": "Motion",
+      "why": "Nghe từ đây Locate Giải thích Report \"Motion\" fits as it pertains to the sun being in motion around a common center of gravity. \"...even the sun. around which the Earth circled, was itself in motion around a common center of gravity.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "Complete the notes. Write ONE WORD OR A NUMBER for each answer. Nicolaus Copernicus started the Copernican [34] his book published the year he was [35] and then passed away This book generated little [36] Other scientists Galileo was persecuted. [37] was killed. even the sun believed to be in [38] Modern geocentrism based on the [39] Believers also support creationism. [40] of Americans believe in this.",
+      "answer": "Bible",
+      "why": "Nghe từ đây Locate Giải thích Report \"Bible\" is appropriate because modern geocentrism is based on literal interpretations of the Bible. \"Modern geocentrism is usually the result of literal interpretations of the Bible...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t2-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "Complete the notes. Write ONE WORD OR A NUMBER for each answer. Nicolaus Copernicus started the Copernican [34] his book published the year he was [35] and then passed away This book generated little [36] Other scientists Galileo was persecuted. [37] was killed. even the sun believed to be in [38] Modern geocentrism based on the [39] Believers also support creationism. [40] of Americans believe in this.",
+      "answer": "20 percent",
+      "why": "Nghe từ đây Locate Giải thích Report The correct percentage from the audioscript is 20% of the USA, not \"20 percent\" as written, but contextually the percentage is accurate despite the presentation error. \"...20% of the USA...\""
+    }
+  ]
+}

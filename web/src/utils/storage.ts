@@ -95,6 +95,18 @@ export interface AppStorageState {
     totalResolved: number;
   };
   catProfiles?: Partial<Record<SkillId, CatAssessmentRecord>>;
+  onboardingProfile?: OnboardingProfile;
+}
+
+export type LearnerJourney = 'fresh' | 'restarting' | 'stuck' | 'steady';
+export type LearnerPace = 'light' | 'steady' | 'focused';
+export type LearnerGoal = 'speaking' | 'listening' | 'vocab' | 'reading_writing';
+
+export interface OnboardingProfile {
+  journey: LearnerJourney;
+  pace: LearnerPace;
+  goals: LearnerGoal[];
+  completedAt: number;
 }
 
 const STORAGE_KEY = 'STARK_ENG_STATE';
@@ -351,6 +363,23 @@ export class StorageManager {
     this.saveState(state);
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('eng:level-changed', { detail: { level } }));
+    }
+  }
+
+  public static getOnboardingProfile(): OnboardingProfile | null {
+    return this.loadState().onboardingProfile ?? null;
+  }
+
+  public static setOnboardingProfile(profile: OnboardingProfile): void {
+    const state = this.loadState();
+    state.onboardingProfile = {
+      ...profile,
+      goals: [...profile.goals],
+    };
+    state.placementDone = true;
+    this.saveState(state);
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('eng:onboarding-updated', { detail: state.onboardingProfile }));
     }
   }
 

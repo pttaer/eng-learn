@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2025-october-t2-listening",
+  "audio_url": "https://www.youtube.com/watch?v=3qIYckw_PHE",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer. Theatre booking Example: Booking for Pirates Date: 8th December (afternoon) Name: Fenella [1] Contact number: 07796892326 Booking details: Type of booking: [2] with discount ---tickets: 3 adults at [3] pounds each Children under 16 at [4] pounds each Requires seats on the [5] row of the circle ---one person uses a [6] ----need to have good access to the [7] Will collect the tickets from the [8] Meals: Several people are [9] Food: [10] (cheese and tomato)",
+      "answer": "Bittens",
+      "why": "Giải thích Report Bittens"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "Type of booking: [2] with discount",
+      "answer": "group",
+      "why": "Giải thích Report group"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "---tickets: 3 adults at [3] pounds each Children under 16 at [4] pounds each",
+      "answer": "23",
+      "why": "Giải thích Report 23"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "---tickets: 3 adults at [3] pounds each Children under 16 at [4] pounds each",
+      "answer": "12.50",
+      "why": "Giải thích Report 12.50"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "Requires seats on the [5] row of the circle",
+      "answer": "back",
+      "why": "Giải thích Report back"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "gap_fill",
+      "prompt": "---one person uses a [6]",
+      "answer": "wheel chair",
+      "why": "Giải thích Report wheel chair"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "----need to have good access to the [7]",
+      "answer": "lift",
+      "why": "Giải thích Report lift"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "Will collect the tickets from the [8]",
+      "answer": "library",
+      "why": "Giải thích Report library"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "Several people are [9]",
+      "answer": "vegetarian",
+      "why": "Giải thích Report vegetarian"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "Food: [10] (cheese and tomato)",
+      "answer": "pizza",
+      "why": "Giải thích Report pizza"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "[11] They specialise in a particular type of music",
+      "answer": "C",
+      "why": "Giải thích Report C"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "[12] They organise social events",
+      "answer": "A",
+      "why": "Giải thích Report A"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "multiple_choice",
+      "prompt": "[13] They have recently won a competition",
+      "answer": "B",
+      "why": "Giải thích Report B"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "multiple_choice",
+      "prompt": "[14] They have recently recorded their first CD",
+      "answer": "A",
+      "why": "Giải thích Report A"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "multiple_choice",
+      "prompt": "[15] They participate in charity events",
+      "answer": "B",
+      "why": "Giải thích Report B"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter A, B or C. Tourism research",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter A, B or C. Tourism research",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter A, B or C. Tourism research",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter A, B or C. Tourism research",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter A, B or C. Tourism research",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter A, B or C. Tourism research",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "multiple_choice",
+      "prompt": "[27] Mexico",
+      "answer": "C",
+      "why": "Giải thích Report C"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "multiple_choice",
+      "prompt": "[28] Greece",
+      "answer": "A",
+      "why": "Giải thích Report A"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "multiple_choice",
+      "prompt": "[29] Britain",
+      "answer": "F",
+      "why": "Giải thích Report F"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "multiple_choice",
+      "prompt": "[30] India",
+      "answer": "G",
+      "why": "Giải thích Report G"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below Write NO MORE THAN TWO WORDS for each answer Working as a Patent Attorney Getting a patent Nowadays most patents are applied for by a [31] The invention has to be [32] in order to be patented A detailed [33] of the invention is required Requirements Academic qualifications e g Chemistry or [34] People with very good [35] Knowledge of a different [36] (desirable) Advantages of the job Interesting-uses range of expertise Good [37] Disadvantages of the job Sometimes quite [38] Location is inflexible Possible places of work Large [39] organisations Private practices [40] departments",
+      "answer": "company",
+      "why": "Giải thích Report company"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below Write NO MORE THAN TWO WORDS for each answer Working as a Patent Attorney Getting a patent Nowadays most patents are applied for by a [31] The invention has to be [32] in order to be patented A detailed [33] of the invention is required Requirements Academic qualifications e g Chemistry or [34] People with very good [35] Knowledge of a different [36] (desirable) Advantages of the job Interesting-uses range of expertise Good [37] Disadvantages of the job Sometimes quite [38] Location is inflexible Possible places of work Large [39] organisations Private practices [40] departments",
+      "answer": "original",
+      "why": "Giải thích Report original"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below Write NO MORE THAN TWO WORDS for each answer Working as a Patent Attorney Getting a patent Nowadays most patents are applied for by a [31] The invention has to be [32] in order to be patented A detailed [33] of the invention is required Requirements Academic qualifications e g Chemistry or [34] People with very good [35] Knowledge of a different [36] (desirable) Advantages of the job Interesting-uses range of expertise Good [37] Disadvantages of the job Sometimes quite [38] Location is inflexible Possible places of work Large [39] organisations Private practices [40] departments",
+      "answer": "description",
+      "why": "Giải thích Report description"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below Write NO MORE THAN TWO WORDS for each answer Working as a Patent Attorney Getting a patent Nowadays most patents are applied for by a [31] The invention has to be [32] in order to be patented A detailed [33] of the invention is required Requirements Academic qualifications e g Chemistry or [34] People with very good [35] Knowledge of a different [36] (desirable) Advantages of the job Interesting-uses range of expertise Good [37] Disadvantages of the job Sometimes quite [38] Location is inflexible Possible places of work Large [39] organisations Private practices [40] departments",
+      "answer": "engineering",
+      "why": "Giải thích Report engineering"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below Write NO MORE THAN TWO WORDS for each answer Working as a Patent Attorney Getting a patent Nowadays most patents are applied for by a [31] The invention has to be [32] in order to be patented A detailed [33] of the invention is required Requirements Academic qualifications e g Chemistry or [34] People with very good [35] Knowledge of a different [36] (desirable) Advantages of the job Interesting-uses range of expertise Good [37] Disadvantages of the job Sometimes quite [38] Location is inflexible Possible places of work Large [39] organisations Private practices [40] departments",
+      "answer": "communication",
+      "why": "Giải thích Report communication"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below Write NO MORE THAN TWO WORDS for each answer Working as a Patent Attorney Getting a patent Nowadays most patents are applied for by a [31] The invention has to be [32] in order to be patented A detailed [33] of the invention is required Requirements Academic qualifications e g Chemistry or [34] People with very good [35] Knowledge of a different [36] (desirable) Advantages of the job Interesting-uses range of expertise Good [37] Disadvantages of the job Sometimes quite [38] Location is inflexible Possible places of work Large [39] organisations Private practices [40] departments",
+      "answer": "language",
+      "why": "Giải thích Report language"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below Write NO MORE THAN TWO WORDS for each answer Working as a Patent Attorney Getting a patent Nowadays most patents are applied for by a [31] The invention has to be [32] in order to be patented A detailed [33] of the invention is required Requirements Academic qualifications e g Chemistry or [34] People with very good [35] Knowledge of a different [36] (desirable) Advantages of the job Interesting-uses range of expertise Good [37] Disadvantages of the job Sometimes quite [38] Location is inflexible Possible places of work Large [39] organisations Private practices [40] departments",
+      "answer": "salary",
+      "why": "Giải thích Report salary"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below Write NO MORE THAN TWO WORDS for each answer Working as a Patent Attorney Getting a patent Nowadays most patents are applied for by a [31] The invention has to be [32] in order to be patented A detailed [33] of the invention is required Requirements Academic qualifications e g Chemistry or [34] People with very good [35] Knowledge of a different [36] (desirable) Advantages of the job Interesting-uses range of expertise Good [37] Disadvantages of the job Sometimes quite [38] Location is inflexible Possible places of work Large [39] organisations Private practices [40] departments",
+      "answer": "lonely",
+      "why": "Giải thích Report lonely"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below Write NO MORE THAN TWO WORDS for each answer Working as a Patent Attorney Getting a patent Nowadays most patents are applied for by a [31] The invention has to be [32] in order to be patented A detailed [33] of the invention is required Requirements Academic qualifications e g Chemistry or [34] People with very good [35] Knowledge of a different [36] (desirable) Advantages of the job Interesting-uses range of expertise Good [37] Disadvantages of the job Sometimes quite [38] Location is inflexible Possible places of work Large [39] organisations Private practices [40] departments",
+      "answer": "industrial",
+      "why": "Giải thích Report industrial"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t2-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below Write NO MORE THAN TWO WORDS for each answer Working as a Patent Attorney Getting a patent Nowadays most patents are applied for by a [31] The invention has to be [32] in order to be patented A detailed [33] of the invention is required Requirements Academic qualifications e g Chemistry or [34] People with very good [35] Knowledge of a different [36] (desirable) Advantages of the job Interesting-uses range of expertise Good [37] Disadvantages of the job Sometimes quite [38] Location is inflexible Possible places of work Large [39] organisations Private practices [40] departments",
+      "answer": "government",
+      "why": "Giải thích Report government"
+    }
+  ]
+}

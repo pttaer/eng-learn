@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2025-november-t1-listening",
+  "audio_url": "https://www.youtube.com/watch?v=zELfFeV1_Uo",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "Visa type: a [1]",
+      "answer": "blue card",
+      "why": "Giải thích Report blue card"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "Availability for work: from [2] to October",
+      "answer": "July",
+      "why": "Giải thích Report July"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "Heard about job: from the [3]",
+      "answer": "website",
+      "why": "Giải thích Report website"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "Busiest month is [4]",
+      "answer": "September",
+      "why": "Giải thích Report September"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "Exact picking dates depend on the [5]",
+      "answer": "weather",
+      "why": "Giải thích Report weather"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "gap_fill",
+      "prompt": "Pickers over 18 will earn £ [6] an hour",
+      "answer": "5.60",
+      "why": "Giải thích Report 5.60"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "None on the farm but there is a [7] nearby",
+      "answer": "campsite",
+      "why": "Giải thích Report campsite"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "Pickers are advised to travel around by [8]",
+      "answer": "bike",
+      "why": "Giải thích Report bike"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "Only pickers with a [9] will be allowed to work",
+      "answer": "passport",
+      "why": "Giải thích Report passport"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "Pickers must bring lunch and a day's supply of [10]",
+      "answer": "water",
+      "why": "Giải thích Report water"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "[11] Shop",
+      "answer": "H",
+      "why": "Giải thích Report H"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "[12] Playground",
+      "answer": "G",
+      "why": "Giải thích Report G"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "gap_fill",
+      "prompt": "[13] Spa",
+      "answer": "I",
+      "why": "Giải thích Report I"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "multiple_choice",
+      "prompt": "[14] Weights room",
+      "answer": "D",
+      "why": "Giải thích Report D"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "multiple_choice",
+      "prompt": "[15] Gym",
+      "answer": "B",
+      "why": "Report"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "multiple_choice",
+      "prompt": "[16] Massage room",
+      "answer": "E",
+      "why": "Giải thích Report B"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "A,D",
+      "why": "Giải thích Report A D"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "A,D",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "B,C",
+      "why": "Giải thích Report B C"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "B,C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A,B or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A,B or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A,B or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A,B or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A,B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "multiple_choice",
+      "prompt": "[26] Andrew Coleman",
+      "answer": "C",
+      "why": "Giải thích Report C"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "multiple_choice",
+      "prompt": "[27] Professor Massey",
+      "answer": "G",
+      "why": "Giải thích Report G"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "multiple_choice",
+      "prompt": "[28] Richard Bernard",
+      "answer": "F",
+      "why": "Giải thích Report F"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "multiple_choice",
+      "prompt": "[29] Professor Lowndes",
+      "answer": "A",
+      "why": "Giải thích Report A"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "multiple_choice",
+      "prompt": "[30] Maria Darling",
+      "answer": "E",
+      "why": "Giải thích Report E"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write ONE WORD ONLY for each answer. Benefits of using drama activities in the classroom Child's personal development Group participation develops [31] in own ideas Unscripted, imaginative activities allow children to take [32] Child's educational development Working as a group teaches the importance of [33] to others Performing makes children [34] for their learning and behavior Role-play can be used: as a form of [35] For children experiencing problems to help children be objective about their behaviour problems to explore controversial issues with a class in a [36] environment to explore children's self-knowledge and understanding of [37] Advantages of using role-play in the study of history Drama activities increase children's [38] in class Makes it easier for children to [39] and understand bistorical events Can find answers to [40] In history to see why certain decisions were made",
+      "answer": "confidence",
+      "why": "Giải thích Report confidence"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write ONE WORD ONLY for each answer. Benefits of using drama activities in the classroom Child's personal development Group participation develops [31] in own ideas Unscripted, imaginative activities allow children to take [32] Child's educational development Working as a group teaches the importance of [33] to others Performing makes children [34] for their learning and behavior Role-play can be used: as a form of [35] For children experiencing problems to help children be objective about their behaviour problems to explore controversial issues with a class in a [36] environment to explore children's self-knowledge and understanding of [37] Advantages of using role-play in the study of history Drama activities increase children's [38] in class Makes it easier for children to [39] and understand bistorical events Can find answers to [40] In history to see why certain decisions were made",
+      "answer": "risks",
+      "why": "Giải thích Report risks"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write ONE WORD ONLY for each answer. Benefits of using drama activities in the classroom Child's personal development Group participation develops [31] in own ideas Unscripted, imaginative activities allow children to take [32] Child's educational development Working as a group teaches the importance of [33] to others Performing makes children [34] for their learning and behavior Role-play can be used: as a form of [35] For children experiencing problems to help children be objective about their behaviour problems to explore controversial issues with a class in a [36] environment to explore children's self-knowledge and understanding of [37] Advantages of using role-play in the study of history Drama activities increase children's [38] in class Makes it easier for children to [39] and understand bistorical events Can find answers to [40] In history to see why certain decisions were made",
+      "answer": "listening",
+      "why": "Giải thích Report listening"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write ONE WORD ONLY for each answer. Benefits of using drama activities in the classroom Child's personal development Group participation develops [31] in own ideas Unscripted, imaginative activities allow children to take [32] Child's educational development Working as a group teaches the importance of [33] to others Performing makes children [34] for their learning and behavior Role-play can be used: as a form of [35] For children experiencing problems to help children be objective about their behaviour problems to explore controversial issues with a class in a [36] environment to explore children's self-knowledge and understanding of [37] Advantages of using role-play in the study of history Drama activities increase children's [38] in class Makes it easier for children to [39] and understand bistorical events Can find answers to [40] In history to see why certain decisions were made",
+      "answer": "responsible",
+      "why": "Giải thích Report responsible"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write ONE WORD ONLY for each answer. Benefits of using drama activities in the classroom Child's personal development Group participation develops [31] in own ideas Unscripted, imaginative activities allow children to take [32] Child's educational development Working as a group teaches the importance of [33] to others Performing makes children [34] for their learning and behavior Role-play can be used: as a form of [35] For children experiencing problems to help children be objective about their behaviour problems to explore controversial issues with a class in a [36] environment to explore children's self-knowledge and understanding of [37] Advantages of using role-play in the study of history Drama activities increase children's [38] in class Makes it easier for children to [39] and understand bistorical events Can find answers to [40] In history to see why certain decisions were made",
+      "answer": "therapy",
+      "why": "Giải thích Report therapy"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write ONE WORD ONLY for each answer. Benefits of using drama activities in the classroom Child's personal development Group participation develops [31] in own ideas Unscripted, imaginative activities allow children to take [32] Child's educational development Working as a group teaches the importance of [33] to others Performing makes children [34] for their learning and behavior Role-play can be used: as a form of [35] For children experiencing problems to help children be objective about their behaviour problems to explore controversial issues with a class in a [36] environment to explore children's self-knowledge and understanding of [37] Advantages of using role-play in the study of history Drama activities increase children's [38] in class Makes it easier for children to [39] and understand bistorical events Can find answers to [40] In history to see why certain decisions were made",
+      "answer": "safe",
+      "why": "Giải thích Report safe"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write ONE WORD ONLY for each answer. Benefits of using drama activities in the classroom Child's personal development Group participation develops [31] in own ideas Unscripted, imaginative activities allow children to take [32] Child's educational development Working as a group teaches the importance of [33] to others Performing makes children [34] for their learning and behavior Role-play can be used: as a form of [35] For children experiencing problems to help children be objective about their behaviour problems to explore controversial issues with a class in a [36] environment to explore children's self-knowledge and understanding of [37] Advantages of using role-play in the study of history Drama activities increase children's [38] in class Makes it easier for children to [39] and understand bistorical events Can find answers to [40] In history to see why certain decisions were made",
+      "answer": "morality",
+      "why": "Giải thích Report morality"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write ONE WORD ONLY for each answer. Benefits of using drama activities in the classroom Child's personal development Group participation develops [31] in own ideas Unscripted, imaginative activities allow children to take [32] Child's educational development Working as a group teaches the importance of [33] to others Performing makes children [34] for their learning and behavior Role-play can be used: as a form of [35] For children experiencing problems to help children be objective about their behaviour problems to explore controversial issues with a class in a [36] environment to explore children's self-knowledge and understanding of [37] Advantages of using role-play in the study of history Drama activities increase children's [38] in class Makes it easier for children to [39] and understand bistorical events Can find answers to [40] In history to see why certain decisions were made",
+      "answer": "participation",
+      "why": "Giải thích Report participation"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write ONE WORD ONLY for each answer. Benefits of using drama activities in the classroom Child's personal development Group participation develops [31] in own ideas Unscripted, imaginative activities allow children to take [32] Child's educational development Working as a group teaches the importance of [33] to others Performing makes children [34] for their learning and behavior Role-play can be used: as a form of [35] For children experiencing problems to help children be objective about their behaviour problems to explore controversial issues with a class in a [36] environment to explore children's self-knowledge and understanding of [37] Advantages of using role-play in the study of history Drama activities increase children's [38] in class Makes it easier for children to [39] and understand bistorical events Can find answers to [40] In history to see why certain decisions were made",
+      "answer": "remember",
+      "why": "Giải thích Report remember"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t1-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write ONE WORD ONLY for each answer. Benefits of using drama activities in the classroom Child's personal development Group participation develops [31] in own ideas Unscripted, imaginative activities allow children to take [32] Child's educational development Working as a group teaches the importance of [33] to others Performing makes children [34] for their learning and behavior Role-play can be used: as a form of [35] For children experiencing problems to help children be objective about their behaviour problems to explore controversial issues with a class in a [36] environment to explore children's self-knowledge and understanding of [37] Advantages of using role-play in the study of history Drama activities increase children's [38] in class Makes it easier for children to [39] and understand bistorical events Can find answers to [40] In history to see why certain decisions were made",
+      "answer": "problems",
+      "why": "Giải thích Report problems"
+    }
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2024-february-t1-listening",
+  "audio_url": "https://www.youtube.com/watch?v=es-BuuTor2Y",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "Complete the notes. Write NO MORE THAN TWO WORDS AND/OR NUMBERS for each answer. Basic Details of Project Example Pre-phase involves selecting rooms & [1] Phase 1: time needed: 3 days staff involved: Jenna, Marco, & [2] Phase 2: time needed: [3] staff involved: [4] , with assistance from [5]",
+      "answer": "equipment",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript indicates Marcus mentions deciding on equipment needed, aligning with the answer \"equipment.\" Marcus: ... we have to decide on the equipment needed as well."
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "staff involved: Jenna, Marco, & [2]",
+      "answer": "Fred",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states that Fred will be involved in Phase 1 because Susan is busy. This matches the answer \"Fred.\" Ella: Let’s just take Fred instead."
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "time needed: [3]",
+      "answer": "6/ six days",
+      "why": "Nghe từ đây Locate Giải thích Report Ella confirms that Phase 2 will take six days, which matches the answer \"6/six days.\" Ella: I scheduled six."
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "staff involved: [4] , with assistance from [5]",
+      "answer": "Mike",
+      "why": "Nghe từ đây Locate Giải thích Report Ella mentions that Mike will be the main person involved in Phase 2, matching the answer \"Mike.\" Ella: ... so Mike alone will be the main man on this part."
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "staff involved: [4] , with assistance from [5]",
+      "answer": "Leo",
+      "why": "Nghe từ đây Locate Giải thích Report Marcus mentions arranging for Leo to help, aligning with the answer \"Leo.\" Marcus: ... I can arrange Leo to chip in some time and advice."
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "[11]",
+      "answer": "E",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states they will fix the leaky roof from 8 a.m. to noon. \"so instead we’ll fix that leaky roof. That’s a four-hour job...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "[12]",
+      "answer": "A",
+      "why": "Nghe từ đây Locate Giải thích Report After noon, they will address the birds, which matches with A: Birds in ceiling. \"it’s more logical to get rid of those birds’ nests there. It’s a small job...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "multiple_choice",
+      "prompt": "[13]",
+      "answer": "D",
+      "why": "Nghe từ đây Locate Giải thích Report After noon, they will address the birds, which matches with A: Birds in ceiling. \"it’s more logical to get rid of those birds’ nests there. It’s a small job...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "multiple_choice",
+      "prompt": "[14]",
+      "answer": "F",
+      "why": "Nghe từ đây Locate Giải thích Report The task from 3 pm to 4 pm is painting which is related to F: Staining on walls. \"but two of us, including myself, will remain here to paint over that discoloured patch of wall...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "multiple_choice",
+      "prompt": "[15]",
+      "answer": "C",
+      "why": "Nghe từ đây Locate Giải thích Report The last task involves fixing electrical issues, matching C: Electrical fault. \"in the last hour of our working day, we’ll fix up that problem with the wiring.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "gap_fill",
+      "prompt": "The stained walls will be painted [16]",
+      "answer": "yellow",
+      "why": "Nghe từ đây Locate Giải thích Report The worker agrees to paint the wall yellow, which matches the answer. \"Well that’s the point. I’d prefer it to be yellow, to match the furniture. ... Yellow it is.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "gap_fill",
+      "prompt": "Extra paint will be left in the [17]",
+      "answer": "garden shed",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript specifies the extra paint will be left in the garden shed. \"I’ll just leave it in the garden shed, the one next to the main classroom.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "gap_fill",
+      "prompt": "The baby birds will be given to a [18]",
+      "answer": "wildlife reserve",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions the baby birds will be given to a wildlife reserve. \"so there must be some young ones in a nest. I just thought you’d like to know that we can give them to a wildlife reserve.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "gap_fill",
+      "prompt": "The fallen tree will be used as [19]",
+      "answer": "firewood",
+      "why": "Nghe từ đây Locate Giải thích Report The fallen tree will be used as firewood, which matches the answer. \"we’ll cut it up into small pieces and that can be firewood...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "gap_fill",
+      "prompt": "The smaller parts of the tree will be put in a [20]",
+      "answer": "garden bin",
+      "why": "Nghe từ đây Locate Giải thích Report Smaller parts of the tree will be put in the garden bin. \"I’ve noticed also that the university has a garden bin, for the smaller items — leaves and sticks and bark, and so on...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "gap_fill",
+      "prompt": "Complete the table. Write NO MORE THAN TWO WORDS for each answer. Subject Textbook Used Criticism of this book Social History [21] It is [22] Cultural Studies [23] It [24] [25] Government in Action It is [26]",
+      "answer": "Welfare State",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript confirms that the textbook for Social History is 'Welfare State'. Susan: \"...although I would say that the textbook is more interesting. ‘Welfare State’.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "gap_fill",
+      "prompt": "Complete the table. Write NO MORE THAN TWO WORDS for each answer. Subject Textbook Used Criticism of this book Social History [21] It is [22] Cultural Studies [23] It [24] [25] Government in Action It is [26]",
+      "answer": "too long",
+      "why": "Nghe từ đây Locate Giải thích Report David and Steve both agree that 'Welfare State' is too long, with David saying it has 458 pages. David: \"...but look how many pages it has. 458!\" Steve: \"I agree. It’s just too long to be easily read.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "gap_fill",
+      "prompt": "Complete the table. Write NO MORE THAN TWO WORDS for each answer. Subject Textbook Used Criticism of this book Social History [21] It is [22] Cultural Studies [23] It [24] [25] Government in Action It is [26]",
+      "answer": "in perspective",
+      "why": "Locate Giải thích Report The textbook for Cultural Studies is mentioned as 'In Perspective.' David: \"The book you’re thinking of is ‘In Perspective’.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "gap_fill",
+      "prompt": "Complete the table. Write NO MORE THAN TWO WORDS for each answer. Subject Textbook Used Criticism of this book Social History [21] It is [22] Cultural Studies [23] It [24] [25] Government in Action It is [26]",
+      "answer": "oversimplifies",
+      "why": "Nghe từ đây Locate Giải thích Report The script notes that 'In Perspective' oversimplifies a complex subject. David: \"...but the book itself certainly oversimplifies a very complex subject.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "gap_fill",
+      "prompt": "Complete the table. Write NO MORE THAN TWO WORDS for each answer. Subject Textbook Used Criticism of this book Social History [21] It is [22] Cultural Studies [23] It [24] [25] Government in Action It is [26]",
+      "answer": "Political Theory",
+      "why": "Nghe từ đây Locate Giải thích Report The textbook 'Government in Action' is confirmed to be for Political Theory. Susan: \"It’s the textbook for ‘Political Theory’.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "gap_fill",
+      "prompt": "Complete the table. Write NO MORE THAN TWO WORDS for each answer. Subject Textbook Used Criticism of this book Social History [21] It is [22] Cultural Studies [23] It [24] [25] Government in Action It is [26]",
+      "answer": "not relevant",
+      "why": "Nghe từ đây Locate Giải thích Report They state that 'Government in Action' is not relevant to their situation. Steve: \"...it’s not even relevant to us here.\" David: \"...it’s not relevant to us at all...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "multiple_choice",
+      "prompt": "[27] Steve",
+      "answer": "C",
+      "why": "Nghe từ đây Locate Giải thích Report Steve states that Cultural Studies is the best subject for him. Steve: \"Cultural Studies is by far the best...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "gap_fill",
+      "prompt": "[28] David",
+      "answer": "S",
+      "why": "Nghe từ đây Locate Giải thích Report David expresses a preference for Social History. David: \"...I’d say Social History is the most rewarding for me.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "gap_fill",
+      "prompt": "[29] Susan",
+      "answer": "P",
+      "why": "Nghe từ đây Locate Giải thích Report Susan favors Political Theory as the best. Susan: \"...but Political Theory is, in fact, the best...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "gap_fill",
+      "prompt": "[30] Olive",
+      "answer": "P",
+      "why": "Nghe từ đây Giải thích Report Olive chooses Political Theory because of her political interest and career goals. Olive: \"...so Political Theory would be the one I’d pick.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "B,C,E",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions increased use of machines leading to fewer workers needed, which means 'more machines' is typical of modern farming. \"...it can all be controlled by just a dozen farm workers pushing the right button.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "B,C,E",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "B,C,E",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "Complete the table. Write NO MORE THAN TWO WORDS for each answer. Possible Solution Important Factor Examples tourism Locals must [36] Daylesford area uses its [37] using the [38] - is [39] by its distinctive product - must market the idea effectively Shepparton is known for its [40]",
+      "answer": "participate",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript emphasizes the importance of locals participating in tourism initiatives. \"...the local residents themselves participate...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "Complete the table. Write NO MORE THAN TWO WORDS for each answer. Possible Solution Important Factor Examples tourism Locals must [36] Daylesford area uses its [37] using the [38] - is [39] by its distinctive product - must market the idea effectively Shepparton is known for its [40]",
+      "answer": "natural springs",
+      "why": "Nghe từ đây Locate Giải thích Report The Daylesford area using its natural springs is directly mentioned in the audioscript. \"...the Daylesford area has developed a tourist industry based on the natural springs...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "Complete the table. Write NO MORE THAN TWO WORDS for each answer. Possible Solution Important Factor Examples tourism Locals must [36] Daylesford area uses its [37] using the [38] - is [39] by its distinctive product - must market the idea effectively Shepparton is known for its [40]",
+      "answer": "local product",
+      "why": "Nghe từ đây Locate Giải thích Report Utilizing local products is mentioned as a solution, aligning with 'using the local product'. \"...utilise the predominant local product...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "- is [39] by its distinctive product",
+      "answer": "characterized/characterised",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states a country area must be characterized by its specific product. \"...important here that the country area is not only characterised by a specific product.."
+    },
+    {
+      "id": "ielts-mock-test-2024-february-t1-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "Complete the table. Write NO MORE THAN TWO WORDS for each answer. Possible Solution Important Factor Examples tourism Locals must [36] Daylesford area uses its [37] using the [38] - is [39] by its distinctive product - must market the idea effectively Shepparton is known for its [40]",
+      "answer": "mature cheese(s)",
+      "why": "Nghe từ đây Locate Giải thích Report Shepparton is specifically mentioned for its mature cheeses. \"...Shepparton for mature cheeses...\""
+    }
+  ]
+}

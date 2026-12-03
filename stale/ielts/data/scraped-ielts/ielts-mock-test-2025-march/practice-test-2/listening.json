@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2025-march-t2-listening",
+  "audio_url": "https://www.youtube.com/watch?v=SGfwSrYpV9Y",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "[1]",
+      "answer": "a continental",
+      "why": "The keywords concerned in Q1 are “cost”, “$50” and “breakfast”. From the question, we can presume that the answer must be an adjective. Woman asks about the price of the hotel for one night, and the man says it’s $50 per night including a continental breakfast. So the answer must be a continental."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "[2]",
+      "answer": "buffet dinner",
+      "why": "The keywords concerned in Q2 are “highly”, “recommend” and “evening”. From the question, we can presume that the answer must be a noun. The man says he thoroughly recommend the buffet dinner. Highly is equal to thoroughly. So the answer must be buffet dinner."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "On the south side of Edgeware [3]",
+      "answer": "Common",
+      "why": "The keywords concerned in Q3 are “Belfield Grande”, “south” and “Edgeware”. From the question, we can presume that the answer must be a noun. The woman asks whether there is other recommended hotel and the man recommends Belfield Grande on the south side of Edgeware Common. So the answer must be Common."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "[4] )",
+      "answer": "booked online",
+      "why": "The keywords concerned in Q4 are “$10” and “discount”. From the question, we can presume that the answer must be a verb. The man says Belfield Grande costs $55 per night but there’s $10 discount if you booked online. So the answer must be booked online."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "[5]",
+      "answer": "all meals",
+      "why": "The keywords concerned in Q5 are “price” and “inclusive”. From the question, we can presume that the answer must be a noun. The man says Belfield Grande’s price is inclusive of all meals. So the answer must be all meals."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "gap_fill",
+      "prompt": "[6]",
+      "answer": "guests' lounge",
+      "why": "The keyword concerned in Q6 is “served”. From the question, we can presume that the answer must be a noun. The man says all meals are served in the guests’ lounge. So the answer must be guests’ lounge."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "[7]",
+      "answer": "Maple View",
+      "why": "The keyword concerned in Q7 is “hotel”. From the question, we can presume that the answer must be a name of the hotel. The woman asks if there’s any other recommended hotel and the man recommends the Maple View hotel. So the answer must be Maple View."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "At the entrance to the [8] zone",
+      "answer": "pedestrian",
+      "why": "The keywords concerned in Q8 are “entrance” and “zone”. From the question, we can presume that the answer must be a noun. The man says the hotel is at the entrance to the pedestrian zone. So the answer must be pedestrian."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "$28 weekdays and $40 on weekends and [9]",
+      "answer": "bank holidays",
+      "why": "The keywords concerned in Q9 are “$40” and “weekend”. From the question, we can presume that the answer must be a noun. The man says the hotel costs $28 on weekdays but cost $40 on weekends and bank holidays. So the answer must be bank holidays."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "must book well [10]",
+      "answer": "in advance",
+      "why": "The keywords concerned in Q10 are “book” and “well”. The man says the woman should book well in advance of her stay. So the answer must be in advance."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "[11] Left Luggage office",
+      "answer": "G",
+      "why": "In order to answer Q11, we need to find the position of the Left Luggage Office. The tour guide says the taxi rank is sandwiched between Great Northern Hotel and the Left Luggage office. Taxi rank is the Taxi Waiting Area. So the answer must be G."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "[12] Underground station",
+      "answer": "H",
+      "why": "In order to answer Q12, we need to find the position of the Underground station. The tour guide says the Underground station is right at the corner, in between the entrance and the exit nearest to the Great Northern hotel. So the answer must be H."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "multiple_choice",
+      "prompt": "[13] Burgerland",
+      "answer": "E",
+      "why": "In order to answer Q13, we need to find the position of the Burgerland. The tour guide says the Burgerland is the first shop on the right side after crossing the ticket barriers. So the answer must be E."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "multiple_choice",
+      "prompt": "[14] Ticket office",
+      "answer": "F",
+      "why": "In order to answer Q14, we need to find the position of the ticket office. The tour guide says the Disabled Meeting Point is in between WC and ticket office. So the answer must be F."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "multiple_choice",
+      "prompt": "[15] Pizzeria",
+      "answer": "C",
+      "why": "In order to answer Q15, we need to find the position of the pizzeria. The tour guide says that after going up the escalators, you will find the pizzeria in the second building on your left. So the answer must be C."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "multiple_choice",
+      "prompt": "[16] Platform 9 3/4",
+      "answer": "B",
+      "why": "In order to answer Q16, we need to find the position of the Platform 9 3/4. The tour guide says that after passing the second building which contains pizzeria, take the escalator down again to ground floor, turn right and carry on walking while keeping the ticket barrier on the left then you will find the Platform 9 3/4. So the answer must be B."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "B,E",
+      "why": "In order to answer Q22, we need to find the first main source of funding for the project. Steve says the grant has been approved for 3 years so they have to provide it now that the project is going ahead. So the answer must be B. a college grant. In order to answer Q23, we need to find the second main source of funding for the project. Steve say the incoming government promised to cover 70% of the cost but broke the promise, the College Donors Club covered 10% of the cost but the anonymous donor covered the 60% left. So the anonymous donor is the second main source of funding. Anonymous donor is equal to unnamed patron. So the answer must be E. an unnamed patron."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "B,E",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "A,B",
+      "why": "In order to answer Q24, we need to find the first new item added to the plan. Steve says the anonymous donor insisted on building larger gym. So the answer must be A. a larger gym. In order to answer Q25, we need to find the second new item added to the plan. Steve says the anonymous donor insisted on adding a relaxation room. So the answer must be B. a relaxation room."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "A,B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "multiple_choice",
+      "prompt": "[26] International Markets",
+      "answer": "C",
+      "why": "The keywords concerned in Q26 are ”International Markets”. Steve asks if Melisa would join him in International Markets and Product Placement modules and Melisa says that she will join the first one, which is International Markets, if Steve twist her arm. Twist somebody’s arm means persuade, that means Melisa will study International Markets if Steve persuades her. So the answer must be C. she might study it."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "multiple_choice",
+      "prompt": "[27] Product Placement",
+      "answer": "B",
+      "why": "The keywords concerned in Q27 are “Product Placement”. Melisa says that Product Placement is nonsense and boring so she will not study it. So the answer must be B. she won’t study it."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "multiple_choice",
+      "prompt": "[28] Organisational Behaviour",
+      "answer": "A",
+      "why": "The keywords concerned in Q28 are “Organisational Behaviour”. Melisa says that Organisational Behaviour is a requirement for HR so she will study it. So the answer must be A. she will study it."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "multiple_choice",
+      "prompt": "[29] Managing People",
+      "answer": "A",
+      "why": "The keywords concerned in Q29 are “Managing People”. Melisa says that Managing People is a requirement for HR so she will study it. So the answer must be A. she will study it."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "multiple_choice",
+      "prompt": "[30] Public Relations",
+      "answer": "C",
+      "why": "The keywords concerned in Q30 are “Public Relations”. Melisa says that she hasn’t ruled Public Relations but she need some time to think. So the answer must be C. she might study it."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "gap_fill",
+      "prompt": "It seems that personality tests are part of our [31] as they fulfil a basic human need to understand motivation,",
+      "answer": "everyday lives",
+      "why": "The keywords concerned in Q31 are “personality tests”. The woman says that personality test pervades our everyday lives. Pervade is equal to be part of. So the answer must be everyday lives."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "gap_fill",
+      "prompt": "Understanding why we communicate and [32] others in the way that we do is revealed by personality tests.",
+      "answer": "co-operate with",
+      "why": "The keyword concerned in Q32 is “communicate”. The woman says that Understanding our personality affects the way we communicate and cooperate with others. So the answer must be cooperate with."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "believed to have [33] by the British Psychological Society",
+      "answer": "zero validity",
+      "why": "The keywords concerned in Q33 are “Graphology” and “the British Psychological Society”. The woman says that Graphology is ranked ‘zero validity’ by the British Psychological Society. So the answer must be zero validity."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "can be biased by a/an [34] subjectivity: however, on the plus side, it is quick and easy to use",
+      "answer": "element of",
+      "why": "The keyword concerned in Q34 is “subjectivity”. The woman says that an element of subjectivity affects certain criterias of the test. So the answer must be element of."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "respected [35] like the Tavistock Clinic",
+      "answer": "mental health organisations",
+      "why": "The keywords concerned in Q35 are “Rorschach”, “respected” and “Tavistock Clinic”. The woman says that the Rorschach test is used by prestigious mental health organisations like the Tavistock Clinic. Prestigious is equal to respected So the answer must be mental health organisations."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "a major problem of the test is that it is affected by [36]",
+      "answer": "cultural bias",
+      "why": "The keyword concerned in Q36 is “affected”. The woman says that the Rorschach test is subject to cultural bias. Affected is equal to subject to So the answer must be cultural bias."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "individual response to [37] that are ranked in order of preference",
+      "answer": "coloured cards",
+      "why": "The keywords concerned in Q37 are “Luscher” and “rank in order of preference”. The woman says that individual has to rank coloured cards in order of preference. So the answer must be coloured cards."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "seemingly a [38] of psychological assessment",
+      "answer": "convincing tool",
+      "why": "The keywords concerned in Q38 are “psychological assessment”. The woman says that the test is more of a convincing tool of psychological assessment than many other personality tests. So the answer must be convincing tool."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "how an individual creates stories based on a set of cards featuring [39] in ambiguous scenes",
+      "answer": "groups of people",
+      "why": "The keywords concerned in Q39 are “TAT”, “cards”and “ambiguous scenes”. The woman says that the TAT test requires individual to create stories based on a set of cards involving groups of people in ambiguous scenes. So the answer must be groups of people."
+    },
+    {
+      "id": "ielts-mock-test-2025-march-t2-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "due to the [40] a universally agreed method of scoring and standardised cards, individual comparisons are problematic",
+      "answer": "lack of",
+      "why": "The keywords concerned in Q40 are “universally agreed method of scoring and standardised cards, individual comparisons are problematic”. The woman says that the TAT test is criticized due to the lack of standardisation of the cards and scoring systems, making comparisons between individuals problematic. Standardisation is equal to universally agreed method. So the answer must be lack of."
+    }
+  ]
+}

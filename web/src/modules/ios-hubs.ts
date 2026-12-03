@@ -7,6 +7,7 @@ import {
   getDiscoveryTier,
   isFeatureHighlighted,
   isNewlyUnlocked,
+  isUnlockAllToolsEnabled,
   setUnlockAllTools,
 } from '../core/progressive-guide';
 import { ParentHubId, RouteId } from '../core/router';
@@ -133,48 +134,6 @@ function renderGroupedSection(
   });
 
   return section;
-}
-
-function renderProgressiveDisclosureBlock(
-  hiddenRows: HubRowSpec[],
-  onSelect: (row: HubRowSpec) => void,
-  onUnlockAll: () => void
-): HTMLElement {
-  const wrap = document.createElement('section');
-  wrap.className = 'ios-grouped-section';
-  wrap.innerHTML = `
-    <div class="ios-more-tools-head">
-      <span class="ios-section-kicker">${t('hub.unlock_later_kicker', undefined, 'UNLOCKING AS YOU PRACTICE')}</span>
-      <button type="button" class="btn-unlock-all-tools">
-        ${t('hub.unlock_all_tools', undefined, 'Show all')}
-      </button>
-    </div>
-    <details class="ios-more-tools">
-      <summary class="ios-more-tools-summary">
-        <span>${t('hub.more_tools_summary', { count: hiddenRows.length }, `Explore ${hiddenRows.length} more tools when ready`)}</span>
-        <span class="ios-row-chev" aria-hidden="true">${icon('chevronRight', 16)}</span>
-      </summary>
-      <div class="ios-grouped-list ios-more-tools-list">
-        ${buildRowsHtml(hiddenRows)}
-      </div>
-    </details>
-  `;
-
-  wrap.querySelector('.btn-unlock-all-tools')?.addEventListener('click', () => {
-    AudioSynthesizer.play('click');
-    setUnlockAllTools(true);
-    onUnlockAll();
-  });
-
-  const rowMap = new Map(hiddenRows.map((r) => [r.id, r]));
-  wrap.querySelectorAll<HTMLButtonElement>('.ios-grouped-row').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const spec = rowMap.get(btn.dataset.rowId || '');
-      if (spec) onSelect(spec);
-    });
-  });
-
-  return wrap;
 }
 
 abstract class BaseHubView {
@@ -316,7 +275,6 @@ export class SkillsHubView extends BaseHubView {
 
     const visibleCore = coreRows.filter(r => !r.featureId || isFeatureHighlighted(r.featureId));
     const visibleLabs = labRows.filter(r => !r.featureId || isFeatureHighlighted(r.featureId));
-    const deferred = [...coreRows, ...labRows].filter(r => r.featureId && !isFeatureHighlighted(r.featureId));
 
     if (visibleCore.length > 0) {
       this.container.appendChild(
@@ -326,11 +284,6 @@ export class SkillsHubView extends BaseHubView {
     if (visibleLabs.length > 0) {
       this.container.appendChild(
         renderGroupedSection(t('hub.skills_labs_kicker', undefined, 'PRACTICE LABS'), visibleLabs, this.handleRowActivate)
-      );
-    }
-    if (deferred.length > 0) {
-      this.container.appendChild(
-        renderProgressiveDisclosureBlock(deferred, this.handleRowActivate, () => this.render())
       );
     }
 
@@ -394,15 +347,23 @@ export class WordsHubView extends BaseHubView {
       },
     ];
 
+    const st = StorageManager.loadState();
+    const reviewed = st.totalCardsReviewed || 0;
+    const cefr = (st.learnerLevel || StorageManager.getLearnerLevel() || 'A1').toUpperCase();
+
     this.container.innerHTML = `
       <header class="ios-hub-header">
         <h1 class="ios-hub-title">${t('hub.words_title', undefined, 'Words')}</h1>
         <p class="ios-hub-subtitle">${t('hub.words_subtitle', undefined, 'Build natural phrasing, grammar accuracy, and instant recall.')}</p>
       </header>
+      <div class="ios-words-telemetry" aria-label="${t('hub.words_title', undefined, 'Words')}">
+        <span class="ios-words-stat">${t('nav.level', undefined, 'Level')} <strong>${cefr}</strong></span>
+        <span class="ios-words-sep" aria-hidden="true">·</span>
+        <span class="ios-words-stat"><strong>${reviewed}</strong> ${t('completion.total_reviews', undefined, 'Reviews')}</span>
+      </div>
     `;
 
     const visibleCore = coreRows.filter(r => !r.featureId || isFeatureHighlighted(r.featureId));
-    const deferred = coreRows.filter(r => r.featureId && !isFeatureHighlighted(r.featureId));
 
     if (visibleCore.length > 0) {
       this.container.appendChild(
@@ -413,13 +374,6 @@ export class WordsHubView extends BaseHubView {
     if (getDiscoveryTier() >= 2) {
       this.container.appendChild(
         renderGroupedSection(t('hub.words_tools_kicker', undefined, 'REVIEW TOOLS'), toolRows, this.handleRowActivate)
-      );
-    }
-
-    if (deferred.length > 0) {
-      const hidden = getDiscoveryTier() < 2 ? [...deferred, ...toolRows] : deferred;
-      this.container.appendChild(
-        renderProgressiveDisclosureBlock(hidden, this.handleRowActivate, () => this.render())
       );
     }
 
@@ -462,6 +416,7 @@ export class MeHubView extends BaseHubView {
       },
       {
         id: 'radar-check',
+        featureId: 'analytics',
         iconName: 'compass',
         tone: 'sky',
         title: t('hub.me_radar_title', undefined, 'Quick Skill Check'),
@@ -564,11 +519,23 @@ export class MeHubView extends BaseHubView {
           this.render();
         },
       },
+      {
+        id: 'full-mode-toggle',
+        iconName: 'sparkles',
+        tone: 'indigo',
+        title: t('hub.me_full_mode_title', undefined, 'Full Mode (All Tabs & Tools)'),
+        subtitle: t('hub.me_full_mode_desc', undefined, 'Show Skills, Words & all practice tools right away'),
+        valueText: isUnlockAllToolsEnabled() ? t('nav.active', undefined, 'On') : t('nav.off', undefined, 'Off'),
+        action: () => {
+          setUnlockAllTools(!isUnlockAllToolsEnabled());
+          this.render();
+        },
+      },
     ];
 
     this.container.innerHTML = `
       <header class="ios-hub-header">
-        <h1 class="ios-hub-title">${t('hub.me_title', undefined, 'Me')}</h1>
+        <h1 class="ios-hub-title">${t('nav.profile', undefined, 'Profile')}</h1>
       </header>
       <button type="button" class="ios-profile-hero" aria-label="${t('nav.rpg_progression', undefined, 'Level & Quests')}">
         <div class="ios-profile-badge">${cefr}</div>
@@ -586,8 +553,9 @@ export class MeHubView extends BaseHubView {
     });
 
     const visibleProgress = progressRows.filter(r => !r.featureId || isFeatureHighlighted(r.featureId));
-    const visibleExamTools = examToolRows.filter(r => !r.featureId || isFeatureHighlighted(r.featureId));
-    const deferred = [...progressRows, ...examToolRows].filter(r => r.featureId && !isFeatureHighlighted(r.featureId));
+    const visibleExamTools = getDiscoveryTier() >= 3
+      ? examToolRows.filter(r => !r.featureId || isFeatureHighlighted(r.featureId))
+      : [];
 
     if (visibleProgress.length > 0) {
       this.container.appendChild(
@@ -603,12 +571,6 @@ export class MeHubView extends BaseHubView {
     this.container.appendChild(
       renderGroupedSection(t('hub.me_prefs_kicker', undefined, 'PREFERENCES'), prefRows, this.handleRowActivate)
     );
-
-    if (deferred.length > 0) {
-      this.container.appendChild(
-        renderProgressiveDisclosureBlock(deferred, this.handleRowActivate, () => this.render())
-      );
-    }
 
     return this.container;
   }

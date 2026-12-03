@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2024-march-t2-listening",
+  "audio_url": "https://www.youtube.com/watch?v=gZ--WFk1Rj4",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Home Insurance Quotation Form Example Answer Name: Janet Evans Address: 49 [1] Court Email: [2] Telephone number: (020) 4251-9443 Best time to contact: [3] pm Property Information Property size: [4] m2 Material(s): [5] Security measures (if any): [6] Coverage Items to cover: • building • contents • [7] Quotation: £ [8] Coverage start date: [9] Reference number: [10]",
+      "answer": "Greenway",
+      "why": "Locate Giải thích Report The audioscript confirms the address as \"49 Greenway Court.\" Sure, it’s 49 Greenway Court. Greenway is one word."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Home Insurance Quotation Form Example Answer Name: Janet Evans Address: 49 [1] Court Email: [2] Telephone number: (020) 4251-9443 Best time to contact: [3] pm Property Information Property size: [4] m2 Material(s): [5] Security measures (if any): [6] Coverage Items to cover: • building • contents • [7] Quotation: £ [8] Coverage start date: [9] Reference number: [10]",
+      "answer": "pk2@cat.com",
+      "why": "Locate Giải thích Report Janet's email address is stated as \"pk2@cat.com.\" JANET: pk2@cat.com."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Home Insurance Quotation Form Example Answer Name: Janet Evans Address: 49 [1] Court Email: [2] Telephone number: (020) 4251-9443 Best time to contact: [3] pm Property Information Property size: [4] m2 Material(s): [5] Security measures (if any): [6] Coverage Items to cover: • building • contents • [7] Quotation: £ [8] Coverage start date: [9] Reference number: [10]",
+      "answer": "5.30",
+      "why": "Locate Giải thích Report Janet mentioned anytime after 5.30 p.m is fine for contact. I am generally unable to answer my phone at work, but anytime after 5.30 p.m is fine."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Home Insurance Quotation Form Example Answer Name: Janet Evans Address: 49 [1] Court Email: [2] Telephone number: (020) 4251-9443 Best time to contact: [3] pm Property Information Property size: [4] m2 Material(s): [5] Security measures (if any): [6] Coverage Items to cover: • building • contents • [7] Quotation: £ [8] Coverage start date: [9] Reference number: [10]",
+      "answer": "80",
+      "why": "Locate Giải thích Report The property size is mentioned as approximately 80 square metres. It’s right around 80 square metres."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Home Insurance Quotation Form Example Answer Name: Janet Evans Address: 49 [1] Court Email: [2] Telephone number: (020) 4251-9443 Best time to contact: [3] pm Property Information Property size: [4] m2 Material(s): [5] Security measures (if any): [6] Coverage Items to cover: • building • contents • [7] Quotation: £ [8] Coverage start date: [9] Reference number: [10]",
+      "answer": "brick",
+      "why": "Locate Giải thích Report The house material is mainly brick. JANET: It’s mainly brick."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Home Insurance Quotation Form Example Answer Name: Janet Evans Address: 49 [1] Court Email: [2] Telephone number: (020) 4251-9443 Best time to contact: [3] pm Property Information Property size: [4] m2 Material(s): [5] Security measures (if any): [6] Coverage Items to cover: • building • contents • [7] Quotation: £ [8] Coverage start date: [9] Reference number: [10]",
+      "answer": "alarm system",
+      "why": "Locate Giải thích Report Janet mentioned having an alarm system for security. ...but we have an alarm system that we use regularly."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "• [7]",
+      "answer": "flood",
+      "why": "Locate Giải thích Report Janet requested flood coverage. JANET: Yes - I definitely want flood coverage."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Home Insurance Quotation Form Example Answer Name: Janet Evans Address: 49 [1] Court Email: [2] Telephone number: (020) 4251-9443 Best time to contact: [3] pm Property Information Property size: [4] m2 Material(s): [5] Security measures (if any): [6] Coverage Items to cover: • building • contents • [7] Quotation: £ [8] Coverage start date: [9] Reference number: [10]",
+      "answer": "148.30",
+      "why": "Locate Giải thích Report The quoted rate is £148.30. It looks like your annual insurance rate will be £148.30."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Home Insurance Quotation Form Example Answer Name: Janet Evans Address: 49 [1] Court Email: [2] Telephone number: (020) 4251-9443 Best time to contact: [3] pm Property Information Property size: [4] m2 Material(s): [5] Security measures (if any): [6] Coverage Items to cover: • building • contents • [7] Quotation: £ [8] Coverage start date: [9] Reference number: [10]",
+      "answer": "August 1(st)",
+      "why": "Locate Giải thích Report Coverage could start by August 1st if signed by July 1st. ...if you sign up by July 1st, you could start your coverage by August 1st."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Home Insurance Quotation Form Example Answer Name: Janet Evans Address: 49 [1] Court Email: [2] Telephone number: (020) 4251-9443 Best time to contact: [3] pm Property Information Property size: [4] m2 Material(s): [5] Security measures (if any): [6] Coverage Items to cover: • building • contents • [7] Quotation: £ [8] Coverage start date: [9] Reference number: [10]",
+      "answer": "TR278Q",
+      "why": "Locate Giải thích Report The reference number provided is TR278Q. AGENT: It’s TR278Q."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "multiple_choice",
+      "prompt": "[15] Asia",
+      "answer": "E",
+      "why": "Locate Giải thích Report Asia is represented by prominent animals native to it, confirming answer E. Representing Asia in the reception area will be a mosaic made up of prominent animals indigenous to the continent..."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "multiple_choice",
+      "prompt": "[16] Antarctica",
+      "answer": "B",
+      "why": "Locate Giải thích Report Antarctica is themed with the Transantarctic Mountains in a mural, matching answer B. In the West lounge, feel the cool, icy vibes of the Transantarctic Mountains of Antarctica."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "multiple_choice",
+      "prompt": "[17] Africa",
+      "answer": "D",
+      "why": "Locate Giải thích Report The African theme is based on jewelry, consistent with answer D. The theme in the lady’s lounge room for Africa... Africa was home to the first jewelry..."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "multiple_choice",
+      "prompt": "[18] North America",
+      "answer": "C",
+      "why": "Locate Giải thích Report North America's theme involves modern space exploration, fitting with space travel, answer C. Anuzzi created for North America a sort of absurdist print... an abstract depiction of humans living on Mars."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "multiple_choice",
+      "prompt": "[19] Europe",
+      "answer": "H",
+      "why": "Locate Giải thích Report The European theme involves ancient forts, supporting answer H. ...the ancient forts of Sparta, Rome, Greece, and other European civilisations..."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "multiple_choice",
+      "prompt": "[20] South America",
+      "answer": "G",
+      "why": "Locate Giải thích Report The South American theme features a volcano sculpture, aligning with answer G. ...a strikingly realistic sculpture of a volcano... to characterise South America."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "multiple_choice",
+      "prompt": "[26] Make a good grade",
+      "answer": "C",
+      "why": "Locate Giải thích Report The tutor mentions needing a good grade in the engineering class to qualify for joining the Machine Engineer Society, aligning with the outcome of making a good grade. \"You would need to score well in your engineering class to qualify, but I think you can do it.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "multiple_choice",
+      "prompt": "[27] Meet engineering professionals",
+      "answer": "F",
+      "why": "Locate Giải thích Report Kathy expresses a desire to meet professionals in the engineering field, aligning with making important contacts. \"I would really like to get in contact with some professionals in the engineering field to find out more.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "multiple_choice",
+      "prompt": "[28] Visit the factory",
+      "answer": "E",
+      "why": "Locate Giải thích Report Visiting the factory is suggested as a means to stay up to date, which matches option E. \"visit the local water treatment facility periodically to see what new developments are going on\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "multiple_choice",
+      "prompt": "[29] Seek summer internships",
+      "answer": "A",
+      "why": "Locate Giải thích Report Seeking summer internships is associated with gaining practical experience, which matches option A. \"If you really want to get your hands dirty, so to speak, I would recommend instead seeking a summer internship.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "multiple_choice",
+      "prompt": "[30] Present dissertation",
+      "answer": "B",
+      "why": "Locate Giải thích Report The discussion about presenting the dissertation aligns with the outcome of working towards publication, matching option B. \"...once you have a dissertation, present it. Present it often and to many audiences... You’ll get published one day.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "gap_fill",
+      "prompt": "Amber: a fossilised tree resin, which may be produced to protect itself against [31] and fungi.",
+      "answer": "insects",
+      "why": "Locate Giải thích Report The audioscript states that resin may be produced to protect trees from \"insects and fungi.\" ...the resin may be produced to protect the tree from disease and injury inflicted by insects and fungi."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "gap_fill",
+      "prompt": "• uncommon colors e.g. blue (what causes the blue color in amber is related to the occurrence of [32] )",
+      "answer": "volcanic dust",
+      "why": "Locate Giải thích Report The audioscript mentions that the blue color in amber is commonly linked to the \"occurrence of volcanic dust. \" The most common one links it to the occurrence of volcanic dust..."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "• under sustained [33] and pressure",
+      "answer": "heat",
+      "why": "Locate Giải thích Report The formation of amber involves \"sustained heat and pressure,\" as noted in the audioscript. Sustained heat and pressure drives off terpenes and results in the formation of amber."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "• during an [34] stage between resins and amber, copal is produced.",
+      "answer": "intermediate",
+      "why": "Locate Giải thích Report The term \"intermediate\" is used to describe the stage between resin and amber. ...describes resinous substances in an intermediate stage of polymerisation..."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "• commonly found on [35] e.g. in Russia",
+      "answer": "seashores",
+      "why": "Locate Giải thích Report The audioscript confirms amber is commonly found on \"sea shores.\" It can be found on sea shores."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "• avoid exposure to [36] , rain, and temperate extremes",
+      "answer": "sunlight",
+      "why": "Locate Giải thích Report Amber should avoid exposure to \"sunlight,\" among other conditions, as exposure disintegrates resin. However, exposure to sunlight, rain, and temperate extremes tends to disintegrate resin."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "• Baltic amber: 1 inclusion to every [37] pieces",
+      "answer": "1,000",
+      "why": "Locate Giải thích Report The audioscript specifies Baltic amber has \"1 inclusion to every 1,000 pieces.\" Baltic amber contains approximately 1 inclusion to every 1,000 pieces."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "• It can be used to make ornamental objects and jewelry in [38] settings.",
+      "answer": "silver",
+      "why": "Locate Giải thích Report Amber is used to make jewelry with \"silver,\" as indicated in the audioscript. ...natural Baltic amber with silver to make natural amber jewelry."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "• Some people believe that its powder mixed with [39] cures throat, eye and ear diseases.",
+      "answer": "honey",
+      "why": "Locate Giải thích Report The audioscript accurately states that amber powder mixed with \"honey\" is believed to cure ailments. ...amber powder mixed with honey cures throat, eye and ear diseases..."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t2-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "• It has even been used as a [40] material, for instance using it to create Amber Room.",
+      "answer": "building",
+      "why": "Locate Giải thích Report Amber has been used as a \"building\" material, supported by the audioscript description. Amber has even been used as a building material."
+    }
+  ]
+}

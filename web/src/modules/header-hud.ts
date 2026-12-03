@@ -12,6 +12,7 @@ import { PlacementQuiz } from './placement-quiz';
 import { ambientMusicEngine, AmbientMusicMode } from '../core/ambient-music-engine';
 import { HapticEngine } from '../core/haptic-engine';
 import { CognitiveScaffoldingEngine } from '../core/cognitive-scaffolding-mode';
+import { getDiscoveryTier } from '../core/progressive-guide';
 
 export interface ContextualDockAction {
   id: string;
@@ -135,6 +136,13 @@ export class HeaderHUD {
     ZenMode.onChange((active) => {
       this.updateZenButtonState(active);
     });
+
+    window.addEventListener('eng:guide-changed', () => {
+      this.paintedIndex = null;
+      if (!this.contextualActions || this.contextualActions.length === 0) {
+        this.render();
+      }
+    });
   }
 
   public getElement(): HTMLElement {
@@ -147,6 +155,9 @@ export class HeaderHUD {
     const tab = resolveTab(this.currentRoute as RouteId);
     const progression = ProgressionEngine.getState();
     const currentStreak = progression.streak || state.streak.currentStreak || 0;
+    const tier = getDiscoveryTier();
+    const showWords = tier >= 2;
+    const showSkills = tier >= 3;
 
     this.element.innerHTML = `
       <div class="hud-brand" style="display: flex; align-items: center; gap: 8px;">
@@ -160,12 +171,16 @@ export class HeaderHUD {
         <button type="button" class="hud-nav-tab ${tab === 'today' ? 'is-active' : ''}" data-route="tree">
           ${icon('sparkles', 16, { variant: tab === 'today' ? 'solid' : 'outline' })} <span>${t('nav.today', undefined, 'Today')}</span>
         </button>
+        ${showSkills ? `
         <button type="button" class="hud-nav-tab ${tab === 'skills' ? 'is-active' : ''}" data-route="skills">
           ${icon('book', 16, { variant: tab === 'skills' ? 'solid' : 'outline' })} <span>${t('nav.skills', undefined, 'Skills')}</span>
         </button>
+        ` : ''}
+        ${showWords ? `
         <button type="button" class="hud-nav-tab ${tab === 'words' ? 'is-active' : ''}" data-route="words">
           ${icon('layers', 16, { variant: tab === 'words' ? 'solid' : 'outline' })} <span>${t('nav.words', undefined, 'Words')}</span>
         </button>
+        ` : ''}
         <button type="button" class="hud-nav-tab ${tab === 'me' ? 'is-active' : ''}" data-route="me">
           ${icon('user', 16, { variant: tab === 'me' ? 'solid' : 'outline' })} <span>${t('nav.me', undefined, 'Me')}</span>
         </button>
@@ -189,14 +204,18 @@ export class HeaderHUD {
           <span class="bnav-icon">${icon('sparkles', 20, { variant: tab === 'today' ? 'solid' : 'outline' })}</span>
           <span class="bnav-label">${t('nav.today', undefined, 'Today')}</span>
         </button>
+        ${showSkills ? `
         <button class="bnav-btn bnav-skills ${tab === 'skills' ? 'is-active btn-route-active' : ''}" data-route="skills" aria-label="${t('nav.skills', undefined, 'Skills')}" title="${t('nav.skills', undefined, 'Skills')}">
           <span class="bnav-icon">${icon('book', 20, { variant: tab === 'skills' ? 'solid' : 'outline' })}</span>
           <span class="bnav-label">${t('nav.skills', undefined, 'Skills')}</span>
         </button>
+        ` : ''}
+        ${showWords ? `
         <button class="bnav-btn bnav-words ${tab === 'words' ? 'is-active btn-route-active' : ''}" data-route="words" aria-label="${t('nav.words', undefined, 'Words')}" title="${t('nav.words', undefined, 'Words')}">
           <span class="bnav-icon">${icon('layers', 20, { variant: tab === 'words' ? 'solid' : 'outline' })}</span>
           <span class="bnav-label">${t('nav.words', undefined, 'Words')}</span>
         </button>
+        ` : ''}
         <button class="bnav-btn bnav-me ${tab === 'me' ? 'is-active btn-route-active' : ''}" data-route="me" aria-label="${t('nav.me', undefined, 'Me')}" title="${t('nav.me', undefined, 'Me')}">
           <span class="bnav-icon">${icon('user', 20, { variant: tab === 'me' ? 'solid' : 'outline' })}</span>
           <span class="bnav-label">${t('nav.me', undefined, 'Me')}</span>
@@ -453,7 +472,8 @@ export class HeaderHUD {
 
   private openLevelPicker(): void {
     document.getElementById('level-modal')?.remove();
-    const current = StorageManager.getLearnerLevel();
+    let selectedLevel: Cefr = StorageManager.getLearnerLevel();
+    const current = selectedLevel;
     const opener = document.activeElement as HTMLElement | null;
 
     const modal = document.createElement('div');
@@ -481,8 +501,9 @@ export class HeaderHUD {
             </button>
           `).join('')}
         </div>
-        <div class="apple-modal-footer">
-          <button type="button" class="apple-bottom-close-btn btn-modal-close">${t('common.cancel', undefined, 'Cancel')}</button>
+        <div class="apple-modal-footer" style="display: flex; gap: 10px; width: 100%;">
+          <button type="button" class="apple-bottom-close-btn btn-modal-close" style="flex: 1;">${t('common.cancel', undefined, 'Cancel')}</button>
+          <button type="button" class="hud-btn btn-modal-done" style="flex: 1; justify-content: center; min-height: 44px; font-weight: 700; border: none; background: var(--accent-gold, #a5b4fc); color: #080a0f; border-radius: var(--radius-btn, 10px);">${t('common.done', undefined, 'Done')}</button>
         </div>
       </div>
     `;
@@ -510,13 +531,27 @@ export class HeaderHUD {
       MultiSkillQuizModal.open('radar');
     });
 
-    modal.querySelectorAll('.level-option').forEach(btn => {
+    const levelButtons = Array.from(modal.querySelectorAll<HTMLElement>('.level-option'));
+    levelButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         AudioSynthesizer.play('click');
-        StorageManager.setLearnerLevel((btn as HTMLElement).dataset.level as Cefr);
-        close();
-        window.dispatchEvent(new CustomEvent('learner-level-change'));
+        selectedLevel = (btn.dataset.level as Cefr) || selectedLevel;
+        levelButtons.forEach(b => {
+          const isSel = b === btn;
+          b.classList.toggle('active', isSel);
+          b.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+          b.style.background = isSel ? 'var(--btn-active-bg)' : '';
+          b.style.color = isSel ? 'var(--btn-active-fg)' : '';
+          b.style.borderColor = isSel ? 'var(--btn-active-border)' : '';
+          b.style.fontWeight = isSel ? '700' : '600';
+        });
       });
+    });
+    modal.querySelector('.btn-modal-done')?.addEventListener('click', () => {
+      AudioSynthesizer.play('click');
+      StorageManager.setLearnerLevel(selectedLevel);
+      close();
+      window.dispatchEvent(new CustomEvent('learner-level-change'));
     });
     modal.querySelector('.btn-modal-close')?.addEventListener('click', close);
     (modal.querySelector('.level-option.active') as HTMLElement | null)?.focus();

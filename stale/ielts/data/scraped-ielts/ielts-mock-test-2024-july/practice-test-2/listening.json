@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2024-july-t2-listening",
+  "audio_url": "https://www.youtube.com/watch?v=PvJGtCjE5p8",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write NO MORE THAN TWO WORDS for each answer Position Place Notes [1] Parkview Hotel Speak foreign languages Have a valid [2] Include [3] General Assistant Lakeside Hotel Pay is low Free [4] Issue a [5] Catering Assistant Hotel 98 Wear [6] Night shift work Travel outside the city",
+      "answer": "Reception Assistant",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states that the position at the Parkview Hotel is Reception Assistant. \"The first job is Reception Assistant at the Parkview Hotel.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "Have a valid [2]",
+      "answer": "driving license",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript specifies the requirement for a valid driving license for the Parkview Hotel position. \"...you will need to have a valid driving license...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "Include [3]",
+      "answer": "heavy lifting",
+      "why": "Nghe từ đây Locate Giải thích Report Heavy lifting is mentioned as part of the job responsibilities at the Parkview Hotel. \"...it would involve heavy lifting when guests’ luggage arrives...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "Free [4]",
+      "answer": "meals",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript details that meals are provided for the General Assistant at the Lakeside Hotel. \"...the hotel will provide you with all your meals while you’re working...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "Issue a [5]",
+      "answer": "certificate",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript indicates a certificate is issued after training for the Lakeside Hotel position. \"...and then issue you with a certificate...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "gap_fill",
+      "prompt": "Wear [6]",
+      "answer": "uniform",
+      "why": "Nghe từ đây Locate Giải thích Report The requirement of wearing a uniform is mentioned for the Catering Assistant at Hotel 98. \"...you’ll need to wear the distinctive staff uniform...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "Complete a [7]",
+      "answer": "personal information form",
+      "why": "Nghe từ đây Locate Giải thích Report Filling in a personal information form is the first step mentioned in the recruitment process. \"...the first thing you’ll need to do is to fill in one of these – a personal information form...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "Do a [8] about personal skills",
+      "answer": "questionnaire",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript refers to a questionnaire about personal skills as the second step. \"Once you’ve done that and handed it in, we’ll give you a questionnaire about your skills.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "Participate in a training course involving [9]",
+      "answer": "role-play activities",
+      "why": "Nghe từ đây Locate Giải thích Report Role-play activities are included in the training course as mentioned in the third step. \"...an important part of the course is role-play activities.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "Get a [10] about the work",
+      "answer": "video",
+      "why": "Nghe từ đây Locate Giải thích Report Receiving a video about the work is described as the final step in the recruitment process. \"...they’ll post you a video about themselves and the work involved...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "gap_fill",
+      "prompt": "Register as a [11]",
+      "answer": "temporary visitor",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions foreign nationals must register as a \"temporary visitor\" to access the health center. \"If you are foreign nationals, then you’ll have to register as a temporary visitor.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "gap_fill",
+      "prompt": "Fill in a medical history form with details of previous illness, [12] surgeries and [13]",
+      "answer": "allergies",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states that the registration form requires details of any allergies. \"Then you also need to write down if you’ve got any allergies.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "gap_fill",
+      "prompt": "Fill in a medical history form with details of previous illness, [12] surgeries and [13]",
+      "answer": "current medication",
+      "why": "Nghe từ đây Locate Giải thích Report Details of current medication need to be provided, as mentioned in the audioscript. \"... you have to give full details of current medication you may be on.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "gap_fill",
+      "prompt": "Complete a [14] with personal information such as name, address and telephone number.",
+      "answer": "registration card",
+      "why": "Nghe từ đây Locate Giải thích Report A registration card with personal information like name, address, and telephone number is required. \"... this registration card – this is for your personal details, that's your full name, address and telephone numbers.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "multiple_choice",
+      "prompt": "Circle the correct letter, A, B or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "multiple_choice",
+      "prompt": "Circle the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "multiple_choice",
+      "prompt": "Circle the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "multiple_choice",
+      "prompt": "Circle the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "multiple_choice",
+      "prompt": "Circle the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "multiple_choice",
+      "prompt": "Circle the correct letter, A, B or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "gap_fill",
+      "prompt": "People domesticate bees for honey and [21] .",
+      "answer": "beeswax",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions that a main reason for the domestication of bees has always been the production of honey and beeswax. A main reason for the domestication of bees has always been the production of honey and beeswax."
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "gap_fill",
+      "prompt": "Commercial crops such as almond, cherry, [22] , water melon, cucumber, depend on pollination.",
+      "answer": "avocado pear",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript lists almond, cherry, and avocado pear among the commercial crops dependent on pollination. ...almond, cherry, avocado pear, watermelon, cucumber, rely on pollination by insects..."
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "gap_fill",
+      "prompt": "Animal pollination contributes [23] dollars a year to world agriculture.",
+      "answer": "200 billion",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states that the economic value of animal pollination to world agriculture is estimated to be 200 billion US dollars per year. The economic value of animal pollination to world agriculture has been estimated to be 200 billion US dollars per year."
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "A,D",
+      "why": "Nghe từ đây Locate Giải thích Report The professor confirms that parasites, specifically parasitic mites, have caused a decline in honeybee populations. It’s true. An outbreak of parasitic mites has caused a steep decline in North American populations..."
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "A,D",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "multiple_choice",
+      "prompt": "[26] Monarch butterfly",
+      "answer": "F",
+      "why": "Nghe từ đây Locate Giải thích Report The monarch butterfly is described as returning to a specific site year after year. The monarch is the only butterfly that returns to a specific site year after year."
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "multiple_choice",
+      "prompt": "[27] Indian subcontinent butterflies",
+      "answer": "D",
+      "why": "Locate Giải thích Report The Indian subcontinent butterflies’ population is dwindling due to environmental changes, which is considered an environmental alteration. ...but their population is dwindling because of environmental changes."
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "multiple_choice",
+      "prompt": "[28] Spectacular tropical butterflies",
+      "answer": "E",
+      "why": "Locate Giải thích Report The audioscript mentions a major trade in spectacular tropical species for incorporation in ornaments, indicating smuggling trading. However, there is a major trade in the spectacular tropical species for incorporation in ornaments..."
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "multiple_choice",
+      "prompt": "[29] Long-nosed bat.",
+      "answer": "B",
+      "why": "Nghe từ đây Locate Giải thích Report The long-nosed bat is mistakenly poisoned or dynamited by ranchers, indicating it has been mistaken for a similar animal. Some desert ranchers mistake them for vampire bats..."
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "gap_fill",
+      "prompt": "The London Eye, or [31] Wheel is an extremely large passenger carrying Ferris wheel situated on the banks of the [32] in Central London in the United Kingdom. It attracts [33] people annually. Back in 2000, [34] was the main sponsor. Today, the London Eye is operated by the London Eye Company Limited, a Merlin Entertainments Group Company. Standing at a height of [35] . Is the largest Ferris wheel in Europe, and has become the most popular paid tourist attraction in the United Kingdom, visited by over three million people in one year.",
+      "answer": "Millennium",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript refers to it as the \"Millennium Wheel,\" aligning with the answer. \"...so it’s also known as the Millennium Wheel.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "gap_fill",
+      "prompt": "The London Eye, or [31] Wheel is an extremely large passenger carrying Ferris wheel situated on the banks of the [32] in Central London in the United Kingdom. It attracts [33] people annually. Back in 2000, [34] was the main sponsor. Today, the London Eye is operated by the London Eye Company Limited, a Merlin Entertainments Group Company. Standing at a height of [35] . Is the largest Ferris wheel in Europe, and has become the most popular paid tourist attraction in the United Kingdom, visited by over three million people in one year.",
+      "answer": "River Thames",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript clearly mentions \"on the South Bank of the River Thames,\" which matches the answer. \"...on the South Bank of the River Thames...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "The London Eye, or [31] Wheel is an extremely large passenger carrying Ferris wheel situated on the banks of the [32] in Central London in the United Kingdom. It attracts [33] people annually. Back in 2000, [34] was the main sponsor. Today, the London Eye is operated by the London Eye Company Limited, a Merlin Entertainments Group Company. Standing at a height of [35] . Is the largest Ferris wheel in Europe, and has become the most popular paid tourist attraction in the United Kingdom, visited by over three million people in one year.",
+      "answer": "3.5 million",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states that it is visited by \"over 3.5 million people a year,\" which matches the answer. \"...visited by over 3.5 million people a year.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "The London Eye, or [31] Wheel is an extremely large passenger carrying Ferris wheel situated on the banks of the [32] in Central London in the United Kingdom. It attracts [33] people annually. Back in 2000, [34] was the main sponsor. Today, the London Eye is operated by the London Eye Company Limited, a Merlin Entertainments Group Company. Standing at a height of [35] . Is the largest Ferris wheel in Europe, and has become the most popular paid tourist attraction in the United Kingdom, visited by over three million people in one year.",
+      "answer": "British Airways",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions British Airways as a sponsor and that it was referred to with British Airways’ name. \"... it was referred by British Airways, and for several years after opening it was referred to as the British Airways Millennium Wheel.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "The London Eye, or [31] Wheel is an extremely large passenger carrying Ferris wheel situated on the banks of the [32] in Central London in the United Kingdom. It attracts [33] people annually. Back in 2000, [34] was the main sponsor. Today, the London Eye is operated by the London Eye Company Limited, a Merlin Entertainments Group Company. Standing at a height of [35] . Is the largest Ferris wheel in Europe, and has become the most popular paid tourist attraction in the United Kingdom, visited by over three million people in one year.",
+      "answer": "135 meters",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript explicitly states the height as \"135 metres.\" \"...rising high above the London skyline at 135 metres.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "[36]",
+      "answer": "tension piles",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript describes the use of \"tension piles\" as part of the foundational structure. \"...tension piles were being driven into the ground beside the River Thames.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "[37]",
+      "answer": "A-Frame",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript explains the \"A-Frame\" legs as the wheel support. \"The wheel was supported on huge A-frame legs...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "[38]",
+      "answer": "Rim",
+      "why": "Nghe từ đây Locate Giải thích Report The rim is mentioned in the context of its structural design. \"...the vast rim with spokes like an outsized bicycle wheel could be brought in.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "[39]",
+      "answer": "Passenger Capsules",
+      "why": "Nghe từ đây Locate Giải thích Report The capsules being structured for a panoramic view are covered in the audioscript. \"...the passenger capsules were not suspended under the wheel, they were set within a circular mounting ring attached to the outside surface...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t2-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "[40]",
+      "answer": "Boarding Platform",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions the construction of the \"boarding platform.\" \"...the first thing the visitor encounters, the boarding platform laid down underneath.\""
+    }
+  ]
+}

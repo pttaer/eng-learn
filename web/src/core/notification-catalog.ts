@@ -203,7 +203,7 @@ export class NotificationCatalog {
         body: `The Ebbinghaus spacing algorithm calculated this exact moment for optimal retention.`
       },
       {
-        title: `SRS Review Due (${dueCount} item${dueCount > 1 ? 's' : ''}): 🎯 Effortless daily recall workout`,
+        title: `SRS Review Due (${dueCount} item${dueCount > 1 ? 's' : ''}): 🎯 Natural daily recall workout`,
         body: `Consistency beats intensity. Review ${dueCount} cards today to sound natural without hesitation.`
       },
       {
@@ -534,7 +534,7 @@ export class NotificationCatalog {
             },
             {
               title: `IELTS focus: ${skillNameEn} (band ${bandStr}) • Connected Speech`,
-              body: `Master weak forms and consonant-vowel linking to sound effortlessly natural to examiners.`
+              body: `Master weak forms and consonant-vowel linking to sound naturally fluent to examiners.`
             }
           ],
           reading: [
@@ -830,7 +830,7 @@ export class NotificationCatalog {
       },
       {
         title: '✍️ Franklin Copywork Studio: Master Band 8.0 Cohesion',
-        body: `Reconstruct 1 rhetorical model sentence today to elevate your essay variety!`,
+        body: `Reconstruct 1 rhetorical model sentence today to sharpen your essay variety!`,
         route: 'ielts.html#writing'
       },
       {
@@ -880,7 +880,7 @@ export class NotificationCatalog {
       },
       {
         title: '🎧 Commute Audio Mode: Passive ear training',
-        body: `Switch on Commute Audio for 5 minutes during travel for effortless subconscious language immersion!`,
+        body: `Switch on Commute Audio for 5 minutes during travel for steady subconscious language immersion!`,
         route: '#collocations'
       },
       {
@@ -893,7 +893,7 @@ export class NotificationCatalog {
               : '🌆 Evening Flow: 5 minutes of speech practice to unwind')),
         body: isWeekend
           ? 'Take a full offline Academic Mock Test to benchmark your true band readiness!'
-          : 'Daily continuity transforms English from conscious effort into effortless second nature.',
+          : 'Daily continuity transforms English from conscious effort into natural second nature.',
         route: isWeekend ? 'ielts.html#mock' : '#collocations'
       }
     ];

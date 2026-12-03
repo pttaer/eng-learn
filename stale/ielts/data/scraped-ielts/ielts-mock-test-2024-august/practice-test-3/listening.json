@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2024-august-t3-listening",
+  "audio_url": "https://www.youtube.com/watch?v=-S44bP1uc2Y",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Product Incident Report Example Answer Product: rice cooker Model Number: [1] Price of the Product: £ [2] Name of the Branch: [3] Problem: [4]",
+      "answer": "R242",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Product Incident Report Example Answer Product: rice cooker Model Number: [1] Price of the Product: £ [2] Name of the Branch: [3] Problem: [4]",
+      "answer": "89.99",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Product Incident Report Example Answer Product: rice cooker Model Number: [1] Price of the Product: £ [2] Name of the Branch: [3] Problem: [4]",
+      "answer": "City center",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Product Incident Report Example Answer Product: rice cooker Model Number: [1] Price of the Product: £ [2] Name of the Branch: [3] Problem: [4]",
+      "answer": "escaping steam",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer. CUSTOMER’S INFORMATION DETAILS Name: Herbert Hewitt Address: [5] Postcode: [6] Method of payment: [7] Card’s Expiry Date: [8] Method of Compensation: [9] Shopping Frequency: [10]",
+      "answer": "84 Park Rd",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer. CUSTOMER’S INFORMATION DETAILS Name: Herbert Hewitt Address: [5] Postcode: [6] Method of payment: [7] Card’s Expiry Date: [8] Method of Compensation: [9] Shopping Frequency: [10]",
+      "answer": "B0241DJ",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer. CUSTOMER’S INFORMATION DETAILS Name: Herbert Hewitt Address: [5] Postcode: [6] Method of payment: [7] Card’s Expiry Date: [8] Method of Compensation: [9] Shopping Frequency: [10]",
+      "answer": "credit card",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer. CUSTOMER’S INFORMATION DETAILS Name: Herbert Hewitt Address: [5] Postcode: [6] Method of payment: [7] Card’s Expiry Date: [8] Method of Compensation: [9] Shopping Frequency: [10]",
+      "answer": "April 2008",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer. CUSTOMER’S INFORMATION DETAILS Name: Herbert Hewitt Address: [5] Postcode: [6] Method of payment: [7] Card’s Expiry Date: [8] Method of Compensation: [9] Shopping Frequency: [10]",
+      "answer": "refund",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer. CUSTOMER’S INFORMATION DETAILS Name: Herbert Hewitt Address: [5] Postcode: [6] Method of payment: [7] Card’s Expiry Date: [8] Method of Compensation: [9] Shopping Frequency: [10]",
+      "answer": "once a month",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "[11] Student Centre",
+      "answer": "E",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "[12] Health Centre",
+      "answer": "A",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "multiple_choice",
+      "prompt": "[13] Internet Unit1",
+      "answer": "B",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "multiple_choice",
+      "prompt": "[14] Complaint Office",
+      "answer": "D",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "multiple_choice",
+      "prompt": "[15] Cafe",
+      "answer": "C",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "gap_fill",
+      "prompt": "Students in a room don’t need to share a [16] with ones in other rooms.",
+      "answer": "bathroom",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "gap_fill",
+      "prompt": "Everyone has to write down his name on the [17]",
+      "answer": "food containers",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "gap_fill",
+      "prompt": "All the students use a [18] to enter the dorm's front door.",
+      "answer": "code",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "gap_fill",
+      "prompt": "If you want to wash your clothes, go to the laundry room which is located in the [19]",
+      "answer": "basement",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "gap_fill",
+      "prompt": "The dormitory closes at [20] every night.",
+      "answer": "11:30",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "multiple_choice",
+      "prompt": "[21]",
+      "answer": "B",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "multiple_choice",
+      "prompt": "[22]",
+      "answer": "C",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "B,E",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "B,E",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "gap_fill",
+      "prompt": "Betty is interested in how [25] affects the sales of cosmetics and [26] Bruce is going to be concerned with how [27] may impact on sales of cookies and the relationships among [28] , [29] , and sales. The professor advised the students to bear in mind the extensions of [30]",
+      "answer": "color",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "gap_fill",
+      "prompt": "Betty is interested in how [25] affects the sales of cosmetics and [26] Bruce is going to be concerned with how [27] may impact on sales of cookies and the relationships among [28] , [29] , and sales. The professor advised the students to bear in mind the extensions of [30]",
+      "answer": "cleaning products",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "gap_fill",
+      "prompt": "Betty is interested in how [25] affects the sales of cosmetics and [26] Bruce is going to be concerned with how [27] may impact on sales of cookies and the relationships among [28] , [29] , and sales. The professor advised the students to bear in mind the extensions of [30]",
+      "answer": "(different) containers",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "gap_fill",
+      "prompt": "Betty is interested in how [25] affects the sales of cosmetics and [26] Bruce is going to be concerned with how [27] may impact on sales of cookies and the relationships among [28] , [29] , and sales. The professor advised the students to bear in mind the extensions of [30]",
+      "answer": "materials",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "gap_fill",
+      "prompt": "Betty is interested in how [25] affects the sales of cosmetics and [26] Bruce is going to be concerned with how [27] may impact on sales of cookies and the relationships among [28] , [29] , and sales. The professor advised the students to bear in mind the extensions of [30]",
+      "answer": "image",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "gap_fill",
+      "prompt": "Betty is interested in how [25] affects the sales of cosmetics and [26] Bruce is going to be concerned with how [27] may impact on sales of cookies and the relationships among [28] , [29] , and sales. The professor advised the students to bear in mind the extensions of [30]",
+      "answer": "advertisement",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Talking about the history of bikes Years/Time Feature Advantage Disadvantage 1830s wooden wheels covered with metal need [31] than walking quite [32] [33] Chain and sprocket are [34] easier and [35] ride harder to balance 1880s use [36] more comfortable The faster you go, the more you feel every bump. 1890s equal-sized wheels [37] dangerous before brakes appeared",
+      "answer": "less effort",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Talking about the history of bikes Years/Time Feature Advantage Disadvantage 1830s wooden wheels covered with metal need [31] than walking quite [32] [33] Chain and sprocket are [34] easier and [35] ride harder to balance 1880s use [36] more comfortable The faster you go, the more you feel every bump. 1890s equal-sized wheels [37] dangerous before brakes appeared",
+      "answer": "uncomfortable",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Talking about the history of bikes Years/Time Feature Advantage Disadvantage 1830s wooden wheels covered with metal need [31] than walking quite [32] [33] Chain and sprocket are [34] easier and [35] ride harder to balance 1880s use [36] more comfortable The faster you go, the more you feel every bump. 1890s equal-sized wheels [37] dangerous before brakes appeared",
+      "answer": "1860s",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Talking about the history of bikes Years/Time Feature Advantage Disadvantage 1830s wooden wheels covered with metal need [31] than walking quite [32] [33] Chain and sprocket are [34] easier and [35] ride harder to balance 1880s use [36] more comfortable The faster you go, the more you feel every bump. 1890s equal-sized wheels [37] dangerous before brakes appeared",
+      "answer": "connected",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Talking about the history of bikes Years/Time Feature Advantage Disadvantage 1830s wooden wheels covered with metal need [31] than walking quite [32] [33] Chain and sprocket are [34] easier and [35] ride harder to balance 1880s use [36] more comfortable The faster you go, the more you feel every bump. 1890s equal-sized wheels [37] dangerous before brakes appeared",
+      "answer": "more smoothly",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Talking about the history of bikes Years/Time Feature Advantage Disadvantage 1830s wooden wheels covered with metal need [31] than walking quite [32] [33] Chain and sprocket are [34] easier and [35] ride harder to balance 1880s use [36] more comfortable The faster you go, the more you feel every bump. 1890s equal-sized wheels [37] dangerous before brakes appeared",
+      "answer": "rubber wheels",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Talking about the history of bikes Years/Time Feature Advantage Disadvantage 1830s wooden wheels covered with metal need [31] than walking quite [32] [33] Chain and sprocket are [34] easier and [35] ride harder to balance 1880s use [36] more comfortable The faster you go, the more you feel every bump. 1890s equal-sized wheels [37] dangerous before brakes appeared",
+      "answer": "safer",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "C,D,F",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "C,D,F",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-august-t3-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "C,D,F",
+      "why": ""
+    }
+  ]
+}

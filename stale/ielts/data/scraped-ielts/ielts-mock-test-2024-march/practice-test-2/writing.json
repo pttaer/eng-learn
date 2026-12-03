@@ -1,0 +1,18 @@
+{
+  "skill": "writing",
+  "test_id": "ielts-mock-test-2024-march-t2-writing",
+  "tasks": [
+    {
+      "task": 1,
+      "title": "Writing Task 1",
+      "prompt": "The table and pie charts below show the number of research students in Australian universities in 2001 and 2010.Summarise the information by selecting and reporting the main features, and make comparisons where relevant. You should spend about 20 minutes on this task. You should write at least 150 words.",
+      "image_url": "https://cdn1.ieltsonlinetests.com/2024-07/pic.09-05-2024-W...PNG"
+    },
+    {
+      "task": 2,
+      "title": "Writing Task 2",
+      "prompt": "Most countries aim to improve their standard of living through economic development, but many important social values can be lost as a result. Do the advantages of economic development outweigh the disadvantages? You should spend about 40 minutes on this task. You should write at least 250 words.",
+      "image_url": ""
+    }
+  ]
+}

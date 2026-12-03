@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2025-december-t2-listening",
+  "audio_url": "https://www.youtube.com/watch?v=uceH3ujhnR8",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "En-suite: £ [1] per year (meals are not included)",
+      "answer": "3834",
+      "why": "Giải thích Report 3834"
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "(Rooms not available during the [2] )",
+      "answer": "holidays",
+      "why": "Giải thích Report holidays"
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Student Accommodation Type Cost Contract Example College: Single room Standard: £ 3276 per year En-suite: £ [1] per year (meals are not included) 36 weeks (Rooms not available during the [2] ) [3] : Room with a family £150 per week - all inclusive Arrangements are [4] Private renting: room in a share house or a [5] From £275 to £490 per month Additional costs (for this year) gas and electricity £ [6] per month approx [7] : £9 [8] 6 months Need [9] two [10]",
+      "answer": "Home Welcome",
+      "why": "Giải thích Report Home Welcome"
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Student Accommodation Type Cost Contract Example College: Single room Standard: £ 3276 per year En-suite: £ [1] per year (meals are not included) 36 weeks (Rooms not available during the [2] ) [3] : Room with a family £150 per week - all inclusive Arrangements are [4] Private renting: room in a share house or a [5] From £275 to £490 per month Additional costs (for this year) gas and electricity £ [6] per month approx [7] : £9 [8] 6 months Need [9] two [10]",
+      "answer": "flexible",
+      "why": "Giải thích Report flexible"
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Student Accommodation Type Cost Contract Example College: Single room Standard: £ 3276 per year En-suite: £ [1] per year (meals are not included) 36 weeks (Rooms not available during the [2] ) [3] : Room with a family £150 per week - all inclusive Arrangements are [4] Private renting: room in a share house or a [5] From £275 to £490 per month Additional costs (for this year) gas and electricity £ [6] per month approx [7] : £9 [8] 6 months Need [9] two [10]",
+      "answer": "studio",
+      "why": "Giải thích Report studio"
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Student Accommodation Type Cost Contract Example College: Single room Standard: £ 3276 per year En-suite: £ [1] per year (meals are not included) 36 weeks (Rooms not available during the [2] ) [3] : Room with a family £150 per week - all inclusive Arrangements are [4] Private renting: room in a share house or a [5] From £275 to £490 per month Additional costs (for this year) gas and electricity £ [6] per month approx [7] : £9 [8] 6 months Need [9] two [10]",
+      "answer": "48",
+      "why": "Giải thích Report 48"
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Student Accommodation Type Cost Contract Example College: Single room Standard: £ 3276 per year En-suite: £ [1] per year (meals are not included) 36 weeks (Rooms not available during the [2] ) [3] : Room with a family £150 per week - all inclusive Arrangements are [4] Private renting: room in a share house or a [5] From £275 to £490 per month Additional costs (for this year) gas and electricity £ [6] per month approx [7] : £9 [8] 6 months Need [9] two [10]",
+      "answer": "water",
+      "why": "Giải thích Report water"
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Student Accommodation Type Cost Contract Example College: Single room Standard: £ 3276 per year En-suite: £ [1] per year (meals are not included) 36 weeks (Rooms not available during the [2] ) [3] : Room with a family £150 per week - all inclusive Arrangements are [4] Private renting: room in a share house or a [5] From £275 to £490 per month Additional costs (for this year) gas and electricity £ [6] per month approx [7] : £9 [8] 6 months Need [9] two [10]",
+      "answer": "transportation",
+      "why": "Giải thích Report transportation"
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Student Accommodation Type Cost Contract Example College: Single room Standard: £ 3276 per year En-suite: £ [1] per year (meals are not included) 36 weeks (Rooms not available during the [2] ) [3] : Room with a family £150 per week - all inclusive Arrangements are [4] Private renting: room in a share house or a [5] From £275 to £490 per month Additional costs (for this year) gas and electricity £ [6] per month approx [7] : £9 [8] 6 months Need [9] two [10]",
+      "answer": "(a) deposit",
+      "why": "Giải thích Report deposit|a deposit"
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Student Accommodation Type Cost Contract Example College: Single room Standard: £ 3276 per year En-suite: £ [1] per year (meals are not included) 36 weeks (Rooms not available during the [2] ) [3] : Room with a family £150 per week - all inclusive Arrangements are [4] Private renting: room in a share house or a [5] From £275 to £490 per month Additional costs (for this year) gas and electricity £ [6] per month approx [7] : £9 [8] 6 months Need [9] two [10]",
+      "answer": "references",
+      "why": "Giải thích Report references"
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "gap_fill",
+      "prompt": "The gift shop is located beside the [19] on the ground floor.",
+      "answer": "information desk",
+      "why": "Giải thích Report information desk"
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "gap_fill",
+      "prompt": "Free [20] are available for visitors' belongings.",
+      "answer": "lockers",
+      "why": "Giải thích Report lockers"
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Pacific tapa cloth",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Pacific tapa cloth",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Pacific tapa cloth",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Pacific tapa cloth",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "multiple_choice",
+      "prompt": "[25] Samoa",
+      "answer": "C",
+      "why": "Giải thích Report C"
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "multiple_choice",
+      "prompt": "[26] Tonga",
+      "answer": "B",
+      "why": "Giải thích Report B"
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "multiple_choice",
+      "prompt": "[27] Cook Islands",
+      "answer": "C",
+      "why": "Giải thích Report C"
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "multiple_choice",
+      "prompt": "[28] Fiji",
+      "answer": "D",
+      "why": "Giải thích Report D"
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "multiple_choice",
+      "prompt": "[29] Tahiti",
+      "answer": "A",
+      "why": "Giải thích Report A"
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "multiple_choice",
+      "prompt": "[30] Tikopia",
+      "answer": "B",
+      "why": "Giải thích Report B"
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write ONE WORD ONLY for each answer. Research findings Social and Environmental Factors Other Factors Personal Characteristics First level of importance Effective support Perceived success in study Enjoyment of a [33] Second level of importance Positive experiences at [34] Good [35] Many [36] in daily life Third level of importance Good interaction with the [37] No family problems Capacity for multi-tasking",
+      "answer": "challenge",
+      "why": "Giải thích Report challenge"
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write ONE WORD ONLY for each answer. Research findings Social and Environmental Factors Other Factors Personal Characteristics First level of importance Effective support Perceived success in study Enjoyment of a [33] Second level of importance Positive experiences at [34] Good [35] Many [36] in daily life Third level of importance Good interaction with the [37] No family problems Capacity for multi-tasking",
+      "answer": "school",
+      "why": "Giải thích Report school"
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write ONE WORD ONLY for each answer. Research findings Social and Environmental Factors Other Factors Personal Characteristics First level of importance Effective support Perceived success in study Enjoyment of a [33] Second level of importance Positive experiences at [34] Good [35] Many [36] in daily life Third level of importance Good interaction with the [37] No family problems Capacity for multi-tasking",
+      "answer": "health",
+      "why": "Giải thích Report health"
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write ONE WORD ONLY for each answer. Research findings Social and Environmental Factors Other Factors Personal Characteristics First level of importance Effective support Perceived success in study Enjoyment of a [33] Second level of importance Positive experiences at [34] Good [35] Many [36] in daily life Third level of importance Good interaction with the [37] No family problems Capacity for multi-tasking",
+      "answer": "interests",
+      "why": "Giải thích Report interests"
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write ONE WORD ONLY for each answer. Research findings Social and Environmental Factors Other Factors Personal Characteristics First level of importance Effective support Perceived success in study Enjoyment of a [33] Second level of importance Positive experiences at [34] Good [35] Many [36] in daily life Third level of importance Good interaction with the [37] No family problems Capacity for multi-tasking",
+      "answer": "tutors",
+      "why": "Giải thích Report tutors"
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "Ask new students to complete questionnaires to gauge their level of [38]",
+      "answer": "maturity",
+      "why": "Giải thích Report maturity"
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "Train selected students to act as [39]",
+      "answer": "advisors",
+      "why": "Giải thích Report advisors"
+    },
+    {
+      "id": "ielts-mock-test-2025-december-t2-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "Outside office hours, offer [40] help.",
+      "answer": "online",
+      "why": "Giải thích Report online"
+    }
+  ]
+}

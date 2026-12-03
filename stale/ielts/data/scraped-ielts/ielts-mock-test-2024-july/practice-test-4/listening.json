@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2024-july-t4-listening",
+  "audio_url": "https://www.youtube.com/watch?v=w9opl_ICC0Y",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Example What’s the name of the accommodation house? A Jerry House B Thomas House C Student House",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "C,E",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript confirms there is no computer room and no garage (parking). \"Does it have a computer room? Advisor: No.\", \"Advisor: No, we don’t provide parking lot to students.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "C,E",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "Write ONE WORD ONLY for each answer. RULE Bedroom and bathroom [4] is forbidden [5] room Use before 11 p.m. Lounge [6] after 11 p.m Yard No [7] is allowed",
+      "answer": "smoking",
+      "why": "Nghe từ đây Locate Giải thích Report The rule listed in the script states that smoking is forbidden in both the bedroom and bathroom. \"Firstly, smoking is not allowed in both your bedroom and bathroom.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "Write ONE WORD ONLY for each answer. RULE Bedroom and bathroom [4] is forbidden [5] room Use before 11 p.m. Lounge [6] after 11 p.m Yard No [7] is allowed",
+      "answer": "laundry",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript advises not to use the laundry room after 11 p.m. \"But please do not use it after 11 o'clock.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "gap_fill",
+      "prompt": "Write ONE WORD ONLY for each answer. RULE Bedroom and bathroom [4] is forbidden [5] room Use before 11 p.m. Lounge [6] after 11 p.m Yard No [7] is allowed",
+      "answer": "quiet",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions students are asked to keep quiet and not make noise after 11 o’clock in the lounge. \"We ask all students to keep quiet and do not make noise after 11 o’clock.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "Write ONE WORD ONLY for each answer. RULE Bedroom and bathroom [4] is forbidden [5] room Use before 11 p.m. Lounge [6] after 11 p.m Yard No [7] is allowed",
+      "answer": "parking",
+      "why": "Nghe từ đây Locate Giải thích Report The rule specifies that parking is not allowed in the yard. \"No. We do not allow parking in our yard.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "[8] is only allowed on weekends.",
+      "answer": "party",
+      "why": "Nghe từ đây Locate Giải thích Report Parties are only allowed during the weekends according to the discussion. \"We only allow party on weekends.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "The opening time of the front door is [9]",
+      "answer": "6 am",
+      "why": "Nghe từ đây Locate Giải thích Report The front hall opens at 6 a.m. after being locked at 11 p.m. \"The door is locked at 11 p.m. and opened again at 6 a.m. in the next morning.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "You can go to Room 101 beside reception to get a [10]",
+      "answer": "front door key",
+      "why": "Nghe từ đây Locate Giải thích Report The answer key states to get a front door key at reception, but the audioscript says to go to Room 101 in the residents office building. \"You can go to residents office building and get your key in Room 101.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Item Tennis Soccer Number of teams [11] 4 Age 16-22 Up to [12] [13] court 2 [14] Date [15] [16] evenings [17] George Hansen Paul Bhatt",
+      "answer": "six",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states, \"There will be six teams competition,\" consistent with the answer \"six.\" \"There will be six teams competition.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Item Tennis Soccer Number of teams [11] 4 Age 16-22 Up to [12] [13] court 2 [14] Date [15] [16] evenings [17] George Hansen Paul Bhatt",
+      "answer": "20",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions soccer players' ages must be \"no more than 20 years old,\" not \"up to 12.\" \"Because we hope all players’ ages are no more than 20 years old.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Item Tennis Soccer Number of teams [11] 4 Age 16-22 Up to [12] [13] court 2 [14] Date [15] [16] evenings [17] George Hansen Paul Bhatt",
+      "answer": "venue",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript specifies the venue change: \"Magic Park,\" not a generic \"venue.\" \"We will arrange all our matches...in Magic Park instead of Darry Park.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Item Tennis Soccer Number of teams [11] 4 Age 16-22 Up to [12] [13] court 2 [14] Date [15] [16] evenings [17] George Hansen Paul Bhatt",
+      "answer": "court 4",
+      "why": "Nghe từ đây Locate Giải thích Report Soccer matches are played on \"court 4\" according to the audioscript. \"Court 4 will hold soccer matches.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Item Tennis Soccer Number of teams [11] 4 Age 16-22 Up to [12] [13] court 2 [14] Date [15] [16] evenings [17] George Hansen Paul Bhatt",
+      "answer": "Sunday afternoons",
+      "why": "Nghe từ đây Locate Giải thích Report Tennis matches are stated to be on \"Sunday afternoons,\" aligning with the answer. \"All tennis matches will be played on Sunday afternoons.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Item Tennis Soccer Number of teams [11] 4 Age 16-22 Up to [12] [13] court 2 [14] Date [15] [16] evenings [17] George Hansen Paul Bhatt",
+      "answer": "Saturday",
+      "why": "Nghe từ đây Locate Giải thích Report Soccer matches are scheduled for \"Saturday evenings,\" aligning with the answer. \"Soccer matches in this season will be played at 7 o’clock on Saturday evenings.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Item Tennis Soccer Number of teams [11] 4 Age 16-22 Up to [12] [13] court 2 [14] Date [15] [16] evenings [17] George Hansen Paul Bhatt",
+      "answer": "coach",
+      "why": "Nghe từ đây Locate Giải thích Report George Hansen is the tennis coach, matching the answer. \"George Hansen who has been supervised the tennis teams for over four years will still be coach this season.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "gap_fill",
+      "prompt": "The match always begins with a [18]",
+      "answer": "barbecue / barbecue dinner",
+      "why": "Nghe từ đây Locate Giải thích Report The season starts with a \"barbecue dinner,\" aligning with the answer. \"We hope to start the season with a barbecue dinner.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "gap_fill",
+      "prompt": "[19] will be awarded an honour and prize.",
+      "answer": "MVP",
+      "why": "Nghe từ đây Locate Giải thích Report MVPs gain \"an honour and a prize,\" matching the answer. \"The two players from tennis team and soccer team will gain an honour and a prize from our sports centre.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "gap_fill",
+      "prompt": "All players must write a [20] by April 18th.",
+      "answer": "confirm letter",
+      "why": "Nghe từ đây Locate Giải thích Report Writing a \"confirm letter\" by April 18th matches the auditory information. \"we hope all players can send a confirm letter to us...before the deadline – it is on Thursday, 18th April.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "gap_fill",
+      "prompt": "The tutor’s new room number is [21]",
+      "answer": "614",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript specifies that Professor Lee's new room number is 614, matching the answer. \"His new room number is 614 on the right of this corridor."
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "gap_fill",
+      "prompt": "The proposed tutorial time is at [22]",
+      "answer": "2 o'clock",
+      "why": "Nghe từ đây Locate Giải thích Report The proposed tutorial time is confirmed by the audioscript as two o'clock, consistent with the answer. \"I remember our tutorial time is at two o’clock, right?\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "gap_fill",
+      "prompt": "The reason for the student to see his tutor is to [23]",
+      "answer": "extend thesis deadline",
+      "why": "Nghe từ đây Locate Giải thích Report The student asks for an extension of time to hand in his thesis, directly aligning with the answer. \"I mean I hope to extend my thesis deadline.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "gap_fill",
+      "prompt": "The student’s trouble is to have many [24] to read.",
+      "answer": "reading materials / materials",
+      "why": "Nghe từ đây Locate Giải thích Report The student mentions having too many reading materials, which is consistent with the answer given. \"I’m having too many reading materials to read.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "multiple_choice",
+      "prompt": "[25] Bayer:",
+      "answer": "A",
+      "why": "Nghe từ đây Locate Giải thích Report Professor Lee recommends reading the entire book by Bayer, aligning with option A, 'All'. \"First, the book by Bayer, I think it is really worth reading.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "multiple_choice",
+      "prompt": "[26] Oliver:",
+      "answer": "F",
+      "why": "Nghe từ đây Locate Giải thích Report The tutor advises understanding the argument in Oliver's book, matching option F, 'Argument'. \"I still recommend you to know about his argument.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "multiple_choice",
+      "prompt": "[27] Billy:",
+      "answer": "E",
+      "why": "Nghe từ đây Locate Giải thích Report The tutor suggests avoiding Billy's book for now, consistent with option E, 'Avoid'. \"but you do not need to read it now.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "multiple_choice",
+      "prompt": "[28] Andrew:",
+      "answer": "D",
+      "why": "Nghe từ đây Locate Giải thích Report The tutor praises the conclusion of Andrew's book, which matches option D, 'Conclusion'. \"I mean his last part is very excellent , clear and persuasive.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "A,D",
+      "why": "Nghe từ đây Locate Giải thích Report The tutor advises interviewing professionals instead, a warning about the interviewees used, consistent with A. \"It’s better for you to interview some professionals.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "A,D",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "gap_fill",
+      "prompt": "Meteors are usually named [31]",
+      "answer": "shooting star",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions that meteors are often called “shooting star.” Yes. These sudden celestial visitors are meteors. We often call it “shooting star.”"
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "gap_fill",
+      "prompt": "Meteoroids belong to inner [32] system.",
+      "answer": "solar",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states \"meteoroids\" belong to the inner solar system. Their source bodies – meteoroids – are part of the dusty background of the inner solar system."
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "Meteor storms are more beautiful and amazing than [33]",
+      "answer": "meteor showers",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript explains meteor storms are more magnificent than meteor showers. The phenomenon is called meteor storms which are more magnificent than meteor showers."
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "The biggest meteor storm happened in [34]",
+      "answer": "1833",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states that a notable meteor storm occurred in 1833. According to records, in 1833 a storm of 60,000 meteors an hour shocked the world."
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "Leonids are usually connected with [35]",
+      "answer": "comets",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript explains that Leonids are related to comets. Including the normally Placid Leonids, which produced the big storm – and that they were somehow related to comets."
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "A [36] is brighter than any of the stars and planets.",
+      "answer": "fireball",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript indicates that a fireball is brighter than any of the stars and planets. A meteor that appears brighter than any of the stars and planets is a fireball."
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "Most meteors appear colour of [37]",
+      "answer": "white",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript reveals that most meteors appear white in color. Usually, most meteors look white..."
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "In the 17th Century, many people regarded meteorite as [38]",
+      "answer": "thunderstones",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states meteorites were once considered thunderstones in the 17th century. As late as the 17th Century, many believed they fell from thunderstorms (they were nicknamed “thunderstones”)."
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "The most magnificent meteorite event took place on [39] 1908.",
+      "answer": "June 30 (th)",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript confirms that a significant meteorite event occurred on June 30th, 1908. One of the most significant meteorite events in recent history destroyed hundreds of square miles of forest in Siberia on June the 30th 1908."
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t4-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "Dinosaurs became extinct about [40] years ago.",
+      "answer": "65 million",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions dinosaurs became extinct about 65 million years ago. Rock samples obtained by drilling into the basin show that an asteroid struck the earth there about 65 million years ago."
+    }
+  ]
+}

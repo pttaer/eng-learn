@@ -57,8 +57,12 @@ async function audit() {
   });
 
   const routes = [
-    // Singularity
+    // Singularity 4-Tab Hubs
     '#tree',
+    '#skills',
+    '#words',
+    '#me',
+    // Singularity Detail Views
     '#read',
     '#write',
     '#listen',
@@ -73,6 +77,9 @@ async function audit() {
     '#analytics',
     '#cockpit',
     '#drills',
+    '#escape',
+    '#sounds',
+    '#email',
     '#settings',
     // IELTS
     'ielts.html#home',
@@ -152,8 +159,8 @@ async function audit() {
           const style = window.getComputedStyle(el);
           if (style.display === 'none' || style.visibility === 'hidden') continue;
 
-          // Check if right edge exceeds viewport
-          if (rect.right > winWidth + 2 && rect.width > 0 && rect.height > 0) {
+          // Check if left or right edge exceeds viewport
+          if ((rect.right > winWidth + 2 || rect.left < -2) && rect.width > 0 && rect.height > 0) {
             const isScrollContainer = style.overflowX === 'auto' || style.overflowX === 'scroll';
             
             // Check if element is inside an intentional scroll container that fits the viewport

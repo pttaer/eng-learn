@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2024-t2-listening",
+  "audio_url": "https://www.youtube.com/watch?v=YObZB76AMfo",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "• Daytime: up to [1] °C",
+      "answer": "19",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states that the temperature in late April and early May should not exceed 19 degrees Celsius. \"...the daytime temperature shouldn’t exceed 19 degrees Celsius...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "• Normally transferring to the airport takes about [2]",
+      "answer": "forty minutes",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript confirms that the airport pick-up service normally takes about 40 minutes. \"It takes about 40 minutes to get here from the airport...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "• en-suite facilities and a [3]",
+      "answer": "balcony",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states that all standard double rooms have a balcony. \"...all of our standard double rooms have en-suite facilities and a balcony.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "• three standard [4]",
+      "answer": "tennis courts",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions that the hotel has 3 full-sized tennis courts. \"We also have 3 full-sized tennis courts...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "• learning to make [5]",
+      "answer": "fish dishes",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript describes Tuesday's activity as learning to cook fish dishes. \"...partake in learning to cook succulent fish dishes...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "gap_fill",
+      "prompt": "• having an in-house [6] concert",
+      "answer": "piano",
+      "why": "Nghe từ đây Locate Giải thích Report The in-house concert is a piano performance by a concert pianist. \"...an intimate piano performance by our in-house concert pianist...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "• exploring a tropical [7]",
+      "answer": "(Cretan) garden",
+      "why": "Nghe từ đây Locate Giải thích Report Guests explore a tropical Cretan garden on Wednesdays. \"...before being transported to a tropical Cretan garden...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "• [8]",
+      "answer": "helicopter",
+      "why": "Nghe từ đây Locate Giải thích Report Transportation on Wednesdays includes a helicopter. \"...explore the mountains by helicopter...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "• watching a spectacular display of [9]",
+      "answer": "fireworks",
+      "why": "Nghe từ đây Locate Giải thích Report On Thursdays, guests watch a spectacular display of fireworks. \"...provide a spectacular fireworks display...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "Write NO MORE THAN TWO WORDS for each answer. Day Entertainment activities Transportation Tuesdays • learning to make [5] • having an in-house [6] concert • mini bus Wednesdays • enjoying mountain view • exploring a tropical [7] • [8] • shuttle bus Thursdays • having a fancy dinner • watching a spectacular display of [9] [10]",
+      "answer": "cable car",
+      "why": "Locate Giải thích Report Transportation on Thursdays involves a cable car. \"...a cable car.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Online Exchange Business",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Online Exchange Business",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Online Exchange Business",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Online Exchange Business",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "A,C",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript identifies children's books and computer games as the most selected. \"...books for children and computer games are by far selected most"
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "A,C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "gap_fill",
+      "prompt": "The website will sort out [17] items to help those who can’t decide what to exchange.",
+      "answer": "popular",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions sorting out popular items to help users decide. \"...helps to order items by popularity using the ‘filter’ button provided, this will tell the website to find out popular items for users’ convenience.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "gap_fill",
+      "prompt": "Do not bother because people's [18] are different.",
+      "answer": "tastes",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states that different people have different tastes. \"...different people have different tastes, and you never know what they might be looking for!\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "gap_fill",
+      "prompt": "Users will give [19] on the completion of exchanges.",
+      "answer": "feedback",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript includes that users will provide feedback upon completing exchanges. \"...users will be encouraged to provide each other with feedback.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "gap_fill",
+      "prompt": "• the [20] of delivering",
+      "answer": "speed",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript lists the speed of delivery among feedback criteria. \"...the speed at which the item was delivered...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Reflective Journal Assignment",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Reflective Journal Assignment",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Reflective Journal Assignment",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Reflective Journal Assignment",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Reflective Journal Assignment",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Reflective Journal Assignment",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "multiple_choice",
+      "prompt": "[27] writing an essay",
+      "answer": "A",
+      "why": "Nghe từ đây Locate Giải thích Report Annie relates writing an essay to identifying and resolving a problem, aligning with option A. \"writing an essay might be a way of identifying and resolving a problem.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "multiple_choice",
+      "prompt": "[28] taking exams",
+      "answer": "D",
+      "why": "Nghe từ đây Locate Giải thích Report Annie believes taking exams helps in gaining confidence, which matches option D. \"taking exams enables you to become more confident in yourself.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "multiple_choice",
+      "prompt": "[29] making class notes",
+      "answer": "B",
+      "why": "Nghe từ đây Locate Giải thích Report Making class notes is related to becoming a more independent learner, aligning with option B. \"I think making class notes has to be a way of becoming a more independent learner.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "multiple_choice",
+      "prompt": "[30] taking presentation notes",
+      "answer": "E",
+      "why": "Nghe từ đây Locate Giải thích Report Annie finds taking presentation notes difficult, matching option E. \"I find taking presentation notes is a disaster!\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "gap_fill",
+      "prompt": "• rule out [31] and biological factors",
+      "answer": "genetic",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions that all biological and genetic factors are ruled out in research on chimpanzee behaviour. ...once all biological and genetic factors have been ruled out..."
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "gap_fill",
+      "prompt": "• learn through [32] of other chimps’ behaviour",
+      "answer": "observation",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states that chimpanzees learn and adapt through observation of others' behaviour. ...chimps learn and adapt through observation of others’ behaviour."
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "• The discovery reported by Jane Goodall suggests that chimpanzees know how to use [33]",
+      "answer": "tools",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript describes Jane Goodall's discovery of tool use among chimpanzees. ...discovery in 1960, when she observed the use of tools among chimpanzees..."
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "• can [34] the shell of a coconut",
+      "answer": "open",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions the use of rocks by chimpanzees to open coconut shells. ...being used by chimps to open coconut shells..."
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "• use a [35] hammer to crash nuts",
+      "answer": "stone",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript refers to chimpanzees using stone hammers to crush nuts. ...crushing nuts with stone hammers."
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "• are capable of learning [36] and understanding human language",
+      "answer": "symbols",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript indicates that chimpanzees can learn and use symbols. ...chimps have the capability to learn and use symbols..."
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "• Bonobos live on the other side of a [37]",
+      "answer": "river",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript specifies that the sub-species are divided by the Congo river. ...divided along the Congo River..."
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "• Both of them are reducing alarmingly in population [38]",
+      "answer": "density",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript notes a decrease in population density for both sub-species. ...an alarming decrease in population density..."
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "B,C",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states that next week's discussion will focus on chimpanzees learning by imitating human behaviour. ...chimpanzees in captivity are able to learn things through imitating the behaviour of humans..."
+    },
+    {
+      "id": "ielts-mock-test-2024-t2-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "B,C",
+      "why": ""
+    }
+  ]
+}

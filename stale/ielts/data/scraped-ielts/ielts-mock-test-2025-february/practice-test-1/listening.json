@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2025-february-t1-listening",
+  "audio_url": "https://www.youtube.com/watch?v=jUhYc5djDiU",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter A–C. Example: The customer went to South Africa A. last month B. last week C. last year.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter A–C. Example: The customer went to South Africa A. last month B. last week C. last year.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "Complete the form using NO MORE THAN TWO WORDS OR A NUMBER. The Travel Depot flight reservations Customer’s name: Jim [3] Address 10 Allen Road, Oldham Destination Vancouver, Canada Contact number: 0151 [4] (home number) Flight number [5] Length of stay (nights): [6]",
+      "answer": "Jackson",
+      "why": "The keyword concerned in Q3 must be Customer’s name From the question, we can assume that the answer must be a name. The customer mentions that “Jim Jackson”. Therefore, the answer for Q3 must be Jackson."
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "Complete the form using NO MORE THAN TWO WORDS OR A NUMBER. The Travel Depot flight reservations Customer’s name: Jim [3] Address 10 Allen Road, Oldham Destination Vancouver, Canada Contact number: 0151 [4] (home number) Flight number [5] Length of stay (nights): [6]",
+      "answer": "433 398",
+      "why": "The keywords concerned in Q4 must be Contact number From the question, we can assume that the answer must be a number. The customer mentions that “my home number is 051433 398 Hence, the answer for Q4 must be 433 398."
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "Complete the form using NO MORE THAN TWO WORDS OR A NUMBER. The Travel Depot flight reservations Customer’s name: Jim [3] Address 10 Allen Road, Oldham Destination Vancouver, Canada Contact number: 0151 [4] (home number) Flight number [5] Length of stay (nights): [6]",
+      "answer": "VN217",
+      "why": "The keywords concerned in Q5 must be Flight number From the question, we can assume that the answer must be a code. The woman states that flight number VN217 to Vancouver. Thus, the answer for Q5 must be VN217."
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "gap_fill",
+      "prompt": "Complete the form using NO MORE THAN TWO WORDS OR A NUMBER. The Travel Depot flight reservations Customer’s name: Jim [3] Address 10 Allen Road, Oldham Destination Vancouver, Canada Contact number: 0151 [4] (home number) Flight number [5] Length of stay (nights): [6]",
+      "answer": "20",
+      "why": "The keywords concerned in Q6 must be Length of stay or nights From the question, we can assume that the answer must be a number. The woman states that So that's 20 nights. Thus, the answer for Q6 must be 20 or Twenty."
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "The travel agent recommends some form of [7] cover for peace of mind.",
+      "answer": "Travel insurance/Insurance",
+      "why": "The keywords concerned in Q7 must be recommends some form of. From the question, we can assume that the answer must be a noun. The woman states that do you have any travel insurance. Therefore, the answer for Q7 must be travel insurance."
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "There are two types of cover, but the best cover is offered with the [8] Star policy.",
+      "answer": "Gold",
+      "why": "The keywords concerned in Q8 must be the best cover From the question, we can assume that the answer must be a noun The man states that Our most comprehensive cover is the gold star which will cost twenty-one pounds for the period you are away. Thereby, the answer for Q8 must be gold ."
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "The client can see a play at the theatre for $ [9]",
+      "answer": "54",
+      "why": "The keywords concerned in Q9 must be see a play at the theatre for From the question, we can assume that the answer must be a number. The woman states that there's a Shakespeare play at the theater but at $54. Thus, the answer for Q9 must be 54."
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "The flight and the insurance together cost £ [10]",
+      "answer": "433",
+      "why": "The keywords concerned in Q10 together costs From the question, we can assume that the answer must be a number. The man states that it's the flight and the gold star insurance, that's 433 pounds in total. Thus, the answer for Q10 must be 433 ."
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "Select the correct answers A-D.",
+      "answer": "D",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "Select the correct answers A-D.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "multiple_choice",
+      "prompt": "Select the correct answers A-D.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "multiple_choice",
+      "prompt": "Select the correct answers A-D.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "multiple_choice",
+      "prompt": "Select the correct answers A-D.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "gap_fill",
+      "prompt": "[16]",
+      "answer": "(the) cheaper (end)",
+      "why": "The keywords concerned in Q16 must be end of the market and properties From the question, we can assume that the answer must be a noun. The woman states that An investment property is usually at the cheaper end of the market. Thus, the answer for Q16 must be (the) cheaper (end)"
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "gap_fill",
+      "prompt": "[17]",
+      "answer": "(having a) pension(s)",
+      "why": "The keyword concerned in Q17 must be compare buying houses with The woman mentions that Many people are turning to property investment instead of pension schemes as we hear the horror stories of countries such as the UK where people have invested all their lives into their pension schemes to find that now their money is relatively worthless. Therefore, the answer for Q17 must be pension."
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "gap_fill",
+      "prompt": "[18]",
+      "answer": "Negative",
+      "why": "The keyword concerned in Q18 must be equity and the result of buying a property The woman mentions that There are people who buy property when the market is high and prices are inflated beyond their true value, only to find that when the housing market slows down, they are in a state of negative equity. Therefore, the answer for Q18 must be negative."
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "gap_fill",
+      "prompt": "[19]",
+      "answer": "(Enormously) satisfying",
+      "why": "The keyword concerned in Q19 must be describe the feeling of successful property investment The woman mentions that the best devices to be aware of the ups and downs of the housing market. property investment if handled correctly can be enormously satisfying Therefore, the answer for Q19 must be (enormously) satisfying."
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "gap_fill",
+      "prompt": "[20]",
+      "answer": "Raise (your / a) hand",
+      "why": "The keyword concerned in Q20 must be Sperrin Halls The woman mentions that if you have any questions and I will try to be of assistance. Therefore, the answer for Q20 must be raise your hand."
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "gap_fill",
+      "prompt": "[21]",
+      "answer": "1 hour",
+      "why": "The keywords concerned in Q21 must be How long From the question, we can assume that the answer must be a number and a noun. The woman mentions that listen to our weekly hour on conservation issues Thus, the answer for Q21 must be 1 hour"
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "gap_fill",
+      "prompt": "[22]",
+      "answer": "Conservation (issues)",
+      "why": "The keywords concerned in Q22 must be the general focus From the question, we can assume that the answer must be a number and a noun. The woman mentions that listen to our weekly hour on conservation issues Thus, the answer for Q22 must be conservation issues"
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "gap_fill",
+      "prompt": "[23]",
+      "answer": "(The) USA",
+      "why": "The keywords concerned in Q23 must be Professor Ripley from From the question, we can assume that the answer must be a country. The woman mentions that We have invited Ana specialists by the name of Professor Andrew Ripley all the way from USA Thus, the answer for Q23 must be USA"
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "gap_fill",
+      "prompt": "[24]",
+      "answer": "(Prides of) lions",
+      "why": "The keywords concerned in Q24 must be animals and most associate with the African bush From the question, we can assume that the answer must be animals. The man states that Pride of lions basking in the sunshine probably one of people's most vivid perceptions of the African bush Thus, the answer for Q24 is Pride of lions."
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "gap_fill",
+      "prompt": "Complete the table below using NO MORE THAN THREE WORDS OR A NUMBER. Threats Natural habitat Population African lions bush Estimated to be [25] Tigers [26] forests and plains fewer than [27] Snow leopards Expansion of [28] high-altitude pastures",
+      "answer": "50,000",
+      "why": "The keywords of Q25 must be African lions and Estimated to be . From the question, we can assume that the answer must be a number. The man mentions that it's generally estimated that there are 50,000. Thus, the answer for Q25 must be 50,000."
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "gap_fill",
+      "prompt": "Complete the table below using NO MORE THAN THREE WORDS OR A NUMBER. Threats Natural habitat Population African lions bush Estimated to be [25] Tigers [26] forests and plains fewer than [27] Snow leopards Expansion of [28] high-altitude pastures",
+      "answer": "Hunters/ Hunting",
+      "why": "The keywords of Q26 must be Tigers and Threats From the question, we can assume that the answer must be a noun. Professor Andrew Ripley mentions that a number of species of the cat family are endangered sometimes due to natural predators or environmental changes but mainly because of the threat of hunters. We should notice species of the cat family is paraphrase of Tigers Thus, the answer for Q26 must be hunters."
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "gap_fill",
+      "prompt": "Complete the table below using NO MORE THAN THREE WORDS OR A NUMBER. Threats Natural habitat Population African lions bush Estimated to be [25] Tigers [26] forests and plains fewer than [27] Snow leopards Expansion of [28] high-altitude pastures",
+      "answer": "6000",
+      "why": "The keywords of Q27 must be fewer than From the question, we can assume that the answer must be a number. In the record, it states that fewer than 6,000 tigers living in their natural habitat of the forests and plains of Asia. Therefore, the answer for Q26 must be 6,000."
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "gap_fill",
+      "prompt": "Complete the table below using NO MORE THAN THREE WORDS OR A NUMBER. Threats Natural habitat Population African lions bush Estimated to be [25] Tigers [26] forests and plains fewer than [27] Snow leopards Expansion of [28] high-altitude pastures",
+      "answer": "Agriculture",
+      "why": "The keywords of Q28 must be Expansion of Professor Andrew Ripley mentions that Its natural habitat in high-altitude area specifically the pastures as threatened by the growth of agriculture. We should notice the growth of is paraphrase of Expansion of Hence, the answer for Q28 must be agriculture"
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "multiple_choice",
+      "prompt": "Circle the appropriate letter A–D.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "multiple_choice",
+      "prompt": "Circle the appropriate letter A–D.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "multiple_choice",
+      "prompt": "Circle the correct answer A–C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "gap_fill",
+      "prompt": "42 million adults [32]",
+      "answer": "Cannot read",
+      "why": "The keywords concerned in Q32 must be 42 million adults From the question, we can assume that the answer must be a verb. It states in the record that In America alone, 42 million adults cannot read Therefore, the answer for Q32 must be cannot read"
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "50 million adults have the reading ability of a [33] year-old.",
+      "answer": "10",
+      "why": "The keywords concerned in Q33 must be the reading ability of a The Presenter mentions that They each have the reading ability of a ten-year-old frightening statistics indeed, but not as frightening as the trend suggested by current estimates, the number of illiterate adults is increasing by approximately two. Thus, the answer for Q33 must be ten"
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "Increasing by around [34] and a quarter million per year. Illiteracy costs",
+      "answer": "2",
+      "why": "The keywords concerned in Q34 must be Increasing by around The Presenter mentions that They each have the reading ability of a ten-year-old frightening statistics indeed, but not as frightening as the trend suggested by current estimates, the number of illiterate adults is increasing by approximately two. Thus, the answer for Q34 must be two"
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "Complete the table below using TWO WORDS OR A NUMBER. 42 million adults [32] 50 million adults have the reading ability of a [33] year-old. Increasing by around [34] and a quarter million per year. Illiteracy costs Unemployment Unrealised earnings Literacy programmes cost (in billions of US dollars) $ [35] 237 $ [36]",
+      "answer": "6",
+      "why": "The keywords of Q35 must be Unemployment and cost From the question, we can assume that the answer must be a number. The Presenter mentions that unemployment compensation due to a literacy stands at six billion US dollars Therefore, the answer for Q35 must be six/ 6."
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "Complete the table below using TWO WORDS OR A NUMBER. 42 million adults [32] 50 million adults have the reading ability of a [33] year-old. Increasing by around [34] and a quarter million per year. Illiteracy costs Unemployment Unrealised earnings Literacy programmes cost (in billions of US dollars) $ [35] 237 $ [36]",
+      "answer": "10",
+      "why": "The keywords of Q36 must be Literacy programmes and cost From the question, we can assume that the answer must be a number. With the keywords literacy programs, it is certain that the answer must be somewhere around here. It states in the record that A conservative estimate places the cost of these programs at 10 billion dollars each year and growing steadily. Therefore, the answer for Q36 must be 10 ."
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "multiple_choice",
+      "prompt": "Circle the appropriate letter A–D.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "English is made up of 26 letters, with 44 [38] and 70 ways of [39] . Unsuccessful teaching practices persist, however, because reading is [40] .",
+      "answer": "Sounds",
+      "why": "The keywords of Q38 must be 44 From the question, we can assume that the answer must be nouns. With the keywords English is made up of 26 letters, it is certain that the answer must be somewhere around here. It states in the record that When all they need is to be taught that 26 letters of the alphabet, the 44 sounds they make, and the seventy common ways to spell those sounds. Therefore, the answer for Q38 must be sounds"
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "English is made up of 26 letters, with 44 [38] and 70 ways of [39] . Unsuccessful teaching practices persist, however, because reading is [40] .",
+      "answer": "Spelling/spelling sounds",
+      "why": "The keywords of Q39 must be 70 ways of From the question, we can assume that the answer must be nouns. With the keywords English is made up of 26 letters, it is certain that the answer must be somewhere around here. It states in the record that When all they need is to be taught that 26 letters of the alphabet, the 44 sounds they make, and the seventy common ways to spell those sounds. Therefore, the answer for Q39 must be spell those sounds."
+    },
+    {
+      "id": "ielts-mock-test-2025-february-t1-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "English is made up of 26 letters, with 44 [38] and 70 ways of [39] . Unsuccessful teaching practices persist, however, because reading is [40] .",
+      "answer": "big business",
+      "why": "The keywords of Q40 must be reading From the question, we can assume that the answer must be a noun. With the keywords reading, it is certain that the answer must be somewhere around here. The Presenter mentions that So, why do faulty reading methods continue to be used? Well, in short, it's big business. Hence, the answer for Q40 must be big business"
+    }
+  ]
+}

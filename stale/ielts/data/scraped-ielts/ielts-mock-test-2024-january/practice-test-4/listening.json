@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2024-january-t4-listening",
+  "audio_url": "https://www.youtube.com/watch?v=0II1ehQozrk",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "Time contacted: [1]",
+      "answer": "10.25 (am)",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript confirms the time is 10:25. \"It’s 10:25 now, so it will all be over by 10:30\"."
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "Suburb: [2]",
+      "answer": "Box Hill",
+      "why": "Nghe từ đây Locate Giải thích Report The participant states she is in Box Hill. \"Blackburn. That’s close to me. I’m in Box Hill.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "Age Group: [3]",
+      "answer": "30 to 39",
+      "why": "Nghe từ đây Locate Giải thích Report The participant is currently in the 30 to 39 age group as per the audioscript. \"I’ll turn 40 in a few months, so that puts me in the 40 to 49 age group.\" followed by \"right now you’re in the 30 to 39.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "Occupation: [4]",
+      "answer": "domestic duties",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript confirms the participant is doing domestic duties. \"Now you can just put ‘domestic duties’.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "Family: [5]",
+      "answer": "married, no children",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript notes the participant is married with no children. \"I’m married, and not a mother. Put ‘married, no children’.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "gap_fill",
+      "prompt": "The subject chooses to [6] regularly as a form of exercise. She does yoga in order to relax and [7] her muscles. When she was younger, she would [8] , and in the future, she may go [9] although that will depend on whether she has enough [10]",
+      "answer": "walk",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript confirms she walks to the supermarket often. \"I walk to the supermarket and shops very often, up to four times a week.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "The subject chooses to [6] regularly as a form of exercise. She does yoga in order to relax and [7] her muscles. When she was younger, she would [8] , and in the future, she may go [9] although that will depend on whether she has enough [10]",
+      "answer": "tighten",
+      "why": "Nghe từ đây Locate Giải thích Report The participant does yoga to tighten muscles. \"I do yoga, although that’s not very energetic—more a form of relaxation, and to tighten my muscles.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "The subject chooses to [6] regularly as a form of exercise. She does yoga in order to relax and [7] her muscles. When she was younger, she would [8] , and in the future, she may go [9] although that will depend on whether she has enough [10]",
+      "answer": "hike",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions she used to hike. \"I used to hike in a nearby national park.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "The subject chooses to [6] regularly as a form of exercise. She does yoga in order to relax and [7] her muscles. When she was younger, she would [8] , and in the future, she may go [9] although that will depend on whether she has enough [10]",
+      "answer": "swimming",
+      "why": "Nghe từ đây Locate Giải thích Report The participant mentions considering swimming in the future. \"Realistically, I’m thinking about going swimming, at the local aquatic centre,...\"."
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "The subject chooses to [6] regularly as a form of exercise. She does yoga in order to relax and [7] her muscles. When she was younger, she would [8] , and in the future, she may go [9] although that will depend on whether she has enough [10]",
+      "answer": "energy",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript indicates the decision depends on energy levels. \"But if I have any energy left over, I might go to the aquatic centre...\"."
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "[11] Quiet reading",
+      "answer": "A",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript places the Quiet Reading section in the far corner on the left, which corresponds to A. \"...in that far corner in front of us, on the left, we have the Quiet Reading Section,... \""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "[12] Computers",
+      "answer": "E",
+      "why": "Nghe từ đây Locate Giải thích Report The Computers are mentioned to be placed on the left side, next to the entry, which matches E. \"The computers were instead shifted to a more central location, right beside us here, on the left.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "multiple_choice",
+      "prompt": "[13] Newspapers & magazines",
+      "answer": "D",
+      "why": "Nghe từ đây Locate Giải thích Report Newspapers and Magazines are located next to the Quiet Reading area, indicating D. \"...it was moved to right beside them, in the adjacent corner.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "multiple_choice",
+      "prompt": "[14] Reference books",
+      "answer": "F",
+      "why": "Nghe từ đây Locate Giải thích Report The Reference books are said to be at the opposite end, against the wall, which suggests F. \"...that popular, and we wanted more space for the magazine racks, always a favourite with readers.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "multiple_choice",
+      "prompt": "[15] Audio section",
+      "answer": "C",
+      "why": "Nghe từ đây Locate Giải thích Report The Audio section is located in the last remaining corner, which aligns with C. \"...so we put this in the last remaining corner, up there on your right, as you can see.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "multiple_choice",
+      "prompt": "[16] Main library",
+      "answer": "B",
+      "why": "Nghe từ đây Locate Giải thích Report The Main library is further from the newspaper section and follows the central seating, signifying B. \"For the main library, just follow your nose, past the central seating there,... \""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "multiple_choice",
+      "prompt": "[17] Teacher-led discussion",
+      "answer": "E",
+      "why": "Nghe từ đây Locate Giải thích Report Teacher-led discussion is in the Central Seating area, at 9:00 am, which matches E. \"...in the Central Seating area, and it used to be from 10.30 to 1.30,... so we shortened and moved this discussion to the morning, 9.00 am time slot.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "multiple_choice",
+      "prompt": "[18] Writing skills",
+      "answer": "C",
+      "why": "Nghe từ đây Locate Giải thích Report Writing skills take place from 1:30 to 3:00 in the Quiet Reading area, corresponding to C. \"...writing is a fairly quiet activity, so that teacher stations him or herself in the Quiet Reading area from 1.30 until three.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "gap_fill",
+      "prompt": "[19] On-call teacher",
+      "answer": "I",
+      "why": "Nghe từ đây Locate Giải thích Report On-call teacher is available noon onwards for three hours in the Audio Section, which indicates I. \"...so there cannot be an on-call teacher in the morning either, although many people would like one... for three hours, a teacher will be stationed in the Audio Section...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "multiple_choice",
+      "prompt": "[20] Language exchange",
+      "answer": "F",
+      "why": "Nghe từ đây Locate Giải thích Report Language exchange takes place from 10:30 to 1:30 in the Central Seating, matching F. \"Also noisy can be the Language Exchange... at a more congenial time of 10.30, among the Central Seating.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "gap_fill",
+      "prompt": "One of the basic strategies when listening to lectures is to use [21] This saves time, but it is only effective if we can [22] them. More generally, it is necessary to format the page in anticipation of the [23] of the lecture. As an example, one can draw [24] , tables, and flowcharts, consistent with the way the subject matter is presented.",
+      "answer": "symbols",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states that using symbols is the most basic strategy for note-taking. Emily: \"Just use symbols.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "gap_fill",
+      "prompt": "One of the basic strategies when listening to lectures is to use [21] This saves time, but it is only effective if we can [22] them. More generally, it is necessary to format the page in anticipation of the [23] of the lecture. As an example, one can draw [24] , tables, and flowcharts, consistent with the way the subject matter is presented.",
+      "answer": "interpret",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions the need to be familiar with symbols to interpret them later when writing essays. Emily: \"Because you'll have to ... you'll need to be able to interpret them at a later stage.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "gap_fill",
+      "prompt": "One of the basic strategies when listening to lectures is to use [21] This saves time, but it is only effective if we can [22] them. More generally, it is necessary to format the page in anticipation of the [23] of the lecture. As an example, one can draw [24] , tables, and flowcharts, consistent with the way the subject matter is presented.",
+      "answer": "nature",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript suggests formatting the page according to the nature of the lecture. Emily: \"...features consistent with the nature of what I was going to hear.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "gap_fill",
+      "prompt": "One of the basic strategies when listening to lectures is to use [21] This saves time, but it is only effective if we can [22] them. More generally, it is necessary to format the page in anticipation of the [23] of the lecture. As an example, one can draw [24] , tables, and flowcharts, consistent with the way the subject matter is presented.",
+      "answer": "headings",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript does not mention drawing headings as a strategy like it mentions symbols, tables, and flowcharts. Emily: \"...I drew large headings saying ‘recommendations...**\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "gap_fill",
+      "prompt": "Complete the table. Write ONE WORD ONLY for each answer. Subject Recommended Page Design [25] Studies flowchart, showing courtroom processes and [26] Culture Studies table or spider graph, linking [27] thoughts etc Management Theory network (like spider graph but has [28] ) Political Science linear [29] Mass Media just use [30]",
+      "answer": "Legal",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript specifies using a flowchart for Legal Studies due to its logical, step-by-step processes. Emily: \"Legal Studies ... you’ll need a flowchart\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "gap_fill",
+      "prompt": "Complete the table. Write ONE WORD ONLY for each answer. Subject Recommended Page Design [25] Studies flowchart, showing courtroom processes and [26] Culture Studies table or spider graph, linking [27] thoughts etc Management Theory network (like spider graph but has [28] ) Political Science linear [29] Mass Media just use [30]",
+      "answer": "procedures",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions that flowcharts for Legal Studies show the courtroom processes and necessary procedures. Emily: \"... and the procedures that must take place to ensure complete legality.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "gap_fill",
+      "prompt": "Complete the table. Write ONE WORD ONLY for each answer. Subject Recommended Page Design [25] Studies flowchart, showing courtroom processes and [26] Culture Studies table or spider graph, linking [27] thoughts etc Management Theory network (like spider graph but has [28] ) Political Science linear [29] Mass Media just use [30]",
+      "answer": "associated",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript suggests using a spider graph for linking associated thoughts in Culture Studies. Emily: \"... you attach all the associated thoughts, and ideas, and impressions.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "gap_fill",
+      "prompt": "Complete the table. Write ONE WORD ONLY for each answer. Subject Recommended Page Design [25] Studies flowchart, showing courtroom processes and [26] Culture Studies table or spider graph, linking [27] thoughts etc Management Theory network (like spider graph but has [28] ) Political Science linear [29] Mass Media just use [30]",
+      "answer": "directions",
+      "why": "Nghe từ đây Locate Giải thích Report A network like a spider graph for Management Theory involves directions. Emily: \"... although this time there are directions involved.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "gap_fill",
+      "prompt": "Complete the table. Write ONE WORD ONLY for each answer. Subject Recommended Page Design [25] Studies flowchart, showing courtroom processes and [26] Culture Studies table or spider graph, linking [27] thoughts etc Management Theory network (like spider graph but has [28] ) Political Science linear [29] Mass Media just use [30]",
+      "answer": "notes",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript describes Political Science notes as being arranged linearly. Emily: \"... in linear, or straight-line fashion...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "gap_fill",
+      "prompt": "Complete the table. Write ONE WORD ONLY for each answer. Subject Recommended Page Design [25] Studies flowchart, showing courtroom processes and [26] Culture Studies table or spider graph, linking [27] thoughts etc Management Theory network (like spider graph but has [28] ) Political Science linear [29] Mass Media just use [30]",
+      "answer": "headings",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states for Mass Media, there is no special design except using general headings, not specific ones. Emily: \"...the best you can do is pre-write headings, but not specific, just general...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "gap_fill",
+      "prompt": "Complete the notes. Write NO MORE THAN TWO WORDS for each answer. are everywhere → 100 to 200 [31] pass through our bodies every second. are difficult to detect because of 1. the presence of other particles → usually need a [32] 2. the surrounding [33] → detection location usually [34] 3. challenge of installing equipment → engineering is very [35]",
+      "answer": "billion",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions \"100 to 200 billion of them regularly passing through your body every second,\" which matches the answer. \"...with 100 to 200 billion of them regularly passing through your body every second.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "gap_fill",
+      "prompt": "Complete the notes. Write NO MORE THAN TWO WORDS for each answer. are everywhere → 100 to 200 [31] pass through our bodies every second. are difficult to detect because of 1. the presence of other particles → usually need a [32] 2. the surrounding [33] → detection location usually [34] 3. challenge of installing equipment → engineering is very [35]",
+      "answer": "clean room",
+      "why": "Nghe từ đây Locate Giải thích Report The script describes the need for a \"clean room\" to eliminate all other particles, matching the answer. \"Firstly, the neutrino itself is so small that you need to eliminate absolutely all other particles around. To do this, you need what is called a clean room...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "Complete the notes. Write NO MORE THAN TWO WORDS for each answer. are everywhere → 100 to 200 [31] pass through our bodies every second. are difficult to detect because of 1. the presence of other particles → usually need a [32] 2. the surrounding [33] → detection location usually [34] 3. challenge of installing equipment → engineering is very [35]",
+      "answer": "radiation",
+      "why": "Nghe từ đây Locate Giải thích Report \"absolutely no background radiation\" in the audioscript matches the answer \"radiation\". \"The second problem is that you also need an environment with absolutely no background radiation.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "Complete the notes. Write NO MORE THAN TWO WORDS for each answer. are everywhere → 100 to 200 [31] pass through our bodies every second. are difficult to detect because of 1. the presence of other particles → usually need a [32] 2. the surrounding [33] → detection location usually [34] 3. challenge of installing equipment → engineering is very [35]",
+      "answer": "(deep) underground",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript specifies that the detection location is \"deep underground\", matching the answer. \"The only way to screen out all that is to go underground, and I mean deep underground.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "Complete the notes. Write NO MORE THAN TWO WORDS for each answer. are everywhere → 100 to 200 [31] pass through our bodies every second. are difficult to detect because of 1. the presence of other particles → usually need a [32] 2. the surrounding [33] → detection location usually [34] 3. challenge of installing equipment → engineering is very [35]",
+      "answer": "complex",
+      "why": "Nghe từ đây Locate Giải thích Report The script refers to \"complex engineering work,\" aligning with the answer. \"Holding such a weighty construction safe and secure requires complex engineering work...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "[36]",
+      "answer": "heavy water",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states \"the detector there consists of a spherical container filled with heavy water,” matching the answer. \"The detector there consists of a spherical container filled with heavy water.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "[37]",
+      "answer": "electronic",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions \"about 10,000 electronic detectors,\" which corresponds to the answer. \"At the edge of this inner sphere are about 10,000 electronic detectors.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "[38]",
+      "answer": "1000 tons",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states the tank holds \"1000 tons,\" aligning with the answer. \"...the Sudbury tank holds not 10 tons, not 100 tons, but 1000 tons.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "[39]",
+      "answer": "electric current",
+      "why": "Nghe từ đây Locate Giải thích Report It mentions the molecule splits producing a \"tiny electric current,\" matching the answer. \"...the molecule itself splits apart, producing a tiny electric current.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-january-t4-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "[40]",
+      "answer": "control",
+      "why": "Nghe từ đây Locate Giải thích Report The script explains that knowledge about neutrinos can \"help us to control them,\" consistent with the answer. \"...meaning that the knowledge we get about neutrinos can help us to control them.\""
+    }
+  ]
+}

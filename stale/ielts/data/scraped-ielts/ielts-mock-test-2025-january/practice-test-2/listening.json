@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2025-january-t2-listening",
+  "audio_url": "https://www.youtube.com/watch?v=EdorttrHqXA",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "Name: William [1]",
+      "answer": "Waddell",
+      "why": "The answer for Q1 is the name of a man “William...”. The woman’s question “First, can i take your name?” can be seen as a suggestion for the answer’s appearance. The man’ answer is Waddell. However, this type of answer is always followed by a spelling, so you should concentrate on listening after that Listening carefully, you can fill the answer “W-A-D-D-E-L-L” exactly"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "Address: 10 [2] Nelson",
+      "answer": "Robyn Place",
+      "why": "The answer for Q2 is a place and the keyword mentioned in Q2 is “10...., Nelson” . Therefore, you should try to catch the number “10...” in the conversation because the best answer will be surely followed by the number “10...” It is not difficult for you to hear the name of the place “Robyn”, and the spelling R-O-B-Y-N can help you fill the blank easily."
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "Contact number: 07 [3]",
+      "answer": "263 8666",
+      "why": "The answer for Q3 is a number. The keyword in the man’s question “Do you want my home number or my mobile?” and the response of woman “Home number will be fine”can be seen as a suggestion for the answer’s appearance So, you can find the answer “07 263 8666”. In this case, you should note that “....666” can be answered by three number “6” or “triple 6”"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "Payment by credit card type: [4] card.",
+      "answer": "Visa",
+      "why": "The keyword concerned in the Q4 is “payment” and “credit card type” The keyword in the man’s answer “Do i have to pay by credit card?” can be seen as a suggestion for the answer’s appearance Listening carefully, you can find the answer Q4 “...i’ll pay by Visa”"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "Rental period: [5] days",
+      "answer": "10",
+      "why": "The keyword mentioned in the Q5 is “period” and the answer will be a number The question type “how long...?” is suitable for the answer “period”. So, the question woman “...how long did you want the car for? can be seen as a suggestion for the answer’s appearance Be careful, “12 days” appeared in the conversation is a lure because it is just the woman’s query, not the man’s answer. Therefore, you need to listen exactly to the man’s answer. The negative word “No” in the man’s answer shows his disagreement with woman’s query. And then, you can easily find the answer 10 days"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "gap_fill",
+      "prompt": "[6]",
+      "answer": "$35",
+      "why": "The keyword mentioned in Q6 are “how much” and “per day”. The man’s answer “...you have rental cars for just 25 dollars a day. Is that correct?” can make you mistake and write the answer for Q6 “25 dollars”. However, this price is just applied in the low season” and “the period you’re looking at the cheapest we have at 35 dollars”. So, the answer must be 35 dollars"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "[7]",
+      "answer": "Unlimited kilometres",
+      "why": "The keyword concerned in Q7 are “what” and “price”. The answer for Q7 appears right after the answer of Q6. You can easily miss this answer. Therefore, scanning all questions before listening is very useful in this case. Listening carefully, you can hear “....that prices includes unlimited kilometers”"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "[8]",
+      "answer": "Relatives",
+      "why": "The keywords mentioned in the Q8 are “who” and “he...visiting”. So, you should focus on the man’s sayings. You can hear the man’s conversation “I am visiting relatives...”. So, the answer of Q8 is “relatives”"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "[9]",
+      "answer": "(An) automatic",
+      "why": "The keywords concerned in the Q9 are “what kind of car” and “recommend” The keyword “would be better off” in the woman’s conversation is similar to the keyword “recommend” in the Q9. Therefore, “an automatic” is the best answer"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "[10]",
+      "answer": "Driving license / Drivers license",
+      "why": "The keyword mentioned in the Q10 is “what” and “need” The man’s question “What do I need to bring with me when I pick up the car?” can be seen as a suggestion for the answer’s appearance It is not difficult for you to hear the answer “driving licence”"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "gap_fill",
+      "prompt": "Complete the tables below. If there is no information given, write X. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Overlander Distance / km [11] Highlight 3 volcanoes Time / hours 11 Transalpine Distance / km 223 Highlight 16 [12] Time / hours [13] Transcoastal Distance / km [14] Highlight [15] Time / hours 5",
+      "answer": "681",
+      "why": "The keyword of Q11 is “Overlander”. Then, you try to find the information about “distance/km” of “Overlander” You may be fooled by the information “681 kilometres” mentioned right after the keyword “Overlander”. So, you should focus on the content of the talking more than just the keyword. Actually, “681 kilometres” is not the “distance” of the “Overlander” which is the longest passenger rail service in Zealand. Therefore, there is no information given related to Q11 and you just write 681"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "gap_fill",
+      "prompt": "Complete the tables below. If there is no information given, write X. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Overlander Distance / km [11] Highlight 3 volcanoes Time / hours 11 Transalpine Distance / km 223 Highlight 16 [12] Time / hours [13] Transcoastal Distance / km [14] Highlight [15] Time / hours 5",
+      "answer": "Tunnels",
+      "why": "The keyword of both Q12 and Q13 is “Transalpine”. Then, you try to find the information about “highlight” and “time/hours” of “Transalpine” The keyword in the Q12 is “16....” You should try your best to hear the keyword “16...”. The talking mentions sixteen tunnels, so you will write the answer tunnels for Q12"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "gap_fill",
+      "prompt": "Complete the tables below. If there is no information given, write X. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Overlander Distance / km [11] Highlight 3 volcanoes Time / hours 11 Transalpine Distance / km 223 Highlight 16 [12] Time / hours [13] Transcoastal Distance / km [14] Highlight [15] Time / hours 5",
+      "answer": "5",
+      "why": "The keyword in the Q13 is “time/hours” Listening carefully, you will hear “...Taking only five hours, this is a relatively short trip...”. So the best answer is five"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "gap_fill",
+      "prompt": "Complete the tables below. If there is no information given, write X. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Overlander Distance / km [11] Highlight 3 volcanoes Time / hours 11 Transalpine Distance / km 223 Highlight 16 [12] Time / hours [13] Transcoastal Distance / km [14] Highlight [15] Time / hours 5",
+      "answer": "X",
+      "why": "The keyword of both Q14 and Q15 is “Transcoastal”. Then, you try to find the information about “distance/km” and “highlight” of “Transcoastal” The keyword in the Q14 is “distance/km” but there is no information related to the “distance/km” mentioned in the talking. So, you will write X"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "gap_fill",
+      "prompt": "Complete the tables below. If there is no information given, write X. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Overlander Distance / km [11] Highlight 3 volcanoes Time / hours 11 Transalpine Distance / km 223 Highlight 16 [12] Time / hours [13] Transcoastal Distance / km [14] Highlight [15] Time / hours 5",
+      "answer": "Whale watching",
+      "why": "The keyword in the Q15 is “highlight” You can easily hear “....the highlights of this journey...” in the talking. So, the answer is whale watching."
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "gap_fill",
+      "prompt": "Taking three days to complete, the [16] is one of the world’s longest train journeys. The Ghan is shorter, passing through towns built by the [17] There is also a sculpture designed to mark the laying of the [18] concrete sleeper. The Overland was the first train to travel between the capital cities in two [19] and it is also the oldest journey of its kind on [20]",
+      "answer": "Indian Pacific",
+      "why": "The keywords which lead you to the Q16 is “three days” and “the world’s longest train journeys” You can guess that the answer will appear in the paragraph containing the keywords “three nights”. Although, the talking does not directly mention that “Indian Pacific” is “the world’s longest train journeys”. However, you can use the social knowledge to guess that “Indian Pacific” is the best answer"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "gap_fill",
+      "prompt": "Taking three days to complete, the [16] is one of the world’s longest train journeys. The Ghan is shorter, passing through towns built by the [17] There is also a sculpture designed to mark the laying of the [18] concrete sleeper. The Overland was the first train to travel between the capital cities in two [19] and it is also the oldest journey of its kind on [20]",
+      "answer": "Earlier/early settlers",
+      "why": "The keywords which lead you to the Q17 is “..passing through towns...” and the answer for this question may be a kind of a person. You will hear the paragraph containing the keywords “Passing through Crystal Brook Port Augusta to...”. Then, you try to catch a noun describing a kind of a person and you will find the answer is earlier settlers"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "gap_fill",
+      "prompt": "Taking three days to complete, the [16] is one of the world’s longest train journeys. The Ghan is shorter, passing through towns built by the [17] There is also a sculpture designed to mark the laying of the [18] concrete sleeper. The Overland was the first train to travel between the capital cities in two [19] and it is also the oldest journey of its kind on [20]",
+      "answer": "1 Millionth",
+      "why": "The keywords related to the Q18 are “sculpture”, “...to mark...” and “concrete sleeper” Going on with the talking, you will hear “...the Iron Man sculpture which was constructed by railway workers to commemorate the one millionth concrete sleeper” (to commemorate = to mark). Clearly, one millionth is the best answer"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "gap_fill",
+      "prompt": "Taking three days to complete, the [16] is one of the world’s longest train journeys. The Ghan is shorter, passing through towns built by the [17] There is also a sculpture designed to mark the laying of the [18] concrete sleeper. The Overland was the first train to travel between the capital cities in two [19] and it is also the oldest journey of its kind on [20]",
+      "answer": "States",
+      "why": "The keywords which lead to the Q19 are “capital cities” and “two” It is too easy to hear “As the first train to travel between the capitals of two states...”. So, the answer 19 is states"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "gap_fill",
+      "prompt": "Taking three days to complete, the [16] is one of the world’s longest train journeys. The Ghan is shorter, passing through towns built by the [17] There is also a sculpture designed to mark the laying of the [18] concrete sleeper. The Overland was the first train to travel between the capital cities in two [19] and it is also the oldest journey of its kind on [20]",
+      "answer": "The continent",
+      "why": "The keyword which leads to the Q20 is “the oldest journey” The answer should appear right after the preposition “ON”. So, the answer is surely the continent."
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "multiple_choice",
+      "prompt": "Circle the correct letter A–C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "multiple_choice",
+      "prompt": "Circle the correct letter A–C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "multiple_choice",
+      "prompt": "Circle the correct letter A–C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "multiple_choice",
+      "prompt": "Circle the correct letter A–C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "multiple_choice",
+      "prompt": "Circle the correct letter A–C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "gap_fill",
+      "prompt": "[26]",
+      "answer": "40 litres (or liters)",
+      "why": "The keyword of Q26 is “minimum” You should hear the synonym of “minimum” in the conversation, and you will hear “water tank in the UK has a capacity of 45 to 50 litres. But must be at least 40 litres...” (at least = “minimum”). So the answer is “40 litres”"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "gap_fill",
+      "prompt": "[27]",
+      "answer": "Solar coil",
+      "why": "You can guess the answer of Q27 must be a coil at the bottom of the tank. It is not difficulty to hear “the solar coil is put in the bottom of the tank to heat the water”. So the answer is “solar coil”"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "gap_fill",
+      "prompt": "[28]",
+      "answer": "20",
+      "why": "The answer of Q28 is surely a number and the keyword is “degrees” In the diagram, you can see the Q28 at “the bottom half of the tank” and you can find the answer “20 degrees”"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "gap_fill",
+      "prompt": "[29]",
+      "answer": "65",
+      "why": "Similarly, the answer of Q29 must be a number and the keyword is also “degrees” In the diagram, you can see the Q29 at “the top third of the tank” and you can find the answer “65 degrees”"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "gap_fill",
+      "prompt": "[30]",
+      "answer": "Rigid foam",
+      "why": "The keyword mentioned in the Q30 is “insulation” and “80 mm” The woman’s conversation “That's insulation” can be seen as a suggestion for the answer’s appearance of Q30 You will hear “...rigid foam is used as an insulation layer. It should be at least 80 millimetres thick”. Then, you should be careful to write the answer “rigid foam”"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "gap_fill",
+      "prompt": "Lecture on [31]",
+      "answer": "Services marketing",
+      "why": "The keywords concerned in the Q31 is “lecture on” The woman’s conversation “...Mr. Brian Kinsella, who is here to talk about the differences between marketing a product and marketing a service” can be seen as a suggestion for the answer’s appearance of Q31 However, the man’s conversation “...Now, I understand that many of you here today are interested in a career in services marketing” shows that he lectures on services marketing"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "gap_fill",
+      "prompt": "Examples: tourism and [32]",
+      "answer": "Legal advice",
+      "why": "The keywords concerned in the Q32 is “tourism” and the answer of this question may be one of examples of “service marketing” The woman’s conversation “...However, before I begin, I want to clarify what I mean by services marketing” can be seen as a suggestion for the answer’s appearance of Q32 Then, the man’s conversation “This not only means aspects like holiday destinations, but also professional services such as legal advice” (holiday destinations related to “tourism”) indicates that “legal advice” is the best answer"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "Common misconception is that marketing points to [33] in what is being provided.",
+      "answer": "Weakness",
+      "why": "The keywords concerned in the Q33 are “common misconception” and “points to” The words appeared in the conversation such as “almost perceived” and “indicates” which are synonymous with “common misconception” and “points to” in Q33 correspondingly. So, you can easily hear the answer “a weakness”"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "Marketing is actually essential in maintaining [34]",
+      "answer": "Customer numbers",
+      "why": "The keywords concerned in the Q34 are “marketing” and “essential” The keywords in Q34 remind us to think about “the importance of marketing. It is easy to hear “the importance of marketing to sustain their customer numbers” (“sustain” in the conversation = “maintain” in the Q34). So, the answer is customer numbers"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "Selling a product is easier because it is [35] and customers do not have such different [36]",
+      "answer": "Tangible",
+      "why": "The keywords concerned in the Q35 are “product” and “easier” In the woman’s conversation “they can see a product and can comprehend exactly what the product will do for them. A service is more intangible”, you can understand that a product is more tangible than a service, so selling a product is easier. Hence, the answer is “ tangible”."
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "Selling a product is easier because it is [35] and customers do not have such different [36]",
+      "answer": "Expectations",
+      "why": "The keywords concerned in the Q36 are “customer” and “different” You try to hear the keywords in the conversation in order to find the correct answer coming with the adjective “different”. So, “expectations” is the best answer"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "Aim: offer service beyond hopes of [37]",
+      "answer": "Clients",
+      "why": "The keywords concerned in the Q37 are “aim” and “hopes of” The man’s conversation “...our aim is...” can be seen as a suggestion for the answer’s appearance of Q37 Listening carefully, you will hear “... Our aim is not just to be a profit-making organization, but also to meet and exceed the expectations or dreams of our clients” (expectations of = dreams of = hopes of). Then, if you concentrate on the conversation, you will continue hearing the man’s next saying “Our mission statement, in fact, is primarily to offer a service which is above and beyond the hopes of our clients”. So, the answer must be “ clients”"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "Important to: (a) keep informed & (b) [38]",
+      "answer": "Constantly improve",
+      "why": "The keywords concerned in the Q38 are “important” There are two “important” problems in this case. However, one problem is answered and the other is missing. In the conversation, the type of sentence “not only...also” is used to list two “important” problems and you can easily find the answer “constantly improve”"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "One way to achieve this: [39]",
+      "answer": "(Conduct) surveys",
+      "why": "In the man’s conversation, you can guess that “conduct surveys” with all customers will be one way to improve the service offered. Hence, the answer will be “conduct surveys” for Q39"
+    },
+    {
+      "id": "ielts-mock-test-2025-january-t2-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "[40] must always be available for any queries or problems.",
+      "answer": "A representative",
+      "why": "The keywords concerned in the Q40 are “available” and “any queries and problems” The woman’s conversation “Our clients are met by a company representative during their stay, and we have a set procedure for dealing with any complaints. (“available” = during their stay, “any queries and problems” = “any complaints) shows that “a representative” must be the answer. Besides, the remaining of the conversation also mentions the role of a representative. So, you will be more confident with that answer."
+    }
+  ]
+}

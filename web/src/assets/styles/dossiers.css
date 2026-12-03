@@ -2334,7 +2334,7 @@
 
 .skill-tree-shell {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1040px;
   height: 100%;
   max-height: 100%;
   margin: 0 auto;
@@ -2343,6 +2343,12 @@
   justify-content: space-between;
   min-height: 0;
   box-sizing: border-box;
+}
+
+@media (width > 768px) {
+  .skill-tree-shell {
+    padding-bottom: 84px;
+  }
 }
 
 .skill-tree-shell.view-mode-deck {
@@ -6130,6 +6136,7 @@ html[data-motion="reduce"] {
 .btn-toggle-exemplar,
 .btn-reset-draft {
   width: 100%;
+  min-width: 0;
   min-height: 44px;
   padding: 8px 12px;
   background: var(--bg-surface-elevated, rgba(255, 255, 255, 0.06)) !important;
@@ -6137,6 +6144,9 @@ html[data-motion="reduce"] {
   color: var(--ink-secondary) !important;
   border-radius: var(--radius-btn, 10px);
   justify-content: center;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
   transition: background-color var(--duration-fast), color var(--duration-fast);
 }
 
@@ -6163,6 +6173,7 @@ html[data-motion="reduce"] {
   .btn-reset-draft {
     width: auto;
     padding: 8px 14px;
+    white-space: nowrap;
   }
 }
 
@@ -7077,6 +7088,8 @@ html[data-motion="reduce"] .mediation-dossier-shell * {
 .dossier-tenses {
   width: 100%;
   max-width: 1040px;
+  min-width: 0;
+  box-sizing: border-box;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -7091,6 +7104,7 @@ html[data-motion="reduce"] .mediation-dossier-shell * {
   flex-wrap: wrap;
   gap: 12px;
   width: 100%;
+  min-width: 0;
 }
 
 .tenses-control-bar {
@@ -7100,6 +7114,7 @@ html[data-motion="reduce"] .mediation-dossier-shell * {
   flex-wrap: wrap;
   gap: 12px;
   width: 100%;
+  min-width: 0;
 }
 
 .tenses-dropdown-selector {

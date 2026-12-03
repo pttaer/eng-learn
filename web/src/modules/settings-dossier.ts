@@ -18,6 +18,7 @@ import { AcousticHaptics } from '../core/acoustic-haptics';
 import { ZenMode } from '../core/zen-mode';
 import { SpotlightTour } from '../core/spotlight-tour';
 import { PlacementQuiz } from './placement-quiz';
+import { OnboardingCheckin } from './onboarding-checkin';
 import { MultiSkillQuizModal } from './multi-skill-quiz-modal';
 import { ProgressionModal } from './progression-modal';
 import { ProgressionEngine } from '../core/progression-engine';
@@ -295,6 +296,9 @@ export class SettingsDossier {
 
           <!-- Quick Action Buttons -->
           <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px;">
+            <button type="button" class="hud-btn btn-action-onboarding" style="flex: 1; min-width: 220px; min-height: var(--touch-target-min, 44px); justify-content: center; font-weight: 700; color: var(--accent-gold); border-color: var(--accent-gold);">
+              ${icon('sparkles', 16)}<span>${t('settings.btn_edit_onboarding', undefined, 'Adjust Goals & Learning Pace')}</span>
+            </button>
             <button type="button" class="hud-btn btn-action-placement" style="flex: 1; min-width: 220px; min-height: var(--touch-target-min, 44px); justify-content: center; font-weight: 700; color: var(--accent-cyan, #38bdf8); border-color: var(--accent-cyan, #38bdf8);">
               ${icon('target', 16)}<span>${t('settings.btn_retake_placement', undefined, 'Retake 2-Min Placement Assessment')}</span>
             </button>
@@ -757,6 +761,13 @@ export class SettingsDossier {
       HapticEngine.trigger('selection');
       FontManager.setPreset(fontBtn.dataset.fontPreset as FontPresetId);
       this.draw();
+      return;
+    }
+
+    // Edit Onboarding Goals & Pace
+    if (target.closest('.btn-action-onboarding')) {
+      AudioSynthesizer.play('click');
+      OnboardingCheckin.open(() => this.draw());
       return;
     }
 

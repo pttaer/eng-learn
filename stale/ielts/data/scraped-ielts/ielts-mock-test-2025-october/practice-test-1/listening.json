@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2025-october-t1-listening",
+  "audio_url": "https://www.youtube.com/watch?v=DoxtOQlmOCM",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "the [1] Page",
+      "answer": "front",
+      "why": "Giải thích Report front"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "Student Athlete of the [2]",
+      "answer": "week",
+      "why": "Giải thích Report week"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "James [3]",
+      "answer": "Parkhurst",
+      "why": "Giải thích Report Parkhurst"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "[4]",
+      "answer": "personal",
+      "why": "Giải thích Report personal"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "[5]",
+      "answer": "color",
+      "why": "Giải thích Report color|colour"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "gap_fill",
+      "prompt": "[6] $",
+      "answer": "80",
+      "why": "Giải thích Report 80"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "[7]",
+      "answer": "normal",
+      "why": "Giải thích Report normal"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "[8]",
+      "answer": "check",
+      "why": "Giải thích Report cheque|check"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "[9]",
+      "answer": "mail",
+      "why": "Giải thích Report mail"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "every [10]",
+      "answer": "day",
+      "why": "Giải thích Report day"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A,B or C. Information day: Training courses for workers in the hospitality industry",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A,B or C. Information day: Training courses for workers in the hospitality industry",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A,B or C. Information day: Training courses for workers in the hospitality industry",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A,B or C. Information day: Training courses for workers in the hospitality industry",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A,B or C. Information day: Training courses for workers in the hospitality industry",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "gap_fill",
+      "prompt": "[16] Restaurant Service",
+      "answer": "J",
+      "why": "Giải thích Report J"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "multiple_choice",
+      "prompt": "[17] Kitchen Hands",
+      "answer": "C",
+      "why": "Giải thích Report C"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "multiple_choice",
+      "prompt": "[18] Porters, Cleaners, Dishwasher",
+      "answer": "B",
+      "why": "Giải thích Report B"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "multiple_choice",
+      "prompt": "[19] Receptionist workshop",
+      "answer": "E",
+      "why": "Giải thích Report E"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "multiple_choice",
+      "prompt": "[20] Interview Skills",
+      "answer": "F",
+      "why": "Giải thích Report F"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A,B or C. Battery-powered motorbikes",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A,B or C. Battery-powered motorbikes",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A,B or C. Battery-powered motorbikes",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A,B or C. Battery-powered motorbikes",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A,B or C. Battery-powered motorbikes",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A,B or C. Battery-powered motorbikes",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "multiple_choice",
+      "prompt": "[27] writing the report",
+      "answer": "D",
+      "why": "Giải thích Report D"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "multiple_choice",
+      "prompt": "[28] Keeping a log book",
+      "answer": "A",
+      "why": "Giải thích Report A"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "multiple_choice",
+      "prompt": "[29] doing the sketches",
+      "answer": "E",
+      "why": "Giải thích Report E"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "multiple_choice",
+      "prompt": "[30] finding sponsors",
+      "answer": "C",
+      "why": "Giải thích Report C"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write ONE WORD ONLY for each answer. The development of the telescope Roger Bacon (1200s) His invention assisted [31] With sight problems when they were reading Lipperhey 1608: he put concave and convex lenses together to create the telescope The small telescope was first use in the [32] Galileo 1609: he tried out different lenses to improve the telescope He started [33] of the lenses he needed The venetian government hoped to use this instrument for the [34] Galileo's astronomical discoveries The Moon - he discovered its surface was mountainous - he worked out the height of the mountains by identifying spots that were [35] - he created [36] of the moon's surface Jupiter - he realized that the bodies orbiting Jupiter were not [37] But moons. Further development Scientists discovered that increasing the telescope 's [38] Improved its power. 1670: Hevelius built a telescope 43 meters long. - poor results: the telescope will would move with the [39] - the problem was solved by attaching it to a [40]",
+      "answer": "researchers",
+      "why": "Giải thích Report researchers"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write ONE WORD ONLY for each answer. The development of the telescope Roger Bacon (1200s) His invention assisted [31] With sight problems when they were reading Lipperhey 1608: he put concave and convex lenses together to create the telescope The small telescope was first use in the [32] Galileo 1609: he tried out different lenses to improve the telescope He started [33] of the lenses he needed The venetian government hoped to use this instrument for the [34] Galileo's astronomical discoveries The Moon - he discovered its surface was mountainous - he worked out the height of the mountains by identifying spots that were [35] - he created [36] of the moon's surface Jupiter - he realized that the bodies orbiting Jupiter were not [37] But moons. Further development Scientists discovered that increasing the telescope 's [38] Improved its power. 1670: Hevelius built a telescope 43 meters long. - poor results: the telescope will would move with the [39] - the problem was solved by attaching it to a [40]",
+      "answer": "theater",
+      "why": "Giải thích Report theatre / theater"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write ONE WORD ONLY for each answer. The development of the telescope Roger Bacon (1200s) His invention assisted [31] With sight problems when they were reading Lipperhey 1608: he put concave and convex lenses together to create the telescope The small telescope was first use in the [32] Galileo 1609: he tried out different lenses to improve the telescope He started [33] of the lenses he needed The venetian government hoped to use this instrument for the [34] Galileo's astronomical discoveries The Moon - he discovered its surface was mountainous - he worked out the height of the mountains by identifying spots that were [35] - he created [36] of the moon's surface Jupiter - he realized that the bodies orbiting Jupiter were not [37] But moons. Further development Scientists discovered that increasing the telescope 's [38] Improved its power. 1670: Hevelius built a telescope 43 meters long. - poor results: the telescope will would move with the [39] - the problem was solved by attaching it to a [40]",
+      "answer": "production",
+      "why": "Giải thích Report production"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "The venetian government hoped to use this instrument for the [34]",
+      "answer": "army",
+      "why": "Giải thích Report army"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "- he worked out the height of the mountains by identifying spots that were [35]",
+      "answer": "bright",
+      "why": "Giải thích Report bright"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "- he created [36] of the moon's surface",
+      "answer": "charts",
+      "why": "Giải thích Report charts"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "- he realized that the bodies orbiting Jupiter were not [37] But moons.",
+      "answer": "stars",
+      "why": "Giải thích Report stars"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write ONE WORD ONLY for each answer. The development of the telescope Roger Bacon (1200s) His invention assisted [31] With sight problems when they were reading Lipperhey 1608: he put concave and convex lenses together to create the telescope The small telescope was first use in the [32] Galileo 1609: he tried out different lenses to improve the telescope He started [33] of the lenses he needed The venetian government hoped to use this instrument for the [34] Galileo's astronomical discoveries The Moon - he discovered its surface was mountainous - he worked out the height of the mountains by identifying spots that were [35] - he created [36] of the moon's surface Jupiter - he realized that the bodies orbiting Jupiter were not [37] But moons. Further development Scientists discovered that increasing the telescope 's [38] Improved its power. 1670: Hevelius built a telescope 43 meters long. - poor results: the telescope will would move with the [39] - the problem was solved by attaching it to a [40]",
+      "answer": "length",
+      "why": "Giải thích Report length"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "- poor results: the telescope will would move with the [39]",
+      "answer": "wind",
+      "why": "Giải thích Report wind"
+    },
+    {
+      "id": "ielts-mock-test-2025-october-t1-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "- the problem was solved by attaching it to a [40]",
+      "answer": "building",
+      "why": "Giải thích Report building"
+    }
+  ]
+}

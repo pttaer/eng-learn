@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2024-october-t1-listening",
+  "audio_url": "https://www.youtube.com/watch?v=0GgTitGDk_Y",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "Name of student: Sue [1]",
+      "answer": "brown",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states the student's name is \"Sue Brown\". \"My name’s Sue Brown.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "Martin’s full name: Martin [2] .",
+      "answer": "harris",
+      "why": "Nghe từ đây Locate Giải thích Report Martin confirms his full name as “Martin Harris” SUE: Martin … er … could you give me your full name, please? MARTIN: Yes, it’s Martin Harris. SUE: Is that H-A-R-R-I-S? MARTIN: Yes, that’s right."
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "Martin’s contact number: (696) [3] .",
+      "answer": "1273",
+      "why": "Nghe từ đây Locate Giải thích Report Martin confirms 1273 as the correct answer. SUE: \"Can I have your contact number first?\" MARTIN: \"Oh sure, it’s 696 1273.\" SUE: \"696 1372?\" MARTIN: \"No, 1273.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "Martin’s transport to work: [4] .",
+      "answer": "car",
+      "why": "Nghe từ đây Locate Giải thích Report Martin confirms that his usual method of commuting is by car. \"I usually drive my car to work.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "Comment on buses: Buses are [5] .",
+      "answer": "crowded",
+      "why": "Nghe từ đây Locate Giải thích Report Martin comments that buses are usually crowded. SUE: \"And what do you think of the buses?\" MARTIN: \"Well, they’re OK, but I think they’re quite crowded most of the time, especially in the mornings and evenings. It’s hard to find a seat.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "gap_fill",
+      "prompt": "• more [6]",
+      "answer": "lanes",
+      "why": "Nghe từ đây Locate Giải thích Report Martin mentions there are very few cycle lanes and suggests more should be added. \"There are very few cycle lanes in the city. I think they should have more...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "• a map showing bike [7] .",
+      "answer": "routes",
+      "why": "Nghe từ đây Locate Giải thích Report Martin mentions that a map showing bike routes would be helpful, making \"routes\" the correct answer. SUE: \"So, do you think any other bike facilities should be improved?\" MARTIN: \"Definitely. There should be more lanes for cyclists, and they should also provide a detailed map showing the best bike routes around the city. That would be really useful.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "• there should be more [8] .",
+      "answer": "crossings",
+      "why": "Nghe từ đây Locate Giải thích Report Martin suggests having more pedestrian crossings. \"I think they should have more pedestrian crossings...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "• introduction of a [9] -only zone",
+      "answer": "pedestrian",
+      "why": "Nghe từ đây Locate Giải thích Report The phrase \"introduce a few pedestrian-only zones\" suggests that the correct answer is \"pedestrian.\" MARTIN: \"Not really. I think they should have more pedestrian crossings, and maybe even introduce a few pedestrian-only zones in busy areas. That would make it safer and more pleasant for people walking.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "Price of monthly bus pass: £ [10]",
+      "answer": "45",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions bus service is expensive but does not specify the price of a monthly pass, so \"45\" is unsupported. SUE: \"Just one last question—how much does a monthly bus pass cost here?\" MARTIN: \"Oh, it’s £45 per month. I think that’s a bit expensive for some people.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. The Motor Car",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. The Motor Car",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. The Motor Car",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. The Motor Car",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. The Motor Car",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "multiple_choice",
+      "prompt": "[16] . introduction of traffic free zones",
+      "answer": "C",
+      "why": "Nghe từ đây Locate Giải thích Report Creating car-free zones helps to reduce vehicle exhaust emissions, making C (exhaust emissions) the correct answer. \"This can significantly cut harmful emissions and improve urban air quality.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "multiple_choice",
+      "prompt": "[17] . lower taxes on fuel",
+      "answer": "E",
+      "why": "Nghe từ đây Locate Giải thích Report The discussion about affordable fuel connects with the availability of alternative fuels like biofuels or electric charging, making E (fuel availability) the best match. \"Many argue that making fuel more affordable would ease the financial burden on drivers, but the real issue lies in ensuring diverse and sustainable energy sources for transportation.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "multiple_choice",
+      "prompt": "[18] . encouragement of car share schemes",
+      "answer": "A",
+      "why": "Nghe từ đây Locate Giải thích Report Car-sharing reduces travel costs, making A (cost) the correct choice. \"With fewer cars in circulation, there will be less strain on road infrastructure and lower overall travel expenses, making transport more economical for everyone.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "multiple_choice",
+      "prompt": "[19] . encouragement of flexible working hours",
+      "answer": "B",
+      "why": "Nghe từ đây Locate Giải thích Report Flexible work schedules help ease congestion, allowing smoother and faster traffic, making B (speed) the correct match. \"If companies allowed employees to adjust their working hours, fewer people would need to travel during peak times. This would lead to smoother and quicker traffic movement and reduced travel time.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "multiple_choice",
+      "prompt": "[20] . better bus and train services together with",
+      "answer": "F",
+      "why": "Nghe từ đây Locate Giải thích Report Improving public transport helps reduce noise pollution, making F (noise) the best match. \"Additionally, addressing noise pollution caused by heavy traffic can make public transport a more pleasant alternative, attracting even more users and easing congestion further.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "gap_fill",
+      "prompt": "Type of work Student opinion Retail Easily feel tired, especially during [21] seasons Get to socialize with people Receive special [22] for workers Waiting Tables Have decent earnings Must work well under pressure and handle [23] customers Babysitting Can be easy if children are well-behaved Only suitable for those who are extremely [24] Freelance (Writing/Design) Flexible schedule; can work from home May not need a lot of [25] to start Tutoring Must be good at [26] complex ideas The job looks good on college applications",
+      "answer": "sales",
+      "why": "Nghe từ đây Locate Giải thích Report The speaker says that retail jobs can be exhausting, especially during sales seasons. \"True, but I heard retail jobs can be exhausting, especially during sales seasons.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "gap_fill",
+      "prompt": "Type of work Student opinion Retail Easily feel tired, especially during [21] seasons Get to socialize with people Receive special [22] for workers Waiting Tables Have decent earnings Must work well under pressure and handle [23] customers Babysitting Can be easy if children are well-behaved Only suitable for those who are extremely [24] Freelance (Writing/Design) Flexible schedule; can work from home May not need a lot of [25] to start Tutoring Must be good at [26] complex ideas The job looks good on college applications",
+      "answer": "discounts",
+      "why": "Nghe từ đây Locate Giải thích Report James mentions that some stores offer employee discounts, which is a nice perk. \"You get to meet people, and some stores offer employee discounts, which is a nice perk.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "gap_fill",
+      "prompt": "Type of work Student opinion Retail Easily feel tired, especially during [21] seasons Get to socialize with people Receive special [22] for workers Waiting Tables Have decent earnings Must work well under pressure and handle [23] customers Babysitting Can be easy if children are well-behaved Only suitable for those who are extremely [24] Freelance (Writing/Design) Flexible schedule; can work from home May not need a lot of [25] to start Tutoring Must be good at [26] complex ideas The job looks good on college applications",
+      "answer": "rude",
+      "why": "Nghe từ đây Locate Giải thích Report Nina mentions that dealing with rude customers doesn't sound fun when discussing waiting tables. \"I’ve thought about that too, but I feel like it can be really stressful, especially during busy hours. Plus, dealing with rude customers doesn’t sound fun.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "gap_fill",
+      "prompt": "Type of work Student opinion Retail Easily feel tired, especially during [21] seasons Get to socialize with people Receive special [22] for workers Waiting Tables Have decent earnings Must work well under pressure and handle [23] customers Babysitting Can be easy if children are well-behaved Only suitable for those who are extremely [24] Freelance (Writing/Design) Flexible schedule; can work from home May not need a lot of [25] to start Tutoring Must be good at [26] complex ideas The job looks good on college applications",
+      "answer": "responsible",
+      "why": "Nghe từ đây Locate Giải thích Report Nina emphasizes the need to be super responsible when babysitting, mentioning potential difficult situations. \"Plus, you need to be super responsible. What if they get hurt? Or what if someone breaks in the house while you're there? It can be a lot of pressure.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "gap_fill",
+      "prompt": "Type of work Student opinion Retail Easily feel tired, especially during [21] seasons Get to socialize with people Receive special [22] for workers Waiting Tables Have decent earnings Must work well under pressure and handle [23] customers Babysitting Can be easy if children are well-behaved Only suitable for those who are extremely [24] Freelance (Writing/Design) Flexible schedule; can work from home May not need a lot of [25] to start Tutoring Must be good at [26] complex ideas The job looks good on college applications",
+      "answer": "experience(s)",
+      "why": "Nghe từ đây Locate Giải thích Report Nina says you can start small with freelance work and there are tons of online platforms for beginners, implying lack of extensive prior experience. \"Not always! You can start small, like writing blog posts or designing simple posters. There are tons of online platforms for beginners.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "gap_fill",
+      "prompt": "Type of work Student opinion Retail Easily feel tired, especially during [21] seasons Get to socialize with people Receive special [22] for workers Waiting Tables Have decent earnings Must work well under pressure and handle [23] customers Babysitting Can be easy if children are well-behaved Only suitable for those who are extremely [24] Freelance (Writing/Design) Flexible schedule; can work from home May not need a lot of [25] to start Tutoring Must be good at [26] complex ideas The job looks good on college applications",
+      "answer": "explaining",
+      "why": "Nghe từ đây Locate Giải thích Report James talks about tutoring, and Nina replies that it’s good if you are good at explaining difficult things. \"Tutoring is a solid option, especially if you have a knack for explaining things, such as difficult Math formulas or abstract ideologies.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "gap_fill",
+      "prompt": "- James has already been offered a job with a [27] programme.",
+      "answer": "training",
+      "why": "Nghe từ đây Locate Giải thích Report James says he has a place on a training programme for Treasury Analysts in a bank. \"I’ve got a place on a training programme for Treasury Analysts in a bank.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "gap_fill",
+      "prompt": "- He feels it will be good to have a clear [28] where he is working.",
+      "answer": "career plan",
+      "why": "Nghe từ đây Locate Giải thích Report James read a book about the importance of having a clear career plan. \"I actually read this book last week about the importance of having a clear career plan in mind, even if you’re just starting out.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "gap_fill",
+      "prompt": "- Nina was supposed to enter a [29] training course in Hong Kong",
+      "answer": "tour guide",
+      "why": "Nghe từ đây Locate Giải thích Report Nina mentions a tour guide training course she'd like to do in Hong Kong. \"I’ve got a place on a course next year, which I’d like to do. It’s a tour guide training course which teaches you the ins and outs of the tourism industry...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "gap_fill",
+      "prompt": "- They agree that Nina should wait until she gets her [30] before leaving the country.",
+      "answer": "university degree",
+      "why": "Nghe từ đây Locate Giải thích Report While discussing the Hong Kong course, Nina mentions being worried about her driving license, and James says she can take the subway. The conversation shifts to starting in July, implying she needs to finish her degree first. \"When does the course start, anyway?\" \"July next year.\" \"Perfect! That means you'll have plenty of time to finish your university degree. I think that's the most important thing, really.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "gap_fill",
+      "prompt": "- treat certain infections and diseases caused by [31] .",
+      "answer": "bacteria",
+      "why": "Nghe từ đây Locate Giải thích Report The passage states that antibiotics treat bacterial infections. \"Antibiotics are medicines that are used to treat bacterial infections.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "gap_fill",
+      "prompt": "- his experiment was contaminated by a fungus, which caused surrounding bacteria to [32] .",
+      "answer": "die (off)",
+      "why": "Nghe từ đây Locate Giải thích Report Fleming noticed the bacteria around the fungus started to die off. \"He noticed that the bacteria around the fungus started to die off...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "- they developed a way of producing penicillin in large quantities to test on [33] .",
+      "answer": "mice",
+      "why": "Nghe từ đây Locate Giải thích Report Florey and Chain developed a way to produce penicillin in large quantities to test on mice. \"They managed to produce enough penicillin to test it on mice.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "- Government realised the importance of penicillin for healing wounded [34] .",
+      "answer": "soldiers",
+      "why": "Nghe từ đây Locate Giải thích Report The US government realized penicillin's importance for treating wounded soldiers. \"Then, in December 1941, the United States entered the Second World War, and the government realised that penicillin could be useful for treating soldiers who were injured in combat.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "- They are not yet effective to treat diseases caused by [35] .",
+      "answer": "viruses",
+      "why": "Nghe từ đây Locate Giải thích Report The passage mentions that antibiotics don't work on viruses. \"The first is that they don’t work on viruses, so they can’t be used to treat illnesses like flu or the common cold.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "- The full [36] must be completed, otherwise patients can unconsciously build drug resistance.",
+      "answer": "course",
+      "why": "Nghe từ đây Locate Giải thích Report The passage emphasizes the importance of completing the full course of antibiotics to avoid resistance. \"The second problem is that bacteria can become resistant to antibiotics. This happens when antibiotics are used too often, or when patients don’t complete the full course of antibiotics, which should last 5 to 7 days.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "- New antibiotics need to be tested regarding their effectiveness and [37] .",
+      "answer": "safety",
+      "why": "Nghe từ đây Locate Giải thích Report The passage says new antibiotics must be tested for potency and safety. \"Researchers must identify novel compounds with antibacterial properties, test them rigorously for potency...and safety...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "- Trials for new antibiotics and can take a long time and require substantial [38]",
+      "answer": "financial investment",
+      "why": "Nghe từ đây Locate Giải thích Report The passage mentions that developing new antibiotics takes time and investment. \"This can take many years, even decades, and involves significant financial investment.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "- Bacteria frequently adapt faster than [39] can create solutions.",
+      "answer": "scientists",
+      "why": "Nghe từ đây Locate Giải thích Report The passage states that bacteria often adapt faster than scientists can create solutions. \"This creates a constant arms race between bacteria and scientists, who have to work tirelessly to solve new rising issues.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t1-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "- WHO considers antibiotic resistance a significant [40] to everyone’s health.",
+      "answer": "threat",
+      "why": "Nghe từ đây Locate Giải thích Report The WHO considers antibiotic resistance a threat to global health. \"The World Health Organization (WHO) has unequivocally stated that antibiotic resistance is a major threat to global health, a crisis that jeopardizes decades of progress in modern medicine and imperils the lives of millions.\""
+    }
+  ]
+}

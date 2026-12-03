@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2024-september-t2-listening",
+  "audio_url": "https://www.youtube.com/watch?v=wzTrNl_WO8A",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write ONE WORD ONLY for each answer. HOUSE SERVICE INFORMATION Example Name: Answer Barbara Hill Location: [1] London Postcode: SW105 Rooms: two [2] bedrooms The other room used as: an [3] Downstairs: kitchen-diner, conservatory, and [4] Pets: 2 dogs and 3 cats",
+      "answer": "Southwest",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write ONE WORD ONLY for each answer. HOUSE SERVICE INFORMATION Example Name: Answer Barbara Hill Location: [1] London Postcode: SW105 Rooms: two [2] bedrooms The other room used as: an [3] Downstairs: kitchen-diner, conservatory, and [4] Pets: 2 dogs and 3 cats",
+      "answer": "double(s)",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write ONE WORD ONLY for each answer. HOUSE SERVICE INFORMATION Example Name: Answer Barbara Hill Location: [1] London Postcode: SW105 Rooms: two [2] bedrooms The other room used as: an [3] Downstairs: kitchen-diner, conservatory, and [4] Pets: 2 dogs and 3 cats",
+      "answer": "office",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write ONE WORD ONLY for each answer. HOUSE SERVICE INFORMATION Example Name: Answer Barbara Hill Location: [1] London Postcode: SW105 Rooms: two [2] bedrooms The other room used as: an [3] Downstairs: kitchen-diner, conservatory, and [4] Pets: 2 dogs and 3 cats",
+      "answer": "lounge",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "The agent’s address is 12 [8] Road.",
+      "answer": "Amyes",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "Her house will get cleaned next [9]",
+      "answer": "Thursday",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "The maximum time of cleaning service is [10] hours",
+      "answer": "3",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "gap_fill",
+      "prompt": "The acceptable material for packing goods in Australia is [18]",
+      "answer": "paper",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "gap_fill",
+      "prompt": "The belongings most of the time are refused due to problems with the [19]",
+      "answer": "package labels",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "gap_fill",
+      "prompt": "The customs must be given notice of the goods from [20] days before it arrives in Australia.",
+      "answer": "two to ten",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "multiple_choice",
+      "prompt": "[21]",
+      "answer": "B",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "multiple_choice",
+      "prompt": "[22]",
+      "answer": "D",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "multiple_choice",
+      "prompt": "[23]",
+      "answer": "C",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "multiple_choice",
+      "prompt": "[24]",
+      "answer": "A",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "multiple_choice",
+      "prompt": "[25]",
+      "answer": "F",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "multiple_choice",
+      "prompt": "[26]",
+      "answer": "E",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "gap_fill",
+      "prompt": "If you need to find information on a certain book, you can use [27] check-out cards.",
+      "answer": "pink and yellow",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "gap_fill",
+      "prompt": "If you want to find information in a specific field, use the [28] guides.",
+      "answer": "subject",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "gap_fill",
+      "prompt": "Computers in some [29] cannot be linked to the network.",
+      "answer": "universities",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "gap_fill",
+      "prompt": "You can find more information in a [30] on my desk.",
+      "answer": "(labelled) blue folder",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "Desert crocodiles sometimes live in places with dry periods that last up to [36] months.",
+      "answer": "eight",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "A hole dug by a female crocodile in which to lay eggs can have a [37] of up to 60cm.",
+      "answer": "depth",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "Local people are not [38] crocodiles.",
+      "answer": "afraid of",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "Crocodiles [39] out of fear when humans populate their habitat.",
+      "answer": "attack",
+      "why": "Nghe từ đây Locate Report"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t2-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "Researchers want to study more about population size, [40] , and relations to other populations of crocodiles.",
+      "answer": "migration patterns",
+      "why": "Nghe từ đây Locate Report"
+    }
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2024-april-t4-listening",
+  "audio_url": "https://www.youtube.com/watch?v=8zqZRTCkgf8",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "Contact number: [1]",
+      "answer": "04196570156",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript clearly states the phone number is 04196570156, which matches the answer. \"Woman: I’m Caroline, that’s C-A-R-O-L-I-N-E, and my telephone number is 04196570156.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "Send written quote by: [2]",
+      "answer": "post",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript confirms that the woman prefers to receive the quote by post, aligning with the answer. \"Woman: The latter, please! I’m afraid I’d prefer to read it on paper.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "Price for renting: [3] daily",
+      "answer": "$39",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions a rental price of $39 per day, matching the answer. \"Man: ...will cost you $39 per day.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "• an extra [4]",
+      "answer": "bed",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript specifies adding an extra bed as a special requirement, aligning with the answer. \"Woman: ...So can we add another bed?\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "• most important facility: [5]",
+      "answer": "kitchen",
+      "why": "Nghe từ đây Locate Giải thích Report The woman states that a kitchen is the most important facility, which matches the answer. \"Woman: For the facilities, I think a kitchen is the most important...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "gap_fill",
+      "prompt": "• they should have a [6]",
+      "answer": "heater",
+      "why": "Nghe từ đây Locate Giải thích Report The woman requests a heater, which is noted in the audioscript aligning with the answer. \"Woman: Well, I need to have a heater...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "• as well as a [7]",
+      "answer": "microwave",
+      "why": "Nghe từ đây Locate Giải thích Report The woman asks for a microwave, matching the information in the audioscript. \"Woman: ...and a microwave of course.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "Pick them up from the [8]",
+      "answer": "airport",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript indicates they wish to be picked up from the airport, which is not provided in the initial matches list. \"Woman: ...we’d better be picked up from the airport...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "The caravan driver’s age: [9]",
+      "answer": "49",
+      "why": "Nghe từ đây Locate Giải thích Report The driver's age is 49, as stated in the audioscript, which is consistent with the answer. \"Woman: Well, that would be me, Caroline, and I’m 49 years old.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "The registered licence issued in: [10]",
+      "answer": "Australia",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript indicates the registered license is from Australia, but this is provided in the matches list. \"Woman: ...but I’ve also got one in Australia...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "gap_fill",
+      "prompt": "Chocolate beans are [11] and then bags are shipped.",
+      "answer": "harvested",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states that the beans are harvested after the pulp liquefies and trickles away. \"...this is when the beans are harvested...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "gap_fill",
+      "prompt": "Bags are then [12] and weighed by machines.",
+      "answer": "opened",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions that the packages are opened and weighed by machines. \"the packages are opened and then weighed by machines.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "gap_fill",
+      "prompt": "Next chocolate beans are [13] in a hopper.",
+      "answer": "cleaned",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript notes that the beans are put in a hopper to be cleaned more rigorously. \"...the cocoa beans are sorted and put in a hopper to be cleaned more rigorously.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "gap_fill",
+      "prompt": "Boiled chocolate beans are [14] and cracked.",
+      "answer": "expanded",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript indicates that beans are expanded and cracked during roasting, not boiling. \"During the roasting process the beans will be expanded and cracked.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "gap_fill",
+      "prompt": "Roasted beans needs to be [15]",
+      "answer": "cooled",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript says that after being cracked, the beans need to be cooled. \"After the beans are cracked, they need to be cooled.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "gap_fill",
+      "prompt": "Roasted beans are [16] in the pocket.",
+      "answer": "sealed",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions that the roasted beans are sealed in pockets. \"Then the roasted beans are sealed in pockets.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "multiple_choice",
+      "prompt": "[17] First Crack",
+      "answer": "B",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript explains First Crack has a mild taste. \"the First Crack is lighter-bodied, and has a higher acidity level...special mild taste.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "multiple_choice",
+      "prompt": "[18] Green Beans",
+      "answer": "D",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript describes Green Beans with a smoky flavour. \"Green Beans...hard beans with a smoky flavour...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "multiple_choice",
+      "prompt": "[19] French Roast",
+      "answer": "C",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript identifies French Roast with a chocolaty flavour. \"French roast...bit of chocolate.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "multiple_choice",
+      "prompt": "[20] Espresso Smoky",
+      "answer": "A",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript associates Espresso Smoky with an intense flavour. \"...flavours and chemicals in a typical cup of espresso are very concentrated.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "multiple_choice",
+      "prompt": "[27] the North Island Giant Moa",
+      "answer": "A",
+      "why": "Nghe từ đây Locate Giải thích Report \"the much taller female\" is correct for the North Island Giant Moa, described as having markedly larger females. \"...the second tallest of the nine moa species is the North Island Giant Moa, with the females being markedly larger than males...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "multiple_choice",
+      "prompt": "[28] the Crested Moa",
+      "answer": "B",
+      "why": "Nghe từ đây Locate Giải thích Report \"less fossils left\" is correct as the Crested Moa's fossils are rare or absent. \"...their fossils are rare or absent in archaeological sites...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "multiple_choice",
+      "prompt": "[29] the Stout-legged Moa",
+      "answer": "F",
+      "why": "Nghe từ đây Locate Giải thích Report \"poor eyesight\" is correct as the Stout-legged Moa had relatively bad vision. \"...their skulls reveal relatively bad vision...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "multiple_choice",
+      "prompt": "[30] the Eastern Moa",
+      "answer": "E",
+      "why": "Nghe từ đây Locate Giải thích Report \"better vocal sound\" matches as the Eastern Moa had long windpipes for loud calls. \"...having very long and narrow windpipes, which probably enabled them to make louder, more resonant calls...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "gap_fill",
+      "prompt": "• The [31]",
+      "answer": "sun's position",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions prehistoric people recorded time by the sun's position, matching the answer. Prehistoric people first recorded time according to the sun’s position."
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "gap_fill",
+      "prompt": "• Natural events, such as winds and rains, rivers flooding, plants flowering, and the cycles of breeding or [32] behaviour.",
+      "answer": "animal(s)",
+      "why": "Nghe từ đây Locate Giải thích Report The script discusses the breeding cycles of animals as natural events, aligning with the answer. ...the breeding cycles or migration of animals, all led to natural divisions..."
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "• [33]",
+      "answer": "Religious festivals",
+      "why": "Nghe từ đây Locate Giải thích Report Precise measurements were important for religious festivals, confirming the answer. ...the exact hour for daily rituals and for important religious festivals."
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "• [34]",
+      "answer": "(the) government",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states time measurement was related to the government, matching the answer. ...accurate time measurement was also related to the government."
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "The oldest time keepers were discovered in Mesopotamia and [35]",
+      "answer": "North Africa",
+      "why": "Nghe từ đây Locate Giải thích Report It specifies Mesopotamia and North Africa as locations for ancient time keepers, consistent with the answer. ...ancient time keepers were mainly invented and used in Mesopotamia, as well as in North Africa..."
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "Write ONE WORD ONLY for each answer. Time Keeper Disadvantages The sundial In different parts of the year, the time for day [36] The clepsydra (Water clock) The changing pressure and [37] were what the flow of water still relied on. The [38] The time duration was [39] Fire candle clock The burning [40] or the rate of burning, was subject to the candles wax.",
+      "answer": "varied",
+      "why": "Nghe từ đây Locate Giải thích Report The variation in the length of the day is noted in different parts of the year, matching the answer. ...the length of the day varied at different times of the year..."
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "Write ONE WORD ONLY for each answer. Time Keeper Disadvantages The sundial In different parts of the year, the time for day [36] The clepsydra (Water clock) The changing pressure and [37] were what the flow of water still relied on. The [38] The time duration was [39] Fire candle clock The burning [40] or the rate of burning, was subject to the candles wax.",
+      "answer": "temperature",
+      "why": "Nghe từ đây Locate Giải thích Report The water clock was affected by variations in pressure and temperature, aligning with the answer. ...the water flow still depended on the variation of pressure and temperature..."
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "Write ONE WORD ONLY for each answer. Time Keeper Disadvantages The sundial In different parts of the year, the time for day [36] The clepsydra (Water clock) The changing pressure and [37] were what the flow of water still relied on. The [38] The time duration was [39] Fire candle clock The burning [40] or the rate of burning, was subject to the candles wax.",
+      "answer": "sandglass",
+      "why": "Nghe từ đây Locate Giải thích Report Sandglass is mentioned as an ancient timekeeper, matching the answer. ...it became possible to make sandglasses..."
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "Write ONE WORD ONLY for each answer. Time Keeper Disadvantages The sundial In different parts of the year, the time for day [36] The clepsydra (Water clock) The changing pressure and [37] were what the flow of water still relied on. The [38] The time duration was [39] Fire candle clock The burning [40] or the rate of burning, was subject to the candles wax.",
+      "answer": "limited",
+      "why": "Nghe từ đây Locate Giải thích Report The limited time duration of sandglass use is noted in the audioscript, matching the answer. ...the drawback however, was the limited length of time they could measure."
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t4-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "Write ONE WORD ONLY for each answer. Time Keeper Disadvantages The sundial In different parts of the year, the time for day [36] The clepsydra (Water clock) The changing pressure and [37] were what the flow of water still relied on. The [38] The time duration was [39] Fire candle clock The burning [40] or the rate of burning, was subject to the candles wax.",
+      "answer": "time",
+      "why": "Nghe từ đây Locate Giải thích Report The burning time of the candle was influenced by the wax, aligning with the answer. ...the draughts and the variable quality of the wax mainly influenced the time of burning."
+    }
+  ]
+}

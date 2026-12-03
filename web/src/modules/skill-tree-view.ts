@@ -157,6 +157,9 @@ export class SkillTreeView {
     window.addEventListener('learner-level-change', () => {
       if (this.container.isConnected) this.render();
     });
+    window.addEventListener('eng:guide-changed', () => {
+      if (this.container.isConnected) this.render();
+    });
   }
 
   public getViewMode(): 'map' | 'deck' | '3d' {
@@ -208,7 +211,7 @@ export class SkillTreeView {
     this.on3DModeChange?.(false);
 
     this.container.innerHTML = `
-      <div class="skill-tree-shell ${this.viewMode === 'deck' ? 'view-mode-deck' : 'view-mode-map'}" style="width: 100%; max-width: 1200px; height: 100%; margin: 0 auto; display: flex; flex-direction: column; justify-content: ${this.viewMode === 'deck' ? 'flex-start' : 'space-between'}; box-sizing: border-box;">
+      <div class="skill-tree-shell ${this.viewMode === 'deck' ? 'view-mode-deck' : 'view-mode-map'}" style="width: 100%; height: 100%; margin: 0 auto; display: flex; flex-direction: column; justify-content: ${this.viewMode === 'deck' ? 'flex-start' : 'space-between'}; box-sizing: border-box;">
         <div class="starter-banner-mount"></div>
         <!-- 1. Unified Command Header & Today's Short Workout -->
         ${this.renderWorkoutBanner()}
@@ -221,7 +224,7 @@ export class SkillTreeView {
           ${this.renderMobileSkillDeck()}
         ` : `
           <!-- 2. Constellation Visualizer Canvas/SVG with Starfield Nebula Backdrop -->
-          <div class="constellation-container" style="position: relative; width: 100%; flex: 1 1 0; min-height: 0; margin-top: 6px; margin-bottom: 6px; background: radial-gradient(circle at 50% 25%, color-mix(in srgb, var(--accent-gold) 6%, transparent), transparent 75%), var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-card);">
+          <div class="constellation-container" style="position: relative; width: 100%; flex: 1 1 auto; min-height: clamp(320px, 44vh, 440px); margin-top: 6px; margin-bottom: 12px; background: radial-gradient(circle at 50% 25%, color-mix(in srgb, var(--accent-gold) 6%, transparent), transparent 75%), var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-card);">
             <canvas class="constellation-nebula-canvas" id="constellation-nebula-canvas" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;"></canvas>
             <div class="constellation-svg-wrapper" style="position: relative; width: 100%; height: 100%; z-index: 2; display: flex; align-items: center; justify-content: center;">
               ${this.renderConstellationSVG()}
@@ -229,7 +232,7 @@ export class SkillTreeView {
           </div>
 
           <!-- 3. 6 Branches Reference Grid -->
-          <div class="branches-summary-grid" style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; flex: 0 0 auto;">
+          <div class="branches-summary-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; flex: 0 0 auto;">
             ${this.renderBranchesSummary()}
           </div>
         `}
@@ -328,6 +331,54 @@ export class SkillTreeView {
     }
 
     const level: Cefr = StorageManager.getLearnerLevel() || 'B2';
+    const profile = StorageManager.getOnboardingProfile();
+    if (profile && profile.goals.length > 0) {
+      const cardTarget = profile.pace === 'light' ? 5 : profile.pace === 'steady' ? 8 : 12;
+      const goalTaskMap: Record<string, Array<{ route: RouteId; ok: boolean; label: string }>> = {
+        speaking: [
+          { route: 'speak' as RouteId, ok: done.speaking >= 1, label: t('tree.goal_task_speak', undefined, '1 Guided Speaking Take') },
+          { route: 'sounds' as RouteId, ok: done.listen >= 1, label: t('tree.goal_task_sounds', undefined, '1 Sound & Pronunciation Drill') },
+        ],
+        listening: [
+          { route: 'listen' as RouteId, ok: done.listen >= 1, label: t('tree.goal_task_listen', undefined, '1 Natural Listening Pass') },
+          { route: 'mediate' as RouteId, ok: done.reading >= 1, label: t('tree.goal_task_mediate', undefined, '1 Active Comprehension') },
+        ],
+        vocab: [
+          { route: 'vocab' as RouteId, ok: done.vocab >= cardTarget, label: `${Math.min(done.vocab, cardTarget)}/${cardTarget} ${t('tree.task_vocab_cards', undefined, 'Vocabulary Cards')}` },
+          { route: 'colloc' as RouteId, ok: done.colloc >= cardTarget, label: `${Math.min(done.colloc, cardTarget)}/${cardTarget} ${t('tree.task_colloc_reviewed', undefined, 'Collocations Reviewed')}` },
+        ],
+        reading_writing: [
+          { route: 'read' as RouteId, ok: done.reading >= 1, label: t('tree.goal_task_read', undefined, '1 Focused Reading Pass') },
+          { route: 'write' as RouteId, ok: done.writing >= 1, label: t('tree.goal_task_write', undefined, '1 Short Writing Practice') },
+        ],
+      };
+
+      const seenRoutes = new Set<RouteId>();
+      const personalized: Array<{ route: RouteId; ok: boolean; label: string }> = [];
+      for (const g of profile.goals) {
+        for (const item of goalTaskMap[g] ?? []) {
+          if (!seenRoutes.has(item.route) && personalized.length < 3) {
+            seenRoutes.add(item.route);
+            personalized.push(item);
+          }
+        }
+      }
+      if (personalized.length < 3 && !seenRoutes.has('colloc')) {
+        personalized.push({
+          route: 'colloc' as RouteId,
+          ok: done.colloc >= cardTarget,
+          label: `${Math.min(done.colloc, cardTarget)}/${cardTarget} ${t('tree.task_colloc_reviewed', undefined, 'Collocations Reviewed')}`,
+        });
+      }
+      return {
+        level,
+        personalized: true,
+        tasks: personalized,
+        left: personalized.filter(task => !task.ok).length,
+        next: personalized.find(task => !task.ok)?.route ?? ('tree' as RouteId),
+      };
+    }
+
     let tasks: Array<{ route: RouteId; ok: boolean; label: string }>;
 
     switch (level) {
@@ -376,7 +427,7 @@ export class SkillTreeView {
         break;
     }
 
-    return { level, tasks, left: tasks.filter(t => !t.ok).length, next: tasks.find(t => !t.ok)?.route ?? ('tree' as RouteId) };
+    return { level, personalized: false, tasks, left: tasks.filter(t => !t.ok).length, next: tasks.find(t => !t.ok)?.route ?? ('tree' as RouteId) };
   }
 
   public teardown(): void {
@@ -418,14 +469,14 @@ export class SkillTreeView {
         <div class="workout-panel">
           <div class="workout-panel-info">
             <div class="workout-panel-header">
-              <span class="telemetry-label">${t('tree.workout', undefined, 'DAILY WORKOUT')} • ${workout.level}</span>
+              <span class="telemetry-label">${workout.personalized ? t('tree.workout_personalized', undefined, 'FOR YOU TODAY') : t('tree.workout', undefined, 'DAILY WORKOUT')} • ${workout.level}</span>
               <span class="telemetry-label workout-remaining-label">${workout.left === 0 ? t('tree.all_done', undefined, 'ALL DONE ✓') : workout.left + ' ' + t('tree.left', undefined, 'LEFT')}</span>
             </div>
             <div class="workout-tasks">
               ${workout.tasks.map(tTask => `
-              <div class="workout-task-chip workout-item-row" data-route="${tTask.route}" title="Jump to ${tTask.route} drill">
+              <button type="button" class="workout-task-chip workout-item-row" data-route="${tTask.route}" title="Jump to ${tTask.route} drill">
                 <span${tTask.ok ? ' style="color: var(--accent-gold); font-weight: 700;"' : ''}>${tTask.ok ? '✓' : '○'}</span> <span>${tTask.label}</span>
-              </div>`).join('')}
+              </button>`).join('')}
             </div>
           </div>
           <button class="hud-btn btn-continue-workout">
@@ -620,6 +671,7 @@ export class SkillTreeView {
   }
 
   private renderViewSwitcher(): string {
+    if (getDiscoveryTier() === 1) return '';
     return `
       <div class="constellation-view-switcher" role="tablist" aria-label="Constellation Display Modes">
         <button class="view-switch-btn btn-view-skill-deck ${this.viewMode === 'deck' ? 'active' : ''}" data-view="deck" role="tab" aria-selected="${this.viewMode === 'deck'}" aria-label="Switch to Skill Grid View">

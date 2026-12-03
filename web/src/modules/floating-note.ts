@@ -9,6 +9,7 @@ import { icon } from '../utils/icons';
 import { t } from '../core/i18n';
 import { AcousticHaptics } from '../core/acoustic-haptics';
 import { HapticEngine } from '../core/haptic-engine';
+import { getDiscoveryTier } from '../core/progressive-guide';
 import { StorageManager } from '../utils/storage';
 import { NotificationEngine } from '../core/notification-engine';
 
@@ -102,7 +103,7 @@ export class FloatingNote {
     this.isEnabledState = StorageManager.isFloatingNoteEnabled();
     this.loadNotes();
     this.createDOM();
-    if (!this.isEnabledState) {
+    if (!this.shouldShowBubble()) {
       this.bubbleEl.style.display = 'none';
     }
     this.restorePositions();
@@ -110,6 +111,16 @@ export class FloatingNote {
     this.renderTabs();
     this.renderActiveNote();
     this.updateBadge();
+
+    window.addEventListener('eng:guide-changed', () => {
+      if (!this.isOpenState) {
+        this.bubbleEl.style.display = this.shouldShowBubble() ? '' : 'none';
+      }
+    });
+  }
+
+  private shouldShowBubble(): boolean {
+    return this.isEnabledState && getDiscoveryTier() >= 3;
   }
 
   public static getInstance(): FloatingNote {
@@ -149,7 +160,7 @@ export class FloatingNote {
       this.minimize();
       this.bubbleEl.style.display = 'none';
     } else {
-      this.bubbleEl.style.display = '';
+      this.bubbleEl.style.display = this.shouldShowBubble() ? '' : 'none';
       this.clampBubblePosition();
       this.applyBubbleTransform();
     }
@@ -730,7 +741,7 @@ export class FloatingNote {
     this.windowEl.style.display = 'flex';
     this.windowEl.setAttribute('aria-hidden', 'false');
     this.windowEl.classList.add('is-open');
-    if (this.isEnabledState) {
+    if (this.shouldShowBubble()) {
       this.bubbleEl.style.display = '';
       this.bubbleEl.style.opacity = '0.35';
     } else {
@@ -762,7 +773,7 @@ export class FloatingNote {
     this.windowEl.style.display = 'none';
     this.windowEl.setAttribute('aria-hidden', 'true');
     this.windowEl.classList.remove('is-open');
-    if (this.isEnabledState) {
+    if (this.shouldShowBubble()) {
       this.bubbleEl.style.display = '';
       this.bubbleEl.style.opacity = '1';
     } else {

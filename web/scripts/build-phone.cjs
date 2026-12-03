@@ -7,7 +7,7 @@ const { spawn } = require('child_process');
 
 const WEB = path.join(__dirname, '..');
 const OUT = path.join(WEB, 'release', 'phone');
-const PAGES = ['index.html', 'ielts.html'];
+const PAGES = ['index.html'];
 
 const buildDir = page => path.join(WEB, 'release', 'phone-build', page.replace(/\.html$/, ''));
 const readBuild = (page, rel) => fs.readFileSync(path.join(buildDir(page), rel), 'utf8');
@@ -66,15 +66,13 @@ function getLatestMtime(target) {
 function isPhoneFresh() {
   if (process.argv.includes('--force')) return false;
   const p1 = path.join(OUT, 'index.html');
-  const p2 = path.join(OUT, 'ielts.html');
-  if (!fs.existsSync(p1) || !fs.existsSync(p2)) return false;
-  const oldestOut = Math.min(fs.statSync(p1).mtimeMs, fs.statSync(p2).mtimeMs);
+  if (!fs.existsSync(p1)) return false;
+  const oldestOut = fs.statSync(p1).mtimeMs;
 
   const inputs = [
     path.join(WEB, 'src'),
     path.join(WEB, 'public'),
     path.join(WEB, 'index.html'),
-    path.join(WEB, 'ielts.html'),
     path.join(WEB, 'vite.config.ts'),
     __filename
   ];

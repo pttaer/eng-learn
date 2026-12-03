@@ -91,6 +91,7 @@ export class VocabularyDossier {
 
     this.container.innerHTML = `
       <div class="vocab-apple-header">
+        ${modes.length > 1 ? `
         <!-- Segmented Mode Control -->
         <div class="vocab-segmented-control" role="tablist" aria-label="${t('vocab.title')}">
           ${modes.map(m => `
@@ -99,6 +100,7 @@ export class VocabularyDossier {
             </button>
           `).join('')}
         </div>
+        ` : ''}
 
         <!-- CEFR Level Chips & Progress Strip -->
         <div class="vocab-meta-bar">

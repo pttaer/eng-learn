@@ -12,7 +12,6 @@ import { SRSEngine, SRSCardState } from './srs-engine';
 import { StorageManager } from '../utils/storage';
 import { ProgressionEngine, getTodayString } from './progression-engine';
 import { UsageTracker, localDayKey } from './usage-tracker';
-import { recentBand, Skill } from '../ielts/progress';
 import collocationsData from '../assets/data/collocations.json';
 import { I18n, t, type Locale } from './i18n';
 import { NotificationCatalog, type NotificationPayload } from './notification-catalog';
@@ -65,16 +64,9 @@ function dueWords(states: Record<string, SRSCardState>, limit = 3): { words: str
   return { words, total: due.length };
 }
 
-const IELTS_SKILLS: Skill[] = ['listening', 'reading', 'writing', 'speaking'];
-
-/** Weakest IELTS skill by recent band, or null when there are no IELTS attempts yet. */
-function weakestIeltsSkill(): { skill: Skill; band: number } | null {
-  let weakest: { skill: Skill; band: number } | null = null;
-  for (const skill of IELTS_SKILLS) {
-    const band = recentBand(skill, 3);
-    if (band !== null && (!weakest || band < weakest.band)) weakest = { skill, band };
-  }
-  return weakest;
+/** Weakest IELTS skill by recent band (disabled in Singularity-only mode). */
+function weakestIeltsSkill(): { skill: string; band: number } | null {
+  return null;
 }
 
 /** Opens an in-app hash route, or a separate page such as ielts.html#writing. */

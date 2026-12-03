@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2025-may-t2-listening",
+  "audio_url": "https://www.youtube.com/watch?v=7ud8phyRgnI",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "• Fast train leaves at [1] from platform 9.",
+      "answer": "8.30",
+      "why": "The keywords concerned in Q1 must be “fast train leaves” and “platform 9”. From the question, we can assume that the answer must be a time. As the woman wants to get to her destination before 10 am, the man suggests her taking the fast train, which leaves at 8.30 from platform 9. As “fast train” and “platform 9” perfectly match our expected keywords, we can be sure that the answer for Q1 must be “8.30”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "• Nearest station is [2]",
+      "answer": "King's Cross",
+      "why": "The keyword concerned in Q2 must be “nearest station”. From the question, we can assume that the answer must be a name. The man confidently states that King’s Cross is the nearest railway station to the woman. Therefore, the answer for Q2 must be “King’s Cross”. Note: Students may mistakenly believe that Kings Crossed is the correct answer of Q2. However, should students carefully listen to the man’s spelling, it is clear that King’s Cross is indeed the correct answer."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "• Number 999 bus goes to Gower Street [3]",
+      "answer": "Underground Station",
+      "why": "The keywords concerned in Q3 must be “Number 999 bus” and “Gower Street”. From the question, we can assume that the answer must be a name, a noun or a noun phrase. As the woman has never been to England before, she has to ask the man for the best direction to King’s Cross station. According to the man, she can take the 999 bus to get to Gower Street Underground Station. As the keywords “999 bus” and “Gower Street” show up as we expected, we can be sure that the answer for Q3 must be “Underground Station”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "• The train leaves the railway station from platform [4]",
+      "answer": "6",
+      "why": "The keywords concerned in Q4 must be “train leaves railway station” and “from platform”. From the question, we can assume that the answer must be a number or a name. Another way to get to King’s Cross Station is to directly walk to Gower Street and get on the train leaving from Platform 6 to King’s Cross. As the keywords are perfectly matched, the answer for Q4 must be “6”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "• There is a train every [5]",
+      "answer": "5 minutes",
+      "why": "The keywords concerned in Q5 must be “train” and “every”. From the question, we can assume that the answer must be a period of time. According to the man, there is a train every five minutes. Therefore, the answer for Q5 must be “5 minutes”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "gap_fill",
+      "prompt": "₤ [6]",
+      "answer": "1.40",
+      "why": "The keywords concerned in Q6 must be “bus” and “discounted fare”. From the question, we can assume that the answer must be a number. According to the man, the bus fare should be discounted to £1.40 if passengers have International Student Travel Cards. Therefore, the answer for Q6 must be “1.40”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "₤ [7]",
+      "answer": "11",
+      "why": "The keywords concerned in Q7 must be “train (busy time)” and “normal fare”. From the question, we can assume that the answer must be a number. From the man’s statement, we can be sure that the normal fare for any train, regardless of busy time or off-peak hours, is £11. Therefore, the answer for Q7 must be “11”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "₤ [8]",
+      "answer": "6.05",
+      "why": "The keywords concerned in Q8 must be “train (off-peak hours)” and “discounted fare”. From the question, we can assume that the answer must be a number. With an International Student Travel Card, passengers will only have to pay £6.05 for a train in the off-peak hours. Therefore, the answer for Q8 must be “6.05”. Note: Students may mistakenly believe that £11 is the correct answer for this question. However, the man clearly states that passengers on trains during busy time cannot enjoy any discount. In other words, there is no discounted fare available for trains during morning peak time. On the other hand, there is discounted fare available for trains during off-peak hours, which is £6.05, as long as passengers own International Student Travel Cards. As a result, the correct answer remains £6.05."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "₤ [9]",
+      "answer": "4.80",
+      "why": "The keywords concerned in Q9 must be “regular Thames boat trip” and “discounted fare”. From the question, we can assume that the answer must be a number. As for regular Thames boat trip, passengers who own International Student Travel Cards will only have to pay £4.80, rather than £6. Therefore, the answer for Q9 must be “4.80”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "₤ [10]",
+      "answer": "75",
+      "why": "The keywords concerned in Q10 must be “whole-day sightseeing boat tour” and “normal fare”. From the question, we can assume that the answer must be a number. As the man took his girlfriend on the trip three weeks ago, he surely could tell the woman the exact fares of sightseeing boat tours. According to him, half-day tour shall cost £45, while whole day tour shall cost £75. Therefore, the answer for Q10 must be “75”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "gap_fill",
+      "prompt": "• [11] and reflect",
+      "answer": "write down",
+      "why": "The keywords concerned in Q11 must be “email counselling” and “reflect”. From the question, we can assume that the answer must be a verb or a phrase. The speaker claims that students who individually use the email counselling service shall write down their issues and reflect on them. As the keywords are perfectly matched, the answer for Q11 must be “write down”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "gap_fill",
+      "prompt": "• [12] time",
+      "answer": "pre-scheduled appointment",
+      "why": "The keywords concerned in Q12 must be “face-to-face individual counselling”, “50-minute session” and “time”. From the question, we can assume that the answer must be a noun or a noun phrase. According to the speaker, students who use face-to-face individual counselling service shall be able to talk about their issues for 50 minutes at a pre-scheduled appointment time. As the keywords are perfectly matched, the answer for Q12 must be “pre-scheduled appointment”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "gap_fill",
+      "prompt": "• how to function [13] to others",
+      "answer": "in relation",
+      "why": "The keywords concerned in Q13 must be “group therapy”, “how to function” and “to others”. From the question, we can assume that the answer must be a phrase. The speaker suggests that students who want to consider how they function in relation to others should be encouraged to take group therapy. As the keywords are perfectly matched, the answer for Q13 must be “in relation”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "gap_fill",
+      "prompt": "• [14] personal development",
+      "answer": "long-term",
+      "why": "The keywords concerned in Q14 must be “group therapy” and “personal development”. From the question, we can assume that the answer must be a verb, an adjective or a phrase. The speaker states that students who want to invest in long-term personal development shall use group therapy service. As the question only requires two words for each answer, the answer for Q14 must be “long-term”, rather than “invest in long-term”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "gap_fill",
+      "prompt": "• [15] 24/7",
+      "answer": "accessible",
+      "why": "The keywords concerned in Q15 must be “self-help resources”, “find out more about your issues”, “24/7” and “links to a range of resources”. From the question, we can assume that the answer must be a verb, an adjective or a phrase. According to the speaker, self-help resources are beneficial to students who want to find out more about their issues. Especially, self-help resources are available 24/7 and have links to a range of resources. As our expected answer sticks to the keyword “24/7”, the answer for Q15 must be “accessible”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "gap_fill",
+      "prompt": "• develop helpful [16]",
+      "answer": "strategies",
+      "why": "The keywords concerned in Q16 must be “specific issue workshops”, “specific issues” and “develop helpful”. From the question, we can assume that the answer must be a noun or a noun phrase. According to the speaker, students who want to learn about specific issues with a number of people who are interested in developing strategies to manage similar concerns shall use specific issue workshop service. As our expected answer sticks to the keyword “develop”, the answer for Q16 must be “strategies”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "multiple_choice",
+      "prompt": "[17] if you have not made an appointment",
+      "answer": "B",
+      "why": "The keyword concerned in Q17 must be “have not made an appointment”. The speaker clearly states that Bobby Foyle is available all day during term time. Thus, students can come in and talk to Bobby Foyle without appointment. Therefore, the answer for Q17 must be “B”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "multiple_choice",
+      "prompt": "[18] if you have never seen a counsellor before",
+      "answer": "A",
+      "why": "The keyword concerned in Q18 must be “have never seen a counsellor before”. As a matter of fact, Deirdre Blythe specializes in meeting new students and offers introductory session. In other words, students who have never seen any counsellor before shall be encouraged to meet Deirdre Blythe. Therefore, the answer for Q18 must be “A”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "multiple_choice",
+      "prompt": "[19] if you suffer from stress or anxiety",
+      "answer": "C",
+      "why": "The keyword concerned in Q19 must be “suffer from stress or anxiety”. As Samantha Stewart has experience in stress management and relaxation techniques, any student who suffers from stress or anxiety is encouraged to meet her. Therefore, the answer for Q19 must be “C”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "multiple_choice",
+      "prompt": "[20] if you are not able to see a counsellor during normal office hours",
+      "answer": "A",
+      "why": "The keyword concerned in Q20 must be “not able to see counsellor during normal office hours”. The speaker states that among three counsellors, Deirdre Blythe is the only counsellor who can counsel outside normal office hours. Therefore, the answer for Q20 must be “A”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "gap_fill",
+      "prompt": "• Number one criterion for a good essay is [21]",
+      "answer": "readability",
+      "why": "The keyword concerned in Q21 must be “number one criterion”. From the question, we can assume that the answer must be a noun or a noun phrase. The tutor clearly states that the number one criterion for a good essay is readability. Undoubtedly, the answer for Q21 is “readability”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "gap_fill",
+      "prompt": "• Avoid writing an essay that is a regurgitation of facts, [22] or other people’s opinions.",
+      "answer": "lecture notes",
+      "why": "The keywords concerned in Q22 must be “avoid”, “regurgitation of facts” and “other people’s opinions”. From the question, we can assume that the answer must be a noun or a noun phrase. In order to maintain readability, the tutor suggests Alice and Alfred avoiding writing an essay with regurgitation of facts, lecture notes and other people’s opinions. As “regurgitation of facts” and “other people’s opinions” have already shown up in the tutor’s statement, “lecture notes” remains to be the answer of Q22. Note: “Regurgitation” has the same meaning with “reiteration”, which is “to say or repeat something again”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "gap_fill",
+      "prompt": "• The second important thing to keep in mind is [23]",
+      "answer": "planning",
+      "why": "The keyword concerned in Q23 must be “the second important thing”. From the question, we can assume that the answer must be a noun, a noun phrase or a phrase. The tutor clearly states that the second important thing to keep in mind is planning. Therefore, the answer for Q23 must be “planning”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "gap_fill",
+      "prompt": "• Write [24] and ideas down before you start.",
+      "answer": "key points",
+      "why": "The keywords concerned in Q24 must be “write”, “and ideas” and “before you start”. From the question, we can assume that the answer must be a noun or a noun phrase. The tutor suggests that Alfred and Alice should make a list of all key points and ideas before they start writing the actual essay. Therefore, the answer for Q24 must be “key points”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "gap_fill",
+      "prompt": "• Look at the [25] before you start writing.",
+      "answer": "whole picture",
+      "why": "The keywords concerned in Q25 must be “look at” and “before start writing”. From the question, we can assume that the answer must be a noun or a noun phrase. According to the tutor, Alice and Alfred should look at the whole picture before they start writing. Therefore, the answer for Q25 must be “whole picture”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "gap_fill",
+      "prompt": "• Know [26] . Do not make the mistake of writing for yourself.",
+      "answer": "your reader",
+      "why": "The keywords concerned in Q26 must be “know” and “mistake of writing for yourself”. From the question, we can assume that the answer must be a noun or a noun phrase. Alfred is confused as he usually writes for himself and does not know who his reader is. In response, the tutor calls that a mistake and advises that he should know his reader. As the keywords are perfectly matched, the answer for Q26 must be “your reader”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "gap_fill",
+      "prompt": "• Absolute maximum paragraph size is an [27]",
+      "answer": "A4 page",
+      "why": "The keyword concerned in Q27 must be “absolute maximum paragraph size”. From the question, we can assume that the answer must be a noun or a noun phrase. According to the tutor, the maximum paragraph size should be an A4 page. Therefore, the answer for Q27 must be “A4 page”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "gap_fill",
+      "prompt": "• One thought should [28] another in your English Literature essay.",
+      "answer": "seem to follow",
+      "why": "The keywords concerned in Q28 must be “flow”, “thought” and “another”. From the question, we can assume that the answer must be a verb or a phrase. In order to maintain flow, each thought should seem to follow another thought. Therefore, the answer for Q28 must be “seem to follow”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "gap_fill",
+      "prompt": "• To make the transition between paragraphs smoother, you can use [29] and phrases.",
+      "answer": "connective words",
+      "why": "The keywords concerned in Q29 must be “transition between paragraphs” and “and phrases”. From the question, we can assume that the answer must be a noun or a noun phrase. Alice believes that we should use connective words and phrases to ensure smooth transition. As the keyword “phrases” has already shown up, “connective words” remains to be the answer of Q29."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "gap_fill",
+      "prompt": "• Every English Literature essay should have a clear argument. This should not be [30] but rather, it should include several possible sides of the discussion.",
+      "answer": "one-sided",
+      "why": "The keywords concerned in Q30 must be “should not be” and “several possible sides of discussion”. From the question, we can assume that the answer must be an adjective. In order to have a clear argument, several possible sides of the discussion shall be included in the essay, rather than one-sided rant. As the keywords are perfectly matched, the answer for Q30 must be “one-sided”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "gap_fill",
+      "prompt": "Red is a potent colour. It brings to mind many [31]",
+      "answer": "powerful associations",
+      "why": "The keywords concerned in Q31 must be “red” and “brings to mind”. From the question, we can assume that the answer must be a noun or a noun phrase. The speaker strongly believes that the color red carries many powerful associations. Therefore, the answer for Q31 must be “powerful associations”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "gap_fill",
+      "prompt": "It is frequently used to imply or refer to [32]",
+      "answer": "danger and warning",
+      "why": "The keyword concerned in Q32 must be “imply or refer to”. From the question, we can assume that the answer must be a noun or a noun phrase. According to the speaker, the color red is frequently used to imply danger and warning. Therefore, the answer for Q32 must be “danger and warning”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "Our faces become red when we are very angry, hence the expression to [33]",
+      "answer": "see red",
+      "why": "The keywords concerned in Q33 must be “faces become red when we are very angry” and “expression”. From the question, we can assume that the answer must be a verb. In fact, when we are very angry, our faces turn red. Thus, the expression “see red” is used to imply angry. Therefore, the answer for Q33 must be “see red”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "When [34] , we become suddenly red in the face from embarrassment or shame, modesty or guilt.",
+      "answer": "we blush",
+      "why": "The keywords concerned in Q34 must be “red in the face”, “embarrassment”, “shame”, “modesty” and “guilt”. From the question, we can assume that the answer must be a phrase. The speaker also emphasizes that when we are guilty, shy or embarrassed, we blush. Therefore, the answer for Q34 must be “we blush”. Note: “Blush” means “to become red in the face”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "Finally, red is the colour most often used to symbolise love, the most common example of which is, of course, [35]",
+      "answer": "the red rose",
+      "why": "The keywords concerned in Q35 must be “red”, “love” and “the most common example”. From the question, we can assume that the answer must be a noun, a noun phrase or a phrase. According to the speaker, red is the color most frequently used to express love. In particular, the red rose is the most common example of such fact. Therefore, the answer for Q35 must be “the red rose”."
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, C or D.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, C or D.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, C or D.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, C or D.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-may-t2-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B, C or D.",
+      "answer": "D",
+      "why": ""
+    }
+  ]
+}

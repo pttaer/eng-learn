@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2024-september-t4-listening",
+  "audio_url": "https://www.youtube.com/watch?v=yPCoQ1miUPo",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "- no jacuzzi, but there’s a [1]",
+      "answer": "sauna",
+      "why": "Locate Giải thích Report The audioscript mentions facilities include a swimming pool and sauna. \"Well, we have a lot of facilities. There’s a swimming pool, and sauna...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "- [2] club not included",
+      "answer": "football",
+      "why": "Locate Giải thích Report The audioscript explicitly states they don't have a football team. However, many members enjoy football. \"What about football? I heard you had a team... No, I’m afraid not. Lots of our members enjoy it, but we don’t have a club.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "Weekdays… 6.30– [3]",
+      "answer": "22.30/10.30 (pm)",
+      "why": "Locate Giải thích Report The audioscript clarifies that the weekdays opening hours extend to 10.30 p.m. \"We’re open from 6.30 in the morning to 10.30 at night, weekdays...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "Cost to join: £50 deposit, £ [4] each year, paid in instalments",
+      "answer": "450",
+      "why": "Locate Giải thích Report The cost of membership is correctly stated as £450 per year. \"...it’s £450 a year, which can be paid in three instalments.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "- [5] a form",
+      "answer": "fill",
+      "why": "Locate Giải thích Report The audioscript instructs new members to fill out a form as part of the procedure. \"We’ll ask you to fill out a form and we’ll take your details.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "gap_fill",
+      "prompt": "- choose a [6]",
+      "answer": "password",
+      "why": "Locate Giải thích Report A password is chosen for access to the health club's members' website. \"We’ll also ask you to choose a password for the members’ website.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "- receive a monthly [7]",
+      "answer": "magazine",
+      "why": "Locate Giải thích Report Members receive a monthly magazine as mentioned. \"Yes, you can book classes online, and read our monthly magazine.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "- contact them on any day except [8]",
+      "answer": "Thursday",
+      "why": "Locate Giải thích Report The schedule for contacting indicates 'except Thursday'. \"I work every day except Thursday.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "Website address: [9] .com",
+      "answer": "healthclub",
+      "why": "Locate Giải thích Report The website address provided is in line with this instruction. \"... Oh, it’s just our name, Health Club, all one word, no spaces, then dot com\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "Mobile no.: [10]",
+      "answer": "07792042451",
+      "why": "Locate Giải thích Report The phone number provided is in line with the question about telephone number. \"Let me see … It’s … 07792 042452. No, wait, it’s 042451. 452 is our old phone number.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Lower Farm Wildlife Trust",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Lower Farm Wildlife Trust",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Lower Farm Wildlife Trust",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Lower Farm Wildlife Trust",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Lower Farm Wildlife Trust",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Lower Farm Wildlife Trust",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "C,D",
+      "why": "Giải thích Report The transcript clearly states that the primary funding sources were the sale of farm produce, which funded various activities, and significant financial support from the local council. A is incorrect because the New Zealand Wildlife Trust provided small grants but not the main funding. B is incorrect because the government supported the project through policy-making, not direct funding. E is incorrect because tourist donations were small and seasonal. \"The project’s main funding, however, came from the sale of farm produce, which helped us fund various activities. Additionally, the local council stepped in with significant financial assistance once they recognized the farm’s efforts to preserve the countryside and promote eco-tourism in the area.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "C,D",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "A,C",
+      "why": "Locate Giải thích Report The transcript highlights that the majority of tourists come from Asia (e.g., China and Japan) and North America (e.g., the United States and Canada). B is incorrect because visitors from Europe are fewer compared to Asia and North America. D is incorrect because tourists from South America are rare. E is incorrect because New Zealand and Australia contribute a small percentage of tourists. \"The majority of tourists who visit us hail from Asia, with countries like China and Japan being top contributors. We also get a significant number of tourists from North America, particularly the United States and Canada.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "A,C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "gap_fill",
+      "prompt": "Topic: The age of [21] in road accidents.",
+      "answer": "drivers",
+      "why": "Locate Giải thích Report The audioscript confirms that Karen's topic is looking at the age of car drivers and their correlation with road accidents. \"I’ve been looking at an area of statistics, the age of car drivers, and whether there’s any correlation between this and road accidents.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "gap_fill",
+      "prompt": "Statistics are mainly based on data on [22] provided by the police.",
+      "answer": "insurance",
+      "why": "Locate Giải thích Report The statistics are based on insurance claims, and \"provided by the police,\" . \"I thought you were going to say that the statistics aren’t very reliable because they’re just based on insurance claims I got from the police...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "gap_fill",
+      "prompt": "They need to include accidents which don’t involve [23] .",
+      "answer": "injuries",
+      "why": "Locate Giải thích Report Karen points out that accidents not involving injuries often go unreported. \"A lot of accidents don’t seem to be included in official reports, especially if they don’t involve…\" \"No, I mean injuries. People don’t have to report accidents unless someone gets hurt, do they?\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "gap_fill",
+      "prompt": "To find some good statistics, Karen should look at a variety of [24] .",
+      "answer": "sources",
+      "why": "Locate Giải thích Report Tutor stated that Karen should look at a variety of sources for statistics, according to the discussions on needing more data. “KAREN: I’ve already started looking at statistics from different places—government reports, online databases, and even some news articles. TUTOR: News articles might not be the most reliable, but the other sources sound good. Are you planning to do any of your own research?”"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "gap_fill",
+      "prompt": "Method used for further research: sending out [25] to many different people.",
+      "answer": "questionnaires",
+      "why": "Locate Giải thích Report Karen plans to send out questionnaires in her project. \"Yes, I thought I’d send out questionnaires. I was thinking of starting with people I know and then maybe reaching out to local community groups."
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "gap_fill",
+      "prompt": "Karen now feels that she needs more guidance on [26] .",
+      "answer": "statistics",
+      "why": "Locate Giải thích Report Karen mentions needing guidance on analyzing the statistics she collects. \"But I’m feeling a bit lost on how to interpret the statistics.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "gap_fill",
+      "prompt": "[27] for accidents in week",
+      "answer": "figures",
+      "why": "Locate Giải thích Report Jason is focusing on figures for accidents on specific days. \"I’ve been looking at the figures for accidents on particular days of the week.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "gap_fill",
+      "prompt": "Accidents in urban areas may increase because of the number of [28]",
+      "answer": "pedestrians",
+      "why": "Locate Giải thích Report Accidents in urban areas increase because of pedestrians. \"Yes, but it’s not just about vehicles. Think about the people involved.\" \"Oh, pedestrians, of course! There are so many people crossing the streets in cities.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "gap_fill",
+      "prompt": "Compare statistics for [29] and summer",
+      "answer": "winter",
+      "why": "Locate Giải thích Report Jason compares winter statistics with summer statistics. \"I’ve compared the figures for the winter months with the summer months.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "gap_fill",
+      "prompt": "Compare [30] and spring",
+      "answer": "autumn",
+      "why": "Locate Giải thích Report Jason specifically compares the statistics for autumn and spring. \"...figures for the autumn were very high... for the spring, and I found that they were very low.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "gap_fill",
+      "prompt": "- Encourages the production of [31] , which improves mood.",
+      "answer": "serotonin",
+      "why": "Locate Giải thích Report The script states that sunlight is crucial for serotonin production, which promotes happiness and calmness. “Sunlight is essential for the production of serotonin, a hormone that improves mood and promotes feelings of happiness and calmness.”"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "gap_fill",
+      "prompt": "- Lack of sunlight can lead to a condition called [32] , causing sadness and fatigue.",
+      "answer": "SAD",
+      "why": "Locate Giải thích Report The script refers to seasonal affective disorder (SAD), a condition caused by a lack of sunlight during winter, particularly in northern countries. This condition is explicitly mentioned in the audio. “In regions where sunlight is scarce during winter, such as northern countries, people often experience seasonal affective disorder, or SAD.”"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "- Moderate warmth promotes [33] and relaxation.",
+      "answer": "sociability",
+      "why": "Locate Giải thích Report The audio script discusses how moderate warmth impacts people's mood and behavior. Warm temperatures encourage sociability and relaxation by motivating individuals to spend time outdoors and interact with others. This focus on enhanced social interactions ties directly to the answer. “Moderate warmth tends to encourage sociability and relaxation, motivating people to spend more time outdoors.”"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "- Extreme heat may reduce [34] and increase aggression.",
+      "answer": "productivity",
+      "why": "Locate Giải thích Report The script highlights how extreme heatwaves negatively impact people's ability to work efficiently or focus. This connection to decreased work output identifies \"productivity\" as the correct answer. “Intense heatwaves can reduce productivity and concentration, while sometimes increasing aggression.”"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "- High humidity levels can make people feel [35]",
+      "answer": "uncomfortable",
+      "why": "Locate Giải thích Report The script clearly states that high humidity causes feelings of lethargy and discomfort, leading to decreased physical and mental motivation. This direct relationship makes \"lethargic\" the appropriate choice. “High humidity levels often make people feel lethargic and uncomfortable, reducing both physical and mental motivation.”"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "- Drier climates are linked to greater energy and [36]",
+      "answer": "focus",
+      "why": "Locate Giải thích Report Drier climates are associated with improved mental clarity and energy. This observation about the positive impact of dryness on focus makes \"focus\" the best answer. “Drier climates are often associated with higher energy and better focus.”"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "- The sound of rain can be [37] for some people to concentrate and relax..",
+      "answer": "soothing",
+      "why": "Locate Giải thích Report The script describes how rain has a soothing effect for some people, promoting reflection and deeper thought. This focus on turning inward emotionally or mentally aligns perfectly with \"introspection.\" “For some, the sound of rain is soothing and promotes introspection, making it easier to relax or concentrate.”"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "- People in rainy regions adapt and are less affected by [38] weather changes.",
+      "answer": "short-term",
+      "why": "Locate Giải thích Report In regions where rain is frequent, people adapt and are less affected by temporary changes in weather. This concept of adaptation to short-term weather variations fits the answer well. “In regions where rain is frequent, people often adapt, becoming less affected by short-term weather changes.”"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "- Strong winds can lead to feelings of [39]",
+      "answer": "unease / restlessness",
+      "why": "Locate Giải thích Report The script explains how strong, persistent winds can lead to feelings of discomfort or restlessness. This explicit link between wind and \"unease\" makes the answer clear. “Strong winds can generate feelings of unease or restlessness, particularly if they persist over long periods.”"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t4-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "- Gentle breezes are generally associated with [40]",
+      "answer": "calm",
+      "why": "Locate Giải thích Report Gentle breezes are described as having a calming and soothing effect, contributing to feelings of peace and tranquility, especially in warm weather. This focus on calmness supports the answer. “Gentle breezes are generally calming and may enhance feelings of tranquility, especially during warm weather.”"
+    }
+  ]
+}

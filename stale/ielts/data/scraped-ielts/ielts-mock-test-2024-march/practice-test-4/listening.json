@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2024-march-t4-listening",
+  "audio_url": "https://www.youtube.com/watch?v=vx9SY5HS6h0",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "multiple_choice",
+      "prompt": "[1] Sea view",
+      "answer": "B",
+      "why": "Locate Giải thích Report The audioscript mentions that the Star Hotel offers sea-view rooms. \"Yeah, and you can even book the gorgeous sea view rooms if you act quickly.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "multiple_choice",
+      "prompt": "[2] Handicap accessibility",
+      "answer": "D",
+      "why": "Locate Giải thích Report The audioscript states all three hotels have handicap accessibility. \"Yes, all three options have access for the physically disabled.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "multiple_choice",
+      "prompt": "[3] Multiple meal options",
+      "answer": "A",
+      "why": "Locate Giải thích Report The audioscript notes the Royal Hotel has a full restaurant and room service with multiple meal options. \"For a full restaurant and room service, the Royal Hotel is your best bet.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "multiple_choice",
+      "prompt": "[4] Private dining",
+      "answer": "A",
+      "why": "Locate Giải thích Report The audioscript specifically mentions private dining at the Royal Hotel. \"Dinners are in a nice, low-key but high-quality setting in the hotel’s private dining room.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "multiple_choice",
+      "prompt": "[5] Group discount",
+      "answer": "C",
+      "why": "Locate Giải thích Report The audioscript states the Winchester Hotel offers a group discount. \"It looks like there is one at the Winchester - 15% off when you book 8 or more rooms.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "multiple_choice",
+      "prompt": "[6] Children’s play area",
+      "answer": "C",
+      "why": "Locate Giải thích Report The audioscript indicates the Winchester Hotel has a children's play area. \"Yes. In fact, it has a play place that kids just love, with slides, and swings and everything.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "The man needs to send his [7] to the hotel.",
+      "answer": "deposit",
+      "why": "Locate Giải thích Report The man needs to send a deposit for the room block. \"We will hold a block of rooms for you as soon as you send a deposit.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "He also needs to make [8] immediately.",
+      "answer": "invitations",
+      "why": "Locate Giải thích Report The audioscript states invitations need to be sent to determine room numbers, not for booking. \"I recommend booking as soon as possible, so you probably want to send the invitations as soon as you know how many rooms to hold.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "The hotel must be alerted in advance if guests will need help with [9]",
+      "answer": "transport",
+      "why": "Locate Giải thích Report The audioscript mentions advising ahead of time if transport is needed. \"But sometime before you arrive do let us know if you’ll be requiring our transport service to and from the airport.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "There is no need to prepare [10] for hotel drivers.",
+      "answer": "gifts",
+      "why": "Locate Giải thích Report The audioscript clearly states hotel drivers do not accept gifts. \"but hotel drivers do not accept gifts.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Durham County Car Show Public grand opening date: [11] Number of viewers: [12] Off-peak day price: • £10 for adults • £ [13] for children Best day to visit: [14] New car category: [15] Entertainment included: [16]",
+      "answer": "19 March",
+      "why": "Locate Giải thích Report The audioscript states that the exhibition officially opens to the public on March 19th. ...the exhibition officially opens to the public on Saturday, March 19th."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Durham County Car Show Public grand opening date: [11] Number of viewers: [12] Off-peak day price: • £10 for adults • £ [13] for children Best day to visit: [14] New car category: [15] Entertainment included: [16]",
+      "answer": "70,000",
+      "why": "Locate Giải thích Report The audioscript mentions 70,000 people will see the event. Be one of the 70,000 people to see everything..."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "gap_fill",
+      "prompt": "• £ [13] for children",
+      "answer": "5",
+      "why": "Locate Giải thích Report The audioscript lists the children's off-peak admission price as £5. Admission is £10 for adults and £5 for children during offpeak times..."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Durham County Car Show Public grand opening date: [11] Number of viewers: [12] Off-peak day price: • £10 for adults • £ [13] for children Best day to visit: [14] New car category: [15] Entertainment included: [16]",
+      "answer": "(this) Sunday",
+      "why": "Locate Giải thích Report The audioscript suggests that to avoid Saturday crowds, visiting on Sunday is best. ...but to avoid Saturday crowds join us this Sunday."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Durham County Car Show Public grand opening date: [11] Number of viewers: [12] Off-peak day price: • £10 for adults • £ [13] for children Best day to visit: [14] New car category: [15] Entertainment included: [16]",
+      "answer": "electricity",
+      "why": "Locate Giải thích Report The new car category introduced in the audio is electric cars. A new attraction this year will be the addition of a new car category – electricity, namely the electric car class."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "gap_fill",
+      "prompt": "Complete the form below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. Durham County Car Show Public grand opening date: [11] Number of viewers: [12] Off-peak day price: • £10 for adults • £ [13] for children Best day to visit: [14] New car category: [15] Entertainment included: [16]",
+      "answer": "racing car",
+      "why": "Locate Giải thích Report The main entertainment involving racing cars is mentioned. ...watch the main entertainment as there’s going to be a fabulous show of racing car to see..."
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "multiple_choice",
+      "prompt": "[17] Higher number of seats",
+      "answer": "B",
+      "why": "Locate Giải thích Report The audioscript states that more seats have been added this year. \"Last year’s tickets sold out fast, so we upped the attendance this year. That’s right, more seats!\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "multiple_choice",
+      "prompt": "[18] Fun for children",
+      "answer": "C",
+      "why": "Locate Giải thích Report The audioscript mentions that fun for children features are the same as last year, implying both years. \"And don’t worry kids, just like last year, there’s something specially for you!\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "multiple_choice",
+      "prompt": "[19] 4x4 test drive",
+      "answer": "B",
+      "why": "Locate Giải thích Report The audioscript describes the 4x4 test drive as a new event this year. \"We’re rolling out a massive dirt track so you can get behind the wheel and test drive something a little more adventurous.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "multiple_choice",
+      "prompt": "[20] Lucky draw for car",
+      "answer": "A",
+      "why": "Locate Giải thích Report The audioscript confirms that the lucky draw for a new car happened last year. \"We had a lucky draw for a NEW car last year...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "B,E,F",
+      "why": "Locate Giải thích Report The student should consider the course topic as it should be relevant and interesting, align with the future career path, and find out about the structure to avoid lab schedule conflicts. \"It is important to take courses that are relevant to your career path.\" / \"If possible, read online or talk to senior fellows and find out about the structure of the courses.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "B,E,F",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "B,E,F",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "gap_fill",
+      "prompt": "First draft should be finished by the end of [28]",
+      "answer": "March",
+      "why": "Locate Giải thích Report The first draft should be finished by the end of March, which matches the answer. \"I just have to finish it by the end of March, right?\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "gap_fill",
+      "prompt": "Dissertation should be registered with the [29] in the Department Office.",
+      "answer": "secretary",
+      "why": "Locate Giải thích Report The dissertation should be registered with the secretary in the Department Office, which aligns with the answer. \"You should go to the Department Office, and then talk to the secretary.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "gap_fill",
+      "prompt": "The student can get the relevant database from the [30] Office",
+      "answer": "computer",
+      "why": "Locate Giải thích Report The student can get the relevant database from the computer lab, not the computer office. \"That you can find in the computer lab, specifically in the office - you’ll have to ask a lab technician to give you access.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "gap_fill",
+      "prompt": "• Compared to those without food, animals without sleep are more likely to suffer from [31]",
+      "answer": "(an) attack",
+      "why": "Locate Giải thích Report The relevant database is available from the computer office. \"That you can find in the computer lab, specifically in the office.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "gap_fill",
+      "prompt": "• Sleep is necessary for all animals, whether they are reptiles, [32] or fish.",
+      "answer": "mammals",
+      "why": "Locate Giải thích Report The audioscript confirms all animals, including mammals, require sleep. \"...this is the case for all animals, whether they are reptiles, mammals or fish.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "• swim to the surface when sleeping, because they need to [33]",
+      "answer": "breathe",
+      "why": "Locate Giải thích Report Dolphins must float to the surface as they sleep in order to breathe. \"...the dolphin must float to the surface as it sleeps in order to breathe.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "• are constantly [34] in the presence of numerous predators.",
+      "answer": "on edge",
+      "why": "Locate Giải thích Report Birds are described as being constantly on edge due to predators. \"Birds also have unusual sleeping patterns, mostly due to being constantly on edge...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "• do occasionally take short naps lying down. Lying in one position for a long time could well injure a horse, because their [35] are delicate.",
+      "answer": "bones",
+      "why": "Locate Giải thích Report Horses' bones are described as delicate, which causes concern about lying down too long. \"...but their bones are surprisingly delicate, so lying in one position for a long time could well injure a horse.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "• Animals can also have [36] , the same as humans.",
+      "answer": "sleeping problems",
+      "why": "Locate Giải thích Report The audioscript mentions animals can have sleeping problems like humans. \"Just like humans, animals can also have sleeping problems.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "• It helps us to organise our [37] of the day.",
+      "answer": "memories",
+      "why": "Locate Giải thích Report Sleep is described as helping humans organize their memories of the day. \"...helps us organise our memories of the day...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "• It plays a key role in [38]",
+      "answer": "learning",
+      "why": "Locate Giải thích Report Sleep is said to play a key role in learning. \"Researchers also believe that sleep plays a key role in learning.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "• Because of the similar sleeping pattern to that in humans, [39] are studied in order to increase our knowledge of human physiology.",
+      "answer": "rats",
+      "why": "Locate Giải thích Report Rats are studied to increase knowledge of human physiology because of similar sleep patterns. \"...rats are often studied in order to increase our knowledge of human physiology.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-march-t4-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "• Scientists choose to study the [40] of the fruit fly in order to know the function of the human gene and understand developmental processes in humans.",
+      "answer": "genetic structure",
+      "why": "Locate Giải thích Report The genetic structure of the fruit fly is studied to understand human gene function. \"...many scientists today choose to study the genetic structure of the fruit fly...\""
+    }
+  ]
+}

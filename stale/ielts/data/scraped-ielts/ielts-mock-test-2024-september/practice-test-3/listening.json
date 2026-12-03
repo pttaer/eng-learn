@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2024-september-t3-listening",
+  "audio_url": "https://www.youtube.com/watch?v=https://youtu.be/DAKvcHHyXy8",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "Type of School: Possible consideration of a [1] school because of its facilities and quality of teaching.",
+      "answer": "private",
+      "why": "Locate Giải thích Report The phrase \"private school\" is directly stated \"Well, I’m thinking about sending my daughter to a private school.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "Private schools focus more on [2] and science.",
+      "answer": "maths",
+      "why": "Locate Giải thích Report The answer is clearly mentioned as part of the curriculum. \"Private schools tend to focus more on subjects like maths and science.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "Public schools provide a [3] curriculum.",
+      "answer": "balanced",
+      "why": "Locate Giải thích Report \"Balanced curriculum\" contrasts with the subject focus of private schools. \"Public schools, on the other hand, offer a more balanced curriculum.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "Cost Consideration: Private schools can be [4] , but some offer financial aid.",
+      "answer": "expensive",
+      "why": "Locate Giải thích Report The direct statement about cost makes \"expensive\" the correct answer. \"Yes, that’s true. Private schools can be very expensive.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "Private schools generally have [5] classes.",
+      "answer": "smaller",
+      "why": "Locate Giải thích Report The comparison between private and public schools highlights \"smaller\" classes. \"Private schools tend to have smaller class sizes.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "gap_fill",
+      "prompt": "Public schools have more [6] for students who need support.",
+      "answer": "resource",
+      "why": "Locate Giải thích Report \"Resources\" refers to extra help available in public schools. \"Public schools, on the other hand, tend to have larger class sizes, but they also have more resources and support for students who need it."
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "Teachers: Quality varies in both systems; good teachers can be found in both private and [7] schools.",
+      "answer": "public",
+      "why": "Locate Giải thích Report The phrase \"both private and public schools\" confirms the answer. \"There are good teachers in both private and public schools.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "Private schools can be [8] , but they offer many extracurricular activities.",
+      "answer": "competitive",
+      "why": "Locate Giải thích Report \"Competitive\" is explicitly mentioned as a characteristic of private schools. \"Private schools can be quite competitive.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "Public schools tend to be more [9] , with students from different backgrounds.",
+      "answer": "diverse",
+      "why": "Locate Giải thích Report \"Diverse\" refers to the range of student backgrounds. \"Public schools, on the other hand, tend to be more diverse, with students from a wide range of backgrounds.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "Ratings: Important to choose schools with good [10]",
+      "answer": "reputation",
+      "why": "Locate Giải thích Report \"Reputation\" is the word used in the discussion about school ratings. \"It’s important to choose a school that has a good reputation, both academically and socially.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "gap_fill",
+      "prompt": "Wetter winters and drier summers causing [14] in some regions.",
+      "answer": "droughts",
+      "why": "Locate Giải thích Report The speaker mentions that drier summers have caused summer droughts, which present challenges for farmers in some areas. \"Some areas have experienced summer droughts, and this has affected the yield of crops like wheat and barley.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "gap_fill",
+      "prompt": "Droughts have affected crops like wheat and [15] .",
+      "answer": "barley",
+      "why": "Locate Giải thích Report The speaker identifies specific crops, including barley, that have been negatively affected by drought conditions. \"This has affected the yield of crops like wheat and barley.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "gap_fill",
+      "prompt": "Farmers can grow crops like sunflowers and [16] due to climate changes.",
+      "answer": "soya/ soya beans",
+      "why": "Locate Giải thích Report The speaker highlights new opportunities for growing crops like sunflowers and soya beans, which were previously unsuitable for the British climate. \"Farmers can now grow crops like sunflowers and soya beans, which were previously unsuitable for the British climate.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "gap_fill",
+      "prompt": "Increased rainfall has led to more [17] , which is a major issue.",
+      "answer": "floods",
+      "why": "Locate Giải thích Report Increased rainfall has led to more frequent floods, identified as one of the most significant risks to farming. \"The increase in rainfall has led to a rise in the number of floods, and this has affected food production.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "gap_fill",
+      "prompt": "Water use for irrigation has risen by [18] percent since 1990.",
+      "answer": "ninety/90",
+      "why": "Locate Giải thích Report The speaker provides a specific statistic, noting that water use for irrigation has increased by 90% since 1990. \"The amount of water used for irrigation has increased by 90% since 1990.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "B,C",
+      "why": "Locate Giải thích Report Methods to reduce ploughing and prevent soil erosion are stated as benefits of healthy soil. \"...reduce the amount of ploughing they do, as this can help to reduce soil erosion.\" and \"healthy soil can retain more water, which can help to reduce the risk of droughts.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "B,C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "B,D",
+      "why": "Locate Giải thích Report The topics discussed for inclusion in the presentation are specifically 'a new type of artificial intelligence' and 'ethics', not education or robotics. \"Why don’t we choose ‘a new type of artificial intelligence’? ... OK, let’s do that then... I think we should end with the ethical issues.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "B,D",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "gap_fill",
+      "prompt": "Their presentation will be in the form of a [25] .",
+      "answer": "conversation",
+      "why": "Locate Giải thích Report Emma and Jack decide against a formal talk, as it might be dull, and instead agree to structure their presentation as a conversation EMMA: I was thinking we could do a formal talk, but then I realized it might be a bit dull. Instead, we could make it more engaging by having a conversation between the two of us. JACK: Oh, that’s a good idea."
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "gap_fill",
+      "prompt": "They plan to use visuals such as [26] .",
+      "answer": "charts",
+      "why": "Locate Giải thích Report Emma and Jack discuss using slides as visuals but decide that charts are particularly effective for explaining trends or comparisons. EMMA: Slides will help, but I think including charts would work best for explaining trends or comparisons."
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "gap_fill",
+      "prompt": "Emma will do some research on the history of the subject by looking at a few [27] .",
+      "answer": "websites",
+      "why": "Locate Giải thích Report Although Emma initially plans to use books from the library, she agrees with Jack’s suggestion that websites are a faster and more up-to-date source of information. EMMA: Well, I’ll start by looking into the history of AI. There’s a lot of information out there, so I’ll probably stick to a few reliable websites. I might check some documentaries too, but only if I have extra time."
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "gap_fill",
+      "prompt": "Jack will find out about potential [28] .",
+      "answer": "benefits",
+      "why": "Locate Giải thích Report Jack states that he will focus on the benefits of this new type of AI, narrowing it down to significant applications like healthcare and education. JACK: I’ll focus on the potential benefits of AI."
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "gap_fill",
+      "prompt": "Emma needs a [29] if she needs help.",
+      "answer": "tutor",
+      "why": "Locate Giải thích Report Emma mentions that she will contact her tutor for clarification or assistance if she faces challenges during her preparation. EMMA: Great. If I hit any roadblocks, I’ll contact my tutor. She’s really helpful when it comes to clarifying things."
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "gap_fill",
+      "prompt": "The deadline for completing everything is the end of [30] .",
+      "answer": "week",
+      "why": "Locate Giải thích Report Jack initially assumes the deadline is the end of the month, but Emma corrects him, clarifying that their deadline is at the end of the week. JACK: Oh, and what’s our deadline? Is it still the end of the month? EMMA: No, it’s sooner than that. We need to have everything done by the end of the week."
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "gap_fill",
+      "prompt": "- Some people avoid [31] for mistakes.",
+      "answer": "responsibility",
+      "why": "Locate Giải thích Report The audioscript clearly states that individual team members don’t accept responsibility for problems. \"Individual team members don’t accept that they’re responsible for problems that arise.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "gap_fill",
+      "prompt": "This may be because they are afraid of [32] .",
+      "answer": "losing",
+      "why": "Locate Giải thích Report The script mentions fear of losing the job as a reason for not taking responsibility. \"... they fear losing their job ...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "People have different [33] about work.",
+      "answer": "attitudes",
+      "why": "Locate Giải thích Report The audioscript discusses different attitudes towards work among team members. \"... their ideas about what’s important at work are different. Maybe they have different attitudes ...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "Results in wasted effort and also creates [34] within the team.",
+      "answer": "conflict",
+      "why": "Locate Giải thích Report Lack of information sharing leading to conflict is mentioned. \"It can also result in mistakes being made, and this can lead to resentment and conflict ...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "- Team members should have clear roles and regularly discuss any [35]",
+      "answer": "problems/issues",
+      "why": "Locate Giải thích Report The script explains that regular meetings to discuss problems or issues are needed. \"... having regular meetings where everyone can discuss any problems or issues they’re having.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "- Team members should feel they are a [36] and feel their skills are [37] and valued.",
+      "answer": "part",
+      "why": "Locate Giải thích Report Importance of everyone feeling part of the team is covered. “Another important thing ... make sure that everyone feels like they’re part of the team.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "- Team members should feel they are a [36] and feel their skills are [37] and valued.",
+      "answer": "appreciated",
+      "why": "Locate Giải thích Report Recognizing skills and contributions as being appreciated is discussed. “It also means making everyone feel valued and appreciated. “"
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "- A positive [38] should be created.",
+      "answer": "culture",
+      "why": "Locate Giải thích Report Creating a positive team culture is emphasized in the audio. \"Finally, it’s important to have a positive team culture.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "- Team members should understand the team’s [39] , as well as its tasks.",
+      "answer": "direction/purpose/reason",
+      "why": "Locate Giải thích Report Understanding the purpose and direction of the team is outlined in the script. \"It also means having a sense of purpose and direction ...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-september-t3-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "- There should also be a [40] for success.",
+      "answer": "goal",
+      "why": "Locate Giải thích Report The script mentions having a sense of purpose, which aligns with the idea of having a goal. \"... having a sense of purpose and direction, so that everyone knows what they’re working towards and shares a common goal for success.\""
+    }
+  ]
+}

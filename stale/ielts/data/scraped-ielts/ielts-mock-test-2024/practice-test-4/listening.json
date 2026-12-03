@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2024-t4-listening",
+  "audio_url": "https://www.youtube.com/watch?v=E4e1eImBqkI",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "• Open in: [1]",
+      "answer": "July",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states the exhibition will take place in July, but the provided answer is \"July\" which is correct. \"The exhibition will take place during July...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "• Length of exhibition: [2]",
+      "answer": "three days",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions that the exhibition will last for 3 days. \"...the exhibition will last 3 days, from the 1st of July to the 3rd of July...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "• Some cars are available to observe and the others are for [3]",
+      "answer": "test driving",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript confirms that there is an opportunity for test driving some modern cars. \"...there will certainly be an opportunity to test driving some of the more modern cars...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "• The [4] is prohibited to take into the museum.",
+      "answer": "camera",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript explicitly states that cameras are prohibited. \"...cameras are actually strictly not allowed to bring into the exhibition.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "• Price of ticket: £ [5] (in advance)",
+      "answer": "110",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states the advance ticket price is £110, not £5. \"If you buy the ticket in advance the price is £110...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "gap_fill",
+      "prompt": "• Transfer to Mark [6] (Box Office Manager)",
+      "answer": "Edgeworth",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript provides the name Mark Edgeworth as the Box Office Manager. \"I’ll transfer you to the Box Office Manager, Mark Edgeworth...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "• Held in the [7] Palace this year",
+      "answer": "Summer",
+      "why": "Nghe từ đây Locate Giải thích Report The venue mentioned in the audioscript is the Summer Palace. \"...this year all exhibitions will be held in the Summer Palace.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "• Not far from [8]",
+      "answer": "center",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript indicates the location is not far from the city centre, not just \"centre\". \"Well, it’s not too far from city centre...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "• Website: www. [9] com",
+      "answer": "directions",
+      "why": "Nghe từ đây Locate Giải thích Report The website provided in the audioscript is www.directions.com. \"Perhaps you could visit www.directions.com...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "• Best way to contact: [10]",
+      "answer": "(enquiring) online",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript suggests enquiring online is the best method to contact them. \"I think the most convenient way to contact us is enquiring online...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "multiple_choice",
+      "prompt": "[16] Reception",
+      "answer": "F",
+      "why": "Nghe từ đây Locate Giải thích Report Reception is described as being through the main door at the end of the corridor, aligning with F. ...reception can be found through the main door at the end of the corridor."
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "multiple_choice",
+      "prompt": "[17] Mr. Green’s Room",
+      "answer": "H",
+      "why": "Nghe từ đây Locate Giải thích Report Mr. Green’s office is at the end of the corridor on your left-hand side, matching with H. ...his office is at the end of the corridor on your left-hand side."
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "multiple_choice",
+      "prompt": "[18] Medical Records Office",
+      "answer": "B",
+      "why": "Nghe từ đây Locate Giải thích Report The Office for Medical Records is described as being next to the therapy room, aligning with B. ...Office for Medical Records, which you will find next to the therapy room."
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "multiple_choice",
+      "prompt": "[19] Surgery Room",
+      "answer": "D",
+      "why": "Locate Giải thích Report The first door on the right after entering the clinic is for surgery, matching with D. ...taking the first door on the right after you enter the clinic."
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "multiple_choice",
+      "prompt": "[20] Manager’s Office",
+      "answer": "C",
+      "why": "Nghe từ đây Locate Giải thích Report The Manager’s Office is between two closets and near the Office for Medical Records, aligning with C. ...Manager’s Office, which can be found near the Office for Medical Records and between two closets."
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "multiple_choice",
+      "prompt": "[21] Ken Simpson",
+      "answer": "A",
+      "why": "Nghe từ đây Locate Giải thích Report Ken Simpson's opinion is about lighting restrictions to protect habitats. ...Ken Simpson’s work, he argues that in order to protect natural habitats, governments should endeavor to turn off lights..."
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "multiple_choice",
+      "prompt": "[22] Dave Kepler",
+      "answer": "B",
+      "why": "Nghe từ đây Locate Giải thích Report Dave Kepler suggests alternative lighting methods like environmentally friendly bulbs and solar-power. ...Dave Kepler suggests they could just replace the existing lights with more environmentally friendly bulbs..."
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "multiple_choice",
+      "prompt": "[23] Sharon Grey",
+      "answer": "F",
+      "why": "Nghe từ đây Locate Giải thích Report Sharon Grey's opinion involves impacts on the growth of animals due to small size of insect-eating animals. ...according to Sharon Grey, in countries with more sunlight, insect-eating animals tend to be smaller in size..."
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "multiple_choice",
+      "prompt": "[24] Maria Jackson",
+      "answer": "G",
+      "why": "Nghe từ đây Locate Giải thích Report Maria Jackson discusses impacts on water quality with sunlight affecting aquatic insects. ...Maria Jackson says that in direct sunlight, the surface of the water becomes more translucent, therefore it affects the amount of sunlight that aquatic insects can absorb..."
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "multiple_choice",
+      "prompt": "[25] Barbara Swallow",
+      "answer": "D",
+      "why": "Nghe từ đây Locate Giải thích Report Barbara Swallow's opinion involves a decline in the number of species, specifically frogs due to declined insect population. ... Barbara Swallow’s study on how declined insect population adversely affects the frog population..."
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "B,E,F",
+      "why": "Nghe từ đây Locate Giải thích Report Both Jim and Jane express interest in studying wildlife park animals. ...I’d be much more interested in studying the animals in safari parks..."
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "B,E,F",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "B,E,F",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "C,D",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions a newfound emphasis on moral values and the concern for players' health and well-being towards the end of the 19th century, aligning with answers C and D. Towards the latter end of the 19th century... there appeared a new found emphasis on moral values... there grew a greater concern for players’ health and general well-being."
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "C,D",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "At present the main reason why UK schools push football education is the pressure from [33]",
+      "answer": "parents",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states that the pressure from concerned parents led schools to push football education. ...the government by concerned parents, who felt that football education taught their children valuable lessons..."
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "Prior to the 19th century, football players used different [34] of rules.",
+      "answer": "versions",
+      "why": "Nghe từ đây Locate Giải thích Report It is indicated that players previously played according to their own \"versions\" of the rules. ...footballers previously playing according to their own versions of the rules."
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "People attempted to standardise the rules from the whole [35] , known as the ‘Cambridge Rules’ in 1848.",
+      "answer": "country",
+      "why": "Nghe từ đây Locate Giải thích Report The meeting at Cambridge University included representatives from major public schools across the country, evidence of a nationwide effort. ...thereby uniting the rules from across the country into one simple document."
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "Attendances were increasing due to the improvement of infrastructure and the [36] system.",
+      "answer": "transport",
+      "why": "Nghe từ đây Locate Giải thích Report The increase in attendance is attributed to improvements in infrastructure and the public transport system. Across the country, improvements in infrastructure and public transport had a knock on effect of dramatically increasing attendance to football games."
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "Football became popular and it is regarded as a [37] event.",
+      "answer": "social",
+      "why": "Nghe từ đây Locate Giải thích Report Football became a social event where people would meet, thus confirming it as a \"social\" event. Football quickly became a social event where spectators would meet friends..."
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "The football clubs were responsible for most of the [38] and development for the football association.",
+      "answer": "funding",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript explains that local and regional football clubs were responsible for the funding and development of the football association. ...the onus fell upon Britain’s local and regional football clubs for the funding and development of the football association."
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "[39] against other teams were also organised by the football clubs.",
+      "answer": "competitions",
+      "why": "Nghe từ đây Locate Giải thích Report Football clubs organized competitions against other teams, as specified in the audioscript. ...began to pay their best players a small salary, and organised competitions against other local and regional teams."
+    },
+    {
+      "id": "ielts-mock-test-2024-t4-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "In 1910s, [40] football players were approved of in the game.",
+      "answer": "professional",
+      "why": "Nghe từ đây Locate Giải thích Report The script mentions professional talent being accepted in the early 20th century, aligning with the term \"professional.\" ...before finally accepting professional talent in the early 20th century."
+    }
+  ]
+}

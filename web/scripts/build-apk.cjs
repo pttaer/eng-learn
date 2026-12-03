@@ -85,7 +85,6 @@ function isApkFresh() {
     path.join(WEB, 'android'),
     path.join(WEB, 'public'),
     path.join(WEB, 'index.html'),
-    path.join(WEB, 'ielts.html'),
     path.join(WEB, 'vite.config.ts'),
     path.join(__dirname, 'build-phone.cjs'),
     __filename
@@ -119,8 +118,8 @@ Object.values(dirs).forEach(d => fs.mkdirSync(d, { recursive: true }));
 fs.mkdirSync(OUT, { recursive: true });
 fs.mkdirSync(DEX_CACHE, { recursive: true });
 
-// 3. Assets: the two phone pages, exactly as built (everything inlined)
-for (const page of ['index.html', 'ielts.html']) {
+// 3. Assets: Singularity phone page, exactly as built (everything inlined)
+for (const page of ['index.html']) {
   fs.copyFileSync(path.join(WEB, 'release', 'phone', page), path.join(dirs.assets, page));
 }
 

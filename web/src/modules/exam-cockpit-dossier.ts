@@ -19,9 +19,30 @@ import { icon } from '../utils/icons';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { I18n, t } from '../core/i18n';
 import { HeaderHUD } from './header-hud';
-import readingData from '../ielts/data/reading.json';
-import originalReadingData from '../ielts/data/originals-reading.json';
-import { ReadingPassage } from '../ielts/types';
+import readingData from '../assets/data/cockpit-reading.json';
+import originalReadingData from '../assets/data/cockpit-originals-reading.json';
+
+interface ReadingQuestion {
+  id: string;
+  type: string;
+  prompt: string;
+  options?: string[];
+  answer: string | string[];
+  why: string;
+  maxWords?: number;
+  allowNumber?: boolean;
+  instruction?: string;
+  evidence?: { paraIndex: number; start: number; end: number; evidenceText?: string } | null;
+}
+
+interface ReadingPassage {
+  id: string;
+  title: string;
+  topic: string;
+  band: number;
+  paragraphs: { label: string; text: string }[];
+  questions: ReadingQuestion[];
+}
 
 export type CambridgeTheme = 'app-theme' | 'standard-light' | 'dark-obsidian' | 'yellow-black' | 'blue-cream';
 

@@ -1,0 +1,18 @@
+{
+  "skill": "writing",
+  "test_id": "ielts-mock-test-2025-april-t1-writing",
+  "tasks": [
+    {
+      "task": 1,
+      "title": "Writing Task 1",
+      "prompt": "The line graph below shows the oil production and consumption in China between 1982 and 2006. Summarize the information by selecting and reporting the main features and make comparisons where relevant. You should spend about 20 minutes on this task. You should write at least 150 words.",
+      "image_url": "https://ieltsonlinetests.com/sites/default/files/2020-04/02.jpg"
+    },
+    {
+      "task": 2,
+      "title": "Writing Task 2",
+      "prompt": "Individuals can do nothing to improve the environment; only governments and large companies can make a difference. To what extent do you agree or disagree? You should spend about 40 minutes on this task. You should write at least 250 words.",
+      "image_url": ""
+    }
+  ]
+}

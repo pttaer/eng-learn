@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2024-july-t3-listening",
+  "audio_url": "https://www.youtube.com/watch?v=eA2fctPtBFE",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "Given names: Simon [1]",
+      "answer": "Anthony",
+      "why": "Nghe từ đây Giải thích Report The audioscript confirms Simon's given name as Anthony. Simon Lee: Simon Anthony— that's A-N-T-H-O-N-Y."
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "Date of birth: [2] 1989",
+      "answer": "1(st) June",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states Simon's date of birth as the 1st of June, 1989. Simon Lee: The 1st of June, 1989."
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "Address: [3] Adams Terrace, Wellington",
+      "answer": "University Hall",
+      "why": "Nghe từ đây Locate Giải thích Report Simon mentions he lives at University Hall. Simon Lee: I’m living at a hall of residence... At University Hall."
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "Name of insurance company: [4]",
+      "answer": "Health for life",
+      "why": "Nghe từ đây Locate Giải thích Report Simon specifies his insurance company as Health for Life. Simon Lee: No. People always get that wrong. It’s Health for Life."
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "Date of last eye test: [5]",
+      "answer": "September 2006",
+      "why": "Nghe từ đây Locate Giải thích Report The last eye test was mentioned as September 2006. Simon Lee: Probably around September 2007. No, on second thoughts, it must’ve been the year before – September 2006."
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "gap_fill",
+      "prompt": "Patient’s observations: Problems seeing [6]",
+      "answer": "(in the) distance",
+      "why": "Nghe từ đây Locate Giải thích Report Simon noted having problems with seeing things in the distance. Simon Lee: I’ve been having difficulty with distance vision. I can’t always see things in the distance."
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "[7]",
+      "answer": "(for) driving",
+      "why": "Locate Giải thích Report The optometrist states Simon needs to wear glasses for driving. Optometrist: ...but definitely for driving."
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "[8]",
+      "answer": "(the) full frame",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript clarifies that the cheapest glasses are the full-frame ones. Optometrist: The cheapest are the ones with the full frame."
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "[9]",
+      "answer": "(they are) strong",
+      "why": "Nghe từ đây Locate Giải thích Report The glasses Simon chooses are strong, as noted in the audioscript. Optometrist: ...and they’re strong far less likely to break than the frameless ones."
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "[10]",
+      "answer": "(in/by) cash",
+      "why": "Nghe từ đây Locate Giải thích Report Simon decides to pay in cash to avoid a credit card charge. Simon Lee: Right. I’ll pay by cash then, if you don’t mind."
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "gap_fill",
+      "prompt": "[13]",
+      "answer": "(The) Main Gateway",
+      "why": "Nghe từ đây Locate Giải thích Report The tour begins at The Main Gateway as specified in the audioscript and the key. \"Your tour begins here at the point marked with an X on the plan. This is known as The Main Gateway.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "gap_fill",
+      "prompt": "[14]",
+      "answer": "(the)flower beds",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript describes flower beds in the context of the garden plan. \"Each of these four quarters is then subdivided into flower beds.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "gap_fill",
+      "prompt": "[15]",
+      "answer": "(a/the) (raised) pond",
+      "why": "Nghe từ đây Locate Giải thích Report A raised pond is mentioned at the center of the garden plan. \"...at the centre of the garden, halfway between the tomb and the gateway, there’s a raised pond.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "gap_fill",
+      "prompt": "[16]",
+      "answer": "(a/the) Mosque",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript clearly identifies the mosque on the western side of the plan. \"The one to the west – to the left on our plan – is a mosque.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "gap_fill",
+      "prompt": "Water taken from the [18] by bullocks.",
+      "answer": "river",
+      "why": "Locate Giải thích Report The water was sourced from the river using a rope and bucket system. \"When it was built, water was drawn from the river manually...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "gap_fill",
+      "prompt": "Water channelled into the [19]",
+      "answer": "(supply) tanks",
+      "why": "Nghe từ đây Locate Giải thích Report Water was channeled into the supply tanks as described. \"...brought through a broad water channel and held in a number of supply tanks.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "gap_fill",
+      "prompt": "Water piped to the [20]",
+      "answer": "fountains",
+      "why": "Nghe từ đây Locate Giải thích Report The flow of water ends at the fountains, as detailed in the audioscript. \"...the water was then distributed from the supply tanks to each of the fountains.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "multiple_choice",
+      "prompt": "[25] They grow the most rice in the world.",
+      "answer": "B",
+      "why": "Nghe từ đây Locate Giải thích Report Erik explicitly states that China is the world's biggest rice producing country. As you can imagine, China is the world’s biggest rice producing country."
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "multiple_choice",
+      "prompt": "[26] They export the most rice in the world.",
+      "answer": "C",
+      "why": "Nghe từ đây Locate Giải thích Report Daisy states that Thailand is the world’s number one exporter of rice. \"...it is the world’s number one exporter of rice.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "multiple_choice",
+      "prompt": "[27] They aim to increase the nutritional value of rice.",
+      "answer": "B",
+      "why": "Nghe từ đây Locate Giải thích Report Erik mentions that the research institute in Hangzhou, China, is working on improving rice yields and nutritional value. \"...they are working on ways of improving rice yields, using less water.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "multiple_choice",
+      "prompt": "[28] Less rice is eaten than in the past.",
+      "answer": "A",
+      "why": "Nghe từ đây Locate Giải thích Report Daisy mentions that rice consumption in Japan is half what it was in the 1960s. \"...consumption is only half what it was in the 1960s.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "multiple_choice",
+      "prompt": "[29] An annual rice festival takes place.",
+      "answer": "C",
+      "why": "Nghe từ đây Locate Giải thích Report Daisy states that Thailand has a royal ploughing ceremony annually attended by the King. They have the ‘royal ploughing ceremony’ every year, which the King always attends."
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "multiple_choice",
+      "prompt": "[30] A new type of rice is now popular locally.",
+      "answer": "A",
+      "why": "Nghe từ đây Locate Giải thích Report Erik mentions a new interest in organically grown rice in Japan, and it being popular. \"...the Japanese are getting quite a taste for it, apparently.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "gap_fill",
+      "prompt": "You may have to ignore some of the ordinary [31] of writing.",
+      "answer": "rules",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions abandoning many 'rules' of writing. \"...writing as we speak involves abandoning many of the normal ‘rules’ of writing...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "gap_fill",
+      "prompt": "Written words do not indicate things like emphasis, the [32] of reading or where to pause.",
+      "answer": "speed",
+      "why": "Nghe từ đây Locate Giải thích Report The script doesn't convey the speed, which the audioscript mentions as needing indication. \"...they don’t tell you what to emphasise, what speed something should be read at...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "A script needs to sound like a [33]",
+      "answer": "conversation",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript suggests the script should sound like part of a conversation. \"...needs to sound as if it is coming from the mind of the speaker - almost like part of a conversation...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "e.g. imagine telling your [34] about a film.",
+      "answer": "grandmother",
+      "why": "Nghe từ đây Locate Giải thích Report The example given in the audioscript is about telling a typical member of the audience, e.g., your grandmother. \"...think about how you would tell your grandmother about the film...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "e.g. use words like [35]",
+      "answer": "us and we",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript recommends using 'us' and 'we' for informality. \"... by referring to ‘us’ and ‘we’.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "you cannot [36] ideas",
+      "answer": "repeat",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states you cannot repeat what you've just said. \"...you can’t repeat what you’ve just said.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "[37] the information.",
+      "answer": "space (out)",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions spacing out information evenly. \"...so space them out evenly.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "Use concrete images e.g. compare the size of a field to a [38]",
+      "answer": "football pitch",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript uses \"football pitch\" as a comparison for describing field size. \"...describe it as being the size of, say, a football pitch:...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "Use the [39] to get attention.",
+      "answer": "first sentence",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript says the first sentence should grab attention. \"...So the first sentence has to do this for you...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-july-t3-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "Check the script by [40]",
+      "answer": "reading",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript advises checking the script by reading it aloud. \"...the most effective method of doing this is by reading it aloud.\""
+    }
+  ]
+}

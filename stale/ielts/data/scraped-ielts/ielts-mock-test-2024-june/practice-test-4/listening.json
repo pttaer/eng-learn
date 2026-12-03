@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2024-june-t4-listening",
+  "audio_url": "https://www.youtube.com/watch?v=w8-F9UH6Zmo",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. HOUSE RENTAL Example Answer Name: Mary Collins Factility available: [1] General layout: upstairs: living room bedrooms downstairs: [2] Car park: availability of a large [3] Shopping: at the [4] Place for children playing: a [5] Education resources: a [6] in the community Rent: $980 a month (including the maintenance lees of the [7] ) Date of house available: [8] Viewing arrangement (time): meet at [9] AM Postcode: GA58ER Address: 8 [10]",
+      "answer": "swimming pool",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states the house has a large swimming pool. \"...the house has a large swimming pool,...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. HOUSE RENTAL Example Answer Name: Mary Collins Factility available: [1] General layout: upstairs: living room bedrooms downstairs: [2] Car park: availability of a large [3] Shopping: at the [4] Place for children playing: a [5] Education resources: a [6] in the community Rent: $980 a month (including the maintenance lees of the [7] ) Date of house available: [8] Viewing arrangement (time): meet at [9] AM Postcode: GA58ER Address: 8 [10]",
+      "answer": "dining room",
+      "why": "Nghe từ đây Locate Giải thích Report The layout described is correct with the dining room downstairs. \"...at ground floor is the dining room,...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. HOUSE RENTAL Example Answer Name: Mary Collins Factility available: [1] General layout: upstairs: living room bedrooms downstairs: [2] Car park: availability of a large [3] Shopping: at the [4] Place for children playing: a [5] Education resources: a [6] in the community Rent: $980 a month (including the maintenance lees of the [7] ) Date of house available: [8] Viewing arrangement (time): meet at [9] AM Postcode: GA58ER Address: 8 [10]",
+      "answer": "garage",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript confirms the availability of a large garage. \"The house comes with a big garage...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. HOUSE RENTAL Example Answer Name: Mary Collins Factility available: [1] General layout: upstairs: living room bedrooms downstairs: [2] Car park: availability of a large [3] Shopping: at the [4] Place for children playing: a [5] Education resources: a [6] in the community Rent: $980 a month (including the maintenance lees of the [7] ) Date of house available: [8] Viewing arrangement (time): meet at [9] AM Postcode: GA58ER Address: 8 [10]",
+      "answer": "(local) supermarket",
+      "why": "Nghe từ đây Locate Giải thích Report It is stated that the shopping can be done at the local supermarket. \"...the local supermarket is just down the street.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. HOUSE RENTAL Example Answer Name: Mary Collins Factility available: [1] General layout: upstairs: living room bedrooms downstairs: [2] Car park: availability of a large [3] Shopping: at the [4] Place for children playing: a [5] Education resources: a [6] in the community Rent: $980 a month (including the maintenance lees of the [7] ) Date of house available: [8] Viewing arrangement (time): meet at [9] AM Postcode: GA58ER Address: 8 [10]",
+      "answer": "park",
+      "why": "Nghe từ đây Locate Giải thích Report The park is mentioned as a place for children to play. \"...there is a park near the supermarket...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "gap_fill",
+      "prompt": "Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. HOUSE RENTAL Example Answer Name: Mary Collins Factility available: [1] General layout: upstairs: living room bedrooms downstairs: [2] Car park: availability of a large [3] Shopping: at the [4] Place for children playing: a [5] Education resources: a [6] in the community Rent: $980 a month (including the maintenance lees of the [7] ) Date of house available: [8] Viewing arrangement (time): meet at [9] AM Postcode: GA58ER Address: 8 [10]",
+      "answer": "primary school",
+      "why": "Nghe từ đây Locate Giải thích Report A primary school is mentioned as part of community education resources. \"...the community has its own primary school...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. HOUSE RENTAL Example Answer Name: Mary Collins Factility available: [1] General layout: upstairs: living room bedrooms downstairs: [2] Car park: availability of a large [3] Shopping: at the [4] Place for children playing: a [5] Education resources: a [6] in the community Rent: $980 a month (including the maintenance lees of the [7] ) Date of house available: [8] Viewing arrangement (time): meet at [9] AM Postcode: GA58ER Address: 8 [10]",
+      "answer": "garden",
+      "why": "Nghe từ đây Locate Giải thích Report Maintenance fees include those for the garden. \"...it does include any maintenance fees for the garden.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. HOUSE RENTAL Example Answer Name: Mary Collins Factility available: [1] General layout: upstairs: living room bedrooms downstairs: [2] Car park: availability of a large [3] Shopping: at the [4] Place for children playing: a [5] Education resources: a [6] in the community Rent: $980 a month (including the maintenance lees of the [7] ) Date of house available: [8] Viewing arrangement (time): meet at [9] AM Postcode: GA58ER Address: 8 [10]",
+      "answer": "23(rd) April",
+      "why": "Nghe từ đây Locate Giải thích Report The house is available on the 23rd April. \"...make the house officially available on the 23rd April.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. HOUSE RENTAL Example Answer Name: Mary Collins Factility available: [1] General layout: upstairs: living room bedrooms downstairs: [2] Car park: availability of a large [3] Shopping: at the [4] Place for children playing: a [5] Education resources: a [6] in the community Rent: $980 a month (including the maintenance lees of the [7] ) Date of house available: [8] Viewing arrangement (time): meet at [9] AM Postcode: GA58ER Address: 8 [10]",
+      "answer": "10:15",
+      "why": "Nghe từ đây Locate Giải thích Report A viewing time of 10:15 AM was agreed upon. \"...schedule the appointment for 10.15?\""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer. HOUSE RENTAL Example Answer Name: Mary Collins Factility available: [1] General layout: upstairs: living room bedrooms downstairs: [2] Car park: availability of a large [3] Shopping: at the [4] Place for children playing: a [5] Education resources: a [6] in the community Rent: $980 a month (including the maintenance lees of the [7] ) Date of house available: [8] Viewing arrangement (time): meet at [9] AM Postcode: GA58ER Address: 8 [10]",
+      "answer": "Spring Street",
+      "why": "Nghe từ đây Locate Giải thích Report The address is given as 8 Spring Street. \"...the house is number 8 on Spring Street.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "multiple_choice",
+      "prompt": "[16] Bird hide",
+      "answer": "G",
+      "why": "Nghe từ đây Locate Giải thích Report The map indicates the bird hide is located to the east, across the grass. \"...just across the grass, there is the bird hide...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "multiple_choice",
+      "prompt": "[17] Pye-dog zone",
+      "answer": "B",
+      "why": "Nghe từ đây Locate Giải thích Report The map describes the pye-dog zone being up the path to the north. \"...up the path to the north, if you look in front of you now, there is the pye-dog zone.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "multiple_choice",
+      "prompt": "[18] Rest area",
+      "answer": "A",
+      "why": "Nghe từ đây Locate Giải thích Report The rest area is indicated to be just at the northwest corner of the zoo. \"...visit the rest area... It is just at the northwest corner of the zoo.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "multiple_choice",
+      "prompt": "[19] Kangaroo visiting site",
+      "answer": "F",
+      "why": "Nghe từ đây Locate Giải thích Report The location of the kangaroo visiting site with Frisbee is in the circular shaped hut to the west. \"...he is in the circular shaped hut just up the path to the left.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "multiple_choice",
+      "prompt": "[20] Photo shop",
+      "answer": "D",
+      "why": "Nghe từ đây Locate Giải thích Report The photo shop is located at the southwest corner of the zoo. \"...The photo shop is located at the southwest corner of the zoo.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "B,D",
+      "why": "Nghe từ đây Locate Giải thích Report The report focuses on soil erosion as mentioned by Mr. Thompson. \"so I knew that I definitely wanted to focus some of the report on this area.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "B,D",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "A,B",
+      "why": "Nghe từ đây Locate Giải thích Report Students learn the importance of punctuality as a benefit. \"Students instead benefit from learning the importance of punctuality, as each day they have to wake up early.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "A,B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "C,D",
+      "why": "Nghe từ đây Locate Giải thích Report Students can interview teachers during their free time as mentioned. \"however you are free to interview teachers and ask them any questions you may have about the research.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "C,D",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "gap_fill",
+      "prompt": "• The most important principal of the company is to improve the [31] development of camera technology.",
+      "answer": "present",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions that the most important principle is to enhance the \"present\" development of camera technology, which matches the answer. ...the most important of these being to enhance the present development of camera technology."
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "gap_fill",
+      "prompt": "• It was founded by Dwayne Roberts in 1957 and mainly explore [32]",
+      "answer": "new facts",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states the aim is to explore \"new facts,\" which corresponds with the answer. ...its principal and founding aim persists through time, which is to explore new facts..."
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "• discovering [33]",
+      "answer": "other planets",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript refers to recording high-definition video for exploring \"other planets,\" consistent with the answer. ...useful in exploring other planets..."
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "• searching plants in the rainforest to experiment [34]",
+      "answer": "future medicine",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript discusses searching plants in the rainforest to experiment with making \"future medicine,\" aligning with the answer. ...plants that could be used to develop future medicine."
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "• distributing more across the road network to control [35]",
+      "answer": "traffic",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript indicates distributing cameras across the road network to control \"traffic,\" which matches the answer. ...where they can control traffic by making sure that all cars abide by the speed regulations."
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "• [36] are the best sellers in the company.",
+      "answer": "toys",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript confirms that \"toys\" are currently the best sellers in the company. The highest sales of the company are in toys that have cameras hidden within them."
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "• They are designed to look like [37]",
+      "answer": "animals",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states toys are designed to look like \"animals,\" consistent with the answer. The toys are designed to look like animals..."
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "• The company is working on a tiny [38] to change the way people see photography.",
+      "answer": "camera",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript describes working on a tiny \"camera\" to change photography, matching the answer. This new contraption is a mini camera that is built into eyewear..."
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "• Surgeries could be faster and more [39]",
+      "answer": "efficient",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions surgeries could be more \"efficient,\" which fits the answer. ...make surgeries a lot faster and the saved time and energy will also make it far more efficient."
+    },
+    {
+      "id": "ielts-mock-test-2024-june-t4-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "• To get it, the students can participate in the [40] organised by the company every year.",
+      "answer": "competitions",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript discusses entering \"competitions\" organized by the company every year to win an internship, aligning with the answer. ...a series of competitions where entrants stand the chance of winning a place in their internship programme..."
+    }
+  ]
+}

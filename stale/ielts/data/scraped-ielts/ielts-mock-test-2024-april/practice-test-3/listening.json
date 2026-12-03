@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2024-april-t3-listening",
+  "audio_url": "https://www.youtube.com/watch?v=FGvLBiflZEI",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "Four-bed room available in [1]",
+      "answer": "August",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript confirms that the earliest available four-bed room is in August. \"...the earliest time available is August...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "• in high season: € [2]",
+      "answer": "77.5",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript specifies the room price during peak time as 77.50 euros. \"It’s 77.50 euros during peak time...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "• cheaper if you booked [3] in advance",
+      "answer": "1 month",
+      "why": "Nghe từ đây Locate Giải thích Report The discount is offered for reservations made one month in advance. \"...a 30% discount for any reservation made one month ahead...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "Meal included in price: [4]",
+      "answer": "breakfast",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states that the price includes breakfast vouchers. \"The price includes two breakfast vouchers per room per day.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "Must bring your own: [5]",
+      "answer": "towels",
+      "why": "Nghe từ đây Locate Giải thích Report Guests must bring their own towels or hire them. \"...towels are not provided. You’ll have to bring your own...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "gap_fill",
+      "prompt": "• a lounge with a variety of [6]",
+      "answer": "books",
+      "why": "Nghe từ đây Locate Giải thích Report The lounge offers a variety of books for guests. \"...there are a list of books, ranging from contemporary literature to classic poetry...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "• [7] room",
+      "answer": "games",
+      "why": "Nghe từ đây Locate Giải thích Report A games room is available as mentioned in the audioscript. \"...there is also a games room offering a number of indoor games...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "• [8]",
+      "answer": "internet",
+      "why": "Nghe từ đây Locate Giải thích Report The hotel offers internet, as mentioned in the audioscript. \"...Internet is available within our hotel premises...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "• collect [9]",
+      "answer": "shells",
+      "why": "Nghe từ đây Locate Giải thích Report Children can collect shells, as mentioned for activities. \"...a popular activity here for children is collecting shells on the beach.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "• hire [10]",
+      "answer": "bicycles",
+      "why": "Nghe từ đây Locate Giải thích Report Bicycles are available for hire as mentioned in the activity options. \"...we do have bicycles ready for hire.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "multiple_choice",
+      "prompt": "[17] Swimming pool",
+      "answer": "F",
+      "why": "Nghe từ đây Locate Giải thích Report The swimming pool can be booked for private functions, including parties, aligning with option F. ...the pool is excellent for learning... It is also bookable for private functions..."
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "multiple_choice",
+      "prompt": "[18] Climbing wall",
+      "answer": "C",
+      "why": "Nghe từ đây Locate Giải thích Report The climbing wall is described as beneficial for young people, aligning with option C. ...it is a perfect sport for the youth to increase their flexibility..."
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "multiple_choice",
+      "prompt": "[19] Skating rink",
+      "answer": "E",
+      "why": "Nghe từ đây Locate Giải thích Report The skating rink is described as the largest in the country, matching option E. ...there is no other skating rink larger than ours within the whole nation."
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "multiple_choice",
+      "prompt": "[20] Gym",
+      "answer": "A",
+      "why": "Nghe từ đây Locate Giải thích Report A one-on-one coach is bookable at the gym, matching option A. ...If you book a one-on-one trainer, he or she might suggest a future training plan..."
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "gap_fill",
+      "prompt": "Write ONE WORD ONLY for each answer. Research about different energy-saving innovations Kites in Germany used in different [21] conditions to reduce the emission of toxic gas Vehicles in America powered by [22] Gas canister in South Africa invented to reduce its chances to [23]",
+      "answer": "weather",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions kites can function in any weather conditions to reduce emissions, aligning with the answer 'weather'. \"The power-generating kites can function in any weather.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "gap_fill",
+      "prompt": "Write ONE WORD ONLY for each answer. Research about different energy-saving innovations Kites in Germany used in different [21] conditions to reduce the emission of toxic gas Vehicles in America powered by [22] Gas canister in South Africa invented to reduce its chances to [23]",
+      "answer": "electricity",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript states American buses are powered by electricity, matching the answer 'electricity'. \"Buses depending solely on electricity instead of gasoline.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "gap_fill",
+      "prompt": "Write ONE WORD ONLY for each answer. Research about different energy-saving innovations Kites in Germany used in different [21] conditions to reduce the emission of toxic gas Vehicles in America powered by [22] Gas canister in South Africa invented to reduce its chances to [23]",
+      "answer": "explode",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript notes the canister is less likely to explode, supporting the answer 'explode'. \"It is much safer and less likely to explode even when engulfed in fire.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "C,E",
+      "why": "Nghe từ đây Locate Giải thích Report Syria suggests including local residents, and Greg agrees, aligning with C. \"I think we should include the locals.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "C,E",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "gap_fill",
+      "prompt": "Local fish farmers are afraid that genetically modified fish will [31] into the sea.",
+      "answer": "escape",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions concerns about genetically modified fish escaping into the sea and their potential impact. \"Should those GM fish ever escape into the sea, stronger, healthier and faster growing...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "gap_fill",
+      "prompt": "• like to breed fish with special features, like [32]",
+      "answer": "tuna",
+      "why": "Nghe từ đây Locate Giải thích Report The farmers prefer fish with special features, like tuna, which is mentioned in the audioscript. \"Most of them prefer fish with special features, such as tuna.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "- to build some cages to prevent the fish from [33]",
+      "answer": "storms",
+      "why": "Nghe từ đây Locate Giải thích Report Cages are built to prevent fish from escaping during storms, as described in the audioscript. \"Cages were thus built to withstand storms.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "- to use [34] nets to support the frames of the cages",
+      "answer": "strong",
+      "why": "Nghe từ đây Locate Giải thích Report Nets described as strong and without knots are used to support the frame of the cages. \"To further strengthen it, strong nets without knots are used...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "• lack of land on the [35]",
+      "answer": "coast",
+      "why": "Nghe từ đây Locate Giải thích Report The audioscript mentions a lack of suitable land on the coast due to hotels and beaches. \"...one problem facing the villagers is lack of suitable land on the coast for this system.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "• lack of [36] fish",
+      "answer": "young",
+      "why": "Nghe từ đây Locate Giải thích Report The scarcity of young fish to breed the species is noted as a problem. \"Another problem facing local fishermen is the scarcity of young fish used to breed the species.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "• encourages fish farmers to [37] local fish farming business",
+      "answer": "support",
+      "why": "Nghe từ đây Locate Giải thích Report The government encourages residents to support local fish farming businesses. \"Residents are encouraged to support local fish farming businesses by purchasing marine products.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "- Seaweed can be used to make [38]",
+      "answer": "cosmetics",
+      "why": "Nghe từ đây Locate Giải thích Report Seaweed is mentioned for its use in cosmetics. \"Seaweed is used in various ways in cosmetics.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "- Oyster is a source of seafood which can supply local [39] industry.",
+      "answer": "hospitality",
+      "why": "Nghe từ đây Locate Giải thích Report Oyster is a source of seafood popular in the local hospitality industry. \"Oyster is a source of seafood popular among the local hospitality industry.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-april-t3-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "• saves local fishing business by encouraging aquaculture, recreation and [40]",
+      "answer": "shipping",
+      "why": "Nghe từ đây Locate Giải thích Report The government is said to encourage aquaculture, recreation, and shipping to restore the fishing business. \"The government ought to restore the business by encouraging aquaculture, recreation and shipping.\""
+    }
+  ]
+}

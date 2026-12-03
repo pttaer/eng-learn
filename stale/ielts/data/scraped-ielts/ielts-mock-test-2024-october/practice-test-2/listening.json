@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2024-october-t2-listening",
+  "audio_url": "https://www.youtube.com/watch?v=1UP867tElLI",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "Paulina’s placement lasted [1] months.",
+      "answer": "Three/3",
+      "why": "Nghe từ đây Locate Giải thích Report Paulina states that her internship lasted three months. \"I’ve been there for three months.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "She was assigned to the [2] section of the museum.",
+      "answer": "archive(s)",
+      "why": "Nghe từ đây Locate Giải thích Report Paulina worked in the archives department at the museum. \"I worked in the archives department.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "One of her duties involved listing and arranging [3] .",
+      "answer": "photograph(s)/photo(s)",
+      "why": "Nghe từ đây Locate Giải thích Report One of her tasks was cataloging and organizing photographs. \"I was responsible for cataloging and digitizing photographs from the museum’s collection.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "She contributed to a study for a museum [4] about bicycles.",
+      "answer": "exhibition",
+      "why": "Nghe từ đây Locate Giải thích Report She helped with a research project for a museum exhibition on bicycles. \"I helped with a research project for an exhibition on the history of the bicycle.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "In the future, she would rather work at a [5] instead of a museum.",
+      "answer": "university",
+      "why": "Nghe từ đây Locate Giải thích Report She prefers to work in a university rather than a museum. \"I think, in the long run, I’d prefer to work at a university. I’d like to teach.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "gap_fill",
+      "prompt": "Roger helps out as a volunteer at the local [6] .",
+      "answer": "hospital",
+      "why": "Nghe từ đây Locate Giải thích Report Roger volunteers at the local hospital, visiting patients. \"I’ve been working as a volunteer at the local hospital.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "He spends time with patients who don’t have any [7] close by.",
+      "answer": "family",
+      "why": "Nghe từ đây Locate Giải thích Report He visits patients who don’t have family nearby. \"I visit people who are in hospital and don’t have any family nearby.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "He struggles to decide what to [8] to seriously ill patients.",
+      "answer": "say",
+      "why": "Nghe từ đây Locate Giải thích Report He finds it difficult to know what to say to very ill patients. \"When people are very ill, it can be difficult to know what to say to them.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "Paulina has a temporary job at a [9] to earn money.",
+      "answer": "supermarket",
+      "why": "Nghe từ đây Locate Giải thích Report Paulina took a part-time job at a supermarket to save money. \"I’ve just got a part-time job. I’m going to work in a supermarket during the summer.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "She will relocate to London in September to pursue a [10] program.",
+      "answer": "master",
+      "why": "Nghe từ đây Locate Giải thích Report She is moving to London for a master’s degree in history."
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B,C or D. The history of the potato",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B,C or D. The history of the potato",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B,C or D. The history of the potato",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B,C or D. The history of the potato",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B,C or D. The history of the potato",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "gap_fill",
+      "prompt": "The potato belongs to the [16] group, which includes crops like tomatoes and aubergines. It develops tiny white or violet [17] , while its green produce cannot be eaten. The consumable section, referred to as the [18] , forms beneath the soil from the plant’s base. Potatoes are propagated using small tuber fragments, which sprout into fresh plants. For successful growth, they require soil with good drainage and an adequate supply of moisture.",
+      "answer": "nightshade family",
+      "why": "Giải thích Report The script states that \"the potato belongs to the nightshade family,\" which includes other similar plants like tomatoes and eggplants."
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "gap_fill",
+      "prompt": "The potato belongs to the [16] group, which includes crops like tomatoes and aubergines. It develops tiny white or violet [17] , while its green produce cannot be eaten. The consumable section, referred to as the [18] , forms beneath the soil from the plant’s base. Potatoes are propagated using small tuber fragments, which sprout into fresh plants. For successful growth, they require soil with good drainage and an adequate supply of moisture.",
+      "answer": "flowers bloom",
+      "why": "Nghe từ đây Locate Giải thích Report The script describes that the potato plant produces \"small white or purple flowers.\" The phrase \"flowers bloom\" conveys the same meaning. \"Botanically, the potato belongs to the nightshade family, which includes tomatoes, peppers, and eggplants.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "gap_fill",
+      "prompt": "The potato belongs to the [16] group, which includes crops like tomatoes and aubergines. It develops tiny white or violet [17] , while its green produce cannot be eaten. The consumable section, referred to as the [18] , forms beneath the soil from the plant’s base. Potatoes are propagated using small tuber fragments, which sprout into fresh plants. For successful growth, they require soil with good drainage and an adequate supply of moisture.",
+      "answer": "underground tuber",
+      "why": "Nghe từ đây Locate Giải thích Report The script explains that the edible part of the potato is the \"underground stem, or tuber.\" Using \"underground tuber\" maintains the meaning while using a synonymous phrase. “Botanically, the potato belongs to the nightshade family, which includes tomatoes, peppers, and eggplants. The potato plant produces small white or purple flowers and inedible green fruit. The edible part is the underground stem, or tuber, which grows from the roots. Potatoes are cultivated using seed potatoes—small tuber pieces that sprout into new plants. As the plant matures, tubers form underground and are later harvested. The process requires well-drained, nutrient-rich soil and moderate rainfall or irrigation..\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "B,C",
+      "why": "Nghe từ đây Locate Giải thích Report The script states that processed potato products generate billions of dollars each year. \"The potato-processing industry, which includes frozen products and snack foods, generates billions of dollars annually.\" The script confirms that these are the leading potato-growing states. \"The leading potato-producing states are Idaho, Washington, and Wisconsin.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "B,C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Wild dolphins",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Wild dolphins",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Wild dolphins",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Wild dolphins",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Wild dolphins",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Wild dolphins",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "B,D",
+      "why": "Nghe từ đây Locate Giải thích Report Emma observed that seabirds were feeding on the same fish as the dolphins, and the dolphins were indifferent to their presence. She also mentions that the dolphins approached their boat and swam around them, seemingly curious about human activity. “We noticed that some seabirds were feeding on the same fish as the dolphins. The dolphins didn’t seem bothered by them.” (Supports B) “They seem genuinely intrigued by humans. They approach boats, circling them as if they’re trying to figure out what we’re doing.” (Supports D)"
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "B,D",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "A,D",
+      "why": "Nghe từ đây Locate Giải thích Report Emma says she will analyze dolphin behavior, including how they communicate, socialize, and play. She mentions that she will discuss how environmental factors, such as water temperature and pollution, influence dolphins. “I’ll be analyzing dolphin behavior—how they communicate, socialize, and even play.” (Supports A) “I’m also looking at how environmental factors influence them, like water temperature and pollution.” (Supports D)"
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "A,D",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "gap_fill",
+      "prompt": "- George Beauchamp, who worked for a company that produced [31] guitars, designed the first commercially viable electric guitar.",
+      "answer": "acoustic",
+      "why": "Nghe từ đây Locate Giải thích Report George Beauchamp was working for a company that made acoustic guitars before he invented the electric guitar. \"He was working at the time for a company that produced acoustic guitars, and his invention came out of his desire to increase the volume of the guitar...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "gap_fill",
+      "prompt": "- He wanted to increase the volume of the instrument, so that it could be heard in bands and dance [32]",
+      "answer": "orchestras",
+      "why": "Nghe từ đây Locate Giải thích Report Beauchamp wanted to increase the volume of the guitar so it could be heard in jazz bands and dance orchestras. \"He wanted to increase the volume of the guitar so it could compete with other instruments in jazz bands and dance orchestras.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "- He was inspired by equipment used in the 1920s for recording and [33] .",
+      "answer": "microphones",
+      "why": "Nghe từ đây Locate Giải thích Report Beauchamp was inspired by recording and microphone technology of the 1920s, which allowed sound to be converted into an electrical signal. \"Beauchamp had seen the development of early record players and microphones in the 1920s, so he knew it was possible to convert sound into an electrical signal.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "- He invented the ‘frying pan’ guitar, which was played on the performer’s [34] .",
+      "answer": "lap",
+      "why": "Nghe từ đây Locate Giải thích Report The \"frying pan\" guitar was a steel guitar with a small round body and a long neck. It was specifically designed to be played on the performer’s lap. \"The guitar he developed with this system was called the Rickenbacker frying pan. It was a steel guitar with a small round body and a long neck, and it was played on the performer’s lap.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "- The guitar was designed to be used in [35] music, which was fashionable at that time.",
+      "answer": "Hawaiian",
+      "why": "Nghe từ đây Locate Giải thích Report The frying pan guitar was made for Hawaiian music, which was popular at the time. \"The guitar was designed to be played in Hawaiian music, which was very popular at the time.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "- The Gibson Guitar Corporation successfully produced the ES-150, which was used in [36] music with other instruments.",
+      "answer": "jazz",
+      "why": "Nghe từ đây Locate Giải thích Report The ES-150 model, was mainly used in jazz music. \"In 1944, the Gibson Guitar Corporation released the ES-150 model, which was popular with guitarists in jazz music.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "- The sound it could produce was bright and [37] .",
+      "answer": "clean",
+      "why": "Nghe từ đây Locate Giải thích Report The Fender Broadcaster, released in 1950, was known for producing a bright, clean sound. \"It was a simple, practical design, and it could produce a bright, clean sound.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "- He was one of the pioneering musicians to try using the guitar in creating a lot of [38] recordings.",
+      "answer": "innovative",
+      "why": "Nghe từ đây Locate Giải thích Report Les Paul was an early pioneer of multi-track recording, and his experiments led to many innovative recordings. \"Les Paul was one of the first musicians to experiment with multi-track recording, and he used the guitar to create many innovative recordings.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "- The Fender Stratocaster, released in 1954, had a [39] double-cutaway body shape, and was used by guitarists such as Hendrix and Clapton.",
+      "answer": "distinctive",
+      "why": "Nghe từ đây Locate Giải thích Report The missing word must describe the unique shape of the guitar, so \"distinctive\" is the correct choice. \"The Stratocaster had a distinctive double-cutaway body shape, and it was known for its bright, clean sound.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t2-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "- There was a trend for guitars to become more [40] in both shape and design.",
+      "answer": "complex",
+      "why": "Nghe từ đây Locate Giải thích Report The missing word must describe the design trend, making \"complex\" the best choice. \"In the 1980s and 1990s, there was a trend towards more complex guitar designs, with more electronic components and more elaborate shapes.\""
+    }
+  ]
+}

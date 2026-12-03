@@ -132,6 +132,10 @@
   gap: var(--space-8);
 }
 
+.dossier-vocabulary .card-index-counter {
+  display: none;
+}
+
 .card-badge-status,
 .card-status-badge {
   padding: 3px 8px;
@@ -438,15 +442,22 @@
   }
 
   .card-meta-left .telemetry-badge {
-    font-size: 11px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-size: var(--font-kicker, 11px);
+    white-space: normal;
+    line-height: 1.25;
     min-width: 0;
     flex: 0 1 auto;
   }
 
-  .card-badge-status,
+  .dossier-vocabulary .card-index-counter {
+    display: none;
+  }
+
+  .dossier-vocabulary .card-index-counter {
+  display: none;
+}
+
+.card-badge-status,
   .card-status-badge {
     font-size: var(--font-kicker);
     padding: 2px 6px;
@@ -468,6 +479,10 @@
   .card-index-counter {
     font-size: 11px;
     white-space: nowrap;
+  }
+
+  .dossier-vocabulary .card-index-counter {
+    display: none;
   }
 
   .card-audio-btn,

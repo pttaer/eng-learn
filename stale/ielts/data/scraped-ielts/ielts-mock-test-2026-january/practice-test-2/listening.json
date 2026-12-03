@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2026-january-t2-listening",
+  "audio_url": "https://www.youtube.com/watch?v=RRLxpyRr5Fw",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "Preferred location: the [1] of the town",
+      "answer": "southeast",
+      "why": "Giải thích Report southeast"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "Facilities required: furnished property - with a [2]",
+      "answer": "washing machine",
+      "why": "Giải thích Report washing machine"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "Start date of rental period: [3]",
+      "answer": "15th May",
+      "why": "Giải thích Report 15th May"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "Reference from: her [4]",
+      "answer": "employer",
+      "why": "Giải thích Report employer"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "Maximum rent: £ [5] per month",
+      "answer": "675",
+      "why": "Giải thích Report 675"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "gap_fill",
+      "prompt": "Applicant's job: [6]",
+      "answer": "translator",
+      "why": "Giải thích Report translator"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "Credit check: a [7]",
+      "answer": "bank statement",
+      "why": "Giải thích Report bank statement"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "Address of property: 33, [8] Street",
+      "answer": "Ainsworth",
+      "why": "Giải thích Report Ainsworth"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "To check: Is there a [9] in the house?",
+      "answer": "telephone",
+      "why": "Giải thích Report telephone"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "Is there [10] nearby?",
+      "answer": "bus stop",
+      "why": "Giải thích Report bus stop"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Information for fire wardens",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Information for fire wardens",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Information for fire wardens",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Information for fire wardens",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "multiple_choice",
+      "prompt": "[15] ensuring there are no obstacles in fire escape routes",
+      "answer": "A",
+      "why": "Giải thích Report A"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "multiple_choice",
+      "prompt": "[16] checking that fire doors are easily opened",
+      "answer": "A",
+      "why": "Giải thích Report A"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "multiple_choice",
+      "prompt": "[17] showing staff how to look after each other",
+      "answer": "B",
+      "why": "Giải thích Report B"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "multiple_choice",
+      "prompt": "[18] training staff to use fire extinguishers correctly",
+      "answer": "B",
+      "why": "Giải thích Report B"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "multiple_choice",
+      "prompt": "[19] checking that staff are aware of evacuation points",
+      "answer": "A",
+      "why": "Giải thích Report A"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "multiple_choice",
+      "prompt": "[20] checking that flammable liquids are properly stored",
+      "answer": "C",
+      "why": "Giải thích Report C"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "multiple_choice",
+      "prompt": "[21] Australian crested pigeon",
+      "answer": "B",
+      "why": "Giải thích Report B"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "multiple_choice",
+      "prompt": "[22] Rock pigeon",
+      "answer": "C",
+      "why": "Giải thích Report C"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "multiple_choice",
+      "prompt": "[23] Black-banded pigeon",
+      "answer": "H",
+      "why": "Giải thích Report H"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "multiple_choice",
+      "prompt": "[24] Galapagos pigeon",
+      "answer": "D",
+      "why": "Giải thích Report D"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "multiple_choice",
+      "prompt": "[25] Nicobar pigeon",
+      "answer": "G",
+      "why": "Giải thích Report G"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Pigeons",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Pigeons",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Pigeons",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Pigeons",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C. Pigeons",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below Write ONE WORD ONLY for each answer. The Lontar Palm The tree grows on Roti, an Indonesian island is known as the tree of life' produces delicious juice has a fruit resembling a [31] (female trees only) People climbing the trees fix [32] to the tree trunks to help them climb keep their tools attached to a [33] often own particular trees contribute to the upkeep of the communal fence Using the juice It quickly becomes [34] if left unprocessed. A concentrated form of it is drunk in the rainy season. it can be made into sugary [35] Using other parts of the treе The leaf is used: to make containers, bags and roofing as garden [36] for brightly decorated hats worn at a [37] for a musical instrument which sounds like a [38] The stalk is used to make [39] The trunk is used in the construction of [40]",
+      "answer": "coconut",
+      "why": "Giải thích Report coconut"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below Write ONE WORD ONLY for each answer. The Lontar Palm The tree grows on Roti, an Indonesian island is known as the tree of life' produces delicious juice has a fruit resembling a [31] (female trees only) People climbing the trees fix [32] to the tree trunks to help them climb keep their tools attached to a [33] often own particular trees contribute to the upkeep of the communal fence Using the juice It quickly becomes [34] if left unprocessed. A concentrated form of it is drunk in the rainy season. it can be made into sugary [35] Using other parts of the treе The leaf is used: to make containers, bags and roofing as garden [36] for brightly decorated hats worn at a [37] for a musical instrument which sounds like a [38] The stalk is used to make [39] The trunk is used in the construction of [40]",
+      "answer": "stones",
+      "why": "Giải thích Report stones"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below Write ONE WORD ONLY for each answer. The Lontar Palm The tree grows on Roti, an Indonesian island is known as the tree of life' produces delicious juice has a fruit resembling a [31] (female trees only) People climbing the trees fix [32] to the tree trunks to help them climb keep their tools attached to a [33] often own particular trees contribute to the upkeep of the communal fence Using the juice It quickly becomes [34] if left unprocessed. A concentrated form of it is drunk in the rainy season. it can be made into sugary [35] Using other parts of the treе The leaf is used: to make containers, bags and roofing as garden [36] for brightly decorated hats worn at a [37] for a musical instrument which sounds like a [38] The stalk is used to make [39] The trunk is used in the construction of [40]",
+      "answer": "belt",
+      "why": "Giải thích Report belt"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below Write ONE WORD ONLY for each answer. The Lontar Palm The tree grows on Roti, an Indonesian island is known as the tree of life' produces delicious juice has a fruit resembling a [31] (female trees only) People climbing the trees fix [32] to the tree trunks to help them climb keep their tools attached to a [33] often own particular trees contribute to the upkeep of the communal fence Using the juice It quickly becomes [34] if left unprocessed. A concentrated form of it is drunk in the rainy season. it can be made into sugary [35] Using other parts of the treе The leaf is used: to make containers, bags and roofing as garden [36] for brightly decorated hats worn at a [37] for a musical instrument which sounds like a [38] The stalk is used to make [39] The trunk is used in the construction of [40]",
+      "answer": "sour",
+      "why": "Giải thích Report sour"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below Write ONE WORD ONLY for each answer. The Lontar Palm The tree grows on Roti, an Indonesian island is known as the tree of life' produces delicious juice has a fruit resembling a [31] (female trees only) People climbing the trees fix [32] to the tree trunks to help them climb keep their tools attached to a [33] often own particular trees contribute to the upkeep of the communal fence Using the juice It quickly becomes [34] if left unprocessed. A concentrated form of it is drunk in the rainy season. it can be made into sugary [35] Using other parts of the treе The leaf is used: to make containers, bags and roofing as garden [36] for brightly decorated hats worn at a [37] for a musical instrument which sounds like a [38] The stalk is used to make [39] The trunk is used in the construction of [40]",
+      "answer": "biscuits",
+      "why": "Giải thích Report biscuits"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below Write ONE WORD ONLY for each answer. The Lontar Palm The tree grows on Roti, an Indonesian island is known as the tree of life' produces delicious juice has a fruit resembling a [31] (female trees only) People climbing the trees fix [32] to the tree trunks to help them climb keep their tools attached to a [33] often own particular trees contribute to the upkeep of the communal fence Using the juice It quickly becomes [34] if left unprocessed. A concentrated form of it is drunk in the rainy season. it can be made into sugary [35] Using other parts of the treе The leaf is used: to make containers, bags and roofing as garden [36] for brightly decorated hats worn at a [37] for a musical instrument which sounds like a [38] The stalk is used to make [39] The trunk is used in the construction of [40]",
+      "answer": "fertiliser / fertilizer",
+      "why": "Giải thích Report fertiliser / fertilizer"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below Write ONE WORD ONLY for each answer. The Lontar Palm The tree grows on Roti, an Indonesian island is known as the tree of life' produces delicious juice has a fruit resembling a [31] (female trees only) People climbing the trees fix [32] to the tree trunks to help them climb keep their tools attached to a [33] often own particular trees contribute to the upkeep of the communal fence Using the juice It quickly becomes [34] if left unprocessed. A concentrated form of it is drunk in the rainy season. it can be made into sugary [35] Using other parts of the treе The leaf is used: to make containers, bags and roofing as garden [36] for brightly decorated hats worn at a [37] for a musical instrument which sounds like a [38] The stalk is used to make [39] The trunk is used in the construction of [40]",
+      "answer": "celebration",
+      "why": "Giải thích Report celebration"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below Write ONE WORD ONLY for each answer. The Lontar Palm The tree grows on Roti, an Indonesian island is known as the tree of life' produces delicious juice has a fruit resembling a [31] (female trees only) People climbing the trees fix [32] to the tree trunks to help them climb keep their tools attached to a [33] often own particular trees contribute to the upkeep of the communal fence Using the juice It quickly becomes [34] if left unprocessed. A concentrated form of it is drunk in the rainy season. it can be made into sugary [35] Using other parts of the treе The leaf is used: to make containers, bags and roofing as garden [36] for brightly decorated hats worn at a [37] for a musical instrument which sounds like a [38] The stalk is used to make [39] The trunk is used in the construction of [40]",
+      "answer": "harp",
+      "why": "Giải thích Report harp"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "The stalk is used to make [39]",
+      "answer": "ropes",
+      "why": "Giải thích Report roads"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t2-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "The trunk is used in the construction of [40]",
+      "answer": "houses",
+      "why": "Giải thích Report houses"
+    }
+  ]
+}

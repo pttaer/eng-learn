@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2024-october-t4-listening",
+  "audio_url": "https://www.youtube.com/watch?v=https://youtu.be/UUhUtCrUVtg",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "Name: Margaret [1] Phone number: 07866 25 49 32 Email: margaret.odonnell@mail.com Margaret has [2] had a gym membership.",
+      "answer": "O'Donnell",
+      "why": "Locate Giải thích Report The audioscript confirms the surname is \"O’Donnell.\" It's O'Donnell."
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "Name: Margaret [1] Phone number: 07866 25 49 32 Email: margaret.odonnell@mail.com Margaret has [2] had a gym membership.",
+      "answer": "never/not",
+      "why": "Locate Giải thích Report Margaret confirms she has never been a member of a gym. No, I haven’t."
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "large number of [3] such as [4] . for running a free session with a personal [5] use of a [6] to evaluate fitness",
+      "answer": "equipment",
+      "why": "Locate Giải thích Report The audioscript mentions \"exercise bikes, rowing machines, and treadmills\" specifically as equipment, not a general term like \"machines.\" This is a broader category including various equipment types. ...exercise bikes, rowing machines, and treadmills."
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "large number of [3] such as [4] . for running a free session with a personal [5] use of a [6] to evaluate fitness",
+      "answer": "weights",
+      "why": "Locate Giải thích Report The audioscript includes \"free weights\" in the list of available equipment. ...free weights, ..."
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "large number of [3] such as [4] . for running a free session with a personal [5] use of a [6] to evaluate fitness",
+      "answer": "trainer",
+      "why": "Locate Giải thích Report The audioscript states that personal trainers are available. Yes, we do. You can book a session with a personal trainer..."
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "gap_fill",
+      "prompt": "large number of [3] such as [4] . for running a free session with a personal [5] use of a [6] to evaluate fitness",
+      "answer": "test",
+      "why": "Locate Giải thích Report A fitness test is part of the membership offer as per the audioscript. ...we also offer a fitness test when you join, which is free."
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "Opening times: weekdays: 6 a.m. - 11 p.m. Saturdays and Sundays: 8 a.m. - 8 p.m. Address: opposite the [7] on Riverside Road Margaret will attend a guided tour on Wednesday at [8] p.m.",
+      "answer": "cinema",
+      "why": "Locate Giải thích Report The club is located opposite the cinema according to the audioscript. We’re opposite the cinema."
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "Opening times: weekdays: 6 a.m. - 11 p.m. Saturdays and Sundays: 8 a.m. - 8 p.m. Address: opposite the [7] on Riverside Road Margaret will attend a guided tour on Wednesday at [8] p.m.",
+      "answer": "6/six",
+      "why": "Locate Giải thích Report Margaret agrees on attending a tour at 6 p.m. Yes, we have another tour at 6 p.m."
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "a form of [9] If Margaret joins she must bring her [10] when she starts using the gym.",
+      "answer": "ID",
+      "why": "Locate Giải thích Report James states that Margaret needs to bring some form of ID. You just need to bring some ID."
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "a form of [9] If Margaret joins she must bring her [10] when she starts using the gym.",
+      "answer": "clothes",
+      "why": "Locate Giải thích Report The audioscript indicates gym clothes are needed if she joins and starts using the gym. ...you might like to bring some clothes then."
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "gap_fill",
+      "prompt": "Before the first session starts, the speaker will explain the [11] of the conference. Coffee will be available at 11 a.m. in the [12] area. For lunch, people should make sure they take their conference [13] with them. The afternoon coffee break will be taken outside on the [14] if it is not raining. The meeting of the [15] committee will take place in the main lounge area.",
+      "answer": "structure",
+      "why": "Locate Giải thích Report The audioscript mentions that the speaker will give some information about the structure of the conference before it starts. \"...a few minutes to go over the general structure of the conference...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "gap_fill",
+      "prompt": "Before the first session starts, the speaker will explain the [11] of the conference. Coffee will be available at 11 a.m. in the [12] area. For lunch, people should make sure they take their conference [13] with them. The afternoon coffee break will be taken outside on the [14] if it is not raining. The meeting of the [15] committee will take place in the main lounge area.",
+      "answer": "lounge",
+      "why": "Locate Giải thích Report The audioscript states that coffee and tea will be available in the small lounge area at 11.00. However, the answer implies coffee will be in the lounge area, which contradicts with the script saying the coffee will be served on the terrace in the afternoon. \"...coffee and tea will be available in the small lounge area...after lunch...on the terrace at 3.30.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "gap_fill",
+      "prompt": "Before the first session starts, the speaker will explain the [11] of the conference. Coffee will be available at 11 a.m. in the [12] area. For lunch, people should make sure they take their conference [13] with them. The afternoon coffee break will be taken outside on the [14] if it is not raining. The meeting of the [15] committee will take place in the main lounge area.",
+      "answer": "badge",
+      "why": "Locate Giải thích Report The audioscript confirms that attendees need to have their conference badge to get into the dining room for lunch. \"Please make sure that you have your conference badge with you, as you will need it to get into the dining room.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "gap_fill",
+      "prompt": "Before the first session starts, the speaker will explain the [11] of the conference. Coffee will be available at 11 a.m. in the [12] area. For lunch, people should make sure they take their conference [13] with them. The afternoon coffee break will be taken outside on the [14] if it is not raining. The meeting of the [15] committee will take place in the main lounge area.",
+      "answer": "terrace",
+      "why": "Locate Giải thích Report The answer and the audioscript both specify that the afternoon coffee break will be on the terrace if it's not raining. \"...we will have tea and coffee on the terrace at 3.30.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "gap_fill",
+      "prompt": "Before the first session starts, the speaker will explain the [11] of the conference. Coffee will be available at 11 a.m. in the [12] area. For lunch, people should make sure they take their conference [13] with them. The afternoon coffee break will be taken outside on the [14] if it is not raining. The meeting of the [15] committee will take place in the main lounge area.",
+      "answer": "management",
+      "why": "Locate Giải thích Report The audioscript confirms that the meeting of the management committee will be in the main lounge area. \"...a meeting of the management committee in the main lounge area...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "gap_fill",
+      "prompt": "- Swimming pool - the heating has been repaired, and the water will be warm enough to swim in by this [16]",
+      "answer": "afternoon",
+      "why": "The audioscript states that the swimming pool water will be warm enough by the afternoon. \"...that the water will be warm enough to swim in by this afternoon.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "gap_fill",
+      "prompt": "- Gym - open from 6.00 a.m. - [17] p.m.",
+      "answer": "10.00",
+      "why": "The audioscript notes that the gym is open until 10.00 at night. \"...open from 6.00 in the morning until 10.00 at night.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "gap_fill",
+      "prompt": "- Sauna - advance booking necessary at the [18]",
+      "answer": "reception",
+      "why": "The audioscript requires booking for the sauna at the main reception desk. \"...book in advance at the main reception desk...\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "A,C",
+      "why": "Giải thích Report A) The swimming pool might be unavailable during the conference. \"We will post a notice on the pool door, which is on the first floor, if it is unavailable at any time during the conference.\" C) The sauna requires advance booking. \"If you wish to use the sauna, please book in advance at the main reception desk, as it is small and can accommodate only four people at a time.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "gap_fill",
+      "prompt": "",
+      "answer": "A,C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter A, B or C. ___ Students’ poster presentation on climate change in East Africa",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter A, B or C. ___ Students’ poster presentation on climate change in East Africa",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter A, B or C. ___ Students’ poster presentation on climate change in East Africa",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "gap_fill",
+      "prompt": "Provide the [24] of your research.",
+      "answer": "outline",
+      "why": "Locate Giải thích Report Laura says they need a clear outline at the top of their poster so the audience can follow their key points. Laura: “Well, we definitely need to provide a clear outline of our research at the top, so people can follow our main points easily.”"
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "gap_fill",
+      "prompt": "Avoid using a styled [25]",
+      "answer": "script",
+      "why": "Locate Giải thích Report Tim suggests avoiding fancy fonts so the text is easy to read. The correct term for a fancy font style is script. Tim: “Yes, and we should avoid using a fancy script font—it needs to be easy to read from a distance.”"
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "gap_fill",
+      "prompt": "Reduce the [26] of research details.",
+      "answer": "amount",
+      "why": "Locate Giải thích Report Laura and Tim agree that they should cut down on excessive research details. Laura: “We also need to reduce the amount of detailed research we include.”"
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "gap_fill",
+      "prompt": "Indicate sections by using [27] of text.",
+      "answer": "heading(s)",
+      "why": "Locate Giải thích Report Tim suggests using headings to organize the information into sections. Tim: “Maybe we can use headings to clearly separate each part?”"
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "gap_fill",
+      "prompt": "Include visual features, such as [28] and photographs.",
+      "answer": "diagrams",
+      "why": "Locate Giải thích Report Laura suggests using diagrams and photographs to make the poster visually engaging. Laura: “We should also include some diagrams and photographs to make the poster more visually engaging.”"
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "gap_fill",
+      "prompt": "Provide clear and concise [29]",
+      "answer": "summaries",
+      "why": "Locate Giải thích Report Tim emphasizes the importance of clear and concise summaries to help communicate key points effectively. Tim: “And we need to make sure our summaries are clear and concise.”"
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "gap_fill",
+      "prompt": "Add [30] to the poster.",
+      "answer": "colour(s)/colors",
+      "why": "Locate Giải thích Report Laura suggests adding colour to make the poster stand out. Laura: “Definitely. And we should add some colours to make the poster stand out.”"
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "gap_fill",
+      "prompt": "price of crops (e.g. wheat) has fallen by 50% on the [31] market in last decade",
+      "answer": "international",
+      "why": "Locate Giải thích Report Many farmers have relied on government financial support to stay in business. The term used for this support is “subsidy.” \"Over the past decade, the price of key crops such as wheat has fallen dramatically. On the international market, for instance, the price has dropped by as much as 50%.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "gap_fill",
+      "prompt": "government [32] has kept some farmers in business",
+      "answer": "subsidy/subsidies",
+      "why": "Locate Giải thích Report The audioscript mentions government subsidies keeping farmers in business, aligning with the answer. \"While some have been able to adapt by diversifying their crops or seeking alternative revenue streams, many have relied on government subsidies to stay in business.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "reducing the amount of [33] and pesticides",
+      "answer": "fertiliser/fertilizer",
+      "why": "Locate Giải thích Report The talk highlights the environmental issues associated with excessive use of chemicals, specifically mentioning fertiliser and pesticides. \"Another major issue for farmers is the need to reduce their dependence on chemical inputs such as fertiliser and pesticides.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "placed in the [34]",
+      "answer": "soil",
+      "why": "Locate Giải thích Report The script describes how sensors are placed in the soil to monitor moisture and temperature levels. \"One such innovation is the use of sensors. These small but powerful devices are placed in the soil to monitor conditions in real-time.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "information on the moisture levels and [35] is sent to computer",
+      "answer": "temperature",
+      "why": "Locate Giải thích Report The sensors in the soil measure multiple conditions, including moisture and temperature. \"They provide crucial data on moisture levels and temperature, which is then sent to a computer system.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "small aircraft, without a [36]",
+      "answer": "pilot",
+      "why": "Locate Giải thích Report Drones are described as \"small aircraft, which operate without a pilot.\" The key idea is that drones are unmanned. \"Another important tool is drones. These small aircraft, which operate without a pilot, are used to survey fields from above.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "provides [37] information",
+      "answer": "location",
+      "why": "Locate Giải thích Report The script explains that GPS technology provides accurate location information, which helps farmers apply pesticides and fertilisers efficiently. \"A third technology that has transformed modern farming is GPS. This system provides accurate location information, helping farmers apply fertilisers and pesticides more precisely.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "can be used to pick fruit and for other [38]",
+      "answer": "tasks",
+      "why": "Locate Giải thích Report The robots are used for multiple agricultural activities such as picking fruit, planting crops, and removing weeds. \"Robots are now being used for a variety of tasks, such as harvesting fruit, planting crops, and even removing weeds.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "Training is needed to develop farmers’ [39] and expertise",
+      "answer": "skills",
+      "why": "Locate Giải thích Report A challenge of using technology is that farmers need to develop new skills to operate and maintain advanced equipment. \"Additionally, implementing these systems requires training. Farmers need to develop new skills and expertise to operate and maintain the equipment effectively.\""
+    },
+    {
+      "id": "ielts-mock-test-2024-october-t4-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "Technology helps farmers increase their production of [40]",
+      "answer": "food",
+      "why": "Locate Giải thích Report The conclusion states that technology plays a role in increasing food production, which ensures sustainable farming. “As a result, technology plays a crucial role in increasing the production of food.\""
+    }
+  ]
+}

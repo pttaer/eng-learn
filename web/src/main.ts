@@ -1,4 +1,5 @@
 import { PlacementQuiz } from './modules/placement-quiz';
+import { OnboardingCheckin } from './modules/onboarding-checkin';
 import { MultiSkillQuizModal } from './modules/multi-skill-quiz-modal';
 import { icon } from './utils/icons';
 import { illustration } from './utils/illustrations';
@@ -272,13 +273,15 @@ class App {
       }
     });
 
-    // 5. Explicit deep-links (#placement/#mistakes) work on demand; normal first boot opens straight to Today (no modal wall)
+    // 5. Explicit deep-links (#placement/#mistakes) work on demand; first-run opens empathetic 3-step check-in
     const hasQuizHash = window.location.hash === '#placement' || window.location.hash === '#quiz';
     const hasMistakesHash = window.location.hash === '#mistakes';
     if (hasQuizHash) {
       setTimeout(() => PlacementQuiz.open(), 300);
     } else if (hasMistakesHash) {
       setTimeout(() => MistakeVault.open(), 300);
+    } else if (!StorageManager.isPlacementDone()) {
+      setTimeout(() => OnboardingCheckin.open(), 300);
     }
   }
 
@@ -380,6 +383,7 @@ class App {
       ZenMode.setZenMode(false);
     }
     PlacementQuiz.close();
+    OnboardingCheckin.close();
     MultiSkillQuizModal.closeActive();
     LexiconDrawer.close();
     MistakeVault.close();
@@ -666,9 +670,17 @@ class App {
           </div>
         </div>
         ${tierUnlock ? `
-          <button type="button" class="ios-unlock-milestone-btn" data-route="${tierUnlock.route}">
-            ${icon('sparkles', 15)} <span>${tierUnlock.label}</span> ${icon('arrowRight', 14)}
-          </button>
+          <div class="ios-unlock-milestone-card" style="width: 100%; background: var(--bg-surface, rgba(255,255,255,0.06)); border: 1px solid var(--accent-gold-soft, rgba(255,255,255,0.16)); border-radius: 14px; padding: 14px; margin-bottom: 16px; text-align: left;">
+            <div style="display: flex; align-items: center; gap: 6px; font-size: var(--font-kicker); font-weight: 700; color: var(--accent-gold); margin-bottom: 4px;">
+              ${icon('sparkles', 14)} <span>${tierUnlock.title}</span>
+            </div>
+            <p style="font-size: var(--font-body-compact); line-height: 1.4; margin: 0 0 10px 0; color: var(--ink-secondary);">
+              ${tierUnlock.label}
+            </p>
+            <button type="button" class="ios-unlock-milestone-btn" data-route="${tierUnlock.route}" style="width: 100%; justify-content: center;">
+              ${icon('zap', 15)} <span>${tierUnlock.ctaLabel}</span> ${icon('arrowRight', 14)}
+            </button>
+          </div>
         ` : ''}
         <p style="font-size: var(--font-body-compact); line-height: 1.4; margin-bottom: 24px;">
           ${t('completion.receipt_desc', undefined, 'Progress saved locally. Review intervals have been updated.')}

@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2025-july-t1-listening",
+  "audio_url": "https://www.youtube.com/watch?v=uAXfLQ46QQk",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "[1]",
+      "answer": "3",
+      "why": "The keyword concerned in Q1 is “owner”. From the question, we can presume that the answer must be a number. Elena says that she is the third owner of the car, so the car has 3 previous owners. So the answer must be 3 or three."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "[2] done last year.",
+      "answer": "brakes",
+      "why": "The keywords concerned in Q2 are “last year”. From the question, we can presume that the answer must be a verb. Elena says that the car had it’s brakes done last year. So the answer must be brakes."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "[3]",
+      "answer": "(owner) going overseas",
+      "why": "The keyword concerned in Q3 is “reason”. From the question, we can presume that the answer must be a noun. Jan asks the reason why Elena is selling the car and Elena says she is going oversea. So the answer must be going oversea."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "[4]",
+      "answer": "$1,500",
+      "why": "The keyword concerned in Q4 is “price”. From the question, we can presume that the answer must be a number. Jan asks whether Elena is selling the car for $1,500 or not and Elena says she was initially asking for $2,000 but reduced to sell it quickly. So it is true that Elena is selling the car for $1,500. So the answer must be $1,500."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "[5]",
+      "answer": "6:30 pm",
+      "why": "The keyword concerned in Q5 is “time”. From the question, we can presume that the answer must be a time. Jan asks if she can come over and take a look at the car at 6:30 and Elena agreed. So the answer must be 6:30."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "gap_fill",
+      "prompt": "[6] , Parkwood.",
+      "answer": "88 Princess Street",
+      "why": "The keyword concerned in Q6 is “address”. From the question, we can presume that the answer must be a address. Elena says she’s at 88 Princess St. but Jan asks whether it is 80 Princess St. so Elena has to say again that she is at 88 Princess St.. So the answer must be 88 Princess St./88 Princess Street."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "multiple_choice",
+      "prompt": "Circle the correct letter A-C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "multiple_choice",
+      "prompt": "Circle the correct letter A-C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "multiple_choice",
+      "prompt": "Circle the correct letter A-C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "multiple_choice",
+      "prompt": "Circle the correct letter A-C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "gap_fill",
+      "prompt": "[11]",
+      "answer": "3 hours",
+      "why": "The keywords concerned in Q11 are “trip takes”. From the question, we can presume that the answer must be a period of time. The tour guide says that the trip will take 3 hours. So the answer must be 3 hours."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "gap_fill",
+      "prompt": "[12]",
+      "answer": "grey (gray) whales",
+      "why": "There is no significant keyword in Q12. From the question, we can presume that the answer must be an activity. The tour guide says that after orcas watching spot, they will enter the calmer shallower waters where tourists can look for grey whales. So the answer must be grey whales."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "gap_fill",
+      "prompt": "[13]",
+      "answer": "hot springs",
+      "why": "The keywords concerned in Q13 are “stop” and “1 hours”. From the question, we can presume that the answer must be a place. The tour guide says that after bears and eagles watching spot, they will go to hot springs where they will be stop for an hour.. So the answer must be hot springs."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "gap_fill",
+      "prompt": "[14]",
+      "answer": "fast, playful, curious",
+      "why": "The keywords concerned in Q14 are “dolphin” and “characteristic”. From the question, we can presume that the answer must be adjectives. The tour guide says that dolphin’s characteristics are swimming very fast, are playful and curious.. So the answer must be fast, playful, curious."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "gap_fill",
+      "prompt": "[15]",
+      "answer": "black and white",
+      "why": "The keywords concerned in Q15 are “Orcas” and “colour”. From the question, we can presume that the answer must be (a) colour(s). The tour guide says that Orcas are distinctively defined by black and white colour.. So the answer must be black and white."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "gap_fill",
+      "prompt": "[16]",
+      "answer": "14 m/metres/meters",
+      "why": "The keywords concerned in Q16 are “Grey Whales” and “size”. From the question, we can presume that the answer must be a length. The tour guide says that Grey Whales are bigger than Orcas - up to 14 metres long. So the answer must be 14 metres."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "gap_fill",
+      "prompt": "• For a smooth ride, sit [17] of the boat.",
+      "answer": "in the middle",
+      "why": "The keywords concerned in Q17 are “smoother” and “sit”. From the question, we can presume that the answer must be an adverb. The tour guide says that for smoother ride, sit in the middle of the boat.. So the answer must be in the middle."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "gap_fill",
+      "prompt": "• Survival suits are [18] in colour for maximum visibility.",
+      "answer": "(bright) orange",
+      "why": "The keywords concerned in Q18 are “Survival suits” and “colour”, “visibility”. From the question, we can presume that the answer must be a colour. The tour guide says that survival suits are bright orange for visibility. So the answer must be bright orange."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "gap_fill",
+      "prompt": "They are designed to keep you floating upright in the water even if you [19] and will protect you from the cold.",
+      "answer": "can't swim",
+      "why": "The keywords concerned in Q19 are “floating” and “even if”. From the question, we can presume that the answer must be a verb. The tour guide says that survival suits are designed to keep you floating even if you can’t swim. So the answer must be can’t swim."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "gap_fill",
+      "prompt": "Place a patch [20] instead of taking pills.",
+      "answer": "at the wrist",
+      "why": "The keywords concerned in Q20 are “seasickness” and “place”,”patch”. From the question, we can presume that the answer must be a adverb. The tour guide says that if you think you might get seasick, place a patches at the wrist on your arm. So the answer must be at the wrist."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "gap_fill",
+      "prompt": "• 34 interviewed from [21] applicants nationally",
+      "answer": "200",
+      "why": "The keywords concerned in Q21 are “applicants” and “nationally”. From the question, we can presume that the answer must be a number. Louise says that there are 200 applicants from around the country. From around the country is equal to nationally. So the answer must be 200."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "gap_fill",
+      "prompt": "• 13 chosen for a [22] training course in film-making",
+      "answer": "4 week",
+      "why": "The keywords concerned in Q22 are “13, ”“training course” and “film-making”. From the question, we can presume that the answer must be a period of time or an adjective. Ray says that 13 chosen interviewee will do a 4-week training course in documentary film-making. So the answer must be 4-week."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "gap_fill",
+      "prompt": "• [23] finalists selected as competitors",
+      "answer": "8",
+      "why": "The keywords concerned in Q23 are “finalists” and “competitors”. From the question, we can presume that the answer must be a number. Ray says that 8 finalists will get to join the competition, sent off with a video camera to travel around the world. So the answer must be 8."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "gap_fill",
+      "prompt": "• produce a [24] every two weeks",
+      "answer": "10 minute video",
+      "why": "The keywords concerned in Q24 are “produce” and “ every 2 weeks”. From the question, we can presume that the answer must be a noun. Ray says that he has to send in a 10-minute video every 2 weeks. So the answer must be 10-minute video."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "gap_fill",
+      "prompt": "• no previous professional [25] experience allowed",
+      "answer": "film-making/film making",
+      "why": "The keywords concerned in Q25 are “professional” and “ experience”. From the question, we can presume that the answer must be a noun. Ray says that you can’t apply if you have already worked in filmmaking, so there is no previous professional filmmaking experience allowed. So the answer must be filmmaking."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "gap_fill",
+      "prompt": "• make their own [26] and obtain approval",
+      "answer": "travel plan(s)",
+      "why": "The keywords concerned in Q26 are “their own” and “ obtain approval”. From the question, we can presume that the answer must be a noun. Ray says that competitors make their own travel plans and has to get them approved. Get approved is equal to obtain approval. So the answer must be travel plans."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "multiple_choice",
+      "prompt": "Circle the correct letter A-C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "multiple_choice",
+      "prompt": "Circle the correct letter A-C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "gap_fill",
+      "prompt": "[29]",
+      "answer": "April",
+      "why": "The keywords concerned in Q29 are “month, ”“journey begin”. Ray says that 8 finalists are chosen in March and a month later which is April, they are on their way. So the answer must be April."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "gap_fill",
+      "prompt": "[30] and travel, camera, accommodation",
+      "answer": "course, flights",
+      "why": "The keywords concerned in Q30 are “travel”, ”“camera” and ”accommodation”. Ray says that competitors don’t have to pay for course, camera, flights, accommodation and in-country travel. So the answer must be course, flights."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "multiple_choice",
+      "prompt": "Circle the correct answer A-C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "multiple_choice",
+      "prompt": "Circle the correct answer A-C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "multiple_choice",
+      "prompt": "Circle the correct answer A-C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "In 1932 August Dvorak solved the inefficiency problem by re-designing the [34] of the typewriter. He put the most commonly used letters on the home row. Using the Dvorak keyboard, over 3,000 words or [35] of all work can be done from the home row. In contrast, only [36] can be typed from the home row on the QWERTY keyboard. Other advantages of the Dvorak keyboard include a 50% improvement in [37] and a 15 - 20% increase in [38] . But the most important difference is in finger movement.",
+      "answer": "keyboard/layout",
+      "why": "The keywords concerned in Q34 are “1932” and “August Dvorak”. From the question, we can presume that the answer must be a noun. Kate says that August Dvorak came up with a new keyboard layout in 1932. So the answer must be keyboard/layout."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "In 1932 August Dvorak solved the inefficiency problem by re-designing the [34] of the typewriter. He put the most commonly used letters on the home row. Using the Dvorak keyboard, over 3,000 words or [35] of all work can be done from the home row. In contrast, only [36] can be typed from the home row on the QWERTY keyboard. Other advantages of the Dvorak keyboard include a 50% improvement in [37] and a 15 - 20% increase in [38] . But the most important difference is in finger movement.",
+      "answer": "70%/percent",
+      "why": "The keywords concerned in Q35 are “3000 words” and “home row”. From the question, we can presume that the answer must be a percent number. Kate says that over 3000 words or 70% of all work can be done on the home row. So the answer must be 70%."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "In 1932 August Dvorak solved the inefficiency problem by re-designing the [34] of the typewriter. He put the most commonly used letters on the home row. Using the Dvorak keyboard, over 3,000 words or [35] of all work can be done from the home row. In contrast, only [36] can be typed from the home row on the QWERTY keyboard. Other advantages of the Dvorak keyboard include a 50% improvement in [37] and a 15 - 20% increase in [38] . But the most important difference is in finger movement.",
+      "answer": "50 words",
+      "why": "The keywords concerned in Q36 are “home row” and “QWERTY keyboard”. From the question, we can presume that the answer must be a number. Kate says that only 50 words can be typed on QWERTY keyboard without reaching to other row. So the answer must be 50 words."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "In 1932 August Dvorak solved the inefficiency problem by re-designing the [34] of the typewriter. He put the most commonly used letters on the home row. Using the Dvorak keyboard, over 3,000 words or [35] of all work can be done from the home row. In contrast, only [36] can be typed from the home row on the QWERTY keyboard. Other advantages of the Dvorak keyboard include a 50% improvement in [37] and a 15 - 20% increase in [38] . But the most important difference is in finger movement.",
+      "answer": "accuracy (in typing)",
+      "why": "The keywords concerned in Q37 are “Dvorak keyboard” and “50%”. From the question, we can presume that the answer must be a noun. Kate says that the Dvorak keyboard increased accuracy in typing by almost 50%. So the answer must be accuracy (in typing)."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "In 1932 August Dvorak solved the inefficiency problem by re-designing the [34] of the typewriter. He put the most commonly used letters on the home row. Using the Dvorak keyboard, over 3,000 words or [35] of all work can be done from the home row. In contrast, only [36] can be typed from the home row on the QWERTY keyboard. Other advantages of the Dvorak keyboard include a 50% improvement in [37] and a 15 - 20% increase in [38] . But the most important difference is in finger movement.",
+      "answer": "speed",
+      "why": "The keywords concerned in Q38 are “Dvorak keyboard” and “15 - 20%”. From the question, we can presume that the answer must be a noun. Kate says that the Dvorak keyboard increased speed by 15 - 20%. So the answer must be speed."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "Typists using the QWERTY keyboard moved their fingers [39] miles per day compared to one mile a day for Dvorak typists.",
+      "answer": "12 to 20",
+      "why": "The keywords concerned in Q39 are “fingers” and “miles”. From the question, we can presume that the answer must be a number. Kate says that the Dvorak keyboard users moved their fingers just about 1 mile per day compared to 12 to 20 miles per day of QWERTY keyboard users. So the answer must be 12 to 20."
+    },
+    {
+      "id": "ielts-mock-test-2025-july-t1-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "multiple_choice",
+      "prompt": "Circle the correct letter A-C.",
+      "answer": "C",
+      "why": ""
+    }
+  ]
+}

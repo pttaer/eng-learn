@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2026-january-t1-listening",
+  "audio_url": "https://www.youtube.com/watch?v=Slno_zixqLo",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter A, B or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter A, B or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter A, B or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter A, B or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter A, B or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "[9] Rd",
+      "answer": "COTEHELE",
+      "why": "Giải thích Report COTEHELE"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "[10]",
+      "answer": "SH12 1LQ",
+      "why": "Giải thích Report SH12 1LQ"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "gap_fill",
+      "prompt": "Complete the table below White NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer. Vacation Job Main advantage Main disadvantage Recommendation Stocktaking [11] Tiring [12] Office work Air-conditioning [13] Choose a [14] theme park attendant [15] Rude customers [16]",
+      "answer": "travelling",
+      "why": "Giải thích Report travelling"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "gap_fill",
+      "prompt": "Complete the table below White NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer. Vacation Job Main advantage Main disadvantage Recommendation Stocktaking [11] Tiring [12] Office work Air-conditioning [13] Choose a [14] theme park attendant [15] Rude customers [16]",
+      "answer": "get good shoes",
+      "why": "Giải thích Report get good shoes"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "gap_fill",
+      "prompt": "Complete the table below White NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer. Vacation Job Main advantage Main disadvantage Recommendation Stocktaking [11] Tiring [12] Office work Air-conditioning [13] Choose a [14] theme park attendant [15] Rude customers [16]",
+      "answer": "wearing formal clothes",
+      "why": "Giải thích Report wearing formal clothes"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "gap_fill",
+      "prompt": "Complete the table below White NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer. Vacation Job Main advantage Main disadvantage Recommendation Stocktaking [11] Tiring [12] Office work Air-conditioning [13] Choose a [14] theme park attendant [15] Rude customers [16]",
+      "answer": "large office",
+      "why": "Giải thích Report large office"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "gap_fill",
+      "prompt": "Complete the table below White NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer. Vacation Job Main advantage Main disadvantage Recommendation Stocktaking [11] Tiring [12] Office work Air-conditioning [13] Choose a [14] theme park attendant [15] Rude customers [16]",
+      "answer": "good pay",
+      "why": "Giải thích Report good pay"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "gap_fill",
+      "prompt": "Complete the table below White NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer. Vacation Job Main advantage Main disadvantage Recommendation Stocktaking [11] Tiring [12] Office work Air-conditioning [13] Choose a [14] theme park attendant [15] Rude customers [16]",
+      "answer": "live nearby",
+      "why": "Giải thích Report live nearby"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C.",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS for each answer. Reasons for having Study Syndicates: teaching one another is a good way to learn it gives the opportunity to [21] shared reading means fuller notes You can do [22]",
+      "answer": "share ideas",
+      "why": "Giải thích Report share ideas"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS for each answer. Reasons for having Study Syndicates: teaching one another is a good way to learn it gives the opportunity to [21] shared reading means fuller notes You can do [22]",
+      "answer": "deeper research",
+      "why": "Giải thích Report deeper research|much deeper research"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer. PLAN FOR STUDY SYNDICATE Date Geology Topic Name of Presenter 9th May [23] Bob [24] glaciated areas Andy 23rd May rock formation Helen and John [25] Volcanoes John",
+      "answer": "Mountain building",
+      "why": "Giải thích Report Mountain building"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer. PLAN FOR STUDY SYNDICATE Date Geology Topic Name of Presenter 9th May [23] Bob [24] glaciated areas Andy 23rd May rock formation Helen and John [25] Volcanoes John",
+      "answer": "17th May",
+      "why": "Giải thích Report 17th May"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "gap_fill",
+      "prompt": "Complete the table below. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer. PLAN FOR STUDY SYNDICATE Date Geology Topic Name of Presenter 9th May [23] Bob [24] glaciated areas Andy 23rd May rock formation Helen and John [25] Volcanoes John",
+      "answer": "29th May",
+      "why": "Giải thích Report 29th May"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer. Presentations should last for [26] (plus time for [27] ) Sources of information bibliography library books [28] [29] For the presentations, use: overhead projector whiteboard [30]",
+      "answer": "30-40 minutes",
+      "why": "Giải thích Report 30-40 minutes"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "gap_fill",
+      "prompt": "(plus time for [27] )",
+      "answer": "question(s); discussion",
+      "why": "Giải thích Report question(s) and discussion"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer. Presentations should last for [26] (plus time for [27] ) Sources of information bibliography library books [28] [29] For the presentations, use: overhead projector whiteboard [30]",
+      "answer": "articles (from journal)",
+      "why": "Giải thích Report articles (from journal)"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer. Presentations should last for [26] (plus time for [27] ) Sources of information bibliography library books [28] [29] For the presentations, use: overhead projector whiteboard [30]",
+      "answer": "internet",
+      "why": "Giải thích Report internet"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer. Presentations should last for [26] (plus time for [27] ) Sources of information bibliography library books [28] [29] For the presentations, use: overhead projector whiteboard [30]",
+      "answer": "photocopy",
+      "why": "Giải thích Report photocopy"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS for each answer. HEALTH ON THE NIGHT SHIFT Background: [31] in number of night workers because of 24-hour shopping/services Need to examine effects of changing work and sleep habits US and British research found these lead to health problems Main Causes: A) [32] regulates daily life connected to behavioural pattems and cycles of [33] programmes us to be awake and asleep at certain times B) Sleep Debt impossible to get enough sleep during daytir C) [34] different working/ sleeping times, 'dislocation' Effects: A) Physical higher incidence of [35] problems more minor illnesses, suggesting that immunity of shift workers is affected B) Psychological most common: [36] [37] affected, e.g. decision-making, planning, which regulate our [38] C) Social Night shift work can lead to: destruction of [39] and other relationships, e.g. [40] eventually, for individuals: social isolation",
+      "answer": "a huge increase",
+      "why": "Giải thích Report a huge increase"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "gap_fill",
+      "prompt": "A) [32]",
+      "answer": "internal clock",
+      "why": "Giải thích Report internal clock"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS for each answer. HEALTH ON THE NIGHT SHIFT Background: [31] in number of night workers because of 24-hour shopping/services Need to examine effects of changing work and sleep habits US and British research found these lead to health problems Main Causes: A) [32] regulates daily life connected to behavioural pattems and cycles of [33] programmes us to be awake and asleep at certain times B) Sleep Debt impossible to get enough sleep during daytir C) [34] different working/ sleeping times, 'dislocation' Effects: A) Physical higher incidence of [35] problems more minor illnesses, suggesting that immunity of shift workers is affected B) Psychological most common: [36] [37] affected, e.g. decision-making, planning, which regulate our [38] C) Social Night shift work can lead to: destruction of [39] and other relationships, e.g. [40] eventually, for individuals: social isolation",
+      "answer": "light dark",
+      "why": "Giải thích Report light dark"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "C) [34]",
+      "answer": "unsocial hours",
+      "why": "Giải thích Report unsocial hours"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS for each answer. HEALTH ON THE NIGHT SHIFT Background: [31] in number of night workers because of 24-hour shopping/services Need to examine effects of changing work and sleep habits US and British research found these lead to health problems Main Causes: A) [32] regulates daily life connected to behavioural pattems and cycles of [33] programmes us to be awake and asleep at certain times B) Sleep Debt impossible to get enough sleep during daytir C) [34] different working/ sleeping times, 'dislocation' Effects: A) Physical higher incidence of [35] problems more minor illnesses, suggesting that immunity of shift workers is affected B) Psychological most common: [36] [37] affected, e.g. decision-making, planning, which regulate our [38] C) Social Night shift work can lead to: destruction of [39] and other relationships, e.g. [40] eventually, for individuals: social isolation",
+      "answer": "stomach",
+      "why": "Giải thích Report stomach"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS for each answer. HEALTH ON THE NIGHT SHIFT Background: [31] in number of night workers because of 24-hour shopping/services Need to examine effects of changing work and sleep habits US and British research found these lead to health problems Main Causes: A) [32] regulates daily life connected to behavioural pattems and cycles of [33] programmes us to be awake and asleep at certain times B) Sleep Debt impossible to get enough sleep during daytir C) [34] different working/ sleeping times, 'dislocation' Effects: A) Physical higher incidence of [35] problems more minor illnesses, suggesting that immunity of shift workers is affected B) Psychological most common: [36] [37] affected, e.g. decision-making, planning, which regulate our [38] C) Social Night shift work can lead to: destruction of [39] and other relationships, e.g. [40] eventually, for individuals: social isolation",
+      "answer": "depression",
+      "why": "Giải thích Report depression"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS for each answer. HEALTH ON THE NIGHT SHIFT Background: [31] in number of night workers because of 24-hour shopping/services Need to examine effects of changing work and sleep habits US and British research found these lead to health problems Main Causes: A) [32] regulates daily life connected to behavioural pattems and cycles of [33] programmes us to be awake and asleep at certain times B) Sleep Debt impossible to get enough sleep during daytir C) [34] different working/ sleeping times, 'dislocation' Effects: A) Physical higher incidence of [35] problems more minor illnesses, suggesting that immunity of shift workers is affected B) Psychological most common: [36] [37] affected, e.g. decision-making, planning, which regulate our [38] C) Social Night shift work can lead to: destruction of [39] and other relationships, e.g. [40] eventually, for individuals: social isolation",
+      "answer": "mental ability",
+      "why": "Giải thích Report mental ability"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS for each answer. HEALTH ON THE NIGHT SHIFT Background: [31] in number of night workers because of 24-hour shopping/services Need to examine effects of changing work and sleep habits US and British research found these lead to health problems Main Causes: A) [32] regulates daily life connected to behavioural pattems and cycles of [33] programmes us to be awake and asleep at certain times B) Sleep Debt impossible to get enough sleep during daytir C) [34] different working/ sleeping times, 'dislocation' Effects: A) Physical higher incidence of [35] problems more minor illnesses, suggesting that immunity of shift workers is affected B) Psychological most common: [36] [37] affected, e.g. decision-making, planning, which regulate our [38] C) Social Night shift work can lead to: destruction of [39] and other relationships, e.g. [40] eventually, for individuals: social isolation",
+      "answer": "performance",
+      "why": "Giải thích Report performance"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS for each answer. HEALTH ON THE NIGHT SHIFT Background: [31] in number of night workers because of 24-hour shopping/services Need to examine effects of changing work and sleep habits US and British research found these lead to health problems Main Causes: A) [32] regulates daily life connected to behavioural pattems and cycles of [33] programmes us to be awake and asleep at certain times B) Sleep Debt impossible to get enough sleep during daytir C) [34] different working/ sleeping times, 'dislocation' Effects: A) Physical higher incidence of [35] problems more minor illnesses, suggesting that immunity of shift workers is affected B) Psychological most common: [36] [37] affected, e.g. decision-making, planning, which regulate our [38] C) Social Night shift work can lead to: destruction of [39] and other relationships, e.g. [40] eventually, for individuals: social isolation",
+      "answer": "family life",
+      "why": "Giải thích Report family life"
+    },
+    {
+      "id": "ielts-mock-test-2026-january-t1-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS for each answer. HEALTH ON THE NIGHT SHIFT Background: [31] in number of night workers because of 24-hour shopping/services Need to examine effects of changing work and sleep habits US and British research found these lead to health problems Main Causes: A) [32] regulates daily life connected to behavioural pattems and cycles of [33] programmes us to be awake and asleep at certain times B) Sleep Debt impossible to get enough sleep during daytir C) [34] different working/ sleeping times, 'dislocation' Effects: A) Physical higher incidence of [35] problems more minor illnesses, suggesting that immunity of shift workers is affected B) Psychological most common: [36] [37] affected, e.g. decision-making, planning, which regulate our [38] C) Social Night shift work can lead to: destruction of [39] and other relationships, e.g. [40] eventually, for individuals: social isolation",
+      "answer": "peer group/friends",
+      "why": "Giải thích Report peer group/friends"
+    }
+  ]
+}

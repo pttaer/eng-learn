@@ -46,17 +46,17 @@ const DEFAULT_STATE: GuideState = {
 
 const FEATURE_MIN_TIER: Record<GuideFeatureId, 1 | 2 | 3> = {
   read: 1,
-  write: 1,
   listen: 1,
-  speak: 1,
   vocab: 1,
-  colloc: 1,
   'srs-flip': 1,
+  write: 2,
+  speak: 2,
+  colloc: 2,
   grammar: 2,
-  tenses: 2,
-  blitz: 2,
-  mediate: 2,
-  drills: 2,
+  tenses: 3,
+  blitz: 3,
+  mediate: 3,
+  drills: 3,
   escape: 3,
   sounds: 3,
   email: 3,
@@ -93,27 +93,26 @@ function saveGuideState(state: GuideState): void {
 }
 
 /**
- * Derive current discovery tier (1 = First Session, 2 = Active Learner, 3 = Full Arsenal).
- * ponytail: Simple 3/10 review-count heuristic derived from StorageManager; upgradeable without schema migration.
+ * Derive current discovery tier:
+ * - Tier 1 (First Session, <12 reviews): 2 tabs (Today, Me)
+ * - Tier 2 (Building Habit, >=12 reviews): 3 tabs (+ Words)
+ * - Tier 3 (Full Arsenal, >=30 reviews or >=2-day streak): 4 tabs (+ Skills & Labs)
  */
 export function getDiscoveryTier(): 1 | 2 | 3 {
   const guide = loadGuideState();
   if (guide.unlockAll) return 3;
-  try {
-    if (typeof localStorage !== 'undefined' && localStorage.getItem('eng_onboarding_completed') === 'true') {
-      return 3;
-    }
-  } catch {
-    // Ignore storage restriction
-  }
   if (CognitiveScaffoldingEngine.isCockpit()) return 3;
 
   const appState = StorageManager.loadState();
   const reviews = appState.totalCardsReviewed || 0;
   const streak = appState.streak?.currentStreak || 0;
-  if (reviews >= 10 || streak >= 2) return 3;
-  if (reviews >= 3) return 2;
+  if (reviews >= 30 || streak >= 2) return 3;
+  if (reviews >= 12) return 2;
   return 1;
+}
+
+export function isUnlockAllToolsEnabled(): boolean {
+  return loadGuideState().unlockAll;
 }
 
 export function isFeatureHighlighted(id: GuideFeatureId): boolean {
@@ -128,13 +127,6 @@ export function isNewlyUnlocked(id: GuideFeatureId): boolean {
   if (tier < minTier) return false;
   const guide = loadGuideState();
   if (guide.unlockAll) return false;
-  try {
-    if (typeof localStorage !== 'undefined' && localStorage.getItem('eng_onboarding_completed') === 'true') {
-      return false;
-    }
-  } catch {
-    // Ignore
-  }
   return !guide.acknowledgedUnlocks.includes(id);
 }
 
@@ -174,25 +166,46 @@ export function dismissWelcomeStarter(): void {
   saveGuideState(guide);
 }
 
-export function checkAndFormatTierUnlock(): { newTier: 2 | 3; label: string; route: RouteId } | null {
+export function checkAndFormatTierUnlock(): {
+  newTier: 2 | 3;
+  title: string;
+  label: string;
+  ctaLabel: string;
+  route: RouteId;
+} | null {
   const tier = getDiscoveryTier();
   const guide = loadGuideState();
   if (tier <= guide.celebratedTier || guide.unlockAll) return null;
 
   guide.celebratedTier = tier;
   saveGuideState(guide);
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('eng:guide-changed'));
+  }
 
   if (tier === 2) {
     return {
       newTier: 2,
-      label: t('guide.unlock_tier2', undefined, 'Grammar & 60s Blitz are now highlighted in Words'),
+      title: t('guide.unlock_tier2_title', undefined, 'Words Tab Unlocked'),
+      label: t(
+        'guide.unlock_tier2',
+        undefined,
+        'Words you practice are saved in the new Words tab for quick review & collocations.'
+      ),
+      ctaLabel: t('guide.explore_now', undefined, 'Explore now'),
       route: 'words',
     };
   }
   if (tier === 3) {
     return {
       newTier: 3,
-      label: t('guide.unlock_tier3', undefined, 'All Practice Labs & Progress tools are now open'),
+      title: t('guide.unlock_tier3_title', undefined, 'Skills Tab Unlocked'),
+      label: t(
+        'guide.unlock_tier3',
+        undefined,
+        'You are in the rhythm! The Skills tab is now open for Reading, Writing, Listening, Speaking & Labs.'
+      ),
+      ctaLabel: t('guide.explore_now', undefined, 'Explore now'),
       route: 'skills',
     };
   }
@@ -390,13 +403,6 @@ export function renderWelcomeStarterBanner(
   onLaunchQuiz: () => void,
   onStartFirst: () => void
 ): HTMLElement | null {
-  try {
-    if (typeof localStorage !== 'undefined' && localStorage.getItem('eng_onboarding_completed') === 'true') {
-      return null;
-    }
-  } catch {
-    // Ignore
-  }
   const guide = loadGuideState();
   const state = StorageManager.loadState();
   if (guide.dismissedWelcome || StorageManager.isPlacementDone() || (state.totalCardsReviewed || 0) > 0) {

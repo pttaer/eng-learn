@@ -1,0 +1,367 @@
+{
+  "skill": "listening",
+  "test_id": "ielts-mock-test-2025-november-t2-listening",
+  "audio_url": "https://www.youtube.com/watch?v=9p2epVNG5lw",
+  "questions": [
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q01",
+      "section": 1,
+      "number": 1,
+      "type": "gap_fill",
+      "prompt": "[1]",
+      "answer": "95 Cross Street",
+      "why": "Giải thích Report 95 Cross Street"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q02",
+      "section": 1,
+      "number": 2,
+      "type": "gap_fill",
+      "prompt": "[2]",
+      "answer": "Walkley",
+      "why": "Giải thích Report Walkley"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q03",
+      "section": 1,
+      "number": 3,
+      "type": "gap_fill",
+      "prompt": "[3]",
+      "answer": "4689 5324",
+      "why": "Giải thích Report 4689 5324"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q04",
+      "section": 1,
+      "number": 4,
+      "type": "gap_fill",
+      "prompt": "Sprained [4]",
+      "answer": "knee",
+      "why": "Giải thích Report knee"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q05",
+      "section": 1,
+      "number": 5,
+      "type": "gap_fill",
+      "prompt": "[5]",
+      "answer": "18th June",
+      "why": "Giải thích Report 18th June"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q06",
+      "section": 1,
+      "number": 6,
+      "type": "gap_fill",
+      "prompt": "The patient's own doctor advised treatment with [6]",
+      "answer": "(an) ice pack",
+      "why": "Giải thích Report an ice pack| ice pack"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q07",
+      "section": 1,
+      "number": 7,
+      "type": "gap_fill",
+      "prompt": "The patient is unable to [7] and he is experiencing pain in his [8] at night, which is affecting his sleep.",
+      "answer": "go upstairs",
+      "why": "Giải thích Report go upstairs"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q08",
+      "section": 1,
+      "number": 8,
+      "type": "gap_fill",
+      "prompt": "The patient is unable to [7] and he is experiencing pain in his [8] at night, which is affecting his sleep.",
+      "answer": "back",
+      "why": "Giải thích Report back"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q09",
+      "section": 1,
+      "number": 9,
+      "type": "gap_fill",
+      "prompt": "Stop using the [9]",
+      "answer": "stick",
+      "why": "Giải thích Report stick"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q10",
+      "section": 1,
+      "number": 10,
+      "type": "gap_fill",
+      "prompt": "Do regular [10] at home",
+      "answer": "exercises",
+      "why": "Giải thích Report exercises"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q11",
+      "section": 2,
+      "number": 11,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C",
+      "answer": "C",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q12",
+      "section": 2,
+      "number": 12,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q13",
+      "section": 2,
+      "number": 13,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q14",
+      "section": 2,
+      "number": 14,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q15",
+      "section": 2,
+      "number": 15,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C",
+      "answer": "B",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q16",
+      "section": 2,
+      "number": 16,
+      "type": "multiple_choice",
+      "prompt": "Choose the correct letter, A, B or C",
+      "answer": "A",
+      "why": ""
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q17",
+      "section": 2,
+      "number": 17,
+      "type": "multiple_choice",
+      "prompt": "[17] Hot Springs Reserve",
+      "answer": "C",
+      "why": "Giải thích Report C"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q18",
+      "section": 2,
+      "number": 18,
+      "type": "multiple_choice",
+      "prompt": "[18] Mahia Peninsula",
+      "answer": "G",
+      "why": "Giải thích Report G"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q19",
+      "section": 2,
+      "number": 19,
+      "type": "multiple_choice",
+      "prompt": "[19] Motu River Rafting",
+      "answer": "F",
+      "why": "Giải thích Report F"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q20",
+      "section": 2,
+      "number": 20,
+      "type": "multiple_choice",
+      "prompt": "[20] Eden Woodlands Park",
+      "answer": "A",
+      "why": "Giải thích Report A"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q21",
+      "section": 3,
+      "number": 21,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS for each answer. SUVs (Sports Utility Vehicles) Originally made for off-road driving (e.g. in remote areas) Now widely used in [21] Advantages Useful for [22] purposes Larger [23] Capacity Suitable for towing large loads Why popular in a wider market? Because of their image Seen as [24] by mothers Larger seating capacity Drivers prefer the [25] Disadvantages SUVs can be [26] in urban centres because of their [27] Bodywork doesn't crumple in an accident Liable to [28] easily How to limit use of SUVs Limit use to those people who need them (e.g. [29] ) Raise cost of [30] paid by SUV drivers",
+      "answer": "cities",
+      "why": "Giải thích Report cities"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q22",
+      "section": 3,
+      "number": 22,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS for each answer. SUVs (Sports Utility Vehicles) Originally made for off-road driving (e.g. in remote areas) Now widely used in [21] Advantages Useful for [22] purposes Larger [23] Capacity Suitable for towing large loads Why popular in a wider market? Because of their image Seen as [24] by mothers Larger seating capacity Drivers prefer the [25] Disadvantages SUVs can be [26] in urban centres because of their [27] Bodywork doesn't crumple in an accident Liable to [28] easily How to limit use of SUVs Limit use to those people who need them (e.g. [29] ) Raise cost of [30] paid by SUV drivers",
+      "answer": "commercial",
+      "why": "Giải thích Report commercial"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q23",
+      "section": 3,
+      "number": 23,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS for each answer. SUVs (Sports Utility Vehicles) Originally made for off-road driving (e.g. in remote areas) Now widely used in [21] Advantages Useful for [22] purposes Larger [23] Capacity Suitable for towing large loads Why popular in a wider market? Because of their image Seen as [24] by mothers Larger seating capacity Drivers prefer the [25] Disadvantages SUVs can be [26] in urban centres because of their [27] Bodywork doesn't crumple in an accident Liable to [28] easily How to limit use of SUVs Limit use to those people who need them (e.g. [29] ) Raise cost of [30] paid by SUV drivers",
+      "answer": "engine",
+      "why": "Giải thích Report engine"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q24",
+      "section": 3,
+      "number": 24,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS for each answer. SUVs (Sports Utility Vehicles) Originally made for off-road driving (e.g. in remote areas) Now widely used in [21] Advantages Useful for [22] purposes Larger [23] Capacity Suitable for towing large loads Why popular in a wider market? Because of their image Seen as [24] by mothers Larger seating capacity Drivers prefer the [25] Disadvantages SUVs can be [26] in urban centres because of their [27] Bodywork doesn't crumple in an accident Liable to [28] easily How to limit use of SUVs Limit use to those people who need them (e.g. [29] ) Raise cost of [30] paid by SUV drivers",
+      "answer": "safe",
+      "why": "Giải thích Report safe"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q25",
+      "section": 3,
+      "number": 25,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS for each answer. SUVs (Sports Utility Vehicles) Originally made for off-road driving (e.g. in remote areas) Now widely used in [21] Advantages Useful for [22] purposes Larger [23] Capacity Suitable for towing large loads Why popular in a wider market? Because of their image Seen as [24] by mothers Larger seating capacity Drivers prefer the [25] Disadvantages SUVs can be [26] in urban centres because of their [27] Bodywork doesn't crumple in an accident Liable to [28] easily How to limit use of SUVs Limit use to those people who need them (e.g. [29] ) Raise cost of [30] paid by SUV drivers",
+      "answer": "higher seats",
+      "why": "Giải thích Report higher seats"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q26",
+      "section": 3,
+      "number": 26,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS for each answer. SUVs (Sports Utility Vehicles) Originally made for off-road driving (e.g. in remote areas) Now widely used in [21] Advantages Useful for [22] purposes Larger [23] Capacity Suitable for towing large loads Why popular in a wider market? Because of their image Seen as [24] by mothers Larger seating capacity Drivers prefer the [25] Disadvantages SUVs can be [26] in urban centres because of their [27] Bodywork doesn't crumple in an accident Liable to [28] easily How to limit use of SUVs Limit use to those people who need them (e.g. [29] ) Raise cost of [30] paid by SUV drivers",
+      "answer": "harmful",
+      "why": "Giải thích Report harmful"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q27",
+      "section": 3,
+      "number": 27,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS for each answer. SUVs (Sports Utility Vehicles) Originally made for off-road driving (e.g. in remote areas) Now widely used in [21] Advantages Useful for [22] purposes Larger [23] Capacity Suitable for towing large loads Why popular in a wider market? Because of their image Seen as [24] by mothers Larger seating capacity Drivers prefer the [25] Disadvantages SUVs can be [26] in urban centres because of their [27] Bodywork doesn't crumple in an accident Liable to [28] easily How to limit use of SUVs Limit use to those people who need them (e.g. [29] ) Raise cost of [30] paid by SUV drivers",
+      "answer": "weight",
+      "why": "Giải thích Report weight"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q28",
+      "section": 3,
+      "number": 28,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS for each answer. SUVs (Sports Utility Vehicles) Originally made for off-road driving (e.g. in remote areas) Now widely used in [21] Advantages Useful for [22] purposes Larger [23] Capacity Suitable for towing large loads Why popular in a wider market? Because of their image Seen as [24] by mothers Larger seating capacity Drivers prefer the [25] Disadvantages SUVs can be [26] in urban centres because of their [27] Bodywork doesn't crumple in an accident Liable to [28] easily How to limit use of SUVs Limit use to those people who need them (e.g. [29] ) Raise cost of [30] paid by SUV drivers",
+      "answer": "roll over",
+      "why": "Giải thích Report roll over"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q29",
+      "section": 3,
+      "number": 29,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS for each answer. SUVs (Sports Utility Vehicles) Originally made for off-road driving (e.g. in remote areas) Now widely used in [21] Advantages Useful for [22] purposes Larger [23] Capacity Suitable for towing large loads Why popular in a wider market? Because of their image Seen as [24] by mothers Larger seating capacity Drivers prefer the [25] Disadvantages SUVs can be [26] in urban centres because of their [27] Bodywork doesn't crumple in an accident Liable to [28] easily How to limit use of SUVs Limit use to those people who need them (e.g. [29] ) Raise cost of [30] paid by SUV drivers",
+      "answer": "farmers",
+      "why": "Giải thích Report farmers"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q30",
+      "section": 3,
+      "number": 30,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN THREE WORDS for each answer. SUVs (Sports Utility Vehicles) Originally made for off-road driving (e.g. in remote areas) Now widely used in [21] Advantages Useful for [22] purposes Larger [23] Capacity Suitable for towing large loads Why popular in a wider market? Because of their image Seen as [24] by mothers Larger seating capacity Drivers prefer the [25] Disadvantages SUVs can be [26] in urban centres because of their [27] Bodywork doesn't crumple in an accident Liable to [28] easily How to limit use of SUVs Limit use to those people who need them (e.g. [29] ) Raise cost of [30] paid by SUV drivers",
+      "answer": "insurance",
+      "why": "Giải thích Report insurance"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q31",
+      "section": 4,
+      "number": 31,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN TWO WORDS for each answer. The Influence of Children on Adult Diet Background Obesity - mainly caused by bad eating habits and lack of exercise National survey conclusions: food consumption rose between 1971 and 2000 Americans in general eat above the recommended amounts the age group that eat most fat is [31] Family members living together show [32] levels of fat in their diet Aims of present study: to show whether children affect adult diet Methods & procedures Who? Adults aged 17-65 with children under 17 Other variables: age, education, race, [33] and whether born overseas [34] held at Mobile Examination Centres Results Adults living with children are more likely to: eat more fat eat convenience food [35] Reasons Parents have little [36] Children's preference for certain foods Inconvenience of making separate meals Limitations of study The study did not consider the effects of: the [37] of children in each family the [38] between the adults and children Influence may decrease with [39] Conclusions and recommendations More research needed into above areas Research needed into how our [40] affect our diet",
+      "answer": "teenagers",
+      "why": "Giải thích Report teenagers"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q32",
+      "section": 4,
+      "number": 32,
+      "type": "gap_fill",
+      "prompt": "Family members living together show [32] levels of fat in their diet",
+      "answer": "similar",
+      "why": "Giải thích Report similar"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q33",
+      "section": 4,
+      "number": 33,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN TWO WORDS for each answer. The Influence of Children on Adult Diet Background Obesity - mainly caused by bad eating habits and lack of exercise National survey conclusions: food consumption rose between 1971 and 2000 Americans in general eat above the recommended amounts the age group that eat most fat is [31] Family members living together show [32] levels of fat in their diet Aims of present study: to show whether children affect adult diet Methods & procedures Who? Adults aged 17-65 with children under 17 Other variables: age, education, race, [33] and whether born overseas [34] held at Mobile Examination Centres Results Adults living with children are more likely to: eat more fat eat convenience food [35] Reasons Parents have little [36] Children's preference for certain foods Inconvenience of making separate meals Limitations of study The study did not consider the effects of: the [37] of children in each family the [38] between the adults and children Influence may decrease with [39] Conclusions and recommendations More research needed into above areas Research needed into how our [40] affect our diet",
+      "answer": "income",
+      "why": "Giải thích Report income"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q34",
+      "section": 4,
+      "number": 34,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN TWO WORDS for each answer. The Influence of Children on Adult Diet Background Obesity - mainly caused by bad eating habits and lack of exercise National survey conclusions: food consumption rose between 1971 and 2000 Americans in general eat above the recommended amounts the age group that eat most fat is [31] Family members living together show [32] levels of fat in their diet Aims of present study: to show whether children affect adult diet Methods & procedures Who? Adults aged 17-65 with children under 17 Other variables: age, education, race, [33] and whether born overseas [34] held at Mobile Examination Centres Results Adults living with children are more likely to: eat more fat eat convenience food [35] Reasons Parents have little [36] Children's preference for certain foods Inconvenience of making separate meals Limitations of study The study did not consider the effects of: the [37] of children in each family the [38] between the adults and children Influence may decrease with [39] Conclusions and recommendations More research needed into above areas Research needed into how our [40] affect our diet",
+      "answer": "surveys",
+      "why": "Giải thích Report surveys"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q35",
+      "section": 4,
+      "number": 35,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN TWO WORDS for each answer. The Influence of Children on Adult Diet Background Obesity - mainly caused by bad eating habits and lack of exercise National survey conclusions: food consumption rose between 1971 and 2000 Americans in general eat above the recommended amounts the age group that eat most fat is [31] Family members living together show [32] levels of fat in their diet Aims of present study: to show whether children affect adult diet Methods & procedures Who? Adults aged 17-65 with children under 17 Other variables: age, education, race, [33] and whether born overseas [34] held at Mobile Examination Centres Results Adults living with children are more likely to: eat more fat eat convenience food [35] Reasons Parents have little [36] Children's preference for certain foods Inconvenience of making separate meals Limitations of study The study did not consider the effects of: the [37] of children in each family the [38] between the adults and children Influence may decrease with [39] Conclusions and recommendations More research needed into above areas Research needed into how our [40] affect our diet",
+      "answer": "drink milk",
+      "why": "Giải thích Report drink milk"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q36",
+      "section": 4,
+      "number": 36,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN TWO WORDS for each answer. The Influence of Children on Adult Diet Background Obesity - mainly caused by bad eating habits and lack of exercise National survey conclusions: food consumption rose between 1971 and 2000 Americans in general eat above the recommended amounts the age group that eat most fat is [31] Family members living together show [32] levels of fat in their diet Aims of present study: to show whether children affect adult diet Methods & procedures Who? Adults aged 17-65 with children under 17 Other variables: age, education, race, [33] and whether born overseas [34] held at Mobile Examination Centres Results Adults living with children are more likely to: eat more fat eat convenience food [35] Reasons Parents have little [36] Children's preference for certain foods Inconvenience of making separate meals Limitations of study The study did not consider the effects of: the [37] of children in each family the [38] between the adults and children Influence may decrease with [39] Conclusions and recommendations More research needed into above areas Research needed into how our [40] affect our diet",
+      "answer": "time",
+      "why": "Giải thích Report time"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q37",
+      "section": 4,
+      "number": 37,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN TWO WORDS for each answer. The Influence of Children on Adult Diet Background Obesity - mainly caused by bad eating habits and lack of exercise National survey conclusions: food consumption rose between 1971 and 2000 Americans in general eat above the recommended amounts the age group that eat most fat is [31] Family members living together show [32] levels of fat in their diet Aims of present study: to show whether children affect adult diet Methods & procedures Who? Adults aged 17-65 with children under 17 Other variables: age, education, race, [33] and whether born overseas [34] held at Mobile Examination Centres Results Adults living with children are more likely to: eat more fat eat convenience food [35] Reasons Parents have little [36] Children's preference for certain foods Inconvenience of making separate meals Limitations of study The study did not consider the effects of: the [37] of children in each family the [38] between the adults and children Influence may decrease with [39] Conclusions and recommendations More research needed into above areas Research needed into how our [40] affect our diet",
+      "answer": "number",
+      "why": "Giải thích Report number"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q38",
+      "section": 4,
+      "number": 38,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN TWO WORDS for each answer. The Influence of Children on Adult Diet Background Obesity - mainly caused by bad eating habits and lack of exercise National survey conclusions: food consumption rose between 1971 and 2000 Americans in general eat above the recommended amounts the age group that eat most fat is [31] Family members living together show [32] levels of fat in their diet Aims of present study: to show whether children affect adult diet Methods & procedures Who? Adults aged 17-65 with children under 17 Other variables: age, education, race, [33] and whether born overseas [34] held at Mobile Examination Centres Results Adults living with children are more likely to: eat more fat eat convenience food [35] Reasons Parents have little [36] Children's preference for certain foods Inconvenience of making separate meals Limitations of study The study did not consider the effects of: the [37] of children in each family the [38] between the adults and children Influence may decrease with [39] Conclusions and recommendations More research needed into above areas Research needed into how our [40] affect our diet",
+      "answer": "relationship",
+      "why": "Giải thích Report relationship"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q39",
+      "section": 4,
+      "number": 39,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN TWO WORDS for each answer. The Influence of Children on Adult Diet Background Obesity - mainly caused by bad eating habits and lack of exercise National survey conclusions: food consumption rose between 1971 and 2000 Americans in general eat above the recommended amounts the age group that eat most fat is [31] Family members living together show [32] levels of fat in their diet Aims of present study: to show whether children affect adult diet Methods & procedures Who? Adults aged 17-65 with children under 17 Other variables: age, education, race, [33] and whether born overseas [34] held at Mobile Examination Centres Results Adults living with children are more likely to: eat more fat eat convenience food [35] Reasons Parents have little [36] Children's preference for certain foods Inconvenience of making separate meals Limitations of study The study did not consider the effects of: the [37] of children in each family the [38] between the adults and children Influence may decrease with [39] Conclusions and recommendations More research needed into above areas Research needed into how our [40] affect our diet",
+      "answer": "age",
+      "why": "Giải thích Report age"
+    },
+    {
+      "id": "ielts-mock-test-2025-november-t2-listening-q40",
+      "section": 4,
+      "number": 40,
+      "type": "gap_fill",
+      "prompt": "Complete the notes below. Write NO MORE THAN TWO WORDS for each answer. The Influence of Children on Adult Diet Background Obesity - mainly caused by bad eating habits and lack of exercise National survey conclusions: food consumption rose between 1971 and 2000 Americans in general eat above the recommended amounts the age group that eat most fat is [31] Family members living together show [32] levels of fat in their diet Aims of present study: to show whether children affect adult diet Methods & procedures Who? Adults aged 17-65 with children under 17 Other variables: age, education, race, [33] and whether born overseas [34] held at Mobile Examination Centres Results Adults living with children are more likely to: eat more fat eat convenience food [35] Reasons Parents have little [36] Children's preference for certain foods Inconvenience of making separate meals Limitations of study The study did not consider the effects of: the [37] of children in each family the [38] between the adults and children Influence may decrease with [39] Conclusions and recommendations More research needed into above areas Research needed into how our [40] affect our diet",
+      "answer": "friends",
+      "why": "Giải thích Report friends"
+    }
+  ]
+}
