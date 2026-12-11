@@ -901,10 +901,10 @@
   /* Star Map / Skill Deck switch spans the card width with clean 12px rhythm without double margin */
   .constellation-view-switcher {
     display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important;
+    grid-template-columns: repeat(3, 1fr) !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 8px !important;
+    gap: 6px !important;
     margin: 0 0 12px 0 !important;
     width: 100% !important;
     padding: 0 !important;
@@ -914,9 +914,11 @@
     width: 100% !important;
     min-width: 0 !important;
     min-height: var(--touch-target-min, 44px) !important;
-    padding: 10px 12px !important;
+    padding: 8px 6px !important;
+    font-size: 12px !important;
     border-radius: var(--radius-btn, 10px) !important;
-    gap: 8px !important;
+    gap: 5px !important;
+    white-space: nowrap !important;
   }
 
   /* 13. Mobile Skill Deck: Elegant Viewport-Filling 2-Column Grid (Flexible, iPhone 6+ Ready) */
@@ -1216,10 +1218,10 @@
 
   .constellation-view-switcher {
     display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important;
+    grid-template-columns: repeat(3, 1fr) !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 8px !important;
+    gap: 6px !important;
     margin: 0 !important;
     width: 100% !important;
     padding: 0 !important;
@@ -1230,9 +1232,11 @@
     width: 100% !important;
     min-width: 0 !important;
     min-height: var(--touch-target-min, 44px) !important;
-    padding: 8px 12px !important;
+    padding: 8px 6px !important;
     font-size: 12px !important;
     border-radius: var(--radius-btn, 10px) !important;
+    gap: 5px !important;
+    white-space: nowrap !important;
   }
 
   .mobile-skill-deck {

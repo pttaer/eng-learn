@@ -26,6 +26,7 @@
     "test:boundaries": "node scripts/verify-decoupling-integrity.cjs",
     "test:workout": "node scripts/verify-daily-workout.cjs",
     "test:mobile": "node scripts/verify-mobile-touch-qa.cjs",
+    "test:views": "node scripts/verify-all-views-device.cjs",
     "undraw": "node C:/Users/thanh/.gemini/config/skills/undraw/scripts/undraw.cjs"
   },
   "dependencies": {

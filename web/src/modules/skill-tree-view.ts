@@ -23,126 +23,12 @@ import { t } from '../core/i18n';
 import { getDiscoveryTier, renderWelcomeStarterBanner } from '../core/progressive-guide';
 import { PlacementQuiz } from './placement-quiz';
 
-/** Hides a node label when it would overlap a label or node circle already kept (by level priority). */
-function hideCollidingLabels(svg: SVGElement): void {
-  // Collect all nodes with their positions and label elements
-  const nodes: Array<{
-    nodeEl: SVGGElement;
-    labelEl: SVGTextElement;
-    cx: number;
-    cy: number;
-    level: number;
-    box: DOMRect | null;
-  }> = [];
-
-  svg.querySelectorAll<SVGGElement>('g.constellation-node').forEach(nodeEl => {
-    const labelEl = nodeEl.querySelector<SVGTextElement>('text.node-title-label');
-    if (!labelEl) return;
-
-    // Get cx, cy from the node's parent g transform="translate(cx, cy)"
-    const parentG = nodeEl.parentElement as SVGGElement | HTMLElement | null;
-    const transform = parentG?.getAttribute('transform');
-    const match = transform?.match(/translate\(([\d.]+),\s*([\d.]+)\)/);
-    if (!match) return;
-
-    const cx = parseFloat(match[1]);
-    const cy = parseFloat(match[2]);
-    const level = parseInt((nodeEl.getAttribute('data-level') || '0'), 10);
-
-    nodes.push({
-      nodeEl,
-      labelEl,
-      cx,
-      cy,
-      level,
-      box: null
-    });
-  });
-
-  // Process by level descending (summit/higher levels first), then by DOM order
-  const sortedNodes = nodes.sort((a, b) => {
-    if (b.level !== a.level) return b.level - a.level;
-    return Array.from(svg.querySelectorAll('g.constellation-node')).indexOf(a.nodeEl) -
-      Array.from(svg.querySelectorAll('g.constellation-node')).indexOf(b.nodeEl);
-  });
-
-  const keptRects: Array<{ x1: number; x2: number; y1: number; y2: number; cx: number; cy: number; radius: number }> = [];
-
-  // Add summit circle as obstacle (28px diameter at 500, 35)
-  keptRects.push({ x1: 486, x2: 514, y1: 21, y2: 49, cx: 500, cy: 35, radius: 14 });
-
-  for (const node of sortedNodes) {
-    node.labelEl.style.display = '';
-
-    // Get label bounding box in viewport coords
-    const labelBox = node.labelEl.getBoundingClientRect();
-    if (labelBox.width === 0 || labelBox.height === 0) continue;
-
-    // Convert to viewBox coords (approximation): divide by viewport scale
-    const svgRect = svg.getBoundingClientRect();
-    const vbWidth = 1000;
-    const vbHeight = 620;
-    const scale = Math.min(svgRect.width / vbWidth, svgRect.height / vbHeight);
-
-    const labelVbX1 = (labelBox.left - svgRect.left) / scale;
-    const labelVbX2 = labelVbX1 + (labelBox.width / scale);
-    const labelVbY1 = (labelBox.top - svgRect.top) / scale;
-    const labelVbY2 = labelVbY1 + (labelBox.height / scale);
-
-    // Check collision with kept obstacles (circles and labels)
-    const collides = keptRects.some(rect => {
-      // Circle collision: check if label overlaps with node circle (radius + margin)
-      const circleMargin = 8;
-      const circleRadius = rect.radius + circleMargin;
-      if (node.cx === rect.cx && node.cy === rect.cy) return false; // Don't collide with own node
-
-      const dx = node.cx - rect.cx;
-      const dy = node.cy - rect.cy;
-      const distSq = dx * dx + dy * dy;
-      const minDistSq = (circleRadius + labelVbX2 - labelVbX1) * (circleRadius + labelVbX2 - labelVbX1);
-
-      if (distSq < minDistSq) return true;
-
-      // Rect-rect collision with label
-      return labelVbX1 < rect.x2 && labelVbX2 > rect.x1 && labelVbY1 < rect.y2 && labelVbY2 > rect.y1;
-    });
-
-    if (collides) {
-      node.labelEl.style.display = 'none';
-    } else {
-      // Add to kept obstacles
-      keptRects.push({
-        x1: labelVbX1,
-        x2: labelVbX2,
-        y1: labelVbY1,
-        y2: labelVbY2,
-        cx: node.cx,
-        cy: node.cy,
-        radius: 14
-      });
-    }
-  }
-
-  // Exact screen-space pass: a visible label may not touch any other node's circle
-  const circles = Array.from(svg.querySelectorAll<SVGGElement>('g.constellation-node')).map(g => ({
-    g,
-    rect: g.querySelector('.node-circle')?.getBoundingClientRect() ?? null,
-  }));
-  for (const node of sortedNodes) {
-    if (node.labelEl.style.display === 'none') continue;
-    const lr = node.labelEl.getBoundingClientRect();
-    if (lr.width === 0 || lr.height === 0) continue;
-    const touches = circles.some(c => c.g !== node.nodeEl && c.rect !== null &&
-      lr.left < c.rect.right + 2 && lr.right > c.rect.left - 2 &&
-      lr.top < c.rect.bottom + 2 && lr.bottom > c.rect.top - 2);
-    if (touches) node.labelEl.style.display = 'none';
-  }
-}
 
 export class SkillTreeView {
   private container: HTMLElement;
   private nebulaCanvas: NebulaCanvas | null = null;
   private viewMode: 'map' | 'deck' | '3d' = 'map';
+  private activeBranchIdx: number = 0;
   private showAllStarterDeck: boolean = false;
   private panZoomTeardown: (() => void) | null = null;
   public onNavigate?: (route: RouteId) => void;
@@ -188,7 +74,8 @@ export class SkillTreeView {
       }
       this.container.innerHTML = `
         <div class="skill-tree-shell view-mode-3d" style="width: 100%; max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; pointer-events: none;">
-          <div style="pointer-events: auto;">${this.renderViewSwitcher()}</div>
+          <div style="pointer-events: auto; width: 100%;">${this.renderViewSwitcher()}</div>
+          <p class="mode-3d-caption" style="margin: 8px 16px 0; font-size: 12px; color: var(--ink-secondary); text-align: center;">${t('tree.mode_3d_hint', undefined, 'Interactive 3D skill core — drag to rotate or tap a node to practice')}</p>
         </div>
       `;
       const starterMount = this.container.querySelector('.starter-banner-mount');
@@ -216,19 +103,17 @@ export class SkillTreeView {
         <!-- 1. Unified Command Header & Today's Short Workout -->
         ${this.renderWorkoutBanner()}
 
-        <!-- View Switcher Toggle: [ 🌌 Star Map ] | [ 📱 Skill Deck ] -->
+        <!-- View Switcher Toggle: [ ðŸŒŒ Star Map ] | [ ðŸ“± Skill Deck ] -->
         ${this.renderViewSwitcher()}
 
         ${this.viewMode === 'deck' ? `
           <!-- Mobile Skill Deck Carousel / List -->
           ${this.renderMobileSkillDeck()}
         ` : `
-          <!-- 2. Constellation Visualizer Canvas/SVG with Starfield Nebula Backdrop -->
-          <div class="constellation-container" style="position: relative; width: 100%; flex: 1 1 auto; min-height: clamp(320px, 44vh, 440px); margin-top: 6px; margin-bottom: 12px; background: radial-gradient(circle at 50% 25%, color-mix(in srgb, var(--accent-gold) 6%, transparent), transparent 75%), var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-card);">
+          <!-- 2. Skyrim-Style Rotating Constellation Star Map -->
+          <div class="constellation-container skyrim-constellation-stage" style="position: relative; width: 100%; flex: 1 1 auto; min-height: 460px; margin-top: 6px; margin-bottom: 12px; background: radial-gradient(circle at 50% 25%, color-mix(in srgb, var(--accent-gold) 10%, transparent), transparent 72%), var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow-card);">
             <canvas class="constellation-nebula-canvas" id="constellation-nebula-canvas" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;"></canvas>
-            <div class="constellation-svg-wrapper" style="position: relative; width: 100%; height: 100%; z-index: 2; display: flex; align-items: center; justify-content: center;">
-              ${this.renderConstellationSVG()}
-            </div>
+            ${this.renderSkyrimConstellation()}
           </div>
 
           <!-- 3. 6 Branches Reference Grid -->
@@ -263,18 +148,11 @@ export class SkillTreeView {
         this.nebulaCanvas = new NebulaCanvas(nebulaEl);
       }
 
-      // Touch pan/zoom for mobile star map
-      const containerEl = this.container.querySelector('.constellation-container') as HTMLElement | null;
-      const svgEl = this.container.querySelector('.constellation-svg') as SVGElement | null;
-      if (containerEl && svgEl && ConstellationEngine.isMobileViewport()) {
-        if (this.panZoomTeardown) this.panZoomTeardown();
-        this.panZoomTeardown = ConstellationEngine.setupPanZoom(containerEl, svgEl);
+      // Skyrim Star Map uses horizontal swipe/ring rotation instead of cramped pan/zoom
+      if (this.panZoomTeardown) {
+        this.panZoomTeardown();
+        this.panZoomTeardown = null;
       }
-
-      // No overlapping node labels: the full name stays in each node's <title> tooltip
-      // Runs after the entrance animation settles, so label rects are at their final size
-      const labelSvg = this.container.querySelector('.constellation-svg-wrapper svg') as SVGElement | null;
-      if (labelSvg) setTimeout(() => hideCollidingLabels(labelSvg), 1600);
 
       // Procedural entrance animations via MotionEngine
       setTimeout(() => {
@@ -470,7 +348,7 @@ export class SkillTreeView {
           <div class="workout-panel-info">
             <div class="workout-panel-header">
               <span class="telemetry-label">${workout.personalized ? t('tree.workout_personalized', undefined, 'FOR YOU TODAY') : t('tree.workout', undefined, 'DAILY WORKOUT')} • ${workout.level}</span>
-              <span class="telemetry-label workout-remaining-label">${workout.left === 0 ? t('tree.all_done', undefined, 'ALL DONE ✓') : workout.left + ' ' + t('tree.left', undefined, 'LEFT')}</span>
+              <span class="telemetry-label workout-remaining-label">${workout.left === 0 ? t('tree.all_done', undefined, 'ALL DONE âœ“') : workout.left + ' ' + t('tree.left', undefined, 'LEFT')}</span>
             </div>
             <div class="workout-tasks">
               ${workout.tasks.map(tTask => `
@@ -500,140 +378,128 @@ export class SkillTreeView {
     return [words.slice(0, mid).join(' '), words.slice(mid).join(' ')];
   }
 
-  private renderConstellationSVG(): string {
-    const nodes = SkillTreeEngine.getAllNodes();
+
+  private renderSkyrimConstellation(): string {
+    const branches = Object.values(SKILL_BRANCHES);
+    const total = branches.length;
+    const idx = ((this.activeBranchIdx % total) + total) % total;
+    const branch = branches[idx];
+    const nodes = [...branch.nodes].sort((a, b) => a.level - b.level);
+    const masteredCount = nodes.filter(n => SkillTreeEngine.getNodeStatus(n.id) === 'mastered').length;
+    const bName = t(`branch.${branch.id}.name`, undefined, branch.name);
+    const bTagline = t(`branch.${branch.id}.tagline`, undefined, branch.tagline);
+
+    // Skyrim-style zigzag star positions (8 levels from bottom to top, centered in 380x420)
+    const starCoords: Array<[number, number, 'left' | 'right']> = [
+      [190, 386, 'right'],
+      [158, 336, 'left'],
+      [222, 286, 'right'],
+      [162, 236, 'left'],
+      [220, 186, 'right'],
+      [160, 136, 'left'],
+      [214, 88, 'right'],
+      [182, 42, 'right'],
+    ];
+
     let linesSvg = '';
-    let nodesSvg = '';
-
-    // Draw lines between parent prerequisites and child nodes
-    for (const node of nodes) {
-      const nodeStatus = SkillTreeEngine.getNodeStatus(node.id);
-      for (const prereqId of node.prerequisites) {
-        const prereq = nodes.find(n => n.id === prereqId);
-        if (prereq) {
-          const isMastered = nodeStatus === 'mastered' || SkillTreeEngine.getNodeStatus(prereq.id) === 'mastered';
-          const strokeColor = isMastered ? 'var(--accent-gold)' : 'var(--border-subtle)';
-          const strokeWidth = isMastered ? '2.5' : '1.2';
-          const strokeDash = isMastered ? 'none' : '3,3';
-
-          linesSvg += `
-            <line
-              x1="${prereq.x * 10}" y1="${prereq.y * 7}"
-              x2="${node.x * 10}" y2="${node.y * 7}"
-              stroke="${strokeColor}"
-              stroke-width="${strokeWidth}"
-              stroke-dasharray="${strokeDash}"
-              class="constellation-line"
-            />
-          `;
-        }
-      }
-    }
-
-    // Connect top Level 5 nodes of all branches to the C2 SUMMIT Apex (500, 35)
-    const summitPxX = 500;
-    const summitPxY = 35;
-    for (const node of nodes.filter(n => n.level === 8)) {
+    for (let i = 0; i < nodes.length - 1; i++) {
+      const [x1, y1] = starCoords[i];
+      const [x2, y2] = starCoords[i + 1];
+      const s1 = SkillTreeEngine.getNodeStatus(nodes[i].id);
+      const s2 = SkillTreeEngine.getNodeStatus(nodes[i + 1].id);
+      const activeLine = s1 === 'mastered' && s2 !== 'locked';
       linesSvg += `
         <line
-          x1="${node.x * 10}" y1="${node.y * 7}"
-          x2="${summitPxX}" y2="${summitPxY}"
-          stroke="var(--accent-gold)"
-          stroke-width="1.8"
-          stroke-dasharray="4,4"
-          opacity="0.55"
+          x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"
+          stroke="${activeLine ? 'var(--accent-gold)' : 'rgba(148, 163, 184, 0.35)'}"
+          stroke-width="${activeLine ? '2.5' : '1.6'}"
+          stroke-dasharray="${activeLine ? 'none' : '4,4'}"
           class="constellation-line"
         />
       `;
     }
 
-    // Apex Summit Star
-    const summitSvg = `
-      <g class="constellation-apex" style="cursor: pointer;" transform="translate(${summitPxX}, ${summitPxY})">
-        <circle cx="0" cy="0" r="22" fill="url(#summitGlow)" class="summit-halo" />
-        <circle cx="0" cy="0" r="14" fill="var(--bg-card)" stroke="var(--accent-gold)" stroke-width="2.5" />
-        <circle cx="0" cy="0" r="6" fill="var(--accent-gold)" />
-        <text x="0" y="24" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="var(--accent-gold)" class="node-title-label">☆ C2 SUMMIT ☆</text>
-      </g>
-    `;
-
-    // Labels of near neighbours in one row would collide: alternate them above/below the star.
-    const labelAbove = new Set<string>();
-    const placed: typeof nodes = [];
-    for (const n of [...nodes].sort((p, q) => p.y - q.y || p.x - q.x)) {
-      const clash = placed.some(o => Math.abs(o.y - n.y) * 7 < 26 && Math.abs(o.x - n.x) * 10 < 120 && !labelAbove.has(o.id));
-      if (clash) labelAbove.add(n.id);
-      placed.push(n);
-    }
-
-    // Render 25 Interactive Perk Stars with Full 2-Line Titles (Zero Truncation)
-    for (const node of nodes) {
+    let nodesSvg = '';
+    nodes.forEach((node, i) => {
+      const [cx, cy, labelSide] = starCoords[i] || [180, 386 - i * 48, 'right'];
       const status = SkillTreeEngine.getNodeStatus(node.id);
+      const isMastered = status === 'mastered';
+      const isUnlocked = status === 'unlocked';
+      const circleFill = isMastered ? 'var(--accent-gold)' : (isUnlocked ? 'var(--bg-card)' : 'var(--bg-surface-sunk)');
+      const circleStroke = isMastered ? 'var(--accent-star)' : (isUnlocked ? 'var(--accent-gold)' : 'rgba(148, 163, 184, 0.45)');
+      const textFill = isMastered ? 'var(--bg-canvas)' : (isUnlocked ? 'var(--accent-gold)' : 'var(--ink-muted)');
+      const symbol = isMastered ? 'â˜…' : (isUnlocked ? `${node.level}` : '');
+      const halo = isUnlocked || isMastered
+        ? `<circle cx="0" cy="0" r="22" fill="none" stroke="var(--accent-gold)" stroke-width="1.4" opacity="0.4" class="star-halo" />`
+        : '';
 
-      let circleFill = 'var(--bg-card)';
-      let circleStroke = 'var(--accent-gold)';
-      let strokeWidth = '2';
-      let symbol = `${node.level}`;
-      let cursorClass = 'node-unlocked';
-      let haloSvg = '';
-      let textFill = 'var(--accent-gold)';
-
-      if (status === 'mastered') {
-        circleFill = 'var(--accent-gold)';
-        circleStroke = 'var(--accent-star)';
-        strokeWidth = '2.5';
-        cursorClass = 'node-mastered';
-        symbol = '☆';
-        textFill = 'var(--bg-canvas)';
-        haloSvg = `<circle cx="0" cy="0" r="20" fill="none" stroke="var(--accent-gold)" stroke-width="1.5" opacity="0.45" class="star-halo" />`;
-      } else if (status === 'locked') {
-        circleFill = 'var(--bg-surface-sunk)';
-        circleStroke = 'var(--border-subtle)';
-        strokeWidth = '1.5';
-        cursorClass = 'node-locked';
-        symbol = '';
-        textFill = 'var(--ink-muted)';
-      }
-
-      const cx = node.x * 10;
-      const cy = node.y * 7;
+      const anchor = labelSide === 'right' ? 'start' : 'end';
+      const labelX = labelSide === 'right' ? 20 : -20;
       const [line1, line2] = this.formatNodeLabel(node.title);
 
       nodesSvg += `
-        <g transform="translate(${cx}, ${cy})"><g class="constellation-node ${cursorClass}" data-node-id="${node.id}" data-level="${node.level}" style="cursor: pointer;" tabindex="0" role="button" aria-label="${node.title} (${status})">
-          <title>${node.title} (Level ${node.level} - CEFR ${node.cefrLevel})</title>
-          <circle cx="0" cy="0" r="40" fill="transparent" class="node-hit-area" />
-          ${haloSvg}
-          <circle cx="0" cy="0" r="14" fill="${circleFill}" stroke="${circleStroke}" stroke-width="${strokeWidth}" class="node-circle" />
-          <text x="0" y="4" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="${textFill}">
-            ${symbol}
-          </text>
-          ${status === 'locked' ? `<g transform="translate(-6, -6)" style="color: var(--ink-muted)">${icon('lock', 12)}</g>` : ''}
-          <text x="0" y="${labelAbove.has(node.id) ? (line2 ? -30.5 : -20) : 25}" text-anchor="middle" font-family="var(--font-sans)" font-size="11" font-weight="600" fill="${status === 'locked' ? 'var(--ink-muted)' : 'var(--ink-secondary)'}" class="node-title-label">
-            <tspan x="0" dy="0">${line1}</tspan>
-            ${line2 ? `<tspan x="0" dy="10.5">${line2}</tspan>` : ''}
-          </text>
-        </g></g>
+        <g transform="translate(${cx}, ${cy})">
+          <g class="constellation-node ${isMastered ? 'node-mastered' : (isUnlocked ? 'node-unlocked' : 'node-locked')}" data-node-id="${node.id}" data-level="${node.level}" style="cursor: pointer;" tabindex="0" role="button" aria-label="${node.title} (${status})">
+            <title>${node.title} (${node.cefrLevel})</title>
+            <circle cx="0" cy="0" r="26" fill="transparent" class="node-hit-area" />
+            ${halo}
+            <circle cx="0" cy="0" r="14" fill="${circleFill}" stroke="${circleStroke}" stroke-width="${isUnlocked || isMastered ? '2.2' : '1.5'}" class="node-circle" />
+            <text x="0" y="4" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="700" fill="${textFill}">${symbol}</text>
+            ${status === 'locked' ? `<g transform="translate(-5.5, -5.5)" style="color: var(--ink-muted)">${icon('lock', 11)}</g>` : ''}
+            <text x="${labelX}" y="${line2 ? -4 : 4}" text-anchor="${anchor}" font-family="var(--font-sans)" font-size="10.5" font-weight="${isUnlocked || isMastered ? '700' : '500'}" fill="${isUnlocked || isMastered ? 'var(--ink-primary)' : 'var(--ink-secondary)'}" class="node-title-label">
+              <tspan x="${labelX}" dy="0">${line1}</tspan>
+              ${line2 ? `<tspan x="${labelX}" dy="13">${line2}</tspan>` : ''}
+            </text>
+          </g>
+        </g>
       `;
-    }
+    });
+
+    const dotsHtml = branches.map((b, i) => `
+      <button type="button" class="skyrim-ring-dot ${i === idx ? 'active' : ''}" data-branch-idx="${i}" aria-label="${b.name}" style="width: ${i === idx ? '18px' : '8px'}; height: 8px; border-radius: 999px; border: none; padding: 0; background: ${i === idx ? 'var(--accent-gold)' : 'rgba(148, 163, 184, 0.4)'}; transition: all 0.2s; cursor: pointer;"></button>
+    `).join('');
 
     return `
-      <svg viewBox="0 0 1000 620" style="width: 100%; height: 100%; display: block;" preserveAspectRatio="xMidYMid meet">
-        <defs>
-          <filter id="starGlow" x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="3" result="blur" />
-            <feComposite in="SourceGraphic" in2="blur" operator="over" />
-          </filter>
-          <radialGradient id="summitGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="var(--accent-gold)" stop-opacity="0.4" />
-            <stop offset="100%" stop-color="var(--accent-gold)" stop-opacity="0" />
-          </radialGradient>
-        </defs>
-        <circle cx="500" cy="35" r="140" fill="url(#summitGlow)" />
-        ${linesSvg}
-        ${summitSvg}
-        ${nodesSvg}
-      </svg>
+      <div class="skyrim-ring-header" style="position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 10px 10px 4px; gap: 8px;">
+        <button type="button" class="btn-skyrim-prev" aria-label="Previous constellation" style="min-width: 44px; min-height: 44px; border-radius: 10px; border: 1px solid var(--border-subtle); background: rgba(15, 23, 42, 0.65); color: var(--ink-primary); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;">
+          ${icon('chevronLeft', 18)}
+        </button>
+        <div style="text-align: center; min-width: 0; flex: 1;">
+          <div style="font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--accent-gold); letter-spacing: 0.08em;">
+            ${bName.toUpperCase()} · ${masteredCount}/${nodes.length}
+          </div>
+          <div style="font-size: 11px; color: var(--ink-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+            ${bTagline}
+          </div>
+        </div>
+        <button type="button" class="btn-skyrim-next" aria-label="Next constellation" style="min-width: 44px; min-height: 44px; border-radius: 10px; border: 1px solid var(--border-subtle); background: rgba(15, 23, 42, 0.65); color: var(--ink-primary); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;">
+          ${icon('chevronRight', 18)}
+        </button>
+      </div>
+
+      <div class="constellation-svg-wrapper skyrim-constellation-svg-wrap" style="position: relative; width: 100%; flex: 1 1 auto; z-index: 2; display: flex; align-items: center; justify-content: center; touch-action: pan-y;">
+        <svg viewBox="0 0 380 420" style="width: 100%; height: 100%; max-height: 420px; display: block;" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <radialGradient id="skyrimNodeGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="var(--accent-gold)" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="var(--accent-gold)" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <circle cx="190" cy="210" r="150" fill="url(#skyrimNodeGlow)" />
+          ${linesSvg}
+          ${nodesSvg}
+        </svg>
+      </div>
+
+      <div class="skyrim-ring-footer" style="position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 8px 12px 12px; gap: 10px;">
+        <div class="skyrim-ring-dots" style="display: flex; align-items: center; gap: 6px;">
+          ${dotsHtml}
+        </div>
+        <button type="button" class="btn-enter-constellation" data-route="${branch.routeTarget}" style="min-height: 40px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--accent-gold); background: rgba(250, 204, 21, 0.14); color: var(--accent-gold); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap;">
+          <span>${bName}</span>
+          ${icon('arrowRight', 14)}
+        </button>
+      </div>
     `;
   }
 
@@ -715,7 +581,7 @@ export class SkillTreeView {
               <div class="deck-mastery-block">
                 <div class="deck-mastery-labels">
                   <span class="deck-mastery-pct-text">${b.masteryPct}%</span>
-                  <span class="deck-perks-count-text">${b.unlockedPerks}/${b.totalPerks} ${t('tree.perks', undefined, 'Perks')}</span>
+                  <span class="deck-perks-count-text">${b.masteredPerks}/${b.totalPerks} ${t('tree.perks', undefined, 'Perks')}</span>
                 </div>
                 <div class="deck-progress-bar-track">
                   <div class="deck-progress-bar-fill" style="width: ${b.masteryPct}%;"></div>
@@ -835,6 +701,54 @@ export class SkillTreeView {
         }
       });
     });
+
+    // Skyrim Star Map ring rotation (prev / next / dots / enter / swipe)
+    const totalBranches = Object.values(SKILL_BRANCHES).length;
+    this.container.querySelector('.btn-skyrim-prev')?.addEventListener('click', () => {
+      AudioSynthesizer.play('click');
+      this.activeBranchIdx = (this.activeBranchIdx - 1 + totalBranches) % totalBranches;
+      this.render();
+    });
+    this.container.querySelector('.btn-skyrim-next')?.addEventListener('click', () => {
+      AudioSynthesizer.play('click');
+      this.activeBranchIdx = (this.activeBranchIdx + 1) % totalBranches;
+      this.render();
+    });
+    this.container.querySelectorAll('.skyrim-ring-dot').forEach(dot => {
+      dot.addEventListener('click', () => {
+        const nextIdx = Number((dot as HTMLElement).dataset.branchIdx);
+        if (!Number.isNaN(nextIdx)) {
+          AudioSynthesizer.play('click');
+          this.activeBranchIdx = nextIdx;
+          this.render();
+        }
+      });
+    });
+    this.container.querySelector('.btn-enter-constellation')?.addEventListener('click', (e) => {
+      const route = (e.currentTarget as HTMLElement).dataset.route as RouteId;
+      if (route && this.onNavigate) {
+        AudioSynthesizer.play('click');
+        this.onNavigate(route);
+      }
+    });
+    const swipeEl = this.container.querySelector('.skyrim-constellation-svg-wrap') as HTMLElement | null;
+    if (swipeEl) {
+      let startX = 0;
+      swipeEl.addEventListener('touchstart', (e) => {
+        startX = e.touches[0]?.clientX ?? 0;
+      }, { passive: true });
+      swipeEl.addEventListener('touchend', (e) => {
+        const endX = e.changedTouches[0]?.clientX ?? startX;
+        const dx = endX - startX;
+        if (Math.abs(dx) > 45) {
+          AudioSynthesizer.play('whoosh');
+          this.activeBranchIdx = dx < 0
+            ? (this.activeBranchIdx + 1) % totalBranches
+            : (this.activeBranchIdx - 1 + totalBranches) % totalBranches;
+          this.render();
+        }
+      }, { passive: true });
+    }
 
     // Continue workout button
     this.container.querySelector('.btn-blitz-espresso')?.addEventListener('click', () => {

@@ -8,6 +8,7 @@ import { AcousticHaptics } from './core/acoustic-haptics';
 import { CursorTracker } from './core/cursor-tracker';
 import { PerspectiveCanvas } from './core/perspective-canvas';
 import { Router, RouteId, getParentHub } from './core/router';
+import { backStack } from './core/back-stack';
 import { MotionEngine } from './core/motion-engine';
 import { HeaderHUD, getRouteName } from './modules/header-hud';
 import { CornerCompass } from './modules/corner-compass';
@@ -404,6 +405,7 @@ class App {
         console.warn('[ROUTER] Active dossier teardown error:', err);
       }
     }
+    backStack.clear();
     this.headerHud.updateTelemetry(route);
     this.workspaceMount.innerHTML = '';
     this.workspaceMount.classList.remove('tree-mode');

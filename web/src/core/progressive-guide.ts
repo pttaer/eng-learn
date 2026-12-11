@@ -375,7 +375,7 @@ export function renderContextualTip(featureId: GuideFeatureId, forceShow = false
   card.innerHTML = `
     <div class="ios-advisor-head">
       <div class="ios-advisor-title-wrap">
-        <span class="ios-advisor-icon" aria-hidden="true">${icon('sparkles', 15)}</span>
+        <span class="ios-advisor-icon" aria-hidden="true">${icon('lightbulb', 15)}</span>
         <strong class="ios-advisor-title">${t(spec.titleKey, undefined, spec.defaultTitle)}</strong>
       </div>
       <button type="button" class="ios-advisor-dismiss" aria-label="${t('guide.got_it', undefined, 'Got it')}">

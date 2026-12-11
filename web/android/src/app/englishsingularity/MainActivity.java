@@ -583,12 +583,25 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        // Step back through in-app history first; leave the app only from the first screen
-        if (webView.canGoBack()) {
-            webView.goBack();
-        } else {
-            super.onBackPressed();
+        if (webView != null) {
+            webView.evaluateJavascript(
+                "(function(){ return typeof window.__handleNativeBack === 'function' ? window.__handleNativeBack() : false; })()",
+                value -> {
+                    if ("true".equals(value)) {
+                        return;
+                    }
+                    runOnUiThread(() -> {
+                        if (webView.canGoBack()) {
+                            webView.goBack();
+                        } else {
+                            MainActivity.super.onBackPressed();
+                        }
+                    });
+                }
+            );
+            return;
         }
+        super.onBackPressed();
     }
 
     private void checkAndRequestNotificationPermission() {

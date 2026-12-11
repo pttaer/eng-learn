@@ -213,6 +213,13 @@ export class BlitzDossier {
           ${t('blitz.ready_desc', undefined, 'Test your lexical fluency with a timed rapid-recall session. 60 seconds of high-frequency collocation and advanced vocabulary practice. Chain correct answers to build your streak multiplier!')}
         </p>
 
+        <div class="blitz-ready-actions">
+          <button type="button" class="hud-btn blitz-start-btn" id="blitz-start-btn" aria-label="${t('blitz.start_aria', undefined, 'Start 60-Second Blitz Drill')}">
+            ${icon('zap')} ${t('blitz.start')}
+          </button>
+          <span class="blitz-hotkey-hint">${t('blitz.launch_hint', undefined, 'Press Space or Enter to Launch')}</span>
+        </div>
+
         <div class="blitz-mechanics-grid">
           <div class="blitz-mechanic-card">
             <div class="mechanic-icon">${icon('clock', 22)}</div>
@@ -229,13 +236,6 @@ export class BlitzDossier {
             <div class="mechanic-title">${t('blitz.instant_hotkeys', undefined, 'Instant Hotkeys')}</div>
             <div class="mechanic-detail">${t('blitz.hotkeys_detail', undefined, 'Press [1] or [←] for Left • [2] or [→] for Right.')}</div>
           </div>
-        </div>
-
-        <div class="blitz-ready-actions">
-          <button type="button" class="hud-btn blitz-start-btn" id="blitz-start-btn" aria-label="${t('blitz.start_aria', undefined, 'Start 60-Second Blitz Drill')}">
-            ${icon('zap')} ${t('blitz.start')}
-          </button>
-          <span class="blitz-hotkey-hint">${t('blitz.launch_hint', undefined, 'Press Space or Enter to Launch')}</span>
         </div>
       </div>
     `;

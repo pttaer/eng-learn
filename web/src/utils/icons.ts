@@ -69,6 +69,7 @@ const PATHS = {
   audioLines: '<path d="M3 10.5v3M7 6.5v11M11 3.5v17M15 8v8M19 5.5v13"/>',
   sliders: '<line x1="4" x2="4" y1="20.5" y2="14"/><line x1="4" x2="4" y1="10" y2="3.5"/><line x1="12" x2="12" y1="20.5" y2="12"/><line x1="12" x2="12" y1="8" y2="3.5"/><line x1="20" x2="20" y1="20.5" y2="16"/><line x1="20" x2="20" y1="12" y2="3.5"/><circle class="icon-fill" cx="4" cy="12" r="2"/><circle class="icon-fill" cx="12" cy="10" r="2"/><circle class="icon-fill" cx="20" cy="14" r="2"/>',
   wrench: '<path class="icon-fill" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  helpCircle: '<circle cx="12" cy="12" r="9.5"/><path d="M9.4 9.2a2.7 2.7 0 0 1 5.2.9c0 1.8-2.6 2.3-2.6 3.9"/><circle cx="12" cy="17.2" r="0.9" fill="currentColor" stroke="none"/>',
 } as const;
 
 export type IconName = keyof typeof PATHS;

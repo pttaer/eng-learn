@@ -19,6 +19,10 @@ export class MistakeVault {
   private static feedbackTimeout: number | null = null;
   private static escHandler: ((e: KeyboardEvent) => void) | null = null;
 
+  public static getPendingCount(): number {
+    return SerlGauntletEngine.getActiveRecords().length;
+  }
+
   public static init(): void {
     if (this.isInitialized) return;
     this.isInitialized = true;
@@ -147,9 +151,9 @@ export class MistakeVault {
 
       <!-- Hero L1 Vietnamese Trap Breaker Card (Elevated for High Engagement) -->
       <div class="vault-hero-l1-card" style="margin-bottom: 16px; padding: 16px; background: var(--bg-surface-sunk); border: none; border-radius: var(--radius-squircle-md, 16px);">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
           <span style="font-size: var(--font-kicker); font-weight: 700; color: var(--accent-gold); letter-spacing: 0.08em; text-transform: uppercase;">${t('vault.hero_kicker', undefined, '⚡ VIETNAMESE L1 TRAP BREAKER')}</span>
-          <span style="font-size: 11px; font-weight: 700; background: rgba(202, 138, 4, 0.2); color: var(--accent-gold); padding: 2px 8px; border-radius: var(--radius-pill, 9999px);">${t('vault.classic_traps_count', { count: 11 }, '11 BẪY KINH ĐIỂN')}</span>
+          <span style="font-size: 11px; font-weight: 700; background: rgba(202, 138, 4, 0.2); color: var(--accent-gold); padding: 2px 8px; border-radius: var(--radius-pill, 9999px); white-space: nowrap; flex-shrink: 0;">${t('vault.classic_traps_count', { count: 11 }, '11 BẪY KINH ĐIỂN')}</span>
         </div>
         <h3 style="margin: 0 0 6px 0; font-size: 15px; font-weight: 700; color: var(--ink-primary); line-height: 1.3;">
           ${t('vault.hero_title', undefined, '🎯 Tiêu diệt thói quen dịch thô tiếng Việt (The Escape Path)')}
@@ -185,9 +189,9 @@ export class MistakeVault {
         ` : `
           <div class="vault-empty-state" style="padding: 18px 14px; text-align: center; background: var(--bg-surface-sunk, rgba(0,0,0,0.2)); border-radius: var(--radius-squircle-sm, 10px);">
             <div class="app-illustration-wrap" style="margin-bottom: var(--space-8, 8px);">
-              ${illustration('completed', { size: 'compact', ariaLabel: t('vault.all_stabilized', undefined, 'All Engrams Stabilized') })}
+              ${illustration('completed', { size: 'compact', ariaLabel: allRecords.length === 0 ? t('vault.no_mistakes_yet', undefined, 'No Mistakes Logged Yet') : t('vault.all_stabilized', undefined, 'All Errors Mastered') })}
             </div>
-            <div style="font-weight: 700; font-size: 14px; color: var(--ink-primary); margin: 4px 0;">${t('vault.all_stabilized', undefined, 'All Engrams Stabilized')}</div>
+            <div style="font-weight: 700; font-size: 14px; color: var(--ink-primary); margin: 4px 0;">${allRecords.length === 0 ? t('vault.no_mistakes_yet', undefined, 'No Mistakes Logged Yet') : t('vault.all_stabilized', undefined, 'All Errors Mastered')}</div>
             <p style="font-size: var(--font-kicker); color: var(--ink-muted); margin: 0;">${t('vault.no_mistakes', undefined, 'Không còn lỗi tồn đọng. Các câu làm sai trong test sẽ tự động lưu vào đây.')}</p>
           </div>
         `}

@@ -1,3 +1,5 @@
+import { backStack } from './back-stack';
+
 export type RouteId =
   | 'tree'
   | 'skills'
@@ -65,6 +67,7 @@ export class Router {
   private handlers: RouteChangeHandler[] = [];
   private guard: RouteNavigationGuard | null = null;
   private isReverting: boolean = false;
+  private routeStack: RouteId[] = [];
   private isNavigating: boolean = false;
 
   constructor() {
@@ -78,6 +81,8 @@ export class Router {
 
     // Initial resolve
     this.resolveRoute();
+
+    backStack.setRouteBackHandler(() => this.handleRouteBack());
   }
 
   private matchHash(raw: string): RouteId {
@@ -108,6 +113,9 @@ export class Router {
 
   private resolveRoute(): void {
     this.currentRoute = this.matchHash(window.location.hash);
+    if (this.routeStack.length === 0) {
+      this.routeStack.push(this.currentRoute);
+    }
     this.handlers.forEach(handler => handler(this.currentRoute));
   }
 
@@ -126,7 +134,8 @@ export class Router {
         const allowed = await this.guard(targetRoute, this.currentRoute);
         if (!allowed) {
           this.isReverting = true;
-          window.location.hash = `#${this.currentRoute}`;
+          window.history.replaceState(null, '', `#${this.currentRoute}`);
+          this.isReverting = false;
           return;
         }
       } finally {
@@ -135,6 +144,9 @@ export class Router {
     }
 
     this.currentRoute = targetRoute;
+    if (this.routeStack[this.routeStack.length - 1] !== targetRoute) {
+      this.routeStack.push(targetRoute);
+    }
     this.handlers.forEach(handler => handler(this.currentRoute));
   }
 
@@ -153,9 +165,27 @@ export class Router {
     }
 
     this.currentRoute = route;
+    if (this.routeStack[this.routeStack.length - 1] !== route) {
+      this.routeStack.push(route);
+    }
     window.location.hash = `#${route}`;
     this.handlers.forEach(handler => handler(this.currentRoute));
     return true;
+  }
+
+  private handleRouteBack(): boolean {
+    if (this.routeStack.length > 1) {
+      this.routeStack.pop();
+      const prev = this.routeStack[this.routeStack.length - 1] || 'tree';
+      void this.navigate(prev);
+      return true;
+    }
+    if (this.currentRoute !== 'tree') {
+      this.routeStack = ['tree'];
+      void this.navigate('tree');
+      return true;
+    }
+    return false;
   }
 
   public setBeforeNavigate(guard: RouteNavigationGuard | null): void {

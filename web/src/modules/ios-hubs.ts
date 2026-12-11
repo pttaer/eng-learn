@@ -1,4 +1,5 @@
 import { AudioSynthesizer } from '../core/audio-synthesizer';
+import { backStack } from '../core/back-stack';
 import { I18n, t } from '../core/i18n';
 import { ProgressionEngine } from '../core/progression-engine';
 import {
@@ -17,6 +18,7 @@ import { icon, IconName } from '../utils/icons';
 import { StorageManager } from '../utils/storage';
 import { CommuteAudioPlayer } from '../core/commute-audio-player';
 import { MistakeVault } from '../core/mistake-vault';
+import { SRSEngine } from '../core/srs-engine';
 import { FloatingNote } from './floating-note';
 import { MultiSkillQuizModal } from './multi-skill-quiz-modal';
 import { ProgressionModal } from './progression-modal';
@@ -186,6 +188,7 @@ export class SkillsHubView extends BaseHubView {
         iconName: 'book',
         tone: 'sky',
         route: 'read',
+        valueText: StorageManager.getSkillLevel('reading'),
         title: t('hub.skill_read_title', undefined, 'Reading'),
         subtitle: t('hub.skill_read_desc', undefined, '4-pass articles, 60s skimming & extensive reader'),
       },
@@ -195,6 +198,7 @@ export class SkillsHubView extends BaseHubView {
         iconName: 'edit',
         tone: 'indigo',
         route: 'write',
+        valueText: StorageManager.getSkillLevel('writing'),
         title: t('hub.skill_write_title', undefined, 'Writing'),
         subtitle: t('hub.skill_write_desc', undefined, 'Guided sentence rewriting & line-by-line diff'),
       },
@@ -204,6 +208,7 @@ export class SkillsHubView extends BaseHubView {
         iconName: 'headphones',
         tone: 'emerald',
         route: 'listen',
+        valueText: StorageManager.getSkillLevel('listening'),
         title: t('hub.skill_listen_title', undefined, 'Listening'),
         subtitle: t('hub.skill_listen_desc', undefined, 'Active dictation loops with speed controls'),
       },
@@ -213,6 +218,7 @@ export class SkillsHubView extends BaseHubView {
         iconName: 'mic',
         tone: 'amber',
         route: 'speak',
+        valueText: StorageManager.getSkillLevel('speaking'),
         title: t('hub.skill_speak_title', undefined, 'Speaking'),
         subtitle: t('hub.skill_speak_desc', undefined, '4-3-2 timed speaking fluency rounds'),
       },
@@ -222,6 +228,7 @@ export class SkillsHubView extends BaseHubView {
         iconName: 'scale',
         tone: 'sky',
         route: 'mediate',
+        valueText: StorageManager.getLearnerLevel(),
         title: t('hub.skill_mediate_title', undefined, 'Mediation'),
         subtitle: t('hub.skill_mediate_desc', undefined, 'Summarize messages, tables & polite tone'),
       },
@@ -268,10 +275,20 @@ export class SkillsHubView extends BaseHubView {
 
     this.container.innerHTML = `
       <header class="ios-hub-header">
-        <h1 class="ios-hub-title">${t('hub.skills_title', undefined, 'Skills')}</h1>
+        <div class="ios-hub-title-row">
+          <h1 class="ios-hub-title">${t('hub.skills_title', undefined, 'Skills')}</h1>
+          <button type="button" class="ios-hub-help-btn" aria-label="${t('hub.skills_help_aria', undefined, 'About Skills tab')}">
+            ${icon('helpCircle', 20)}
+          </button>
+        </div>
         <p class="ios-hub-subtitle">${t('hub.skills_subtitle', undefined, 'Pick one short session to practice right away.')}</p>
       </header>
     `;
+
+    this.container.querySelector('.ios-hub-help-btn')?.addEventListener('click', () => {
+      AudioSynthesizer.play('click');
+      this.openHelpPopup();
+    });
 
     const visibleCore = coreRows.filter(r => !r.featureId || isFeatureHighlighted(r.featureId));
     const visibleLabs = labRows.filter(r => !r.featureId || isFeatureHighlighted(r.featureId));
@@ -289,6 +306,58 @@ export class SkillsHubView extends BaseHubView {
 
     return this.container;
   }
+
+  private openHelpPopup(): void {
+    const existing = document.querySelector('.ios-hub-help-overlay');
+    if (existing) return;
+
+    const overlay = document.createElement('div');
+    overlay.className = 'ios-hub-help-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', t('hub.skills_help_title', undefined, 'What is the Skills tab?'));
+    overlay.innerHTML = `
+      <div class="ios-hub-help-card">
+        <div class="ios-hub-help-head">
+          <h2 class="ios-hub-help-title">${t('hub.skills_help_title', undefined, 'What is the Skills tab?')}</h2>
+          <button type="button" class="ios-hub-help-close" aria-label="${t('guide.got_it', undefined, 'Got it')}">${icon('x', 18)}</button>
+        </div>
+        <p class="ios-hub-help-intro">${t('hub.skills_help_intro', undefined, 'This hub groups all active English practice into focused sessions—separate from your daily roadmap in Today and your vocabulary deck in Words.')}</p>
+        <ul class="ios-hub-help-list">
+          <li>${t('hub.skills_help_core', undefined, 'Core Skills: Reading, Writing, Listening, Speaking, and Mediation—each tracks its own CEFR level.')}</li>
+          <li>${t('hub.skills_help_labs', undefined, 'Practice Labs: Targeted drills, VN-English habit fixes (Escape Path), IPA sounds, and workplace emails.')}</li>
+        </ul>
+        <button type="button" class="ios-hub-help-ok">${t('guide.got_it', undefined, 'Got it')}</button>
+      </div>
+    `;
+
+    const close = () => {
+      backStack.remove('skills-help-modal');
+      overlay.remove();
+    };
+
+    backStack.push('skills-help-modal', () => {
+      overlay.remove();
+      return true;
+    });
+
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) {
+        AudioSynthesizer.play('click');
+        close();
+      }
+    });
+    overlay.querySelector('.ios-hub-help-close')?.addEventListener('click', () => {
+      AudioSynthesizer.play('click');
+      close();
+    });
+    overlay.querySelector('.ios-hub-help-ok')?.addEventListener('click', () => {
+      AudioSynthesizer.play('click');
+      close();
+    });
+
+    document.body.appendChild(overlay);
+  }
 }
 
 export class WordsHubView extends BaseHubView {
@@ -297,6 +366,14 @@ export class WordsHubView extends BaseHubView {
   }
 
   public render(): HTMLElement {
+    const st = StorageManager.loadState();
+    const cardStates = st.cardStates || {};
+    const filterStates = (prefix: string) =>
+      Object.fromEntries(Object.entries(cardStates).filter(([id]) => id.startsWith(prefix)));
+    const vocabDue = SRSEngine.getDueCount(filterStates('vocab-'));
+    const collocDue = SRSEngine.getDueCount(filterStates('colloc-'));
+    const vaultPending = MistakeVault.getPendingCount();
+
     const coreRows: HubRowSpec[] = [
       {
         id: 'vocab',
@@ -306,6 +383,7 @@ export class WordsHubView extends BaseHubView {
         route: 'vocab',
         title: t('hub.words_vocab_title', undefined, 'Academic Vocabulary'),
         subtitle: t('hub.words_vocab_desc', undefined, 'Root families, pronunciation & spaced flashcards'),
+        valueText: vocabDue > 0 ? t('hub.due_count', { count: vocabDue }, `${vocabDue} due`) : undefined,
       },
       {
         id: 'colloc',
@@ -314,7 +392,8 @@ export class WordsHubView extends BaseHubView {
         tone: 'sky',
         route: 'colloc',
         title: t('hub.words_colloc_title', undefined, 'Collocations'),
-        subtitle: t('hub.words_colloc_desc', undefined, '1,000 high-frequency natural word pairs'),
+        subtitle: t('hub.words_colloc_desc', undefined, '1,315 high-frequency natural word pairs'),
+        valueText: collocDue > 0 ? t('hub.due_count', { count: collocDue }, `${collocDue} due`) : undefined,
       },
       {
         id: 'grammar',
@@ -343,11 +422,11 @@ export class WordsHubView extends BaseHubView {
         tone: 'rose',
         title: t('hub.words_vault_title', undefined, 'Mistake Vault'),
         subtitle: t('hub.words_vault_desc', undefined, 'Review items you missed recently'),
+        valueText: vaultPending > 0 ? t('hub.pending_count', { count: vaultPending }, `${vaultPending} pending`) : undefined,
         action: () => MistakeVault.open(),
       },
     ];
 
-    const st = StorageManager.loadState();
     const reviewed = st.totalCardsReviewed || 0;
     const cefr = (st.learnerLevel || StorageManager.getLearnerLevel() || 'A1').toUpperCase();
 
