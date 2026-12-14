@@ -252,23 +252,23 @@ export class VocabularyDossier {
       backSubText = `
         <div class="morph-breakdown-box">
           <div class="morph-item morph-prefix">
-            <span class="morph-label">Prefix</span>
-            <span class="morph-val">${this.escapeHtml(b.prefix || 'None')}</span>
+            <span class="morph-label">${t('vocab.lbl_prefix', undefined, 'Prefix')}</span>
+            <span class="morph-val">${this.escapeHtml(b.prefix || t('vocab.lbl_none', undefined, 'None'))}</span>
           </div>
           <div class="morph-item morph-root">
-            <span class="morph-label">Root</span>
+            <span class="morph-label">${t('vocab.lbl_root', undefined, 'Root')}</span>
             <span class="morph-val highlight-root">${this.escapeHtml(b.root || '—')}</span>
           </div>
           <div class="morph-item morph-suffix">
-            <span class="morph-label">Suffix</span>
-            <span class="morph-val">${this.escapeHtml(b.suffix || 'None')}</span>
+            <span class="morph-label">${t('vocab.lbl_suffix', undefined, 'Suffix')}</span>
+            <span class="morph-val">${this.escapeHtml(b.suffix || t('vocab.lbl_none', undefined, 'None'))}</span>
           </div>
           <div class="morph-item morph-family">
-            <span class="morph-label">Family</span>
+            <span class="morph-label">${t('vocab.lbl_family', undefined, 'Family')}</span>
             <span class="morph-val morph-chips">${familyChips}</span>
           </div>
           <div class="morph-item morph-analysis">
-            <span class="morph-label">Core Analysis</span>
+            <span class="morph-label">${t('vocab.lbl_analysis', undefined, 'Analysis')}</span>
             <span class="morph-val">${this.escapeHtml(b.morphologyAnalysis || '—')}</span>
           </div>
         </div>
@@ -286,11 +286,11 @@ export class VocabularyDossier {
             <span class="morph-val">${this.escapeHtml(b.cefrRank || '')} · ${this.escapeHtml(b.register || '')}</span>
           </div>
           <div class="morph-item">
-            <span class="morph-label">Collocates</span>
+            <span class="morph-label">${t('vocab.lbl_collocates', undefined, 'Collocations')}</span>
             <span class="morph-val">${this.escapeHtml(Array.isArray(b.collocates) ? b.collocates.join(', ') : (b.collocates || '—'))}</span>
           </div>
           <div class="morph-item morph-family">
-            <span class="morph-label">Synonyms</span>
+            <span class="morph-label">${t('vocab.lbl_synonyms', undefined, 'Synonyms')}</span>
             <span class="morph-val morph-chips">${synonymsChips}</span>
           </div>
         </div>
@@ -300,19 +300,19 @@ export class VocabularyDossier {
       backSubText = `
         <div class="morph-breakdown-box">
           <div class="morph-item">
-            <span class="morph-label">Verb</span>
+            <span class="morph-label">${t('vocab.lbl_verb', undefined, 'Verb')}</span>
             <span class="morph-val">${this.escapeHtml(b.verb || '—')}</span>
           </div>
           <div class="morph-item morph-root">
-            <span class="morph-label">Particle</span>
+            <span class="morph-label">${t('vocab.lbl_particle', undefined, 'Particle')}</span>
             <span class="morph-val highlight-root">[ ${this.escapeHtml(b.particle || '—')} ]</span>
           </div>
           <div class="morph-item">
-            <span class="morph-label">Archetype</span>
+            <span class="morph-label">${t('vocab.lbl_archetype', undefined, 'Meaning')}</span>
             <span class="morph-val">${this.escapeHtml(b.semanticArchetype || '—')}</span>
           </div>
           <div class="morph-item morph-analysis">
-            <span class="morph-label">Logic</span>
+            <span class="morph-label">${t('vocab.lbl_logic', undefined, 'Usage')}</span>
             <span class="morph-val">${this.escapeHtml(b.particleLogic || '—')}</span>
           </div>
         </div>

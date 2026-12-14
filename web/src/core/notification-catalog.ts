@@ -255,15 +255,15 @@ export class NotificationCatalog {
 
     const templatesVi: Array<{ title: string; body: string }> = [
       {
-        title: `Streak Protection Alert (${streak} Ngày): 🔥 Báo động! Chuỗi sắp tắt`,
+        title: `Bảo vệ chuỗi học (${streak} Ngày): 🔥 Báo động! Chuỗi sắp tắt`,
         body: `Đừng để chuỗi ${streak} ngày tâm huyết bị đứt đoạn! ${questNoteVi} Chỉ 1 bài tập 3 phút là cứu được ngay.`
       },
       {
-        title: `Streak Protection Alert (${streak} Ngày): 👑 Kiên trì phi thường!`,
+        title: `Bảo vệ chuỗi học (${streak} Ngày): 👑 Kiên trì phi thường!`,
         body: `Chuỗi ${streak} ngày đang chờ bạn tiếp lửa. ${questNoteVi} Hoàn thành 1 bài tập trước nửa đêm nhé!`
       },
       {
-        title: `Streak Protection Alert (${streak} Ngày): 🛡️ Kích hoạt Khiên bảo vệ chuỗi`,
+        title: `Bảo vệ chuỗi học (${streak} Ngày): 🛡️ Kích hoạt Khiên bảo vệ chuỗi`,
         body: `Đừng đánh mất chuỗi ${streak} ngày rực rỡ! ${questNoteVi} Dành 3 phút ôn luyện để giữ vững đà tiến bộ.`
       },
       {
@@ -271,15 +271,15 @@ export class NotificationCatalog {
         body: `Bản thân bạn trong tương lai sẽ cảm ơn bạn vì đã không bỏ cuộc hôm nay. ${questNoteVi} Vào app ngay!`
       },
       {
-        title: `Streak Protection Alert (${streak} Ngày): ⏳ Đồng hồ đang đếm ngược!`,
+        title: `Bảo vệ chuỗi học (${streak} Ngày): ⏳ Đồng hồ đang đếm ngược!`,
         body: `Chỉ còn vài tiếng nữa là hết ngày! ${questNoteVi} Bảo vệ kỷ lục ${streak} ngày học của bạn nào!`
       },
       {
-        title: `Streak Protection Alert (${streak} Ngày): 🚨 Cảnh báo nửa đêm sắp điểm!`,
+        title: `Bảo vệ chuỗi học (${streak} Ngày): 🚨 Cảnh báo nửa đêm sắp điểm!`,
         body: `Ngọn lửa ${streak} ngày không được phép lụi tàn. Dành 1 bài drill ngắn để giữ trọn thành tích!`
       },
       {
-        title: `Streak Protection Alert (${streak} Ngày): 🌟 Bạn thuộc top 5% người học bền bỉ nhất!`,
+        title: `Bảo vệ chuỗi học (${streak} Ngày): 🌟 Bạn thuộc top 5% người học bền bỉ nhất!`,
         body: `Một kỷ lục đáng nể! ${questNoteVi} Mở app 2 phút để bảo vệ chuỗi ngày huyền thoại.`
       },
       {
@@ -287,31 +287,31 @@ export class NotificationCatalog {
         body: `Mỗi ngày học là 1 viên gạch xây nên sự lưu loát. Đừng để gián đoạn hôm nay!`
       },
       {
-        title: `Streak Protection Alert (${streak} Ngày): ⚔️ Đừng để chuỗi ngày tâm huyết về con số 0!`,
+        title: `Bảo vệ chuỗi học (${streak} Ngày): ⚔️ Đừng để chuỗi ngày tâm huyết về con số 0!`,
         body: `Kỷ lục ${streak} ngày đòi hỏi bao nỗ lực. ${questNoteVi} Vào app giải quyết ngay thôi!`
       },
       {
-        title: `Streak Protection Alert (${streak} Ngày): 💎 Giữ trọn kỷ lục học tập đáng tự hào!`,
+        title: `Bảo vệ chuỗi học (${streak} Ngày): 💎 Giữ trọn kỷ lục học tập đáng tự hào!`,
         body: `Thói quen tốt cần được bảo vệ. 1 lượt kiểm tra từ vựng giúp bạn duy trì phong độ xuất sắc.`
       },
       {
-        title: `Streak Protection Alert (${streak} Ngày): 🏆 Chỉ 1 bài tập 3 phút để nối dài kỳ tích!`,
+        title: `Bảo vệ chuỗi học (${streak} Ngày): 🏆 Chỉ 1 bài tập 3 phút để nối dài kỳ tích!`,
         body: `Chinh phục cột mốc tiếp theo. ${questNoteVi} Tiếp tục thắp sáng ngọn lửa học tập!`
       },
       {
-        title: `Streak Protection Alert (${streak} Ngày): 🚀 Đỉnh cao phản xạ - Đừng bỏ lỡ hôm nay!`,
+        title: `Bảo vệ chuỗi học (${streak} Ngày): 🚀 Đỉnh cao phản xạ - Đừng bỏ lỡ hôm nay!`,
         body: `Duy trì quán tính học tập là bí quyết số 1 của người đạt IELTS 8.0+. Cứu chuỗi ngay!`
       },
       {
-        title: `Streak Protection Alert (${streak} Ngày): 🚨 Báo động đỏ 23:00!`,
+        title: `Bảo vệ chuỗi học (${streak} Ngày): 🚨 Báo động đỏ 23:00!`,
         body: `Chuỗi ${streak} ngày sẽ biến mất khi kim đồng hồ chỉ nửa đêm. ${questNoteVi} 2 phút cứu vãn thành quả!`
       },
       {
-        title: `Streak Protection Alert (${streak} Ngày): 🤝 Giữ lời hứa với chính mình`,
+        title: `Bảo vệ chuỗi học (${streak} Ngày): 🤝 Giữ lời hứa với chính mình`,
         body: `Quy tắc vàng: Không bao giờ bỏ lỡ hai ngày liên tiếp. Tiếp tục chuỗi ${streak} ngày tự hào!`
       },
       {
-        title: `Streak Protection Alert (${streak} Ngày): 🎯 Chỉ 1 ngày nữa để chạm mốc tiếp theo!`,
+        title: `Bảo vệ chuỗi học (${streak} Ngày): 🎯 Chỉ 1 ngày nữa để chạm mốc tiếp theo!`,
         body: `Cột mốc mới đang vẫy gọi. Đừng để đứt đoạn ngay trước vạch đích!`
       },
       {
@@ -322,15 +322,15 @@ export class NotificationCatalog {
 
     const templatesEn: Array<{ title: string; body: string }> = [
       {
-        title: `Streak Protection Alert (${streak} Days): 🔥 Danger! Streak at risk`,
+        title: `Bảo vệ chuỗi học (${streak} Days): 🔥 Danger! Streak at risk`,
         body: `Don't break your ${streak}-day streak. ${questNoteEn} 1 quick session saves it all.`
       },
       {
-        title: `Streak Protection Alert (${streak} Days): 👑 Unstoppable grit!`,
+        title: `Bảo vệ chuỗi học (${streak} Days): 👑 Unstoppable grit!`,
         body: `Don't break your ${streak}-day streak. ${questNoteEn} Keep the legendary fire burning!`
       },
       {
-        title: `Streak Protection Alert (${streak} Days): 🛡️ Streak Shield Activated`,
+        title: `Bảo vệ chuỗi học (${streak} Days): 🛡️ Streak Shield Activated`,
         body: `Don't break your ${streak}-day streak. ${questNoteEn} Spend 3 quick minutes to secure your momentum!`
       },
       {
@@ -338,15 +338,15 @@ export class NotificationCatalog {
         body: `Don't break your ${streak}-day streak. ${questNoteEn} Your future fluent self will thank you!`
       },
       {
-        title: `Streak Protection Alert (${streak} Days): ⏳ Clock is ticking!`,
+        title: `Bảo vệ chuỗi học (${streak} Days): ⏳ Clock is ticking!`,
         body: `Don't break your ${streak}-day streak. ${questNoteEn} Keep the chain unbroken before midnight!`
       },
       {
-        title: `Streak Protection Alert (${streak} Days): 🚨 Midnight countdown warning!`,
+        title: `Bảo vệ chuỗi học (${streak} Days): 🚨 Midnight countdown warning!`,
         body: `Your ${streak}-day fire must not burn out. 1 quick drill defends your streak before the clock strikes 12!`
       },
       {
-        title: `Streak Protection Alert (${streak} Days): 🌟 You're in the top 5% of relentless learners!`,
+        title: `Bảo vệ chuỗi học (${streak} Days): 🌟 You're in the top 5% of relentless learners!`,
         body: `A monumental milestone! ${questNoteEn} Defend your heroic momentum with a 2-minute review.`
       },
       {
@@ -354,31 +354,31 @@ export class NotificationCatalog {
         body: `Fluency is built one day at a time. Protect your consecutive record before today ends!`
       },
       {
-        title: `Streak Protection Alert (${streak} Days): ⚔️ Don't let your heroic momentum reset to zero!`,
+        title: `Bảo vệ chuỗi học (${streak} Days): ⚔️ Don't let your heroic momentum reset to zero!`,
         body: `${streak} consecutive days of hard work is at stake. ${questNoteEn} Jump back in!`
       },
       {
-        title: `Streak Protection Alert (${streak} Days): 💎 Protect your proud learning record!`,
+        title: `Bảo vệ chuỗi học (${streak} Days): 💎 Protect your proud learning record!`,
         body: `Habits define mastery. Complete 1 quick drill to keep your streak intact.`
       },
       {
-        title: `Streak Protection Alert (${streak} Days): 🏆 1 quick 3-minute session preserves your legacy!`,
+        title: `Bảo vệ chuỗi học (${streak} Days): 🏆 1 quick 3-minute session preserves your legacy!`,
         body: `Push toward your next milestone. ${questNoteEn} Fuel the flame now!`
       },
       {
-        title: `Streak Protection Alert (${streak} Days): 🚀 Unbroken momentum - Save it right now!`,
+        title: `Bảo vệ chuỗi học (${streak} Days): 🚀 Unbroken momentum - Save it right now!`,
         body: `Daily continuity is the #1 secret to IELTS 8.0+. Keep your rhythm alive!`
       },
       {
-        title: `Streak Protection Alert (${streak} Days): 🚨 Red Alert: Midnight Countdown!`,
+        title: `Bảo vệ chuỗi học (${streak} Days): 🚨 Red Alert: Midnight Countdown!`,
         body: `Your ${streak}-day streak expires at midnight. ${questNoteEn} 2 minutes preserves your legacy!`
       },
       {
-        title: `Streak Protection Alert (${streak} Days): 🤝 Never miss twice`,
+        title: `Bảo vệ chuỗi học (${streak} Days): 🤝 Never miss twice`,
         body: `The atomic habit law: consistency compounds exponentially. Defend your ${streak}-day record!`
       },
       {
-        title: `Streak Protection Alert (${streak} Days): 🎯 Just 1 day away from your next milestone!`,
+        title: `Bảo vệ chuỗi học (${streak} Days): 🎯 Just 1 day away from your next milestone!`,
         body: `You are on the cusp of an elite milestone. Don't stumble on the home stretch!`
       },
       {
@@ -713,7 +713,7 @@ export class NotificationCatalog {
 
     const generalVi: Array<{ title: string; body: string; route: string }> = [
       {
-        title: 'Time to learn today: Giữ vững nhịp học',
+        title: 'Học tiếng Anh hôm nay: Giữ vững nhịp học',
         body: `10 phút học mỗi ngày duy trì chuỗi thành tích. ${progressLineVi}`,
         route: '#collocations'
       },
@@ -931,11 +931,11 @@ export class NotificationCatalog {
         body: 'Thay từ "big problem" bằng cụm từ học thuật nào để giám khảo Cambridge cộng điểm ngay lập tức?'
       },
       {
-        title: '💡 "In my city have many parks" — Bạn có thấy sai?',
+        title: '💡 "In my city have many parks": Bạn có thấy sai?',
         body: 'Bẫy nhầm lẫn giữa "have" và "there are" do thói quen tiếng Việt. 30 giây chém bẫy phản xạ!'
       },
       {
-        title: '💡 "Although... but..." — Lỗi ngữ pháp số 1 người Việt!',
+        title: '💡 "Although... but...": Lỗi ngữ pháp số 1 người Việt!',
         body: 'Tiếng Việt quen miệng "Mặc dù... nhưng...", nhưng tiếng Anh chỉ chọn một. Chạm để xem cách nối ý chuẩn C2.'
       },
       {
@@ -1097,33 +1097,33 @@ export class NotificationCatalog {
   public static getWidgetCuriosityTip(locale: Locale = 'en'): { text: string; kicker: string } {
     const isVi = locale === 'vi';
     const tipsVi = [
-      { kicker: 'BẪY TIẾNG VIỆT', text: 'Tại sao không bao giờ nên nói “discuss about”?' },
-      { kicker: 'PHÁT ÂM', text: '“Receipt” và “Debt” hoàn toàn KHÔNG có âm /p/ và /b/!' },
-      { kicker: 'BẪY GIAO TIẾP', text: 'Tây giật mình khi nghe bạn nói “I am fine, thank you”!' },
-      { kicker: 'BAND 8.0', text: 'Người bản xứ không bao giờ nói “Although... but...”' },
-      { kicker: 'DANH TỪ KHỐI', text: '“Informations” hay “Information”? Coi chừng mất điểm oan' },
-      { kicker: 'THÀNH NGỮ', text: '“Break a leg” không phải chúc gãy chân mà là chúc may mắn!' },
-      { kicker: 'COLLOCATION', text: '“inflict damage” chuẩn hơn “make damage”' },
-      { kicker: 'C2 UPGRADE', text: 'Thay “big problem” bằng “insurmountable obstacle”' },
-      { kicker: 'TASK 2 TIP', text: 'Dùng “It is widely contended that...” thay “In my opinion”' },
-      { kicker: 'SPEAKING', text: 'Luyện 4-3-2 để xóa tan từ đệm uhm, ah' },
-      { kicker: 'BẪY GIỚI TỪ', text: '“agree with someone” nhưng “agree to a proposal”' },
-      { kicker: 'FALSE FRIEND', text: '“Actually” là “thực ra là”, không phải “hiện tại”' },
-      { kicker: 'READING TIP', text: 'Phân biệt rạch ròi giữa False (trái ngược) và Not Given' }
+      { kicker: 'BẪY TIẾNG VIỆT', text: 'Tại sao không bao giờ nên nói "discuss about"?' },
+      { kicker: 'PHÁT ÂM', text: '"Receipt" và "Debt" hoàn toàn KHÔNG có âm /p/ và /b/!' },
+      { kicker: 'BẪY GIAO TIẾP', text: 'Tây giật mình khi nghe bạn nói "I am fine, thank you"!' },
+      { kicker: 'BAND 8.0', text: 'Người bản xứ không bao giờ nói "Although... but..."' },
+      { kicker: 'DANH TỪ KHỐI', text: '"Informations" hay "Information"? Coi chừng mất điểm oan' },
+      { kicker: 'THÀNH NGỮ', text: '"Break a leg" không phải chúc gãy chân mà là chúc may mắn!' },
+      { kicker: 'CỤM TỪ', text: '"inflict damage" chuẩn hơn "make damage"' },
+      { kicker: 'NÂNG CẤP C2', text: 'Thay "big problem" bằng "insurmountable obstacle"' },
+      { kicker: 'MẸO TASK 2', text: 'Dùng "It is widely contended that..." thay "In my opinion"' },
+      { kicker: 'LUYỆN NÓI', text: 'Luyện 4-3-2 để xóa tan từ đệm uhm, ah' },
+      { kicker: 'BẪY GIỚI TỪ', text: '"agree with someone" nhưng "agree to a proposal"' },
+      { kicker: 'BẪY NGHĨA', text: '"Actually" là "thực ra là", không phải "hiện tại"' },
+      { kicker: 'MẸO ĐỌC', text: 'Phân biệt rạch ròi giữa False (trái ngược) và Not Given' }
     ];
     const tipsEn = [
-      { kicker: 'VIETNAMESE L1', text: 'Why native speakers never say “discuss about”?' },
-      { kicker: 'PRONUNCIATION', text: '“Receipt” & “Debt” have completely silent /p/ and /b/!' },
-      { kicker: 'NATIVE NUANCE', text: 'Never reply “I am fine, thank you” in casual conversation!' },
-      { kicker: 'BAND 8.0', text: 'Never pair “Although... but...” in the same sentence' },
-      { kicker: 'MASS NOUNS', text: '“Information” is uncountable — never add -s!' },
-      { kicker: 'IDIOM SECRET', text: '“Break a leg” means good luck, not injury!' },
-      { kicker: 'COLLOCATION', text: 'Say “inflict damage” instead of “make damage”' },
-      { kicker: 'C2 UPGRADE', text: 'Upgrade “big problem” to “insurmountable obstacle”' },
-      { kicker: 'TASK 2 TIP', text: 'Open with “It is widely contended that...”' },
+      { kicker: 'VIETNAMESE L1', text: 'Why do native speakers never say "discuss about"?' },
+      { kicker: 'PRONUNCIATION', text: '"Receipt" & "Debt" have completely silent /p/ and /b/!' },
+      { kicker: 'NATIVE NUANCE', text: 'Never reply "I am fine, thank you" in casual conversation!' },
+      { kicker: 'BAND 8.0', text: 'Never pair "Although... but..." in the same sentence' },
+      { kicker: 'MASS NOUNS', text: '"Information" is uncountable: never add -s!' },
+      { kicker: 'IDIOM SECRET', text: '"Break a leg" means good luck, not injury!' },
+      { kicker: 'COLLOCATION', text: 'Say "inflict damage" instead of "make damage"' },
+      { kicker: 'C2 UPGRADE', text: 'Upgrade "big problem" to "insurmountable obstacle"' },
+      { kicker: 'TASK 2 TIP', text: 'Open with "It is widely contended that..."' },
       { kicker: 'SPEAKING', text: '4-3-2 pacing drill completely eliminates fillers' },
-      { kicker: 'PREPOSITIONS', text: '“agree with someone” vs “agree to a proposal”' },
-      { kicker: 'FALSE FRIEND', text: '“Actually” means “in reality”, not “currently”' },
+      { kicker: 'PREPOSITIONS', text: '"agree with someone" vs "agree to a proposal"' },
+      { kicker: 'FALSE FRIEND', text: '"Actually" means "in reality", not "currently"' },
       { kicker: 'READING TIP', text: 'Differentiate False (contradicted) from Not Given' }
     ];
     const list = isVi ? tipsVi : tipsEn;
@@ -1212,10 +1212,10 @@ export class NotificationCatalog {
         };
       case 'evening':
         return {
-          title: isVi ? `🔥 Đừng để mất chuỗi ${streak} ngày!` : `🔥 Don’t lose your ${streak}-day streak!`,
+          title: isVi ? `🔥 Đừng để mất chuỗi ${streak} ngày!` : `🔥 Don't lose your ${streak}-day streak!`,
           body: isVi
             ? 'Sắp qua ngày mới! Chỉ 1 phút ôn nhanh để giữ vững chuỗi học của bạn.'
-            : 'Midnight is coming. 1 quick quiz saves your progress and keeps flame alive.',
+            : 'Midnight is coming. 1 quick quiz saves your progress and keeps the flame alive.',
           route: '#habits',
           category: 'streak_reminder',
           type: 'circadian_evening',

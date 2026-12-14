@@ -421,8 +421,11 @@
 }
 
 .tour-btn:hover,
+.tour-btn:focus-visible,
 .tour-card-btn:hover,
-.tour-card-actions .ctrl:hover {
+.tour-card-btn:focus-visible,
+.tour-card-actions .ctrl:hover,
+.tour-card-actions .ctrl:focus-visible {
   background: color-mix(in srgb, var(--accent-gold) 15%, var(--bg-surface));
   border-color: var(--accent-gold);
 }
@@ -439,9 +442,13 @@
 }
 
 .tour-btn-primary:hover,
+.tour-btn-primary:focus-visible,
 .tour-card-btn.primary:hover,
+.tour-card-btn.primary:focus-visible,
 .tour-btn-next:hover,
-.tour-card-actions .ctrl-primary:hover {
+.tour-btn-next:focus-visible,
+.tour-card-actions .ctrl-primary:hover,
+.tour-card-actions .ctrl-primary:focus-visible {
   background: var(--accent-star, #c4b5fd);
   border-color: var(--accent-star, #c4b5fd);
   color: var(--bg-canvas, #080a0f);

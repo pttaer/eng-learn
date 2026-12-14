@@ -24,13 +24,24 @@ export interface AxisDefinition {
   color: string;
 }
 
+export function getRadarAxes(): AxisDefinition[] {
+  return [
+    { id: 'reading', label: t('analytics.axis_reading', undefined, 'READING'), sublabel: t('analytics.axis_reading_sub', undefined, 'Main Ideas & Structure'), skillId: 'reading', color: 'var(--cyan, #38bdf8)' },
+    { id: 'writing', label: t('analytics.axis_writing', undefined, 'WRITING'), sublabel: t('analytics.axis_writing_sub', undefined, 'Clarity & Copywork'), skillId: 'writing', color: 'var(--accent-gold, #f59e0b)' },
+    { id: 'listening', label: t('analytics.axis_listening', undefined, 'LISTENING'), sublabel: t('analytics.axis_listening_sub', undefined, 'Sounds & Comprehension'), skillId: 'listening', color: 'var(--accent-purple, #a855f7)' },
+    { id: 'speaking', label: t('analytics.axis_speaking', undefined, 'SPEAKING'), sublabel: t('analytics.axis_speaking_sub', undefined, 'Rhythm & Fluency'), skillId: 'speaking', color: 'var(--good, #10b981)' },
+    { id: 'grammar', label: t('analytics.axis_grammar', undefined, 'GRAMMAR'), sublabel: t('analytics.axis_grammar_sub', undefined, 'Sentence Structure'), skillId: 'grammar', color: 'var(--accent-blue, #6366f1)' },
+    { id: 'mediation', label: t('analytics.axis_mediation', undefined, 'MEDIATION'), sublabel: t('analytics.axis_mediation_sub', undefined, 'Tone & Paraphrasing'), skillId: 'writing', color: 'var(--accent-teal, #14b8a6)' }
+  ];
+}
+
 export const RADAR_AXES: AxisDefinition[] = [
-  { id: 'reading', label: 'READING', sublabel: 'Epistemic Deconstruction', skillId: 'reading', color: 'var(--cyan, #38bdf8)' },
-  { id: 'writing', label: 'WRITING', sublabel: 'Rhetoric & MEAL Copywork', skillId: 'writing', color: 'var(--accent-gold, #f59e0b)' },
-  { id: 'listening', label: 'LISTENING', sublabel: 'Acoustic Decoding & Phonemes', skillId: 'listening', color: 'var(--accent-purple, #a855f7)' },
-  { id: 'speaking', label: 'SPEAKING', sublabel: 'Prosody & Spontaneous Fluency', skillId: 'speaking', color: 'var(--good, #10b981)' },
-  { id: 'grammar', label: 'GRAMMAR', sublabel: 'Syntactic Clausal Balance', skillId: 'grammar', color: 'var(--accent-blue, #6366f1)' },
-  { id: 'mediation', label: 'MEDIATION', sublabel: 'Pragmatic Register Bridge', skillId: 'writing', color: 'var(--accent-teal, #14b8a6)' }
+  { id: 'reading', label: 'READING', sublabel: 'Main Ideas & Structure', skillId: 'reading', color: 'var(--cyan, #38bdf8)' },
+  { id: 'writing', label: 'WRITING', sublabel: 'Clarity & Copywork', skillId: 'writing', color: 'var(--accent-gold, #f59e0b)' },
+  { id: 'listening', label: 'LISTENING', sublabel: 'Sounds & Comprehension', skillId: 'listening', color: 'var(--accent-purple, #a855f7)' },
+  { id: 'speaking', label: 'SPEAKING', sublabel: 'Rhythm & Fluency', skillId: 'speaking', color: 'var(--good, #10b981)' },
+  { id: 'grammar', label: 'GRAMMAR', sublabel: 'Sentence Structure', skillId: 'grammar', color: 'var(--accent-blue, #6366f1)' },
+  { id: 'mediation', label: 'MEDIATION', sublabel: 'Tone & Paraphrasing', skillId: 'writing', color: 'var(--accent-teal, #14b8a6)' }
 ];
 
 export class AnalyticsDossier {
@@ -44,7 +55,7 @@ export class AnalyticsDossier {
     this.container = document.createElement('div');
     this.container.className = 'analytics-dossier-shell';
     this.container.setAttribute('role', 'region');
-    this.container.setAttribute('aria-label', 'Learner Mastery Analytics Dashboard');
+    this.container.setAttribute('aria-label', t('analytics.aria_label', undefined, 'Learning Analytics Dashboard'));
     window.addEventListener('eng:locale-changed', () => {
       if (this.container.isConnected) this.render();
     });
@@ -86,7 +97,7 @@ export class AnalyticsDossier {
                 <h2 style="margin: 2px 0 0; font-size: var(--font-h3); font-weight: 700;">${t('analytics.competency_radar')}</h2>
               </div>
               <div class="band-pill" style="background: rgba(56, 189, 248, 0.12); border: none; padding: 4px 12px; border-radius: var(--radius-pill, 9999px); font-size: var(--font-body-compact); font-weight: 700; color: var(--cyan, #38bdf8); white-space: nowrap; flex-shrink: 0;">
-                IELTS ~${overallBand.toFixed(1)} BAND
+                CEFR ${this.pctToCefr(Math.round(Object.values(masteries).reduce((a, b) => a + b, 0) / Math.max(1, Object.values(masteries).length)))}
               </div>
             </div>
 
@@ -96,15 +107,15 @@ export class AnalyticsDossier {
 
             <!-- Axis Readout Badges -->
             <div class="radar-axis-readouts" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; margin-top: 14px; border-top: 1px solid var(--border-hairline, rgba(255,255,255,0.08)); padding-top: 12px;">
-              ${RADAR_AXES.map(axis => {
-                const val = masteries[axis.id] || 0;
-                return `
+              ${getRadarAxes().map(axis => {
+      const val = masteries[axis.id] || 0;
+      return `
                   <div class="axis-pill-item" style="display: flex; flex-direction: column; gap: 6px; background: rgba(255,255,255,0.03); padding: 6px 10px; border-radius: 8px;">
                     <span style="font-size: var(--font-kicker); color: var(--ink-muted, #94a3b8); font-weight: 600;">${axis.label}</span>
                     <span style="font-size: var(--font-body-compact); font-weight: 700; color: ${axis.color};">${val}% <small style="font-size: var(--font-kicker); opacity: 0.7;">(${this.pctToCefr(val)})</small></span>
                   </div>
                 `;
-              }).join('')}
+    }).join('')}
             </div>
           </div>
 
@@ -112,10 +123,10 @@ export class AnalyticsDossier {
           <div class="analytics-card trajectory-card" style="background: var(--bg-surface, #0f172a); border: 1px solid var(--border-hairline); border-radius: 12px; padding: 16px;">
             <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
               <div>
-                <span class="badge-sub" style="font-size: var(--font-kicker); font-weight: 700; letter-spacing: 0.08em; color: var(--accent-gold, #f59e0b); text-transform: uppercase;">${t('analytics.predictive_corridor', undefined, 'PREDICTIVE 30-DAY CORRIDOR')}</span>
-                <h3 style="margin: 2px 0 0; font-size: var(--font-body); font-weight: 700;">${t('analytics.band_trajectory_title', undefined, 'IELTS Band Trajectory')}</h3>
+                <span class="badge-sub" style="font-size: var(--font-kicker); font-weight: 700; letter-spacing: 0.08em; color: var(--accent-gold, #f59e0b); text-transform: uppercase;">${t('analytics.predictive_corridor', undefined, '30-DAY PROJECTION')}</span>
+                <h3 style="margin: 2px 0 0; font-size: var(--font-body); font-weight: 700;">${t('analytics.band_trajectory_title', undefined, 'CEFR Progress Trajectory')}</h3>
               </div>
-              <span style="font-size: var(--font-kicker); color: var(--ink-muted, #94a3b8);">Target: <strong>Band 7.5</strong> (C1)</span>
+              <span style="font-size: var(--font-kicker); color: var(--ink-muted, #94a3b8);">Target: <strong>CEFR C1</strong></span>
             </div>
 
             <div class="trajectory-svg-container" style="width: 100%; overflow-x: hidden;">
@@ -225,8 +236,8 @@ export class AnalyticsDossier {
     const stageBadge = drill.stage === 'spot'
       ? 'STAGE 1: SPOT THE FLAW'
       : drill.stage === 'repair'
-      ? 'STAGE 2: CONTRASTIVE REPAIR'
-      : 'STAGE 3: GENERATIVE PRODUCTION';
+        ? 'STAGE 2: CONTRASTIVE REPAIR'
+        : 'STAGE 3: GENERATIVE PRODUCTION';
 
     return `
       <div class="serl-drill-arena" style="background: rgba(168, 85, 247, 0.05); border: 1px solid var(--accent-purple, #a855f7); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 12px;">
@@ -378,7 +389,8 @@ export class AnalyticsDossier {
 
   private calculateBranchMasteries(): Record<string, number> {
     const masteries: Record<string, number> = {};
-    for (const axis of RADAR_AXES) {
+    const axes = getRadarAxes();
+    for (const axis of axes) {
       const branchId = axis.id as any;
       let branchSum = 0;
       let count = 0;
@@ -415,7 +427,8 @@ export class AnalyticsDossier {
     const cy = size / 2;
     const R = size * 0.38;
     const tiers = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
-    const totalAxes = RADAR_AXES.length; // 6
+    const axes = getRadarAxes();
+    const totalAxes = axes.length; // 6
 
     // 1. Concentric reference hexagonal rings
     let ringsHtml = '';
@@ -443,7 +456,7 @@ export class AnalyticsDossier {
       const outerY = cy + R * Math.sin(theta);
       const labelX = cx + (R + 18) * Math.cos(theta);
       const labelY = cy + (R + 18) * Math.sin(theta);
-      const axis = RADAR_AXES[i];
+      const axis = axes[i];
 
       spokesHtml += `
         <line x1="${cx}" y1="${cy}" x2="${outerX.toFixed(1)}" y2="${outerY.toFixed(1)}" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
@@ -458,13 +471,13 @@ export class AnalyticsDossier {
     const dotsHtml: string[] = [];
     for (let i = 0; i < totalAxes; i++) {
       const theta = (2 * Math.PI * i) / totalAxes - Math.PI / 2;
-      const axis = RADAR_AXES[i];
+      const axis = axes[i];
       const val = Math.max(10, Math.min(100, masteries[axis.id] || 40));
       const r = R * (val / 100);
       const px = cx + r * Math.cos(theta);
       const py = cy + r * Math.sin(theta);
       masteryPoints.push(`${px.toFixed(1)},${py.toFixed(1)}`);
-      dotsHtml.push(`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4" fill="${axis.color}" stroke="#0f172a" stroke-width="1.5" />`);
+      dotsHtml.push(`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4" fill="${axis.color}" stroke="var(--bg-canvas, #080a0f)" stroke-width="1.5" />`);
     }
 
     // 4. Target Band 7.5 Polygon (Overlay at 75% uniform)

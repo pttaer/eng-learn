@@ -422,7 +422,7 @@ export class TensesDossier {
           ${this.hasAnswered ? `
             <div class="tenses-explanation-drawer ${this.isCorrect ? 'result-success' : 'result-failure'}">
               <div class="explanation-header">
-                <strong>${this.isCorrect ? t('tenses.feedback_correct', undefined, '✓ CHÍNH XÁC / WELL DONE!') : t('tenses.feedback_incorrect', undefined, '✗ CHƯA ĐÚNG / INCORRECT')}</strong>
+                <strong>${this.isCorrect ? t('tenses.feedback_correct', undefined, '✓ WELL DONE!') : t('tenses.feedback_incorrect', undefined, '✗ INCORRECT')}</strong>
                 <span class="correct-answer-callout">${t('tenses.correct_ans_label', undefined, 'Đáp án đúng:')} <u>${this.escapeHtml(this.currentShuffledOptions[this.currentCorrectIndex])}</u></span>
               </div>
               <div class="explanation-body">

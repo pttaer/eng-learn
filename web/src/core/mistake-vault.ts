@@ -205,10 +205,10 @@ export class MistakeVault {
               <div class="vault-record-item ${r.status === 'graduated' ? 'is-graduated' : ''}">
                 <div class="record-meta">
                   <span class="record-source">[${r.sourceModule.toUpperCase()}]</span>
-                  <span class="record-streak">Streak: ${r.rehabStreak}/3</span>
+                  <span class="record-streak">${t('vault.streak_label', { streak: r.rehabStreak }, `Streak: ${r.rehabStreak}/3`)}</span>
                 </div>
                 <div class="record-prompt">${r.prompt}</div>
-                <div class="record-expected">Target: <b>${r.expectedOutput}</b></div>
+                <div class="record-expected">${t('vault.target_label', undefined, 'Target:')} <b>${r.expectedOutput}</b></div>
                 ${r.l1VietnameseTip ? `<div class="record-tip">💡 ${r.l1VietnameseTip}</div>` : ''}
               </div>
             `).join('')}

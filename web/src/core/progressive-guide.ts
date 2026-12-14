@@ -287,7 +287,7 @@ const TIP_SPECS: Partial<Record<GuideFeatureId, TipCopySpec>> = {
     titleKey: 'guide.tip_blitz_title',
     defaultTitle: '60-second recall sprint',
     bodyKey: 'guide.tip_blitz_body',
-    defaultBody: 'Answer quickly from memory—wrong items are saved automatically to your Mistake Vault.',
+    defaultBody: 'Answer quickly from memory. Wrong items are saved automatically to your Mistake Vault.',
   },
   drills: {
     titleKey: 'guide.tip_drills_title',
@@ -327,7 +327,7 @@ const TIP_SPECS: Partial<Record<GuideFeatureId, TipCopySpec>> = {
     titleKey: 'guide.tip_habits_title',
     defaultTitle: '30-day steady rhythm',
     bodyKey: 'guide.tip_habits_body',
-    defaultBody: 'Check off today’s tiny habit to keep momentum without burning out.',
+    defaultBody: "Check off today's tiny habit to keep momentum without burning out.",
   },
   cockpit: {
     titleKey: 'guide.tip_cockpit_title',
@@ -418,7 +418,7 @@ export function renderWelcomeStarterBanner(
     <div class="ios-welcome-top">
       <div>
         <div class="ios-welcome-kicker">${t('guide.welcome_kicker', undefined, 'START IN 60 SECONDS')}</div>
-        <h3 class="ios-welcome-title">${t('guide.welcome_title', undefined, 'Learn by doing — no long tutorial')}</h3>
+        <h3 class="ios-welcome-title">${t('guide.welcome_title', undefined, 'Learn by doing, with no long tutorial')}</h3>
       </div>
       <button type="button" class="ios-welcome-close" aria-label="${t('common.close', undefined, 'Close')}">✕</button>
     </div>

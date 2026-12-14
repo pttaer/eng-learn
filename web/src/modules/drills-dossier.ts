@@ -174,7 +174,7 @@ export class DrillsDossier {
       ? `<button type="button" class="drill-btn drill-btn-ghost" data-action="listen-all">${this.playingId ? t('drills.stop', undefined, 'Stop') : t('drills.listen_along', undefined, 'Listen along')}</button>`
       : '';
     const footer = score
-      ? `<div class="drill-score" aria-live="polite"><span class="drill-mono">${score.correct} / ${score.total}</span> correct</div>
+      ? `<div class="drill-score" aria-live="polite"><span class="drill-mono">${score.correct} / ${score.total}</span> ${t('drills.score_correct', undefined, 'correct')}</div>
          <button type="button" class="drill-btn" data-action="reset">${t('drills.try_again', undefined, 'Try again')}</button>`
       : `<button type="button" class="drill-btn" data-action="check">${t('drills.check_answers', undefined, 'Check answers')}</button>`;
     return `
@@ -203,7 +203,7 @@ export class DrillsDossier {
         body = `<p class="drill-prompt">${esc(item.prompt)}</p>${this.optionsHtml(item.id, item.options, resp, disabled, '')}`;
         break;
       case 'stress':
-        body = `<p class="drill-prompt">Stress pattern for <strong class="drill-mono">${esc(item.word)}</strong></p>${this.optionsHtml(item.id, item.options, resp, disabled, 'drill-mono')}`;
+        body = `<p class="drill-prompt">${t('drills.stress_for', undefined, 'Stress pattern for')} <strong class="drill-mono">${esc(item.word)}</strong></p>${this.optionsHtml(item.id, item.options, resp, disabled, 'drill-mono')}`;
         break;
       case 'gap': {
         const value = typeof resp === 'string' ? esc(resp) : '';
@@ -214,7 +214,7 @@ export class DrillsDossier {
       case 'truefalse':
         body = `<p class="drill-prompt">${esc(item.statement)}</p>
           <div class="drill-options">${[true, false].map(v => `
-            <button type="button" class="drill-option ${resp === v ? 'is-selected' : ''}" data-action="tf" data-item="${item.id}" data-value="${v}" aria-pressed="${resp === v}" ${disabled}>${v ? 'True' : 'False'}</button>`).join('')}
+            <button type="button" class="drill-option ${resp === v ? 'is-selected' : ''}" data-action="tf" data-item="${item.id}" data-value="${v}" aria-pressed="${resp === v}" ${disabled}>${v ? t('drills.true_btn', undefined, 'True') : t('drills.false_btn', undefined, 'False')}</button>`).join('')}
           </div>`;
         break;
       case 'match': {
@@ -233,7 +233,7 @@ export class DrillsDossier {
       }
     }
     const feedback = this.checked
-      ? `<p class="drill-answer">Answer: ${esc(answerText(item))}</p><p class="drill-why">${esc(item.why)}</p>`
+      ? `<p class="drill-answer">${t('drills.answer_prefix', undefined, 'Answer:')} ${esc(answerText(item))}</p><p class="drill-why">${esc(item.why)}</p>`
       : '';
     return `
       <div class="drill-item ${status} ${playing}" data-item-card="${item.id}">

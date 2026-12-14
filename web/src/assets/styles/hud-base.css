@@ -736,7 +736,7 @@ svg.icon.icon--solid .icon-fill,
 #settings-modal .hud-switch.active .switch-thumb,
 .hud-switch.active .switch-thumb {
   transform: translateX(20px) !important;
-  background: #080a0f !important;
+  background: var(--ink-inverted, #080a0f) !important;
 }
 
 /* Ghost buttons */
@@ -1204,6 +1204,29 @@ button:not(.btn-round):not(.btn-circle):not(.sheet-btn-close):not(.vault-btn-clo
 
 .workspace-active {
   pointer-events: auto !important;
+}
+
+/* Inline retry state when a lazy route chunk fails (offline PWA) */
+.route-load-error {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12, 12px);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: var(--space-16, 16px);
+  color: var(--ink-primary);
+}
+
+.route-load-error__msg {
+  margin: 0;
+  font-size: var(--font-body, 16px);
+  line-height: 1.5;
+}
+
+.route-load-error__retry {
+  min-height: var(--touch-target-min, 44px);
+  align-self: flex-start;
 }
 
 /* Crosshair Reticle Cursor - Disabled in favor of native OS pointer */
@@ -1732,7 +1755,8 @@ body.zen-active,
   transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-@media (max-width: 768px), (pointer: coarse) {
+@media (max-width: 768px),
+(pointer: coarse) {
   .zen-pill-exit {
     min-width: var(--touch-target-min, 44px);
     min-height: var(--touch-target-min, 44px);
@@ -2854,15 +2878,15 @@ body.zen-active,
 }
 
 .mistake-vault-sheet .drill-result-banner.is-success {
-  background: rgba(34, 197, 94, 0.15);
+  background: var(--good-soft, rgba(52, 211, 153, 0.16));
   border: 1px solid var(--good);
-  color: #86efac;
+  color: var(--ink-good);
 }
 
 .mistake-vault-sheet .drill-result-banner.is-failure {
-  background: rgba(239, 68, 68, 0.15);
+  background: var(--critical-soft, rgba(248, 113, 113, 0.16));
   border: 1px solid var(--critical);
-  color: #fca5a5;
+  color: var(--ink-critical);
 }
 
 /* ==========================================================================
@@ -3089,7 +3113,8 @@ body.zen-active,
   transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
-@media (max-width: 768px), (pointer: coarse) {
+@media (max-width: 768px),
+(pointer: coarse) {
   .commute-pill-group .pill-btn {
     min-height: var(--touch-target-min, 44px);
   }
@@ -3167,6 +3192,7 @@ body.zen-active,
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .app-hero-banner:hover .app-illustration,
   .dossier-card:hover .app-illustration,
   .atomic-card:hover .app-illustration {
@@ -3237,47 +3263,57 @@ body.zen-active,
     max-height: 105px;
     max-width: 150px;
   }
+
   .app-illustration.size-card {
     max-height: 90px;
     max-width: 130px;
   }
+
   .app-illustration.size-banner {
     max-height: 78px;
     max-width: 105px;
   }
+
   .app-illustration.size-empty {
     max-height: 90px;
     max-width: 130px;
   }
+
   .app-illustration.size-compact {
     max-height: 65px;
     max-width: 95px;
   }
+
   .app-hero-banner {
     flex-direction: row;
     align-items: center;
     padding: 10px 12px;
     gap: 8px;
   }
+
   .app-hero-banner-content {
     flex: 1 1 auto;
     min-width: 0;
   }
+
   .app-hero-banner-content .ie-title,
   .app-hero-banner-content h1,
   .app-hero-banner-content h2 {
     font-size: clamp(16px, 4.4vw, 18px) !important;
     line-height: 1.25 !important;
   }
+
   .app-hero-banner-content .ie-lead,
   .app-hero-banner-content p {
     font-size: 13px !important;
     line-height: 1.45 !important;
   }
+
   .app-hero-banner-art,
   .blitz-ready-card .app-illustration-wrap {
     display: none;
   }
+
   .ios-advisor-tip {
     padding: 12px;
     margin-bottom: 10px;
@@ -3415,7 +3451,9 @@ body.zen-active,
 }
 
 /* Suppress desktop keyboard shortcut badges and desktop-only hints on mobile/touch */
-@media (max-width: 768px), (pointer: coarse) {
+@media (max-width: 768px),
+(pointer: coarse) {
+
   .desktop-only,
   .kbd-only,
   .kbd-badge,
@@ -3602,7 +3640,7 @@ body:has(.floating-note-window.is-open) .toast-container {
   border: none;
   border-radius: var(--radius-btn, 10px);
   background: var(--accent-gold);
-  color: #0b1020;
+  color: var(--ink-inverted, #080a0f);
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
@@ -4274,4 +4312,45 @@ html[data-theme="light"] .ios-row-icon.is-tone-neutral {
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
+}
+
+.skyrim-ring-dot {
+  min-width: var(--touch-target-min, 44px);
+  min-height: var(--touch-target-min, 44px);
+  padding: 0;
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.skyrim-ring-dot::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.4);
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.skyrim-ring-dot.active::after {
+  width: 18px;
+  background: var(--accent-gold);
+}
+
+button.branch-summary-card,
+button.deck-badge {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+button.deck-badge {
+  width: auto;
 }

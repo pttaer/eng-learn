@@ -6,7 +6,7 @@
  */
 
 import { icon } from '../utils/icons';
-import { t } from '../core/i18n';
+import { t, I18n } from '../core/i18n';
 import { AcousticHaptics } from '../core/acoustic-haptics';
 import { HapticEngine } from '../core/haptic-engine';
 import { getDiscoveryTier } from '../core/progressive-guide';
@@ -35,13 +35,13 @@ const DEFAULT_NOTE: NoteItem = {
   content: `# 💡 Sổ tay ghi chú học tập
 
 - **Kéo thả linh hoạt:** Di chuyển biểu tượng sổ tay đến bất kỳ vị trí thuận tiện trên màn hình.
-- **Mẫu ghi chú nhanh:** Cung cấp sẵn mẫu dàn ý, bứt phá từ vựng, tóm tắt cốt lõi và IELTS.
+- **Mẫu ghi chú nhanh:** Cung cấp sẵn mẫu dàn ý, từ vựng trọng tâm, tóm tắt cốt lõi và kế hoạch học.
 - **Tự động lưu:** Mọi ghi chú đều được lưu tự động trên thiết bị của bạn.
 - **Phím tắt:** \`Alt+N\` bật/tắt nhanh, \`Esc\` thu nhỏ, \`Tab\` thụt dòng.
 
 ### Ghi chú mẫu
 - [ ] Ôn tập cấu trúc Đảo ngữ & Câu chẻ (Inversion & Clefting)
-- [ ] Viết dàn ý IELTS Task 2 cho đề bài Education
+- [ ] Viết dàn ý bài luận chủ đề Education (CEFR C1)
 - [ ] Ghi lại 3 cụm Collocations tâm đắc hôm nay`,
   category: 'brainstorm',
   createdAt: Date.now(),
@@ -279,13 +279,13 @@ export class FloatingNote {
     this.bubbleEl.id = 'floating-note-bubble';
     this.bubbleEl.setAttribute('role', 'button');
     this.bubbleEl.setAttribute('tabindex', '0');
-    this.bubbleEl.setAttribute('aria-label', 'Open Floating Scratchpad');
-    this.bubbleEl.setAttribute('title', 'Quick Notes (Drag anywhere, click to expand, Alt+N)');
+    this.bubbleEl.setAttribute('aria-label', t('note.bubble_aria', undefined, 'Open Quick Notes'));
+    this.bubbleEl.setAttribute('title', t('note.bubble_title', undefined, 'Quick Notes (Drag anywhere, click to open, Alt+N)'));
 
     this.bubbleEl.innerHTML = `
       <span class="bubble-grip" aria-hidden="true">${icon('grip', 13)}</span>
       <span class="bubble-icon" aria-hidden="true">${icon('note', 15)}</span>
-      <span class="bubble-label">Notes</span>
+      <span class="bubble-label">${t('note.bubble_label', undefined, 'Notes')}</span>
       <span class="bubble-badge" id="floating-note-bubble-badge">1</span>
     `;
     this.bubbleBadgeEl = this.bubbleEl.querySelector('#floating-note-bubble-badge') as HTMLElement;
@@ -325,7 +325,7 @@ export class FloatingNote {
         <button type="button" class="floating-cat-chip active" data-cat="all">${t('note.cat_all', undefined, 'All')}</button>
         <button type="button" class="floating-cat-chip" data-cat="brainstorm">${t('note.cat_brainstorm', undefined, '💡 Brainstorm')}</button>
         <button type="button" class="floating-cat-chip" data-cat="boost">${t('note.cat_boost', undefined, '⚡ Boost')}</button>
-        <button type="button" class="floating-cat-chip" data-cat="ponytail">${t('note.cat_ponytail', undefined, '✂️ Ponytail Ultra')}</button>
+        <button type="button" class="floating-cat-chip" data-cat="ponytail">${t('note.cat_ponytail', undefined, '✂️ Core Summary')}</button>
         <button type="button" class="floating-cat-chip" data-cat="ielts">${t('note.cat_ielts', undefined, '🎯 IELTS')}</button>
         <button type="button" class="floating-cat-chip" data-cat="vocab">${t('note.cat_vocab', undefined, '📚 Vocab')}</button>
         <button type="button" class="floating-cat-chip" data-cat="grammar">${t('note.cat_grammar', undefined, '⚡ Grammar')}</button>
@@ -358,9 +358,9 @@ export class FloatingNote {
 
       <footer class="floating-note-footer">
         <div class="floating-note-telemetry-left">
-          <span id="fn-word-count">0 words</span>
+          <span id="fn-word-count">${t('note.words_count', { count: 0 }, '0 words')}</span>
           <span>•</span>
-          <span id="fn-char-count">0 chars</span>
+          <span id="fn-char-count">${t('note.chars_count', { count: 0 }, '0 chars')}</span>
         </div>
         <div class="floating-note-telemetry-right">
           <span id="fn-save-status"><span class="save-status-dot"></span>${t('note.saved', undefined, 'Saved')}</span>
@@ -466,26 +466,38 @@ export class FloatingNote {
 
     // 6. Quick Tool Buttons: Outline, High-Impact Goal, Core Summary, IELTS Blueprint
     this.windowEl.querySelector('#fn-tool-brainstorm')?.addEventListener('click', () => {
+      const isVi = I18n.getLocale() === 'vi';
       this.insertTemplate(
-        `### 💡 Dàn ý & Chiến lược học\n- **Mục tiêu chính:** \n- **Ý chính & Luận điểm:** \n- **Từ vựng & Cấu trúc trọng tâm:** \n- **Hành động cụ thể:** \n  - [ ] `
+        isVi
+          ? `### 💡 Dàn ý & Chiến lược học\n- **Mục tiêu chính:** \n- **Ý chính & Luận điểm:** \n- **Từ vựng & Cấu trúc trọng tâm:** \n- **Hành động cụ thể:** \n  - [ ] `
+          : `### 💡 Outline & Study Plan\n- **Main Goal:** \n- **Key Points & Arguments:** \n- **Target Vocabulary & Structures:** \n- **Action Items:** \n  - [ ] `
       );
     });
 
     this.windowEl.querySelector('#fn-tool-boost')?.addEventListener('click', () => {
+      const isVi = I18n.getLocale() === 'vi';
       this.insertTemplate(
-        `### ⚡ Mục tiêu bứt phá\n- **Kỹ năng cần cải thiện:** \n- **Cụm từ then chốt (Collocations):** \n- **Mẫu câu ghi nhớ sâu:** \n- **Mục tiêu luyện tập hôm nay:** \n  - [ ] `
+        isVi
+          ? `### ⚡ Mục tiêu trọng tâm\n- **Kỹ năng cần cải thiện:** \n- **Cụm từ then chốt (Collocations):** \n- **Mẫu câu ghi nhớ sâu:** \n- **Mục tiêu luyện tập hôm nay:** \n  - [ ] `
+          : `### ⚡ Focus Goal\n- **Skill to Improve:** \n- **Key Collocations:** \n- **Sentences to Remember:** \n- **Today's Practice Goal:** \n  - [ ] `
       );
     });
 
     this.windowEl.querySelector('#fn-tool-ponytail')?.addEventListener('click', () => {
+      const isVi = I18n.getLocale() === 'vi';
       this.insertTemplate(
-        `### ✂️ Tóm tắt cốt lõi\n- **Điểm quan trọng nhất:** \n- **Quy tắc / Bài học rút ra:** \n- **Ví dụ ngắn gọn:** \n- **Lỗi cần tránh:** `
+        isVi
+          ? `### ✂️ Tóm tắt cốt lõi\n- **Điểm quan trọng nhất:** \n- **Quy tắc / Bài học rút ra:** \n- **Ví dụ ngắn gọn:** \n- **Lỗi cần tránh:** `
+          : `### ✂️ Core Summary\n- **Main Point:** \n- **Rule / Key Takeaway:** \n- **Short Example:** \n- **Mistake to Avoid:** `
       );
     });
 
     this.windowEl.querySelector('#fn-tool-ielts')?.addEventListener('click', () => {
+      const isVi = I18n.getLocale() === 'vi';
       this.insertTemplate(
-        `### 🎯 Kế hoạch IELTS Academic\n- **Mục tiêu Band:** 7.5+\n- **Dạng bài / Đề bài:** \n- **Từ vựng nâng cao (Lexical Resource):** \n- **Cấu trúc ngữ pháp đa dạng:** \n- **Ý tưởng triển khai:** \n  1. \n  2. `
+        isVi
+          ? `### 🎯 Kế hoạch Học thuật\n- **Mục tiêu CEFR:** C1–C2\n- **Chủ đề / Đề bài:** \n- **Từ vựng nâng cao:** \n- **Cấu trúc ngữ pháp đa dạng:** \n- **Ý tưởng triển khai:** \n  1. \n  2. `
+          : `### 🎯 Academic Study Plan\n- **Target CEFR:** C1-C2\n- **Topic / Prompt:** \n- **Advanced Vocabulary:** \n- **Grammar Structures:** \n- **Outline Ideas:** \n  1. \n  2. `
       );
     });
 
@@ -789,11 +801,11 @@ export class FloatingNote {
     if (this.isMaximizedState) {
       this.windowEl.classList.add('is-maximized');
       this.maximizeBtnEl.innerHTML = icon('minimize', 13);
-      this.maximizeBtnEl.setAttribute('title', 'Restore Compact Size');
+      this.maximizeBtnEl.setAttribute('title', t('note.restore_size', undefined, 'Restore Compact Size'));
     } else {
       this.windowEl.classList.remove('is-maximized');
       this.maximizeBtnEl.innerHTML = icon('maximize', 13);
-      this.maximizeBtnEl.setAttribute('title', 'Maximize Window');
+      this.maximizeBtnEl.setAttribute('title', t('note.maximize_window', undefined, 'Maximize Window'));
     }
     localStorage.setItem(STORAGE_MAXIMIZED_KEY, String(this.isMaximizedState));
     this.clampWindowPosition();
@@ -842,7 +854,7 @@ export class FloatingNote {
       tab.dataset.id = note.id;
       tab.innerHTML = `
         <span class="tab-icon" aria-hidden="true">${this.getCategoryIcon(note.category)}</span>
-        <span class="tab-title-text">${note.title || 'Untitled Note'}</span>
+        <span class="tab-title-text">${note.title || t('note.untitled', undefined, 'Untitled Note')}</span>
       `;
       tab.addEventListener('click', () => {
         this.activeNoteId = note.id;
@@ -906,7 +918,7 @@ export class FloatingNote {
       // If only one note exists, simply clear content
       const note = this.getActiveNote();
       if (note) {
-        note.title = 'Quick Scratchpad';
+        note.title = t('note.scratchpad_default', undefined, 'Quick Notes');
         note.content = '';
         note.updatedAt = Date.now();
         this.saveNotes();

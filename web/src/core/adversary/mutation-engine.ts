@@ -1,5 +1,6 @@
 // web/src/core/adversary/mutation-engine.ts
 import { CognitiveBottleneck, BottleneckMutationStage } from './types';
+import { t } from '../i18n';
 
 export interface AdversaryChallenge {
   bottleneckId: string;
@@ -13,28 +14,28 @@ export interface AdversaryChallenge {
 }
 
 const STAGE_CONFIGS: Record<BottleneckMutationStage, {
-  instruction: string;
+  instruction: () => string;
   prompt: (p: string) => string;
   timeLimitSec: number;
   context: (b: CognitiveBottleneck) => string;
 }> = {
   isolation: {
-    instruction: 'Cognitive Flaw Isolation: Identify and repair the syntactic violation.',
+    instruction: () => t('adversary.iso_inst', undefined, 'Spot the Error: Find and fix the grammar mistake.'),
     prompt: p => p,
     timeLimitSec: 15,
-    context: b => `Historical Telemetry: You experienced ${b.failCount} slips on this exact pattern.`
+    context: b => t('adversary.iso_ctx', { count: b.failCount }, `History: You slipped on this pattern ${b.failCount} times.`)
   },
   permutation: {
-    instruction: 'Syntactic Permutation: The target pattern has shifted into a formal subordinate clause.',
-    prompt: p => `Rewrite or complete without the habitual slip: "${p}"`,
+    instruction: () => t('adversary.perm_inst', undefined, 'Sentence Shift: The pattern is now inside a formal subordinate clause.'),
+    prompt: p => t('adversary.perm_prompt', { prompt: p }, `Rewrite or complete without the usual slip: "${p}"`),
     timeLimitSec: 20,
-    context: () => 'Stage 2 Permutation: Demonstrating deep mastery beyond rote sentence recall.'
+    context: () => t('adversary.perm_ctx', undefined, 'Stage 2: Use the pattern in a new structure.')
   },
   cross_skill: {
-    instruction: 'Cross-Skill Transfer Challenge: Reflexive deployment under speed constraint.',
+    instruction: () => t('adversary.cross_inst', undefined, 'Speed Check: Use the correct pattern under time pressure.'),
     prompt: p => p,
     timeLimitSec: 10,
-    context: () => 'Stage 3 Transfer: Final verification before this engram is certified Fossilization Broken.'
+    context: () => t('adversary.cross_ctx', undefined, 'Stage 3: Final check to clear this recurring mistake.')
   }
 };
 
@@ -44,7 +45,7 @@ export class MutationEngine {
     return {
       bottleneckId: bottleneck.id,
       stage: bottleneck.mutationStage,
-      instruction: cfg.instruction,
+      instruction: cfg.instruction(),
       prompt: cfg.prompt(bottleneck.basePrompt),
       expectedAnswer: bottleneck.expectedAnswer,
       timeLimitSec: cfg.timeLimitSec,

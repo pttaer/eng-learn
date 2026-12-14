@@ -32,14 +32,13 @@ export function renderWorldEnglishesPanel(): HTMLElement {
       <section class="world-panel-card">
         <div class="world-head-row">
           <div>
-            <span class="drill-kicker">CROSS-BORDER COMPREHENSION // WORLD ENGLISHES</span>
+            <span class="drill-kicker">${t('world.kicker_cross', undefined, 'GLOBAL LISTENING · WORLD ENGLISHES')}</span>
             <h3 class="world-title">${t('world.title', undefined, 'Decoding Global Accents & Connected Speech')}</h3>
           </div>
         </div>
 
         <p class="drill-note">
-          Vietnamese students struggle with real English because English is <strong>stress-timed</strong> with vowel reduction to Schwa (/ə/),
-          while Vietnamese is <strong>syllable-timed</strong>. Train your ears to decode connected speech elision and navigate global dialects.
+          ${t('world.intro_desc', undefined, 'English is <strong>stress-timed</strong> and often reduces unstressed vowels to schwa (/ə/), while Vietnamese is <strong>syllable-timed</strong>. Train your ear for connected speech and global accents.')}
         </p>
 
         <div class="world-mode-bar" role="tablist">
@@ -47,7 +46,7 @@ export function renderWorldEnglishesPanel(): HTMLElement {
             ${t('world.mode_matrix', undefined, '🌐 1. Dialect Cross-Comparator (US / UK / AU / IN)')}
           </button>
           <button type="button" class="world-mode-btn ${currentMode === 'ghosts' ? 'active' : ''}" data-mode="ghosts">
-            ${t('world.mode_ghosts', undefined, '👻 2. Ghost Word Hunter (Connected Speech Demasking)')}
+            ${t('world.mode_ghosts', undefined, '👻 2. Ghost Word Hunter (Spotting Reduced Words)')}
           </button>
         </div>
 

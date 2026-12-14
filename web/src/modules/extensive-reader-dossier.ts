@@ -107,8 +107,8 @@ export class ExtensiveReaderDossier {
         <!-- Header & Control Bar -->
         <div class="dossier-control-bar" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-hairline); padding-bottom: 12px; gap: 12px;">
           <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-            <span class="telemetry-label" style="color: var(--accent-gold); font-weight: 700;">COMPREHENSIBLE INPUT // EXTENSIVE IMMERSION</span>
-            <span class="hud-status-badge" style="background: var(--good-soft); color: var(--good); border: none;">0 FORCED QUIZZES</span>
+            <span class="telemetry-label" style="color: var(--accent-gold); font-weight: 700;">${t('reader.immersion_kicker', undefined, 'COMPREHENSIBLE INPUT · FREE READING')}</span>
+            <span class="hud-status-badge" style="background: var(--good-soft); color: var(--good); border: none;">${t('reader.zero_quizzes', undefined, 'NO QUIZZES')}</span>
             ${levelRowHtml(this.allArticles, this.activeLevel)}
           </div>
           
@@ -124,10 +124,10 @@ export class ExtensiveReaderDossier {
 
         <!-- Session Telemetry Bar -->
         <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: var(--bg-surface-sunk); border-radius: var(--radius-squircle-sm, 10px); font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-secondary);">
-          <div>GENRE: <strong style="color: var(--accent-gold);">${article.genre.toUpperCase()}</strong></div>
-          <div>WORDS: <strong style="color: var(--ink-primary);">${article.wordCount}</strong></div>
-          <div>SAVED WORDS: <strong style="color: var(--good);" class="val-saved-count">${this.savedWordsCount}</strong></div>
-          <div>IMMERSION TIME: <strong style="color: var(--ink-primary);" class="val-session-time">${new Date(this.sessionSeconds * 1000).toISOString().slice(14, 19)}</strong></div>
+          <div>${t('reader.genre_label', undefined, 'GENRE:')} <strong style="color: var(--accent-gold);">${article.genre.toUpperCase()}</strong></div>
+          <div>${t('reader.words_label', undefined, 'WORDS:')} <strong style="color: var(--ink-primary);">${article.wordCount}</strong></div>
+          <div>${t('reader.saved_words_label', undefined, 'SAVED WORDS:')} <strong style="color: var(--good);" class="val-saved-count">${this.savedWordsCount}</strong></div>
+          <div>${t('reader.time_label', undefined, 'READING TIME:')} <strong style="color: var(--ink-primary);" class="val-session-time">${new Date(this.sessionSeconds * 1000).toISOString().slice(14, 19)}</strong></div>
         </div>
 
         <!-- Article Presentation Card -->
@@ -136,7 +136,7 @@ export class ExtensiveReaderDossier {
             ${article.title}
           </h2>
           <div style="font-size: var(--font-kicker); color: var(--ink-muted); margin-bottom: 20px; letter-spacing: 0.05em;">
-            ${article.stage} • TAP ANY WORD FOR SEAMLESS INSTANT LOOKUP & SRS ADDITION
+            ${t('reader.tap_lookup_hint', { stage: article.stage }, `${article.stage} · TAP ANY WORD FOR INSTANT LOOKUP & SRS SAVE`)}
           </div>
 
           <!-- Interactive Clickable Word Passage -->
@@ -147,14 +147,14 @@ export class ExtensiveReaderDossier {
           <!-- Bottom Action: Finish Immersion -->
           <div style="margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border-hairline); display: flex; justify-content: space-between; align-items: center;">
             <button class="hud-btn btn-finish-passage" style="background: var(--accent-gold); color: var(--bg-canvas); padding: 10px 20px; font-weight: 700; border: none; border-radius: var(--radius-btn, 10px); box-shadow: var(--shadow-glow);">
-              ✓ Finish Reading (+${article.wordCount} words)
+              ${t('reader.finish_btn', { count: article.wordCount }, `✓ Finish Reading (+${article.wordCount} words)`)}
             </button>
             <div style="display: flex; gap: 8px;">
               <button class="hud-btn btn-prev-article" ${this.currentIndex === 0 ? 'disabled' : ''} style="border-radius: var(--radius-btn, 10px);">
-                ${icon('arrowLeft')} Prev
+                ${icon('arrowLeft')} ${t('reader.prev_btn', undefined, 'Prev')}
               </button>
               <button class="hud-btn btn-next-article" ${this.currentIndex === this.articles.length - 1 ? 'disabled' : ''} style="border-radius: var(--radius-btn, 10px);">
-                Next ${icon('arrowRight')}
+                ${t('reader.next_btn', undefined, 'Next')} ${icon('arrowRight')}
               </button>
             </div>
           </div>
@@ -325,12 +325,12 @@ export class ExtensiveReaderDossier {
 
       ${vietnamese ? `
         <div style="font-size: var(--font-kicker); line-height: 1.4; color: var(--ink-primary); background: var(--bg-surface-sunk); padding: 6px 10px; border-radius: 6px; margin-bottom: 12px; border-left: 2px solid var(--accent-gold);">
-          <strong style="color: var(--accent-gold);">Nghĩa:</strong> ${vietnamese}
+          <strong style="color: var(--accent-gold);">${t('reader.meaning_label', undefined, 'Meaning:')}</strong> ${vietnamese}
         </div>
       ` : ''}
 
       <button type="button" class="btn-popover-save hud-btn" style="width: 100%; justify-content: center; padding: 8px 0; background: var(--good-soft); color: var(--good); border: 1px solid var(--good-border); font-weight: 700; border-radius: var(--radius-btn, 10px);">
-        ☆ Save to SRS Constellation
+        ${t('reader.save_srs_btn', undefined, 'Save to Review List')}
       </button>
     `;
 

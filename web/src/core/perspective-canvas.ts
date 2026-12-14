@@ -67,7 +67,12 @@ export class PerspectiveCanvas {
   private animFrameId: number | null = null;
   private motionObserver: MutationObserver | null = null;
 
-  constructor(canvas: HTMLCanvasElement, collocations: any[]) {
+  /** Allows the shell to hydrate the pool after boot (collocations JSON is loaded lazily). */
+  public setCollocations(collocations: any[]): void {
+    this.collocationsPool = collocations;
+  }
+
+  constructor(canvas: HTMLCanvasElement, collocations: any[] = []) {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d', { alpha: false })!;
     this.urchin = new SeaUrchin();

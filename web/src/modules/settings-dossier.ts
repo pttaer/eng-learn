@@ -325,7 +325,7 @@ export class SettingsDossier {
             <!-- Language Selector -->
             <div style="display: flex; flex-direction: column; gap: 6px; grid-column: 1 / -1;">
               <span style="font-size: var(--font-kicker); color: var(--ink-muted); font-weight: 600; text-transform: uppercase;">
-                ${t('settings.language', undefined, 'Ngôn ngữ giao diện (Interface Language)')}:
+                ${t('settings.language', undefined, 'Interface Language')}:
               </span>
               <div style="display: flex; gap: 8px;">
                 <button type="button" class="hud-btn btn-locale-choice ${I18n.getLocale() === 'en' ? 'active' : ''}" data-locale="en" style="flex: 1; min-height: var(--touch-target-min, 44px); justify-content: center; font-weight: 600;">

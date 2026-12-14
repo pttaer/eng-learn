@@ -850,7 +850,7 @@ export class ExamCockpitDossier {
 
             <p class="cd-paragraph" data-paragraph="F">
               <span class="cd-p-marker">Paragraph F</span>
-              Ultimately, language evolved not merely as an acoustic signal system, but as an engine of cognitive representation. Through recursive syntax, humans conceptualize past and future, formulate counterfactual hypotheses, transmit cumulative cultural innovations across generations, and establish intricate institutional cooperation on a global planetary scale.
+              Ultimately, language evolved as an engine of cognitive representation rather than just an acoustic signal system. Through recursive syntax, humans conceptualize past and future, formulate counterfactual hypotheses, transmit cumulative cultural innovations across generations, and establish intricate institutional cooperation on a global planetary scale.
             </p>
           </article>
         `;
@@ -921,7 +921,7 @@ export class ExamCockpitDossier {
           ` : ''}
           ${q.isFlagged ? `<span class="cd-flagged-tag">${t('cockpit.flagged_tag', undefined, '🚩 Flagged for review')}</span>` : ''}
           ${this.isReviewMode ? `
-            <span class="cd-review-badge ${isCorrect ? 'is-correct' : 'is-incorrect'}" style="font-weight: 700; font-size: var(--font-kicker); padding: 2px 8px; border-radius: 4px; background: ${isCorrect ? 'rgba(16,185,129,0.2)' : 'rgba(239,68,68,0.2)'}; color: ${isCorrect ? '#10b981' : '#ef4444'};">
+            <span class="cd-review-badge ${isCorrect ? 'is-correct' : 'is-incorrect'}" style="font-weight: 700; font-size: var(--font-kicker); padding: 2px 8px; border-radius: 4px; background: ${isCorrect ? 'var(--good-soft)' : 'var(--critical-soft)'}; color: ${isCorrect ? 'var(--ink-good)' : 'var(--ink-critical)'};">
               ${isCorrect ? t('cockpit.correct', undefined, '✓ Correct') : t('cockpit.incorrect', undefined, '✗ Incorrect')}
             </span>
           ` : ''}
@@ -962,7 +962,7 @@ export class ExamCockpitDossier {
 
         ${this.isReviewMode ? `
           <div class="cd-review-explanation-box">
-            <div style="font-weight: 700; margin-bottom: 4px; color: ${isCorrect ? '#10b981' : '#ef4444'};">
+            <div style="font-weight: 700; margin-bottom: 4px; color: ${isCorrect ? 'var(--ink-good)' : 'var(--ink-critical)'};">
               ${isCorrect ? t('cockpit.verified_text', undefined, '✓ Verified Against Text') : t('cockpit.correct_ans_is', { ans: this.escapeHtml(q.correctAnswer || '') }, `✗ Correct Answer: "${this.escapeHtml(q.correctAnswer || '')}"`)}
             </div>
             <div style="font-size: var(--font-body-compact); color: var(--ink-secondary); line-height: 1.5;">

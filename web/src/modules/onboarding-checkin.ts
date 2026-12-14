@@ -50,7 +50,7 @@ const JOURNEY_OPTIONS: readonly JourneyOption[] = [
     titleKey: 'onboard.journey_restart_title',
     titleFallback: 'Started & stopped a few times',
     descKey: 'onboard.journey_restart_desc',
-    descFallback: 'No guilt — short daily sessions to rebuild momentum.',
+    descFallback: 'No guilt. Short daily sessions to rebuild momentum.',
   },
   {
     id: 'stuck',
@@ -179,9 +179,11 @@ export class OnboardingCheckin {
 
   public static close(): void {
     if (this.activeInstance) {
+      const opener = this.activeInstance.opener;
       document.removeEventListener('keydown', this.activeInstance.keyHandler, true);
       this.activeInstance.overlay.remove();
       this.activeInstance = null;
+      opener?.focus();
     }
   }
 
@@ -203,6 +205,24 @@ export class OnboardingCheckin {
     document.body.appendChild(this.overlay);
 
     this.keyHandler = (e: KeyboardEvent) => {
+      if (e.key === 'Tab') {
+        const focusables = Array.from(
+          this.overlay.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !this.overlay.contains(document.activeElement))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (document.activeElement === last || !this.overlay.contains(document.activeElement))) {
+          e.preventDefault();
+          first.focus();
+        }
+        return;
+      }
       if (e.key === 'Escape') {
         e.preventDefault();
         e.stopPropagation();
@@ -223,6 +243,10 @@ export class OnboardingCheckin {
         ${inner}
       </div>
     `;
+    if (!this.overlay.contains(document.activeElement)) {
+      const firstFocusable = this.overlay.querySelector<HTMLElement>('button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      firstFocusable?.focus();
+    }
   }
 
   private renderProgressHeader(stepNum: 1 | 2 | 3): string {
@@ -271,7 +295,7 @@ export class OnboardingCheckin {
         }).join('')}
       </div>
       <div style="display: flex; justify-content: flex-end; margin-top: 18px;">
-        <button type="button" class="hud-btn onboard-next-btn" style="width: 100%; justify-content: center; min-height: 44px; padding: 12px 16px; font-weight: 700; border: none; background: var(--accent-gold, #a5b4fc); color: #080a0f; border-radius: var(--radius-btn, 10px);">
+        <button type="button" class="hud-btn onboard-next-btn" style="width: 100%; justify-content: center; min-height: 44px; padding: 12px 16px; font-weight: 700; border: none; background: var(--accent-gold, #a5b4fc); color: var(--ink-inverted, #080a0f); border-radius: var(--radius-btn, 10px);">
           ${t('common.next', undefined, 'Next')}
         </button>
       </div>
@@ -305,7 +329,7 @@ export class OnboardingCheckin {
         ${t('onboard.step2_title', undefined, 'Which description feels closest to you right now?')}
       </h2>
       <p style="margin: 0 0 16px 0; font-size: var(--font-body-compact); line-height: 1.5; color: var(--ink-secondary);">
-        ${t('onboard.step2_subtitle', undefined, 'No test needed — just pick what sounds like you. You can adjust anytime.')}
+        ${t('onboard.step2_subtitle', undefined, 'No test needed. Just pick what sounds like you; you can adjust anytime.')}
       </p>
       <div style="display: flex; flex-direction: column; gap: 10px;">
         ${LEVEL_FEEL_OPTIONS.map(opt => {
@@ -382,7 +406,7 @@ export class OnboardingCheckin {
         <button type="button" class="hud-btn onboard-back-btn" style="min-height: 44px; padding: 0 16px; border: 1px solid var(--border-hairline); border-radius: var(--radius-btn, 10px); color: var(--ink-secondary);">
           ${t('onboard.back', undefined, 'Back')}
         </button>
-        <button type="button" class="hud-btn onboard-finish-btn" style="flex: 1; justify-content: center; min-height: 44px; padding: 12px 16px; font-weight: 700; border: none; background: var(--accent-gold, #a5b4fc); color: #080a0f; border-radius: var(--radius-btn, 10px);">
+        <button type="button" class="hud-btn onboard-finish-btn" style="flex: 1; justify-content: center; min-height: 44px; padding: 12px 16px; font-weight: 700; border: none; background: var(--accent-gold, #a5b4fc); color: var(--ink-inverted, #080a0f); border-radius: var(--radius-btn, 10px);">
           ${t('onboard.finish_btn', undefined, 'Start my personalized plan')}
         </button>
       </div>
@@ -460,7 +484,7 @@ export class OnboardingCheckin {
         <button type="button" class="hud-btn onboard-skip-back-btn" style="min-height: 44px; padding: 0 16px; border: 1px solid var(--border-hairline); border-radius: var(--radius-btn, 10px); color: var(--ink-secondary);">
           ${t('onboard.back', undefined, 'Back')}
         </button>
-        <button type="button" class="hud-btn onboard-skip-done-btn" style="flex: 1; justify-content: center; min-height: 44px; padding: 12px 16px; font-weight: 700; border: none; background: var(--accent-gold, #a5b4fc); color: #080a0f; border-radius: var(--radius-btn, 10px);">
+        <button type="button" class="hud-btn onboard-skip-done-btn" style="flex: 1; justify-content: center; min-height: 44px; padding: 12px 16px; font-weight: 700; border: none; background: var(--accent-gold, #a5b4fc); color: var(--ink-inverted, #080a0f); border-radius: var(--radius-btn, 10px);">
           ${t('common.done', undefined, 'Done')} (${this.level})
         </button>
       </div>

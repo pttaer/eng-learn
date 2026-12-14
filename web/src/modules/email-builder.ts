@@ -13,8 +13,18 @@ interface Tile { category: string; phrase: string; register: Register }
 interface Scenario { id: string; title: string; recipient: string; goal: string; registers: Record<Register, string> }
 
 const REGISTERS: Register[] = ['informal', 'neutral', 'formal'];
-const REGISTER_LABEL: Record<Register, string> = { informal: 'Informal', neutral: 'Neutral', formal: 'Formal' };
-const CATEGORIES = ['Opening', 'Context', 'The ask', 'Softening', 'Sign-off'];
+const getRegisterLabel = (r: Register): string => {
+  if (r === 'informal') return t('email.reg_informal', undefined, 'Informal');
+  if (r === 'formal') return t('email.reg_formal', undefined, 'Formal');
+  return t('email.reg_neutral', undefined, 'Neutral');
+};
+const CATEGORIES = [
+  { id: 'Opening', key: 'email.cat_opening' },
+  { id: 'Context', key: 'email.cat_context' },
+  { id: 'The ask', key: 'email.cat_ask' },
+  { id: 'Softening', key: 'email.cat_softening' },
+  { id: 'Sign-off', key: 'email.cat_signoff' },
+];
 
 const esc = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
 
@@ -52,17 +62,17 @@ export function renderEmailBuilder(): HTMLElement {
     <button type="button" class="drill-chip" data-scenario="${i}" aria-pressed="${i === scenarioIndex}">${esc(s.title)}</button>`).join('');
 
   const tiles = CATEGORIES.map(cat => {
-    const items = data.tiles.filter(t => t.category === cat);
-    return `<section class="email-tile-group"><h3 class="drill-kicker">${esc(cat)}</h3><div class="email-tiles">${items.map(t => `
-      <button type="button" class="email-tile email-tile-${t.register}" data-phrase="${esc(t.phrase)}">${esc(t.phrase)}</button>`).join('')}</div></section>`;
+    const items = data.tiles.filter(tile => tile.category === cat.id);
+    return `<section class="email-tile-group"><h3 class="drill-kicker">${esc(t(cat.key, undefined, cat.id))}</h3><div class="email-tiles">${items.map(tile => `
+      <button type="button" class="email-tile email-tile-${tile.register}" data-phrase="${esc(tile.phrase)}">${esc(tile.phrase)}</button>`).join('')}</div></section>`;
   }).join('');
 
   root.innerHTML = `
     <p class="drill-note">${t('email.goal_label', undefined, 'Goal')}: ${esc(scenario.goal)} • ${t('email.to_label', undefined, 'To')}: ${esc(scenario.recipient)}</p>
     <div class="drill-chips" role="group" aria-label="${t('email.scenario_chips_aria', undefined, 'Select scenario')}">${scenarioButtons}</div>
     <div class="email-register">
-      <label class="drill-kicker" for="email-register-slider">${t('email.tone_label', undefined, 'Tone')}: <span class="drill-mono" data-register-label>${REGISTER_LABEL[register]}</span></label>
-      <input type="range" id="email-register-slider" class="email-slider" min="0" max="2" step="1" value="${registerIndex}" aria-valuetext="${REGISTER_LABEL[register]}">
+      <label class="drill-kicker" for="email-register-slider">${t('email.tone_label', undefined, 'Tone')}: <span class="drill-mono" data-register-label>${getRegisterLabel(register)}</span></label>
+      <input type="range" id="email-register-slider" class="email-slider" min="0" max="2" step="1" value="${registerIndex}" aria-valuetext="${getRegisterLabel(register)}">
       <div class="email-register-scale drill-mono"><span>${t('email.reg_informal', undefined, 'Informal')}</span><span>${t('email.reg_neutral', undefined, 'Neutral')}</span><span>${t('email.reg_formal', undefined, 'Formal')}</span></div>
     </div>
     <pre class="email-sample" data-sample>${esc(scenario.registers[register])}</pre>

@@ -70,7 +70,7 @@ const FALLBACK_WORDS: WidgetCustomWord[] = [
     phonetic: '/ɪˈfem.ər.əl/ • adj',
     definition: 'Lasting for only a short period of time; fleeting or transient.',
     vietnamese: 'phù du, ngắn ngủi, sớm nở tối tàn',
-    example: '“Fame in the digital era is intensely ephemeral, vanishing as swiftly as it emerges.”',
+    example: '"Fame in the digital era is intensely ephemeral, vanishing as swiftly as it emerges."',
     tags: 'Collocations: ephemeral nature, ephemeral pleasure  •  Synonyms: transient, fleeting'
   },
   {
@@ -78,7 +78,7 @@ const FALLBACK_WORDS: WidgetCustomWord[] = [
     phonetic: '/juːˈbɪk.wɪ.təs/ • adj',
     definition: 'Present, appearing, or found everywhere simultaneously.',
     vietnamese: 'phổ biến khắp nơi, đâu đâu cũng thấy',
-    example: '“Mobile devices have become ubiquitous in daily modern life.”',
+    example: '"Mobile devices have become ubiquitous in daily modern life."',
     tags: 'Collocations: ubiquitous presence, ubiquitous influence  •  Synonyms: omnipresent, pervasive'
   },
   {
@@ -86,7 +86,7 @@ const FALLBACK_WORDS: WidgetCustomWord[] = [
     phonetic: '/ˈpær.ə.daɪm/ • n',
     definition: 'A typical example, pattern, model, or conceptual framework.',
     vietnamese: 'mô hình, khuôn mẫu chuẩn mực',
-    example: '“The shift marked an entirely new paradigm in economic thought.”',
+    example: '"The shift marked an entirely new paradigm in economic thought."',
     tags: 'Collocations: paradigm shift, dominant paradigm  •  Synonyms: archetype, model, standard'
   },
   {
@@ -94,7 +94,7 @@ const FALLBACK_WORDS: WidgetCustomWord[] = [
     phonetic: '/ˈseɪ.li.ənt/ • adj',
     definition: 'Most noticeable, prominent, or of pivotal importance.',
     vietnamese: 'nổi bật, then chốt, đáng chú ý nhất',
-    example: '“She highlighted the salient features of the academic proposal.”',
+    example: '"She highlighted the salient features of the academic proposal."',
     tags: 'Collocations: salient point, salient feature  •  Synonyms: prominent, conspicuous, pivotal'
   },
   {
@@ -102,7 +102,7 @@ const FALLBACK_WORDS: WidgetCustomWord[] = [
     phonetic: '/ˈmɪt.ɪ.ɡeɪt/ • v',
     definition: 'Make less severe, serious, painful, or damaging.',
     vietnamese: 'làm giảm nhẹ, xoa dịu, giảm thiểu tác hại',
-    example: '“Stringent safeguards mitigate systemic failure risk.”',
+    example: '"Stringent safeguards mitigate systemic failure risk."',
     tags: 'Collocations: mitigate risk, mitigate impact  •  Synonyms: alleviate, attenuate, reduce'
   },
   {
@@ -110,7 +110,7 @@ const FALLBACK_WORDS: WidgetCustomWord[] = [
     phonetic: '/ˌdʒʌk.stəˈpəʊz/ • v',
     definition: 'Place close together for contrasting effect.',
     vietnamese: 'đặt cạnh nhau để làm nổi bật tương phản',
-    example: '“The essay juxtaposes urban decay and modern high-tech.”',
+    example: '"The essay juxtaposes urban decay with modern technology."',
     tags: 'Collocations: juxtapose with, starkly juxtaposed  •  Synonyms: compare, contrast, collate'
   },
   {
@@ -118,7 +118,7 @@ const FALLBACK_WORDS: WidgetCustomWord[] = [
     phonetic: '/ˈplɔː.zə.bəl/ • adj',
     definition: 'Reasonable or probable; having an appearance of truth.',
     vietnamese: 'hợp lý, đáng tin cậy, có thể xảy ra',
-    example: '“The investigator offered a plausible explanation for the anomaly.”',
+    example: '"The investigator offered a plausible explanation for the anomaly."',
     tags: 'Collocations: plausible explanation, highly plausible  •  Synonyms: credible, believable'
   },
   {
@@ -126,7 +126,7 @@ const FALLBACK_WORDS: WidgetCustomWord[] = [
     phonetic: '/ɪɡˈzæs.ə.beɪt/ • v',
     definition: 'Make a problem, bad situation, or negative feeling worse.',
     vietnamese: 'làm trầm trọng thêm, làm xấu đi tình hình',
-    example: '“Budget cutbacks will exacerbate the existing labor shortage.”',
+    example: '"Budget cutbacks will exacerbate the existing labor shortage."',
     tags: 'Collocations: exacerbate tension, exacerbate crisis  •  Synonyms: aggravate, worsen'
   },
   {
@@ -134,7 +134,7 @@ const FALLBACK_WORDS: WidgetCustomWord[] = [
     phonetic: '/prəˈpəʊ.nənt/ • n',
     definition: 'A person who advocates a theory, proposal, or course of action.',
     vietnamese: 'người ủng hộ tích cực, người đề xướng',
-    example: '“He was an articulate proponent of sustainable clean energy.”',
+    example: '"He was an articulate proponent of sustainable clean energy."',
     tags: 'Collocations: leading proponent, vocal proponent  •  Synonyms: advocate, champion'
   },
   {
@@ -142,7 +142,7 @@ const FALLBACK_WORDS: WidgetCustomWord[] = [
     phonetic: '/præɡˈmæt.ɪk/ • adj',
     definition: 'Dealing with things sensibly and realistically based on practical results.',
     vietnamese: 'thực tế, thực dụng, trọng tính khả thi',
-    example: '“They adopted a pragmatic approach to resolve the complex dilemma.”',
+    example: '"They adopted a pragmatic approach to resolve the complex dilemma."',
     tags: 'CEFR: C1  •  Collocations: pragmatic approach, pragmatic solution'
   }
 ];
@@ -153,7 +153,7 @@ const STARTER_WORDS: WidgetCustomWord[] = [
     phonetic: '/əˈdæpt/ • v',
     definition: 'To change your behavior or ideas to fit a new situation.',
     vietnamese: 'thích nghi, điều chỉnh cho phù hợp',
-    example: '“Students adapt quickly when practice stays short and clear.”',
+    example: '"Students adapt quickly when practice stays short and clear."',
     tags: 'CEFR: B1  •  Collocations: adapt to, adapt quickly'
   },
   {
@@ -161,7 +161,7 @@ const STARTER_WORDS: WidgetCustomWord[] = [
     phonetic: '/ˈfəʊ.kəs/ • v/n',
     definition: 'To give full attention to one specific task or idea.',
     vietnamese: 'tập trung, trọng tâm',
-    example: '“Five minutes of focus builds stronger memory than one tired hour.”',
+    example: '"Five minutes of focus builds stronger memory than one tired hour."',
     tags: 'CEFR: A2  •  Collocations: stay focused, main focus'
   },
   {
@@ -169,7 +169,7 @@ const STARTER_WORDS: WidgetCustomWord[] = [
     phonetic: '/ɪmˈpruːv/ • v',
     definition: 'To become better or make something better step by step.',
     vietnamese: 'cải thiện, tiến bộ hơn',
-    example: '“Reading aloud each morning will steadily improve your fluency.”',
+    example: '"Reading aloud each morning will steadily improve your fluency."',
     tags: 'CEFR: A2  •  Collocations: improve skills, steadily improve'
   },
   {
@@ -177,7 +177,7 @@ const STARTER_WORDS: WidgetCustomWord[] = [
     phonetic: '/rɪˈlaɪ.ə.bəl/ • adj',
     definition: 'Able to be trusted to work well or do what is promised.',
     vietnamese: 'đáng tin cậy, ổn định',
-    example: '“A daily 5-card habit is the most reliable way to build vocabulary.”',
+    example: '"A daily 5-card habit is the most reliable way to build vocabulary."',
     tags: 'CEFR: B1  •  Collocations: reliable method, reliable source'
   },
   {
@@ -185,7 +185,7 @@ const STARTER_WORDS: WidgetCustomWord[] = [
     phonetic: '/ɪkˈsplɔːr/ • v',
     definition: 'To examine or try out a new subject, place, or skill.',
     vietnamese: 'khám phá, tìm hiểu',
-    example: '“You can explore extra labs whenever you feel ready.”',
+    example: '"You can explore extra labs whenever you feel ready."',
     tags: 'CEFR: A2  •  Collocations: explore ideas, explore further'
   },
   {
@@ -193,7 +193,7 @@ const STARTER_WORDS: WidgetCustomWord[] = [
     phonetic: '/ˈbæl.əns/ • n/v',
     definition: 'A steady state where different parts exist in healthy amounts.',
     vietnamese: 'sự cân bằng, giữ cân đối',
-    example: '“Good communication keeps a clear balance between speed and accuracy.”',
+    example: '"Good communication keeps a clear balance between speed and accuracy."',
     tags: 'CEFR: B1  •  Collocations: strike a balance, healthy balance'
   },
   {
@@ -201,7 +201,7 @@ const STARTER_WORDS: WidgetCustomWord[] = [
     phonetic: '/ˈklær.ɪ.faɪ/ • v',
     definition: 'To make an idea or statement easier to understand.',
     vietnamese: 'làm rõ, giải thích rõ ràng',
-    example: '“One concrete example can clarify a difficult grammar rule.”',
+    example: '"One concrete example can clarify a difficult grammar rule."',
     tags: 'CEFR: B1  •  Collocations: clarify a point, help clarify'
   },
   {
@@ -209,7 +209,7 @@ const STARTER_WORDS: WidgetCustomWord[] = [
     phonetic: '/ˈkjʊə.ri.əs/ • adj',
     definition: 'Eager to learn, ask questions, or understand new things.',
     vietnamese: 'tò mò, ham học hỏi',
-    example: '“Curious learners notice useful phrases in everyday conversations.”',
+    example: '"Curious learners notice useful phrases in everyday conversations."',
     tags: 'CEFR: A2  •  Collocations: stay curious, curious mind'
   },
   {
@@ -217,7 +217,7 @@ const STARTER_WORDS: WidgetCustomWord[] = [
     phonetic: '/səˈpɔːt/ • v/n',
     definition: 'To help, encourage, or give evidence for something.',
     vietnamese: 'hỗ trợ, ủng hộ, dẫn chứng',
-    example: '“Short hints support recall without giving away the answer too soon.”',
+    example: '"Short hints support recall without giving away the answer too soon."',
     tags: 'CEFR: A2  •  Collocations: support an argument, daily support'
   },
   {
@@ -225,7 +225,7 @@ const STARTER_WORDS: WidgetCustomWord[] = [
     phonetic: '/ɪˈfek.tɪv/ • adj',
     definition: 'Producing the result you want clearly and successfully.',
     vietnamese: 'hiệu quả, có tác dụng tốt',
-    example: '“Active recall is far more effective than passively rereading notes.”',
+    example: '"Active recall is far more effective than passively rereading notes."',
     tags: 'CEFR: B1  •  Collocations: effective habit, cost-effective'
   }
 ];
@@ -371,7 +371,7 @@ export class WidgetBridge {
               meaning,
               definition: def,
               vietnamese: vn,
-              example: c.example ? `“${c.example}”` : '',
+              example: c.example ? `"${c.example}"` : '',
               tags: `CEFR: ${c.cefrLevel || 'B2'}  •  ${c.category || 'Academic'}`
             });
           }
@@ -396,7 +396,7 @@ export class WidgetBridge {
                 meaning,
                 definition: def,
                 vietnamese: vn,
-                example: lexEntry.contextSentence ? `“${lexEntry.contextSentence}”` : '',
+                example: lexEntry.contextSentence ? `"${lexEntry.contextSentence}"` : '',
                 tags: collocText || 'Source: Lexicon Notebook'
               });
             }

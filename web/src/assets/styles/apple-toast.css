@@ -62,7 +62,8 @@ html[data-theme="light"] .apple-toast-undo {
   transition: transform 120ms ease, background 150ms ease;
 }
 
-.apple-toast-btn:hover {
+.apple-toast-btn:hover,
+.apple-toast-btn:focus-visible {
   background: rgba(165, 180, 252, 0.28);
 }
 

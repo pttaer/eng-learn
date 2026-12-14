@@ -332,21 +332,21 @@ export class SpeakingDossier {
           </div>
           <div class="briefing-actions">
             <button class="hud-btn btn-coach-toggle ${coachEnabled ? 'active-coach' : ''}">
-              ${coachEnabled ? `${icon('graduationCap', 13)} Coach Notes: ON` : `${icon('graduationCap', 13)} Coach Notes: OFF`}
+              ${coachEnabled ? `${icon('graduationCap', 13)} ${t('speaking.coach_on', undefined, 'Coach Notes: ON')}` : `${icon('graduationCap', 13)} ${t('speaking.coach_off', undefined, 'Coach Notes: OFF')}`}
             </button>
             <button class="hud-btn btn-roleplay-reset">↺ ${t('speaking.restart_scene')}</button>
           </div>
         </div>
         <div class="briefing-meta">
-          <div class="meta-item"><span class="meta-label">Setting:</span> ${scenario.setting}</div>
-          <div class="meta-item"><span class="meta-label">Roles:</span> Partner (${scenario.partnerRole}) ⟷ You (${scenario.learnerRole})</div>
-          <div class="meta-item goal-item"><span class="meta-label">Target Goal:</span> ${icon('target', 12)} ${scenario.learnerGoal}</div>
+          <div class="meta-item"><span class="meta-label">${t('speaking.setting_label', undefined, 'Setting:')}</span> ${scenario.setting}</div>
+          <div class="meta-item"><span class="meta-label">${t('speaking.roles_label', undefined, 'Roles:')}</span> ${t('speaking.roles_pair', { partner: scenario.partnerRole, learner: scenario.learnerRole }, `Partner (${scenario.partnerRole}) ⟷ You (${scenario.learnerRole})`)}</div>
+          <div class="meta-item goal-item"><span class="meta-label">${t('speaking.goal_label', undefined, 'Target Goal:')}</span> ${icon('target', 12)} ${scenario.learnerGoal}</div>
         </div>
       </div>
 
       <div class="roleplay-phrase-box-container">
         <div class="phrase-box-header">
-          <span class="phrase-box-title">${icon('lightbulb', 13)} Guided Phrase Box (${scenario.cefrLevel} Scaffolding):</span>
+          <span class="phrase-box-title">${icon('lightbulb', 13)} ${t('speaking.phrase_box_title', { level: scenario.cefrLevel }, `Useful Phrases (${scenario.cefrLevel}):`)}</span>
         </div>
         <div class="phrase-chips-rack">
           ${scenario.phraseBox.map(ph => `
@@ -364,8 +364,8 @@ export class SpeakingDossier {
       ${!isFinished ? `
         <div class="roleplay-interaction-console">
           <div class="interaction-status-bar">
-            <span class="telemetry-label">TURN PROGRESS: ${messages.filter(m => m.sender === 'learner').length} / ${scenario.maxTurns}</span>
-            ${this.isPartnerRecording ? '<span class="recording-badge pulse">● LISTENING VIA WEB SPEECH API & DSP...</span>' : ''}
+            <span class="telemetry-label">${t('speaking.turn_progress', { current: messages.filter(m => m.sender === 'learner').length, max: scenario.maxTurns }, `TURN: ${messages.filter(m => m.sender === 'learner').length} / ${scenario.maxTurns}`)}</span>
+            ${this.isPartnerRecording ? `<span class="recording-badge pulse">${t('speaking.listening_live', undefined, '● LISTENING...')}</span>` : ''}
           </div>
 
           <div class="interaction-controls">
@@ -384,8 +384,8 @@ export class SpeakingDossier {
       ` : `
         <div class="roleplay-completion-card">
           <div class="completion-header">
-            <h4>${icon('trophy', 14)} CEFR Scenario Completed: ${scenario.title} [${scenario.cefrLevel}]</h4>
-            <span class="badge-success">CAN-DO ACHIEVED</span>
+            <h4>${icon('trophy', 14)} ${t('speaking.scenario_done', { title: scenario.title, level: scenario.cefrLevel }, `Scenario Completed: ${scenario.title} [${scenario.cefrLevel}]`)}</h4>
+            <span class="badge-success">${t('speaking.cando_badge', undefined, 'GOAL MET')}</span>
           </div>
           <div class="completion-grid">
             <div class="completion-col">
@@ -399,10 +399,10 @@ export class SpeakingDossier {
               ${summary?.keyErrors.length ? `
                 <ul class="error-recasts-list">
                   ${summary.keyErrors.map(e => `
-                    <li><strong>You said:</strong> "${e.original}"<br><strong>Better:</strong> "${e.better}" <em>(${e.reason})</em></li>
+                    <li><strong>${t('speaking.you_said', undefined, 'You said:')}</strong> "${e.original}"<br><strong>${t('speaking.better_said', undefined, 'Better:')}</strong> "${e.better}" <em>(${e.reason})</em></li>
                   `).join('')}
                 </ul>
-              ` : '<p class="clean-run">Clean spoken exchange with zero critical breakdowns!</p>'}
+              ` : `<p class="clean-run">${t('speaking.clean_run', undefined, 'Great conversation with no major errors!')}</p>`}
             </div>
           </div>
           <div class="completion-footer">
@@ -435,12 +435,12 @@ export class SpeakingDossier {
     return `
       <div class="roleplay-bubble ${isPartner ? 'partner-bubble' : 'learner-bubble'}">
         <div class="bubble-meta">
-          <span class="sender-name">${isPartner ? this.partnerEngine.getScenario().partnerRole : 'You'}</span>
+          <span class="sender-name">${isPartner ? this.partnerEngine.getScenario().partnerRole : t('speaking.you_label', undefined, 'You')}</span>
           ${msg.isSurpriseChallenge ? `
-            <span class="hud-status-badge" style="background: rgba(251, 191, 36, 0.2); color: var(--warning); border: none; font-weight: 700;">⚡ EXAMINER SURPRISE FOLLOW-UP</span>
+            <span class="hud-status-badge" style="background: rgba(251, 191, 36, 0.2); color: var(--warning); border: none; font-weight: 700;">${t('speaking.surprise_followup', undefined, '⚡ FOLLOW-UP QUESTION')}</span>
           ` : ''}
           ${msg.branchTaken ? `
-            <span class="hud-status-badge" style="background: rgba(165, 180, 252, 0.15); color: var(--accent-gold); border: none;">Branch: ${msg.branchTaken}</span>
+            <span class="hud-status-badge" style="background: rgba(165, 180, 252, 0.15); color: var(--accent-gold); border: none;">${t('speaking.branch_label', { branch: msg.branchTaken }, `Branch: ${msg.branchTaken}`)}</span>
           ` : ''}
           ${isPartner ? `
             <button class="hud-btn btn-speak-bubble" data-text="${msg.text.replace(/"/g, '&quot;')}" title="${t('speaking.listen_spoken_title', undefined, 'Listen to spoken audio')}">
@@ -456,7 +456,7 @@ export class SpeakingDossier {
         <div class="bubble-text">${msg.text}</div>
         ${msg.recast ? `
           <div class="bubble-recast-tag">
-            <span class="recast-label">Recast:</span> "${msg.recast.recast}"
+            <span class="recast-label">${t('speaking.recast_label', undefined, 'More natural:')}</span> "${msg.recast.recast}"
           </div>
         ` : ''}
       </div>
@@ -471,15 +471,15 @@ export class SpeakingDossier {
     return `
       <div class="prosody-radar-strip">
         <div class="prosody-telemetry-pill">
-          <span class="telemetry-label">INTONATION:</span>
+          <span class="telemetry-label">${t('speaking.intonation_label', undefined, 'INTONATION:')}</span>
           <span class="telemetry-val">${into ? `${into.symbol} ${into.label} (${Math.round(into.confidence * 100)}%)` : '—'}</span>
         </div>
         <div class="prosody-telemetry-pill">
-          <span class="telemetry-label">TONIC STRESS:</span>
-          <span class="telemetry-val">${tonic?.isProminent ? '● NUCLEAR STRESS PEAK' : '○ DISTRIBUTED'}</span>
+          <span class="telemetry-label">${t('speaking.tonic_label', undefined, 'MAIN STRESS:')}</span>
+          <span class="telemetry-val">${tonic?.isProminent ? t('speaking.tonic_peak', undefined, '● CLEAR FOCUS') : t('speaking.tonic_dist', undefined, '○ EVEN')}</span>
         </div>
         <div class="prosody-telemetry-pill">
-          <span class="telemetry-label">RHYTHM CADENCE:</span>
+          <span class="telemetry-label">${t('speaking.rhythm_label', undefined, 'RHYTHM:')}</span>
           <span class="telemetry-val">${rhythm ? `${rhythm.label}` : '—'}</span>
         </div>
       </div>

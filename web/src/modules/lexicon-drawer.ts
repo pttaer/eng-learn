@@ -449,8 +449,8 @@ export class LexiconDrawer {
 
       if (target) {
         const word = target.getAttribute('data-lexicon-word') ||
-                     target.getAttribute('data-word') ||
-                     target.textContent || '';
+          target.getAttribute('data-word') ||
+          target.textContent || '';
         if (word.trim()) {
           e.preventDefault();
           e.stopPropagation();
@@ -742,11 +742,11 @@ export class LexiconDrawer {
       const cleanHead = this.normalizeKey(entry.word);
       const regex = new RegExp(`\\b(${cleanHead})\\b`, 'gi');
       const highlighted = entry.contextSentence.replace(regex, '<strong class="lexicon-highlight">$1</strong>');
-      this.contextValueEl.innerHTML = `“${highlighted}”`;
+      this.contextValueEl.innerHTML = `"${highlighted}"`;
       this.contextSection.style.display = 'flex';
 
       const vnTrans = entry.contextTranslation || (entry.word.toLowerCase() === 'ephemeral'
-        ? 'Sự nổi tiếng lan truyền trên mạng xã hội nổi tiếng là phù du, tan biến ngay khi các thuật toán phân bổ lại sự chú ý của người dùng.'
+        ? 'Sự nổi tiếng lan truyền trên mạng xã hội vốn rất phù du, tan biến ngay khi các thuật toán phân bổ lại sự chú ý của người dùng.'
         : '');
       if (vnTrans) {
         this.contextVnEl.textContent = vnTrans;

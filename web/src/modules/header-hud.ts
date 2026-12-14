@@ -27,26 +27,26 @@ export function getRouteName(route: string): string {
 }
 
 const ROUTE_NAMES: Record<string, string> = {
-  read: 'READING • Đọc hiểu',
-  write: 'WRITING • Viết câu',
-  listen: 'LISTENING • Nghe thấm',
-  speak: 'SPEAKING • Nói tự nhiên',
-  vocab: 'VOCABULARY • Từ vựng',
-  colloc: 'COLLOCATIONS • Cặp từ',
-  grammar: 'GRAMMAR • Ngữ pháp',
-  tenses: '12 TENSES • 12 Thì cốt lõi',
-  habits: 'HABITS • Thói quen',
-  singularity: 'SINGULARITY • Bản đồ',
-  mediate: 'MEDIATION • Diễn đạt',
-  drills: 'DRILLS • Luyện tập',
+  read: 'READING',
+  write: 'WRITING',
+  listen: 'LISTENING',
+  speak: 'SPEAKING',
+  vocab: 'VOCABULARY',
+  colloc: 'COLLOCATIONS',
+  grammar: 'GRAMMAR',
+  tenses: '12 TENSES',
+  habits: 'HABITS',
+  singularity: 'SINGULARITY',
+  mediate: 'MEDIATION',
+  drills: 'DRILLS',
   escape: 'ESCAPE PATH',
   sounds: 'SOUNDS & ACCENTS',
   email: 'EMAIL BUILDER',
-  cockpit: 'IELTS COCKPIT',
-  settings: 'SETTINGS • Cài đặt',
-  skills: 'SKILLS • Kỹ năng',
-  words: 'WORDS • Từ vựng & Ngữ pháp',
-  me: 'ME • Hồ sơ & Tiến độ'
+  cockpit: 'EXAM COCKPIT',
+  settings: 'SETTINGS',
+  skills: 'SKILLS',
+  words: 'WORDS & GRAMMAR',
+  me: 'PROFILE & PROGRESS'
 };
 
 type BnavTab = 'today' | 'skills' | 'words' | 'me';
@@ -127,8 +127,8 @@ export class HeaderHUD {
       const streakPill = this.element.querySelector('.btn-streak-pill');
       if (streakPill) {
         streakPill.innerHTML = `${icon('flame', 13)} ${progState.streak}d`;
-        streakPill.setAttribute('title', `${t('nav.daily_streak', undefined, 'Daily Streak')}: ${progState.streak} days. ${t('nav.view_workout', undefined, 'Click to view Daily Workout on Constellation Tree')}`);
-        streakPill.setAttribute('aria-label', `Daily Streak: ${progState.streak} days`);
+        streakPill.setAttribute('title', `${t('nav.daily_streak', undefined, 'Daily Streak')}: ${progState.streak} ${t('nav.days_lower', undefined, 'days')}. ${t('nav.view_workout', undefined, 'Click to view Daily Workout on Constellation Tree')}`);
+        streakPill.setAttribute('aria-label', `${t('nav.daily_streak', undefined, 'Daily Streak')}: ${progState.streak} ${t('nav.days_lower', undefined, 'days')}`);
       }
     });
 
@@ -187,7 +187,7 @@ export class HeaderHUD {
       </nav>
 
       <div class="hud-actions header-actions">
-        <button class="hud-btn btn-streak-pill" title="${t('nav.daily_streak', undefined, 'Daily Streak')}: ${currentStreak} days" aria-label="Daily Streak: ${currentStreak} days">
+        <button class="hud-btn btn-streak-pill" title="${t('nav.daily_streak', undefined, 'Daily Streak')}: ${currentStreak} ${t('nav.days_lower', undefined, 'days')}" aria-label="${t('nav.daily_streak', undefined, 'Daily Streak')}: ${currentStreak} ${t('nav.days_lower', undefined, 'days')}">
           ${icon('flame', 13)} ${currentStreak}d
         </button>
         <button class="hud-btn btn-zen-toggle ${ZenMode.isZen() ? 'active' : ''}" title="${t('nav.zen_immersion_mode', undefined, 'Toggle Zen Immersion Mode (Hotkey: Z)')}" aria-label="${t('nav.zen_immersion_mode', undefined, 'Toggle Zen Immersion Mode')}" aria-pressed="${ZenMode.isZen()}">${HeaderHUD.zenLabel(ZenMode.isZen())}</button>
@@ -342,7 +342,7 @@ export class HeaderHUD {
   }
 
   private static zenLabel(active: boolean): string {
-    return `${icon('eye', 12)}<span class="btn-label"> ZEN</span>${active ? '<span class="zen-dot" style="color: var(--accent-gold); margin-left: 2px;">●</span>' : ''}`;
+    return `${icon('eye', 12)}<span class="btn-label"> ${t('nav.zen_badge', undefined, 'ZEN')}</span>${active ? '<span class="zen-dot" style="color: var(--accent-gold); margin-left: 2px;">●</span>' : ''}`;
   }
 
   private static ambientLabel(mode: AmbientMusicMode): string {
@@ -639,7 +639,7 @@ export class HeaderHUD {
         AudioSynthesizer.play('alarm');
         HeaderHUD.showStatusDialog({
           title: t('hud.file_read_error_title', undefined, 'FILE READ ERROR'),
-          message: t('hud.file_read_error_msg', undefined, 'An error occurred while reading the file from disk.'),
+          message: t('hud.file_read_error_msg', undefined, 'Could not read that backup file. Check that it is a valid .json export and try again.'),
           type: 'error'
         });
         resolve(false);

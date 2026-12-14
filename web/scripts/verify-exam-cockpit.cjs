@@ -109,11 +109,12 @@ assert.ok(routerSrc.includes("'cockpit'"), 'Router RouteId & validRoutes must in
 console.log('  [PASS] Router RouteId registration verified.');
 
 // 13. Assert Main Orchestrator Integration
-assert.ok(mainSrc.includes("import { ExamCockpitDossier } from './modules/exam-cockpit-dossier';"), 'main.ts must import ExamCockpitDossier');
-assert.ok(mainSrc.includes('(window as any).ExamCockpitDossier = ExamCockpitDossier;'), 'main.ts must expose ExamCockpitDossier on window');
-assert.ok(mainSrc.includes('case \'cockpit\':'), 'main.ts handleRouteChange must handle cockpit route');
+const manifestSrc = fs.readFileSync(path.join(__dirname, '..', 'src/core/route-manifest.ts'), 'utf8');
+assert.ok(manifestSrc.includes("import('../modules/exam-cockpit-dossier')"), 'route manifest must lazy-load ExamCockpitDossier');
+assert.ok(manifestSrc.includes("windowName: 'ExamCockpitDossier'"), 'ExamCockpitDossier must be exposed on window once loaded');
+assert.ok(manifestSrc.includes("cockpit: { dossier: 'cockpit', mountClass: 'cockpit-mode' }"), 'route manifest must map cockpit route');
 assert.ok(mainSrc.includes('this.headerHud.onNavigateToCockpit'), 'main.ts must bind onNavigateToCockpit');
-assert.ok(mainSrc.includes('this.examCockpit.onTestSubmitted'), 'main.ts must bind onTestSubmitted ritual');
+assert.ok(manifestSrc.includes("hook: 'onTestSubmitted'"), 'route manifest must bind onTestSubmitted ritual');
 assert.ok(mainSrc.includes("e.key === 'c' || e.key === 'C'"), 'main.ts must support hotkey C for cockpit navigation');
 console.log('  [PASS] main.ts application orchestrator integration verified.');
 

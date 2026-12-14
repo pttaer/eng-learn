@@ -1039,35 +1039,35 @@ export class ReadingDossier {
     slot.innerHTML = `
       <div class="reading-syntax-layout">
         <div class="syntax-intro-bar">
-          <span class="telemetry-label">Pass 2 · Clausal & Syntactic Architecture</span>
-          <p class="syntax-subtitle">Deconstructing core subject-verb-object predicates and subordinate functional clauses.</p>
+          <span class="telemetry-label">${t('reading.pass2_kicker', undefined, 'Pass 2 · Sentence Structure')}</span>
+          <p class="syntax-subtitle">${t('reading.pass2_sub', undefined, 'Breaking down main Subject-Verb-Object cores and subordinate clauses.')}</p>
         </div>
         <div class="syntax-cards-grid">
           ${dissections.map((d, idx) => `
             <div class="syntax-card">
               <div class="syntax-header">
-                <span class="telemetry-label">Dissection 0${idx + 1}</span>
+                <span class="telemetry-label">${t('reading.dissection_n', { n: `0${idx + 1}` }, `Sentence 0${idx + 1}`)}</span>
               </div>
               <blockquote class="syntax-sentence" style="max-width: 68ch; line-height: 1.62;">"${d.sentence}"</blockquote>
 
               <div class="syntax-svo-breakdown">
                 <div class="svo-field">
-                  <span class="svo-label">SUBJECT</span>
+                  <span class="svo-label">${t('reading.svo_subject', undefined, 'SUBJECT')}</span>
                   <span class="svo-value">${d.coreSVO.subject}</span>
                 </div>
                 <div class="svo-field">
-                  <span class="svo-label">PREDICATE (VERB)</span>
+                  <span class="svo-label">${t('reading.svo_predicate', undefined, 'VERB')}</span>
                   <span class="svo-value">${d.coreSVO.verb}</span>
                 </div>
                 <div class="svo-field">
-                  <span class="svo-label">OBJECT / COMPLEMENT</span>
+                  <span class="svo-label">${t('reading.svo_object', undefined, 'OBJECT / COMPLEMENT')}</span>
                   <span class="svo-value">${d.coreSVO.objectOrComplement}</span>
                 </div>
               </div>
 
               ${d.subordinateClauses && d.subordinateClauses.length > 0 ? `
                 <div class="syntax-clauses-box">
-                  <div class="telemetry-label" style="margin-bottom: 8px;">Subordinate Clauses</div>
+                  <div class="telemetry-label" style="margin-bottom: 8px;">${t('reading.sub_clauses', undefined, 'Subordinate Clauses')}</div>
                   ${d.subordinateClauses.map((c: any) => `
                     <div class="sub-clause-item">
                       <div class="clause-type">${c.type}</div>
@@ -1079,7 +1079,7 @@ export class ReadingDossier {
               ` : ''}
 
               <div class="syntax-rhetoric-box">
-                <span class="telemetry-label">Rhetorical Analysis</span>
+                <span class="telemetry-label">${t('reading.rhetoric_analysis', undefined, 'Why It Works')}</span>
                 <p class="syntax-analysis-text" style="max-width: 68ch; line-height: 1.5;">${d.syntacticAnalysis}</p>
               </div>
             </div>
@@ -1088,7 +1088,7 @@ export class ReadingDossier {
 
         <div class="pass-progression-bar">
           <button class="hud-btn btn-proceed-next" style="padding: 8px 16px; font-weight: 700;">
-            Proceed to Pass 3: Lexical Mining ${icon('arrowRight')}
+            ${t('reading.proceed_pass3', undefined, 'Proceed to Pass 3: Vocabulary')} ${icon('arrowRight')}
           </button>
         </div>
       </div>
@@ -1103,7 +1103,7 @@ export class ReadingDossier {
 
   private renderPass3SentenceMining(slot: Element, miningCards: any[]): void {
     if (miningCards.length === 0) {
-      slot.innerHTML = `<div class="empty-state-notice"><div class="telemetry-label">NO MINING CARDS</div></div>`;
+      slot.innerHTML = `<div class="empty-state-notice"><div class="telemetry-label">${t('reading.no_mining', undefined, 'NO VOCABULARY CARDS')}</div></div>`;
       return;
     }
 
@@ -1111,15 +1111,15 @@ export class ReadingDossier {
     slot.innerHTML = `
       <div class="reading-mining-layout">
         <div class="dossier-nav-bar" style="margin-bottom: 16px;">
-          <button class="hud-btn mine-btn-prev">${icon('arrowLeft')} Prev Card</button>
-          <span class="telemetry-value mine-counter">MINED ITEM ${this.miningCardIndex + 1} / ${miningCards.length}</span>
-          <button class="hud-btn mine-btn-next">Next Card ${icon('arrowRight')}</button>
+          <button class="hud-btn mine-btn-prev">${icon('arrowLeft')} ${t('reading.prev_card', undefined, 'Prev Card')}</button>
+          <span class="telemetry-value mine-counter">${t('reading.mined_counter', { current: this.miningCardIndex + 1, total: miningCards.length }, `WORD ${this.miningCardIndex + 1} / ${miningCards.length}`)}</span>
+          <button class="hud-btn mine-btn-next">${t('reading.next_card', undefined, 'Next Card')} ${icon('arrowRight')}</button>
         </div>
         <div class="mining-card-mount"></div>
 
         <div class="pass-progression-bar" style="margin-top: 16px;">
           <button class="hud-btn btn-proceed-next" style="padding: 8px 16px; font-weight: 700;">
-            Proceed to Pass 4: Critical Synthesis ${icon('arrowRight')}
+            ${t('reading.proceed_pass4', undefined, 'Proceed to Pass 4: Summary')} ${icon('arrowRight')}
           </button>
         </div>
       </div>
@@ -1196,17 +1196,17 @@ export class ReadingDossier {
     slot.innerHTML = `
       <div class="reading-synthesis-layout">
         <div class="synthesis-card">
-          <div class="telemetry-label">Pass 4 · 50-Word Benchmark Précis</div>
+          <div class="telemetry-label">${t('reading.pass4_precis_label', undefined, 'Pass 4 · 50-Word Model Summary')}</div>
           <blockquote class="synthesis-precis-box" style="max-width: 68ch; line-height: 1.62;">
             ${synthesis.modelPrécis}
           </blockquote>
           <div class="synthesis-meta">
-            Word Count: ~<span class="telemetry-value">${synthesis.modelPrécis.split(/\s+/).length}</span> words • Density: Maximum Academic Conciseness
+            ${t('reading.pass4_word_meta', { count: `<span class="telemetry-value">${synthesis.modelPrécis.split(/\s+/).length}</span>` }, `Length: ~<span class="telemetry-value">${synthesis.modelPrécis.split(/\s+/).length}</span> words`)}
           </div>
         </div>
 
         <div class="synthesis-card">
-          <div class="telemetry-label">Integrated Target Vocabulary</div>
+          <div class="telemetry-label">${t('reading.integrated_vocab', undefined, 'Target Vocabulary Used')}</div>
           <div class="reading-tag-cloud" style="margin-top: 12px;">
             ${synthesis.incorporatedVocabulary.map((v: string) => `<span class="reading-tag active">${v}</span>`).join('')}
           </div>

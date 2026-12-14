@@ -322,9 +322,9 @@ export class SkillsHubView extends BaseHubView {
           <h2 class="ios-hub-help-title">${t('hub.skills_help_title', undefined, 'What is the Skills tab?')}</h2>
           <button type="button" class="ios-hub-help-close" aria-label="${t('guide.got_it', undefined, 'Got it')}">${icon('x', 18)}</button>
         </div>
-        <p class="ios-hub-help-intro">${t('hub.skills_help_intro', undefined, 'This hub groups all active English practice into focused sessions—separate from your daily roadmap in Today and your vocabulary deck in Words.')}</p>
+        <p class="ios-hub-help-intro">${t('hub.skills_help_intro', undefined, 'This hub groups all active English practice into focused sessions, separate from your daily roadmap in Today and your vocabulary deck in Words.')}</p>
         <ul class="ios-hub-help-list">
-          <li>${t('hub.skills_help_core', undefined, 'Core Skills: Reading, Writing, Listening, Speaking, and Mediation—each tracks its own CEFR level.')}</li>
+          <li>${t('hub.skills_help_core', undefined, 'Core Skills: Reading, Writing, Listening, Speaking, and Mediation. Each tracks its own CEFR level.')}</li>
           <li>${t('hub.skills_help_labs', undefined, 'Practice Labs: Targeted drills, VN-English habit fixes (Escape Path), IPA sounds, and workplace emails.')}</li>
         </ul>
         <button type="button" class="ios-hub-help-ok">${t('guide.got_it', undefined, 'Got it')}</button>

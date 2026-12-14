@@ -582,15 +582,15 @@
 }
 
 .escape-token-btn.token-fault-hit {
-  background: rgba(16, 185, 129, 0.15);
-  border-color: #10b981;
-  color: #34d399;
+  background: var(--good-soft, rgba(52, 211, 153, 0.16));
+  border-color: var(--good);
+  color: var(--ink-good);
   font-weight: 600;
 }
 
 .escape-token-btn.token-false-touch {
-  background: rgba(239, 68, 68, 0.15);
-  border-color: #ef4444;
+  background: var(--critical-soft, rgba(248, 113, 113, 0.16));
+  border-color: var(--critical);
 }
 
 .fault-struck {
@@ -600,7 +600,7 @@
 
 .fault-fixed {
   font-weight: 700;
-  color: #10b981;
+  color: var(--ink-good);
 }
 
 /* Jigsaw Slots & Tiles */
@@ -697,21 +697,21 @@
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;
-  color: #10b981;
+  color: var(--ink-good);
 }
 
 .feedback-badge-bad {
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;
-  color: #ef4444;
+  color: var(--ink-critical);
 }
 
 .feedback-badge-neutral {
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;
-  color: #38bdf8;
+  color: var(--ink-info);
 }
 
 .radar-explanation-vn,
@@ -720,14 +720,14 @@
   font-size: 13px;
   line-height: 1.5;
   margin: 0;
-  color: #cbd5e1;
+  color: var(--ink-secondary);
 }
 
 /* De-Slop Studio */
 .bloated-sentence-box {
   padding: 12px;
   border-radius: var(--radius-btn, 10px);
-  background: rgba(239, 68, 68, 0.08);
+  background: var(--critical-soft, rgba(248, 113, 113, 0.12));
   border: none;
   display: flex;
   flex-direction: column;
@@ -738,12 +738,12 @@
   font-size: 15px;
   font-style: italic;
   margin: 0;
-  color: #fca5a5;
+  color: var(--ink-critical);
 }
 
 .detected-cliche-pill {
   font-size: 12px;
-  color: #f87171;
+  color: var(--ink-critical);
 }
 
 .deslop-guidelines {
@@ -786,7 +786,7 @@
 .model-rewrite-box {
   font-size: 15px;
   font-weight: 600;
-  color: #a5b4fc;
+  color: var(--accent);
   margin: 0;
 }
 
@@ -879,7 +879,7 @@
 .cadence-ipa-line {
   font-family: var(--font-mono);
   font-size: 13px;
-  color: #38bdf8;
+  color: var(--ink-info);
   word-break: break-word;
 }
 
@@ -919,7 +919,7 @@
 
 .ipa-cell {
   font-family: var(--font-mono);
-  color: #38bdf8;
+  color: var(--ink-info);
 }
 
 .feature-note-cell {
@@ -978,8 +978,8 @@
   font-size: var(--font-kicker, 11px);
   padding: 2px 6px;
   border-radius: var(--radius-btn, 10px);
-  background: rgba(245, 158, 11, 0.15);
-  color: #f59e0b;
+  background: var(--warning-soft, rgba(251, 191, 36, 0.16));
+  color: var(--ink-warning);
 }
 
 .ghost-ipa-compare {
@@ -991,12 +991,12 @@
 
 .ipa-span {
   font-family: var(--font-mono);
-  color: #94a3b8;
+  color: var(--ink-muted);
 }
 
 .ipa-span-highlight {
   font-family: var(--font-mono);
-  color: #38bdf8;
+  color: var(--ink-info);
   font-weight: 600;
 }
 
@@ -1021,5 +1021,5 @@
   font-size: 13px;
   line-height: 1.5;
   margin: 0;
-  color: #c7d2fe;
+  color: var(--ink-secondary);
 }

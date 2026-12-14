@@ -239,7 +239,7 @@ export class WritingDossier {
           <div class="copywork-card" style="background: var(--bg-surface); border: 1px solid var(--border-hairline); padding: 16px; border-radius: 12px; box-shadow: var(--shadow-card);">
             <div class="copywork-header-row">
               <span class="telemetry-label" style="color: var(--accent-gold); font-weight: 700;">${t('writing.step1_heading')}</span>
-              <button class="hud-btn btn-speak-model" style="padding: 8px 14px; min-height: 44px; display: inline-flex; align-items: center; font-size: var(--font-kicker); border-radius: var(--radius-btn, 10px);" title="Listen to Native Pronunciation">${icon('volume')} ${t('writing.play_model')}</button>
+              <button class="hud-btn btn-speak-model" style="padding: 8px 14px; min-height: 44px; display: inline-flex; align-items: center; font-size: var(--font-kicker); border-radius: var(--radius-btn, 10px);" title="${t('writing.listen_model_title', undefined, 'Listen to Native Pronunciation')}">${icon('volume')} ${t('writing.play_model')}</button>
             </div>
 
             <div class="model-sentence-display" style="font-size: var(--font-h2); line-height: 1.6; font-weight: 500; color: var(--ink-primary); max-width: 68ch; margin: 16px 0 20px 0; border-left: 3px solid var(--accent-gold); padding-left: 16px;">
@@ -292,8 +292,8 @@ export class WritingDossier {
             >${this.typedContent}</textarea>
 
             <div class="typing-telemetry-bar" style="display: flex; justify-content: space-between; align-items: center; margin: 12px 0 20px 0; font-family: var(--font-mono); font-size: var(--font-body-compact); color: var(--ink-muted);">
-              <span id="char-word-counter">0 CHARS | 0 WORDS</span>
-              <span id="elapsed-timer">TIME: 00:00</span>
+              <span id="char-word-counter">${t('writing.counter_init', undefined, '0 CHARS | 0 WORDS')}</span>
+              <span id="elapsed-timer">${t('writing.timer_init', undefined, 'TIME: 00:00')}</span>
             </div>
 
             <button class="hud-btn btn-evaluate-type" style="width: 100%; justify-content: center; background: var(--accent-gold); color: var(--bg-canvas); padding: 14px 0; font-size: var(--font-h4); font-weight: 700; border: none; cursor: pointer; border-radius: var(--radius-btn, 10px); box-shadow: var(--shadow-glow);">

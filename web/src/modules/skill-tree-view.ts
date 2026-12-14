@@ -103,7 +103,7 @@ export class SkillTreeView {
         <!-- 1. Unified Command Header & Today's Short Workout -->
         ${this.renderWorkoutBanner()}
 
-        <!-- View Switcher Toggle: [ ðŸŒŒ Star Map ] | [ ðŸ“± Skill Deck ] -->
+        <!-- View Switcher Toggle: [ Star Map ] | [ Skill Deck ] -->
         ${this.renderViewSwitcher()}
 
         ${this.viewMode === 'deck' ? `
@@ -138,10 +138,13 @@ export class SkillTreeView {
 
     this.bindEvents();
 
+    const reduceMotion = document.documentElement.dataset.motion === 'reduce' ||
+      (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+
     if (this.viewMode === 'map') {
       // Initialize Deep-Space Starfield Nebula
       const nebulaEl = this.container.querySelector('.constellation-nebula-canvas') as HTMLCanvasElement | null;
-      if (nebulaEl) {
+      if (nebulaEl && !reduceMotion) {
         if (this.nebulaCanvas) {
           this.nebulaCanvas.destroy();
         }
@@ -156,7 +159,7 @@ export class SkillTreeView {
 
       // Procedural entrance animations via MotionEngine
       setTimeout(() => {
-        if (!this.container.isConnected) return;
+        if (!this.container.isConnected || reduceMotion) return;
         const lines = this.container.querySelectorAll('.constellation-line');
         if (lines.length > 0) MotionEngine.drawSvgLines(lines as any);
 
@@ -167,9 +170,6 @@ export class SkillTreeView {
         MotionEngine.riseIn(this.container.querySelectorAll('.branch-summary-card'), 60);
         MotionEngine.fillBars(this.container.querySelectorAll('.branch-bar'));
         MotionEngine.breathe(this.container.querySelectorAll('.star-halo, .summit-halo'));
-
-        const progressEl = this.container.querySelector('.val-progress-pct') as HTMLElement | null;
-        if (progressEl) MotionEngine.tweenNumber(progressEl, 0, progress.progressPct, '%');
       }, 40);
     } else {
       // In Deck mode
@@ -183,10 +183,8 @@ export class SkillTreeView {
       }
 
       setTimeout(() => {
-        if (!this.container.isConnected) return;
+        if (!this.container.isConnected || reduceMotion) return;
         MotionEngine.riseIn(this.container.querySelectorAll('.deck-branch-card'), 50);
-        const progressEl = this.container.querySelector('.val-progress-pct') as HTMLElement | null;
-        if (progressEl) MotionEngine.tweenNumber(progressEl, 0, progress.progressPct, '%');
       }, 40);
     }
 
@@ -348,7 +346,7 @@ export class SkillTreeView {
           <div class="workout-panel-info">
             <div class="workout-panel-header">
               <span class="telemetry-label">${workout.personalized ? t('tree.workout_personalized', undefined, 'FOR YOU TODAY') : t('tree.workout', undefined, 'DAILY WORKOUT')} • ${workout.level}</span>
-              <span class="telemetry-label workout-remaining-label">${workout.left === 0 ? t('tree.all_done', undefined, 'ALL DONE âœ“') : workout.left + ' ' + t('tree.left', undefined, 'LEFT')}</span>
+              <span class="telemetry-label workout-remaining-label">${workout.left === 0 ? t('tree.all_done', undefined, 'ALL DONE ✓') : workout.left + ' ' + t('tree.left', undefined, 'LEFT')}</span>
             </div>
             <div class="workout-tasks">
               ${workout.tasks.map(tTask => `
@@ -428,7 +426,7 @@ export class SkillTreeView {
       const circleFill = isMastered ? 'var(--accent-gold)' : (isUnlocked ? 'var(--bg-card)' : 'var(--bg-surface-sunk)');
       const circleStroke = isMastered ? 'var(--accent-star)' : (isUnlocked ? 'var(--accent-gold)' : 'rgba(148, 163, 184, 0.45)');
       const textFill = isMastered ? 'var(--bg-canvas)' : (isUnlocked ? 'var(--accent-gold)' : 'var(--ink-muted)');
-      const symbol = isMastered ? 'â˜…' : (isUnlocked ? `${node.level}` : '');
+      const symbol = isMastered ? '✓' : (isUnlocked ? `${node.level}` : '');
       const halo = isUnlocked || isMastered
         ? `<circle cx="0" cy="0" r="22" fill="none" stroke="var(--accent-gold)" stroke-width="1.4" opacity="0.4" class="star-halo" />`
         : '';
@@ -456,7 +454,7 @@ export class SkillTreeView {
     });
 
     const dotsHtml = branches.map((b, i) => `
-      <button type="button" class="skyrim-ring-dot ${i === idx ? 'active' : ''}" data-branch-idx="${i}" aria-label="${b.name}" style="width: ${i === idx ? '18px' : '8px'}; height: 8px; border-radius: 999px; border: none; padding: 0; background: ${i === idx ? 'var(--accent-gold)' : 'rgba(148, 163, 184, 0.4)'}; transition: all 0.2s; cursor: pointer;"></button>
+      <button type="button" class="skyrim-ring-dot ${i === idx ? 'active' : ''}" data-branch-idx="${i}" aria-label="${b.name}" aria-pressed="${i === idx ? 'true' : 'false'}"></button>
     `).join('');
 
     return `
@@ -492,10 +490,10 @@ export class SkillTreeView {
       </div>
 
       <div class="skyrim-ring-footer" style="position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 8px 12px 12px; gap: 10px;">
-        <div class="skyrim-ring-dots" style="display: flex; align-items: center; gap: 6px;">
+        <div class="skyrim-ring-dots" style="display: flex; align-items: center; gap: 0;">
           ${dotsHtml}
         </div>
-        <button type="button" class="btn-enter-constellation" data-route="${branch.routeTarget}" style="min-height: 40px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--accent-gold); background: rgba(250, 204, 21, 0.14); color: var(--accent-gold); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap;">
+        <button type="button" class="btn-enter-constellation" data-route="${branch.routeTarget}" style="min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--accent-gold); background: var(--accent-gold-soft); color: var(--accent-gold); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap;">
           <span>${bName}</span>
           ${icon('arrowRight', 14)}
         </button>
@@ -511,8 +509,8 @@ export class SkillTreeView {
       const bName = t(`branch.${branch.id}.name`, undefined, branch.name);
       const bTagline = t(`branch.${branch.id}.tagline`, undefined, branch.tagline);
       return `
-        <div class="branch-summary-card" data-route="${branch.routeTarget}" tabindex="0" role="button" aria-label="Open ${bName}" title="${bName} — ${bTagline}" style="background: var(--bg-surface); border: 1px solid var(--border-subtle); padding: 8px 12px; border-radius: var(--radius-btn, 10px); cursor: pointer; transition: border-color 0.18s, box-shadow 0.18s; display: flex; flex-direction: column; justify-content: space-between; min-height: 50px; box-shadow: var(--shadow-btn);">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px;">
+        <button type="button" class="branch-summary-card" data-route="${branch.routeTarget}" aria-label="Open ${bName}" title="${bName} — ${bTagline}" style="background: var(--bg-surface); border: 1px solid var(--border-subtle); padding: 8px 12px; border-radius: var(--radius-btn, 10px); cursor: pointer; transition: border-color 0.18s, box-shadow 0.18s; display: flex; flex-direction: column; justify-content: space-between; min-height: 50px; box-shadow: var(--shadow-btn);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; width: 100%;">
             <span style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--accent-gold); font-weight: 700; line-height: 1.25; max-width: 78%;">
               ${bName.toUpperCase()}
             </span>
@@ -523,7 +521,7 @@ export class SkillTreeView {
           <div style="font-size: var(--font-kicker); font-weight: 500; margin-bottom: 6px; line-height: 1.35; color: var(--ink-secondary);">
             ${bTagline}
           </div>
-          <div style="display: flex; align-items: center; gap: 8px;">
+          <div style="display: flex; align-items: center; gap: 8px; width: 100%;">
             <span style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-muted); white-space: nowrap;">
               ${masteredInBranch}/${branchNodes.length} ${t('tree.mastered', undefined, 'mastered')}
             </span>
@@ -531,7 +529,7 @@ export class SkillTreeView {
               <div class="branch-bar" data-pct="${pct}" style="width: ${pct}%; height: 100%; background: var(--accent-gold); border-radius: 2px; box-shadow: 0 0 6px var(--accent-gold-soft);"></div>
             </div>
           </div>
-        </div>
+        </button>
       `;
     }).join('');
   }
@@ -562,7 +560,7 @@ export class SkillTreeView {
       <div class="mobile-skill-deck" role="region" aria-label="Skill Grid Roadmap">
         <div class="deck-carousel-track">
           ${branches.map(b => `
-            <div class="deck-branch-card" data-branch="${b.id}" data-route="${b.routeTarget}" tabindex="0" role="region" aria-label="${b.name} Skill Card">
+            <div class="deck-branch-card" data-branch="${b.id}" data-route="${b.routeTarget}">
               <button class="hud-btn btn-enter-dossier" data-route="${b.routeTarget}" aria-label="Enter ${b.name}">
                 ${icon('arrowRight', 16)}
               </button>
@@ -591,20 +589,20 @@ export class SkillTreeView {
               <div class="deck-card-perks-section">
                 <details class="deck-perks-details">
                   <summary class="deck-section-title deck-perks-summary">
-                    <span>${b.perks.slice(0, 5).length} ${t('tree.perks_and_drills', undefined, 'Perks & Drills')}</span>
+                    <span>${b.perks.length} ${t('tree.perks_and_drills', undefined, 'Perks & Drills')}</span>
                   </summary>
                 <div class="deck-perk-badges">
                   ${b.perks.slice(0, 5).map(p => `
-                    <div class="deck-badge deck-perk-badge ${p.status === 'mastered' ? 'is-mastered' : (p.status === 'unlocked' ? 'is-unlocked' : 'is-locked')}" data-node-id="${p.id}" data-route="${p.routeTarget}" role="button" tabindex="0" aria-label="${p.title} (${p.status})">
+                    <button type="button" class="deck-badge deck-perk-badge ${p.status === 'mastered' ? 'is-mastered' : (p.status === 'unlocked' ? 'is-unlocked' : 'is-locked')}" data-node-id="${p.id}" data-route="${p.routeTarget}" aria-label="${p.title} (${p.status})">
                       <span class="badge-status-dot"></span>
                       <span class="badge-text">${p.title}</span>
-                    </div>
+                    </button>
                   `).join('')}
                   ${b.workoutTasks.map(t => `
-                    <div class="deck-badge deck-workout-badge ${t.ok ? 'is-complete' : 'is-pending'}" data-route="${t.route}" role="button" tabindex="0" aria-label="Workout: ${t.label}">
+                    <button type="button" class="deck-badge deck-workout-badge ${t.ok ? 'is-complete' : 'is-pending'}" data-route="${t.route}" aria-label="Workout: ${t.label}">
                       <span class="badge-check">${t.ok ? '✓' : '○'}</span>
                       <span class="badge-text">${t.label}</span>
-                    </div>
+                    </button>
                   `).join('')}
                 </div>
                 </details>

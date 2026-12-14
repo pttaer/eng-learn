@@ -302,11 +302,11 @@ export class ListeningPromptComponent {
       feedbackEl.style.display = 'block';
       if (isCorrect) {
         feedbackEl.className = 'listening-gap-feedback match-success';
-        feedbackEl.textContent = `✓ Correct! Connected-speech target: "${target}"`;
+        feedbackEl.textContent = t('quiz.gap_correct', { target }, `✓ Correct! Phrase: "${target}"`);
         AudioSynthesizer.play('absorb');
       } else {
         feedbackEl.className = 'listening-gap-feedback match-mismatch';
-        feedbackEl.textContent = `✗ Not quite. The linked phrase was: "${target}"`;
+        feedbackEl.textContent = t('quiz.gap_incorrect', { target }, `✗ Not quite. The phrase was: "${target}"`);
         AudioSynthesizer.play('alarm');
       }
     }
@@ -329,14 +329,14 @@ export class ListeningPromptComponent {
       <div class="listening-player-strip" style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); padding: 10px 14px; background: var(--bg-surface-sunk); border-radius: 6px; margin-bottom: var(--space-12);">
         <div style="display: flex; align-items: center; gap: 8px;">
           <button type="button" class="hud-btn btn-listening-play" style="font-weight: 700; color: var(--cyan, #38bdf8); border-color: var(--cyan, #38bdf8); padding: 8px 14px;">
-            ${icon('volume', 14)}<span>▶ Play Audio</span>
+            ${icon('volume', 14)}<span>${t('quiz.play_audio_btn', undefined, '▶ Play Audio')}</span>
           </button>
           <button type="button" class="hud-btn btn-phonetic-hint" aria-expanded="false" style="font-size: var(--font-kicker); padding: 6px 10px;">
-            ${icon('lightbulb', 13)} Phonetic Hint
+            ${icon('lightbulb', 13)} ${t('quiz.phonetic_hint_btn', undefined, 'Phonetic Hint')}
           </button>
         </div>
         <div class="listening-speed-group" role="group" aria-label="Playback speed" style="display: flex; align-items: center; gap: 4px;">
-          <span style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-muted); margin-right: 4px;">SPEED:</span>
+          <span style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-muted); margin-right: 4px;">${t('quiz.speed_label', undefined, 'SPEED:')}</span>
           <button type="button" class="hud-btn speed-chip btn-speed ${Math.abs(this.speechRate - 0.8) < 0.01 ? 'active-speed' : ''}" data-speed="0.8" aria-pressed="${Math.abs(this.speechRate - 0.8) < 0.01}">0.8x</button>
           <button type="button" class="hud-btn speed-chip btn-speed ${Math.abs(this.speechRate - 1.0) < 0.01 ? 'active-speed' : ''}" data-speed="1.0" aria-pressed="${Math.abs(this.speechRate - 1.0) < 0.01}">1.0x</button>
           <button type="button" class="hud-btn speed-chip btn-speed ${Math.abs(this.speechRate - 1.2) < 0.01 ? 'active-speed' : ''}" data-speed="1.2" aria-pressed="${Math.abs(this.speechRate - 1.2) < 0.01}">1.2x</button>
@@ -345,7 +345,7 @@ export class ListeningPromptComponent {
 
       <!-- Phonetic Hint Callout -->
       <div class="phonetic-hint-box" style="display: none; margin-bottom: var(--space-12); padding: 10px 14px; background: var(--bg-surface-sunk); border-left: 3px solid var(--cyan, #38bdf8); border-radius: 4px; font-family: var(--font-mono); font-size: var(--font-body-compact); color: var(--ink-secondary);">
-        <div style="font-weight: 700; color: var(--cyan, #38bdf8); margin-bottom: 4px; font-size: var(--font-kicker);">PHONETIC PHENOMENA:</div>
+        <div style="font-weight: 700; color: var(--cyan, #38bdf8); margin-bottom: 4px; font-size: var(--font-kicker);">${t('quiz.phonetic_phenomena', undefined, 'SOUND NOTES:')}</div>
         <div>${this.escape(phoneticsContent)}</div>
       </div>
 
@@ -353,13 +353,13 @@ export class ListeningPromptComponent {
       <div class="connected-speech-gap-card" style="margin-bottom: var(--space-16); padding: 12px 14px; background: var(--bg-surface-sunk); border: 1px solid var(--border-subtle); border-radius: 6px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
           <span style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-muted);">
-            CONNECTED-SPEECH GAP-FILL // TYPE THE LINKED PHRASE:
+            ${t('quiz.gap_console_label', undefined, 'LISTENING GAP-FILL · TYPE WHAT YOU HEAR:')}
           </span>
         </div>
         <div class="listening-gap-input-row" style="display: flex; gap: 8px; align-items: center;">
           <input type="text" class="listening-gap-input" aria-label="${t('quiz.gap_input_label', undefined, 'Type linked words or select an option below')}" placeholder="${t('quiz.gap_input_ph', undefined, 'Type linked words (or select option below)...')}" autocomplete="off" spellcheck="false" style="flex: 1; min-height: var(--touch-target-min, 44px); box-sizing: border-box; padding: 8px 12px; font-family: var(--font-mono); font-size: max(16px, var(--font-body)); background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-btn, 10px); color: var(--ink-primary);">
           <button type="button" class="hud-btn btn-verify-gap" style="min-height: var(--touch-target-min, 44px); padding: 8px 14px; font-weight: 700; font-size: var(--font-body-compact); border-color: var(--accent-gold); color: var(--accent-gold);">
-            Verify Gap
+            ${t('quiz.verify_gap_btn', undefined, 'Check')}
           </button>
         </div>
         <div class="listening-gap-feedback" style="display: none; margin-top: 6px; font-family: var(--font-mono); font-size: var(--font-kicker);"></div>

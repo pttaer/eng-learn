@@ -181,9 +181,10 @@ it('Verifies route registration in router.ts and main.ts', () => {
   assert(routerCode.includes("'mediate'"), "RouteId must include 'mediate'");
 
   const mainCode = fs.readFileSync(path.join(__dirname, '../src/main.ts'), 'utf8');
-  assert(mainCode.includes("import { MediationDossier } from './modules/mediation-dossier'"), 'main.ts must import MediationDossier');
-  assert(mainCode.includes("case 'mediate':"), "main.ts switch must include case 'mediate'");
-  assert(mainCode.includes("this.workspaceMount.appendChild(this.mediationDossier.render())"), 'main.ts must mount mediationDossier');
+  const manifest = fs.readFileSync(path.join(__dirname, '..', 'src/core/route-manifest.ts'), 'utf8');
+  assert(manifest.includes("import('../modules/mediation-dossier')"), 'route manifest must lazy-load MediationDossier');
+  assert(manifest.includes("mediate: { dossier: 'mediate' }"), "route manifest must map 'mediate'");
+  assert(mainCode.includes("this.workspaceMount.appendChild(instance.render())"), 'main.ts must mount the resolved dossier');
 });
 
 // 7. CSS Layout & WCAG 2.2 AAA Invariants

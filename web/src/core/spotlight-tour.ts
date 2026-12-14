@@ -24,7 +24,7 @@ export const TOUR_STEPS: TourStep[] = [
     target: '.workout-banner',
     fallbackTarget: '#workout-banner',
     title: "Today's Short Workout",
-    desc: 'Three focused daily tasks tailored to your level—vocab review, copywork, and a quick speaking round.',
+    desc: 'Three focused daily tasks tailored to your level: vocab review, copywork, and a quick speaking round.',
     badge: 'DAILY PLAN',
     route: 'tree'
   },

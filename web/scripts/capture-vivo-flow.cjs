@@ -1,26 +1,30 @@
 // web/scripts/capture-vivo-flow.cjs
-// Captures full flow views specifically for the connected vivo V2445A (360x802 @ 3.0 DPR)
+// Captures full mobile flow views (360x802 @ 3.0 DPR) organized by 4-tab IA folders:
+// Today/, Skills/, Words/, Me/ — zero AI/browser-subagent tokens.
 const puppeteer = require('puppeteer-core');
 const fs = require('fs');
 const path = require('path');
 const http = require('http');
 
-const CHROME_PATH = process.env.PUPPETEER_EXECUTABLE_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const CHROME_PATH = process.env.PUPPETEER_EXECUTABLE_PATH || [
+  'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+  'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+].find((p) => fs.existsSync(p)) || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+
 const DIST_DIR = path.join(__dirname, '../dist');
 const OUTPUT_DIR = path.resolve(__dirname, '../screenshots/vivo-360x802');
-const ALT_OUTPUT_DIR = path.resolve('E:/Eng/screenshots/vivo-360x802');
-const ARTIFACT_DIR = process.env.ARTIFACT_DIR || 'C:\\Users\\Dell\\.gemini\\antigravity\\brain\\6cc756d3-5c23-4d8c-8cde-32053f3df8e4';
+const ARTIFACT_DIR = process.env.ARTIFACT_DIR || null;
 const PORT = 4212;
 const BASE_URL = `http://localhost:${PORT}/`;
 
-if (!fs.existsSync(OUTPUT_DIR)) {
-  fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-}
-if (!fs.existsSync(ALT_OUTPUT_DIR)) {
-  fs.mkdirSync(ALT_OUTPUT_DIR, { recursive: true });
-}
-if (!fs.existsSync(ARTIFACT_DIR)) {
-  fs.mkdirSync(ARTIFACT_DIR, { recursive: true });
+const FOLDERS = ['Today', 'Skills', 'Words', 'Me'];
+
+function ensureDirs(baseDir) {
+  if (!fs.existsSync(baseDir)) fs.mkdirSync(baseDir, { recursive: true });
+  for (const folder of FOLDERS) {
+    const dir = path.join(baseDir, folder);
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  }
 }
 
 const MIME_TYPES = {
@@ -45,8 +49,7 @@ function createStaticServer() {
 
     if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
       const ext = path.extname(filePath).toLowerCase();
-      const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-      res.writeHead(200, { 'Content-Type': contentType });
+      res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
       fs.createReadStream(filePath).pipe(res);
     } else {
       const indexFallback = path.join(DIST_DIR, 'index.html');
@@ -61,11 +64,50 @@ function createStaticServer() {
   });
 }
 
+function seedStateScript(onboardingCompleted = true) {
+  return (doneOnboarding) => {
+    localStorage.setItem('eng_theme', 'dark');
+    localStorage.setItem('eng_locale', 'vi');
+    localStorage.setItem('singularity_locale', 'vi');
+    localStorage.setItem('eng_onboarding_completed', doneOnboarding ? 'true' : 'false');
+    localStorage.setItem('singularity_onboarding_completed', doneOnboarding ? 'true' : 'false');
+    localStorage.setItem('singularity_tour_completed', 'true');
+    localStorage.setItem('singularity_last_prompt_date', new Date().toISOString().slice(0, 10));
+    localStorage.setItem('eng_placement_done', 'true');
+    localStorage.setItem('eng_level', 'B2');
+    localStorage.setItem('eng_guide_unlock_all', 'true');
+    const todayStr = new Date().toISOString().slice(0, 10);
+    const state = {
+      version: 4,
+      learnerLevel: 'B2',
+      skillLevels: { vocab: 'B2', grammar: 'B2', reading: 'B2', listening: 'B2', writing: 'B2', speaking: 'B2' },
+      placementDone: true,
+      soundMuted: false,
+      cardStates: {},
+      streak: { currentStreak: 5, longestStreak: 12, lastActiveDate: todayStr },
+      history: [],
+      savedVocab: [],
+      customCards: [],
+      reviewQueue: [],
+      grammarState: {},
+      audioTuning: { autoTtsOnFlip: false, ttsRate: 0.9, ambientVolume: 0.2 },
+      onboardingCompleted: doneOnboarding
+    };
+    localStorage.setItem('STARK_ENG_STATE', JSON.stringify(state));
+    localStorage.setItem('singularity_state', JSON.stringify(state));
+  };
+}
+
 async function captureVivoFlow() {
-  console.log('=== VIVO V2445A FULL FLOW VISUAL AUDIT (360x802, DPR 3.0) ===');
+  ensureDirs(OUTPUT_DIR);
+  if (ARTIFACT_DIR) ensureDirs(ARTIFACT_DIR);
+
+  console.log('=== MOBILE SCREENSHOT CAPTURE (360x802, DPR 3.0) ===');
+  console.log(`Chrome: ${CHROME_PATH}`);
+  console.log(`Output: ${OUTPUT_DIR}\n`);
+
   const server = createStaticServer();
   await new Promise((resolve) => server.listen(PORT, resolve));
-  console.log(`✓ Static server listening on ${BASE_URL}`);
 
   const browser = await puppeteer.launch({
     executablePath: CHROME_PATH,
@@ -83,7 +125,6 @@ async function captureVivoFlow() {
 
   try {
     const page = await browser.newPage();
-    // Configure viewport matching Vivo V2445A exactly
     await page.setViewport({
       width: 360,
       height: 802,
@@ -92,48 +133,21 @@ async function captureVivoFlow() {
       hasTouch: true
     });
 
-    await page.evaluateOnNewDocument(() => {
-      localStorage.setItem('eng_theme', 'dark');
-      localStorage.setItem('eng_locale', 'vi');
-      localStorage.setItem('singularity_locale', 'vi');
-      localStorage.setItem('eng_onboarding_completed', 'true');
-      localStorage.setItem('singularity_onboarding_completed', 'true');
-      localStorage.setItem('singularity_tour_completed', 'true');
-      localStorage.setItem('singularity_last_prompt_date', new Date().toISOString().slice(0, 10));
-      localStorage.setItem('eng_placement_done', 'true');
-      localStorage.setItem('eng_level', 'B2');
-      const todayStr = new Date().toISOString().slice(0, 10);
-      const state = {
-        version: 4,
-        learnerLevel: 'B2',
-        skillLevels: { vocab: 'B2', grammar: 'B2', reading: 'B2', listening: 'B2', writing: 'B2', speaking: 'B2' },
-        placementDone: true,
-        soundMuted: false,
-        cardStates: {},
-        streak: { currentStreak: 5, longestStreak: 12, lastActiveDate: todayStr },
-        history: [],
-        savedVocab: [],
-        customCards: [],
-        reviewQueue: [],
-        grammarState: {},
-        audioTuning: { autoTtsOnFlip: false, ttsRate: 0.9, ambientVolume: 0.2 },
-        onboardingCompleted: true
-      };
-      localStorage.setItem('STARK_ENG_STATE', JSON.stringify(state));
-      localStorage.setItem('singularity_state', JSON.stringify(state));
-    });
+    await page.evaluateOnNewDocument(seedStateScript(true), true);
 
-    const checkOverflow = async (screenName) => {
-      const issue = await page.evaluate((name) => {
-        const bodyScrollWidth = document.body.scrollWidth;
+    const dismissToasts = async (p = page) => {
+      await p.evaluate(() => {
+        document.querySelectorAll('.apple-toast, .streak-alert-toast, .toast-notification, [role="alert"]').forEach(el => el.remove());
+      });
+    };
+
+    const checkOverflow = async (screenName, p = page) => {
+      const issue = await p.evaluate((name) => {
         const docScrollWidth = document.documentElement.scrollWidth;
         const windowWidth = window.innerWidth;
         const overflows = [];
-        
-        if (docScrollWidth > windowWidth + 1 || bodyScrollWidth > windowWidth + 1) {
-          // Find culprit elements
-          const allElements = document.querySelectorAll('*');
-          for (const el of allElements) {
+        if (docScrollWidth > windowWidth + 1) {
+          for (const el of document.querySelectorAll('*')) {
             const rect = el.getBoundingClientRect();
             if (rect.right > windowWidth + 1) {
               const cls = el.className || el.tagName;
@@ -142,127 +156,197 @@ async function captureVivoFlow() {
             }
           }
         }
-        return {
-          screen: name,
-          hasOverflow: docScrollWidth > windowWidth + 1,
-          docScrollWidth,
-          windowWidth,
-          overflowCulprits: overflows
-        };
+        return { screen: name, hasOverflow: docScrollWidth > windowWidth + 1, docScrollWidth, windowWidth, overflowCulprits: overflows };
       }, screenName);
 
       if (issue.hasOverflow) {
         layoutIssues.push(issue);
-        console.warn(`⚠️ [OVERFLOW DETECTED] ${screenName}: docWidth=${issue.docScrollWidth} > windowWidth=${issue.windowWidth}`);
-        console.warn(`   Culprits:`, issue.overflowCulprits);
+        console.warn(`⚠️ [OVERFLOW] ${screenName}: docWidth=${issue.docScrollWidth} > ${issue.windowWidth}`);
       }
     };
 
-    const shot = async (filename, description, category) => {
-      const targetPath = path.join(OUTPUT_DIR, filename);
-      await page.screenshot({ path: targetPath, fullPage: false });
-      const altPath = path.join(ALT_OUTPUT_DIR, filename);
-      fs.copyFileSync(targetPath, altPath);
-      const artifactPath = path.join(ARTIFACT_DIR, filename);
-      fs.copyFileSync(targetPath, artifactPath);
-      captured.push({ filename, path: targetPath, artifactPath, description, category });
-      console.log(`[CAPTURED] ${filename} — ${description}`);
+    const shot = async (folder, filename, description, p = page) => {
+      const relPath = path.join(folder, filename);
+      const targetPath = path.join(OUTPUT_DIR, relPath);
+      await p.screenshot({ path: targetPath, fullPage: false });
+      const artifactPath = ARTIFACT_DIR ? path.join(ARTIFACT_DIR, relPath) : null;
+      if (artifactPath) fs.copyFileSync(targetPath, artifactPath);
+      captured.push({ folder, filename, relPath: relPath.replace(/\\/g, '/'), path: targetPath, description });
+      console.log(`[CAPTURED] ${folder}/${filename} — ${description}`);
     };
 
-    const safeCaptureView = async (urlHash, selector, filename, desc, cat) => {
+    const captureRoute = async (folder, filename, urlHash, selector, desc) => {
       try {
-        await page.goto(`${BASE_URL}${urlHash}`, { waitUntil: 'networkidle0', timeout: 12000 });
-        if (selector) {
-          await page.waitForSelector(selector, { timeout: 4000 });
-        }
-        await new Promise(r => setTimeout(r, 600));
-        // Dismiss any transient toasts
-        await page.evaluate(() => {
-          document.querySelectorAll('.apple-toast, .streak-alert-toast, .toast-notification, [role="alert"]').forEach(el => el.remove());
-        });
-        await checkOverflow(desc);
-        await shot(filename, desc, cat);
+        await page.goto(`${BASE_URL}${urlHash}`, { waitUntil: 'networkidle0', timeout: 10000 });
+        if (selector) await page.waitForSelector(selector, { timeout: 4000 });
+        await new Promise(r => setTimeout(r, 450));
+        await dismissToasts();
+        await checkOverflow(`${folder}/${filename}`);
+        await shot(folder, filename, desc);
       } catch (err) {
-        console.warn(`[WARN] Could not capture ${filename}: ${err.message}`);
-        try {
-          await shot(filename, desc, cat);
-        } catch (_) {}
+        console.warn(`[WARN] ${folder}/${filename}: ${err.message}`);
+        await shot(folder, filename, `${desc} (fallback)`).catch(() => {});
       }
     };
 
-    // --- 1. ENGLISH SINGULARITY FLOWS ---
-    console.log('\n--- 1. English Singularity Core Flows ---');
-    await safeCaptureView('#tree', '.skill-tree-view, .skill-tree-shell', 'vivo-01-tree.png', 'Skill Tree Constellation & Roadmap', 'Singularity');
-    await safeCaptureView('#read', '.dossier-reading', 'vivo-02-reading.png', 'Intensive 4-Pass Reading & Mining', 'Singularity');
-    await safeCaptureView('#write', '.copywork-studio', 'vivo-03-copywork.png', 'Benjamin Franklin Syntactic Copywork', 'Singularity');
-    await safeCaptureView('#listen', '.dossier-listening', 'vivo-04-listening.png', 'Transcription & Phonetics Cloze', 'Singularity');
-    await safeCaptureView('#speak', '.dossier-speaking', 'vivo-05-speaking.png', '4-3-2 Fluency Speaking Studio', 'Singularity');
-    await safeCaptureView('#vocab', '.dossier-vocabulary', 'vivo-06-vocab.png', 'Roguelike Multi-Mode Vocabulary Vault', 'Singularity');
-    await safeCaptureView('#colloc', '.dossier-collocations', 'vivo-07-collocations.png', '1000 Collocations Spaced Repetition', 'Singularity');
-    await safeCaptureView('#grammar', '.dossier-grammar', 'vivo-08-grammar.png', 'C1/C2 Syntactic Matrix & Reversal', 'Singularity');
-    await safeCaptureView('#blitz', '.blitz-dossier-shell', 'vivo-09-blitz.png', '60-Second Speed Blitz Sprint', 'Singularity');
-    await safeCaptureView('#habits', '.dossier-habits', 'vivo-10-habits.png', 'Daily Mission Log & Habit Tracker', 'Singularity');
-    await safeCaptureView('#settings', '.settings-dossier', 'vivo-11-settings.png', 'Executive Settings & Audio Tuning', 'Singularity');
+    // ========================================================================
+    // 1. TODAY TAB (Today/)
+    // ========================================================================
+    console.log('\n--- Today/ ---');
+    await captureRoute('Today', 'Today_01_deck.png', '#tree', '.skill-tree-shell', 'Today — Danh sách (Deck)');
 
-    // --- 2. ACADEMIC IELTS FLOWS ---
-    console.log('\n--- 2. Academic IELTS Flows ---');
-    await safeCaptureView('ielts.html#home', '.ie-cards, .ie-title, h1', 'vivo-12-ielts-home.png', 'IELTS Road to 7.0 Hub', 'IELTS');
-    await safeCaptureView('ielts.html#diagnostic', '.ie-title, .ie-diag, .ie-cards, h1', 'vivo-13-ielts-diagnostic.png', 'IELTS Diagnostic Radar & Gap Analysis', 'IELTS');
-    await safeCaptureView('ielts.html#reading', '.ie-title, .ie-reading-hub-actions, .ie-cards', 'vivo-14-ielts-reading.png', 'IELTS Reading Passages & Question Formats', 'IELTS');
-    await safeCaptureView('ielts.html#reading-drills', '.ie-title, .ie-drills, .ie-drill-card', 'vivo-15-ielts-reading-drills.png', 'IELTS 14 Reading Attack Drills Lab', 'IELTS');
-    await safeCaptureView('ielts.html#listening', '.ie-title, .ie-cards, .ie-audio-controls', 'vivo-16-ielts-listening.png', 'IELTS Listening Studio Sections 1-4', 'IELTS');
-    await safeCaptureView('ielts.html#listening-traps', '.ie-title, .ie-traps, .ie-traps-lab', 'vivo-17-ielts-listening-traps.png', 'IELTS Listening Traps & Distractor Lab', 'IELTS');
-    await safeCaptureView('ielts.html#writing', '.ie-title, .ie-cards, .ie-writing-studio', 'vivo-18-ielts-writing.png', 'IELTS Writing Studio Task 1 & Task 2', 'IELTS');
-    await safeCaptureView('ielts.html#writing-studio', '.ie-title, .ie-studio, .ie-blueprint', 'vivo-19-ielts-writing-blueprints.png', 'IELTS Paragraph Blueprint Architect', 'IELTS');
-    await safeCaptureView('ielts.html#speaking', '.ie-title, .ie-cards, .ie-speaking', 'vivo-20-ielts-speaking.png', 'IELTS Speaking Studio Part 1-3 Prompts', 'IELTS');
-    await safeCaptureView('ielts.html#strategy', '.ie-title, .ie-strategy, .ie-cards', 'vivo-21-ielts-strategy.png', 'IELTS Band 7 Strategy Codex', 'IELTS');
-    await safeCaptureView('ielts.html#mock', '.ie-title, .cd-cockpit-shell, .ie-cards', 'vivo-22-ielts-mock.png', 'IELTS Full Mock Exam Station', 'IELTS');
+    // Map mode
+    await page.evaluate(() => {
+      document.querySelector('.view-switch-btn[data-view="map"]')?.click();
+    });
+    await new Promise(r => setTimeout(r, 500));
+    await dismissToasts();
+    await checkOverflow('Today/Today_02_map.png');
+    await shot('Today', 'Today_02_map.png', 'Today — Bản đồ Sao (Star Map)');
 
-    // --- 3. MODALS & DRAWERS ---
-    console.log('\n--- 3. Modals & Action Sheets ---');
-    // Mobile Drawer
+    // Node detail modal on Star Map
+    await page.evaluate(() => {
+      const node = document.querySelector('.constellation-node');
+      if (node) node.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+    });
     try {
-      await page.goto(`${BASE_URL}#tree`, { waitUntil: 'networkidle0' });
-      await page.waitForSelector('.btn-mobile-menu-drawer', { timeout: 4000 });
+      await page.waitForSelector('#skill-node-modal, .node-modal-overlay', { timeout: 2500 });
+      await new Promise(r => setTimeout(r, 350));
+      await shot('Today', 'Today_04_node_modal.png', 'Today — Popup chi tiết Node kỹ năng');
       await page.evaluate(() => {
-        const btn = document.querySelector('.btn-mobile-menu-drawer');
-        if (btn) btn.click();
+        document.querySelectorAll('#skill-node-modal, .node-modal-overlay').forEach(el => el.remove());
       });
-      await new Promise(r => setTimeout(r, 500));
-      await checkOverflow('Mobile Menu Drawer');
-      await shot('vivo-23-mobile-drawer.png', 'Mobile Executive Action Sheet Drawer', 'Modals');
-    } catch (e) {
-      console.warn('Mobile Drawer error:', e.message);
+    } catch {
+      console.warn('[WARN] Today_04_node_modal: #skill-node-modal not opened');
     }
 
-    // RPG Progression Hub Modal
-    try {
-      await page.goto(`${BASE_URL}#tree`, { waitUntil: 'networkidle0' });
-      await page.evaluate(() => {
-        if (window.ProgressionModal) window.ProgressionModal.open();
-      });
-      await new Promise(r => setTimeout(r, 600));
-      await checkOverflow('Progression Modal');
-      await shot('vivo-24-progression-modal.png', 'RPG Progression Hub Modal', 'Modals');
-      await page.evaluate(() => {
-        document.querySelectorAll('.completion-modal-overlay, #progression-modal').forEach(el => el.remove());
-      });
-    } catch (e) {
-      console.warn('Progression Modal error:', e.message);
-    }
+    // 3D Core mode
+    await page.evaluate(() => {
+      document.querySelector('.view-switch-btn[data-view="3d"]')?.click();
+    });
+    await new Promise(r => setTimeout(r, 700));
+    await dismissToasts();
+    await shot('Today', 'Today_03_3d.png', 'Today — Lõi 3D (Perspective Canvas)');
 
     // Placement Quiz Modal
-    try {
-      await page.goto(`${BASE_URL}#tree`, { waitUntil: 'networkidle0' });
-      await page.evaluate(() => {
-        if (window.PlacementQuiz) window.PlacementQuiz.open();
-      });
-      await new Promise(r => setTimeout(r, 600));
-      await checkOverflow('Placement Quiz Modal');
-      await shot('vivo-25-placement-quiz.png', 'CEFR Placement Quiz Modal', 'Modals');
-    } catch (e) {
-      console.warn('Placement Quiz error:', e.message);
-    }
+    await page.goto(`${BASE_URL}#tree`, { waitUntil: 'networkidle0', timeout: 10000 });
+    await new Promise(r => setTimeout(r, 350));
+    await page.evaluate(() => {
+      if (window.PlacementQuiz && typeof window.PlacementQuiz.open === 'function') {
+        window.PlacementQuiz.open(() => {});
+      }
+    });
+    await new Promise(r => setTimeout(r, 450));
+    await shot('Today', 'Today_06_placement_quiz.png', 'Today — Popup Kiểm tra đầu vào (Placement Quiz)');
+    await page.evaluate(() => {
+      document.querySelectorAll('.placement-quiz-overlay, .placement-modal-overlay').forEach(el => el.remove());
+    });
+
+    // First-run Onboarding Check-in (fresh page context)
+    const onboardPage = await browser.newPage();
+    await onboardPage.setViewport({ width: 360, height: 802, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+    await onboardPage.evaluateOnNewDocument(seedStateScript(false), false);
+    await onboardPage.goto(`${BASE_URL}#tree`, { waitUntil: 'networkidle0', timeout: 10000 });
+    await new Promise(r => setTimeout(r, 600));
+    await dismissToasts(onboardPage);
+    await shot('Today', 'Today_05_onboarding.png', 'Today — Popup Onboarding Check-in lần đầu', onboardPage);
+    await onboardPage.close();
+
+    // ========================================================================
+    // 2. SKILLS TAB (Skills/)
+    // ========================================================================
+    console.log('\n--- Skills/ ---');
+    await captureRoute('Skills', 'Skills_01_hub.png', '#skills', '.ios-hub-shell', 'Skills — Hub chính');
+
+    // Skills Help Modal
+    await page.evaluate(() => {
+      document.querySelector('.ios-hub-help-btn')?.click();
+    });
+    await new Promise(r => setTimeout(r, 350));
+    await shot('Skills', 'Skills_02_hub_help_modal.png', 'Skills — Popup giới thiệu tab Kỹ năng');
+    await page.evaluate(() => {
+      document.querySelector('.ios-hub-help-close, .ios-hub-help-ok')?.click();
+    });
+
+    await captureRoute('Skills', 'Skills_03_reading.png', '#read', '.dossier-reading', 'Skills — Đọc hiểu 4 lượt');
+    await captureRoute('Skills', 'Skills_04_writing.png', '#write', '.copywork-studio, .dossier-writing', 'Skills — Viết câu (Copywork)');
+    await captureRoute('Skills', 'Skills_05_listening.png', '#listen', '.dossier-listening', 'Skills — Nghe hiểu & Ngữ âm');
+    await captureRoute('Skills', 'Skills_06_speaking.png', '#speak', '.dossier-speaking', 'Skills — Luyện nói 4-3-2');
+    await captureRoute('Skills', 'Skills_07_mediation.png', '#mediate', '.dossier-mediation, .mediation-dossier', 'Skills — Diễn giải (Mediation)');
+    await captureRoute('Skills', 'Skills_08_drills.png', '#drills', '.dossier-drills, .drills-dossier', 'Skills — Bộ bài Cambridge Drills');
+    await captureRoute('Skills', 'Skills_09_escape_path.png', '#escape', '.escape-path-panel, .dossier-drills', 'Skills — Sửa lỗi Việt-Anh (Escape Path)');
+    await captureRoute('Skills', 'Skills_10_sounds.png', '#sounds', '.sounds-chart, .dossier-sounds', 'Skills — Phát âm & Giọng đọc (IPA)');
+    await captureRoute('Skills', 'Skills_11_email.png', '#email', '.email-builder, .dossier-email', 'Skills — Soạn Email công việc');
+
+    // ========================================================================
+    // 3. WORDS TAB (Words/)
+    // ========================================================================
+    console.log('\n--- Words/ ---');
+    await captureRoute('Words', 'Words_01_hub.png', '#words', '.ios-hub-shell', 'Words — Hub chính');
+    await captureRoute('Words', 'Words_02_vocab.png', '#vocab', '.dossier-vocabulary', 'Words — Từ vựng học thuật');
+    await captureRoute('Words', 'Words_03_collocations.png', '#colloc', '.dossier-collocations', 'Words — Cụm từ tự nhiên (Collocations)');
+    await captureRoute('Words', 'Words_04_grammar.png', '#grammar', '.dossier-grammar', 'Words — Ngữ pháp nâng cao');
+    await captureRoute('Words', 'Words_05_tenses.png', '#tenses', '.dossier-tenses, .dossier-grammar', 'Words — 12 Thì');
+    await captureRoute('Words', 'Words_06_blitz.png', '#blitz', '.blitz-dossier-shell', 'Words — Phản xạ 60 giây (Blitz)');
+
+    // Mistake Vault Sheet
+    await page.goto(`${BASE_URL}#words`, { waitUntil: 'networkidle0', timeout: 10000 });
+    await new Promise(r => setTimeout(r, 350));
+    await page.evaluate(() => {
+      if (window.MistakeVault && typeof window.MistakeVault.open === 'function') {
+        window.MistakeVault.open();
+      }
+    });
+    await new Promise(r => setTimeout(r, 450));
+    await shot('Words', 'Words_07_mistake_vault.png', 'Words — Sheet Kho lỗi sai');
+    await page.evaluate(() => {
+      document.querySelectorAll('.mistake-vault-overlay, .mistake-vault-sheet').forEach(el => el.remove());
+    });
+
+    // ========================================================================
+    // 4. ME TAB (Me/)
+    // ========================================================================
+    console.log('\n--- Me/ ---');
+    await captureRoute('Me', 'Me_01_hub.png', '#me', '.ios-hub-shell', 'Me — Hub Hồ sơ cá nhân');
+    await captureRoute('Me', 'Me_02_analytics.png', '#analytics', '.dossier-analytics, .analytics-dossier', 'Me — Phân tích kỹ năng & SERL');
+    await captureRoute('Me', 'Me_03_habits.png', '#habits', '.dossier-habits', 'Me — Nhật ký 30 ngày');
+    await captureRoute('Me', 'Me_04_cockpit.png', '#cockpit', '.cd-cockpit-shell', 'Me — Phòng thi CD-IELTS');
+    await captureRoute('Me', 'Me_05_settings.png', '#settings', '.settings-dossier', 'Me — Cài đặt & Âm thanh');
+
+    // Progression Modal
+    await page.goto(`${BASE_URL}#me`, { waitUntil: 'networkidle0', timeout: 10000 });
+    await new Promise(r => setTimeout(r, 350));
+    await page.evaluate(() => {
+      if (window.ProgressionModal && typeof window.ProgressionModal.open === 'function') {
+        window.ProgressionModal.open();
+      }
+    });
+    await new Promise(r => setTimeout(r, 450));
+    await shot('Me', 'Me_06_progression_modal.png', 'Me — Popup Cấp độ & XP (Progression)');
+    await page.evaluate(() => {
+      document.querySelectorAll('.progression-modal-overlay, .modal-overlay').forEach(el => el.remove());
+    });
+
+    // Multi-skill Quiz Modal
+    await page.evaluate(() => {
+      if (window.MultiSkillQuizModal && typeof window.MultiSkillQuizModal.open === 'function') {
+        window.MultiSkillQuizModal.open('radar');
+      }
+    });
+    await new Promise(r => setTimeout(r, 450));
+    await shot('Me', 'Me_07_multi_skill_quiz.png', 'Me — Popup Kiểm tra nhanh đa kỹ năng');
+    await page.evaluate(() => {
+      document.querySelectorAll('.multi-skill-modal-overlay, .modal-overlay').forEach(el => el.remove());
+    });
+
+    // Floating Note
+    await page.evaluate(() => {
+      if (window.FloatingNote && typeof window.FloatingNote.open === 'function') {
+        window.FloatingNote.open();
+      }
+    });
+    await new Promise(r => setTimeout(r, 450));
+    await shot('Me', 'Me_08_floating_note.png', 'Me — Sổ tay ghi nhanh (Floating Note)');
 
   } finally {
     await browser.close();
@@ -278,18 +362,35 @@ async function captureVivoFlow() {
     layoutIssues
   };
   fs.writeFileSync(path.join(OUTPUT_DIR, 'report.json'), JSON.stringify(reportData, null, 2), 'utf8');
-  fs.writeFileSync(path.join(ALT_OUTPUT_DIR, 'report.json'), JSON.stringify(reportData, null, 2), 'utf8');
-  fs.writeFileSync(path.join(ARTIFACT_DIR, 'report.json'), JSON.stringify(reportData, null, 2), 'utf8');
 
-  console.log(`\n🎉 [COMPLETE] Successfully captured ${captured.length} views for Vivo V2445A (360x802)!`);
+  const indexLines = [
+    '# Mobile Screenshots Index (360×802)',
+    '',
+    `Generated: ${reportData.timestamp} | Total: ${captured.length} | Overflow issues: ${layoutIssues.length}`,
+    ''
+  ];
+  for (const folder of FOLDERS) {
+    indexLines.push(`## ${folder}/`);
+    for (const item of captured.filter(c => c.folder === folder)) {
+      indexLines.push(`- \`${item.relPath}\` — ${item.description}`);
+    }
+    indexLines.push('');
+  }
+  fs.writeFileSync(path.join(OUTPUT_DIR, 'INDEX.md'), indexLines.join('\n'), 'utf8');
+  if (ARTIFACT_DIR) {
+    fs.writeFileSync(path.join(ARTIFACT_DIR, 'report.json'), JSON.stringify(reportData, null, 2), 'utf8');
+    fs.writeFileSync(path.join(ARTIFACT_DIR, 'INDEX.md'), indexLines.join('\n'), 'utf8');
+  }
+
+  console.log(`\n🎉 [COMPLETE] Captured ${captured.length} views across Today/, Skills/, Words/, Me/`);
+  console.log(`Index: ${path.join(OUTPUT_DIR, 'INDEX.md')}`);
   console.log(`Layout Issues Detected: ${layoutIssues.length}`);
   if (layoutIssues.length > 0) {
     console.log(JSON.stringify(layoutIssues, null, 2));
   }
 }
 
-captureVivoFlow().catch(err => {
-  console.error('Fatal capture error:', err);
+captureVivoFlow().catch((err) => {
+  console.error('Fatal error:', err);
   process.exit(1);
 });
-

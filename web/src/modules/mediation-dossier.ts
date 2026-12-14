@@ -826,7 +826,7 @@ export class MediationDossier {
           <div class="pragmatic-linter-alert">
             <span class="alert-icon">${icon('zap', 14)}</span>
             <div class="alert-content">
-              <strong>Pragmatic Tone Flags Detected:</strong>
+              <strong>${t('mediation.pragmatic_flags', undefined, 'Tone Check:')}</strong>
               <ul>
                 ${evalResult.pragmaticFlags.map(f => `
                   <li>Phrasing <code>"${this.escapeHtml(f.phrase)}"</code> reads harsh/curt. Suggestion: <em>"${this.escapeHtml(f.fix)}"</em></li>
@@ -841,7 +841,7 @@ export class MediationDossier {
           <div class="verbatim-linter-alert">
             <span class="alert-icon">⚠</span>
             <div class="alert-content">
-              <strong>Verbatim Copying Detected:</strong> Rephrase in your own words instead of copying source phrases:
+              <strong>${t('mediation.verbatim_copy', undefined, 'Copied Directly:')}</strong> ${t('mediation.verbatim_hint', undefined, 'Try paraphrasing in your own words instead of copying:')}
               <code>${this.escapeHtml(evalResult.verbatimPenalties.join(', '))}</code>
             </div>
           </div>
@@ -850,11 +850,11 @@ export class MediationDossier {
         <!-- Myers Word-Level Diff Preview -->
         <div class="myers-diff-preview-box">
           <div class="diff-header-row">
-            <span class="telemetry-label">[ MYERS WORD-LEVEL SEMANTIC DIFF (VS BENCHMARK) ]</span>
+            <span class="telemetry-label">[ ${t('mediation.diff_header', undefined, 'WORD-BY-WORD COMPARISON (VS MODEL)')} ]</span>
             <div class="diff-legend">
-              <span class="legend-chip legend-match">Match</span>
-              <span class="legend-chip legend-insert">Your Synthesis</span>
-              <span class="legend-chip legend-delete">Benchmark Element</span>
+              <span class="legend-chip legend-match">${t('mediation.diff_match', undefined, 'Match')}</span>
+              <span class="legend-chip legend-insert">${t('mediation.diff_yours', undefined, 'Your Draft')}</span>
+              <span class="legend-chip legend-delete">${t('mediation.diff_model', undefined, 'Model')}</span>
             </div>
           </div>
           <div class="diff-stream-container">
@@ -878,7 +878,7 @@ export class MediationDossier {
 
     modal.innerHTML = `
       <div class="completion-receipt-card exemplar-modal-card">
-        <div class="telemetry-label" style="margin-bottom: 8px;">[EXEMPLAR MEDIATION BENCHMARK // ${scenario.level}]</div>
+        <div class="telemetry-label" style="margin-bottom: 8px;">[${t('mediation.exemplar_header', { level: scenario.level }, `MODEL ANSWER · ${scenario.level}`)}]</div>
         <h3 style="font-family: var(--font-mono); font-size: var(--font-body); font-weight: 700; margin-bottom: 12px; color: var(--accent-gold);">
           ${scenario.title}
         </h3>
@@ -889,7 +889,7 @@ export class MediationDossier {
 
         ${scenario.vietnameseExplanation ? `
           <div class="vietnamese-pedagogy-box" style="background: var(--bg-surface); padding: 12px; border-left: 3px solid var(--accent-gold); margin-bottom: 16px; font-size: var(--font-body-compact); line-height: 1.5; color: var(--ink-secondary);">
-            <strong>Phân tích sư phạm (CEFR Companion 2020):</strong><br>
+            <strong>${t('mediation.pedagogy_label', undefined, 'Teaching Note (CEFR Companion 2020):')}</strong><br>
             ${this.escapeHtml(scenario.vietnameseExplanation)}
           </div>
         ` : ''}
