@@ -285,23 +285,26 @@ export class ConstellationEngine {
       }
     };
 
+    const clampPan = () => {
+      const maxPanX = Math.max(0, (containerEl.clientWidth * (scale - 1)) / 2);
+      const maxPanY = Math.max(0, (containerEl.clientHeight * (scale - 1)) / 2);
+      translateX = Math.max(-maxPanX, Math.min(maxPanX, translateX));
+      translateY = Math.max(-maxPanY, Math.min(maxPanY, translateY));
+    };
+
     const onTouchMove = (e: TouchEvent) => {
       if (e.touches.length === 1 && isPanning && scale > 1.0) {
         e.preventDefault();
         translateX = e.touches[0].clientX - startX;
         translateY = e.touches[0].clientY - startY;
-
-        // Clamp translation to container bounds
-        const maxPanX = (containerEl.clientWidth * (scale - 1)) / 2;
-        const maxPanY = (containerEl.clientHeight * (scale - 1)) / 2;
-        translateX = Math.max(-maxPanX, Math.min(maxPanX, translateX));
-        translateY = Math.max(-maxPanY, Math.min(maxPanY, translateY));
+        clampPan();
         applyTransform();
       } else if (e.touches.length === 2) {
         e.preventDefault();
         const dist = getDistance(e.touches[0], e.touches[1]);
         if (initialDistance > 0) {
           scale = Math.max(0.9, Math.min(3.0, initialScale * (dist / initialDistance)));
+          clampPan();
           applyTransform();
         }
       }

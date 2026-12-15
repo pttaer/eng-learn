@@ -221,6 +221,11 @@ async function runMobileTouchQA() {
       }
       await page.click('.ios-grouped-row[data-row-id="read"]');
       await page.waitForSelector('.ios-back-bar .ios-back-btn', { timeout: 3000 });
+      const tipOkBtn = await page.$('.ios-advisor-popup .ios-hub-help-ok');
+      if (tipOkBtn) {
+        await tipOkBtn.click();
+        await page.waitForFunction(() => !document.querySelector('.ios-advisor-popup'), { timeout: 2000 });
+      }
       const backBox = await (await page.$('.ios-back-bar .ios-back-btn')).boundingBox();
       assert.ok(backBox.height >= 44 && backBox.width >= 44, `iOS Back button must meet >= 44x44px touch target (got ${backBox.width}x${backBox.height}px)`);
       await page.click('.ios-back-bar .ios-back-btn');
@@ -229,53 +234,44 @@ async function runMobileTouchQA() {
       await page.waitForSelector('.constellation-view-switcher', { timeout: 3000 });
       console.log(`  [PASS] Direct iOS Hub -> Push -> < Back verified: ${hubStats.rowCount} grouped rows + back button all >= 44px.`);
 
-      // 5. Mobile Constellation View Switcher: Auto-Default to Skill Deck & Toggle
+      // 5. Mobile Constellation View Switcher: Auto-Default to Skill Deck & Toggle via Sheet
       const deckModeStats = await page.evaluate(() => {
         const switcher = document.querySelector('.constellation-view-switcher');
         const deck = document.querySelector('.mobile-skill-deck');
-        const map = document.querySelector('.constellation-container');
-        const cards = Array.from(document.querySelectorAll('.deck-branch-card'));
+        const cta = document.querySelector('.btn-continue-workout');
+        const areasBtn = document.querySelector('.mobile-skill-deck .ios-grouped-row');
         return {
           hasSwitcher: Boolean(switcher),
           deckVisible: Boolean(deck && window.getComputedStyle(deck).display !== 'none'),
-          mapVisible: Boolean(map && window.getComputedStyle(map).display !== 'none'),
-          cardCount: cards.length,
-          branchIds: cards.map(c => c.getAttribute('data-branch'))
+          ctaHeight: cta ? Math.round(cta.getBoundingClientRect().height) : 0,
+          areasHeight: areasBtn ? Math.round(areasBtn.getBoundingClientRect().height) : 0,
         };
       });
       assert.ok(deckModeStats.hasSwitcher, 'Constellation view switcher must exist in header/banner');
       assert.ok(deckModeStats.deckVisible, 'Mobile viewport (<= 640px) must auto-default to Skill Deck view');
-      assert.strictEqual(deckModeStats.cardCount, 5, `Skill Deck must render 5 branch cards (found ${deckModeStats.cardCount})`);
-      console.log(`  [PASS] Mobile Constellation View Switcher auto-defaulted to Skill Deck (5 branch cards: ${deckModeStats.branchIds.join(', ')}).`);
+      assert.ok(deckModeStats.ctaHeight >= 44, `Primary Today CTA must meet >= 44px touch target (got ${deckModeStats.ctaHeight}px)`);
+      assert.ok(deckModeStats.areasHeight >= 44, `Skill Areas row must meet >= 44px touch target (got ${deckModeStats.areasHeight}px)`);
+      console.log(`  [PASS] Mobile Constellation streamlined: Today CTA (${deckModeStats.ctaHeight}px) + Skill Areas (${deckModeStats.areasHeight}px) >= 44px.`);
 
-      // Verify CTA button targets in deck cards
-      const ctaStats = await page.evaluate(() => {
-        const ctas = Array.from(document.querySelectorAll('.deck-branch-card .btn-enter-dossier'));
-        return ctas.map(btn => {
-          const rect = btn.getBoundingClientRect();
-          return { width: Math.round(rect.width), height: Math.round(rect.height) };
-        });
-      });
-      assert.strictEqual(ctaStats.length, 5, 'Must have 5 CTA buttons in Skill Deck');
-      for (const cta of ctaStats) {
-        assert.ok(cta.height >= 44, `Deck CTA button must meet height >= 44px (got ${cta.height}px)`);
-      }
-      console.log('  [PASS] All 5 Skill Deck CTA buttons satisfy >= 44px touch target standard.');
-      // Toggle to Star Map
+      // Toggle to Star Map via View Mode bottom sheet
+      await page.click('.btn-view-mode-pill');
+      await page.waitForSelector('.ui-sheet-panel .ui-sheet-item', { timeout: 3000 });
       await page.evaluate(() => {
-        const btn = document.querySelector('.btn-view-star-map');
-        if (btn) btn.click();
+        const items = Array.from(document.querySelectorAll('.ui-sheet-panel .ui-sheet-item'));
+        const mapItem = items[1];
+        if (mapItem) mapItem.click();
       });
       await page.waitForFunction(() => document.querySelector('.constellation-container'), { timeout: 3000 });
-      const mapModeActive = await page.evaluate(() => {
-        return Boolean(document.querySelector('.constellation-container'));
-      });
-      assert.ok(mapModeActive, 'Clicking Star Map toggle must display SVG map container');
+      const mapModeActive = await page.evaluate(() => Boolean(document.querySelector('.constellation-container')));
+      assert.ok(mapModeActive, 'Selecting Star Map in sheet must display SVG map container');
 
       // Toggle back to Skill Deck
+      await page.click('.btn-view-mode-pill');
+      await page.waitForSelector('.ui-sheet-panel .ui-sheet-item', { timeout: 3000 });
       await page.evaluate(() => {
-        const btn = document.querySelector('.btn-view-skill-deck');
-        if (btn) btn.click();
+        const items = Array.from(document.querySelectorAll('.ui-sheet-panel .ui-sheet-item'));
+        const deckItem = items[0];
+        if (deckItem) deckItem.click();
       });
       await page.waitForFunction(() => document.querySelector('.mobile-skill-deck'), { timeout: 3000 });
 
@@ -288,6 +284,11 @@ async function runMobileTouchQA() {
       // =========================================================================
       await page.goto(`${TARGET_URL}#read`, { waitUntil: 'networkidle0', timeout: 15000 });
       await page.waitForSelector('.reading-mobile-tab-bar', { timeout: 5000 });
+      const readTipOk = await page.$('.ios-advisor-popup .ios-hub-help-ok');
+      if (readTipOk) {
+        await readTipOk.click();
+        await page.waitForFunction(() => !document.querySelector('.ios-advisor-popup'), { timeout: 2000 });
+      }
 
       // Zero Horizontal Overflow in Reading
       const readOverflow = await page.evaluate(() => {

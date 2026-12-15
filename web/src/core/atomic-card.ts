@@ -2,7 +2,6 @@ import { icon } from '../utils/icons';
 import { AudioSynthesizer } from './audio-synthesizer';
 import { HapticEngine } from './haptic-engine';
 import { AcousticHaptics } from './acoustic-haptics';
-import { hasSeenTip, markTipSeen } from './progressive-guide';
 import { t } from './i18n';
 
 export interface AtomicCardConfig {
@@ -60,6 +59,7 @@ export class AtomicCard {
     container.setAttribute('role', 'region');
     container.setAttribute('aria-roledescription', 'flashcard');
     container.setAttribute('aria-label', `${config.pillar} Drill: ${config.category} ${config.indexStr}`);
+    container.tabIndex = 0;
 
     const flipper = document.createElement('div');
     flipper.className = 'atomic-card-inner atomic-card-flipper';
@@ -81,26 +81,11 @@ export class AtomicCard {
       faceFront.inert = isFlipped;
       faceBack.inert = !isFlipped;
 
-      const flipBtn = faceFront.querySelector('.btn-flip-trigger') as HTMLButtonElement | null;
-      if (flipBtn) {
-        flipBtn.setAttribute('aria-expanded', String(isFlipped));
-      }
-
       AcousticHaptics.flip();
       AudioSynthesizer.play('flip');
       if (config.onFlip) {
         config.onFlip(isFlipped);
       }
-
-      // Shift focus to primary action on the revealed face
-      setTimeout(() => {
-        if (isFlipped) {
-          const target = faceBack.querySelector('.btn-rate-good') as HTMLElement | null;
-          target?.focus();
-        } else {
-          flipBtn?.focus();
-        }
-      }, 150);
     };
 
     // Rate Action (Forgiving & Gentle)
@@ -167,39 +152,16 @@ export class AtomicCard {
       `;
     }
 
-    // Bottom Action Dock
+    // Bottom Gesture Note (tap anywhere on card to flip)
     const frontDock = document.createElement('div');
-    frontDock.className = 'card-bottom-dock card-action-dock';
-    if (config.hideFrontRating) {
-      frontDock.innerHTML = `
-        <button type="button" class="dock-btn dock-btn-flip btn-flip-trigger" aria-expanded="false" aria-label="${t('card.flip_reveal_aria', undefined, 'Flip card to view answer targets')}"><span style="color: var(--accent-gold); font-weight: 800;">⟳</span> ${t('card.flip_reveal', undefined, 'Flip Reveal')} <span class="kbd-badge">SPACE</span></button>
-      `;
-      frontDock.querySelector('.btn-flip-trigger')?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        doFlip();
-      });
-    } else {
-      frontDock.innerHTML = `
-        <button type="button" class="dock-btn dock-btn-again btn-rate-again" aria-label="${t('card.again_aria', undefined, 'Rate repetition Again: failed recall, reset interval')}"><span style="color: var(--critical); font-weight: 800;">✗</span> ${t('card.again', undefined, 'Again')} <span class="kbd-badge">1</span></button>
-        <button type="button" class="dock-btn dock-btn-flip btn-flip-trigger" aria-expanded="false" aria-label="${t('card.flip_reveal_aria', undefined, 'Flip card to view answer targets')}"><span style="color: var(--accent-gold); font-weight: 800;">⟳</span> ${t('card.flip_reveal', undefined, 'Flip Reveal')} <span class="kbd-badge">SPACE</span></button>
-        <button type="button" class="dock-btn dock-btn-good btn-rate-good" aria-label="${t('card.good_aria', undefined, 'Rate repetition Good: successful recall, advance interval')}"><span style="color: var(--good); font-weight: 800;">✓</span> ${t('card.good', undefined, 'Good')} <span class="kbd-badge">2</span></button>
-      `;
-
-      frontDock.querySelector('.btn-rate-again')?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        doRate('again');
-      });
-
-      frontDock.querySelector('.btn-flip-trigger')?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        doFlip();
-      });
-
-      frontDock.querySelector('.btn-rate-good')?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        doRate('good');
-      });
-    }
+    frontDock.className = 'card-bottom-dock card-action-dock card-gesture-dock';
+    frontDock.innerHTML = `
+      <div class="card-gesture-note" role="note">${t('card.tap_to_flip_note', undefined, 'Tap card to reveal answer')}</div>
+    `;
+    frontDock.addEventListener('click', (e) => {
+      e.stopPropagation();
+      doFlip();
+    });
 
     // Body click flips card (unless user clicked on interactive elements)
     frontBody.addEventListener('click', (e) => {
@@ -306,48 +268,13 @@ export class AtomicCard {
     }
 
     const backDock = document.createElement('div');
-    backDock.className = 'card-bottom-dock card-rating-dock';
-    const showFirstFlipHint = (() => {
-      try {
-        if (typeof localStorage !== 'undefined' && localStorage.getItem('eng_onboarding_completed') === 'true') {
-          return false;
-        }
-      } catch {}
-      return !hasSeenTip('srs-flip');
-    })();
-    const jitHintEl = showFirstFlipHint ? document.createElement('div') : null;
-    if (jitHintEl) {
-      jitHintEl.className = 'card-jit-rating-hint';
-      jitHintEl.textContent = t(
-        'guide.jit_srs_rating',
-        undefined,
-        'Tip: Tap Again if you hesitated (>3s); tap Good to space the next review further out.'
-      );
-    }
-
+    backDock.className = 'card-bottom-dock card-rating-dock card-gesture-dock';
     backDock.innerHTML = `
-      <button type="button" class="dock-btn dock-btn-again btn-rate-again" aria-label="${t('card.again_aria', undefined, 'Rate repetition Again: failed recall, reset interval')}"><span style="color: var(--critical); font-weight: 800;">✗</span> ${t('card.again', undefined, 'Again')} <span class="kbd-badge">1</span></button>
-      <button type="button" class="dock-btn dock-btn-flip btn-flip-back" aria-label="${t('card.flip_return_aria', undefined, 'Flip card back to prompt face')}"><span style="color: var(--accent-gold); font-weight: 800;">⟳</span> ${t('card.flip_return', undefined, 'Flip Return')} <span class="kbd-badge">SPACE</span></button>
-      <button type="button" class="dock-btn dock-btn-good btn-rate-good" aria-label="${t('card.good_aria', undefined, 'Rate repetition Good: successful recall, advance interval')}"><span style="color: var(--good); font-weight: 800;">✓</span> ${t('card.good', undefined, 'Good')} <span class="kbd-badge">2</span></button>
+      <div class="card-gesture-note card-gesture-note--swipe" role="note">${t('card.swipe_to_rate_note', undefined, '← Swipe left: Study again · Swipe right: Remembered →')}</div>
     `;
-
-    backDock.querySelector('.btn-rate-again')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      markTipSeen('srs-flip');
-      jitHintEl?.remove();
-      doRate('again');
-    });
-
-    backDock.querySelector('.btn-flip-back')?.addEventListener('click', (e) => {
+    backDock.addEventListener('click', (e) => {
       e.stopPropagation();
       doFlip();
-    });
-
-    backDock.querySelector('.btn-rate-good')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      markTipSeen('srs-flip');
-      jitHintEl?.remove();
-      doRate('good');
     });
 
     backBody.addEventListener('click', (e) => {
@@ -358,7 +285,6 @@ export class AtomicCard {
 
     faceBack.appendChild(backHeader);
     faceBack.appendChild(backBody);
-    if (jitHintEl) faceBack.appendChild(jitHintEl);
     faceBack.appendChild(backDock);
 
     flipper.appendChild(faceFront);
@@ -563,6 +489,14 @@ export class AtomicCard {
       }
     };
 
+    const onCardKeyDown = (e: KeyboardEvent) => {
+      if (e.target !== container) return;
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        doFlip();
+      }
+    };
+
     container.addEventListener('pointermove', onPointerMove);
     container.addEventListener('pointerleave', onPointerLeave);
     container.addEventListener('pointerdown', onSwipePointerDown);
@@ -570,6 +504,7 @@ export class AtomicCard {
     container.addEventListener('pointerup', onSwipePointerUp);
     container.addEventListener('pointercancel', onSwipePointerCancel);
     container.addEventListener('click', suppressClickAfterDrag, true);
+    container.addEventListener('keydown', onCardKeyDown);
 
     return {
       element: wrapper,
@@ -577,10 +512,7 @@ export class AtomicCard {
       rate: doRate,
       isFlipped: () => isFlipped,
       focus: () => {
-        const activeBtn = isFlipped
-          ? (faceBack.querySelector('.btn-rate-good') as HTMLElement)
-          : (faceFront.querySelector('.btn-flip-trigger') as HTMLElement);
-        activeBtn?.focus();
+        container.focus({ preventScroll: true });
       },
       destroy: () => {
         if (tiltRaf) cancelAnimationFrame(tiltRaf);
@@ -591,6 +523,7 @@ export class AtomicCard {
         container.removeEventListener('pointerup', onSwipePointerUp);
         container.removeEventListener('pointercancel', onSwipePointerCancel);
         container.removeEventListener('click', suppressClickAfterDrag, true);
+        container.removeEventListener('keydown', onCardKeyDown);
         wrapper.remove();
       }
     };

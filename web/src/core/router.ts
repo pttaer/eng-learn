@@ -1,4 +1,5 @@
 import { backStack } from './back-stack';
+import { isPackUnlocked } from './progressive-guide';
 
 export type RouteId =
   | 'tree'
@@ -54,9 +55,20 @@ const PARENT_HUB_MAP: Record<RouteId, ParentHubId | null> = {
   settings: 'me',
 };
 
-/** Resolve which primary iOS Hub owns a detail route (null for root tabs). */
-export function getParentHub(route: RouteId): ParentHubId | null {
-  return PARENT_HUB_MAP[route] ?? null;
+/** Whether a primary hub tab is unlocked in the current discovery tier. */
+export function isHubUnlocked(hub: HubTabId): boolean {
+  if (hub === 'tree' || hub === 'me') return true;
+  if (hub === 'words') return isPackUnlocked('words');
+  if (hub === 'skills') return isPackUnlocked('skills') || isPackUnlocked('labs');
+  return false;
+}
+
+/** Resolve which primary iOS Hub owns a detail route (null for root tabs), falling back to Today when a hub is locked. */
+export function getParentHub(route: RouteId): HubTabId | null {
+  const parent = PARENT_HUB_MAP[route] ?? null;
+  if (!parent) return null;
+  if (!isHubUnlocked(parent)) return 'tree';
+  return parent;
 }
 
 export type RouteChangeHandler = (route: RouteId) => void;
@@ -82,7 +94,10 @@ export class Router {
     // Initial resolve
     this.resolveRoute();
 
-    backStack.setRouteBackHandler(() => this.handleRouteBack());
+    backStack.setRouteBackHandler(
+      () => this.handleRouteBack(),
+      () => this.routeStack.length > 1 || this.currentRoute !== 'tree'
+    );
   }
 
   private matchHash(raw: string): RouteId {
@@ -125,6 +140,13 @@ export class Router {
       return;
     }
 
+    if (this.isNavigating) {
+      this.isReverting = true;
+      window.history.replaceState(null, '', `#${this.currentRoute}`);
+      this.isReverting = false;
+      return;
+    }
+
     const targetRoute = this.matchHash(window.location.hash);
     if (targetRoute === this.currentRoute) return;
 
@@ -147,6 +169,7 @@ export class Router {
     if (this.routeStack[this.routeStack.length - 1] !== targetRoute) {
       this.routeStack.push(targetRoute);
     }
+    backStack.syncSentinel();
     this.handlers.forEach(handler => handler(this.currentRoute));
   }
 
@@ -165,24 +188,88 @@ export class Router {
     }
 
     this.currentRoute = route;
-    if (this.routeStack[this.routeStack.length - 1] !== route) {
+    if (route === 'tree') {
+      this.routeStack = ['tree'];
+    } else if (route === 'skills' || route === 'words' || route === 'me') {
+      this.routeStack = ['tree', route];
+    } else if (this.routeStack[this.routeStack.length - 1] !== route) {
       this.routeStack.push(route);
     }
-    window.location.hash = `#${route}`;
+    window.history.replaceState(null, '', `#${route}`);
+    backStack.syncSentinel();
+    this.handlers.forEach(handler => handler(this.currentRoute));
+    return true;
+  }
+
+  private async navigateBack(target: RouteId, resetToRoot: boolean = false): Promise<boolean> {
+    if (this.isNavigating) return false;
+
+    if (this.guard && target !== this.currentRoute) {
+      this.isNavigating = true;
+      try {
+        const allowed = await this.guard(target, this.currentRoute);
+        if (!allowed) return false;
+      } finally {
+        this.isNavigating = false;
+      }
+    }
+
+    if (resetToRoot) {
+      this.routeStack = [target];
+    } else if (this.routeStack.length > 1) {
+      this.routeStack.pop();
+    }
+
+    this.currentRoute = target;
+    window.history.replaceState(null, '', `#${target}`);
+    this.handlers.forEach(handler => handler(this.currentRoute));
+    return true;
+  }
+
+  /**
+   * Return from a detail route to its parent hub without leaving the exited route
+   * on the history stack, falling back to Today if the hub is not unlocked yet.
+   */
+  public async backToHub(hub: HubTabId): Promise<boolean> {
+    const target: HubTabId = isHubUnlocked(hub) ? hub : 'tree';
+    if (target === this.currentRoute) return true;
+    if (this.isNavigating) return false;
+
+    if (this.guard) {
+      this.isNavigating = true;
+      try {
+        const allowed = await this.guard(target, this.currentRoute);
+        if (!allowed) return false;
+      } finally {
+        this.isNavigating = false;
+      }
+    }
+
+    const idx = this.routeStack.lastIndexOf(target);
+    if (idx >= 0) {
+      this.routeStack = this.routeStack.slice(0, idx + 1);
+    } else if (this.routeStack.length > 1) {
+      this.routeStack[this.routeStack.length - 1] = target;
+    } else {
+      this.routeStack = [target];
+    }
+
+    this.currentRoute = target;
+    window.history.replaceState(null, '', `#${target}`);
+    backStack.syncSentinel();
     this.handlers.forEach(handler => handler(this.currentRoute));
     return true;
   }
 
   private handleRouteBack(): boolean {
+    if (this.isNavigating) return true;
     if (this.routeStack.length > 1) {
-      this.routeStack.pop();
-      const prev = this.routeStack[this.routeStack.length - 1] || 'tree';
-      void this.navigate(prev);
+      const prev = this.routeStack[this.routeStack.length - 2] || 'tree';
+      void this.navigateBack(prev);
       return true;
     }
     if (this.currentRoute !== 'tree') {
-      this.routeStack = ['tree'];
-      void this.navigate('tree');
+      void this.navigateBack('tree', true);
       return true;
     }
     return false;
@@ -196,6 +283,21 @@ export class Router {
     this.handlers.push(handler);
     // Invoke immediately with current route
     handler(this.currentRoute);
+  }
+
+  public getPreviousRoute(): RouteId | null {
+    return this.routeStack.length > 1 ? this.routeStack[this.routeStack.length - 2] : null;
+  }
+
+  public async goBack(): Promise<boolean> {
+    if (this.routeStack.length > 1) {
+      const prev = this.routeStack[this.routeStack.length - 2] || 'tree';
+      const ok = await this.navigateBack(prev);
+      if (ok) backStack.syncSentinel();
+      return ok;
+    }
+    const parent = getParentHub(this.currentRoute);
+    return this.backToHub(parent || 'tree');
   }
 
   public getCurrentRoute(): RouteId {

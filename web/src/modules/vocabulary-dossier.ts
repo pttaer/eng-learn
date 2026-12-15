@@ -1,12 +1,11 @@
 import { AtomicCard } from '../core/atomic-card';
-import { icon } from '../utils/icons';
 import { SRSEngine } from '../core/srs-engine';
 import { StorageManager } from '../utils/storage';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { HeaderHUD } from './header-hud';
 import vocabularyData from '../assets/data/vocabulary.json';
 import { Cefr, srsTier } from '../core/cefr';
-import { levelsWithContent, defaultLevel, levelChipsHtml } from '../core/level-filter';
+import { defaultLevel } from '../core/level-filter';
 import { UndoManager } from '../core/undo-manager';
 import { AcousticHaptics } from '../core/acoustic-haptics';
 import { t } from '../core/i18n';
@@ -14,9 +13,9 @@ import { t } from '../core/i18n';
 export type VocabMode = string;
 
 const MODE_TABS: Record<string, string> = {
-  ROOT_FORGE: 'Mode A: Root Forge',
-  CEFR_ASCENT: 'Mode B: CEFR Ascent',
-  PARTICLE_LAB: 'Mode C: Particle Lab'
+  ROOT_FORGE: 'Root Forge',
+  CEFR_ASCENT: 'CEFR Ascent',
+  PARTICLE_LAB: 'Particle Lab'
 };
 
 const prettyMode = (m: string) => m.split('_').map(w => w.charAt(0) + w.slice(1).toLowerCase()).join(' ');
@@ -102,11 +101,8 @@ export class VocabularyDossier {
         </div>
         ` : ''}
 
-        <!-- CEFR Level Chips & Progress Strip -->
+        <!-- Progress Strip -->
         <div class="vocab-meta-bar">
-          <div class="vocab-level-chips" role="radiogroup" aria-label="${t('action.filter_level')}">
-            ${levelChipsHtml(levelsWithContent(this.allDeck), this.activeLevel)}
-          </div>
           <div class="vocab-progress-badge">
             <span class="vocab-count-indicator"><strong class="card-counter">${t('vocab.card_counter', { current: this.currentIndex + 1, total: totalCount })}</strong></span><span class="vocab-counter-divider" style="opacity: 0.4; margin: 0 6px;">·</span><span class="streak-counter">${t('vocab.reviewed_count', { count: this.reviewCountInRun })}</span>
           </div>
@@ -120,19 +116,6 @@ export class VocabularyDossier {
 
       <!-- Flashcard Slot -->
       <div class="dossier-card-slot"></div>
-
-      <!-- Minimal Apple Navigation Bar -->
-      <div class="vocab-apple-nav">
-        <button type="button" class="vocab-nav-btn nav-btn-prev" aria-label="${t('vocab.prev')} (←)">
-          ${icon('arrowLeft', 14)} <span>${t('vocab.prev')}</span>
-        </button>
-        <div class="vocab-hints-pill">
-          <span>${t('vocab.shortcut_hint')}</span>
-        </div>
-        <button type="button" class="vocab-nav-btn nav-btn-next" aria-label="${t('vocab.next')} (→)">
-          <span>${t('vocab.next')}</span> ${icon('arrowRight', 14)}
-        </button>
-      </div>
     `;
 
     this.bindEvents();
@@ -151,30 +134,6 @@ export class VocabularyDossier {
         this.render();
       });
     });
-
-    // Level tabs
-    const levelTabs = this.container.querySelectorAll('.level-tab');
-    levelTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        const newLevel = (tab as HTMLElement).dataset.cefr as Cefr;
-        const order = levelsWithContent(this.allDeck);
-        if (order.indexOf(newLevel) > order.indexOf(this.activeLevel)) {
-          AudioSynthesizer.play('level-up');
-        } else {
-          AudioSynthesizer.play('click');
-        }
-        this.activeLevel = newLevel;
-        this.filterDeck();
-        this.render();
-      });
-    });
-
-    // Navigation buttons
-    const prevBtn = this.container.querySelector('.nav-btn-prev');
-    const nextBtn = this.container.querySelector('.nav-btn-next');
-
-    prevBtn?.addEventListener('click', () => this.navigateCard(-1));
-    nextBtn?.addEventListener('click', () => this.navigateCard(1));
   }
 
   private navigateCard(delta: number): void {
@@ -323,7 +282,7 @@ export class VocabularyDossier {
       id: item.id,
       pillar: 'VOCAB',
       category: categoryLabel,
-      indexStr: `[ ${this.currentIndex + 1} / ${this.currentList.length} ]`,
+      indexStr: `${this.currentIndex + 1} / ${this.currentList.length}`,
       statusBadge,
       hideFrontRating: true,
       front: {

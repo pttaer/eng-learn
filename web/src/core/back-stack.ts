@@ -12,11 +12,30 @@ export interface BackStackEntry {
 class BackStackManager {
   private stack: BackStackEntry[] = [];
   private routeBackHandler: (() => boolean) | null = null;
+  private canRouteBackCheck: (() => boolean) | null = null;
+  private isHandlingPopstate = false;
+  private sentinelHash: string | null = null;
+
+  private isAndroidNative(): boolean {
+    if (typeof window === 'undefined') return false;
+    return typeof (window as any).AndroidWidgetBridge !== 'undefined';
+  }
+
+  /** Arm a sentinel history entry on non-Android browsers (iOS WebView/PWA) for swipe-back. */
+  public syncSentinel(): void {
+    if (typeof window === 'undefined' || this.isAndroidNative() || !window.history?.pushState) return;
+    const needsSentinel = this.stack.length > 0 || (this.canRouteBackCheck?.() ?? false);
+    if (needsSentinel && !window.history.state?.__esBackSentinel) {
+      this.sentinelHash = window.location.hash;
+      window.history.pushState({ __esBackSentinel: true }, '', window.location.href);
+    }
+  }
 
   /** Push a dismissible UI layer (modal, drawer, sheet, quiz overlay) onto the stack. */
   public push(id: string, onBack: () => boolean | void): void {
     this.remove(id);
     this.stack.push({ id, onBack });
+    this.syncSentinel();
   }
 
   /** Remove a layer when it is closed via UI button/backdrop instead of hardware back. */
@@ -25,8 +44,26 @@ class BackStackManager {
   }
 
   /** Register the fallback route-level back handler (e.g. from Router). */
-  public setRouteBackHandler(handler: () => boolean): void {
+  public setRouteBackHandler(handler: () => boolean, canRouteBack?: () => boolean): void {
     this.routeBackHandler = handler;
+    this.canRouteBackCheck = canRouteBack ?? null;
+  }
+
+  public handlePopstate(): void {
+    if (this.isAndroidNative() || this.isHandlingPopstate) return;
+    if (this.sentinelHash !== null && window.location.hash !== this.sentinelHash) {
+      this.sentinelHash = window.location.hash;
+      return;
+    }
+    if (this.stack.length === 0 && !(this.canRouteBackCheck?.() ?? false)) return;
+    this.isHandlingPopstate = true;
+    try {
+      if (this.handleBack()) {
+        this.syncSentinel();
+      }
+    } finally {
+      this.isHandlingPopstate = false;
+    }
   }
 
   /**
@@ -71,4 +108,5 @@ declare global {
 if (typeof window !== 'undefined') {
   window.__backStack = backStack;
   window.__handleNativeBack = () => backStack.handleBack();
+  window.addEventListener('popstate', () => backStack.handlePopstate());
 }

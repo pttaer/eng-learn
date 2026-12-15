@@ -2,7 +2,7 @@ import { I18n, t } from '../core/i18n';
 import { AcousticHaptics } from '../core/acoustic-haptics';
 import { Cefr, CEFR_ORDER, CEFR_LABELS } from '../core/cefr';
 import { icon } from '../utils/icons';
-import { getParentHub, HubTabId, RouteId } from '../core/router';
+import { getParentHub, HubTabId, isHubUnlocked, RouteId } from '../core/router';
 import { StorageManager } from '../utils/storage';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { ProgressionEngine } from '../core/progression-engine';
@@ -12,7 +12,9 @@ import { PlacementQuiz } from './placement-quiz';
 import { ambientMusicEngine, AmbientMusicMode } from '../core/ambient-music-engine';
 import { HapticEngine } from '../core/haptic-engine';
 import { CognitiveScaffoldingEngine } from '../core/cognitive-scaffolding-mode';
-import { getDiscoveryTier } from '../core/progressive-guide';
+import { isPackUnlocked } from '../core/progressive-guide';
+import { backStack } from '../core/back-stack';
+import { SlideMenuDrawer } from './slide-menu-drawer';
 
 export interface ContextualDockAction {
   id: string;
@@ -53,7 +55,9 @@ type BnavTab = 'today' | 'skills' | 'words' | 'me';
 
 function resolveTab(route: RouteId): BnavTab {
   if (route === 'tree' || route === 'singularity') return 'today';
-  if (route === 'skills' || route === 'words' || route === 'me') return route;
+  if (route === 'skills' || route === 'words' || route === 'me') {
+    return isHubUnlocked(route) ? route : 'today';
+  }
   const parent: HubTabId | null = getParentHub(route);
   if (parent === 'skills' || parent === 'words' || parent === 'me') return parent;
   return 'today';
@@ -72,8 +76,6 @@ export class HeaderHUD {
   public onNavigateToAnalytics?: () => void;
   public onNavigateToCockpit?: () => void;
   public onNavigateToSettings?: () => void;
-  public onOpenIelts?: () => void | Promise<void>;
-  public onLaunchExternalApp?: (appId: string) => void;
   private static instance: HeaderHUD | null = null;
   private contextualActions: ContextualDockAction[] | null = null;
 
@@ -150,26 +152,26 @@ export class HeaderHUD {
   }
 
   public render(): void {
-    const state = StorageManager.loadState();
     const isMuted = AudioSynthesizer.isMute();
     const tab = resolveTab(this.currentRoute as RouteId);
-    const progression = ProgressionEngine.getState();
-    const currentStreak = progression.streak || state.streak.currentStreak || 0;
-    const tier = getDiscoveryTier();
-    const showWords = tier >= 2;
-    const showSkills = tier >= 3;
+    const showBrandHeader =
+      this.currentRoute === 'tree' ||
+      this.currentRoute === 'singularity';
+    this.element.classList.toggle('hud-header--subview', !showBrandHeader);
+    const showWords = isPackUnlocked('words');
+    const showSkills = isPackUnlocked('skills') || isPackUnlocked('labs');
 
     this.element.innerHTML = `
       <div class="hud-brand" style="display: flex; align-items: center; gap: 8px;">
-        <span class="hud-brand-title" style="font-size: var(--font-body); font-weight: 700; letter-spacing: 0.08em; display: inline-flex; align-items: center; gap: 8px;">
-          ${t('nav.brand_mastery', undefined, 'ENGLISH MASTERY')}
+        <span class="hud-brand-title" style="font-size: var(--font-h1, 28px); font-weight: 700; letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 8px;">
+          <span class="hud-brand-full">${t('nav.brand_mastery', undefined, 'ENGLISH SINGULARITY')}</span>
+          <span class="hud-brand-compact">${t('nav.brand_short', undefined, 'Singularity')}</span>
         </span>
-        <button class="hud-btn btn-level" aria-haspopup="dialog" title="${t('nav.change_level', undefined, 'Your CEFR level (click to change)')}" aria-label="${t('nav.change_level', undefined, 'Change Level')}: ${CEFR_LABELS[StorageManager.getLearnerLevel()]}" style="gap: 4px;"><span>${StorageManager.getLearnerLevel()}</span><span class="btn-level-arrow" style="font-size: 11px; opacity: 0.75;">▾</span></button>
       </div>
 
       <nav class="hud-desktop-nav" aria-label="${t('nav.primary_nav_aria', undefined, 'Primary Navigation')}">
         <button type="button" class="hud-nav-tab ${tab === 'today' ? 'is-active' : ''}" data-route="tree">
-          ${icon('sparkles', 16, { variant: tab === 'today' ? 'solid' : 'outline' })} <span>${t('nav.today', undefined, 'Today')}</span>
+          ${icon('calendar', 16, { variant: tab === 'today' ? 'solid' : 'outline' })} <span>${t('nav.today', undefined, 'Today')}</span>
         </button>
         ${showSkills ? `
         <button type="button" class="hud-nav-tab ${tab === 'skills' ? 'is-active' : ''}" data-route="skills">
@@ -187,9 +189,6 @@ export class HeaderHUD {
       </nav>
 
       <div class="hud-actions header-actions">
-        <button class="hud-btn btn-streak-pill" title="${t('nav.daily_streak', undefined, 'Daily Streak')}: ${currentStreak} ${t('nav.days_lower', undefined, 'days')}" aria-label="${t('nav.daily_streak', undefined, 'Daily Streak')}: ${currentStreak} ${t('nav.days_lower', undefined, 'days')}">
-          ${icon('flame', 13)} ${currentStreak}d
-        </button>
         <button class="hud-btn btn-zen-toggle ${ZenMode.isZen() ? 'active' : ''}" title="${t('nav.zen_immersion_mode', undefined, 'Toggle Zen Immersion Mode (Hotkey: Z)')}" aria-label="${t('nav.zen_immersion_mode', undefined, 'Toggle Zen Immersion Mode')}" aria-pressed="${ZenMode.isZen()}">${HeaderHUD.zenLabel(ZenMode.isZen())}</button>
         <button class="hud-btn btn-theme-toggle" title="${t('nav.theme_toggle', undefined, 'Toggle Theme (Dark / Light)')}" aria-label="${t('nav.theme_toggle', undefined, 'Toggle Theme')}">${this.themeLabel()}</button>
         <button class="hud-btn btn-locale-toggle" title="${t('settings.language', undefined, 'Language')} [${I18n.getLocale() === 'en' ? 'EN' : 'VI'}]" aria-label="${t('settings.language', undefined, 'Toggle Language')}: ${I18n.getLocale() === 'en' ? 'Tiếng Việt' : 'English'}">
@@ -197,11 +196,12 @@ export class HeaderHUD {
         </button>
         <button class="hud-btn btn-sound-toggle" title="${t('nav.audio_mute', undefined, 'Toggle audio mute')}" aria-label="${t('nav.audio_mute', undefined, 'Toggle audio mute')}" aria-pressed="${isMuted}">${HeaderHUD.soundLabel(isMuted)}</button>
         <button class="hud-btn btn-settings" title="${t('nav.settings_data_management', undefined, 'Settings & Data Management')}" aria-label="${t('nav.settings_data_management', undefined, 'Settings')}">${icon('settings')}<span class="btn-label"> ${t('settings.title', undefined, 'Settings')}</span></button>
+        <button type="button" class="hud-btn btn-hud-drawer-menu" aria-label="${t('nav.open_menu', undefined, 'Open menu')}" title="${t('nav.open_menu', undefined, 'Open menu')}">${icon('menu', 18)}</button>
       </div>
 
       <nav class="hud-bottom-nav" aria-label="${t('nav.mobile_menu', undefined, 'Mobile Bottom Navigation')}">
         <button class="bnav-btn bnav-tree ${tab === 'today' ? 'is-active btn-route-active' : ''}" data-route="tree" aria-label="${t('nav.today', undefined, 'Today')}" title="${t('nav.today', undefined, 'Today')}">
-          <span class="bnav-icon">${icon('sparkles', 20, { variant: tab === 'today' ? 'solid' : 'outline' })}</span>
+          <span class="bnav-icon">${icon('calendar', 20, { variant: tab === 'today' ? 'solid' : 'outline' })}</span>
           <span class="bnav-label">${t('nav.today', undefined, 'Today')}</span>
         </button>
         ${showSkills ? `
@@ -455,6 +455,11 @@ export class HeaderHUD {
       }
     });
 
+    this.element.querySelector('.btn-hud-drawer-menu')?.addEventListener('click', () => {
+      AudioSynthesizer.play('click');
+      SlideMenuDrawer.open((route) => navigateTo(route));
+    });
+
     this.element.querySelectorAll<HTMLElement>('.hud-nav-tab').forEach((btn) => {
       btn.addEventListener('click', () => {
         const route = btn.dataset.route as RouteId;
@@ -483,25 +488,27 @@ export class HeaderHUD {
     modal.setAttribute('aria-modal', 'true');
     modal.setAttribute('aria-label', t('nav.change_level', undefined, 'Choose your level'));
     modal.innerHTML = `
-      <div class="completion-receipt-card" style="max-width: 420px; width: 100%; max-height: calc(100dvh - 32px); overflow-y: auto; box-sizing: border-box;">
+      <div class="completion-receipt-card" style="max-width: 420px; width: 100%; max-height: calc(100dvh - 32px); box-sizing: border-box;">
         <div class="telemetry-label" style="margin-bottom: 8px;">${t('nav.change_level', undefined, 'YOUR LEVEL')}</div>
-        <div class="action-stack" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; width: 100%;">
-          <button class="hud-btn btn-open-placement-test" style="width: 100%; box-sizing: border-box; justify-content: center; padding: 10px 14px; font-weight: 700; color: var(--accent-cyan, #38bdf8); border-color: var(--accent-cyan, #38bdf8); white-space: normal; line-height: 1.3; text-align: center;">
-            ${icon('compass', 16)}<span>${t('settings.reset_placement', undefined, 'Take 2-Min Placement Test')}</span>
-          </button>
-          <button class="hud-btn btn-open-skill-radar" style="width: 100%; box-sizing: border-box; justify-content: center; padding: 10px 14px; font-weight: 700; color: var(--accent-gold); border-color: var(--accent-gold); white-space: normal; line-height: 1.3; text-align: center;">
-            ${icon('target', 16)}<span>${t('dossier.celestial_radar', undefined, 'Skill Radar Diagnostic')}</span>
-          </button>
-        </div>
-        <div class="level-picker-grid" style="width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px;">
-          ${CEFR_ORDER.map(l => `
-            <button class="hud-btn level-option ${l === current ? 'active' : ''}" data-level="${l}" aria-pressed="${l === current}" style="width: 100%; box-sizing: border-box; justify-content: flex-start; padding: 10px 12px; font-weight: 600; min-height: 48px; ${l === current ? 'background: var(--btn-active-bg) !important; color: var(--btn-active-fg) !important; border-color: var(--btn-active-border) !important; font-weight: 700;' : ''}">
-              <span style="font-family: var(--font-mono); font-weight: 800; font-size: 13px; margin-right: 6px;">${l}</span>
-              <span style="font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${t('cefr.desc.' + l, undefined, CEFR_LABELS[l])}</span>
+        <div class="modal-scroll-body">
+          <div class="action-stack" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; width: 100%;">
+            <button class="hud-btn btn-open-placement-test" style="width: 100%; box-sizing: border-box; justify-content: center; padding: 10px 14px; font-weight: 700; color: var(--accent-cyan, #38bdf8); border-color: var(--accent-cyan, #38bdf8); white-space: normal; line-height: 1.3; text-align: center;">
+              ${icon('compass', 16)}<span>${t('settings.reset_placement', undefined, 'Take 2-Min Placement Test')}</span>
             </button>
-          `).join('')}
+            <button class="hud-btn btn-open-skill-radar" style="width: 100%; box-sizing: border-box; justify-content: center; padding: 10px 14px; font-weight: 700; color: var(--accent-gold); border-color: var(--accent-gold); white-space: normal; line-height: 1.3; text-align: center;">
+              ${icon('target', 16)}<span>${t('dossier.celestial_radar', undefined, 'Skill Radar Diagnostic')}</span>
+            </button>
+          </div>
+          <div class="level-picker-grid" style="width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px;">
+            ${CEFR_ORDER.map(l => `
+              <button class="hud-btn level-option ${l === current ? 'active' : ''}" data-level="${l}" aria-pressed="${l === current}" style="width: 100%; box-sizing: border-box; justify-content: flex-start; padding: 10px 12px; font-weight: 600; min-height: 48px; ${l === current ? 'background: var(--btn-active-bg) !important; color: var(--btn-active-fg) !important; border-color: var(--btn-active-border) !important; font-weight: 700;' : ''}">
+                <span style="font-family: var(--font-mono); font-weight: 800; font-size: 13px; margin-right: 6px;">${l}</span>
+                <span style="font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${t('cefr.desc.' + l, undefined, CEFR_LABELS[l])}</span>
+              </button>
+            `).join('')}
+          </div>
         </div>
-        <div class="apple-modal-footer" style="display: flex; gap: 10px; width: 100%;">
+        <div class="apple-modal-footer" style="display: flex; flex-direction: row !important; gap: 10px; width: 100%;">
           <button type="button" class="apple-bottom-close-btn btn-modal-close" style="flex: 1;">${t('common.cancel', undefined, 'Cancel')}</button>
           <button type="button" class="hud-btn btn-modal-done" style="flex: 1; justify-content: center; min-height: 44px; font-weight: 700; border: none; background: var(--accent-gold, #a5b4fc); color: #080a0f; border-radius: var(--radius-btn, 10px);">${t('common.done', undefined, 'Done')}</button>
         </div>
@@ -510,6 +517,7 @@ export class HeaderHUD {
     document.body.appendChild(modal);
 
     const close = () => {
+      backStack.remove('hud-level-modal');
       modal.remove();
       document.removeEventListener('keydown', onKey, true);
       opener?.focus();
@@ -518,6 +526,10 @@ export class HeaderHUD {
       if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
     };
     document.addEventListener('keydown', onKey, true);
+    backStack.push('hud-level-modal', () => {
+      close();
+      return true;
+    });
 
     modal.querySelector('.btn-open-placement-test')?.addEventListener('click', () => {
       AudioSynthesizer.play('click');
@@ -599,9 +611,8 @@ export class HeaderHUD {
             const details = restored
               ? t('hud.profile_import_details', {
                 cards: restored.singularityCards,
-                ielts: restored.ieltsKeys,
                 errors: restored.errorRecords
-              }, `Restored: ${restored.singularityCards} SRS cards, ${restored.ieltsKeys} IELTS entries, ${restored.errorRecords} error patterns.`)
+              }, `Restored: ${restored.singularityCards} SRS cards, ${restored.errorRecords} error patterns.`)
               : t('hud.profile_import_details_default', undefined, 'All profile and progress records restored.');
             HeaderHUD.showStatusDialog({
               title: t('hud.profile_import_success_title', undefined, 'PROFILE IMPORT SUCCESS'),
@@ -667,13 +678,15 @@ export class HeaderHUD {
     dialog.setAttribute('aria-label', options.title);
 
     dialog.innerHTML = `
-      <div class="completion-receipt-card" style="max-width: 440px; width: 100%; max-height: calc(100dvh - 32px); overflow-y: auto; box-sizing: border-box; border-top: 3px solid ${typeColor};">
+      <div class="completion-receipt-card" style="max-width: 440px; width: 100%; max-height: calc(100dvh - 32px); box-sizing: border-box; border-top: 3px solid ${typeColor};">
         <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
           <span style="font-size: var(--font-h3); color: ${typeColor}; font-weight: 700;">${typeIcon}</span>
           <div class="telemetry-label" style="color: ${typeColor}; font-weight: 700;">${options.title}</div>
         </div>
-        <div style="font-size: var(--font-h4); line-height: 1.6; color: var(--ink-primary); margin-bottom: 20px; white-space: pre-line;">${options.message}</div>
-        <button class="hud-btn btn-status-confirm" style="width: 100%; justify-content: center; padding: 10px 0; font-weight: 700; color: ${typeColor}; border-color: ${typeColor}; border-radius: var(--radius-btn, 10px);">
+        <div class="modal-scroll-body">
+          <div style="font-size: var(--font-h4); line-height: 1.6; color: var(--ink-primary); margin-bottom: 8px; white-space: pre-line;">${options.message}</div>
+        </div>
+        <button class="hud-btn btn-status-confirm" style="width: 100%; justify-content: center; padding: 10px 0; margin-top: 12px; font-weight: 700; color: ${typeColor}; border-color: ${typeColor}; border-radius: var(--radius-btn, 10px);">
           ${t('common.ok', undefined, 'OK')}
         </button>
       </div>
@@ -682,6 +695,7 @@ export class HeaderHUD {
     document.body.appendChild(dialog);
 
     const close = () => {
+      backStack.remove('hud-status-dialog');
       dialog.remove();
       document.removeEventListener('keydown', onKey, true);
       if (options.onConfirm) options.onConfirm();
@@ -695,6 +709,10 @@ export class HeaderHUD {
       }
     };
     document.addEventListener('keydown', onKey, true);
+    backStack.push('hud-status-dialog', () => {
+      close();
+      return true;
+    });
 
     dialog.querySelector('.btn-status-confirm')?.addEventListener('click', close);
     (dialog.querySelector('.btn-status-confirm') as HTMLElement | null)?.focus();
@@ -731,17 +749,19 @@ export class HeaderHUD {
       dialog.setAttribute('aria-label', options.title);
 
       dialog.innerHTML = `
-        <div class="completion-receipt-card" style="max-width: 440px; width: 100%; max-height: calc(100dvh - 32px); overflow-y: auto; box-sizing: border-box; border-top: 3px solid ${typeColor};">
+        <div class="completion-receipt-card" style="max-width: 440px; width: 100%; max-height: calc(100dvh - 32px); box-sizing: border-box; border-top: 3px solid ${typeColor};">
           <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
             <span style="font-size: var(--font-h3); color: ${typeColor}; font-weight: 700;">${typeIcon}</span>
             <div class="telemetry-label" style="color: ${typeColor}; font-weight: 700;">${options.title}</div>
           </div>
-          <div style="font-size: var(--font-h4); line-height: 1.6; color: var(--ink-primary); margin-bottom: 20px; white-space: pre-line;">${options.message}</div>
-          <div class="action-stack" style="display: flex; flex-direction: column; gap: 12px; width: 100%;">
-            <button type="button" class="hud-btn btn-confirm-cancel apple-press" style="width: 100%; justify-content: center; padding: 12px; font-weight: 700; background: var(--accent-gold, #f59e0b); color: #080a0f; border: 1px solid var(--accent-gold, #f59e0b); border-radius: var(--radius-btn, 10px);">
+          <div class="modal-scroll-body">
+            <div style="font-size: var(--font-h4); line-height: 1.6; color: var(--ink-primary); margin-bottom: 8px; white-space: pre-line;">${options.message}</div>
+          </div>
+          <div class="action-stack" style="display: flex; flex-direction: column; gap: 12px; width: 100%; margin-top: 12px;">
+            <button type="button" class="hud-btn btn-confirm-cancel apple-press" style="width: 100%; min-height: 46px; justify-content: center; padding: 12px; font-weight: 700; background: var(--accent-gold, #f59e0b); color: #080a0f; border: 1px solid var(--accent-gold, #f59e0b); border-radius: var(--radius-btn, 10px);">
               ${cancelLabel}
             </button>
-            <button type="button" class="hud-btn btn-confirm-proceed apple-press" style="width: 100%; justify-content: center; padding: 10px; font-weight: 600; color: var(--urgent, #ef4444); border: 1px solid rgba(239, 68, 68, 0.4); border-radius: var(--radius-btn, 10px); background: rgba(239, 68, 68, 0.08);">
+            <button type="button" class="hud-btn btn-confirm-proceed apple-press" style="width: 100%; min-height: 46px; justify-content: center; padding: 12px; font-weight: 600; color: var(--urgent, #ef4444); border: 1px solid rgba(239, 68, 68, 0.4); border-radius: var(--radius-btn, 10px); background: rgba(239, 68, 68, 0.08);">
               ${confirmLabel}
             </button>
           </div>
@@ -754,6 +774,7 @@ export class HeaderHUD {
       const finish = (result: boolean) => {
         if (finished) return;
         finished = true;
+        backStack.remove('hud-confirm-dialog');
         document.removeEventListener('keydown', onKey, true);
         dialog.remove();
         resolve(result);
@@ -767,6 +788,10 @@ export class HeaderHUD {
         }
       };
       document.addEventListener('keydown', onKey, true);
+      backStack.push('hud-confirm-dialog', () => {
+        finish(false);
+        return true;
+      });
 
       dialog.querySelector('.btn-confirm-cancel')?.addEventListener('click', () => finish(false));
       dialog.querySelector('.btn-confirm-proceed')?.addEventListener('click', () => finish(true));

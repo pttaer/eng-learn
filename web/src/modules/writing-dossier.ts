@@ -9,6 +9,7 @@ import { MotionEngine } from '../core/motion-engine';
 import drillsData from '../assets/data/drills.json';
 import { t } from '../core/i18n';
 import { SemanticParaphraseEvaluator } from '../core/semantic-paraphrase-evaluator';
+import { attachAutoEvaluate, attachTapContent } from '../core/gesture-kit';
 
 export interface WritingItem {
   id: string;
@@ -185,7 +186,7 @@ export class WritingDossier {
             <span class="hud-status-badge register-badge" style="border: none !important; background: var(--bg-surface-sunk, rgba(255, 255, 255, 0.06)) !important;" title="${t('writing.register_label', undefined, 'REGISTER:')} ${item.register}">${t('writing.register_label', undefined, 'REGISTER:')} ${item.register.split('/')[0].trim()}</span>
             ${levelRowHtml(this.allItems, this.activeLevel)}
           </div>
-          <div class="step-indicator copywork-stepper-grid" role="tablist" aria-label="Copywork steps">
+          <div class="step-indicator copywork-stepper-grid" role="tablist" aria-label="${t('writing.copywork_steps_aria', undefined, 'Copywork steps')}">
             <span class="step-item ${this.currentStep === 'analyze' ? 'active-step' : ''}">${t('writing.step1_analyze')}</span>
             <span class="step-item ${this.currentStep === 'type' ? 'active-step' : ''}">${t('writing.step2_type')}</span>
             <span class="step-item ${this.currentStep === 'diff' ? 'active-step' : ''}">${t('writing.step3_evaluate')}</span>
@@ -296,6 +297,7 @@ export class WritingDossier {
               <span id="elapsed-timer">${t('writing.timer_init', undefined, 'TIME: 00:00')}</span>
             </div>
 
+            <div class="copywork-empty-error" role="alert" style="display: none; font-size: 13px; color: var(--status-warning, #fbbf24); margin-bottom: 10px;"></div>
             <button class="hud-btn btn-evaluate-type" style="width: 100%; justify-content: center; background: var(--accent-gold); color: var(--bg-canvas); padding: 14px 0; font-size: var(--font-h4); font-weight: 700; border: none; cursor: pointer; border-radius: var(--radius-btn, 10px); box-shadow: var(--shadow-glow);">
               ${t('writing.evaluate_reconstruction', undefined, 'Evaluate Reconstruction')} ${icon('arrowRight')}
             </button>
@@ -337,7 +339,7 @@ export class WritingDossier {
             </div>
 
             <!-- Dual Parallel Pedagogical Comparison: Candidate Attempt vs Target Model -->
-            <div class="copywork-diff-container" role="region" aria-label="Myers split-diff evaluation" aria-live="polite" aria-atomic="true" style="margin-bottom: 16px;">
+            <div class="copywork-diff-container" role="region" aria-label="${t('writing.diff_eval_aria', undefined, 'Sentence comparison')}" aria-live="polite" aria-atomic="true" style="margin-bottom: 16px;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 8px;">
                 <div class="telemetry-label">${t('writing.reconstruction_corrections', undefined, 'YOUR RECONSTRUCTION (HIGHLIGHTED ERRORS)')}</div>
                 <div class="diff-legend" style="display: flex; gap: 8px; font-size: var(--font-kicker); font-family: var(--font-mono);">
@@ -520,6 +522,13 @@ export class WritingDossier {
     });
 
     // Step 1 -> Step 2
+    const modelDisplay = this.container.querySelector('.model-sentence-display') as HTMLElement | null;
+    if (modelDisplay) {
+      attachTapContent(this.container, '.model-sentence-display', {
+        onTap: () => AudioSynthesizer.speak(item.masterSentence, { lang: 'en-US', rate: 0.95 }),
+      });
+    }
+
     this.container.querySelector('.btn-proceed-type')?.addEventListener('click', () => {
       AudioSynthesizer.play('click');
       this.currentStep = 'type';
@@ -535,11 +544,13 @@ export class WritingDossier {
     const textarea = this.container.querySelector('.copywork-input') as HTMLTextAreaElement | null;
     textarea?.addEventListener('input', () => {
       this.typedContent = textarea.value;
+      const errEl = this.container.querySelector('.copywork-empty-error') as HTMLElement | null;
+      if (errEl && errEl.style.display !== 'none') errEl.style.display = 'none';
       const chars = this.typedContent.length;
       const words = this.typedContent.trim() ? this.typedContent.trim().split(/\s+/).length : 0;
       const counterEl = this.container.querySelector('#char-word-counter');
       if (counterEl) {
-        counterEl.textContent = `${chars} CHARS | ${words} WORDS`;
+        counterEl.textContent = t('writing.chars_words_counter', { chars, words }, `${chars} CHARS | ${words} WORDS`);
       }
 
       // Procedural mechanical keystroke acoustics with debounce & slight pitch variance
@@ -563,7 +574,29 @@ export class WritingDossier {
     });
 
     // Step 2 -> Step 3
-    this.container.querySelector('.btn-evaluate-type')?.addEventListener('click', () => {
+    const evalBtn = this.container.querySelector('.btn-evaluate-type') as HTMLElement | null;
+    if (textarea && evalBtn?.parentElement) {
+      attachAutoEvaluate(textarea, {
+        delayMs: 1500,
+        minChars: 12,
+        barHost: evalBtn.parentElement,
+        cancelLabel: t('common.cancel_auto_eval', undefined, 'Auto-evaluating... Tap to cancel'),
+        onTrigger: () => evalBtn.click(),
+      });
+    }
+    evalBtn?.addEventListener('click', () => {
+      const currentVal = (this.container.querySelector('.copywork-input') as HTMLTextAreaElement | null)?.value ?? this.typedContent;
+      this.typedContent = currentVal;
+      if (currentVal.trim().length === 0) {
+        AudioSynthesizer.play('alarm');
+        const errEl = this.container.querySelector('.copywork-empty-error') as HTMLElement | null;
+        if (errEl) {
+          errEl.textContent = t('writing.empty_draft_error', undefined, 'Please type the sentence before evaluating.');
+          errEl.style.display = 'block';
+        }
+        (this.container.querySelector('.copywork-input') as HTMLTextAreaElement | null)?.focus();
+        return;
+      }
       AudioSynthesizer.play('click');
       this.clearTimer();
       this.currentStep = 'diff';
@@ -606,7 +639,7 @@ export class WritingDossier {
       if (timerEl) {
         const m = String(Math.floor(this.elapsedSeconds / 60)).padStart(2, '0');
         const s = String(this.elapsedSeconds % 60).padStart(2, '0');
-        timerEl.textContent = `TIME: ${m}:${s}`;
+        timerEl.textContent = t('writing.elapsed_time_label', { min: m, sec: s }, `TIME: ${m}:${s}`);
       }
     }, 1000);
   }

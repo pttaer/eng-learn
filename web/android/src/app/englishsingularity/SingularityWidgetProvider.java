@@ -352,18 +352,16 @@ public class SingularityWidgetProvider extends AppWidgetProvider {
                 pendingWord = text;
                 if (!isInitializing) {
                     isInitializing = true;
-                    tts = new TextToSpeech(appContext, status -> {
+                    tts = TtsVoiceHelper.createEngine(appContext, status -> {
                         synchronized (WidgetTtsManager.class) {
                             isInitializing = false;
                             if (status == TextToSpeech.SUCCESS && tts != null) {
-                                int res = tts.setLanguage(Locale.UK);
-                                if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
-                                    res = tts.setLanguage(Locale.US);
-                                    if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
-                                        tts.setLanguage(Locale.getDefault());
-                                    }
-                                }
-                                tts.setSpeechRate(0.92f);
+                                TtsVoiceHelper.configureAudioAttributes(tts);
+                                String prefVoice = appContext
+                                    .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                                    .getString(TtsVoiceHelper.PREF_TTS_VOICE, "");
+                                TtsVoiceHelper.applyBestVoice(tts, "en-GB", prefVoice);
+                                tts.setSpeechRate(0.95f);
                                 setupUtteranceListener(tts);
                                 if (pendingWord != null) {
                                     speakText(tts, pendingWord, safeFinish);
@@ -375,7 +373,7 @@ public class SingularityWidgetProvider extends AppWidgetProvider {
                                 safeFinish.run();
                             }
                         }
-                    });
+                    }, true);
                 }
             } else {
                 speakText(tts, text, safeFinish);

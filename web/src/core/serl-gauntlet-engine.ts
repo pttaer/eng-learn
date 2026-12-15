@@ -31,10 +31,9 @@ export type RehabStage = 'spot' | 'repair' | 'transfer';
 
 export interface SerlErrorRecord {
   id: string;
-  sourceModule: string; // 'grammar' | 'vocab' | 'reading' | 'writing' | 'speaking' | 'mediation' | 'ielts'
+  sourceModule: string; // 'grammar' | 'vocab' | 'reading' | 'writing' | 'speaking' | 'mediation'
   category: ErrorCategory;
   cefrLevel: Cefr;
-  ieltsBandEquivalent: number;
   prompt: string;
   learnerInput: string;
   expectedOutput: string;
@@ -145,7 +144,6 @@ export class SerlGauntletEngine {
     sourceModule: string;
     category: ErrorCategory;
     cefrLevel: Cefr;
-    ieltsBandEquivalent?: number;
     prompt: string;
     learnerInput: string;
     expectedOutput: string;
@@ -175,7 +173,6 @@ export class SerlGauntletEngine {
         sourceModule: input.sourceModule,
         category: input.category,
         cefrLevel: input.cefrLevel,
-        ieltsBandEquivalent: input.ieltsBandEquivalent ?? this.cefrToBand(input.cefrLevel),
         prompt: input.prompt,
         learnerInput: input.learnerInput,
         expectedOutput: input.expectedOutput,
@@ -492,18 +489,6 @@ export class SerlGauntletEngine {
   }
 
   // --- Helper methods ---
-
-  private static cefrToBand(cefr: Cefr): number {
-    switch (cefr) {
-      case 'A1': return 3.5;
-      case 'A2': return 4.5;
-      case 'B1': return 5.5;
-      case 'B2': return 6.5;
-      case 'C1': return 7.5;
-      case 'C2': return 8.5;
-      default: return 5.0;
-    }
-  }
 
   private static categoryToErrorCode(category: ErrorCategory): any {
     switch (category) {

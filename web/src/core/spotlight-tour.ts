@@ -1,6 +1,7 @@
 import { AudioSynthesizer } from './audio-synthesizer';
 import { ParticleCanvas } from './particle-canvas';
 import { t } from './i18n';
+import { backStack } from './back-stack';
 
 export interface TourStep {
   target: string;
@@ -199,6 +200,10 @@ export class SpotlightTour {
     this.currentStepIndex = 0;
     this.active = true;
     this.overlay.classList.add('open');
+    backStack.push('spotlight-tour', () => {
+      this.close();
+      return true;
+    });
 
     // Attach keyboard listener
     this.boundKeyHandler = (e: KeyboardEvent) => this.handleKeyDown(e);
@@ -265,6 +270,7 @@ export class SpotlightTour {
   }
 
   public static close(): void {
+    backStack.remove('spotlight-tour');
     if (!this.active) return;
     this.active = false;
 

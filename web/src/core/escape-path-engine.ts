@@ -11,6 +11,7 @@
  */
 
 import { AccentCadenceType } from './audio-synthesizer';
+import { t } from './i18n';
 
 export interface ContrastiveToken {
   text: string;
@@ -95,7 +96,7 @@ export const ESCAPE_SPOTTING_BANK: ContrastiveSpottingItem[] = [
     title: 'Existential Trap: Locations Possessing Entities',
     cefr: 'B2',
     timeLimitSec: 8,
-    contextPrompt: 'Identify the Vietnamese L1 calque token in this municipal development report:',
+    contextPrompt: 'Tap the word that sounds translated from Vietnamese:',
     tokens: [
       { text: 'In', isFault: false },
       { text: 'the', isFault: false },
@@ -647,7 +648,7 @@ export class EscapePathEngine {
   ): { passed: boolean; feedback: string; wordReductionPct: number } {
     const clean = userText.trim();
     if (!clean) {
-      return { passed: false, feedback: 'Please write your revised sentence.', wordReductionPct: 0 };
+      return { passed: false, feedback: t('escape.eval_empty', undefined, 'Please write your revised sentence first.'), wordReductionPct: 0 };
     }
 
     const words = clean.split(/\s+/).filter(w => w.length > 0);
@@ -660,7 +661,7 @@ export class EscapePathEngine {
       if (lower.includes(forbidden.toLowerCase())) {
         return {
           passed: false,
-          feedback: `Forbidden cram-school cliché still present: "${forbidden}". Remove it completely.`,
+          feedback: t('escape.eval_cliche', { phrase: forbidden }, `Try removing the wordy phrase "${forbidden}".`),
           wordReductionPct
         };
       }
@@ -671,7 +672,7 @@ export class EscapePathEngine {
     if (!catRegex.test(lower)) {
       return {
         passed: false,
-        feedback: `Must include the catalyst keyword or its derivation: "${item.catalystKeyword}".`,
+        feedback: t('escape.eval_missing_catalyst', { keyword: item.catalystKeyword }, `Include the key verb "${item.catalystKeyword}" (or a form of it).`),
         wordReductionPct
       };
     }
@@ -680,14 +681,14 @@ export class EscapePathEngine {
     if (words.length > item.maxWordCount) {
       return {
         passed: false,
-        feedback: `Word ceiling exceeded: ${words.length}/${item.maxWordCount} words. Be more concise!`,
+        feedback: t('escape.eval_too_long', { count: words.length, max: item.maxWordCount }, `A bit too long (${words.length}/${item.maxWordCount} words). Try making it shorter!`),
         wordReductionPct
       };
     }
 
     return {
       passed: true,
-      feedback: `Outstanding! Word count slashed by ${wordReductionPct}% with high semantic density.`,
+      feedback: t('escape.eval_passed', { pct: wordReductionPct }, `Great job! You shortened the sentence by ${wordReductionPct}% while keeping the full meaning.`),
       wordReductionPct
     };
   }

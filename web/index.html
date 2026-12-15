@@ -138,6 +138,9 @@
       addEventListener('error', function (e) { var t = e.target; if (t && t !== window && t.tagName !== 'SCRIPT') return; f(isVi ? 'Không thể khởi động ứng dụng. Nhấn Tải lại để thử lại.' : 'The app could not start. Reload to try again.') }, true)
     })();</script>
   <div id="app">
+    <!-- Global Deep-Space Starfield Nebula Background -->
+    <canvas id="nebula-bg-canvas" aria-hidden="true"></canvas>
+
     <!-- 2.5D Living Canvas Layer -->
     <div id="canvas-container">
       <canvas id="canvas-2d"></canvas>

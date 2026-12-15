@@ -42,6 +42,44 @@
           "**10m:** Chọn 5 mẫu câu hay vừa sức để tạo thẻ từ vựng theo chuẩn (`reading.md`).",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
         ]
+      },
+      "tasksEn": [
+        "**15m:** Run the *Intensive Reading Protocol* (`reading.md`) on a 400-word editorial (*BBC/The Guardian*). Highlight grammar structures and unfamiliar words.",
+        "**25m:** Do Extensive Reading of 8–10 pages in your favorite nonfiction book. Follow the *98% Rule* (do not stop to look up words).",
+        "**10m:** Pick 5 level-appropriate sentence patterns to create vocabulary cards (`reading.md`)."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**10m:** Read a short A1 passage (Day 1) and underline 5 basic nouns or verbs.",
+          "**10m:** Study 5 A1 vocabulary cards in the Vocabulary vault.",
+          "**5m:** Write down 3 simple SVO sentences and review SRS reflex cards."
+        ],
+        "A2": [
+          "**15m:** Read a short A2 passage and answer 3 comprehension questions.",
+          "**10m:** Study 5 A2 vocabulary cards and 1 common grammar pattern.",
+          "**10m:** Review 10 A2 phrases in the Collocations vault."
+        ],
+        "B1": [
+          "**15m:** Read 1 B1 passage intensively and extract 3 i+1 sentence patterns.",
+          "**15m:** Practice 8 B1 collocations in the Collocations Dossier.",
+          "**10m:** Review SRS reflex cards and note down new structures."
+        ],
+        "B2": [
+          "**20m:** Read a 300-word editorial, paying attention to conjunctions and reduced clauses (V-ing / V-ed).",
+          "**15m:** Practice 10 B2 collocations and build complete sentences with them.",
+          "**10m:** Review 15 due vocabulary cards in the app today."
+        ],
+        "C1": [
+          "**15m:** Run the *Intensive Reading Protocol* (`reading.md`) on a 400-word editorial (*BBC/The Guardian*). Highlight grammar structures and unfamiliar words.",
+          "**25m:** Do Extensive Reading of 8–10 pages in your favorite nonfiction book. Follow the *98% Rule* (do not stop to look up words).",
+          "**10m:** Pick 5 level-appropriate sentence patterns to create vocabulary cards (`reading.md`)."
+        ],
+        "C2": [
+          "**15m:** Run the *Intensive Reading Protocol* (`reading.md`) on a 400-word editorial (*BBC/The Guardian*). Highlight grammar structures and unfamiliar words.",
+          "**25m:** Do Extensive Reading of 8–10 pages in your favorite nonfiction book. Follow the *98% Rule* (do not stop to look up words).",
+          "**10m:** Pick 5 level-appropriate sentence patterns to create vocabulary cards (`reading.md`).",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
+        ]
       }
     },
     {
@@ -85,6 +123,44 @@
           "**15m:** Phân tích độ chênh lệch: xác định các hiện tượng *Catenation* (nối âm) và *Elision* (nuốt âm) xuất hiện trong bài (`listening.md`).",
           "**10m:** Ôn tập 20 thẻ Anki từ vựng và Collocations.",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
+        ]
+      },
+      "tasksEn": [
+        "**25m:** Run the 3-pass listening loop (listen, transcribe, compare) on a 45-second intermediate clip (*NPR Planet Money*).",
+        "**15m:** Analyze gaps: identify *Catenation* (linking) and *Elision* (dropped sounds) in the clip (`listening.md`).",
+        "**10m:** Review 20 vocabulary and collocation SRS cards."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**15m:** Listen to a short A1 audio clip at slow speed (0.8x), focusing on vowel recognition.",
+          "**10m:** Repeat 5 key words with accurate pronunciation after the sample audio.",
+          "**10m:** Review vocabulary and reflex phrase cards."
+        ],
+        "A2": [
+          "**15m:** Listen to an A2 dialogue (1.0x) and spot linking sounds (catenation).",
+          "**15m:** Note 3 common linking points (consonant to vowel).",
+          "**10m:** Review 15 SRS reflex cards."
+        ],
+        "B1": [
+          "**20m:** Run the 3-pass listening loop on a B1 clip in `listening.md` (TTS).",
+          "**15m:** Analyze weak forms (schwa) and dropped sounds (elision).",
+          "**10m:** Review 15 collocation and vocabulary cards."
+        ],
+        "B2": [
+          "**25m:** Run the 3-pass listening loop on a B2 clip in `listening.md` (TTS).",
+          "**15m:** Analyze sound assimilation and sentence stress in detail.",
+          "**10m:** Review 20 SRS cards in the app."
+        ],
+        "C1": [
+          "**25m:** Run the 3-pass listening loop (listen, transcribe, compare) on a 45-second intermediate clip (*NPR Planet Money*).",
+          "**15m:** Analyze gaps: identify *Catenation* (linking) and *Elision* (dropped sounds) in the clip (`listening.md`).",
+          "**10m:** Review 20 vocabulary and collocation SRS cards."
+        ],
+        "C2": [
+          "**25m:** Run the 3-pass listening loop (listen, transcribe, compare) on a 45-second intermediate clip (*NPR Planet Money*).",
+          "**15m:** Analyze gaps: identify *Catenation* (linking) and *Elision* (dropped sounds) in the clip (`listening.md`).",
+          "**10m:** Review 20 vocabulary and collocation SRS cards.",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
         ]
       }
     },
@@ -130,6 +206,44 @@
           "**10m:** Đi bộ 10 phút áp dụng *Silent Concrete Labeling* - gọi tên sự vật hoàn toàn bằng tiếng Anh (`drills.md`, speaking).",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
         ]
+      },
+      "tasksEn": [
+        "**15m:** Practice dental fricatives (`/θ/` and `/ð/`) and dark L (`[ɫ]`) (`drills.md`, speaking).",
+        "**25m:** Apply the *5-Step Shadowing Pipeline* (`drills.md`, speaking) to 1 minute of a Steve Jobs or Barack Obama speech (focus on steps 1–3).",
+        "**10m:** Take a 10-minute walk using *Silent Concrete Labeling* — name everything around you strictly in English (`drills.md`, speaking)."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**15m:** Practice core sounds (/i:/ vs /ɪ/, /s/ vs /z/) in front of a mirror.",
+          "**10m:** Read aloud 5 greeting and self-introduction sentences in English.",
+          "**10m:** Review 5 new vocabulary cards."
+        ],
+        "A2": [
+          "**15m:** Practice mouth posture for tricky sounds (/θ/, /ð/) and word endings (-ed, -s).",
+          "**15m:** Shadow a short 30-second clip (steps 1 to 3).",
+          "**10m:** Practice naming objects around you in English for 10 minutes."
+        ],
+        "B1": [
+          "**20m:** Apply 5-Step Shadowing on 1 minute of clear speech.",
+          "**15m:** Do a 4-3-2 fluency speaking drill on a familiar topic (hobbies, work).",
+          "**10m:** Review SRS collocation cards."
+        ],
+        "B2": [
+          "**20m:** Practice sentence intonation and nuclear tonic stress using a speech excerpt.",
+          "**25m:** Perform Blind Shadowing on a 1-minute natural-speed audio clip.",
+          "**10m:** Practice inner monologue in English for 10 minutes (Silent Narration)."
+        ],
+        "C1": [
+          "**15m:** Practice dental fricatives (`/θ/` and `/ð/`) and dark L (`[ɫ]`) (`drills.md`, speaking).",
+          "**25m:** Apply the *5-Step Shadowing Pipeline* (`drills.md`, speaking) to 1 minute of a Steve Jobs or Barack Obama speech (focus on steps 1–3).",
+          "**10m:** Take a 10-minute walk using *Silent Concrete Labeling* — name everything around you strictly in English (`drills.md`, speaking)."
+        ],
+        "C2": [
+          "**15m:** Practice dental fricatives (`/θ/` and `/ð/`) and dark L (`[ɫ]`) (`drills.md`, speaking).",
+          "**25m:** Apply the *5-Step Shadowing Pipeline* (`drills.md`, speaking) to 1 minute of a Steve Jobs or Barack Obama speech (focus on steps 1–3).",
+          "**10m:** Take a 10-minute walk using *Silent Concrete Labeling* — name everything around you strictly in English (`drills.md`, speaking).",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
+        ]
       }
     },
     {
@@ -173,6 +287,44 @@
           "**25m:** Viết 1 đoạn văn chuẩn mô hình MEAL (`drills.md`, writing) chủ đề: *\"Why remote work requires disciplined routines\"*. Sử dụng ít nhất 3 cụm từ *Make/Do*.",
           "**15m:** Chạy *Pass 3 & Pass 4 Self-Editing* (`drills.md`, writing) cắt bỏ trạng từ thừa và danh từ hóa rườm rà.",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
+        ]
+      },
+      "tasksEn": [
+        "**20m:** Study the *Make vs. Do* comparison table (`collocations.md`). Memorize the first 10 items (1–10).",
+        "**25m:** Write a MEAL-structured paragraph (`drills.md`, writing) on: *\"Why remote work requires disciplined routines\"*. Use at least 3 *Make/Do* collocations.",
+        "**15m:** Run *Pass 3 & Pass 4 Self-Editing* (`drills.md`, writing) to cut redundant adverbs and wordy nominalizations."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**15m:** Learn 5 basic Make/Do/Take phrases (make coffee, do homework, take a bus).",
+          "**15m:** Write 5 simple sentences describing your daily routine using those phrases.",
+          "**10m:** Review vocabulary cards in the app."
+        ],
+        "A2": [
+          "**15m:** Learn 8 common verb + noun collocations (take a break, make friends...).",
+          "**15m:** Write a 50-word paragraph about yesterday, focusing on the past simple tense.",
+          "**10m:** Check for basic grammar errors and review SRS cards."
+        ],
+        "B1": [
+          "**20m:** Learn key B1 collocations (make an effort, take advantage of...).",
+          "**20m:** Write a 70–100 word MEAL paragraph on an everyday topic.",
+          "**10m:** Self-edit your sentences and review collocation cards."
+        ],
+        "B2": [
+          "**25m:** Apply Benjamin Franklin Copywork on a 150-word argumentative passage.",
+          "**20m:** Compare your rewrite with the original, noting strong verbs and sentence transitions.",
+          "**10m:** Save standout phrases into the SRS deck."
+        ],
+        "C1": [
+          "**20m:** Study the *Make vs. Do* comparison table (`collocations.md`). Memorize the first 10 items (1–10).",
+          "**25m:** Write a MEAL-structured paragraph (`drills.md`, writing) on: *\"Why remote work requires disciplined routines\"*. Use at least 3 *Make/Do* collocations.",
+          "**15m:** Run *Pass 3 & Pass 4 Self-Editing* (`drills.md`, writing) to cut redundant adverbs and wordy nominalizations."
+        ],
+        "C2": [
+          "**20m:** Study the *Make vs. Do* comparison table (`collocations.md`). Memorize the first 10 items (1–10).",
+          "**25m:** Write a MEAL-structured paragraph (`drills.md`, writing) on: *\"Why remote work requires disciplined routines\"*. Use at least 3 *Make/Do* collocations.",
+          "**15m:** Run *Pass 3 & Pass 4 Self-Editing* (`drills.md`, writing) to cut redundant adverbs and wordy nominalizations.",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
         ]
       }
     },
@@ -218,6 +370,44 @@
           "**10m:** Ôn tập thẻ Anki Collocations.",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
         ]
+      },
+      "tasksEn": [
+        "**20m:** Run the *Paul Nation 4-3-2 Speaking Drill* (`drills.md`, speaking) on: *\"The most impactful book or article I have ever read\"*.",
+        "**15m:** Run *2-Minute Impromptu Jamming* on a random topic using circumlocution.",
+        "**10m:** Review collocation SRS cards."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**15m:** Answer 5 quick personal questions without pausing for more than 2 seconds.",
+          "**15m:** Practice speaking numbers, dates, and times aloud for 15 minutes.",
+          "**10m:** Quick daily review of SRS cards."
+        ],
+        "A2": [
+          "**15m:** Speak for 2 minutes about your weekend plans (using will / going to).",
+          "**15m:** Quickly match 10 collocations with their meanings.",
+          "**10m:** Review reflex flashcards."
+        ],
+        "B1": [
+          "**20m:** Run the Paul Nation 4-3-2 Speaking Drill on a memorable experience.",
+          "**15m:** Run 2-Minute Impromptu Jamming on a random topic.",
+          "**10m:** Review SRS collocation cards."
+        ],
+        "B2": [
+          "**20m:** Do a 4-3-2 speaking drill on a social or technology debate topic.",
+          "**20m:** Do a 250 WPM speed-pacing drill on 2 pages of academic text.",
+          "**10m:** Review 20 advanced collocation cards."
+        ],
+        "C1": [
+          "**20m:** Run the *Paul Nation 4-3-2 Speaking Drill* (`drills.md`, speaking) on: *\"The most impactful book or article I have ever read\"*.",
+          "**15m:** Run *2-Minute Impromptu Jamming* on a random topic using circumlocution.",
+          "**10m:** Review collocation SRS cards."
+        ],
+        "C2": [
+          "**20m:** Run the *Paul Nation 4-3-2 Speaking Drill* (`drills.md`, speaking) on: *\"The most impactful book or article I have ever read\"*.",
+          "**15m:** Run *2-Minute Impromptu Jamming* on a random topic using circumlocution.",
+          "**10m:** Review collocation SRS cards.",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
+        ]
       }
     },
     {
@@ -261,6 +451,44 @@
           "**20m:** Rà soát mục *Common Learner Traps & Vietnamese Interference* (`collocations.md`), ghi nhớ 10 lỗi dịch từng chữ kinh điển.",
           "**10m:** Ôn nhanh các thẻ SRS đến hạn trong ứng dụng và ghi lại 1 điều học được hôm nay.",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
+        ]
+      },
+      "tasksEn": [
+        "**30m:** Listen to 30 minutes of a challenging podcast (*Radiolab* or *In Our Time*) at 1.0x without subtitles.",
+        "**20m:** Review *Common Learner Traps & L1 Interference* (`collocations.md`) and memorize 10 classic word-for-word translation traps.",
+        "**10m:** Review due SRS cards in the app and note 1 takeaway from today."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**20m:** Watch 1 English video with dual subtitles and note 3 new words.",
+          "**15m:** Spot 5 common word-for-word translation traps between Vietnamese and English.",
+          "**10m:** Review vocabulary cards and note 1 takeaway from today."
+        ],
+        "A2": [
+          "**25m:** Watch a short educational video (5–7 min) at 1.0x without native-language subtitles.",
+          "**15m:** Review common word-choice mistakes (borrow vs lend, see vs watch).",
+          "**10m:** Quick review of due SRS cards."
+        ],
+        "B1": [
+          "**25m:** Listen to a 20-minute intermediate/advanced podcast segment without subtitles.",
+          "**15m:** Review 10 classic word-for-word translation traps.",
+          "**10m:** Review SRS cards and summarize 3 key ideas you heard."
+        ],
+        "B2": [
+          "**30m:** Listen to 25 minutes of multi-accent audio (UK RP, Australian, US).",
+          "**15m:** Note 5 intonation and vowel differences across the accents.",
+          "**10m:** Review advanced collocation cards."
+        ],
+        "C1": [
+          "**30m:** Listen to 30 minutes of a challenging podcast (*Radiolab* or *In Our Time*) at 1.0x without subtitles.",
+          "**20m:** Review *Common Learner Traps & L1 Interference* (`collocations.md`) and memorize 10 classic word-for-word translation traps.",
+          "**10m:** Review due SRS cards in the app and note 1 takeaway from today."
+        ],
+        "C2": [
+          "**30m:** Listen to 30 minutes of a challenging podcast (*Radiolab* or *In Our Time*) at 1.0x without subtitles.",
+          "**20m:** Review *Common Learner Traps & L1 Interference* (`collocations.md`) and memorize 10 classic word-for-word translation traps.",
+          "**10m:** Review due SRS cards in the app and note 1 takeaway from today.",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
         ]
       }
     },
@@ -306,6 +534,44 @@
           "**10m:** Điền số liệu vào bảng theo dõi tiến độ Tuần 1.",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
         ]
+      },
+      "tasksEn": [
+        "**25m:** Record a 3-minute analysis of a tech or economic trend. Score yourself on the 20-point rubric (`drills.md`, speaking).",
+        "**20m:** Review all vocabulary cards created this week (clear the backlog).",
+        "**10m:** Log your Week 1 progress metrics."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**15m:** Record a 1-minute self-introduction and daily routine talk.",
+          "**15m:** Scan all A1 vocabulary learned this week to ensure solid recall.",
+          "**10m:** Log your progress and reflections in your study journal."
+        ],
+        "A2": [
+          "**20m:** Record a 2-minute talk describing a picture or a trip.",
+          "**15m:** Take a quick 20-question A2 vocabulary & grammar quiz.",
+          "**10m:** Update your weekly progress tracker."
+        ],
+        "B1": [
+          "**20m:** Record a 3-minute opinion talk on an everyday issue.",
+          "**20m:** Review all B1 vocabulary cards created this week (finish all due cards).",
+          "**10m:** Log your weekly progress metrics."
+        ],
+        "B2": [
+          "**25m:** Record a 3-minute talk analyzing a professional topic (score on the 20-point rubric).",
+          "**20m:** Review all phrase and grammar cards learned this week.",
+          "**10m:** Summarize your weekly filler-word count and WPM."
+        ],
+        "C1": [
+          "**25m:** Record a 3-minute analysis of a tech or economic trend. Score yourself on the 20-point rubric (`drills.md`, speaking).",
+          "**20m:** Review all vocabulary cards created this week (clear the backlog).",
+          "**10m:** Log your Week 1 progress metrics."
+        ],
+        "C2": [
+          "**25m:** Record a 3-minute analysis of a tech or economic trend. Score yourself on the 20-point rubric (`drills.md`, speaking).",
+          "**20m:** Review all vocabulary cards created this week (clear the backlog).",
+          "**10m:** Log your Week 1 progress metrics.",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
+        ]
       }
     },
     {
@@ -349,6 +615,44 @@
           "**20m:** Học thuộc bảng *Take vs. Have vs. Get* (`collocations.md`) và mục 51–60 trong `collocations.md`",
           "**15m:** Đọc Extensive 10 trang sách chuyên môn.",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
+        ]
+      },
+      "tasksEn": [
+        "**20m:** *Syntactic Reverse-Engineering* (`reading.md`): Split 3 40-word complex sentences into independent clauses, then rewrite them using different conjunctions.",
+        "**20m:** Memorize the *Take vs. Have vs. Get* table (`collocations.md`) and items 51–60 in `collocations.md`.",
+        "**15m:** Do Extensive Reading of 10 pages in a technical or domain book."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**10m:** Read 5 simple sentences with do/does and have/has, underlining the main verb.",
+          "**10m:** Rewrite 3 sentences by adding time adverbs (today, yesterday).",
+          "**5m:** Learn 5 phrases: have breakfast, take a shower, get up, take a bus, have lunch."
+        ],
+        "A2": [
+          "**15m:** Read a passage in `reading.md` (Syntax Dissection) and separate main and subordinate clauses.",
+          "**10m:** Rewrite 3 sentences with 'because' as 2 simple sentences.",
+          "**10m:** Learn 8 TAKE/HAVE/GET collocations in `collocations.md` and write 1 sentence for each."
+        ],
+        "B1": [
+          "**15m:** Read a passage in `reading.md`, find 2 sentences with relative clauses, and map S-V-O.",
+          "**15m:** Rewrite 3 sentences using inversion with Never / Rarely / Only after.",
+          "**10m:** Learn 10 TAKE/HAVE/GET collocations in `collocations.md` and use each in a spoken sentence."
+        ],
+        "B2": [
+          "**20m:** Analyze 2 long sentences in `reading.md` (Syntax Dissection): subject, verb, subordinate clauses.",
+          "**15m:** Write a 5-sentence paragraph using at least 2 inversion structures (Had I..., Not only...).",
+          "**10m:** Review 12 B2/C1 TAKE/HAVE/GET collocations in `collocations.md` and write 1 sentence for each."
+        ],
+        "C1": [
+          "**20m:** *Syntactic Reverse-Engineering* (`reading.md`): Split 3 40-word complex sentences into independent clauses, then rewrite them using different conjunctions.",
+          "**20m:** Memorize the *Take vs. Have vs. Get* table (`collocations.md`) and items 51–60 in `collocations.md`.",
+          "**15m:** Do Extensive Reading of 10 pages in a technical or domain book."
+        ],
+        "C2": [
+          "**20m:** *Syntactic Reverse-Engineering* (`reading.md`): Split 3 40-word complex sentences into independent clauses, then rewrite them using different conjunctions.",
+          "**20m:** Memorize the *Take vs. Have vs. Get* table (`collocations.md`) and items 51–60 in `collocations.md`.",
+          "**15m:** Do Extensive Reading of 10 pages in a technical or domain book.",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
         ]
       }
     },
@@ -394,6 +698,44 @@
           "**10m:** Ôn tập Anki hàng ngày.",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
         ]
+      },
+      "tasksEn": [
+        "**20m:** Run the *Echoic Memory Drill* (`listening.md`): Listen to 10 complex sentences, holding the audio in memory for 3 seconds before writing.",
+        "**20m:** Practice spotting sentence stress and nuclear tonic stress in short audio clips (`drills.md`, speaking).",
+        "**10m:** Daily SRS review."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**15m:** Listen to 3 short sentences in `listening.md` and underline the stressed words.",
+          "**10m:** Repeat each sentence after the model voice and record once to compare.",
+          "**10m:** Review 5 sound-related words (sound, voice, loud, quiet, noise)."
+        ],
+        "A2": [
+          "**15m:** Listen to a clip in `listening.md` and mark sentence stress (nuclear tonic).",
+          "**15m:** Shadow 3 sentences, matching the speaker's rhythm and stress.",
+          "**10m:** Write 3 sentences about sounds you heard today with accurate stress."
+        ],
+        "B1": [
+          "**20m:** Listen to a clip in `listening.md` and note 5 sentence stress positions.",
+          "**15m:** Shadow 2 clips and rate your rhythm match against the original audio.",
+          "**10m:** Use 8 stress-sensitive phrases (from `collocations.md`) in spoken sentences."
+        ],
+        "B2": [
+          "**25m:** Listen to a clip in `listening.md` and map how stress shifts sentence meaning.",
+          "**15m:** Echo: hear 1 long sentence and repeat it immediately with matching intonation and stress.",
+          "**10m:** Record a 60-second clip and self-assess stress and intonation using the checklist."
+        ],
+        "C1": [
+          "**20m:** Run the *Echoic Memory Drill* (`listening.md`): Listen to 10 complex sentences, holding the audio in memory for 3 seconds before writing.",
+          "**20m:** Practice spotting sentence stress and nuclear tonic stress in short audio clips (`drills.md`, speaking).",
+          "**10m:** Daily SRS review."
+        ],
+        "C2": [
+          "**20m:** Run the *Echoic Memory Drill* (`listening.md`): Listen to 10 complex sentences, holding the audio in memory for 3 seconds before writing.",
+          "**20m:** Practice spotting sentence stress and nuclear tonic stress in short audio clips (`drills.md`, speaking).",
+          "**10m:** Daily SRS review.",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
+        ]
       }
     },
     {
@@ -437,6 +779,44 @@
           "**15m:** Tập độc thoại nội tâm: *The Silent Narration Walk* trong 15 phút miêu tả cảm xúc và hành động bằng tiếng Anh.",
           "**10m:** Ôn nhanh các thẻ SRS đến hạn trong ứng dụng và ghi lại 1 điều học được hôm nay.",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
+        ]
+      },
+      "tasksEn": [
+        "**30m:** Advance to Step 4 of the Pipeline: *Blind Shadowing* (`drills.md`, speaking). Shadow in real time without looking at the text.",
+        "**15m:** Practice inner monologue: *The Silent Narration Walk* for 15 minutes, describing feelings and actions in English.",
+        "**10m:** Review due SRS cards in the app and note 1 takeaway from today."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**15m:** Listen to 1 sentence and repeat it without looking at the text.",
+          "**10m:** Compare with the original sentence and fix 1 misspoken word.",
+          "**10m:** Review 5 simple phrasal verbs (get up, sit down, go out, come in, stop by)."
+        ],
+        "A2": [
+          "**15m:** Listen to a short clip and shadow without the script, pausing if you lose the rhythm.",
+          "**15m:** Note 3 spots where you stumbled and drill those exact spots.",
+          "**10m:** Write 3 sentences from the clip you just heard without checking the script."
+        ],
+        "B1": [
+          "**20m:** Blind shadowing: listen to a 2-minute clip and shadow without looking at the text.",
+          "**15m:** Compare with the transcript and mark 5 words you missed.",
+          "**10m:** Review 8 collocations from the clip (`collocations.md`) and write sentences with them."
+        ],
+        "B2": [
+          "**20m:** Blind shadow for 3 minutes, keeping pace and intonation close to the speaker.",
+          "**25m:** Compare and log any off-beat phrases, then drill them twice.",
+          "**10m:** Write an 80-word summary of the clip without replaying the audio."
+        ],
+        "C1": [
+          "**30m:** Advance to Step 4 of the Pipeline: *Blind Shadowing* (`drills.md`, speaking). Shadow in real time without looking at the text.",
+          "**15m:** Practice inner monologue: *The Silent Narration Walk* for 15 minutes, describing feelings and actions in English.",
+          "**10m:** Review due SRS cards in the app and note 1 takeaway from today."
+        ],
+        "C2": [
+          "**30m:** Advance to Step 4 of the Pipeline: *Blind Shadowing* (`drills.md`, speaking). Shadow in real time without looking at the text.",
+          "**15m:** Practice inner monologue: *The Silent Narration Walk* for 15 minutes, describing feelings and actions in English.",
+          "**10m:** Review due SRS cards in the app and note 1 takeaway from today.",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
         ]
       }
     },
@@ -482,6 +862,44 @@
           "**10m:** Nhập các cụm từ đắt giá vừa phát hiện vào Anki.",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
         ]
+      },
+      "tasksEn": [
+        "**30m:** Apply the *Benjamin Franklin Copywork Method* (`drills.md`, writing): Pick a 250-word passage by a master writer (George Orwell / Joan Didion), jot key ideas, hide the original, and reconstruct it.",
+        "**15m:** Compare sentence by sentence against the original to spot differences in strong verbs and cadence.",
+        "**10m:** Add the standout phrases you discovered into your SRS deck."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**15m:** Copy 3 short sentences from `reading.md`, twice each.",
+          "**15m:** Read the copied sentences aloud and check spelling.",
+          "**10m:** Review the 5 new words you copied."
+        ],
+        "A2": [
+          "**15m:** Copywork: copy a 4-sentence passage from `reading.md`, keeping punctuation exact.",
+          "**15m:** Compare your copy with the original and mark any errors.",
+          "**10m:** Rewrite 2 of the copied sentences in your own words."
+        ],
+        "B1": [
+          "**20m:** Copywork: copy a 6-sentence passage from `reading.md`, matching its prose rhythm.",
+          "**20m:** Compare and fix punctuation errors, noting 3 recurring mistakes.",
+          "**10m:** Write a 4-sentence paragraph following the structure of the copied passage."
+        ],
+        "B2": [
+          "**25m:** Copywork: reconstruct an 8-sentence passage from `reading.md` without peeking.",
+          "**20m:** Analyze the structure of each sentence (subject, verb, clauses) in the copied passage.",
+          "**10m:** Rewrite that passage using different sentence structures while keeping the meaning."
+        ],
+        "C1": [
+          "**30m:** Apply the *Benjamin Franklin Copywork Method* (`drills.md`, writing): Pick a 250-word passage by a master writer (George Orwell / Joan Didion), jot key ideas, hide the original, and reconstruct it.",
+          "**15m:** Compare sentence by sentence against the original to spot differences in strong verbs and cadence.",
+          "**10m:** Add the standout phrases you discovered into your SRS deck."
+        ],
+        "C2": [
+          "**30m:** Apply the *Benjamin Franklin Copywork Method* (`drills.md`, writing): Pick a 250-word passage by a master writer (George Orwell / Joan Didion), jot key ideas, hide the original, and reconstruct it.",
+          "**15m:** Compare sentence by sentence against the original to spot differences in strong verbs and cadence.",
+          "**10m:** Add the standout phrases you discovered into your SRS deck.",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
+        ]
       }
     },
     {
@@ -525,6 +943,44 @@
           "**20m:** Viết 5 câu ngắn mô tả các bài toán kỹ thuật/công việc sử dụng đúng các cặp Adj+Noun vừa học.",
           "**15m:** Luyện nói phản xạ 4-3-2 với chủ đề: *\"A mistake that taught me a valuable lesson\"*.",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
+        ]
+      },
+      "tasksEn": [
+        "**20m:** Deep-dive into *Adjective + Noun Collocations* (`collocations.md`) (*glaring discrepancy, viable alternative, steep learning curve...*).",
+        "**20m:** Write 5 short sentences describing technical or work problems using the Adj+Noun pairs you learned.",
+        "**15m:** Run a 4-3-2 speaking drill on: *\"A mistake that taught me a valuable lesson\"*."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**15m:** Pair 5 familiar adjectives and nouns (big house, small room).",
+          "**15m:** Write 3 sentences using the adjective + noun pairs.",
+          "**10m:** Review 5 home-related vocabulary words."
+        ],
+        "A2": [
+          "**15m:** Pair 8 adjective + noun collocations in `collocations.md` and read each aloud.",
+          "**15m:** Write 4 sentences with those pairs, keeping adjective-before-noun order.",
+          "**10m:** Review 3 sentences you got wrong yesterday and fix them."
+        ],
+        "B1": [
+          "**20m:** Pair 10 adjective + noun collocations in `collocations.md` and pick 5 with distinct meanings.",
+          "**15m:** Write 4 sentences using the chosen pairs in clear context.",
+          "**10m:** Re-read a passage in `reading.md` and find 3 adjective + noun pairs."
+        ],
+        "B2": [
+          "**20m:** Pair 12 B2/C1 adjective + noun collocations, choosing ones with distinct nuances.",
+          "**20m:** Write a 5-sentence paragraph using at least 4 of the selected pairs.",
+          "**10m:** Self-edit your paragraph using the collocation checklist."
+        ],
+        "C1": [
+          "**20m:** Deep-dive into *Adjective + Noun Collocations* (`collocations.md`) (*glaring discrepancy, viable alternative, steep learning curve...*).",
+          "**20m:** Write 5 short sentences describing technical or work problems using the Adj+Noun pairs you learned.",
+          "**15m:** Run a 4-3-2 speaking drill on: *\"A mistake that taught me a valuable lesson\"*."
+        ],
+        "C2": [
+          "**20m:** Deep-dive into *Adjective + Noun Collocations* (`collocations.md`) (*glaring discrepancy, viable alternative, steep learning curve...*).",
+          "**20m:** Write 5 short sentences describing technical or work problems using the Adj+Noun pairs you learned.",
+          "**15m:** Run a 4-3-2 speaking drill on: *\"A mistake that taught me a valuable lesson\"*.",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
         ]
       }
     },
@@ -570,6 +1026,44 @@
           "**10m:** Ôn tập thẻ Anki.",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
         ]
+      },
+      "tasksEn": [
+        "**30m:** Listen to 15 minutes of British English (*Desert Island Discs*) and 15 minutes of American English (*NPR*), noting differences.",
+        "**15m:** Note 5 differences in vowels and `/r/` pronunciation between the two accents.",
+        "**10m:** Review SRS cards."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**20m:** Listen to 2 short clips in `listening.md` using two different TTS voices.",
+          "**15m:** Note 2 words that sound different between the two voices.",
+          "**10m:** Repeat 3 sentences in the accent most familiar to you."
+        ],
+        "A2": [
+          "**25m:** Listen to 2 clips in UK and US TTS voices and note 3 sound differences.",
+          "**15m:** Shadow 2 sentences in each accent.",
+          "**10m:** Write 3 sentences about which accent you prefer and why."
+        ],
+        "B1": [
+          "**25m:** Listen to 2 clips in two TTS voices and note 4 vowel differences.",
+          "**15m:** Shadow 3 sentences and compare your rhythm with the original audio.",
+          "**10m:** Self-assess your pronunciation using the checklist."
+        ],
+        "B2": [
+          "**30m:** Listen to 3 clips in three different TTS voices, noting vowel and final-consonant differences.",
+          "**15m:** Shadow 1 clip in the clearest voice and rate your match.",
+          "**10m:** Record a 60-second clip and compare with the original using the checklist."
+        ],
+        "C1": [
+          "**30m:** Listen to 15 minutes of British English (*Desert Island Discs*) and 15 minutes of American English (*NPR*), noting differences.",
+          "**15m:** Note 5 differences in vowels and `/r/` pronunciation between the two accents.",
+          "**10m:** Review SRS cards."
+        ],
+        "C2": [
+          "**30m:** Listen to 15 minutes of British English (*Desert Island Discs*) and 15 minutes of American English (*NPR*), noting differences.",
+          "**15m:** Note 5 differences in vowels and `/r/` pronunciation between the two accents.",
+          "**10m:** Review SRS cards.",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
+        ]
       }
     },
     {
@@ -613,6 +1107,44 @@
           "**20m:** Tổng kết 50 collocations đã thu nạp trong tuần 2 qua bài test cloze tự tạo.",
           "**10m:** Cập nhật bảng chỉ số tuần 2.",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
+        ]
+      },
+      "tasksEn": [
+        "**25m:** Record a 3-minute argumentative talk. Measure fluency (WPM) and count filler words (*um, uh*). Target: under 3 fillers/min.",
+        "**20m:** Review 50 collocations acquired in Week 2 with a self-made cloze test.",
+        "**10m:** Update your Week 2 metrics."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**15m:** Record a 1-minute self-introduction and daily routine talk.",
+          "**15m:** Scan all A1 vocabulary learned this week to ensure solid recall.",
+          "**10m:** Log your progress and reflections in your study journal."
+        ],
+        "A2": [
+          "**20m:** Record a 2-minute talk describing a picture or a trip.",
+          "**15m:** Take a quick 20-question A2 vocabulary & grammar quiz.",
+          "**10m:** Update your weekly progress tracker."
+        ],
+        "B1": [
+          "**20m:** Record a 3-minute opinion talk on an everyday issue.",
+          "**20m:** Review all B1 vocabulary cards created this week (finish all due cards).",
+          "**10m:** Log your weekly progress metrics."
+        ],
+        "B2": [
+          "**25m:** Record a 3-minute talk analyzing a professional topic (score on the 20-point rubric).",
+          "**20m:** Review all phrase and grammar cards learned this week.",
+          "**10m:** Summarize your weekly filler-word count and WPM."
+        ],
+        "C1": [
+          "**25m:** Record a 3-minute argumentative talk. Measure fluency (WPM) and count filler words (*um, uh*). Target: under 3 fillers/min.",
+          "**20m:** Review 50 collocations acquired in Week 2 with a self-made cloze test.",
+          "**10m:** Update your Week 2 metrics."
+        ],
+        "C2": [
+          "**25m:** Record a 3-minute argumentative talk. Measure fluency (WPM) and count filler words (*um, uh*). Target: under 3 fillers/min.",
+          "**20m:** Review 50 collocations acquired in Week 2 with a self-made cloze test.",
+          "**10m:** Update your Week 2 metrics.",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
         ]
       }
     },
@@ -658,6 +1190,44 @@
           "**15m:** Đọc Extensive 12 trang sách.",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
         ]
+      },
+      "tasksEn": [
+        "**20m:** *Speed-Pacing Drill* (`reading.md`): Use a finger or pointer to pace at 250 WPM across 3 pages of academic text to reduce subvocalization.",
+        "**20m:** Study *Verb + Noun Collocations* (`collocations.md`) (*breach a contract, shed light on, pave the way for...*).",
+        "**15m:** Do Extensive Reading of 12 pages in a book."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**10m:** Read a short passage in `reading.md` and count words per minute.",
+          "**10m:** Re-read that passage and answer 3 questions.",
+          "**5m:** Review 5 new words from the passage you just read."
+        ],
+        "A2": [
+          "**15m:** Read a passage in `reading.md` at 150 WPM and answer 3 questions.",
+          "**10m:** Measure your speed and log the number.",
+          "**10m:** Write a 3-sentence summary of the passage."
+        ],
+        "B1": [
+          "**15m:** Read a passage in `reading.md` at 200 WPM and answer 4 comprehension questions.",
+          "**15m:** Measure speed and accuracy, and log the results.",
+          "**10m:** Re-read the hardest section slowly and explain 2 sentences in English."
+        ],
+        "B2": [
+          "**20m:** Read a long passage at 250 WPM and answer 5 comprehension questions.",
+          "**15m:** Measure speed and accuracy, comparing with last week's results.",
+          "**10m:** Summarize the passage in 60 words without looking back at the text."
+        ],
+        "C1": [
+          "**20m:** *Speed-Pacing Drill* (`reading.md`): Use a finger or pointer to pace at 250 WPM across 3 pages of academic text to reduce subvocalization.",
+          "**20m:** Study *Verb + Noun Collocations* (`collocations.md`) (*breach a contract, shed light on, pave the way for...*).",
+          "**15m:** Do Extensive Reading of 12 pages in a book."
+        ],
+        "C2": [
+          "**20m:** *Speed-Pacing Drill* (`reading.md`): Use a finger or pointer to pace at 250 WPM across 3 pages of academic text to reduce subvocalization.",
+          "**20m:** Study *Verb + Noun Collocations* (`collocations.md`) (*breach a contract, shed light on, pave the way for...*).",
+          "**15m:** Do Extensive Reading of 12 pages in a book.",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
+        ]
       }
     },
     {
@@ -701,6 +1271,44 @@
           "**15m:** Đánh dấu những từ bị nghe sót: phân loại rõ do chưa biết từ vựng hay do âm yếu (weak forms / schwa `/ə/`).",
           "**10m:** Ôn thẻ Anki.",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
+        ]
+      },
+      "tasksEn": [
+        "**30m:** Run the 3-pass listening loop on a challenging 60-second clip (*Freakonomics Radio* or a TED talk).",
+        "**15m:** Mark missed words: classify whether each miss was due to unknown vocabulary or weak forms (schwa `/ə/`).",
+        "**10m:** Review SRS cards."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**15m:** Listen and transcribe 5 single words from `listening.md`.",
+          "**10m:** Compare and fix spelling errors.",
+          "**10m:** Review the 5 words you misspelled."
+        ],
+        "A2": [
+          "**15m:** Dictation: listen to 1 short sentence in `listening.md` and write it with exact spelling.",
+          "**15m:** Compare with the transcript and note 3 recurring errors.",
+          "**10m:** Rewrite 3 sentences containing those errors."
+        ],
+        "B1": [
+          "**20m:** Dictation: listen to a 3-sentence clip in `listening.md` and transcribe without pausing.",
+          "**15m:** Compare and log 4 word and punctuation errors.",
+          "**10m:** Practice those 4 sentences again."
+        ],
+        "B2": [
+          "**25m:** Dictation: listen to a 4-sentence clip in `listening.md` and transcribe word-for-word.",
+          "**15m:** Compare and classify errors (vocabulary, grammar, punctuation).",
+          "**10m:** Rewrite the passage, fixing all logged errors."
+        ],
+        "C1": [
+          "**30m:** Run the 3-pass listening loop on a challenging 60-second clip (*Freakonomics Radio* or a TED talk).",
+          "**15m:** Mark missed words: classify whether each miss was due to unknown vocabulary or weak forms (schwa `/ə/`).",
+          "**10m:** Review SRS cards."
+        ],
+        "C2": [
+          "**30m:** Run the 3-pass listening loop on a challenging 60-second clip (*Freakonomics Radio* or a TED talk).",
+          "**15m:** Mark missed words: classify whether each miss was due to unknown vocabulary or weak forms (schwa `/ə/`).",
+          "**10m:** Review SRS cards.",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
         ]
       }
     },
@@ -746,6 +1354,44 @@
           "**10m:** Ôn nhanh các thẻ SRS đến hạn trong ứng dụng và ghi lại 1 điều học được hôm nay.",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
         ]
+      },
+      "tasksEn": [
+        "**30m:** Run Step 5: *Synchronous Duet* (`drills.md`, speaking). Speak in 100% unison with a native speaker, aiming for >90% intonation match.",
+        "**15m:** Practice *Opposite Perspective Rebuttal*: state a view and counter yourself in 2 sharp English sentences (`drills.md`, speaking).",
+        "**10m:** Review due SRS cards in the app and note 1 takeaway from today."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**15m:** Listen to 2 sentences and shadow simultaneously with the audio.",
+          "**10m:** Repeat 3 times, staying in sync with the audio.",
+          "**10m:** Review 5 words you just shadowed."
+        ],
+        "A2": [
+          "**15m:** Synchronous shadowing: speak alongside a 2-minute audio clip.",
+          "**15m:** Note 3 spots where you drifted off-beat and drill them again.",
+          "**10m:** Write 3 sentences from the clip you just shadowed."
+        ],
+        "B1": [
+          "**20m:** Speak along with a 2-minute clip, matching rhythm and intonation.",
+          "**15m:** Record and compare with the original audio, marking 5 mismatches.",
+          "**10m:** Practice those 2 segments once more."
+        ],
+        "B2": [
+          "**20m:** Duet shadowing: speak along with a 3-minute clip at native speed, matching rhythm and intonation.",
+          "**25m:** Record and score your alignment using the checklist.",
+          "**10m:** Drill the 2 segments with the most drift."
+        ],
+        "C1": [
+          "**30m:** Run Step 5: *Synchronous Duet* (`drills.md`, speaking). Speak in 100% unison with a native speaker, aiming for >90% intonation match.",
+          "**15m:** Practice *Opposite Perspective Rebuttal*: state a view and counter yourself in 2 sharp English sentences (`drills.md`, speaking).",
+          "**10m:** Review due SRS cards in the app and note 1 takeaway from today."
+        ],
+        "C2": [
+          "**30m:** Run Step 5: *Synchronous Duet* (`drills.md`, speaking). Speak in 100% unison with a native speaker, aiming for >90% intonation match.",
+          "**15m:** Practice *Opposite Perspective Rebuttal*: state a view and counter yourself in 2 sharp English sentences (`drills.md`, speaking).",
+          "**10m:** Review due SRS cards in the app and note 1 takeaway from today.",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
+        ]
       }
     },
     {
@@ -789,6 +1435,44 @@
           "**20m:** Soạn 1 bản ghi nhớ phong cách BLUF (Bottom Line Up Front) giải quyết một sự cố kỹ thuật giả định (`drills.md`, writing).",
           "**15m:** Rà soát bảng Collocations chủ đề *Business, Strategy & Negotiation* (`collocations.md`).",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
+        ]
+      },
+      "tasksEn": [
+        "**25m:** Write 3 *Periodic Sentences* (`drills.md`, writing), saving the main clause and emphasis for the end.",
+        "**20m:** Draft a BLUF-style (Bottom Line Up Front) memo resolving a hypothetical technical incident (`drills.md`, writing).",
+        "**15m:** Review the *Business, Strategy & Negotiation* collocations table (`collocations.md`)."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**15m:** Read 2 sentences with 'when' and 'if' in `reading.md` and underline the main clause.",
+          "**15m:** Write 2 sentences with 'when' following the model.",
+          "**10m:** Review 5 simple connectors (and, but, so, because, then)."
+        ],
+        "A2": [
+          "**15m:** Read a passage in `reading.md` and find 2 sentences that open with a subordinate clause.",
+          "**15m:** Write 3 sentences starting with a subordinate clause, then flip the order to compare.",
+          "**10m:** Review 5 connectors in `collocations.md`."
+        ],
+        "B1": [
+          "**20m:** Read a passage in `reading.md` and find 2 sentences opening with a subordinate clause.",
+          "**20m:** Write 3 Periodic Sentences: subordinate clause first, main clause at the end.",
+          "**10m:** Read your 3 sentences aloud to check their cadence."
+        ],
+        "B2": [
+          "**25m:** Analyze 2 Periodic Sentences in `reading.md`: clause placement and focal point.",
+          "**20m:** Write a 4-sentence paragraph where each sentence uses a Periodic structure with end-focus.",
+          "**10m:** Edit your paragraph using the structure checklist."
+        ],
+        "C1": [
+          "**25m:** Write 3 *Periodic Sentences* (`drills.md`, writing), saving the main clause and emphasis for the end.",
+          "**20m:** Draft a BLUF-style (Bottom Line Up Front) memo resolving a hypothetical technical incident (`drills.md`, writing).",
+          "**15m:** Review the *Business, Strategy & Negotiation* collocations table (`collocations.md`)."
+        ],
+        "C2": [
+          "**25m:** Write 3 *Periodic Sentences* (`drills.md`, writing), saving the main clause and emphasis for the end.",
+          "**20m:** Draft a BLUF-style (Bottom Line Up Front) memo resolving a hypothetical technical incident (`drills.md`, writing).",
+          "**15m:** Review the *Business, Strategy & Negotiation* collocations table (`collocations.md`).",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
         ]
       }
     },
@@ -834,6 +1518,44 @@
           "**15m:** Ôn tập Anki.",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
         ]
+      },
+      "tasksEn": [
+        "**20m:** Study *Adverb + Adjective Collocations* (`collocations.md`) (*blatantly obvious, bitterly disappointed, fiercely competitive...*).",
+        "**20m:** Do 2-minute impromptu speaking using at least 3 Adv+Adj pairs you learned.",
+        "**15m:** Review SRS cards."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**15m:** Learn 5 adverb phrases (very good, really big, quite small).",
+          "**15m:** Write 3 sentences using the phrases you learned.",
+          "**10m:** Review 5 adjectives you have learned."
+        ],
+        "A2": [
+          "**15m:** Learn 8 adverb + adjective collocations in `collocations.md` and read each aloud.",
+          "**15m:** Write 4 sentences using those collocations in a short paragraph.",
+          "**10m:** Speak for 1 minute on a topic using at least 3 collocations."
+        ],
+        "B1": [
+          "**20m:** Learn 10 adverb + adjective collocations in `collocations.md` and pick 5 to use.",
+          "**15m:** Write 4 sentences using those collocations.",
+          "**10m:** Impromptu jamming: speak for 1 minute on any topic using at least 3 collocations."
+        ],
+        "B2": [
+          "**20m:** Learn 12 B2/C1 adverb + adjective collocations in `collocations.md` and write 1 sentence each.",
+          "**20m:** Impromptu jamming: speak for 2 minutes on a new topic using at least 5 collocations.",
+          "**10m:** Record and self-assess naturalness using the checklist."
+        ],
+        "C1": [
+          "**20m:** Study *Adverb + Adjective Collocations* (`collocations.md`) (*blatantly obvious, bitterly disappointed, fiercely competitive...*).",
+          "**20m:** Do 2-minute impromptu speaking using at least 3 Adv+Adj pairs you learned.",
+          "**15m:** Review SRS cards."
+        ],
+        "C2": [
+          "**20m:** Study *Adverb + Adjective Collocations* (`collocations.md`) (*blatantly obvious, bitterly disappointed, fiercely competitive...*).",
+          "**20m:** Do 2-minute impromptu speaking using at least 3 Adv+Adj pairs you learned.",
+          "**15m:** Review SRS cards.",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
+        ]
       }
     },
     {
@@ -877,6 +1599,44 @@
           "**15m:** Tóm tắt 3 luận điểm cốt lõi của người được phỏng vấn bằng 3 câu tiếng Anh chuẩn chỉnh.",
           "**10m:** Ôn nhanh các thẻ SRS đến hạn trong ứng dụng và ghi lại 1 điều học được hôm nay.",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
+        ]
+      },
+      "tasksEn": [
+        "**35m:** Listen to 35 minutes of an unscripted interview podcast (*The Joe Rogan Experience* or *Huberman Lab*) (`listening.md`).",
+        "**15m:** Summarize the guest's 3 core arguments in 3 crisp English sentences.",
+        "**10m:** Review due SRS cards in the app and note 1 takeaway from today."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**20m:** Listen to a short clip in `listening.md` (TTS), then ask and answer 2 questions yourself.",
+          "**15m:** Repeat 3 sentences from the clip you just heard.",
+          "**10m:** Review 5 new words."
+        ],
+        "A2": [
+          "**25m:** Listen to a clip in `listening.md` (TTS) and note 3 main ideas.",
+          "**15m:** Ask and answer 3 questions about the clip without replaying the audio.",
+          "**10m:** Write a 3-sentence summary."
+        ],
+        "B1": [
+          "**25m:** Listen to a clip in `listening.md` (TTS) cold and note 5 main ideas.",
+          "**15m:** Ask and answer 4 questions about the clip.",
+          "**10m:** Replay the hardest segment once."
+        ],
+        "B2": [
+          "**30m:** Listen to a 3-minute clip in `listening.md` (TTS), noting the main idea and 3 details.",
+          "**15m:** Ask and answer 5 questions about the clip without replaying the audio.",
+          "**10m:** Summarize in 60 words in your own words."
+        ],
+        "C1": [
+          "**35m:** Listen to 35 minutes of an unscripted interview podcast (*The Joe Rogan Experience* or *Huberman Lab*) (`listening.md`).",
+          "**15m:** Summarize the guest's 3 core arguments in 3 crisp English sentences.",
+          "**10m:** Review due SRS cards in the app and note 1 takeaway from today."
+        ],
+        "C2": [
+          "**35m:** Listen to 35 minutes of an unscripted interview podcast (*The Joe Rogan Experience* or *Huberman Lab*) (`listening.md`).",
+          "**15m:** Summarize the guest's 3 core arguments in 3 crisp English sentences.",
+          "**10m:** Review due SRS cards in the app and note 1 takeaway from today.",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
         ]
       }
     },
@@ -922,6 +1682,44 @@
           "**10m:** Cập nhật bảng đo lường Tuần 3.",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
         ]
+      },
+      "tasksEn": [
+        "**25m:** Record a 4-minute presentation without notes. Score on the 20-point rubric and compare with your Day 7 recording.",
+        "**20m:** Review all academic and argumentative collocations (`collocations.md`).",
+        "**10m:** Update your Week 3 metrics."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**15m:** Record a 1-minute self-introduction and daily routine talk.",
+          "**15m:** Scan all A1 vocabulary learned this week to ensure solid recall.",
+          "**10m:** Log your progress and reflections in your study journal."
+        ],
+        "A2": [
+          "**20m:** Record a 2-minute talk describing a picture or a trip.",
+          "**15m:** Take a quick 20-question A2 vocabulary & grammar quiz.",
+          "**10m:** Update your weekly progress tracker."
+        ],
+        "B1": [
+          "**20m:** Record a 3-minute opinion talk on an everyday issue.",
+          "**20m:** Review all B1 vocabulary cards created this week (finish all due cards).",
+          "**10m:** Log your weekly progress metrics."
+        ],
+        "B2": [
+          "**25m:** Record a 3-minute talk analyzing a professional topic (score on the 20-point rubric).",
+          "**20m:** Review all phrase and grammar cards learned this week.",
+          "**10m:** Summarize your weekly filler-word count and WPM."
+        ],
+        "C1": [
+          "**25m:** Record a 4-minute presentation without notes. Score on the 20-point rubric and compare with your Day 7 recording.",
+          "**20m:** Review all academic and argumentative collocations (`collocations.md`).",
+          "**10m:** Update your Week 3 metrics."
+        ],
+        "C2": [
+          "**25m:** Record a 4-minute presentation without notes. Score on the 20-point rubric and compare with your Day 7 recording.",
+          "**20m:** Review all academic and argumentative collocations (`collocations.md`).",
+          "**10m:** Update your Week 3 metrics.",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
+        ]
       }
     },
     {
@@ -965,6 +1763,44 @@
           "**25m:** Học và ứng dụng các cụm cố định giới từ: *at the expense of, in light of, by virtue of, with a view to (+V-ing)* (`collocations.md`).",
           "**10m:** Ôn tập Anki.",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
+        ]
+      },
+      "tasksEn": [
+        "**20m:** Read a philosophy or society essay (*The Atlantic / Aeon*). Use *Margin Argumentation* (`+`, `-`, `?` notes) (`reading.md`).",
+        "**25m:** Learn and apply prepositional phrases: *at the expense of, in light of, by virtue of, with a view to (+V-ing)* (`collocations.md`).",
+        "**10m:** Review SRS cards."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**10m:** Read 1 sentence in `reading.md` and find 2 prepositions (in, on, at).",
+          "**10m:** Write 3 sentences using those prepositions.",
+          "**5m:** Review 5 prepositions of place."
+        ],
+        "A2": [
+          "**15m:** Read a passage in `reading.md` and find 4 prepositions and prepositional phrases.",
+          "**10m:** Write 4 sentences using those prepositional phrases.",
+          "**10m:** Re-read the passage and note 1 point you find unclear."
+        ],
+        "B1": [
+          "**15m:** Read a passage in `reading.md` and find 5 complex prepositional phrases.",
+          "**15m:** Write 4 sentences using those collocations.",
+          "**10m:** Critique 1 argument in the margin: state 1 point you agree with and 1 you question."
+        ],
+        "B2": [
+          "**20m:** Read a passage in `reading.md`, find 6 complex prepositional phrases, and note their meaning in context.",
+          "**15m:** Write a 5-sentence paragraph using at least 4 of those phrases.",
+          "**10m:** Critique 1 argument in the margin with reasoning and evidence."
+        ],
+        "C1": [
+          "**20m:** Read a philosophy or society essay (*The Atlantic / Aeon*). Use *Margin Argumentation* (`+`, `-`, `?` notes) (`reading.md`).",
+          "**25m:** Learn and apply prepositional phrases: *at the expense of, in light of, by virtue of, with a view to (+V-ing)* (`collocations.md`).",
+          "**10m:** Review SRS cards."
+        ],
+        "C2": [
+          "**20m:** Read a philosophy or society essay (*The Atlantic / Aeon*). Use *Margin Argumentation* (`+`, `-`, `?` notes) (`reading.md`).",
+          "**25m:** Learn and apply prepositional phrases: *at the expense of, in light of, by virtue of, with a view to (+V-ing)* (`collocations.md`).",
+          "**10m:** Review SRS cards.",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
         ]
       }
     },
@@ -1010,6 +1846,44 @@
           "**10m:** Ôn nhanh các thẻ SRS đến hạn trong ứng dụng và ghi lại 1 điều học được hôm nay.",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
         ]
+      },
+      "tasksEn": [
+        "**30m:** Watch/listen to 30 minutes of fast-paced drama or debate talkshow with overlapping speech (*Succession* or *Have I Got News For You*) (`listening.md`).",
+        "**20m:** Rewind and transcribe 3 heated debate exchanges (15 seconds each).",
+        "**10m:** Review due SRS cards in the app and note 1 takeaway from today."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**15m:** Listen to a 2-speaker clip in `listening.md` and log who said what.",
+          "**10m:** Ask and answer 2 questions about the clip.",
+          "**10m:** Review 5 new words."
+        ],
+        "A2": [
+          "**15m:** Listen to a 2–3 speaker clip in `listening.md`, noting each speaker and their main point.",
+          "**15m:** Ask and answer 3 questions about the clip.",
+          "**10m:** Write a 3-sentence summary."
+        ],
+        "B1": [
+          "**20m:** Listen to a 3-speaker clip in `listening.md` and note each speaker's main point.",
+          "**15m:** Ask and answer 4 questions about the clip.",
+          "**10m:** Replay the hardest segment once."
+        ],
+        "B2": [
+          "**25m:** Read aloud a 2-role dialogue you wrote (3 min), then summarize each role's stance.",
+          "**15m:** Ask and answer 5 questions about the clip without replaying the audio.",
+          "**10m:** Summarize the key differences between viewpoints in 60 words."
+        ],
+        "C1": [
+          "**30m:** Watch/listen to 30 minutes of fast-paced drama or debate talkshow with overlapping speech (*Succession* or *Have I Got News For You*) (`listening.md`).",
+          "**20m:** Rewind and transcribe 3 heated debate exchanges (15 seconds each).",
+          "**10m:** Review due SRS cards in the app and note 1 takeaway from today."
+        ],
+        "C2": [
+          "**30m:** Watch/listen to 30 minutes of fast-paced drama or debate talkshow with overlapping speech (*Succession* or *Have I Got News For You*) (`listening.md`).",
+          "**20m:** Rewind and transcribe 3 heated debate exchanges (15 seconds each).",
+          "**10m:** Review due SRS cards in the app and note 1 takeaway from today.",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
+        ]
       }
     },
     {
@@ -1053,6 +1927,44 @@
           "**25m:** Luyện nói theo phương pháp 4-3-2 về chủ đề kinh tế vĩ mô: *\"How artificial intelligence alters the labor paradigm\"*.",
           "**10m:** Ôn nhanh các thẻ SRS đến hạn trong ứng dụng và ghi lại 1 điều học được hôm nay.",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
+        ]
+      },
+      "tasksEn": [
+        "**25m:** Shadow a rhetorical excerpt featuring Fall-Rise (↘↗) intonation for nuance and politeness (`drills.md`, speaking).",
+        "**25m:** Run a 4-3-2 speaking drill on macroeconomics: *\"How artificial intelligence alters the labor paradigm\"*.",
+        "**10m:** Review due SRS cards in the app and note 1 takeaway from today."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**15m:** Read 3 sentences aloud, stressing the key content words.",
+          "**10m:** Record 1 sentence and play it back.",
+          "**10m:** Review 5 new words."
+        ],
+        "A2": [
+          "**15m:** Read a short passage aloud with natural rising and falling intonation.",
+          "**15m:** Record, listen back, and fix 2 spots.",
+          "**10m:** Write 3 sentences with clear intonation cues."
+        ],
+        "B1": [
+          "**20m:** Deliver a 1-minute talk, varying intonation by emotion (Fall-Rise ↘↗).",
+          "**15m:** Record and self-assess using the checklist.",
+          "**10m:** Drill the 2 sentences with the trickiest intonation."
+        ],
+        "B2": [
+          "**20m:** Deliver a 2-minute talk, varying intonation by emotion (Fall-Rise ↘↗).",
+          "**25m:** Record and compare with the model in `listening.md`.",
+          "**10m:** Drill the 3 segments with the trickiest intonation."
+        ],
+        "C1": [
+          "**25m:** Shadow a rhetorical excerpt featuring Fall-Rise (↘↗) intonation for nuance and politeness (`drills.md`, speaking).",
+          "**25m:** Run a 4-3-2 speaking drill on macroeconomics: *\"How artificial intelligence alters the labor paradigm\"*.",
+          "**10m:** Review due SRS cards in the app and note 1 takeaway from today."
+        ],
+        "C2": [
+          "**25m:** Shadow a rhetorical excerpt featuring Fall-Rise (↘↗) intonation for nuance and politeness (`drills.md`, speaking).",
+          "**25m:** Run a 4-3-2 speaking drill on macroeconomics: *\"How artificial intelligence alters the labor paradigm\"*.",
+          "**10m:** Review due SRS cards in the app and note 1 takeaway from today.",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
         ]
       }
     },
@@ -1098,6 +2010,44 @@
           "**10m:** Ôn nhanh các thẻ SRS đến hạn trong ứng dụng và ghi lại 1 điều học được hôm nay.",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
         ]
+      },
+      "tasksEn": [
+        "**25m:** Write a 250-word essay in 15 minutes.",
+        "**25m:** Run all 4 strict editing passes (`drills.md`, writing): cut \"There is/It is\" openers, trim 80% of *-ly* adverbs, and read aloud to check flow.",
+        "**10m:** Review due SRS cards in the app and note 1 takeaway from today."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**15m:** Write 3 sentences about your day.",
+          "**15m:** Re-read and fix basic errors.",
+          "**10m:** Review 5 new words."
+        ],
+        "A2": [
+          "**15m:** Write an 80-word paragraph on a familiar topic in 15 minutes.",
+          "**15m:** Check against the checklist and fix 3 errors.",
+          "**10m:** Rewrite 2 sentences for greater clarity."
+        ],
+        "B1": [
+          "**20m:** Write a 150-word piece in 20 minutes on a familiar topic.",
+          "**20m:** 4-Pass Editing: refine structure, vocabulary, grammar, and punctuation.",
+          "**10m:** Re-read the final draft and note 3 recurring mistakes."
+        ],
+        "B2": [
+          "**25m:** Write a 250-word essay in 30 minutes (focus on steady pace).",
+          "**20m:** 4-Pass Editing: structure, reasoning, vocabulary, grammar.",
+          "**10m:** Note 5 recurring errors and drill those structures."
+        ],
+        "C1": [
+          "**25m:** Write a 250-word essay in 15 minutes.",
+          "**25m:** Run all 4 strict editing passes (`drills.md`, writing): cut \"There is/It is\" openers, trim 80% of *-ly* adverbs, and read aloud to check flow.",
+          "**10m:** Review due SRS cards in the app and note 1 takeaway from today."
+        ],
+        "C2": [
+          "**25m:** Write a 250-word essay in 15 minutes.",
+          "**25m:** Run all 4 strict editing passes (`drills.md`, writing): cut \"There is/It is\" openers, trim 80% of *-ly* adverbs, and read aloud to check flow.",
+          "**10m:** Review due SRS cards in the app and note 1 takeaway from today.",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
+        ]
       }
     },
     {
@@ -1141,6 +2091,44 @@
           "**20m:** Viết một đoạn Architectural Decision Record (ADR) hoặc tóm tắt kỹ thuật ngắn sử dụng các cụm từ này.",
           "**15m:** Ôn tập flashcards.",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
+        ]
+      },
+      "tasksEn": [
+        "**25m:** Master all collocations in *Technology, Data & Innovation* (`collocations.md`) (*disrupt the industry, state-of-the-art, patch vulnerabilities...*).",
+        "**20m:** Write a short Architectural Decision Record (ADR) or technical summary using these collocations.",
+        "**15m:** Review flashcards."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**15m:** Read 3 sentences about technology in `reading.md`.",
+          "**15m:** Write 2 sentences about your phone or computer.",
+          "**10m:** Review 5 new technology words."
+        ],
+        "A2": [
+          "**15m:** Read a technology passage in `reading.md` and find 5 new words.",
+          "**15m:** Write 4 sentences about technology you use daily.",
+          "**10m:** Answer 3 questions about technology."
+        ],
+        "B1": [
+          "**20m:** Read a tech and data passage in `reading.md` and note 5 key points.",
+          "**15m:** Write 4 sentences about a technology trend.",
+          "**10m:** Speak for 1 minute about that trend."
+        ],
+        "B2": [
+          "**20m:** Read a tech and data passage in `reading.md`, noting claims and supporting evidence.",
+          "**20m:** Write a 5-sentence paragraph on one benefit and one risk of technology.",
+          "**10m:** Answer 3 critical follow-up questions about your paragraph."
+        ],
+        "C1": [
+          "**25m:** Master all collocations in *Technology, Data & Innovation* (`collocations.md`) (*disrupt the industry, state-of-the-art, patch vulnerabilities...*).",
+          "**20m:** Write a short Architectural Decision Record (ADR) or technical summary using these collocations.",
+          "**15m:** Review flashcards."
+        ],
+        "C2": [
+          "**25m:** Master all collocations in *Technology, Data & Innovation* (`collocations.md`) (*disrupt the industry, state-of-the-art, patch vulnerabilities...*).",
+          "**20m:** Write a short Architectural Decision Record (ADR) or technical summary using these collocations.",
+          "**15m:** Review flashcards.",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
         ]
       }
     },
@@ -1186,6 +2174,44 @@
           "**10m:** Ôn nhanh các thẻ SRS đến hạn trong ứng dụng và ghi lại 1 điều học được hôm nay.",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
         ]
+      },
+      "tasksEn": [
+        "**30m:** Simulate a 5-minute contract negotiation (monologue) using: *drive a hard bargain, make concessions, reach a consensus, bottom line*.",
+        "**20m:** Do Extensive Reading of 15 pages of advanced material.",
+        "**10m:** Review due SRS cards in the app and note 1 takeaway from today."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**20m:** Role-play: ask a study partner for the price of an item.",
+          "**15m:** Repeat 3 dialogue lines.",
+          "**10m:** Review 5 shopping words."
+        ],
+        "A2": [
+          "**25m:** Role-play: negotiate the price of an item with a partner using 4 offer lines.",
+          "**15m:** Note the 3 best sentences you used.",
+          "**10m:** Write a 3-sentence summary of the conversation."
+        ],
+        "B1": [
+          "**25m:** Role-play: negotiate a simple agreement using at least 4 proposal phrases.",
+          "**15m:** Record and self-assess using the checklist.",
+          "**10m:** Practice the hardest part once more."
+        ],
+        "B2": [
+          "**30m:** Role-play: negotiate a scenario with competing interests using at least 5 proposal and concession phrases.",
+          "**15m:** Record and self-assess your arguments and intonation.",
+          "**10m:** Write a 60-word summary of the negotiation outcome."
+        ],
+        "C1": [
+          "**30m:** Simulate a 5-minute contract negotiation (monologue) using: *drive a hard bargain, make concessions, reach a consensus, bottom line*.",
+          "**20m:** Do Extensive Reading of 15 pages of advanced material.",
+          "**10m:** Review due SRS cards in the app and note 1 takeaway from today."
+        ],
+        "C2": [
+          "**30m:** Simulate a 5-minute contract negotiation (monologue) using: *drive a hard bargain, make concessions, reach a consensus, bottom line*.",
+          "**20m:** Do Extensive Reading of 15 pages of advanced material.",
+          "**10m:** Review due SRS cards in the app and note 1 takeaway from today.",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
+        ]
       }
     },
     {
@@ -1229,6 +2255,44 @@
           "**20m:** Rà soát lại 50 cụm đã học trong `collocations.md` (đọc to 10 cụm khó nhất)",
           "**10m:** Ôn nhanh các thẻ SRS đến hạn trong ứng dụng và ghi lại 1 điều học được hôm nay.",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
+        ]
+      },
+      "tasksEn": [
+        "**30m:** Record a 5-minute deep-dive analytical talk and score yourself with the standard rubric.",
+        "**20m:** Review 50 collocations learned in `collocations.md` (read the 10 hardest aloud).",
+        "**10m:** Review due SRS cards in the app and note 1 takeaway from today."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**15m:** Record a 1-minute self-introduction and daily routine talk.",
+          "**15m:** Scan all A1 vocabulary learned this week to ensure solid recall.",
+          "**10m:** Log your progress and reflections in your study journal."
+        ],
+        "A2": [
+          "**20m:** Record a 2-minute talk describing a picture or a trip.",
+          "**15m:** Take a quick 20-question A2 vocabulary & grammar quiz.",
+          "**10m:** Update your weekly progress tracker."
+        ],
+        "B1": [
+          "**20m:** Record a 3-minute opinion talk on an everyday issue.",
+          "**20m:** Review all B1 vocabulary cards created this week (finish all due cards).",
+          "**10m:** Log your weekly progress metrics."
+        ],
+        "B2": [
+          "**25m:** Record a 3-minute talk analyzing a professional topic (score on the 20-point rubric).",
+          "**20m:** Review all phrase and grammar cards learned this week.",
+          "**10m:** Summarize your weekly filler-word count and WPM."
+        ],
+        "C1": [
+          "**30m:** Record a 5-minute deep-dive analytical talk and score yourself with the standard rubric.",
+          "**20m:** Review 50 collocations learned in `collocations.md` (read the 10 hardest aloud).",
+          "**10m:** Review due SRS cards in the app and note 1 takeaway from today."
+        ],
+        "C2": [
+          "**30m:** Record a 5-minute deep-dive analytical talk and score yourself with the standard rubric.",
+          "**20m:** Review 50 collocations learned in `collocations.md` (read the 10 hardest aloud).",
+          "**10m:** Review due SRS cards in the app and note 1 takeaway from today.",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
         ]
       }
     },
@@ -1274,6 +2338,44 @@
           "**10m:** Ôn nhanh các thẻ SRS đến hạn trong ứng dụng và ghi lại 1 điều học được hôm nay.",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
         ]
+      },
+      "tasksEn": [
+        "**25m:** Listen to a 20-minute academic lecture without pausing while taking Cornell notes.",
+        "**25m:** From your notes, write a sharp 200-word summary in 20 minutes; spend 10 minutes running the *Read-Aloud Test* to self-edit.",
+        "**10m:** Review due SRS cards in the app and note 1 takeaway from today."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**10m:** Cumulative review: read a short passage and answer 3 questions.",
+          "**10m:** Write 3 sentences about yourself and compare with Week 1.",
+          "**5m:** Review 5 words you have learned."
+        ],
+        "A2": [
+          "**15m:** Cumulative review: read a passage and answer 4 questions.",
+          "**10m:** Listen to a short clip and note 3 main ideas.",
+          "**10m:** Write a 60-word paragraph."
+        ],
+        "B1": [
+          "**15m:** Cumulative review: read a 300-word passage and summarize in 4 sentences.",
+          "**15m:** Listen to a clip and answer 4 questions.",
+          "**10m:** Write a 100-word paragraph and self-edit."
+        ],
+        "B2": [
+          "**20m:** Capstone: read a 400-word passage, summarize and critique it in 6 sentences (15 min).",
+          "**15m:** Listen to a 3-minute clip and answer 5 questions (10 min).",
+          "**10m:** Write a 150-word paragraph and self-edit with the checklist (25 min)."
+        ],
+        "C1": [
+          "**25m:** Listen to a 20-minute academic lecture without pausing while taking Cornell notes.",
+          "**25m:** From your notes, write a sharp 200-word summary in 20 minutes; spend 10 minutes running the *Read-Aloud Test* to self-edit.",
+          "**10m:** Review due SRS cards in the app and note 1 takeaway from today."
+        ],
+        "C2": [
+          "**20m:** Listen to a 20-minute academic lecture without pausing while taking Cornell notes.",
+          "**20m:** From your notes, write a sharp 200-word summary in 20 minutes; spend 10 minutes running the *Read-Aloud Test* to self-edit.",
+          "**10m:** Review due SRS cards in the app and note 1 takeaway from today.",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
+        ]
       }
     },
     {
@@ -1317,6 +2419,44 @@
           "**20m:** Hoàn tất bảng tổng kết số liệu 30 ngày và thiết lập mục tiêu cho chu kỳ 30 ngày tiếp theo.",
           "**10m:** Ôn nhanh các thẻ SRS đến hạn trong ứng dụng và ghi lại 1 điều học được hôm nay.",
           "**10m:** Native Velocity: chép 1 đoạn 80 từ trong reading.md (copywork), so từng dấu câu và cụm với bản gốc."
+        ]
+      },
+      "tasksEn": [
+        "**30m:** Compare your **Day 7** and **Day 28** recordings, noting changes in: (1) fluency, (2) filler words, (3) speaking rate (WPM).",
+        "**20m:** Complete your 30-day summary metrics and set goals for the next 30-day cycle.",
+        "**10m:** Review due SRS cards in the app and note 1 takeaway from today."
+      ],
+      "tasksByLevelEn": {
+        "A1": [
+          "**15m:** Replay your first recording and compare it with Week 4.",
+          "**10m:** Review 5 words and 5 phrases you learned.",
+          "**10m:** Set goals for the next 30 days."
+        ],
+        "A2": [
+          "**15m:** Listen to your first recording and Week 4 recording, noting improvements.",
+          "**15m:** Review 10 words and 5 phrases.",
+          "**10m:** Set 3 goals for the next 30 days."
+        ],
+        "B1": [
+          "**20m:** Compare your Day 7 and Day 28 recordings, noting changes in fluency, fillers, and WPM.",
+          "**15m:** Review 15 words and 8 phrases.",
+          "**10m:** Set 3 goals for the next cycle."
+        ],
+        "B2": [
+          "**25m:** Compare your Day 7 and Day 28 recordings, noting changes in fluency, fillers, WPM, and intonation.",
+          "**15m:** Review 20 words and 10 phrases, assessing mastery.",
+          "**10m:** Set 3 SMART goals for the next cycle."
+        ],
+        "C1": [
+          "**30m:** Replay your **Day 7** recording side-by-side with **Day 28**. Note improvements in: (1) fluency, (2) filler words, (3) speaking rate (WPM).",
+          "**20m:** Complete your 30-day summary metrics and set goals for the next 30-day cycle.",
+          "**10m:** Review due SRS cards in the app and note 1 takeaway from today."
+        ],
+        "C2": [
+          "**30m:** Replay your **Day 7** recording side-by-side with **Day 28**. Note improvements in: (1) fluency, (2) filler words, (3) speaking rate (WPM).",
+          "**20m:** Complete your 30-day summary metrics and set goals for the next 30-day cycle.",
+          "**10m:** Review due SRS cards in the app and note 1 takeaway from today.",
+          "**10m:** Native Velocity: copy an 80-word passage from `reading.md` (copywork), comparing every punctuation mark and phrase with the original."
         ]
       }
     }

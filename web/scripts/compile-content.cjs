@@ -143,6 +143,7 @@ function compileVocabulary() {
   } else return;
 
   const allItems = [];
+  const seenWords = new Set();
   contents.forEach(content => {
     const sections = content.split(/^##\s+/m).slice(1);
     sections.forEach(sec => {
@@ -178,9 +179,62 @@ function compileVocabulary() {
           else if (key === 'Remind Candidate') item.isRemindCandidate = (val.toLowerCase() === 'true');
         }
       });
-      if (item.id && item.wordOrChunk) allItems.push(item);
+      if (item.id && item.wordOrChunk) {
+        allItems.push(item);
+        seenWords.add(item.wordOrChunk.toLowerCase().trim());
+      }
     });
   });
+
+  // Ingest AWL 500 Corpus into ROOT_FORGE when not already present
+  let awlRaw = '';
+  if (fs.existsSync(singleFile)) {
+    const raw = fs.readFileSync(singleFile, 'utf8').replace(/\r\n/g, '\n');
+    awlRaw = (raw.split('<!-- SECTION: AWL_CORPUS -->')[1] || '').split('<!-- SECTION: RHETORIC_FIGURES -->')[0] || '';
+  } else if (fs.existsSync(path.join(dir, 'awl-corpus.md'))) {
+    awlRaw = fs.readFileSync(path.join(dir, 'awl-corpus.md'), 'utf8').replace(/\r\n/g, '\n');
+  }
+  if (awlRaw) {
+    awlRaw.split(/\r?\n/).forEach(line => {
+      const trimmed = line.trim();
+      if (!trimmed.startsWith('|') || trimmed.includes('Index') || trimmed.includes(':---')) return;
+      const parts = splitRow(trimmed);
+      if (parts.length >= 8) {
+        const index = parseInt(parts[0], 10);
+        const word = parts[1].trim();
+        const key = word.toLowerCase();
+        if (!word || seenWords.has(key)) return;
+        const pos = parts[2].trim();
+        const ipa = parts[3].trim();
+        const root = parts[4].trim();
+        const definition = parts[5].trim();
+        const vietnamese = parts[6].trim();
+        const collocations = parts[7].split(',').map(s => s.trim()).filter(Boolean);
+        const level = index <= 150 ? 1 : (index <= 350 ? 2 : 3);
+        const cefrLevel = index <= 150 ? 'B2' : (index <= 350 ? 'C1' : 'C2');
+        seenWords.add(key);
+        allItems.push({
+          wordOrChunk: word,
+          breakdown: {
+            root,
+            collocates: parts[7].trim(),
+            cefrRank: cefrLevel,
+            register: 'Academic',
+            morphologyAnalysis: `${pos} · ${root}`
+          },
+          id: `vocab-awl-${index}`,
+          mode: 'ROOT_FORGE',
+          level,
+          cefrLevel,
+          ipa,
+          definition,
+          vietnamese,
+          contextSentence: collocations.length > 0 ? `Exemplar collocation: ${collocations[0]}.` : '',
+          isRemindCandidate: false
+        });
+      }
+    });
+  }
 
   if (allItems.length > 0) {
     const modeOrder = { ROOT_FORGE: 1, CEFR_ASCENT: 2, PARTICLE_LAB: 3 };
@@ -287,6 +341,43 @@ function compileLexicon() {
   }
 
   // 3. Ingest Rhetorical Figures into Lexicon Dictionary
+  const RHETORIC_IPA = {
+    chiasmus: '/kaɪˈæz.məs/', antimetabole: '/ˌæn.ti.məˈtæb.ə.li/', anaphora: '/əˈnæf.ər.ə/',
+    epistrophe: '/ɪˈpɪs.trə.fi/', symploce: '/ˈsɪm.plə.si/', anadiplosis: '/ˌæn.ə.dɪˈploʊ.sɪs/',
+    epanalepsis: '/ˌɛp.ə.nəˈlɛp.sɪs/', polysyndeton: '/ˌpɒl.iˈsɪn.dɪ.tɒn/', asyndeton: '/əˈsɪn.dɪ.tɒn/',
+    zeugma: '/ˈzjuːɡ.mə/', syllepsis: '/sɪˈlɛp.sɪs/', litotes: '/ˈlaɪ.tə.tiːz/',
+    hypophora: '/haɪˈpɒf.ər.ə/', procatalepsis: '/ˌproʊ.kæt.əˈlɛp.sɪs/', antithesis: '/ænˈtɪθ.ə.sɪs/',
+    oxymoron: '/ˌɒk.sɪˈmɔː.rɒn/', paradox: '/ˈpær.ə.dɒks/', hyperbaton: '/haɪˈpɜː.bə.tɒn/',
+    anastrophe: '/əˈnæs.trə.fi/', parenthesis: '/pəˈrɛn.θə.sɪs/', apposition: '/ˌæp.əˈzɪʃ.ən/',
+    ellipsis: '/ɪˈlɪp.sɪs/', aposiopesis: '/ˌæp.ə.saɪ.əˈpiː.sɪs/', paralipsis: '/ˌpær.əˈlaɪp.sɪs/',
+    epizeuxis: '/ˌɛp.ɪˈzjuːk.sɪs/', diacope: '/daɪˈæk.ə.pi/', polyptoton: '/ˌpɒl.ɪpˈtoʊ.tɒn/',
+    antanaclasis: '/ˌæn.tæn.əˈklæ.sɪs/', paronomasia: '/ˌpær.ə.nəˈmeɪ.ʒə/', metaphor: '/ˈmɛt.ə.fɔːr/',
+    simile: '/ˈsɪm.ɪ.li/', metonymy: '/mɪˈtɒn.ɪ.mi/', synecdoche: '/sɪˈnɛk.də.ki/',
+    catachresis: '/ˌkæt.əˈkriː.sɪs/', personification: '/pəˌsɒn.ɪ.fɪˈkeɪ.ʃən/', anthropomorphism: '/ˌæn.θrə.pəˈmɔː.fɪ.zəm/',
+    hyperbole: '/haɪˈpɜː.bə.li/', meiosis: '/maɪˈoʊ.sɪs/', euphemism: '/ˈjuː.fə.mɪ.zəm/',
+    dysphemism: '/ˈdɪs.fə.mɪ.zəm/', irony: '/ˈaɪ.rə.ni/', sarcasm: '/ˈsɑː.kæz.əm/',
+    apostrophe: '/əˈpɒs.trə.fi/', erotema: '/ˌɛr.əˈtiː.mə/', pleonasm: '/ˈpliː.ə.næz.əm/',
+    tautology: '/tɔːˈtɒl.ə.dʒi/', periphrasis: '/pəˈrɪf.rə.sɪs/', kenning: '/ˈkɛn.ɪŋ/',
+    onomatopoeia: '/ˌɒn.ə.mæt.əˈpiː.ə/', alliteration: '/əˌlɪt.əˈreɪ.ʃən/', assonance: '/ˈæs.ə.nəns/',
+    consonance: '/ˈkɒn.sə.nəns/', cacophony: '/kəˈkɒf.ə.ni/', euphony: '/ˈjuː.fə.ni/',
+    climax: '/ˈklaɪ.mæks/', anticlimax: '/ˌæn.tiˈklaɪ.mæks/', tricolon: '/traɪˈkoʊ.lɒn/',
+    tetracolon: '/tɛˈtræk.ə.lɒn/', isocolon: '/ˌaɪ.səˈkoʊ.lɒn/', bicolon: '/baɪˈkoʊ.lɒn/',
+    hendiatris: '/hɛnˈdaɪ.ə.trɪs/', hendiadys: '/hɛnˈdaɪ.ə.dɪs/', anthimeria: '/ˌæn.θɪˈmɪər.i.ə/',
+    enallage: '/ɪˈnæl.ə.dʒi/', hypallage: '/haɪˈpæl.ə.dʒi/', synesthesia: '/ˌsɪn.ɪsˈθiː.ʒə/',
+    epiphonema: '/ˌɛp.ɪ.fəˈniː.mə/', sententia: '/sɛnˈtɛn.ti.ə/', exemplum: '/ɪɡˈzɛm.pləm/',
+    amplificatio: '/ˌæm.plɪ.fɪˈkeɪ.ʃi.oʊ/', enumeratio: '/ɪˌnjuː.məˈreɪ.ʃi.oʊ/', distinctio: '/dɪˈstɪŋk.ti.oʊ/',
+    aporia: '/əˈpɔːr.i.ə/', anacoluthon: '/ˌæn.ə.kəˈluː.θɒn/', chrestomathy: '/krɛˈstɒm.ə.θi/',
+    polysyllogism: '/ˌpɒl.iˈsɪl.ə.dʒɪ.zəm/', enthymeme: '/ˈɛn.θɪ.miːm/', sorites: '/səˈraɪ.tiːz/',
+    epimone: '/ɪˈpɪm.ə.ni/', commoratio: '/ˌkɒm.əˈreɪ.ʃi.oʊ/', epanorthosis: '/ˌɛp.ə.nɔːrˈθoʊ.sɪs/',
+    parataxis: '/ˌpær.əˈtæk.sɪs/', hypotaxis: '/ˌhaɪ.pəˈtæk.sɪs/',
+    'periodic sentence': '/ˌpɪər.iˈɒd.ɪk ˈsɛn.təns/', 'cumulative sentence': '/ˈkjuː.mjə.lə.tɪv ˈsɛn.təns/',
+    epiplexis: '/ˌɛp.ɪˈplɛk.sɪs/', bdelygmia: '/dɪˈlɪɡ.mi.ə/', invective: '/ɪnˈvɛk.tɪv/',
+    tapinosis: '/ˌtæp.ɪˈnoʊ.sɪs/', antirrhesis: '/ˌæn.tɪˈriː.sɪs/', synchoresis: '/ˌsɪŋ.kəˈriː.sɪs/',
+    parrhesia: '/pəˈriː.ʒə/', dialogismus: '/ˌdaɪ.ə.ləˈdʒɪz.məs/', sermocinatio: '/ˌsɜː.mə.sɪˈneɪ.ʃi.oʊ/',
+    ethopoeia: '/ˌiː.θəˈpiː.ə/', charientismos: '/ˌkær.i.ɛnˈtɪz.mɒs/',
+    'dirimens copulatio': '/ˈdɪr.ɪ.mɛnz ˌkɒp.jʊˈleɪ.ʃi.oʊ/', metabasis: '/məˈtæb.ə.sɪs/',
+    parelcon: '/pəˈrɛl.kɒn/'
+  };
   if (rhetoricContent) {
     const lines = rhetoricContent.split(/\r?\n/);
     lines.forEach(line => {
@@ -307,7 +398,7 @@ function compileLexicon() {
           lexiconDict[key] = {
             id: `rhetoric-${index}`,
             word: figure,
-            ipa: '',
+            ipa: RHETORIC_IPA[key] || '',
             pos: 'rhetorical device',
             partOfSpeech: 'rhetorical device',
             root: etymology,

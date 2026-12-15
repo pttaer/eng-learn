@@ -11,6 +11,13 @@ import { ProgressionEngine, ProgressionState, LevelInfo } from '../core/progress
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { achievementsHtml } from '../core/achievements-card';
 import { t } from '../core/i18n';
+import { backStack } from '../core/back-stack';
+
+// Planner quests are 'quest_goap_<actionId>_<index>': translate them by action, not by index
+function questKey(id: string): string {
+  const m = id.match(/^quest_goap_(act_[a-z_]+?)_\d+$/);
+  return 'quest.' + (m ? m[1] : id);
+}
 
 export class ProgressionModal {
   private static activeInstance: ProgressionModal | null = null;
@@ -76,6 +83,10 @@ export class ProgressionModal {
       }
     };
     window.addEventListener('keydown', this.keydownHandler);
+    backStack.push('progression-modal', () => {
+      this.close();
+      return true;
+    });
 
     // Live reactive subscription to ProgressionEngine updates
     this.unsubscribe = ProgressionEngine.onProgressUpdate((newState) => {
@@ -91,7 +102,7 @@ export class ProgressionModal {
     const allCompleted = completedQuests === state.quests.length;
 
     this.overlay.innerHTML = `
-      <div class="progression-modal-card" style="max-height: calc(100dvh - 32px); overflow-y: auto; box-sizing: border-box;">
+      <div class="progression-modal-card" style="max-height: calc(100dvh - 32px); box-sizing: border-box;">
         <!-- Top Control Bar -->
         <div class="progression-card-header" style="display: flex; justify-content: space-between; align-items: center; width: 100%; box-sizing: border-box; flex-shrink: 0;">
           <div class="telemetry-label" style="color: var(--accent-gold); display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1;">
@@ -99,6 +110,8 @@ export class ProgressionModal {
           </div>
           <button type="button" class="progression-btn-close btn-modal-close" aria-label="${t('common.close', undefined, 'Close')}">✕</button>
         </div>
+
+        <div class="modal-scroll-body progression-modal-body">
 
         <!-- Level & Rank Badge Hero -->
         <div class="progression-hero">
@@ -169,10 +182,10 @@ export class ProgressionModal {
                   </div>
                   <div class="quest-info">
                     <div class="quest-title-row">
-                      <span class="quest-title">${t('quest.' + quest.id + '_title', undefined, quest.title)}</span>
+                      <span class="quest-title">${t(questKey(quest.id) + '_title', undefined, quest.title)}</span>
                       <span class="quest-reward-pill">+${quest.xpReward} XP</span>
                     </div>
-                    <div class="quest-desc">${t('quest.' + quest.id + '_desc', undefined, quest.description)}</div>
+                    <div class="quest-desc">${t(questKey(quest.id) + '_desc', undefined, quest.description)}</div>
                     <div class="quest-progress-bar-row">
                       <div class="quest-progress-track">
                         <div class="quest-progress-fill" style="width: ${pct}%;"></div>
@@ -184,6 +197,7 @@ export class ProgressionModal {
               `;
             }).join('')}
           </div>
+        </div>
         </div>
 
         <!-- Action Footer -->
@@ -205,6 +219,7 @@ export class ProgressionModal {
   }
 
   public close(): void {
+    backStack.remove('progression-modal');
     if (this.unsubscribe) {
       this.unsubscribe();
       this.unsubscribe = null;

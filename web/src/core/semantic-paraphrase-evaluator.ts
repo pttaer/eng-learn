@@ -326,7 +326,7 @@ export class SemanticParaphraseEvaluator {
     if (isAcceptableParaphrase) {
       actionableFeedback.push('✓ Excellent paraphrase: Core propositions accurately retained with legitimate structural variation.');
     } else if (conceptCoveragePct < 60) {
-      actionableFeedback.push(`⚠️ Missing key semantic ideas: ${missingKeyConcepts.slice(0, 3).join(', ')}.`);
+      actionableFeedback.push(`Missing key semantic ideas: ${missingKeyConcepts.slice(0, 3).join(', ')}.`);
     }
 
     if (detectedSynonyms.length > 0) {

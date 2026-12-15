@@ -824,7 +824,7 @@ export class StorageManager {
       mode,
       detectedVersion: 4,
       migratedFromLegacy: true,
-      itemsRestored: { singularityCards: 0, ieltsKeys: 0, errorRecords: 0 }
+      itemsRestored: { singularityCards: 0, errorRecords: 0 }
     };
   }
 
@@ -871,43 +871,6 @@ export class StorageManager {
   // =========================================================================
   // PERSONALIZATION & STUDY PREFERENCES (GOAL, ACCENT, TIME BUDGET, WEAKNESS)
   // =========================================================================
-
-  public static getTargetBand(): number {
-    if (typeof localStorage === 'undefined') return 7.0;
-    const val = parseFloat(localStorage.getItem('eng_target_band') || '7.0');
-    return (!isNaN(val) && val >= 5.5 && val <= 8.5) ? val : 7.0;
-  }
-
-  public static setTargetBand(band: number): void {
-    if (typeof localStorage !== 'undefined') {
-      localStorage.setItem('eng_target_band', band.toFixed(1));
-      window.dispatchEvent(new CustomEvent('target-band-change', { detail: { targetBand: band } }));
-    }
-  }
-
-  public static getTargetExamDate(): string | null {
-    if (typeof localStorage === 'undefined') return null;
-    return localStorage.getItem('eng_target_exam_date') || null;
-  }
-
-  public static setTargetExamDate(dateStr: string | null): void {
-    if (typeof localStorage !== 'undefined') {
-      if (dateStr) localStorage.setItem('eng_target_exam_date', dateStr);
-      else localStorage.removeItem('eng_target_exam_date');
-      window.dispatchEvent(new CustomEvent('target-exam-date-change', { detail: { date: dateStr } }));
-    }
-  }
-
-  public static getExamDaysRemaining(): number | null {
-    const d = this.getTargetExamDate();
-    if (!d) return null;
-    const target = new Date(d).getTime();
-    if (isNaN(target)) return null;
-    const now = new Date();
-    now.setHours(0, 0, 0, 0);
-    const diffMs = target - now.getTime();
-    return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
-  }
 
   public static getDailyTimeBudget(): number {
     if (typeof localStorage === 'undefined') return 30;
@@ -1000,15 +963,20 @@ export class StorageManager {
     return this.getStarredVocabTopics().includes(topic);
   }
 
-  public static getIeltsAccent(): string {
-    if (typeof localStorage === 'undefined') return 'uk-rp';
-    return localStorage.getItem('eng_ielts_accent') || 'uk-rp';
+  public static getUserName(): string {
+    if (typeof localStorage === 'undefined') return '';
+    return (localStorage.getItem('eng_user_name') || '').trim();
   }
 
-  public static setIeltsAccent(accent: string): void {
+  public static setUserName(name: string): void {
+    const clean = name.trim().slice(0, 30);
     if (typeof localStorage !== 'undefined') {
-      localStorage.setItem('eng_ielts_accent', accent);
-      window.dispatchEvent(new CustomEvent('ielts-accent-change', { detail: { accent } }));
+      if (clean) {
+        localStorage.setItem('eng_user_name', clean);
+      } else {
+        localStorage.removeItem('eng_user_name');
+      }
+      window.dispatchEvent(new CustomEvent('eng:user-name-changed', { detail: { name: clean } }));
     }
   }
 }

@@ -5,7 +5,9 @@
 
 import emailData from '../assets/data/email-builder.json';
 import { t } from '../core/i18n';
+import { icon } from '../utils/icons';
 import { AcousticHaptics } from '../core/acoustic-haptics';
+import { openBottomSheet } from '../core/mobile-ui-kit';
 
 type Register = 'informal' | 'neutral' | 'formal';
 
@@ -58,36 +60,70 @@ export function renderEmailBuilder(): HTMLElement {
   const scenario = data.scenarios[scenarioIndex];
   const register = REGISTERS[registerIndex];
 
-  const scenarioButtons = data.scenarios.map((s, i) => `
-    <button type="button" class="drill-chip" data-scenario="${i}" aria-pressed="${i === scenarioIndex}">${esc(s.title)}</button>`).join('');
-
-  const tiles = CATEGORIES.map(cat => {
-    const items = data.tiles.filter(tile => tile.category === cat.id);
-    return `<section class="email-tile-group"><h3 class="drill-kicker">${esc(t(cat.key, undefined, cat.id))}</h3><div class="email-tiles">${items.map(tile => `
-      <button type="button" class="email-tile email-tile-${tile.register}" data-phrase="${esc(tile.phrase)}">${esc(tile.phrase)}</button>`).join('')}</div></section>`;
-  }).join('');
-
   root.innerHTML = `
     <p class="drill-note">${t('email.goal_label', undefined, 'Goal')}: ${esc(scenario.goal)} • ${t('email.to_label', undefined, 'To')}: ${esc(scenario.recipient)}</p>
-    <div class="drill-chips" role="group" aria-label="${t('email.scenario_chips_aria', undefined, 'Select scenario')}">${scenarioButtons}</div>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <button type="button" class="ui-filter-pill btn-email-scenario-pill" style="flex: 1; min-width: 180px; justify-content: space-between;">
+        <span>${esc(scenario.title)}</span>
+        <span>▾</span>
+      </button>
+      <button type="button" class="ui-filter-pill btn-email-phrases-pill">
+        <span>${t('email.phrase_tiles', undefined, 'Phrases')} (${data.tiles.length}) ▾</span>
+      </button>
+    </div>
     <div class="email-register">
       <label class="drill-kicker" for="email-register-slider">${t('email.tone_label', undefined, 'Tone')}: <span class="drill-mono" data-register-label>${getRegisterLabel(register)}</span></label>
       <input type="range" id="email-register-slider" class="email-slider" min="0" max="2" step="1" value="${registerIndex}" aria-valuetext="${getRegisterLabel(register)}">
       <div class="email-register-scale drill-mono"><span>${t('email.reg_informal', undefined, 'Informal')}</span><span>${t('email.reg_neutral', undefined, 'Neutral')}</span><span>${t('email.reg_formal', undefined, 'Formal')}</span></div>
     </div>
     <pre class="email-sample" data-sample>${esc(scenario.registers[register])}</pre>
-    <h3 class="drill-kicker">${t('email.phrase_tiles', undefined, 'Phrase tiles')}</h3>
-    ${tiles}
     <label class="drill-kicker" for="email-draft">${t('email.your_draft', undefined, 'Your draft')}</label>
-    <textarea id="email-draft" class="email-draft" rows="6" placeholder="${t('email.placeholder', undefined, 'Tap tiles to build your email')}">${esc(draft)}</textarea>
+    <textarea id="email-draft" class="email-draft" rows="6" placeholder="${t('email.placeholder', undefined, 'Tap Phrases to build your email')}">${esc(draft)}</textarea>
     <div class="drill-actions" style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-      <button type="button" class="drill-btn" data-copy style="display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
-        <span class="copy-icon" aria-hidden="true" style="font-size: 16px;">📋</span>
+      <button type="button" class="ui-primary-cta" data-copy style="flex: 1; min-height: 44px;">
+        <span class="copy-icon" aria-hidden="true" style="display: inline-flex;">${icon('copy', 16)}</span>
         <span class="copy-label">${t('email.copy_draft', undefined, 'Copy draft')}</span>
       </button>
-      <button type="button" class="drill-btn drill-btn-ghost" data-clear>${t('email.clear_draft', undefined, 'Clear draft')}</button>
+      <button type="button" class="drill-btn drill-btn-ghost" data-clear style="min-height: 44px;">${t('email.clear_draft', undefined, 'Clear draft')}</button>
       <span class="email-copy-feedback" aria-live="polite" style="font-size: var(--font-kicker); font-family: var(--font-mono); color: var(--accent-gold); opacity: 0; transition: opacity 0.2s ease;"></span>
     </div>`;
+
+  root.querySelector('.btn-email-scenario-pill')?.addEventListener('click', () => {
+    AcousticHaptics.tap();
+    openBottomSheet({
+      title: t('email.scenario_chips_aria', undefined, 'Select scenario'),
+      items: data.scenarios.map((s, i) => ({
+        id: s.id,
+        label: s.title,
+        subtitle: `${s.recipient} · ${s.goal}`,
+        active: i === scenarioIndex,
+        onSelect: () => {
+          scenarioIndex = i;
+          rerender(root);
+        },
+      })),
+    });
+  });
+
+  root.querySelector('.btn-email-phrases-pill')?.addEventListener('click', () => {
+    AcousticHaptics.tap();
+    openBottomSheet({
+      title: t('email.phrase_tiles', undefined, 'Phrase tiles'),
+      items: data.tiles.map((tile, idx) => ({
+        id: `tile-${idx}`,
+        label: tile.phrase,
+        subtitle: `${t(CATEGORIES.find(c => c.id === tile.category)?.key || '', undefined, tile.category)} · ${tile.register}`,
+        onSelect: () => {
+          const area = root.querySelector('#email-draft') as HTMLTextAreaElement;
+          draft = (draft ? draft.replace(/\s*$/, ' ') : '') + tile.phrase;
+          if (area) {
+            area.value = draft;
+            area.focus();
+          }
+        },
+      })),
+    });
+  });
 
   root.addEventListener('click', e => {
     const target = (e.target as HTMLElement).closest<HTMLElement>('[data-scenario], [data-phrase], [data-clear], [data-copy]');
@@ -120,14 +156,14 @@ export function renderEmailBuilder(): HTMLElement {
 
       const onSuccess = () => {
         AcousticHaptics.chime();
-        if (copyIcon) copyIcon.textContent = '✓';
+        if (copyIcon) copyIcon.innerHTML = icon('check', 16);
         if (copyLabel) copyLabel.textContent = t('email.copied', undefined, 'Copied!');
         if (feedback) {
           feedback.textContent = `✓ ${t('email.copied', undefined, 'Copied!')}`;
           feedback.style.opacity = '1';
         }
         setTimeout(() => {
-          if (copyIcon) copyIcon.textContent = '📋';
+          if (copyIcon) copyIcon.innerHTML = icon('copy', 16);
           if (copyLabel) copyLabel.textContent = t('email.copy_draft', undefined, 'Copy draft');
           if (feedback) feedback.style.opacity = '0';
         }, 2000);
@@ -161,8 +197,8 @@ export function renderEmailBuilder(): HTMLElement {
       // Update in place so the slider keeps focus while dragging.
       registerIndex = Number((target as HTMLInputElement).value);
       const register = REGISTERS[registerIndex];
-      (target as HTMLInputElement).setAttribute('aria-valuetext', REGISTER_LABEL[register]);
-      (root.querySelector('[data-register-label]') as HTMLElement).textContent = REGISTER_LABEL[register];
+      (target as HTMLInputElement).setAttribute('aria-valuetext', getRegisterLabel(register));
+      (root.querySelector('[data-register-label]') as HTMLElement).textContent = getRegisterLabel(register);
       (root.querySelector('[data-sample]') as HTMLElement).textContent = data.scenarios[scenarioIndex].registers[register];
     }
   });

@@ -64,12 +64,7 @@ function dueWords(states: Record<string, SRSCardState>, limit = 3): { words: str
   return { words, total: due.length };
 }
 
-/** Weakest IELTS skill by recent band (disabled in Singularity-only mode). */
-function weakestIeltsSkill(): { skill: string; band: number } | null {
-  return null;
-}
-
-/** Opens an in-app hash route, or a separate page such as ielts.html#writing. */
+/** Opens an in-app hash route. */
 export function navigateTo(route: string): void {
   if (typeof window === 'undefined') return;
   if (route.includes('.html')) window.location.href = `/${route}`;
@@ -375,14 +370,11 @@ export class NotificationEngine {
         mistakesCount = SerlGauntletEngine.getActiveRecords().length;
       } catch {}
       const left = this.questsLeft();
-      const focus = weakestIeltsSkill();
 
       const notif = NotificationCatalog.getDailyReminderNotification({
         level: info.level,
         xpToNext,
         questsLeft: left,
-        weakSkill: focus?.skill,
-        weakBand: focus?.band,
         mistakesCount
       }, currentLocale);
 
@@ -410,7 +402,6 @@ export class NotificationEngine {
       const prog = ProgressionEngine.getState();
       const streak = prog.streak || 0;
       const questsLeft = this.questsLeft();
-      const focus = weakestIeltsSkill();
       const info = ProgressionEngine.getLevelInfo();
       const xpToNext = info.spanInLevel - info.progressInLevel;
       let mistakesCount = 0;
@@ -447,8 +438,6 @@ export class NotificationEngine {
             xpToNext,
             questsLeft,
             streak,
-            weakSkill: focus?.skill,
-            weakBand: focus?.band,
             mistakesCount
           }, currentLocale);
         }

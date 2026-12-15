@@ -244,7 +244,7 @@
 
 .cd-theme-select {
   font-family: var(--font-mono, monospace);
-  font-size: var(--font-kicker);
+  font-size: max(16px, var(--font-kicker));
   padding: 5px 8px;
   border-radius: var(--radius-btn, 10px);
   background: var(--cd-panel);
@@ -270,9 +270,12 @@
   transition: opacity 0.15s, border-color 0.15s;
 }
 
+@media (hover: hover) {
+
 .cd-btn:hover {
   opacity: 0.9;
   border-color: var(--cd-border-strong);
+}
 }
 
 .cd-btn:focus-visible,
@@ -458,9 +461,15 @@
   transition: background-color 0.15s ease;
 }
 
-.cd-drag-resizer:hover,
 .cd-drag-resizer.is-active {
   background: var(--cd-accent);
+}
+
+@media (hover: hover) {
+
+.cd-drag-resizer:hover {
+  background: var(--cd-accent);
+}
 }
 
 .cd-resizer-handle {
@@ -519,9 +528,12 @@
   gap: 4px;
 }
 
+@media (hover: hover) {
+
 .cd-highlight-btn:hover {
   background: var(--cd-accent);
   color: #ffffff;
+}
 }
 
 /* Question Form Elements */
@@ -561,8 +573,11 @@
   gap: 4px;
 }
 
+@media (hover: hover) {
+
 .cd-anchor-jump-btn:hover {
   border-color: var(--cd-accent);
+}
 }
 
 .cd-flagged-tag {
@@ -596,8 +611,11 @@
   transition: border-color 0.15s, background-color 0.15s;
 }
 
+@media (hover: hover) {
+
 .cd-option-label:hover {
   border-color: var(--cd-accent);
+}
 }
 
 .cd-option-label.is-selected {
@@ -747,8 +765,11 @@
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
 
+@media (hover: hover) {
+
 .cd-nav-btn:hover:not(:disabled) {
   background: var(--bg-card-hover, rgba(255, 255, 255, 0.08));
+}
 }
 
 .cd-nav-btn .btn-hotkey-tag {
@@ -774,9 +795,12 @@
   transition: transform 0.12s ease, filter 0.12s ease;
 }
 
+@media (hover: hover) {
+
 .cd-btn-submit-exam:hover {
   filter: brightness(1.1);
   transform: translateY(-1px);
+}
 }
 
 .cd-matrix-track {
@@ -888,8 +912,11 @@
   transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
 }
 
+@media (hover: hover) {
+
 .cd-filter-tab:hover {
   border-color: var(--cd-accent);
+}
 }
 
 .cd-filter-tab.is-active {
@@ -999,7 +1026,7 @@
   height: 28px;
   background: #ffffff;
   border-radius: 2px;
-  box-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
+  box-shadow: none;
   transform: translateX(-50%);
   transition: left 0.5s ease-out;
 }
@@ -1067,9 +1094,12 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
 }
 
+@media (hover: hover) {
+
 .cd-modal-action-btn.btn-review-exam:hover {
   filter: brightness(1.1) !important;
   transform: translateY(-1px) !important;
+}
 }
 
 .cd-modal-action-btn.btn-retake-exam {
@@ -1078,10 +1108,13 @@
   border: 1px solid var(--border-hairline) !important;
 }
 
+@media (hover: hover) {
+
 .cd-modal-action-btn.btn-retake-exam:hover {
   background: var(--bg-card-hover) !important;
   border-color: var(--border-subtle) !important;
   transform: translateY(-1px) !important;
+}
 }
 
 /* ==========================================================================
@@ -1112,7 +1145,7 @@
   color: var(--ink-primary, #f8fafc);
   border: none;
   border-radius: var(--radius-squircle-md, 16px);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 1px rgba(255, 255, 255, 0.2);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
   padding: clamp(16px, 3vw, 24px);
   display: flex;
   flex-direction: column;
@@ -1178,10 +1211,13 @@
   max-width: 100%;
 }
 
+@media (hover: hover) {
+
 .cd-test-card:hover {
   background: var(--bg-card-hover, #1e293b);
   border-color: var(--border-subtle, rgba(255, 255, 255, 0.18));
   transform: translateY(-1px);
+}
 }
 
 .cd-test-card.is-selected {
@@ -1308,9 +1344,12 @@
   transition: transform 0.12s ease, filter 0.12s ease;
 }
 
+@media (hover: hover) {
+
 .cd-btn-hub-start:hover {
   filter: brightness(1.1);
   transform: translateY(-1px);
+}
 }
 
 .cd-btn-hub-cancel {
@@ -1330,9 +1369,12 @@
   gap: 6px;
 }
 
+@media (hover: hover) {
+
 .cd-btn-hub-cancel:hover {
   background: var(--bg-card-hover);
   color: var(--ink-primary);
+}
 }
 
 .cd-btn-open-hub {
@@ -1354,9 +1396,12 @@
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
+@media (hover: hover) {
+
 .cd-btn-open-hub:hover {
   background: var(--accent-gold, #f59e0b);
   color: #080a0f;
+}
 }
 
 .cd-review-explanation-box {
@@ -1493,9 +1538,12 @@
     transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   }
 
+  @media (hover: hover) {
+
   .cd-mobile-tab-btn:hover {
     color: var(--ink-primary);
     border-color: var(--accent-gold);
+  }
   }
 
   .cd-mobile-tab-btn.is-active {

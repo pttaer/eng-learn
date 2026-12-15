@@ -7,7 +7,7 @@ import { AudioSynthesizer } from './core/audio-synthesizer';
 import { AcousticHaptics } from './core/acoustic-haptics';
 import { CursorTracker } from './core/cursor-tracker';
 import { PerspectiveCanvas } from './core/perspective-canvas';
-import { Router, RouteId, getParentHub } from './core/router';
+import { Router, RouteId, HubTabId, getParentHub, isHubUnlocked } from './core/router';
 import { backStack } from './core/back-stack';
 import { MotionEngine } from './core/motion-engine';
 import { HeaderHUD, getRouteName } from './modules/header-hud';
@@ -16,8 +16,12 @@ import { SkillsHubView, WordsHubView, MeHubView, renderIosBackBar } from './modu
 import {
   GuideFeatureId,
   checkAndFormatTierUnlock,
+  getPendingDiscoveryChoice,
   hasContextualTip,
+  recordCompletedSession,
   renderContextualTip,
+  unlockPack,
+  type DiscoveryPackId,
 } from './core/progressive-guide';
 import { SkillTreeView } from './modules/skill-tree-view';
 import { StorageManager } from './utils/storage';
@@ -34,6 +38,7 @@ import { HapticEngine } from './core/haptic-engine';
 import { CommuteAudioPlayer } from './core/commute-audio-player';
 import { MistakeVault } from './core/mistake-vault';
 import { CardTiltController, NebulaCanvas } from './core/perspective-canvas';
+import { attachElasticScroll, attachTabSwipe } from './core/gesture-kit';
 import { NotificationEngine } from './core/notification-engine';
 import { UsageTracker } from './core/usage-tracker';
 import { AmbientMusicEngine, ambientMusicEngine } from './core/ambient-music-engine';
@@ -101,9 +106,39 @@ class App {
 
   private workspaceMount: HTMLElement;
   private activeDossierHandle: any = null;
+  private lastHubIndex: number | null = null;
 
   constructor() {
     this.workspaceMount = document.getElementById('workspace-mount')!;
+    attachElasticScroll(this.workspaceMount);
+    const hubOrder: HubTabId[] = ['tree', 'skills', 'words', 'me'];
+    attachTabSwipe(this.workspaceMount, {
+      canSwipe: () => {
+        const cur = this.router.getCurrentRoute();
+        return (cur === 'tree' || cur === 'skills' || cur === 'words' || cur === 'me') &&
+          !(cur === 'tree' && this.skillTreeView.getViewMode() === '3d');
+      },
+      onNextTab: () => {
+        const cur = this.router.getCurrentRoute() as HubTabId;
+        const idx = hubOrder.indexOf(cur);
+        for (let i = idx + 1; i < hubOrder.length; i++) {
+          if (isHubUnlocked(hubOrder[i])) {
+            this.router.navigate(hubOrder[i]);
+            return;
+          }
+        }
+      },
+      onPrevTab: () => {
+        const cur = this.router.getCurrentRoute() as HubTabId;
+        const idx = hubOrder.indexOf(cur);
+        for (let i = idx - 1; i >= 0; i--) {
+          if (isHubUnlocked(hubOrder[i])) {
+            this.router.navigate(hubOrder[i]);
+            return;
+          }
+        }
+      },
+    });
 
     // 0. Initialize theme & font preset
     const savedTheme = localStorage.getItem('eng_theme') || 'dark';
@@ -133,6 +168,11 @@ class App {
 
     const canvasEl = document.getElementById('canvas-2d') as HTMLCanvasElement;
     this.perspectiveCanvas = new PerspectiveCanvas(canvasEl);
+
+    const nebulaBgEl = document.getElementById('nebula-bg-canvas') as HTMLCanvasElement | null;
+    if (nebulaBgEl) {
+      new NebulaCanvas(nebulaBgEl);
+    }
     // Defer the collocations payload until the shell has painted
     const hydrateCanvas = () => import('./assets/data/collocations.json')
       .then(m => this.perspectiveCanvas.setCollocations((m as any).default ?? m))
@@ -211,10 +251,10 @@ class App {
         if (entry.windowName) (window as any)[entry.windowName] = DossierClass;
         if (entry.reward) {
           const r = entry.reward;
-          instance[r.hook ?? 'onBatchComplete'] = () => {
+          instance[r.hook ?? 'onBatchComplete'] = (summary?: { accuracyPct?: number }) => {
             if (r.activity) ProgressionEngine.recordActivity(r.activity[0], r.activity[1]);
             if (r.xp) ProgressionEngine.addXP(r.xp);
-            this.showCompletionReceipt(t(r.labelKey, undefined, r.fallback));
+            this.showCompletionReceipt(t(r.labelKey, undefined, r.fallback), summary);
           };
         }
         if (key === 'habits') {
@@ -311,23 +351,6 @@ class App {
       this.router.navigate('settings');
     };
 
-    // Launch standalone IELTS app cleanly while respecting active dossier exit guard
-    const openIeltsApp = async () => {
-      const handle = this.activeDossierHandle;
-      if (handle && typeof handle.canDeactivate === 'function' && !(await handle.canDeactivate('tree'))) return;
-      const target = './' + 'ielts.html';
-      window.location.assign(target);
-    };
-    this.headerHud.onOpenIelts = openIeltsApp;
-    this.meHubView.onOpenIelts = openIeltsApp;
-
-    this.headerHud.onLaunchExternalApp = (appId) => {
-      if (appId === 'ielts') {
-        const target = './' + appId + '.html';
-        window.location.assign(target);
-      }
-    };
-
     // Route listener
     this.router.onRoute((route) => {
       this.handleRouteChange(route);
@@ -357,7 +380,9 @@ class App {
     HeaderHUD.setContextualDock(null);
 
     // Clean up any stray modals or floating toasts attached to document.body
-    document.querySelectorAll('.completion-modal-overlay, .hud-modal-overlay, #skill-node-modal, #tour-welcome-toast, #hud-confirm-dialog').forEach(el => el.remove());
+    document.querySelectorAll(
+      '.completion-modal-overlay, .hud-modal-overlay, #skill-node-modal, #tour-welcome-toast, #hud-confirm-dialog, #hud-status-dialog, .ios-hub-help-overlay, .progression-modal-overlay, .mediation-exemplar-modal, .guide-tip-modal'
+    ).forEach(el => el.remove());
 
     if (this.activeDossierHandle && typeof this.activeDossierHandle.teardown === 'function') {
       try {
@@ -382,8 +407,12 @@ class App {
     this.perspectiveCanvas.setVisible(false);
 
     if (route === 'singularity') {
-      this.headerHud.updateTelemetry('tree');
       this.workspaceMount.classList.add('tree-mode');
+      const prev = this.router.getPreviousRoute();
+      const backHub: HubTabId = (prev === 'tree' || prev === 'skills' || prev === 'words' || prev === 'me') ? prev : 'tree';
+      this.workspaceMount.appendChild(
+        renderIosBackBar(backHub, getRouteName('singularity'), () => this.router.goBack())
+      );
       this.skillTreeView.setViewMode('3d');
       this.workspaceMount.appendChild(this.skillTreeView.render());
       this.activeDossierHandle = this.skillTreeView;
@@ -405,27 +434,46 @@ class App {
     if (parentHub && route !== 'cockpit') {
       const toggleTip = tipFeature && hasContextualTip(tipFeature)
         ? () => {
-          const existing = this.workspaceMount.querySelector('.ios-advisor-tip');
+          const existing = document.querySelector('.ios-hub-help-overlay.ios-advisor-popup');
           if (existing) {
             existing.remove();
             return;
           }
-          const card = renderContextualTip(tipFeature, true);
-          const backBarEl = this.workspaceMount.querySelector('.ios-back-bar');
-          if (card && backBarEl) {
-            backBarEl.after(card);
+          const popup = renderContextualTip(tipFeature, true);
+          if (popup) {
+            document.body.appendChild(popup);
           }
         }
         : undefined;
+      const prevRoute = this.router.getPreviousRoute();
+      const backHub: HubTabId = (prevRoute === 'tree' || prevRoute === 'skills' || prevRoute === 'words' || prevRoute === 'me')
+        ? prevRoute
+        : parentHub;
       this.workspaceMount.appendChild(
-        renderIosBackBar(parentHub, getRouteName(route), () => this.router.navigate(parentHub), toggleTip)
+        renderIosBackBar(backHub, getRouteName(route), () => this.router.goBack(), toggleTip)
       );
     }
 
     if (tipFeature && route !== 'cockpit') {
-      const tipCard = renderContextualTip(tipFeature);
-      if (tipCard) this.workspaceMount.appendChild(tipCard);
+      const tipPopup = renderContextualTip(tipFeature);
+      if (tipPopup) document.body.appendChild(tipPopup);
     }
+
+    const hubOrderList: HubTabId[] = ['tree', 'skills', 'words', 'me'];
+    const targetHubIdx = hubOrderList.indexOf(route as HubTabId);
+    const slideClass = (targetHubIdx !== -1 && this.lastHubIndex !== null && targetHubIdx !== this.lastHubIndex)
+      ? (targetHubIdx > this.lastHubIndex ? 'tab-enter-right' : 'tab-enter-left')
+      : null;
+    this.lastHubIndex = targetHubIdx !== -1 ? targetHubIdx : null;
+
+    const mountHub = (el: HTMLElement) => {
+      if (slideClass) {
+        el.classList.remove('tab-enter-right', 'tab-enter-left');
+        el.classList.add(slideClass);
+        el.addEventListener('animationend', () => el.classList.remove('tab-enter-right', 'tab-enter-left'), { once: true });
+      }
+      this.workspaceMount.appendChild(el);
+    };
 
     switch (route) {
       case 'tree':
@@ -433,19 +481,19 @@ class App {
         if (this.skillTreeView.getViewMode() === '3d') {
           this.skillTreeView.setViewMode(ConstellationEngine.isMobileViewport() ? 'deck' : 'map');
         }
-        this.workspaceMount.appendChild(this.skillTreeView.render());
+        mountHub(this.skillTreeView.render());
         this.activeDossierHandle = this.skillTreeView;
         break;
       case 'skills':
-        this.workspaceMount.appendChild(this.skillsHubView.render());
+        mountHub(this.skillsHubView.render());
         this.activeDossierHandle = this.skillsHubView;
         break;
       case 'words':
-        this.workspaceMount.appendChild(this.wordsHubView.render());
+        mountHub(this.wordsHubView.render());
         this.activeDossierHandle = this.wordsHubView;
         break;
       case 'me':
-        this.workspaceMount.appendChild(this.meHubView.render());
+        mountHub(this.meHubView.render());
         this.activeDossierHandle = this.meHubView;
         break;
       default: {
@@ -542,49 +590,72 @@ class App {
     });
   }
 
-  private showCompletionReceipt(moduleName: string): void {
+  private showCompletionReceipt(moduleName: string, meta?: { accuracyPct?: number }): void {
     AudioSynthesizer.play('celebration');
+    recordCompletedSession();
 
     const state = StorageManager.loadState();
-    const tierUnlock = checkAndFormatTierUnlock();
+    const discoveryChoice = getPendingDiscoveryChoice(meta);
+    const tierUnlock = discoveryChoice ? null : checkAndFormatTierUnlock();
     const modal = document.createElement('div');
     modal.className = 'completion-modal-overlay interactive';
 
     modal.innerHTML = `
       <div class="completion-receipt-card">
-        <div class="app-illustration-wrap" style="margin-bottom: var(--space-12, 12px);">
-          ${illustration('completed', { size: 'card', ariaLabel: t('completion.directive_complete', undefined, 'SESSION COMPLETE') })}
-        </div>
-        <div class="telemetry-label" style="margin-bottom: 8px;">${t('completion.directive_complete', undefined, 'SESSION COMPLETE')}</div>
-        <h2 style="font-family: var(--font-mono); font-size: var(--font-h2); font-weight: 700; margin-bottom: 16px;">
-          ${moduleName}
-        </h2>
-        <div style="border-top: 1px solid rgba(255, 255, 255, 0.12); border-bottom: 1px solid rgba(255, 255, 255, 0.12); width: 100%; padding: 16px 0; margin-bottom: 16px; display: flex; justify-content: space-around;">
-          <div>
-            <div class="telemetry-label">${t('nav.daily_streak', undefined, 'STREAK')}</div>
-            <div class="telemetry-value" style="font-size: var(--font-h3);">${state.streak.currentStreak} ${t('common.days', undefined, 'DAYS')}</div>
+        <div class="modal-scroll-body">
+          <div class="app-illustration-wrap" style="margin-bottom: var(--space-12, 12px);">
+            ${illustration('completed', { size: 'card', ariaLabel: t('completion.directive_complete', undefined, 'SESSION COMPLETE') })}
           </div>
-          <div>
-            <div class="telemetry-label">${t('completion.total_reviews', undefined, 'TOTAL REVIEWS')}</div>
-            <div class="telemetry-value" style="font-size: var(--font-h3);">${state.totalCardsReviewed}</div>
-          </div>
-        </div>
-        ${tierUnlock ? `
-          <div class="ios-unlock-milestone-card" style="width: 100%; background: var(--bg-surface, rgba(255,255,255,0.06)); border: 1px solid var(--accent-gold-soft, rgba(255,255,255,0.16)); border-radius: 14px; padding: 14px; margin-bottom: 16px; text-align: left;">
-            <div style="display: flex; align-items: center; gap: 6px; font-size: var(--font-kicker); font-weight: 700; color: var(--accent-gold); margin-bottom: 4px;">
-              ${icon('sparkles', 14)} <span>${tierUnlock.title}</span>
+          <div class="telemetry-label" style="margin-bottom: 8px;">${StorageManager.getUserName() ? t('completion.directive_complete_named', { name: StorageManager.getUserName().toUpperCase() }, `GREAT JOB, ${StorageManager.getUserName().toUpperCase()}!`) : t('completion.directive_complete', undefined, 'SESSION COMPLETE')}</div>
+          <h2 style="font-family: var(--font-mono); font-size: var(--font-h2); font-weight: 700; margin-bottom: 16px;">
+            ${moduleName}
+          </h2>
+          <div style="border-top: 1px solid rgba(255, 255, 255, 0.12); border-bottom: 1px solid rgba(255, 255, 255, 0.12); width: 100%; padding: 16px 0; margin-bottom: 16px; display: flex; justify-content: space-around;">
+            <div>
+              <div class="telemetry-label">${t('nav.daily_streak', undefined, 'STREAK')}</div>
+              <div class="telemetry-value" style="font-size: var(--font-h3);">${state.streak.currentStreak} ${t('common.days', undefined, 'DAYS')}</div>
             </div>
-            <p style="font-size: var(--font-body-compact); line-height: 1.4; margin: 0 0 10px 0; color: var(--ink-secondary);">
-              ${tierUnlock.label}
-            </p>
-            <button type="button" class="ios-unlock-milestone-btn" data-route="${tierUnlock.route}" style="width: 100%; justify-content: center;">
-              ${icon('zap', 15)} <span>${tierUnlock.ctaLabel}</span> ${icon('arrowRight', 14)}
-            </button>
+            <div>
+              <div class="telemetry-label">${t('completion.total_reviews', undefined, 'TOTAL REVIEWS')}</div>
+              <div class="telemetry-value" style="font-size: var(--font-h3);">${state.totalCardsReviewed}</div>
+            </div>
           </div>
-        ` : ''}
-        <p style="font-size: var(--font-body-compact); line-height: 1.4; margin-bottom: 24px;">
-          ${t('completion.receipt_desc', undefined, 'Progress saved locally. Review intervals have been updated.')}
-        </p>
+          ${discoveryChoice ? `
+            <div class="ios-discovery-choice-card">
+              <div class="ios-discovery-choice-kicker">
+                ${icon('compass', 14)} <span>${discoveryChoice.title}</span>
+              </div>
+              <p class="ios-discovery-choice-sub">${discoveryChoice.subtitle}</p>
+              <div class="ios-discovery-pack-list">
+                ${discoveryChoice.options.map(opt => `
+                  <button type="button" class="ios-discovery-pack-btn" data-pack="${opt.id}" data-route="${opt.route}">
+                    <span class="ios-discovery-pack-icon" aria-hidden="true">${icon(opt.iconName, 18)}</span>
+                    <span class="ios-discovery-pack-copy">
+                      <strong>${opt.title}</strong>
+                      <span>${opt.desc}</span>
+                    </span>
+                    <span class="ios-discovery-pack-arrow" aria-hidden="true">${icon('arrowRight', 15)}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          ` : tierUnlock ? `
+            <div class="ios-unlock-milestone-card" style="width: 100%; background: var(--bg-surface, rgba(255,255,255,0.06)); border: 1px solid var(--accent-gold-soft, rgba(255,255,255,0.16)); border-radius: 14px; padding: 14px; margin-bottom: 16px; text-align: left;">
+              <div style="display: flex; align-items: center; gap: 6px; font-size: var(--font-kicker); font-weight: 700; color: var(--accent-gold); margin-bottom: 4px;">
+                ${icon('trophy', 14)} <span>${tierUnlock.title}</span>
+              </div>
+              <p style="font-size: var(--font-body-compact); line-height: 1.4; margin: 0 0 10px 0; color: var(--ink-secondary);">
+                ${tierUnlock.label}
+              </p>
+              <button type="button" class="ios-unlock-milestone-btn" data-route="${tierUnlock.route}" style="width: 100%; justify-content: center;">
+                ${icon('zap', 15)} <span>${tierUnlock.ctaLabel}</span> ${icon('arrowRight', 14)}
+              </button>
+            </div>
+          ` : ''}
+          <p style="font-size: var(--font-body-compact); line-height: 1.4; margin-bottom: 0;">
+            ${t('completion.receipt_desc', undefined, 'Progress saved locally. Review intervals have been updated.')}
+          </p>
+        </div>
         <div class="apple-modal-footer">
           <button type="button" class="apple-bottom-close-btn btn-receipt-close">
             ${t('common.close', undefined, 'Close')}
@@ -594,6 +665,7 @@ class App {
     `;
 
     const cleanup = () => {
+      backStack.remove('completion-receipt-modal');
       window.removeEventListener('keydown', onKeyDown);
       modal.remove();
     };
@@ -612,11 +684,27 @@ class App {
       }
     };
     window.addEventListener('keydown', onKeyDown);
+    backStack.push('completion-receipt-modal', () => {
+      closeModal();
+      return true;
+    });
 
     modal.addEventListener('click', (e) => {
       if (e.target === modal) {
         closeModal();
       }
+    });
+
+    modal.querySelectorAll<HTMLButtonElement>('.ios-discovery-pack-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const packId = btn.dataset.pack as DiscoveryPackId | undefined;
+        const route = btn.dataset.route as RouteId | undefined;
+        if (!packId) return;
+        AudioSynthesizer.play('click');
+        unlockPack(packId);
+        cleanup();
+        if (route) this.router.navigate(route);
+      });
     });
 
     modal.querySelector('.ios-unlock-milestone-btn')?.addEventListener('click', () => {
@@ -634,8 +722,20 @@ class App {
 
 // Bootstrap Application on DOM Ready
 document.addEventListener('DOMContentLoaded', () => {
+  (window as any).__showExitBackToast = () => {
+    const existing = document.getElementById('es-exit-back-toast');
+    existing?.remove();
+    const toast = document.createElement('div');
+    toast.id = 'es-exit-back-toast';
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+    toast.textContent = t('common.press_back_again_exit', undefined, 'Press back again to exit');
+    toast.style.cssText = 'position:fixed;left:50%;bottom:calc(var(--safe-bottom-dock, 72px) + 16px);transform:translateX(-50%);z-index:var(--z-toast, 2500);background:var(--surface-card, rgba(19,23,34,0.94));color:var(--ink-primary, #f1f5f9);border:1px solid var(--border-hairline, rgba(255,255,255,0.14));border-radius:9999px;padding:10px 18px;font-size:13px;font-weight:600;box-shadow:var(--shadow-ambient, 0 8px 24px rgba(0,0,0,0.35));pointer-events:none;white-space:nowrap;';
+    document.body.appendChild(toast);
+    window.setTimeout(() => toast.remove(), 1900);
+  };
   (window as any).MotionEngine = MotionEngine;
-  new App();
+  (window as any).__singularityApp = new App();
   document.getElementById('boot')?.remove();
   registerServiceWorker();
   NotificationEngine.schedulePeriodicCheck();

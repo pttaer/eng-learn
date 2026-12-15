@@ -13,6 +13,7 @@ import { AcousticHaptics } from '../core/acoustic-haptics';
 import vocabularyData from '../assets/data/vocabulary.json';
 import collocationsData from '../assets/data/collocations.json';
 import { t } from '../core/i18n';
+import { backStack } from '../core/back-stack';
 
 export interface LexiconEntry {
   id?: string;
@@ -585,6 +586,10 @@ export class LexiconDrawer {
 
     this.previousActiveElement = document.activeElement as HTMLElement | null;
     this.isOpenState = true;
+    backStack.push('lexicon-drawer', () => {
+      this.close();
+      return true;
+    });
 
     this.backdrop.classList.add('open');
     this.backdrop.setAttribute('aria-hidden', 'false');
@@ -604,6 +609,7 @@ export class LexiconDrawer {
    * Closes the drawer and restores focus.
    */
   public close(): void {
+    backStack.remove('lexicon-drawer');
     if (!this.isOpenState) return;
     this.isOpenState = false;
 
@@ -640,7 +646,7 @@ export class LexiconDrawer {
 
     const level = entry.level || 3;
     const tierLabel = level === 3 ? t('lexicon.tier_c2', undefined, 'C2 Mastery') : (level === 2 ? t('lexicon.tier_c1', undefined, 'C1 Advanced') : t('lexicon.tier_b2', undefined, 'B2 Intermediate'));
-    this.badgeEl.textContent = `LEXICON // ${tierLabel.toUpperCase()} · TIER ${level}`;
+    this.badgeEl.textContent = t('lexicon.badge_format', { tier: tierLabel.toUpperCase(), level }, `DICTIONARY // ${tierLabel.toUpperCase()} · LEVEL ${level}`);
     this.badgeEl.title = t('lexicon.tier_tooltip', undefined, `Tier ${level}: Advanced Lexical Item`);
 
     if (entry.ipa) {

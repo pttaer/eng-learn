@@ -39,11 +39,14 @@ assert(mainActivity.includes('setMediaPlaybackRequiresUserGesture(false)'), 'Mai
 assert(mainActivity.includes('public void speakText('), 'MainActivity WidgetBridge must expose speakText');
 assert(mainActivity.includes('public void stopSpeak('), 'MainActivity WidgetBridge must expose stopSpeak');
 assert(mainActivity.includes('public boolean isTtsAvailable('), 'MainActivity WidgetBridge must expose isTtsAvailable');
+assert(mainActivity.includes('public String getTtsInfo('), 'MainActivity WidgetBridge must expose getTtsInfo');
+assert(mainActivity.includes('public void setPreferredTtsVoice('), 'MainActivity WidgetBridge must expose setPreferredTtsVoice');
+assert(mainActivity.includes('public boolean openTtsSettings('), 'MainActivity WidgetBridge must expose openTtsSettings');
 assert(mainActivity.includes('__onNativeTtsEvent'), 'MainActivity must emit __onNativeTtsEvent callbacks to WebView');
 assert(mainActivity.includes('onPermissionRequest'), 'MainActivity WebChromeClient must handle mic PermissionRequest');
 
-const ieltsMain = fs.readFileSync(path.join(SRC, 'ielts', 'main.ts'), 'utf8');
-assert(ieltsMain.includes('AudioSynthesizer.init()'), 'IELTS main.ts must initialize AudioSynthesizer for mobile AudioContext priming');
+const singularityMain = fs.readFileSync(path.join(SRC, 'main.ts'), 'utf8');
+assert(singularityMain.includes('AudioSynthesizer.init()'), 'Singularity main.ts must initialize AudioSynthesizer for mobile AudioContext priming');
 
 // 2. Runtime Behavioral Test in Simulated Android WebView (no window.speechSynthesis)
 const spokenCalls = [];
@@ -59,7 +62,16 @@ global.window = {
     },
     stopSpeak: () => {
       stopCalls++;
-    }
+    },
+    getTtsInfo: () => JSON.stringify({
+      ready: true,
+      engine: 'com.google.android.tts',
+      activeVoice: 'en-gb-x-gba-local',
+      activeQuality: 500,
+      voices: [{ name: 'en-gb-x-gba-local', locale: 'en-GB', quality: 500, networkRequired: false }]
+    }),
+    setPreferredTtsVoice: () => {},
+    openTtsSettings: () => true
   }
 };
 global.document = {
@@ -104,33 +116,12 @@ assert.strictEqual(ended, true, 'onEnd callback must fire on native end event');
 AudioSynthesizer.stopSpeech();
 assert.strictEqual(stopCalls, 1, 'stopSpeech must call AndroidWidgetBridge.stopSpeak()');
 
-// 3. Test IELTS tts.ts in the same Android WebView environment
-const ieltsTts = loadTs(path.join(SRC, 'ielts', 'tts.ts'), {
-  '../core/audio-synthesizer': {
-    AudioSynthesizer,
-    ACCENT_CADENCE_MODELS: {
-      'uk-rp': { id: 'uk-rp', langPrefixes: ['en-GB'], preferredVoiceNames: [], rate: 0.94, pitch: 1.0, commaPauseMs: 250, periodPauseMs: 420 }
-    }
-  }
-});
+const ttsInfo = AudioSynthesizer.getNativeTtsInfo();
+assert(ttsInfo && ttsInfo.engine === 'com.google.android.tts', 'getNativeTtsInfo must parse native TTS info JSON');
 
-assert.strictEqual(ieltsTts.ttsAvailable(), true, 'ielts/tts.ts ttsAvailable() must return true on Android WebView');
+// 3. Test speakWithCadence passes full text directly on Android (no comma-chopping)
+AudioSynthesizer.speakWithCadence('Hello, world. How are you?', { accent: 'uk-rp' });
+assert.strictEqual(spokenCalls.length, 2, 'speakWithCadence on Android must pass full sentence in one speakText call');
+assert.strictEqual(spokenCalls[1].text, 'Hello, world. How are you?');
 
-let lineStarted = -1;
-const pb = ieltsTts.playSection({
-  id: 'sec1',
-  speakers: [{ name: 'Host', lang: 'en-GB', gender: 'f' }],
-  script: [{ speaker: 'Host', text: 'Welcome to section one.' }]
-}, {
-  onLine: (i) => { lineStarted = i; }
-});
-
-assert.strictEqual(spokenCalls.length, 2, 'playSection must route through AndroidWidgetBridge.speakText');
-assert.strictEqual(spokenCalls[1].text, 'Welcome to section one.');
-global.window.__onNativeTtsEvent(spokenCalls[1].utteranceId, 'start');
-assert.strictEqual(lineStarted, 0, 'playSection onLine must fire when native start event arrives');
-const beforeStop = stopCalls;
-pb.stop();
-assert.strictEqual(stopCalls, beforeStop + 1, 'playSection stop() must invoke stopSpeak()');
-
-console.log('✅ Android WebView native TTS bridge and IELTS audio initialization verified.');
+console.log('✅ Android WebView native TTS bridge verified.');

@@ -1,19 +1,16 @@
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { backStack } from '../core/back-stack';
-import { I18n, t } from '../core/i18n';
+import { t } from '../core/i18n';
 import { ProgressionEngine } from '../core/progression-engine';
 import {
   GuideFeatureId,
   acknowledgeFeature,
-  getDiscoveryTier,
+  isPackUnlocked,
   isFeatureHighlighted,
   isNewlyUnlocked,
-  isUnlockAllToolsEnabled,
-  setUnlockAllTools,
 } from '../core/progressive-guide';
-import { ParentHubId, RouteId } from '../core/router';
+import { HubTabId, ParentHubId, RouteId } from '../core/router';
 export type { ParentHubId };
-import { ZenMode } from '../core/zen-mode';
 import { icon, IconName } from '../utils/icons';
 import { StorageManager } from '../utils/storage';
 import { CommuteAudioPlayer } from '../core/commute-audio-player';
@@ -22,6 +19,8 @@ import { SRSEngine } from '../core/srs-engine';
 import { FloatingNote } from './floating-note';
 import { MultiSkillQuizModal } from './multi-skill-quiz-modal';
 import { ProgressionModal } from './progression-modal';
+import { SlideMenuDrawer } from './slide-menu-drawer';
+import { ScrollAffordance } from '../core/scroll-affordance';
 
 type HubIconTone = 'indigo' | 'sky' | 'emerald' | 'amber' | 'rose' | 'neutral';
 
@@ -38,7 +37,8 @@ interface HubRowSpec {
   rowClass?: string;
 }
 
-const PARENT_LABELS: Record<ParentHubId, { key: string; fallback: string }> = {
+const PARENT_LABELS: Record<HubTabId, { key: string; fallback: string }> = {
+  tree: { key: 'nav.today', fallback: 'Today' },
   skills: { key: 'nav.skills', fallback: 'Skills' },
   words: { key: 'nav.words', fallback: 'Words' },
   me: { key: 'nav.me', fallback: 'Me' },
@@ -48,7 +48,7 @@ const PARENT_LABELS: Record<ParentHubId, { key: string; fallback: string }> = {
  * Shared iOS navigation back bar placed above pushed detail workspaces.
  */
 export function renderIosBackBar(
-  parentHub: ParentHubId,
+  parentHub: HubTabId,
   currentTitle: string,
   onBack: () => void,
   onReplayTip?: () => void
@@ -61,9 +61,8 @@ export function renderIosBackBar(
   bar.innerHTML = `
     <button type="button" class="ios-back-btn" aria-label="${t('hub.back_to', { name: parentLabel }, `Back to ${parentLabel}`)}">
       ${icon('chevronLeft', 18)}
-      <span>${parentLabel}</span>
+      <span class="ios-back-label">${currentTitle}</span>
     </button>
-    <span class="ios-back-title">${currentTitle}</span>
     <div class="ios-back-trailing">
       ${onReplayTip ? `
         <button type="button" class="ios-help-replay-btn" title="${t('guide.replay_tip', undefined, 'Quick guide & example')}" aria-label="${t('guide.replay_tip', undefined, 'Quick guide & example')}">
@@ -89,8 +88,11 @@ export function renderIosBackBar(
 }
 
 function buildRowsHtml(rows: HubRowSpec[]): string {
+  // A badge on every row says nothing: show NEW only when it singles something out.
+  const newCount = rows.filter((r) => r.featureId && isNewlyUnlocked(r.featureId)).length;
+  const showNew = newCount > 0 && newCount <= 2;
   return rows.map((row) => {
-    const badgeHtml = row.featureId && isNewlyUnlocked(row.featureId)
+    const badgeHtml = showNew && row.featureId && isNewlyUnlocked(row.featureId)
       ? `<span class="ios-new-pill">${t('common.new', undefined, 'NEW')}</span>`
       : '';
     const valueHtml = row.valueText
@@ -136,6 +138,31 @@ function renderGroupedSection(
   });
 
   return section;
+}
+
+function renderHubHeaderActions(extraHtml = ''): string {
+  const streak = ProgressionEngine.getState().streak || 0;
+  return `
+    <div class="ios-hub-header-actions">
+      <span class="ios-hub-streak-pill" title="${t('nav.daily_streak', undefined, 'Daily Streak')}: ${streak}d">
+        ${icon('flame', 13)} ${streak}d
+      </span>
+      ${extraHtml}
+      <button type="button" class="ios-hub-menu-btn btn-hud-drawer-menu" aria-label="${t('nav.open_menu', undefined, 'Open menu')}" title="${t('nav.open_menu', undefined, 'Open menu')}">
+        ${icon('menu', 18)}
+      </button>
+    </div>
+  `;
+}
+
+function bindHubMenuAction(container: HTMLElement, onNavigate?: (route: RouteId) => void): void {
+  container.querySelector('.btn-hud-drawer-menu')?.addEventListener('click', () => {
+    AudioSynthesizer.play('click');
+    SlideMenuDrawer.open((route) => {
+      if (onNavigate) onNavigate(route);
+      else window.location.hash = `#${route}`;
+    });
+  });
 }
 
 abstract class BaseHubView {
@@ -277,20 +304,24 @@ export class SkillsHubView extends BaseHubView {
       <header class="ios-hub-header">
         <div class="ios-hub-title-row">
           <h1 class="ios-hub-title">${t('hub.skills_title', undefined, 'Skills')}</h1>
-          <button type="button" class="ios-hub-help-btn" aria-label="${t('hub.skills_help_aria', undefined, 'About Skills tab')}">
-            ${icon('helpCircle', 20)}
-          </button>
+          ${renderHubHeaderActions(`
+            <button type="button" class="ios-hub-help-btn" aria-label="${t('hub.skills_help_aria', undefined, 'About Skills tab')}">
+              ${icon('helpCircle', 20)}
+            </button>
+          `)}
         </div>
         <p class="ios-hub-subtitle">${t('hub.skills_subtitle', undefined, 'Pick one short session to practice right away.')}</p>
       </header>
     `;
 
+    bindHubMenuAction(this.container, this.onNavigate);
     this.container.querySelector('.ios-hub-help-btn')?.addEventListener('click', () => {
       AudioSynthesizer.play('click');
       this.openHelpPopup();
     });
 
     const visibleCore = coreRows.filter(r => !r.featureId || isFeatureHighlighted(r.featureId));
+    bindHubMenuAction(this.container, this.onNavigate);
     const visibleLabs = labRows.filter(r => !r.featureId || isFeatureHighlighted(r.featureId));
 
     if (visibleCore.length > 0) {
@@ -322,11 +353,13 @@ export class SkillsHubView extends BaseHubView {
           <h2 class="ios-hub-help-title">${t('hub.skills_help_title', undefined, 'What is the Skills tab?')}</h2>
           <button type="button" class="ios-hub-help-close" aria-label="${t('guide.got_it', undefined, 'Got it')}">${icon('x', 18)}</button>
         </div>
-        <p class="ios-hub-help-intro">${t('hub.skills_help_intro', undefined, 'This hub groups all active English practice into focused sessions, separate from your daily roadmap in Today and your vocabulary deck in Words.')}</p>
-        <ul class="ios-hub-help-list">
-          <li>${t('hub.skills_help_core', undefined, 'Core Skills: Reading, Writing, Listening, Speaking, and Mediation. Each tracks its own CEFR level.')}</li>
-          <li>${t('hub.skills_help_labs', undefined, 'Practice Labs: Targeted drills, VN-English habit fixes (Escape Path), IPA sounds, and workplace emails.')}</li>
-        </ul>
+        <div class="modal-scroll-body">
+          <p class="ios-hub-help-intro">${t('hub.skills_help_intro', undefined, 'This hub groups all active English practice into focused sessions, separate from your daily roadmap in Today and your vocabulary deck in Words.')}</p>
+          <ul class="ios-hub-help-list">
+            <li>${t('hub.skills_help_core', undefined, 'Core Skills: Reading, Writing, Listening, Speaking, and Mediation. Each tracks its own CEFR level.')}</li>
+            <li>${t('hub.skills_help_labs', undefined, 'Practice Labs: Targeted drills, VN-English habit fixes (Escape Path), IPA sounds, and workplace emails.')}</li>
+          </ul>
+        </div>
         <button type="button" class="ios-hub-help-ok">${t('guide.got_it', undefined, 'Got it')}</button>
       </div>
     `;
@@ -432,7 +465,10 @@ export class WordsHubView extends BaseHubView {
 
     this.container.innerHTML = `
       <header class="ios-hub-header">
-        <h1 class="ios-hub-title">${t('hub.words_title', undefined, 'Words')}</h1>
+        <div class="ios-hub-title-row">
+          <h1 class="ios-hub-title">${t('hub.words_title', undefined, 'Words')}</h1>
+          ${renderHubHeaderActions()}
+        </div>
         <p class="ios-hub-subtitle">${t('hub.words_subtitle', undefined, 'Build natural phrasing, grammar accuracy, and instant recall.')}</p>
       </header>
       <div class="ios-words-telemetry" aria-label="${t('hub.words_title', undefined, 'Words')}">
@@ -443,6 +479,7 @@ export class WordsHubView extends BaseHubView {
     `;
 
     const visibleCore = coreRows.filter(r => !r.featureId || isFeatureHighlighted(r.featureId));
+    bindHubMenuAction(this.container, this.onNavigate);
 
     if (visibleCore.length > 0) {
       this.container.appendChild(
@@ -450,7 +487,7 @@ export class WordsHubView extends BaseHubView {
       );
     }
 
-    if (getDiscoveryTier() >= 2) {
+    if (isPackUnlocked('words')) {
       this.container.appendChild(
         renderGroupedSection(t('hub.words_tools_kicker', undefined, 'REVIEW TOOLS'), toolRows, this.handleRowActivate)
       );
@@ -461,8 +498,6 @@ export class WordsHubView extends BaseHubView {
 }
 
 export class MeHubView extends BaseHubView {
-  public onOpenIelts?: () => void | Promise<void>;
-
   constructor() {
     super('Profile, Progress & Settings');
   }
@@ -471,10 +506,8 @@ export class MeHubView extends BaseHubView {
     const levelInfo = ProgressionEngine.getLevelInfo();
     const state = ProgressionEngine.getState();
     const cefr = StorageManager.getLearnerLevel() || 'B2';
-    const timeBudget = StorageManager.getDailyTimeBudget();
-    const isDark = (localStorage.getItem('eng_theme') || 'dark') === 'dark';
 
-    const progressRows: HubRowSpec[] = [
+    const toolRows: HubRowSpec[] = [
       {
         id: 'analytics',
         featureId: 'analytics',
@@ -494,35 +527,13 @@ export class MeHubView extends BaseHubView {
         subtitle: t('hub.me_habits_desc', undefined, 'Track daily consistency milestones'),
       },
       {
-        id: 'radar-check',
-        featureId: 'analytics',
-        iconName: 'compass',
-        tone: 'sky',
-        title: t('hub.me_radar_title', undefined, 'Quick Skill Check'),
-        subtitle: t('hub.me_radar_desc', undefined, 'Short multi-skill diagnostic snapshot'),
-        action: () => MultiSkillQuizModal.open('radar'),
-      },
-    ];
-
-    const examToolRows: HubRowSpec[] = [
-      {
         id: 'cockpit',
         featureId: 'cockpit',
         iconName: 'graduationCap',
         tone: 'amber',
         route: 'cockpit',
-        title: t('hub.me_cockpit_title', undefined, 'CD-IELTS Exam Station'),
+        title: t('hub.me_cockpit_title', undefined, 'Exam Practice Station'),
         subtitle: t('hub.me_cockpit_desc', undefined, 'Timed computer-delivered practice tests'),
-      },
-      {
-        id: 'ielts-suite',
-        iconName: 'rocket',
-        tone: 'indigo',
-        title: t('hub.me_ielts_suite_title', undefined, 'Open Standalone IELTS App'),
-        subtitle: t('hub.me_ielts_suite_desc', undefined, 'Dedicated IELTS Academic Reading, Writing & Mock suite'),
-        action: () => {
-          void this.onOpenIelts?.();
-        },
       },
       {
         id: 'commute-audio',
@@ -542,79 +553,42 @@ export class MeHubView extends BaseHubView {
       },
     ];
 
-    const prefRows: HubRowSpec[] = [
-      {
-        id: 'settings',
-        iconName: 'sliders',
-        tone: 'neutral',
-        route: 'settings',
-        rowClass: 'ios-hub-row-settings',
-        title: t('settings.title', undefined, 'Settings & Backup'),
-        subtitle: t('hub.me_settings_desc', undefined, 'Level, audio, reminders & JSON export/import'),
-      },
-      {
-        id: 'lang-toggle',
-        iconName: 'globe',
-        tone: 'sky',
-        title: t('settings.language_label', undefined, 'Interface Language'),
-        valueText: I18n.getLocale() === 'en' ? 'English' : 'Tiếng Việt',
-        action: () => {
-          I18n.toggleLocale();
-          this.render();
-        },
-      },
-      {
-        id: 'theme-toggle',
-        iconName: isDark ? 'sun' : 'moon',
-        tone: 'amber',
-        title: t('nav.theme_toggle', undefined, 'Appearance'),
-        valueText: isDark ? t('settings.dark', undefined, 'Dark') : t('settings.light', undefined, 'Light'),
-        action: () => {
-          const next = isDark ? 'light' : 'dark';
-          document.documentElement.setAttribute('data-theme', next);
-          localStorage.setItem('eng_theme', next);
-          this.render();
-        },
-      },
-      {
-        id: 'budget-toggle',
-        iconName: 'clock',
-        tone: 'emerald',
-        title: t('drawer.time_budget_label', undefined, 'Daily Study Budget'),
-        valueText: `${timeBudget}m`,
-        action: () => {
-          StorageManager.cycleDailyTimeBudget();
-          this.render();
-        },
-      },
-      {
-        id: 'zen-toggle',
-        iconName: 'eye',
-        tone: 'indigo',
-        title: t('nav.zen_immersion_mode', undefined, 'Zen Focus Mode'),
-        valueText: ZenMode.isZen() ? t('nav.active', undefined, 'On') : t('nav.off', undefined, 'Off'),
-        action: () => {
-          ZenMode.toggle();
-          this.render();
-        },
-      },
-      {
-        id: 'full-mode-toggle',
-        iconName: 'sparkles',
-        tone: 'indigo',
-        title: t('hub.me_full_mode_title', undefined, 'Full Mode (All Tabs & Tools)'),
-        subtitle: t('hub.me_full_mode_desc', undefined, 'Show Skills, Words & all practice tools right away'),
-        valueText: isUnlockAllToolsEnabled() ? t('nav.active', undefined, 'On') : t('nav.off', undefined, 'Off'),
-        action: () => {
-          setUnlockAllTools(!isUnlockAllToolsEnabled());
-          this.render();
-        },
-      },
-    ];
+    const visibleTools = toolRows.filter(r => {
+      if (r.id === 'cockpit' || r.id === 'commute-audio' || r.id === 'quick-notes') {
+        if (!isPackUnlocked('labs')) return false;
+      }
+      return !r.featureId || isFeatureHighlighted(r.featureId);
+    });
+
+    const mainRows: HubRowSpec[] = [];
+
+    mainRows.push({
+      id: 'settings',
+      iconName: 'sliders',
+      tone: 'neutral',
+      route: 'settings',
+      rowClass: 'ios-hub-row-settings',
+      title: t('settings.title', undefined, 'Settings & Backup'),
+      subtitle: t('hub.me_settings_desc', undefined, 'Level, language, theme, audio & backup'),
+    });
+
+    const railHtml = visibleTools.length > 0 ? `
+      <div class="ios-quick-rail" role="region" aria-label="${t('hub.me_tools_sheet_title', undefined, 'Tools & Progress')}">
+        ${visibleTools.map(r => `
+          <button type="button" class="ios-rail-tile" data-rail-id="${r.id}">
+            <span class="ios-row-icon is-tone-${r.tone || 'indigo'}" aria-hidden="true">${icon(r.iconName, 17, { variant: 'duotone', strokeWidth: 1.85 })}</span>
+            <span class="ios-rail-title">${r.title}</span>
+          </button>
+        `).join('')}
+      </div>
+    ` : '';
 
     this.container.innerHTML = `
       <header class="ios-hub-header">
-        <h1 class="ios-hub-title">${t('nav.profile', undefined, 'Profile')}</h1>
+        <div class="ios-hub-title-row">
+          <h1 class="ios-hub-title">${t('nav.profile', undefined, 'Profile')}</h1>
+          ${renderHubHeaderActions()}
+        </div>
       </header>
       <button type="button" class="ios-profile-hero" aria-label="${t('nav.rpg_progression', undefined, 'Level & Quests')}">
         <div class="ios-profile-badge">${cefr}</div>
@@ -624,31 +598,38 @@ export class MeHubView extends BaseHubView {
         </div>
         <span class="ios-row-chev" aria-hidden="true">${icon('chevronRight', 16)}</span>
       </button>
+      <button type="button" class="ui-primary-cta me-primary-cta">
+        ${icon('compass', 18)}
+        <span>${t('hub.me_radar_title', undefined, 'Quick Skill Check')}</span>
+      </button>
+      ${railHtml}
     `;
 
+    const railEl = this.container.querySelector('.ios-quick-rail') as HTMLElement | null;
+    if (railEl) {
+      ScrollAffordance.attach(railEl);
+      const toolMap = new Map(visibleTools.map(r => [r.id, r]));
+      railEl.querySelectorAll<HTMLElement>('.ios-rail-tile').forEach((tile) => {
+        tile.addEventListener('click', () => {
+          const spec = toolMap.get(tile.dataset.railId || '');
+          if (spec) this.handleRowActivate(spec);
+        });
+      });
+    }
+
+    bindHubMenuAction(this.container, this.onNavigate);
     this.container.querySelector('.ios-profile-hero')?.addEventListener('click', () => {
       AudioSynthesizer.play('click');
       ProgressionModal.open();
     });
 
-    const visibleProgress = progressRows.filter(r => !r.featureId || isFeatureHighlighted(r.featureId));
-    const visibleExamTools = getDiscoveryTier() >= 3
-      ? examToolRows.filter(r => !r.featureId || isFeatureHighlighted(r.featureId))
-      : [];
-
-    if (visibleProgress.length > 0) {
-      this.container.appendChild(
-        renderGroupedSection(t('hub.me_progress_kicker', undefined, 'PROGRESS'), visibleProgress, this.handleRowActivate)
-      );
-    }
-    if (visibleExamTools.length > 0) {
-      this.container.appendChild(
-        renderGroupedSection(t('hub.me_exam_kicker', undefined, 'EXAM & AUDIO TOOLS'), visibleExamTools, this.handleRowActivate)
-      );
-    }
+    this.container.querySelector('.me-primary-cta')?.addEventListener('click', () => {
+      AudioSynthesizer.play('click');
+      MultiSkillQuizModal.open('quiz');
+    });
 
     this.container.appendChild(
-      renderGroupedSection(t('hub.me_prefs_kicker', undefined, 'PREFERENCES'), prefRows, this.handleRowActivate)
+      renderGroupedSection(t('hub.me_prefs_kicker', undefined, 'PREFERENCES & TOOLS'), mainRows, this.handleRowActivate)
     );
 
     return this.container;

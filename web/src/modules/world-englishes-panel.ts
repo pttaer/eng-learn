@@ -26,6 +26,40 @@ export function renderWorldEnglishesPanel(): HTMLElement {
   let ghostIndex = 0;
   let activeAccentKey = 'uk';
   let ghostsRevealed = false;
+  let playingToken: string | null = null;
+  let playingSafetyTimer: number | null = null;
+
+  function clearPlayingState(): void {
+    if (playingSafetyTimer !== null) {
+      window.clearTimeout(playingSafetyTimer);
+      playingSafetyTimer = null;
+    }
+    playingToken = null;
+    root.querySelectorAll('.is-playing').forEach(el => el.classList.remove('is-playing'));
+  }
+
+  function playWorldAudio(
+    token: string,
+    btnSelector: string,
+    text: string,
+    opts: { accent?: any; rate?: number }
+  ): void {
+    if (playingToken === token) {
+      AudioSynthesizer.stopSpeech();
+      clearPlayingState();
+      return;
+    }
+    clearPlayingState();
+    playingToken = token;
+    const btn = root.querySelector(btnSelector);
+    if (btn) btn.classList.add('is-playing');
+    playingSafetyTimer = window.setTimeout(clearPlayingState, 12000);
+    AudioSynthesizer.speak(text, {
+      ...opts,
+      onEnd: clearPlayingState,
+      onError: clearPlayingState,
+    });
+  }
 
   function draw(): void {
     root.innerHTML = `
@@ -41,12 +75,12 @@ export function renderWorldEnglishesPanel(): HTMLElement {
           ${t('world.intro_desc', undefined, 'English is <strong>stress-timed</strong> and often reduces unstressed vowels to schwa (/ə/), while Vietnamese is <strong>syllable-timed</strong>. Train your ear for connected speech and global accents.')}
         </p>
 
-        <div class="world-mode-bar" role="tablist">
-          <button type="button" class="world-mode-btn ${currentMode === 'matrix' ? 'active' : ''}" data-mode="matrix">
-            ${t('world.mode_matrix', undefined, '🌐 1. Dialect Cross-Comparator (US / UK / AU / IN)')}
+        <div class="ios-segmented-control world-mode-bar" role="tablist">
+          <button type="button" role="tab" aria-selected="${currentMode === 'matrix'}" class="ios-seg-btn world-mode-btn ${currentMode === 'matrix' ? 'is-active active' : ''}" data-mode="matrix">
+            ${t('world.mode_matrix', undefined, 'Compare Accents')}
           </button>
-          <button type="button" class="world-mode-btn ${currentMode === 'ghosts' ? 'active' : ''}" data-mode="ghosts">
-            ${t('world.mode_ghosts', undefined, '👻 2. Ghost Word Hunter (Spotting Reduced Words)')}
+          <button type="button" role="tab" aria-selected="${currentMode === 'ghosts'}" class="ios-seg-btn world-mode-btn ${currentMode === 'ghosts' ? 'is-active active' : ''}" data-mode="ghosts">
+            ${t('world.mode_ghosts', undefined, 'Ghost Words')}
           </button>
         </div>
 
@@ -76,7 +110,7 @@ export function renderWorldEnglishesPanel(): HTMLElement {
     container.innerHTML = `
       <div class="matrix-card">
         <div class="matrix-item-meta">
-          <span class="drill-kicker">DIALECT MATRIX // SCENARIO ${matrixIndex + 1} OF ${WORLD_ACCENTS_BANK.length}</span>
+          <span class="drill-kicker">${t('world.matrix_meta', { current: matrixIndex + 1, total: WORLD_ACCENTS_BANK.length }, `ACCENT COMPARISON · EXAMPLE ${matrixIndex + 1} OF ${WORLD_ACCENTS_BANK.length}`)}</span>
         </div>
         <h4 class="matrix-item-title">${item.title}</h4>
 
@@ -153,8 +187,8 @@ export function renderWorldEnglishesPanel(): HTMLElement {
         AcousticHaptics.flip();
         activeAccentKey = (btn as HTMLElement).dataset.accent || 'uk';
         const cadence = item.cadences[activeAccentKey];
-        AudioSynthesizer.speak(item.audioPrompt, { accent: cadence.accentId });
         renderMatrixMode(container);
+        playWorldAudio(`matrix_${item.id}_${activeAccentKey}`, '.play-cadence-btn', item.audioPrompt, { accent: cadence.accentId });
       });
     });
 
@@ -162,7 +196,7 @@ export function renderWorldEnglishesPanel(): HTMLElement {
     container.querySelector('.play-cadence-btn')?.addEventListener('click', () => {
       AcousticHaptics.tap();
       const cadence = item.cadences[activeAccentKey];
-      AudioSynthesizer.speak(item.audioPrompt, { accent: cadence.accentId });
+      playWorldAudio(`matrix_${item.id}_${activeAccentKey}`, '.play-cadence-btn', item.audioPrompt, { accent: cadence.accentId });
     });
 
     // Nav buttons
@@ -184,7 +218,7 @@ export function renderWorldEnglishesPanel(): HTMLElement {
     container.innerHTML = `
       <div class="ghost-card">
         <div class="matrix-item-meta">
-          <span class="drill-kicker">CONNECTED SPEECH DEMASKING // DRILL ${ghostIndex + 1} OF ${GHOST_WORDS_BANK.length}</span>
+          <span class="drill-kicker">${t('world.ghost_meta', { current: ghostIndex + 1, total: GHOST_WORDS_BANK.length }, `CONNECTED SPEECH · DRILL ${ghostIndex + 1} OF ${GHOST_WORDS_BANK.length}`)}</span>
         </div>
         <h4 class="matrix-item-title">${item.title}</h4>
 
@@ -196,8 +230,8 @@ export function renderWorldEnglishesPanel(): HTMLElement {
 
         <div class="ghost-audio-controls">
           <button type="button" class="drill-btn play-connected-btn">${t('world.listen_connected', undefined, '▶ Listen Connected (1.0x)')}</button>
-          <button type="button" class="drill-btn play-stretched-btn">${t('world.listen_stretched', undefined, '🐢 Listen Stretched (0.8x)')}</button>
-          <button type="button" class="drill-btn demask-toggle-btn">${ghostsRevealed ? t('world.hide_ghosts', undefined, 'Hide Ghost Words') : t('world.reveal_ghosts', undefined, '👻 Reveal Ghost Words')}</button>
+          <button type="button" class="drill-btn play-stretched-btn">${t('world.listen_stretched', undefined, 'Listen Stretched (0.8x)')}</button>
+          <button type="button" class="drill-btn demask-toggle-btn">${ghostsRevealed ? t('world.hide_ghosts', undefined, 'Hide Ghost Words') : t('world.reveal_ghosts', undefined, 'Reveal Ghost Words')}</button>
         </div>
 
         <div class="ghost-demask-body" style="display: ${ghostsRevealed ? 'block' : 'none'};">
@@ -209,8 +243,8 @@ export function renderWorldEnglishesPanel(): HTMLElement {
                   <span class="ghost-reduction-tag">${g.reductionType.toUpperCase()}</span>
                 </div>
                 <div class="ghost-ipa-compare">
-                  <div><strong>Citation:</strong> <span class="ipa-span">${g.citationIpa}</span></div>
-                  <div><strong>Connected:</strong> <span class="ipa-span-highlight">${g.connectedIpa}</span></div>
+                  <div><strong>${t('world.citation_ipa', undefined, 'Slow / Clear:')}</strong> <span class="ipa-span">${g.citationIpa}</span></div>
+                  <div><strong>${t('world.connected_ipa', undefined, 'Fast / Connected:')}</strong> <span class="ipa-span-highlight">${g.connectedIpa}</span></div>
                 </div>
                 <p class="ghost-explanation-text">${g.explanation}</p>
               </div>
@@ -218,7 +252,7 @@ export function renderWorldEnglishesPanel(): HTMLElement {
           </div>
 
           <div class="ghost-pedagogical-box">
-            <span class="kicker-muted">VIETNAMESE AUDITORY PERCEPTION TIP:</span>
+            <span class="kicker-muted">${t('world.vn_listening_tip', undefined, 'LISTENING TIP FOR VIETNAMESE LEARNERS:')}</span>
             <p class="ghost-vn-tip">${item.pedagogicalTip}</p>
           </div>
         </div>
@@ -232,12 +266,12 @@ export function renderWorldEnglishesPanel(): HTMLElement {
 
     container.querySelector('.play-connected-btn')?.addEventListener('click', () => {
       AcousticHaptics.tap();
-      AudioSynthesizer.speak(item.audioText, { rate: 1.0, accent: 'uk-rp' });
+      playWorldAudio(`ghost_1x_${item.id}`, '.play-connected-btn', item.audioText, { rate: 1.0, accent: 'uk-rp' });
     });
 
     container.querySelector('.play-stretched-btn')?.addEventListener('click', () => {
       AcousticHaptics.tap();
-      AudioSynthesizer.speak(item.audioText, { rate: 0.8, accent: 'uk-rp' });
+      playWorldAudio(`ghost_08x_${item.id}`, '.play-stretched-btn', item.audioText, { rate: 0.8, accent: 'uk-rp' });
     });
 
     container.querySelector('.demask-toggle-btn')?.addEventListener('click', () => {

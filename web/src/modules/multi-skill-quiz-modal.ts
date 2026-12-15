@@ -5,6 +5,7 @@ import { AudioSynthesizer } from '../core/audio-synthesizer';
 import diagnosticDataRaw from '../assets/data/diagnostic-questions.json';
 import { feedback } from '../core/feedback';
 import { t } from '../core/i18n';
+import { backStack } from '../core/back-stack';
 
 export interface DiagnosticQuestionItem {
   id: string;
@@ -171,7 +172,7 @@ const CURATED_LISTENING_QUESTIONS: DiagnosticQuestionItem[] = [
     gapTarget: 'in an era',
     options: [
       "Consonant drop: all initial consonants delete to accelerate speech",
-      "Vowel linking: unstressed vowels merge across word boundaries seamlessly",
+      "Vowel linking: unstressed vowels link across word boundaries",
       "Syllable reduction: secondary syllables lose all vowel quality",
       "Stress shift: main stress transfers to the final word of the phrase"
     ],
@@ -335,7 +336,7 @@ export class ListeningPromptComponent {
             ${icon('lightbulb', 13)} ${t('quiz.phonetic_hint_btn', undefined, 'Phonetic Hint')}
           </button>
         </div>
-        <div class="listening-speed-group" role="group" aria-label="Playback speed" style="display: flex; align-items: center; gap: 4px;">
+        <div class="listening-speed-group" role="group" aria-label="${t('quiz.playback_speed_aria', undefined, 'Playback speed')}" style="display: flex; align-items: center; gap: 4px;">
           <span style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-muted); margin-right: 4px;">${t('quiz.speed_label', undefined, 'SPEED:')}</span>
           <button type="button" class="hud-btn speed-chip btn-speed ${Math.abs(this.speechRate - 0.8) < 0.01 ? 'active-speed' : ''}" data-speed="0.8" aria-pressed="${Math.abs(this.speechRate - 0.8) < 0.01}">0.8x</button>
           <button type="button" class="hud-btn speed-chip btn-speed ${Math.abs(this.speechRate - 1.0) < 0.01 ? 'active-speed' : ''}" data-speed="1.0" aria-pressed="${Math.abs(this.speechRate - 1.0) < 0.01}">1.0x</button>
@@ -502,6 +503,10 @@ export class MultiSkillQuizModal {
       }
     };
     document.addEventListener('keydown', this.keyHandler, true);
+    backStack.push('multi-skill-quiz', () => {
+      this.close();
+      return true;
+    });
 
     if (initialView === 'radar') {
       this.renderRadarResults();
@@ -528,7 +533,7 @@ export class MultiSkillQuizModal {
 
   private card(inner: string, maxWidth: string = '620px', showCloseBtn: boolean = true, extraClass: string = ''): void {
     this.overlay.innerHTML = `
-      <div class="completion-receipt-card multi-skill-card ${extraClass}" tabindex="-1" style="position: relative; max-width: ${maxWidth}; width: 100%; max-height: 90dvh; overflow-y: auto; outline: none;">
+      <div class="completion-receipt-card multi-skill-card ${extraClass}" tabindex="-1" style="position: relative; max-width: ${maxWidth}; width: 100%; max-height: calc(100dvh - 32px); outline: none;">
         ${showCloseBtn ? `<button type="button" class="multi-skill-card-close-btn" aria-label="${t('common.close', undefined, 'Close')}" style="position: absolute; top: 12px; right: 12px; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: none; color: var(--ink-muted); font-size: 18px; cursor: pointer; border-radius: var(--radius-btn, 10px); z-index: 5;">✕</button>` : ''}
         ${inner}
       </div>
@@ -556,38 +561,40 @@ export class MultiSkillQuizModal {
         <button type="button" class="multi-skill-close-btn" aria-label="${t('common.close', undefined, 'Close')}">✕</button>
       </div>
 
-      <h2 class="dlg-title">
-        ${t('quiz.intro_title', undefined, 'Calibrate your language proficiency')}
-      </h2>
+      <div class="modal-scroll-body">
+        <h2 class="dlg-title">
+          ${t('quiz.intro_title', undefined, 'Calibrate your language proficiency')}
+        </h2>
 
-      <div class="dlg-meta">
-        ${t('quiz.meta_summary', undefined, '5 skills · 15 questions · ~2 mins')}
-      </div>
+        <div class="dlg-meta">
+          ${t('quiz.meta_summary', undefined, '5 skills · 15 questions · ~2 mins')}
+        </div>
 
-      <p class="dlg-body">
-        ${t('quiz.intro_sentence', undefined, 'Adaptive questions tailored to your proficiency.')}
-      </p>
+        <p class="dlg-body">
+          ${t('quiz.intro_sentence', undefined, 'Adaptive questions tailored to your proficiency.')}
+        </p>
 
-      <div class="skill-row" role="list" aria-label="Evaluated skills">
-        <div class="skill-chip" role="listitem">
-          <span class="skill-chip-icon">${icon('book', 16)}</span>
-          <span class="skill-chip-label">${t('quiz.chip_vocab', undefined, 'Từ vựng')}</span>
-        </div>
-        <div class="skill-chip" role="listitem">
-          <span class="skill-chip-icon">${icon('zap', 16)}</span>
-          <span class="skill-chip-label">${t('quiz.chip_grammar', undefined, 'Ngữ pháp')}</span>
-        </div>
-        <div class="skill-chip" role="listitem">
-          <span class="skill-chip-icon">${icon('eye', 16)}</span>
-          <span class="skill-chip-label">${t('quiz.chip_reading', undefined, 'Đọc')}</span>
-        </div>
-        <div class="skill-chip" role="listitem">
-          <span class="skill-chip-icon">${icon('volume', 16)}</span>
-          <span class="skill-chip-label">${t('quiz.chip_listening', undefined, 'Nghe')}</span>
-        </div>
-        <div class="skill-chip" role="listitem">
-          <span class="skill-chip-icon">${icon('edit', 16)}</span>
-          <span class="skill-chip-label">${t('quiz.chip_writing', undefined, 'Viết')}</span>
+        <div class="skill-row" role="list" aria-label="${t('quiz.evaluated_skills_aria', undefined, 'Evaluated skills')}">
+          <div class="skill-chip" role="listitem">
+            <span class="skill-chip-icon">${icon('book', 16)}</span>
+            <span class="skill-chip-label">${t('quiz.chip_vocab', undefined, 'Từ vựng')}</span>
+          </div>
+          <div class="skill-chip" role="listitem">
+            <span class="skill-chip-icon">${icon('zap', 16)}</span>
+            <span class="skill-chip-label">${t('quiz.chip_grammar', undefined, 'Ngữ pháp')}</span>
+          </div>
+          <div class="skill-chip" role="listitem">
+            <span class="skill-chip-icon">${icon('eye', 16)}</span>
+            <span class="skill-chip-label">${t('quiz.chip_reading', undefined, 'Đọc')}</span>
+          </div>
+          <div class="skill-chip" role="listitem">
+            <span class="skill-chip-icon">${icon('volume', 16)}</span>
+            <span class="skill-chip-label">${t('quiz.chip_listening', undefined, 'Nghe')}</span>
+          </div>
+          <div class="skill-chip" role="listitem">
+            <span class="skill-chip-icon">${icon('edit', 16)}</span>
+            <span class="skill-chip-label">${t('quiz.chip_writing', undefined, 'Viết')}</span>
+          </div>
         </div>
       </div>
 
@@ -704,7 +711,8 @@ export class MultiSkillQuizModal {
         </div>
       </div>
 
-      <!-- Question Subheader: Defensive Multi-Row Telemetry -->
+      <div class="modal-scroll-body">
+        <!-- Question Subheader: Defensive Multi-Row Telemetry -->
       <div class="quiz-telemetry-header" style="margin-bottom: var(--space-12); display: flex; flex-direction: column; gap: 6px;">
         <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-8);">
           <span class="telemetry-label" style="display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--ink-primary); font-size: var(--font-kicker); letter-spacing: 0.06em;">
@@ -738,7 +746,7 @@ export class MultiSkillQuizModal {
       ` : ''}
 
       <!-- Options Group -->
-      <div role="group" aria-label="Choose the answer" data-feedback-scope class="action-stack" style="width: 100%; display: flex; flex-direction: column; gap: 12px;">
+      <div role="group" aria-label="${t('quiz.choose_answer_aria', undefined, 'Choose the answer')}" data-feedback-scope class="action-stack" style="width: 100%; display: flex; flex-direction: column; gap: 12px;">
         ${q.options.map((opt, i) => `
           <button class="hud-btn placement-option quiz-option" data-i="${i}" style="width: 100%; box-sizing: border-box; justify-content: flex-start; padding: 12px 14px; text-align: left; white-space: normal; height: auto; text-transform: none; line-height: 1.4; border-radius: var(--radius-btn, 10px);">
             <span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--bg-surface-sunk); color: var(--accent-gold); font-size: var(--font-kicker); font-weight: 800; margin-right: 10px; flex-shrink: 0;">${i + 1}</span>
@@ -746,6 +754,7 @@ export class MultiSkillQuizModal {
           </button>
         `).join('')}
         <div class="quiz-feedback-slot" data-feedback-slot hidden style="font-size: var(--font-h4); line-height: 1.5; color: var(--ink-secondary); padding: 10px 14px; background: var(--bg-surface-sunk); border-left: 3px solid var(--accent-gold); border-radius: var(--radius-squircle-sm, 10px);"></div>
+      </div>
       </div>
 
       <!-- Action Strip -->
@@ -1298,6 +1307,7 @@ export class MultiSkillQuizModal {
   }
 
   private close(): void {
+    backStack.remove('multi-skill-quiz');
     AudioSynthesizer.stopSpeech();
     this.activeListeningComponent?.teardown();
     this.activeListeningComponent = null;

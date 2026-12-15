@@ -17,8 +17,8 @@ export const GOAL_CLEAR_DEBT: GoapGoal = {
 
 export const GOAL_ATTACK_WEAKNESS: GoapGoal = {
   id: 'goal_attack_weakness',
-  title: 'Overcome Lowest Band Weakness',
-  description: 'Target the weakest skill to unlock the IELTS readiness gate.',
+  title: 'Overcome Lowest Skill Weakness',
+  description: 'Target the weakest skill to unlock the next CEFR readiness gate.',
   calculateUtility: (ws: LearnerWorldState) => {
     if (ws.activeBottlenecksCount === 0 && ws.srsDueCount <= 5) return 90;
     return 60;

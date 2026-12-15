@@ -880,6 +880,8 @@ export class CardTiltController {
 export interface NebulaStar {
   x: number; // Normalized 0 to 1
   y: number; // Normalized 0 to 1
+  vx: number; // Normalized drift per second
+  vy: number; // Normalized drift per second
   size: number;
   baseAlpha: number;
   twinkleSpeed: number;
@@ -980,12 +982,20 @@ export class NebulaCanvas {
     const starCount = 80;
     this.stars = [];
     for (let i = 0; i < starCount; i++) {
+      const size = Math.random() < 0.2 ? 1.8 + Math.random() * 1.2 : 0.8 + Math.random() * 0.8;
+      // Subtle parallax: larger stars drift slightly faster than distant tiny stars
+      const parallax = 0.6 + (size / 3.0) * 0.8;
+      const angle = -0.45 + (Math.random() - 0.5) * 0.5; // Gentle upward-right cosmic drift
+      const speed = (0.003 + Math.random() * 0.0035) * parallax;
+
       this.stars.push({
         x: Math.random(),
         y: Math.random(),
-        size: Math.random() < 0.2 ? 1.8 + Math.random() * 1.2 : 0.8 + Math.random() * 0.8,
-        baseAlpha: 0.2 + Math.random() * 0.5,
-        twinkleSpeed: 1 + Math.random() * 2.5,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        size,
+        baseAlpha: 0.25 + Math.random() * 0.45,
+        twinkleSpeed: 0.5 + Math.random() * 0.8,
         phase: Math.random() * Math.PI * 2,
         isGold: Math.random() < 0.25
       });
@@ -1007,7 +1017,7 @@ export class NebulaCanvas {
     const rect = this.canvas.getBoundingClientRect();
     this.width = rect.width || window.innerWidth;
     this.height = rect.height || window.innerHeight;
-    this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.dpr = Math.min(window.devicePixelRatio || 1, (typeof window !== 'undefined' && window.innerWidth <= 768) ? 1 : 1.5);
 
     this.canvas.width = Math.floor(this.width * this.dpr);
     this.canvas.height = Math.floor(this.height * this.dpr);
@@ -1146,13 +1156,24 @@ export class NebulaCanvas {
       ctx.fill();
     }
 
-    // 2. Draw Twinkling Cosmic Starfield
+    // 2. Draw Slowly Drifting & Gently Twinkling Cosmic Starfield
     for (const star of this.stars) {
+      if (dt > 0) {
+        star.x += star.vx * dt;
+        star.y += star.vy * dt;
+
+        // Soft wrap around viewport edges
+        if (star.x < -0.02) star.x = 1.02;
+        if (star.x > 1.02) star.x = -0.02;
+        if (star.y < -0.02) star.y = 1.02;
+        if (star.y > 1.02) star.y = -0.02;
+      }
+
       const sx = star.x * w;
       const sy = star.y * h;
 
-      const twinkle = Math.sin(now * 0.0018 * star.twinkleSpeed + star.phase);
-      const alpha = Math.max(0.12, Math.min(0.95, star.baseAlpha + twinkle * 0.35));
+      const twinkle = Math.sin(now * 0.0006 * star.twinkleSpeed + star.phase);
+      const alpha = Math.max(0.18, Math.min(0.92, star.baseAlpha + twinkle * 0.22));
 
       ctx.save();
       ctx.globalAlpha = alpha;

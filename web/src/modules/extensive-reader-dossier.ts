@@ -190,10 +190,10 @@ export class ExtensiveReaderDossier {
       playBtn.addEventListener('click', () => {
         if (this.isAudioPlaying) {
           this.stopAudio();
-          playBtn.textContent = '▶ Listen (TTS)';
+          playBtn.textContent = t('reader.btn_listen_tts', undefined, '▶ Listen');
         } else {
           this.playAudio(article.content);
-          playBtn.textContent = '⏸ Pause Audio';
+          playBtn.textContent = t('reader.btn_pause_audio', undefined, '⏸ Pause Audio');
         }
       });
     }
@@ -242,7 +242,7 @@ export class ExtensiveReaderDossier {
       finishBtn.addEventListener('click', () => {
         this.wordsReadCount += article.wordCount;
         AcousticHaptics.chime();
-        finishBtn.textContent = '✓ Logged to Progression!';
+        finishBtn.textContent = t('reader.btn_logged', undefined, '✓ Saved to Progress!');
         (finishBtn as HTMLButtonElement).disabled = true;
         (finishBtn as HTMLElement).style.background = 'var(--ink-good)';
       });
@@ -355,7 +355,7 @@ export class ExtensiveReaderDossier {
       AcousticHaptics.chime();
       const saveBtn = popover.querySelector('.btn-popover-save') as HTMLButtonElement;
       if (saveBtn) {
-        saveBtn.textContent = '✓ Saved in SRS!';
+        saveBtn.textContent = t('reader.btn_saved_srs', undefined, '✓ Saved to Flashcards!');
         saveBtn.disabled = true;
       }
       setTimeout(() => this.dismissPopover(), 800);
@@ -386,7 +386,7 @@ export class ExtensiveReaderDossier {
       onEnd: () => {
         this.isAudioPlaying = false;
         const btn = this.container.querySelector('.btn-audio-play');
-        if (btn) btn.textContent = '▶ Listen (TTS)';
+        if (btn) btn.textContent = t('reader.btn_listen_tts', undefined, '▶ Listen');
       }
     });
   }

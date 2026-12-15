@@ -12520,6 +12520,1365 @@
     "level": 3,
     "contextSentence": "The orchestra admired the mercurial conductor's brilliance but dreaded his sudden outbursts at rehearsal."
   },
+  "allowance": {
+    "id": "vocab-exp-1",
+    "word": "allowance",
+    "ipa": "/əˈlaʊ.əns/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A fixed amount of money given regularly or permitted for a purpose.",
+    "vietnamese": "tiền trợ cấp, hạn mức chi",
+    "collocations": [
+      "travel allowance",
+      "daily allowance",
+      "baggage allowance"
+    ],
+    "level": 1,
+    "contextSentence": "My monthly travel allowance covers train tickets."
+  },
+  "deadline": {
+    "id": "vocab-exp-2",
+    "word": "deadline",
+    "ipa": "/ˈded.laɪn/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A time or date by which something must be completed.",
+    "vietnamese": "hạn chót",
+    "collocations": [
+      "meet a deadline",
+      "tight deadline",
+      "miss a deadline"
+    ],
+    "level": 1,
+    "contextSentence": "The team worked late to meet the Friday deadline."
+  },
+  "colleague": {
+    "id": "vocab-exp-3",
+    "word": "colleague",
+    "ipa": "/ˈkɒl.iːɡ/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A person you work with in a profession or business.",
+    "vietnamese": "đồng nghiệp",
+    "collocations": [
+      "work colleague",
+      "former colleague",
+      "close colleague"
+    ],
+    "level": 1,
+    "contextSentence": "I asked a colleague to review my presentation slides."
+  },
+  "agenda": {
+    "id": "vocab-exp-4",
+    "word": "agenda",
+    "ipa": "/əˈdʒen.də/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A list of items to be discussed at a formal meeting.",
+    "vietnamese": "chương trình nghị sự",
+    "collocations": [
+      "on the agenda",
+      "set the agenda",
+      "hidden agenda"
+    ],
+    "level": 1,
+    "contextSentence": "The first item on today's agenda is the mobile release."
+  },
+  "voucher": {
+    "id": "vocab-exp-5",
+    "word": "voucher",
+    "ipa": "/ˈvaʊ.tʃər/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A printed or digital ticket that can be exchanged for goods or a discount.",
+    "vietnamese": "phiếu mua hàng, mã giảm giá",
+    "collocations": [
+      "gift voucher",
+      "discount voucher",
+      "redeem a voucher"
+    ],
+    "level": 1,
+    "contextSentence": "You can redeem this voucher at any branch before Friday."
+  },
+  "refund": {
+    "id": "vocab-exp-6",
+    "word": "refund",
+    "ipa": "/ˈriː.fʌnd/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A sum of money paid back when a product or service is returned.",
+    "vietnamese": "tiền hoàn lại",
+    "collocations": [
+      "full refund",
+      "claim a refund",
+      "offer a refund"
+    ],
+    "level": 1,
+    "contextSentence": "The airline offered a full refund after the flight was cancelled."
+  },
+  "invoice": {
+    "id": "vocab-exp-7",
+    "word": "invoice",
+    "ipa": "/ˈɪn.vɔɪs/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A bill listing goods or services provided and the amount due.",
+    "vietnamese": "hóa đơn thanh toán",
+    "collocations": [
+      "issue an invoice",
+      "pay an invoice",
+      "overdue invoice"
+    ],
+    "level": 1,
+    "contextSentence": "Please send the invoice to our accounting department."
+  },
+  "renewal": {
+    "id": "vocab-exp-8",
+    "word": "renewal",
+    "ipa": "/rɪˈnjuː.əl/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "The extension or continuation of a subscription, license, or agreement.",
+    "vietnamese": "sự gia hạn",
+    "collocations": [
+      "annual renewal",
+      "contract renewal",
+      "automatic renewal"
+    ],
+    "level": 1,
+    "contextSentence": "Automatic renewal keeps your membership active without interruption."
+  },
+  "complaint": {
+    "id": "vocab-exp-9",
+    "word": "complaint",
+    "ipa": "/kəmˈpleɪnt/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A statement that something is unsatisfactory or unacceptable.",
+    "vietnamese": "lời phàn nàn, khiếu nại",
+    "collocations": [
+      "file a complaint",
+      "formal complaint",
+      "handle complaints"
+    ],
+    "level": 1,
+    "contextSentence": "Customer support handled the complaint within two hours."
+  },
+  "warranty": {
+    "id": "vocab-exp-10",
+    "word": "warranty",
+    "ipa": "/ˈwɒr.ən.ti/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A written guarantee promising repair or replacement within a period.",
+    "vietnamese": "bảo hành",
+    "collocations": [
+      "under warranty",
+      "extended warranty",
+      "void the warranty"
+    ],
+    "level": 1,
+    "contextSentence": "The laptop comes with a two-year manufacturer warranty."
+  },
+  "delivery": {
+    "id": "vocab-exp-11",
+    "word": "delivery",
+    "ipa": "/dɪˈlɪv.ər.i/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "The act of bringing goods or packages to a destination.",
+    "vietnamese": "sự giao hàng",
+    "collocations": [
+      "express delivery",
+      "delivery address",
+      "on delivery"
+    ],
+    "level": 1,
+    "contextSentence": "Free delivery is available for orders over fifty dollars."
+  },
+  "bargain": {
+    "id": "vocab-exp-12",
+    "word": "bargain",
+    "ipa": "/ˈbɑː.ɡɪn/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A thing bought or offered for sale much more cheaply than usual.",
+    "vietnamese": "món hời",
+    "collocations": [
+      "real bargain",
+      "strike a bargain",
+      "bargain price"
+    ],
+    "level": 1,
+    "contextSentence": "At half price, that winter coat was a real bargain."
+  },
+  "exchange": {
+    "id": "vocab-exp-13",
+    "word": "exchange",
+    "ipa": "/ɪksˈtʃeɪndʒ/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "The act of giving one thing and receiving another in return.",
+    "vietnamese": "sự trao đổi, đổi trả",
+    "collocations": [
+      "exchange rate",
+      "foreign exchange",
+      "fair exchange"
+    ],
+    "level": 1,
+    "contextSentence": "This store allows a free exchange within fourteen days."
+  },
+  "savings": {
+    "id": "vocab-exp-14",
+    "word": "savings",
+    "ipa": "/ˈseɪ.vɪŋz/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "Money that you have saved over time, usually in a bank.",
+    "vietnamese": "tiền tiết kiệm",
+    "collocations": [
+      "life savings",
+      "savings account",
+      "dip into savings"
+    ],
+    "level": 1,
+    "contextSentence": "She used her savings to pay the deposit on an apartment."
+  },
+  "deposit": {
+    "id": "vocab-exp-15",
+    "word": "deposit",
+    "ipa": "/dɪˈpɒz.ɪt/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A first payment made to secure a purchase or rental.",
+    "vietnamese": "tiền đặt cọc",
+    "collocations": [
+      "security deposit",
+      "pay a deposit",
+      "bank deposit"
+    ],
+    "level": 1,
+    "contextSentence": "Landlords usually ask for a one-month security deposit."
+  },
+  "loan": {
+    "id": "vocab-exp-16",
+    "word": "loan",
+    "ipa": "/ləʊn/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "Money borrowed that is expected to be paid back with interest.",
+    "vietnamese": "khoản vay",
+    "collocations": [
+      "student loan",
+      "bank loan",
+      "pay off a loan"
+    ],
+    "level": 1,
+    "contextSentence": "They applied for a small business loan at the local bank."
+  },
+  "insurance": {
+    "id": "vocab-exp-17",
+    "word": "insurance",
+    "ipa": "/ɪnˈʃʊə.rəns/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "An arrangement guaranteeing compensation for loss, damage, or illness.",
+    "vietnamese": "bảo hiểm",
+    "collocations": [
+      "health insurance",
+      "travel insurance",
+      "insurance policy"
+    ],
+    "level": 1,
+    "contextSentence": "Travel insurance covers medical emergencies abroad."
+  },
+  "symptom": {
+    "id": "vocab-exp-18",
+    "word": "symptom",
+    "ipa": "/ˈsɪmp.təm/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A physical or mental sign that indicates a disease or condition.",
+    "vietnamese": "triệu chứng",
+    "collocations": [
+      "early symptom",
+      "mild symptoms",
+      "treat symptoms"
+    ],
+    "level": 1,
+    "contextSentence": "A persistent cough can be a symptom of a cold or allergy."
+  },
+  "prescription": {
+    "id": "vocab-exp-19",
+    "word": "prescription",
+    "ipa": "/prɪˈskrɪp.ʃən/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A doctor's written order authorizing medicine for a patient.",
+    "vietnamese": "đơn thuốc",
+    "collocations": [
+      "doctor's prescription",
+      "fill a prescription",
+      "prescription drug"
+    ],
+    "level": 1,
+    "contextSentence": "You need a prescription to buy this antibiotic."
+  },
+  "appointment": {
+    "id": "vocab-exp-20",
+    "word": "appointment",
+    "ipa": "/əˈpɔɪnt.mənt/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "An arrangement to meet someone at a fixed time and place.",
+    "vietnamese": "cuộc hẹn",
+    "collocations": [
+      "make an appointment",
+      "miss an appointment",
+      "cancel an appointment"
+    ],
+    "level": 1,
+    "contextSentence": "I have a dental appointment at ten tomorrow morning."
+  },
+  "ingredient": {
+    "id": "vocab-exp-21",
+    "word": "ingredient",
+    "ipa": "/ɪnˈɡriː.di.ənt/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "One of the foods or substances used to make a dish or product.",
+    "vietnamese": "nguyên liệu, thành phần",
+    "collocations": [
+      "fresh ingredients",
+      "key ingredient",
+      "list of ingredients"
+    ],
+    "level": 1,
+    "contextSentence": "Fresh herbs are the secret ingredient in this soup."
+  },
+  "nutrition": {
+    "id": "vocab-exp-22",
+    "word": "nutrition",
+    "ipa": "/njuːˈtrɪʃ.ən/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "The process of getting the food necessary for health and growth.",
+    "vietnamese": "dinh dưỡng",
+    "collocations": [
+      "balanced nutrition",
+      "poor nutrition",
+      "nutrition label"
+    ],
+    "level": 1,
+    "contextSentence": "Good nutrition helps you stay focused throughout the day."
+  },
+  "suitcase": {
+    "id": "vocab-exp-23",
+    "word": "suitcase",
+    "ipa": "/ˈsuːt.keɪs/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A case with a handle used for carrying clothes when traveling.",
+    "vietnamese": "va li",
+    "collocations": [
+      "pack a suitcase",
+      "carry-on suitcase",
+      "heavy suitcase"
+    ],
+    "level": 1,
+    "contextSentence": "Pack a light suitcase so you can move easily at the station."
+  },
+  "itinerary": {
+    "id": "vocab-exp-24",
+    "word": "itinerary",
+    "ipa": "/aɪˈtɪn.ər.ər.i/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A planned route or detailed schedule for a trip.",
+    "vietnamese": "lịch trình chuyến đi",
+    "collocations": [
+      "travel itinerary",
+      "packed itinerary",
+      "flexible itinerary"
+    ],
+    "level": 1,
+    "contextSentence": "Our travel itinerary includes three museums and a river cruise."
+  },
+  "departure": {
+    "id": "vocab-exp-25",
+    "word": "departure",
+    "ipa": "/dɪˈpɑː.tʃər/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "The act of leaving a place, especially to start a journey.",
+    "vietnamese": "sự khởi hành",
+    "collocations": [
+      "departure gate",
+      "departure time",
+      "sudden departure"
+    ],
+    "level": 1,
+    "contextSentence": "Passengers should arrive two hours before departure."
+  },
+  "arrival": {
+    "id": "vocab-exp-26",
+    "word": "arrival",
+    "ipa": "/əˈraɪ.vəl/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "The act of reaching a destination.",
+    "vietnamese": "sự đến nơi",
+    "collocations": [
+      "arrival time",
+      "upon arrival",
+      "new arrival"
+    ],
+    "level": 1,
+    "contextSentence": "Please text me as soon as you confirm your arrival."
+  },
+  "commute": {
+    "id": "vocab-exp-27",
+    "word": "commute",
+    "ipa": "/kəˈmjuːt/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "To travel regularly between home and work or school.",
+    "vietnamese": "đi làm hằng ngày",
+    "collocations": [
+      "daily commute",
+      "long commute",
+      "commute to work"
+    ],
+    "level": 1,
+    "contextSentence": "My morning commute takes forty minutes by train."
+  },
+  "neighborhood": {
+    "id": "vocab-exp-28",
+    "word": "neighborhood",
+    "ipa": "/ˈneɪ.bə.hʊd/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A local area or district within a town or city.",
+    "vietnamese": "khu phố, vùng lân cận",
+    "collocations": [
+      "quiet neighborhood",
+      "local neighborhood",
+      "safe neighborhood"
+    ],
+    "level": 1,
+    "contextSentence": "This is a quiet neighborhood with plenty of cafes."
+  },
+  "accommodation": {
+    "id": "vocab-exp-29",
+    "word": "accommodation",
+    "ipa": "/əˌkɒm.əˈdeɪ.ʃən/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A place to live, stay, or work in.",
+    "vietnamese": "chỗ ở",
+    "collocations": [
+      "rented accommodation",
+      "student accommodation",
+      "book accommodation"
+    ],
+    "level": 1,
+    "contextSentence": "We booked affordable accommodation near the train station."
+  },
+  "volunteer": {
+    "id": "vocab-exp-30",
+    "word": "volunteer",
+    "ipa": "/ˌvɒl.ənˈtɪər/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "Someone who freely offers to do work without being paid.",
+    "vietnamese": "tình nguyện viên",
+    "collocations": [
+      "volunteer work",
+      "local volunteer",
+      "volunteer to help"
+    ],
+    "level": 1,
+    "contextSentence": "Volunteers helped clean up the beach after the storm."
+  },
+  "permission": {
+    "id": "vocab-exp-31",
+    "word": "permission",
+    "ipa": "/pəˈmɪʃ.ən/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "Official consent allowing someone to do something.",
+    "vietnamese": "sự cho phép",
+    "collocations": [
+      "ask for permission",
+      "written permission",
+      "grant permission"
+    ],
+    "level": 1,
+    "contextSentence": "You must ask for permission before recording the meeting."
+  },
+  "instruction": {
+    "id": "vocab-exp-32",
+    "word": "instruction",
+    "ipa": "/ɪnˈstrʌk.ʃən/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "Detailed information telling how something should be done.",
+    "vietnamese": "hướng dẫn, chỉ dẫn",
+    "collocations": [
+      "clear instructions",
+      "follow instructions",
+      "step-by-step instructions"
+    ],
+    "level": 1,
+    "contextSentence": "Follow the instructions on the box to assemble the desk."
+  },
+  "suggestion": {
+    "id": "vocab-exp-33",
+    "word": "suggestion",
+    "ipa": "/səˈdʒes.tʃən/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "An idea or plan put forward for consideration.",
+    "vietnamese": "gợi ý, đề xuất",
+    "collocations": [
+      "make a suggestion",
+      "open to suggestions",
+      "helpful suggestion"
+    ],
+    "level": 1,
+    "contextSentence": "Do you have any suggestions for improving the onboarding flow?"
+  },
+  "apology": {
+    "id": "vocab-exp-34",
+    "word": "apology",
+    "ipa": "/əˈpɒl.ə.dʒi/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A regretful acknowledgement of an offense or failure.",
+    "vietnamese": "lời xin lỗi",
+    "collocations": [
+      "sincere apology",
+      "public apology",
+      "owe an apology"
+    ],
+    "level": 1,
+    "contextSentence": "The company issued a public apology for the service outage."
+  },
+  "confidence": {
+    "id": "vocab-exp-35",
+    "word": "confidence",
+    "ipa": "/ˈkɒn.fɪ.dəns/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A feeling of self-assurance and trust in one's abilities.",
+    "vietnamese": "sự tự tin, niềm tin",
+    "collocations": [
+      "self-confidence",
+      "build confidence",
+      "gain confidence"
+    ],
+    "level": 1,
+    "contextSentence": "Speaking every day builds real confidence in English."
+  },
+  "patience": {
+    "id": "vocab-exp-36",
+    "word": "patience",
+    "ipa": "/ˈpeɪ.ʃəns/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "The ability to wait or deal with problems calmly.",
+    "vietnamese": "sự kiên nhẫn",
+    "collocations": [
+      "lose patience",
+      "test someone's patience",
+      "great patience"
+    ],
+    "level": 1,
+    "contextSentence": "Learning a new skill requires daily patience."
+  },
+  "curiosity": {
+    "id": "vocab-exp-37",
+    "word": "curiosity",
+    "ipa": "/ˌkjʊə.riˈɒs.ə.ti/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A strong desire to know or learn something.",
+    "vietnamese": "sự tò mò, ham học hỏi",
+    "collocations": [
+      "out of curiosity",
+      "spark curiosity",
+      "natural curiosity"
+    ],
+    "level": 1,
+    "contextSentence": "Healthy curiosity keeps your mind sharp at any age."
+  },
+  "habit": {
+    "id": "vocab-exp-38",
+    "word": "habit",
+    "ipa": "/ˈhæb.ɪt/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A settled or regular tendency or practice.",
+    "vietnamese": "thói quen",
+    "collocations": [
+      "daily habit",
+      "break a habit",
+      "form a habit"
+    ],
+    "level": 1,
+    "contextSentence": "Reading ten pages before bed is a great daily habit."
+  },
+  "mistake": {
+    "id": "vocab-exp-39",
+    "word": "mistake",
+    "ipa": "/mɪˈsteɪk/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "An action or judgment that is misguided or wrong.",
+    "vietnamese": "lỗi sai, nhầm lẫn",
+    "collocations": [
+      "common mistake",
+      "learn from mistakes",
+      "by mistake"
+    ],
+    "level": 1,
+    "contextSentence": "Making mistakes is a normal part of mastering pronunciation."
+  },
+  "progress": {
+    "id": "vocab-exp-40",
+    "word": "progress",
+    "ipa": "/ˈprəʊ.ɡres/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "Forward movement toward a goal or higher stage.",
+    "vietnamese": "sự tiến bộ",
+    "collocations": [
+      "make progress",
+      "steady progress",
+      "track progress"
+    ],
+    "level": 1,
+    "contextSentence": "You can track your weekly progress in the analytics tab."
+  },
+  "negotiate": {
+    "id": "vocab-exp-41",
+    "word": "negotiate",
+    "ipa": "/nɪˈɡəʊ.ʃi.eɪt/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "To discuss terms in order to reach a formal agreement.",
+    "vietnamese": "đàm phán, thương lượng",
+    "collocations": [
+      "negotiate a deal",
+      "negotiate terms",
+      "negotiate with clients"
+    ],
+    "level": 2,
+    "contextSentence": "She managed to negotiate a higher starting salary."
+  },
+  "collaborate": {
+    "id": "vocab-exp-42",
+    "word": "collaborate",
+    "ipa": "/kəˈlæb.ə.reɪt/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "To work jointly with others on an activity or project.",
+    "vietnamese": "cộng tác, phối hợp",
+    "collocations": [
+      "collaborate closely",
+      "collaborate on a project",
+      "cross-team collaboration"
+    ],
+    "level": 2,
+    "contextSentence": "Designers and engineers collaborate closely on every release."
+  },
+  "delegate": {
+    "id": "vocab-exp-43",
+    "word": "delegate",
+    "ipa": "/ˈdel.ɪ.ɡeɪt/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "To entrust a task or responsibility to another person.",
+    "vietnamese": "ủy quyền, giao việc",
+    "collocations": [
+      "delegate tasks",
+      "delegate authority",
+      "learn to delegate"
+    ],
+    "level": 2,
+    "contextSentence": "Good managers know when to delegate routine tasks."
+  },
+  "prioritize": {
+    "id": "vocab-exp-44",
+    "word": "prioritize",
+    "ipa": "/praɪˈɒr.ə.taɪz/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "To arrange tasks or items in order of importance.",
+    "vietnamese": "ưu tiên",
+    "collocations": [
+      "prioritize tasks",
+      "prioritize safety",
+      "top priority"
+    ],
+    "level": 2,
+    "contextSentence": "We should prioritize fixing the login bug before adding features."
+  },
+  "deadline-driven": {
+    "id": "vocab-exp-45",
+    "word": "deadline-driven",
+    "ipa": "/ˈded.laɪn ˌdrɪv.ən/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "Guided or motivated primarily by strict completion dates.",
+    "vietnamese": "làm việc theo áp lực hạn chót",
+    "collocations": [
+      "deadline-driven team",
+      "deadline-driven project"
+    ],
+    "level": 2,
+    "contextSentence": "In a deadline-driven environment, clear communication saves hours."
+  },
+  "feedback": {
+    "id": "vocab-exp-46",
+    "word": "feedback",
+    "ipa": "/ˈfiːd.bæk/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "Helpful criticism or information given to improve performance.",
+    "vietnamese": "phản hồi, góp ý",
+    "collocations": [
+      "constructive feedback",
+      "ask for feedback",
+      "positive feedback"
+    ],
+    "level": 2,
+    "contextSentence": "Constructive feedback helped me polish the final draft."
+  },
+  "stakeholder": {
+    "id": "vocab-exp-47",
+    "word": "stakeholder",
+    "ipa": "/ˈsteɪkˌhəʊl.dər/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A person or group with an interest or concern in a project.",
+    "vietnamese": "bên liên quan",
+    "collocations": [
+      "key stakeholder",
+      "stakeholder meeting",
+      "align stakeholders"
+    ],
+    "level": 2,
+    "contextSentence": "All key stakeholders approved the quarterly roadmap."
+  },
+  "milestone": {
+    "id": "vocab-exp-48",
+    "word": "milestone",
+    "ipa": "/ˈmaɪl.stəʊn/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A significant stage or event in the development of something.",
+    "vietnamese": "cột mốc quan trọng",
+    "collocations": [
+      "major milestone",
+      "reach a milestone",
+      "project milestone"
+    ],
+    "level": 2,
+    "contextSentence": "Shipping the offline Android build was a major milestone."
+  },
+  "bottleneck": {
+    "id": "vocab-exp-49",
+    "word": "bottleneck",
+    "ipa": "/ˈbɒt.əl.nek/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A point of congestion that slows down an entire process.",
+    "vietnamese": "điểm nghẽn",
+    "collocations": [
+      "create a bottleneck",
+      "remove a bottleneck",
+      "supply bottleneck"
+    ],
+    "level": 2,
+    "contextSentence": "Manual testing became the biggest bottleneck in our release cycle."
+  },
+  "streamline": {
+    "id": "vocab-exp-50",
+    "word": "streamline",
+    "ipa": "/ˈstriːm.laɪn/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "To make a system or process simpler and more efficient.",
+    "vietnamese": "tinh giản, tối ưu hóa",
+    "collocations": [
+      "streamline operations",
+      "streamline a process",
+      "streamline workflows"
+    ],
+    "level": 2,
+    "contextSentence": "Automation helped streamline our weekly reporting workflow."
+  },
+  "benchmark": {
+    "id": "vocab-exp-51",
+    "word": "benchmark",
+    "ipa": "/ˈbentʃ.mɑːk/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A standard or point of reference against which things are compared.",
+    "vietnamese": "chuẩn mực, điểm chuẩn",
+    "collocations": [
+      "industry benchmark",
+      "set a benchmark",
+      "benchmark performance"
+    ],
+    "level": 2,
+    "contextSentence": "This battery test sets a new benchmark for mid-range phones."
+  },
+  "scalable": {
+    "id": "vocab-exp-52",
+    "word": "scalable",
+    "ipa": "/ˈskeɪ.lə.bəl/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "Able to be changed in size or capacity to handle growth.",
+    "vietnamese": "có thể mở rộng quy mô",
+    "collocations": [
+      "scalable solution",
+      "highly scalable",
+      "scalable system"
+    ],
+    "level": 2,
+    "contextSentence": "We need a scalable architecture before onboarding more users."
+  },
+  "resilient": {
+    "id": "vocab-exp-53",
+    "word": "resilient",
+    "ipa": "/rɪˈzɪl.i.ənt/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "Able to recover quickly from difficulties or setbacks.",
+    "vietnamese": "kiên cường, phục hồi nhanh",
+    "collocations": [
+      "economically resilient",
+      "emotionally resilient",
+      "resilient system"
+    ],
+    "level": 2,
+    "contextSentence": "Resilient learners treat difficult feedback as fuel."
+  },
+  "transparent": {
+    "id": "vocab-exp-54",
+    "word": "transparent",
+    "ipa": "/trænsˈpær.ənt/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "Open, honest, and easy to understand without hidden motives.",
+    "vietnamese": "minh bạch, rõ ràng",
+    "collocations": [
+      "transparent pricing",
+      "transparent process",
+      "be transparent"
+    ],
+    "level": 2,
+    "contextSentence": "The team kept pricing transparent from day one."
+  },
+  "accountable": {
+    "id": "vocab-exp-55",
+    "word": "accountable",
+    "ipa": "/əˈkaʊn.tə.bəl/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "Required or expected to justify actions or decisions.",
+    "vietnamese": "chịu trách nhiệm",
+    "collocations": [
+      "hold accountable",
+      "fully accountable",
+      "socially accountable"
+    ],
+    "level": 2,
+    "contextSentence": "Leaders should hold themselves accountable for missed goals."
+  },
+  "proactive": {
+    "id": "vocab-exp-56",
+    "word": "proactive",
+    "ipa": "/ˌprəʊˈæk.tɪv/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "Creating or controlling a situation rather than just reacting.",
+    "vietnamese": "chủ động",
+    "collocations": [
+      "proactive approach",
+      "stay proactive",
+      "proactive measures"
+    ],
+    "level": 2,
+    "contextSentence": "Taking a proactive approach prevents small issues from escalating."
+  },
+  "constructive": {
+    "id": "vocab-exp-57",
+    "word": "constructive",
+    "ipa": "/kənˈstrʌk.tɪv/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "Serving a useful purpose and tending to build up or improve.",
+    "vietnamese": "mang tính xây dựng",
+    "collocations": [
+      "constructive criticism",
+      "constructive dialogue",
+      "constructive feedback"
+    ],
+    "level": 2,
+    "contextSentence": "Keep the discussion constructive so everyone feels heard."
+  },
+  "adaptable": {
+    "id": "vocab-exp-58",
+    "word": "adaptable",
+    "ipa": "/əˈdæp.tə.bəl/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "Able to adjust to new conditions or different uses.",
+    "vietnamese": "dễ thích nghi, linh hoạt",
+    "collocations": [
+      "highly adaptable",
+      "adaptable mindset",
+      "adaptable design"
+    ],
+    "level": 2,
+    "contextSentence": "An adaptable workflow lets teams pivot without chaos."
+  },
+  "authentic": {
+    "id": "vocab-exp-59",
+    "word": "authentic",
+    "ipa": "/ɔːˈθen.tɪk/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "Genuine, real, and not a copy or imitation.",
+    "vietnamese": "chân thực, nguyên bản",
+    "collocations": [
+      "authentic voice",
+      "authentic materials",
+      "feel authentic"
+    ],
+    "level": 2,
+    "contextSentence": "Reading authentic articles exposes you to natural phrasing."
+  },
+  "sustainable": {
+    "id": "vocab-exp-60",
+    "word": "sustainable",
+    "ipa": "/səˈsteɪ.nə.bəl/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "Able to be maintained at a steady level over the long term.",
+    "vietnamese": "bền vững",
+    "collocations": [
+      "sustainable growth",
+      "sustainable habit",
+      "environmentally sustainable"
+    ],
+    "level": 2,
+    "contextSentence": "Twenty minutes a day is a much more sustainable study pace."
+  },
+  "affordable": {
+    "id": "vocab-exp-61",
+    "word": "affordable",
+    "ipa": "/əˈfɔː.də.bəl/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "Inexpensive enough for ordinary people to buy.",
+    "vietnamese": "giá cả phải chăng",
+    "collocations": [
+      "affordable housing",
+      "affordable price",
+      "remain affordable"
+    ],
+    "level": 2,
+    "contextSentence": "Public transit makes the city more affordable for students."
+  },
+  "convenient": {
+    "id": "vocab-exp-62",
+    "word": "convenient",
+    "ipa": "/kənˈviː.ni.ənt/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "Fitting well with a person's needs, activities, and plans.",
+    "vietnamese": "thuận tiện, tiện lợi",
+    "collocations": [
+      "convenient location",
+      "mutually convenient",
+      "highly convenient"
+    ],
+    "level": 2,
+    "contextSentence": "Offline mode is especially convenient during long flights."
+  },
+  "reliable": {
+    "id": "vocab-exp-63",
+    "word": "reliable",
+    "ipa": "/rɪˈlaɪ.ə.bəl/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "Consistently good in quality or performance; able to be trusted.",
+    "vietnamese": "đáng tin cậy",
+    "collocations": [
+      "reliable source",
+      "reliable data",
+      "proven reliable"
+    ],
+    "level": 2,
+    "contextSentence": "Always verify statistics from a reliable primary source."
+  },
+  "thorough": {
+    "id": "vocab-exp-64",
+    "word": "thorough",
+    "ipa": "/ˈθʌr.ə/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "Complete with regard to every detail; not superficial.",
+    "vietnamese": "kỹ lưỡng, thấu đáo",
+    "collocations": [
+      "thorough review",
+      "thorough research",
+      "thorough check"
+    ],
+    "level": 2,
+    "contextSentence": "She did a thorough audit of the app's mobile screens."
+  },
+  "efficient": {
+    "id": "vocab-exp-65",
+    "word": "efficient",
+    "ipa": "/ɪˈfɪʃ.ənt/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "Achieving maximum productivity with minimum wasted effort.",
+    "vietnamese": "hiệu quả, tối ưu",
+    "collocations": [
+      "energy efficient",
+      "time-efficient",
+      "efficient workflow"
+    ],
+    "level": 2,
+    "contextSentence": "Spaced repetition is a highly efficient way to retain words."
+  },
+  "compelling": {
+    "id": "vocab-exp-66",
+    "word": "compelling",
+    "ipa": "/kəmˈpel.ɪŋ/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "Evoking interest, attention, or admiration in a powerful way.",
+    "vietnamese": "thuyết phục, lôi cuốn",
+    "collocations": [
+      "compelling argument",
+      "compelling story",
+      "compelling evidence"
+    ],
+    "level": 2,
+    "contextSentence": "She presented a compelling case for redesigning the home screen."
+  },
+  "nuance": {
+    "id": "vocab-exp-67",
+    "word": "nuance",
+    "ipa": "/ˈnjuː.ɑːns/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A subtle difference in meaning, expression, or tone.",
+    "vietnamese": "sắc thái tinh tế",
+    "collocations": [
+      "subtle nuance",
+      "cultural nuance",
+      "capture the nuance"
+    ],
+    "level": 2,
+    "contextSentence": "Understanding nuance helps you choose the right word in context."
+  },
+  "blueprint": {
+    "id": "vocab-exp-68",
+    "word": "blueprint",
+    "ipa": "/ˈbluː.prɪnt/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A detailed plan or design guide for achieving something.",
+    "vietnamese": "bản thiết kế, kế hoạch chi tiết",
+    "collocations": [
+      "detailed blueprint",
+      "strategic blueprint",
+      "follow a blueprint"
+    ],
+    "level": 2,
+    "contextSentence": "The curriculum serves as a clear blueprint for daily study."
+  },
+  "viewpoint": {
+    "id": "vocab-exp-69",
+    "word": "viewpoint",
+    "ipa": "/ˈvjuː.pɔɪnt/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A person's particular way of thinking about or judging something.",
+    "vietnamese": "quan điểm, góc nhìn",
+    "collocations": [
+      "from a viewpoint",
+      "different viewpoints",
+      "personal viewpoint"
+    ],
+    "level": 2,
+    "contextSentence": "Consider the customer's viewpoint before changing the layout."
+  },
+  "compromise": {
+    "id": "vocab-exp-70",
+    "word": "compromise",
+    "ipa": "/ˈkɒm.prə.maɪz/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "An agreement reached by each side making concessions.",
+    "vietnamese": "sự thỏa hiệp",
+    "collocations": [
+      "reach a compromise",
+      "fair compromise",
+      "without compromise"
+    ],
+    "level": 2,
+    "contextSentence": "Both teams reached a fair compromise on the launch date."
+  },
+  "hurdle": {
+    "id": "vocab-exp-71",
+    "word": "hurdle",
+    "ipa": "/ˈhɜː.dəl/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A problem or difficulty that must be overcome.",
+    "vietnamese": "rào cản, trở ngại",
+    "collocations": [
+      "overcome a hurdle",
+      "first hurdle",
+      "major hurdle"
+    ],
+    "level": 2,
+    "contextSentence": "Pronouncing final consonants is a common hurdle for learners."
+  },
+  "breakthrough": {
+    "id": "vocab-exp-72",
+    "word": "breakthrough",
+    "ipa": "/ˈbreɪk.θruː/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "A sudden, dramatic, and important discovery or development.",
+    "vietnamese": "bước đột phá",
+    "collocations": [
+      "major breakthrough",
+      "scientific breakthrough",
+      "achieve a breakthrough"
+    ],
+    "level": 2,
+    "contextSentence": "Hearing native podcasts daily triggered a listening breakthrough."
+  },
+  "momentum": {
+    "id": "vocab-exp-73",
+    "word": "momentum",
+    "ipa": "/məʊˈmen.təm/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "The strength or force gained by motion or a series of events.",
+    "vietnamese": "đà phát triển, động lực",
+    "collocations": [
+      "build momentum",
+      "lose momentum",
+      "gain momentum"
+    ],
+    "level": 2,
+    "contextSentence": "Daily streaks help you keep momentum even on busy days."
+  },
+  "burnout": {
+    "id": "vocab-exp-74",
+    "word": "burnout",
+    "ipa": "/ˈbɜːn.aʊt/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "Physical or mental collapse caused by overwork or stress.",
+    "vietnamese": "kiệt sức, cháy sạch năng lượng",
+    "collocations": [
+      "prevent burnout",
+      "career burnout",
+      "signs of burnout"
+    ],
+    "level": 2,
+    "contextSentence": "Taking real weekends off prevents creative burnout."
+  },
+  "compassion": {
+    "id": "vocab-exp-75",
+    "word": "compassion",
+    "ipa": "/kəmˈpæʃ.ən/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "Sympathetic concern for the sufferings or difficulties of others.",
+    "vietnamese": "lòng trắc ẩn, sự cảm thông",
+    "collocations": [
+      "show compassion",
+      "deep compassion",
+      "act with compassion"
+    ],
+    "level": 2,
+    "contextSentence": "Great teachers correct errors with patience and compassion."
+  },
+  "diplomacy": {
+    "id": "vocab-exp-76",
+    "word": "diplomacy",
+    "ipa": "/dɪˈpləʊ.mə.si/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "Skill in managing negotiations and relationships without arousing hostility.",
+    "vietnamese": "sự khéo léo, ngoại giao",
+    "collocations": [
+      "tact and diplomacy",
+      "corporate diplomacy",
+      "subtle diplomacy"
+    ],
+    "level": 2,
+    "contextSentence": "Resolving team conflict takes patience and quiet diplomacy."
+  },
+  "elaborate": {
+    "id": "vocab-exp-77",
+    "word": "elaborate",
+    "ipa": "/ɪˈlæb.ə.reɪt/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "To explain or develop something in greater detail.",
+    "vietnamese": "giải thích chi tiết, mở rộng ý",
+    "collocations": [
+      "elaborate on a point",
+      "elaborate plan",
+      "ask to elaborate"
+    ],
+    "level": 2,
+    "contextSentence": "Could you elaborate on how the SRS timer schedules reviews?"
+  },
+  "summarize": {
+    "id": "vocab-exp-78",
+    "word": "summarize",
+    "ipa": "/ˈsʌm.ə.raɪz/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "To give a brief statement of the main points of something.",
+    "vietnamese": "tóm tắt",
+    "collocations": [
+      "summarize briefly",
+      "summarize findings",
+      "summarize key points"
+    ],
+    "level": 2,
+    "contextSentence": "Let me summarize our three action items before we wrap up."
+  },
+  "verify": {
+    "id": "vocab-exp-79",
+    "word": "verify",
+    "ipa": "/ˈver.ɪ.faɪ/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "To make sure or demonstrate that something is true or accurate.",
+    "vietnamese": "xác minh, kiểm chứng",
+    "collocations": [
+      "verify facts",
+      "verify identity",
+      "independently verify"
+    ],
+    "level": 2,
+    "contextSentence": "Always verify the numbers before sending the report."
+  },
+  "overwhelm": {
+    "id": "vocab-exp-80",
+    "word": "overwhelm",
+    "ipa": "/ˌəʊ.vəˈwelm/",
+    "pos": "word",
+    "partOfSpeech": "word",
+    "root": "",
+    "definition": "To bury or drown beneath a huge mass of tasks or emotions.",
+    "vietnamese": "làm choáng ngợp, quá tải",
+    "collocations": [
+      "feel overwhelmed",
+      "overwhelm the system",
+      "completely overwhelm"
+    ],
+    "level": 2,
+    "contextSentence": "Too many notifications can quickly overwhelm new users."
+  },
   "get up": {
     "id": "vocab-a2-pl-1",
     "word": "get up",
@@ -14239,7 +15598,7 @@
   "chiasmus": {
     "id": "rhetoric-1",
     "word": "Chiasmus",
-    "ipa": "",
+    "ipa": "/kaɪˈæz.məs/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek khiasmos (crossing, diagonal arrangement), from khiazein (to mark with an X, chi).",
@@ -14255,7 +15614,7 @@
   "antimetabole": {
     "id": "rhetoric-2",
     "word": "Antimetabole",
-    "ipa": "",
+    "ipa": "/ˌæn.ti.məˈtæb.ə.li/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek anti- (against) + metabole (turning about, change).",
@@ -14271,7 +15630,7 @@
   "anaphora": {
     "id": "rhetoric-3",
     "word": "Anaphora",
-    "ipa": "",
+    "ipa": "/əˈnæf.ər.ə/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek ana- (back, again) + pherein (to carry, bear).",
@@ -14287,7 +15646,7 @@
   "epistrophe": {
     "id": "rhetoric-4",
     "word": "Epistrophe",
-    "ipa": "",
+    "ipa": "/ɪˈpɪs.trə.fi/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek epi- (upon, in addition) + strophe (turning). Also termed Epiphora.",
@@ -14303,7 +15662,7 @@
   "symploce": {
     "id": "rhetoric-5",
     "word": "Symploce",
-    "ipa": "",
+    "ipa": "/ˈsɪm.plə.si/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek syn- (together) + plekein (to plait, intertwine).",
@@ -14319,7 +15678,7 @@
   "anadiplosis": {
     "id": "rhetoric-6",
     "word": "Anadiplosis",
-    "ipa": "",
+    "ipa": "/ˌæn.ə.dɪˈploʊ.sɪs/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek ana- (again) + diplooun (to double).",
@@ -14335,7 +15694,7 @@
   "epanalepsis": {
     "id": "rhetoric-7",
     "word": "Epanalepsis",
-    "ipa": "",
+    "ipa": "/ˌɛp.ə.nəˈlɛp.sɪs/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek epi- (in addition) + ana- (again) + lambanein (to take).",
@@ -14351,7 +15710,7 @@
   "polysyndeton": {
     "id": "rhetoric-8",
     "word": "Polysyndeton",
-    "ipa": "",
+    "ipa": "/ˌpɒl.iˈsɪn.dɪ.tɒn/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek poly- (many) + syndetos (bound together with conjunctions).",
@@ -14367,7 +15726,7 @@
   "asyndeton": {
     "id": "rhetoric-9",
     "word": "Asyndeton",
-    "ipa": "",
+    "ipa": "/əˈsɪn.dɪ.tɒn/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek a- (not, without) + syndetos (bound together).",
@@ -14383,7 +15742,7 @@
   "zeugma": {
     "id": "rhetoric-10",
     "word": "Zeugma",
-    "ipa": "",
+    "ipa": "/ˈzjuːɡ.mə/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek zeugnunai (to yoke, join together).",
@@ -14399,7 +15758,7 @@
   "syllepsis": {
     "id": "rhetoric-11",
     "word": "Syllepsis",
-    "ipa": "",
+    "ipa": "/sɪˈlɛp.sɪs/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek syn- (together) + lambanein (to take). Closely related to Zeugma.",
@@ -14415,7 +15774,7 @@
   "litotes": {
     "id": "rhetoric-12",
     "word": "Litotes",
-    "ipa": "",
+    "ipa": "/ˈlaɪ.tə.tiːz/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek litos (plain, small, slender).",
@@ -14431,7 +15790,7 @@
   "hypophora": {
     "id": "rhetoric-13",
     "word": "Hypophora",
-    "ipa": "",
+    "ipa": "/haɪˈpɒf.ər.ə/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek hypo- (under) + pherein (to carry, put forward).",
@@ -14447,7 +15806,7 @@
   "procatalepsis": {
     "id": "rhetoric-14",
     "word": "Procatalepsis",
-    "ipa": "",
+    "ipa": "/ˌproʊ.kæt.əˈlɛp.sɪs/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek pro- (before) + katalambanein (to seize upon, anticipate). Also termed Prolepsis.",
@@ -14463,7 +15822,7 @@
   "antithesis": {
     "id": "rhetoric-15",
     "word": "Antithesis",
-    "ipa": "",
+    "ipa": "/ænˈtɪθ.ə.sɪs/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek anti- (against) + tithenai (to place, set).",
@@ -14479,7 +15838,7 @@
   "oxymoron": {
     "id": "rhetoric-16",
     "word": "Oxymoron",
-    "ipa": "",
+    "ipa": "/ˌɒk.sɪˈmɔː.rɒn/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek oxys (sharp) + moros (foolish, dull) -> literally 'pointedly foolish'.",
@@ -14495,7 +15854,7 @@
   "paradox": {
     "id": "rhetoric-17",
     "word": "Paradox",
-    "ipa": "",
+    "ipa": "/ˈpær.ə.dɒks/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek para- (contrary to) + doxa (opinion, expectation).",
@@ -14511,7 +15870,7 @@
   "hyperbaton": {
     "id": "rhetoric-18",
     "word": "Hyperbaton",
-    "ipa": "",
+    "ipa": "/haɪˈpɜː.bə.tɒn/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek hyper- (over) + bainein (to step) -> 'stepping over'.",
@@ -14527,7 +15886,7 @@
   "anastrophe": {
     "id": "rhetoric-19",
     "word": "Anastrophe",
-    "ipa": "",
+    "ipa": "/əˈnæs.trə.fi/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek ana- (back, upside down) + strephein (to turn).",
@@ -14543,7 +15902,7 @@
   "parenthesis": {
     "id": "rhetoric-20",
     "word": "Parenthesis",
-    "ipa": "",
+    "ipa": "/pəˈrɛn.θə.sɪs/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek para- (beside) + en- (in) + tithenai (to place).",
@@ -14559,7 +15918,7 @@
   "apposition": {
     "id": "rhetoric-21",
     "word": "Apposition",
-    "ipa": "",
+    "ipa": "/ˌæp.əˈzɪʃ.ən/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Latin ad- (to) + ponere (to place) -> appositio.",
@@ -14575,7 +15934,7 @@
   "ellipsis": {
     "id": "rhetoric-22",
     "word": "Ellipsis",
-    "ipa": "",
+    "ipa": "/ɪˈlɪp.sɪs/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek elleipein (to leave out, fall short).",
@@ -14591,7 +15950,7 @@
   "aposiopesis": {
     "id": "rhetoric-23",
     "word": "Aposiopesis",
-    "ipa": "",
+    "ipa": "/ˌæp.ə.saɪ.əˈpiː.sɪs/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek apo- (away) + siopan (to be silent) -> 'becoming silent'.",
@@ -14607,7 +15966,7 @@
   "paralipsis": {
     "id": "rhetoric-24",
     "word": "Paralipsis",
-    "ipa": "",
+    "ipa": "/ˌpær.əˈlaɪp.sɪs/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek para- (beside) + leipein (to leave). Also known as Apophasis or Praeteritio.",
@@ -14623,7 +15982,7 @@
   "epizeuxis": {
     "id": "rhetoric-25",
     "word": "Epizeuxis",
-    "ipa": "",
+    "ipa": "/ˌɛp.ɪˈzjuːk.sɪs/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek epi- (upon) + zeugnunai (to yoke, join together).",
@@ -14639,7 +15998,7 @@
   "diacope": {
     "id": "rhetoric-26",
     "word": "Diacope",
-    "ipa": "",
+    "ipa": "/daɪˈæk.ə.pi/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek dia- (through) + koptein (to cut) -> 'cutting in two'.",
@@ -14655,7 +16014,7 @@
   "polyptoton": {
     "id": "rhetoric-27",
     "word": "Polyptoton",
-    "ipa": "",
+    "ipa": "/ˌpɒl.ɪpˈtoʊ.tɒn/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek poly- (many) + ptosis (case, inflection).",
@@ -14671,7 +16030,7 @@
   "antanaclasis": {
     "id": "rhetoric-28",
     "word": "Antanaclasis",
-    "ipa": "",
+    "ipa": "/ˌæn.tæn.əˈklæ.sɪs/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek anti- (against) + anaklan (to bend back, reflect).",
@@ -14687,7 +16046,7 @@
   "paronomasia": {
     "id": "rhetoric-29",
     "word": "Paronomasia",
-    "ipa": "",
+    "ipa": "/ˌpær.ə.nəˈmeɪ.ʒə/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek para- (beside) + onomazein (to name) -> 'play on words'.",
@@ -14703,7 +16062,7 @@
   "metaphor": {
     "id": "rhetoric-30",
     "word": "Metaphor",
-    "ipa": "",
+    "ipa": "/ˈmɛt.ə.fɔːr/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek meta- (across, over) + pherein (to carry).",
@@ -14719,7 +16078,7 @@
   "simile": {
     "id": "rhetoric-31",
     "word": "Simile",
-    "ipa": "",
+    "ipa": "/ˈsɪm.ɪ.li/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Latin similis (like, resembling).",
@@ -14735,7 +16094,7 @@
   "metonymy": {
     "id": "rhetoric-32",
     "word": "Metonymy",
-    "ipa": "",
+    "ipa": "/mɪˈtɒn.ɪ.mi/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek meta- (change) + onyma (name).",
@@ -14751,7 +16110,7 @@
   "synecdoche": {
     "id": "rhetoric-33",
     "word": "Synecdoche",
-    "ipa": "",
+    "ipa": "/sɪˈnɛk.də.ki/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek syn- (together) + ekdekhesthai (to understand, take up).",
@@ -14767,7 +16126,7 @@
   "catachresis": {
     "id": "rhetoric-34",
     "word": "Catachresis",
-    "ipa": "",
+    "ipa": "/ˌkæt.əˈkriː.sɪs/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek kata- (down, against) + khresthai (to use) -> 'misuse, strained metaphor'.",
@@ -14783,7 +16142,7 @@
   "personification": {
     "id": "rhetoric-35",
     "word": "Personification",
-    "ipa": "",
+    "ipa": "/pəˌsɒn.ɪ.fɪˈkeɪ.ʃən/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Latin persona (mask, person) + facere (to make). Also termed Prosopopoeia.",
@@ -14799,7 +16158,7 @@
   "anthropomorphism": {
     "id": "rhetoric-36",
     "word": "Anthropomorphism",
-    "ipa": "",
+    "ipa": "/ˌæn.θrə.pəˈmɔː.fɪ.zəm/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek anthropos (human) + morphe (form).",
@@ -14815,7 +16174,7 @@
   "hyperbole": {
     "id": "rhetoric-37",
     "word": "Hyperbole",
-    "ipa": "",
+    "ipa": "/haɪˈpɜː.bə.li/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek hyper- (beyond, over) + ballein (to throw).",
@@ -14831,7 +16190,7 @@
   "meiosis": {
     "id": "rhetoric-38",
     "word": "Meiosis",
-    "ipa": "",
+    "ipa": "/maɪˈoʊ.sɪs/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek meioun (to lessen, diminish).",
@@ -14847,7 +16206,7 @@
   "euphemism": {
     "id": "rhetoric-39",
     "word": "Euphemism",
-    "ipa": "",
+    "ipa": "/ˈjuː.fə.mɪ.zəm/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek eu- (good, well) + pheme (speech, speaking).",
@@ -14863,7 +16222,7 @@
   "dysphemism": {
     "id": "rhetoric-40",
     "word": "Dysphemism",
-    "ipa": "",
+    "ipa": "/ˈdɪs.fə.mɪ.zəm/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek dys- (bad, abnormal) + pheme (speech).",
@@ -14879,7 +16238,7 @@
   "irony": {
     "id": "rhetoric-41",
     "word": "Irony",
-    "ipa": "",
+    "ipa": "/ˈaɪ.rə.ni/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek eironeia (dissimulation, assumed ignorance).",
@@ -14895,7 +16254,7 @@
   "sarcasm": {
     "id": "rhetoric-42",
     "word": "Sarcasm",
-    "ipa": "",
+    "ipa": "/ˈsɑː.kæz.əm/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek sarkazein (to tear flesh, bite the lips in rage).",
@@ -14911,7 +16270,7 @@
   "apostrophe": {
     "id": "rhetoric-43",
     "word": "Apostrophe",
-    "ipa": "",
+    "ipa": "/əˈpɒs.trə.fi/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek apo- (away) + strephein (to turn) -> 'turning away'.",
@@ -14927,7 +16286,7 @@
   "erotema": {
     "id": "rhetoric-44",
     "word": "Erotema",
-    "ipa": "",
+    "ipa": "/ˌɛr.əˈtiː.mə/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek erotan (to ask a question). Rhetorical Question.",
@@ -14943,7 +16302,7 @@
   "pleonasm": {
     "id": "rhetoric-45",
     "word": "Pleonasm",
-    "ipa": "",
+    "ipa": "/ˈpliː.ə.næz.əm/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek pleonazein (to be superfluous, abundant).",
@@ -14959,7 +16318,7 @@
   "tautology": {
     "id": "rhetoric-46",
     "word": "Tautology",
-    "ipa": "",
+    "ipa": "/tɔːˈtɒl.ə.dʒi/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek tauto- (the same) + logos (word, saying).",
@@ -14975,7 +16334,7 @@
   "periphrasis": {
     "id": "rhetoric-47",
     "word": "Periphrasis",
-    "ipa": "",
+    "ipa": "/pəˈrɪf.rə.sɪs/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek peri- (around) + phrazein (to declare, speak).",
@@ -14991,7 +16350,7 @@
   "kenning": {
     "id": "rhetoric-48",
     "word": "Kenning",
-    "ipa": "",
+    "ipa": "/ˈkɛn.ɪŋ/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Old Norse kenna (to know, perceive, name).",
@@ -15007,7 +16366,7 @@
   "onomatopoeia": {
     "id": "rhetoric-49",
     "word": "Onomatopoeia",
-    "ipa": "",
+    "ipa": "/ˌɒn.ə.mæt.əˈpiː.ə/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek onoma (name) + poiein (to make).",
@@ -15023,7 +16382,7 @@
   "alliteration": {
     "id": "rhetoric-50",
     "word": "Alliteration",
-    "ipa": "",
+    "ipa": "/əˌlɪt.əˈreɪ.ʃən/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Latin ad- (to) + littera (letter) -> alliteratio.",
@@ -15039,7 +16398,7 @@
   "assonance": {
     "id": "rhetoric-51",
     "word": "Assonance",
-    "ipa": "",
+    "ipa": "/ˈæs.ə.nəns/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Latin ad- (to) + sonare (to sound) -> assonare.",
@@ -15055,7 +16414,7 @@
   "consonance": {
     "id": "rhetoric-52",
     "word": "Consonance",
-    "ipa": "",
+    "ipa": "/ˈkɒn.sə.nəns/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Latin con- (together) + sonare (to sound).",
@@ -15071,7 +16430,7 @@
   "cacophony": {
     "id": "rhetoric-53",
     "word": "Cacophony",
-    "ipa": "",
+    "ipa": "/kəˈkɒf.ə.ni/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek kakos (bad, harsh) + phone (sound, voice).",
@@ -15087,7 +16446,7 @@
   "euphony": {
     "id": "rhetoric-54",
     "word": "Euphony",
-    "ipa": "",
+    "ipa": "/ˈjuː.fə.ni/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek eu- (good, well) + phone (sound).",
@@ -15103,7 +16462,7 @@
   "climax": {
     "id": "rhetoric-55",
     "word": "Climax",
-    "ipa": "",
+    "ipa": "/ˈklaɪ.mæks/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek klimax (ladder, staircase). Also termed Auxesis.",
@@ -15119,7 +16478,7 @@
   "anticlimax": {
     "id": "rhetoric-56",
     "word": "Anticlimax",
-    "ipa": "",
+    "ipa": "/ˌæn.tiˈklaɪ.mæks/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek anti- (against) + klimax (ladder). Also termed Bathos.",
@@ -15135,7 +16494,7 @@
   "tricolon": {
     "id": "rhetoric-57",
     "word": "Tricolon",
-    "ipa": "",
+    "ipa": "/traɪˈkoʊ.lɒn/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek tri- (three) + kolon (limb, clause) -> 'three-limbed'.",
@@ -15151,7 +16510,7 @@
   "tetracolon": {
     "id": "rhetoric-58",
     "word": "Tetracolon",
-    "ipa": "",
+    "ipa": "/tɛˈtræk.ə.lɒn/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek tetra- (four) + kolon (limb, clause).",
@@ -15167,7 +16526,7 @@
   "isocolon": {
     "id": "rhetoric-59",
     "word": "Isocolon",
-    "ipa": "",
+    "ipa": "/ˌaɪ.səˈkoʊ.lɒn/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek isos (equal) + kolon (clause).",
@@ -15183,7 +16542,7 @@
   "bicolon": {
     "id": "rhetoric-60",
     "word": "Bicolon",
-    "ipa": "",
+    "ipa": "/baɪˈkoʊ.lɒn/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Latin bi- (two) + Greek kolon (clause).",
@@ -15199,7 +16558,7 @@
   "hendiatris": {
     "id": "rhetoric-61",
     "word": "Hendiatris",
-    "ipa": "",
+    "ipa": "/hɛnˈdaɪ.ə.trɪs/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek hen dia treis (one through three).",
@@ -15215,7 +16574,7 @@
   "hendiadys": {
     "id": "rhetoric-62",
     "word": "Hendiadys",
-    "ipa": "",
+    "ipa": "/hɛnˈdaɪ.ə.dɪs/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek hen dia dyoin (one through two).",
@@ -15231,7 +16590,7 @@
   "anthimeria": {
     "id": "rhetoric-63",
     "word": "Anthimeria",
-    "ipa": "",
+    "ipa": "/ˌæn.θɪˈmɪər.i.ə/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek anti- (against) + meros (part).",
@@ -15247,7 +16606,7 @@
   "enallage": {
     "id": "rhetoric-64",
     "word": "Enallage",
-    "ipa": "",
+    "ipa": "/ɪˈnæl.ə.dʒi/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek en- (in) + allassein (to change).",
@@ -15263,7 +16622,7 @@
   "hypallage": {
     "id": "rhetoric-65",
     "word": "Hypallage",
-    "ipa": "",
+    "ipa": "/haɪˈpæl.ə.dʒi/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek hypo- (under) + allassein (to change, exchange). Transferred Epithet.",
@@ -15279,7 +16638,7 @@
   "synesthesia": {
     "id": "rhetoric-66",
     "word": "Synesthesia",
-    "ipa": "",
+    "ipa": "/ˌsɪn.ɪsˈθiː.ʒə/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek syn- (together) + aisthesis (sensation, perception).",
@@ -15295,7 +16654,7 @@
   "epiphonema": {
     "id": "rhetoric-67",
     "word": "Epiphonema",
-    "ipa": "",
+    "ipa": "/ˌɛp.ɪ.fəˈniː.mə/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek epi- (upon) + phonein (to call out).",
@@ -15311,7 +16670,7 @@
   "sententia": {
     "id": "rhetoric-68",
     "word": "Sententia",
-    "ipa": "",
+    "ipa": "/sɛnˈtɛn.ti.ə/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Latin sentire (to feel, judge) -> sentence, maxim, aphorism.",
@@ -15327,7 +16686,7 @@
   "exemplum": {
     "id": "rhetoric-69",
     "word": "Exemplum",
-    "ipa": "",
+    "ipa": "/ɪɡˈzɛm.pləm/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Latin exemplum (sample, model, example).",
@@ -15343,7 +16702,7 @@
   "amplificatio": {
     "id": "rhetoric-70",
     "word": "Amplificatio",
-    "ipa": "",
+    "ipa": "/ˌæm.plɪ.fɪˈkeɪ.ʃi.oʊ/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Latin amplus (large) + facere (to make). Amplification.",
@@ -15359,7 +16718,7 @@
   "enumeratio": {
     "id": "rhetoric-71",
     "word": "Enumeratio",
-    "ipa": "",
+    "ipa": "/ɪˌnjuː.məˈreɪ.ʃi.oʊ/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Latin e- (out) + numerus (number).",
@@ -15375,7 +16734,7 @@
   "distinctio": {
     "id": "rhetoric-72",
     "word": "Distinctio",
-    "ipa": "",
+    "ipa": "/dɪˈstɪŋk.ti.oʊ/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Latin dis- (apart) + stinguere (to prick, mark) -> distinctio.",
@@ -15391,7 +16750,7 @@
   "aporia": {
     "id": "rhetoric-73",
     "word": "Aporia",
-    "ipa": "",
+    "ipa": "/əˈpɔːr.i.ə/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek a- (without) + poros (passage, way) -> 'helplessness, impasse'.",
@@ -15407,7 +16766,7 @@
   "anacoluthon": {
     "id": "rhetoric-74",
     "word": "Anacoluthon",
-    "ipa": "",
+    "ipa": "/ˌæn.ə.kəˈluː.θɒn/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek an- (not) + akolouthos (following) -> 'inconsistent, not following'.",
@@ -15423,7 +16782,7 @@
   "chrestomathy": {
     "id": "rhetoric-75",
     "word": "Chrestomathy",
-    "ipa": "",
+    "ipa": "/krɛˈstɒm.ə.θi/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek khrestos (useful) + mathein (to learn).",
@@ -15439,7 +16798,7 @@
   "polysyllogism": {
     "id": "rhetoric-76",
     "word": "Polysyllogism",
-    "ipa": "",
+    "ipa": "/ˌpɒl.iˈsɪl.ə.dʒɪ.zəm/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek poly- (many) + syllogismos (reckoning together).",
@@ -15455,7 +16814,7 @@
   "enthymeme": {
     "id": "rhetoric-77",
     "word": "Enthymeme",
-    "ipa": "",
+    "ipa": "/ˈɛn.θɪ.miːm/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek en- (in) + thymos (mind) -> 'in the mind'.",
@@ -15471,7 +16830,7 @@
   "sorites": {
     "id": "rhetoric-78",
     "word": "Sorites",
-    "ipa": "",
+    "ipa": "/səˈraɪ.tiːz/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek soros (heap) -> 'a heap of arguments'.",
@@ -15487,7 +16846,7 @@
   "epimone": {
     "id": "rhetoric-79",
     "word": "Epimone",
-    "ipa": "",
+    "ipa": "/ɪˈpɪm.ə.ni/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek epi- (upon) + menein (to stay, dwell) -> 'dwelling on a point'.",
@@ -15503,7 +16862,7 @@
   "commoratio": {
     "id": "rhetoric-80",
     "word": "Commoratio",
-    "ipa": "",
+    "ipa": "/ˌkɒm.əˈreɪ.ʃi.oʊ/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Latin con- (together) + morari (to delay, linger).",
@@ -15519,7 +16878,7 @@
   "epanorthosis": {
     "id": "rhetoric-81",
     "word": "Epanorthosis",
-    "ipa": "",
+    "ipa": "/ˌɛp.ə.nɔːrˈθoʊ.sɪs/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek epi- (in addition) + ana- (again) + orthoun (to set straight). Correctio.",
@@ -15535,7 +16894,7 @@
   "parataxis": {
     "id": "rhetoric-82",
     "word": "Parataxis",
-    "ipa": "",
+    "ipa": "/ˌpær.əˈtæk.sɪs/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek para- (beside) + taxis (arrangement).",
@@ -15551,7 +16910,7 @@
   "hypotaxis": {
     "id": "rhetoric-83",
     "word": "Hypotaxis",
-    "ipa": "",
+    "ipa": "/ˌhaɪ.pəˈtæk.sɪs/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek hypo- (under) + taxis (arrangement).",
@@ -15567,7 +16926,7 @@
   "periodic sentence": {
     "id": "rhetoric-84",
     "word": "Periodic Sentence",
-    "ipa": "",
+    "ipa": "/ˌpɪər.iˈɒd.ɪk ˈsɛn.təns/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek periodos (circuit, complete cycle).",
@@ -15583,7 +16942,7 @@
   "cumulative sentence": {
     "id": "rhetoric-85",
     "word": "Cumulative Sentence",
-    "ipa": "",
+    "ipa": "/ˈkjuː.mjə.lə.tɪv ˈsɛn.təns/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Latin cumulus (heap, pile) -> loose sentence.",
@@ -15599,7 +16958,7 @@
   "epiplexis": {
     "id": "rhetoric-86",
     "word": "Epiplexis",
-    "ipa": "",
+    "ipa": "/ˌɛp.ɪˈplɛk.sɪs/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek epi- (upon) + plessein (to strike).",
@@ -15615,7 +16974,7 @@
   "bdelygmia": {
     "id": "rhetoric-87",
     "word": "Bdelygmia",
-    "ipa": "",
+    "ipa": "/dɪˈlɪɡ.mi.ə/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek bdelyssomai (to feel sick, abominate).",
@@ -15631,7 +16990,7 @@
   "invective": {
     "id": "rhetoric-88",
     "word": "Invective",
-    "ipa": "",
+    "ipa": "/ɪnˈvɛk.tɪv/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Latin in- (against) + vehere (to carry) -> invectivus.",
@@ -15647,7 +17006,7 @@
   "tapinosis": {
     "id": "rhetoric-89",
     "word": "Tapinosis",
-    "ipa": "",
+    "ipa": "/ˌtæp.ɪˈnoʊ.sɪs/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek tapeinos (low, humble, base).",
@@ -15663,7 +17022,7 @@
   "antirrhesis": {
     "id": "rhetoric-90",
     "word": "Antirrhesis",
-    "ipa": "",
+    "ipa": "/ˌæn.tɪˈriː.sɪs/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek anti- (against) + rhesis (speech, saying).",
@@ -15679,7 +17038,7 @@
   "synchoresis": {
     "id": "rhetoric-91",
     "word": "Synchoresis",
-    "ipa": "",
+    "ipa": "/ˌsɪŋ.kəˈriː.sɪs/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek syn- (with) + chorein (to make room, concede). Concession.",
@@ -15695,7 +17054,7 @@
   "parrhesia": {
     "id": "rhetoric-92",
     "word": "Parrhesia",
-    "ipa": "",
+    "ipa": "/pəˈriː.ʒə/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek pan (all) + rhesis (speech) -> 'candid speech, speaking freely'.",
@@ -15711,7 +17070,7 @@
   "dialogismus": {
     "id": "rhetoric-94",
     "word": "Dialogismus",
-    "ipa": "",
+    "ipa": "/ˌdaɪ.ə.ləˈdʒɪz.məs/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek dialogismos (conversation, consideration).",
@@ -15727,7 +17086,7 @@
   "sermocinatio": {
     "id": "rhetoric-95",
     "word": "Sermocinatio",
-    "ipa": "",
+    "ipa": "/ˌsɜː.mə.sɪˈneɪ.ʃi.oʊ/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Latin sermo (speech, talk) -> imaginary speech.",
@@ -15743,7 +17102,7 @@
   "ethopoeia": {
     "id": "rhetoric-96",
     "word": "Ethopoeia",
-    "ipa": "",
+    "ipa": "/ˌiː.θəˈpiː.ə/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek ethos (character) + poiein (to make). Character portrayal.",
@@ -15759,7 +17118,7 @@
   "charientismos": {
     "id": "rhetoric-97",
     "word": "Charientismos",
-    "ipa": "",
+    "ipa": "/ˌkær.i.ɛnˈtɪz.mɒs/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek kharienzesthai (to show favor, jest pleasantly).",
@@ -15775,7 +17134,7 @@
   "dirimens copulatio": {
     "id": "rhetoric-98",
     "word": "Dirimens Copulatio",
-    "ipa": "",
+    "ipa": "/ˈdɪr.ɪ.mɛnz ˌkɒp.jʊˈleɪ.ʃi.oʊ/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Latin dirimere (to separate) + copulatio (joining). Balance through counter-weight.",
@@ -15791,7 +17150,7 @@
   "metabasis": {
     "id": "rhetoric-99",
     "word": "Metabasis",
-    "ipa": "",
+    "ipa": "/məˈtæb.ə.sɪs/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek meta- (across) + bainein (to step). Transition.",
@@ -15807,7 +17166,7 @@
   "parelcon": {
     "id": "rhetoric-100",
     "word": "Parelcon",
-    "ipa": "",
+    "ipa": "/pəˈrɛl.kɒn/",
     "pos": "rhetorical device",
     "partOfSpeech": "rhetorical device",
     "root": "Greek para- (beside) + helkein (to drag along) -> 'pleonastic addition'.",

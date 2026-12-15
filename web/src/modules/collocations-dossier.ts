@@ -1,5 +1,4 @@
 import { Cefr } from '../core/cefr';
-import { levelsWithContent, levelChipsHtml } from '../core/level-filter';
 import { icon } from '../utils/icons';
 import { AtomicCard } from '../core/atomic-card';
 import { SRSEngine } from '../core/srs-engine';
@@ -11,6 +10,8 @@ import { ScrollAffordance } from '../core/scroll-affordance';
 import { HeaderHUD } from './header-hud';
 import collocationsData from '../assets/data/collocations.json';
 import { t } from '../core/i18n';
+import { openBottomSheet } from '../core/mobile-ui-kit';
+import { attachTapContent } from '../core/gesture-kit';
 import { illustration } from '../utils/illustrations';
 
 export interface CollocationItem {
@@ -97,8 +98,6 @@ export class CollocationsDossier {
 
   public render(): HTMLElement {
     const total = (collocationsData as CollocationItem[]).length;
-    const levelChips = `<button class="hud-btn level-tab ${this.activeLevel === 'ALL' ? 'active' : ''}" data-cefr="ALL" aria-pressed="${this.activeLevel === 'ALL'}">${t('category.all')}</button>`
-      + levelChipsHtml(levelsWithContent(collocationsData as CollocationItem[]), this.activeLevel === 'ALL' ? ('' as Cefr) : this.activeLevel);
     
     const isMobile = typeof window !== 'undefined' && (window.innerWidth <= 768 || (typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 768px)').matches));
     const placeholderText = isMobile
@@ -106,26 +105,6 @@ export class CollocationsDossier {
       : t('placeholder.search_collocations');
 
     this.container.innerHTML = `
-      <!-- Collocation Forge Hero Banner -->
-      <div class="app-hero-banner collocations-hero-banner" style="margin-bottom: var(--space-12, 12px);">
-        <div class="app-hero-banner-content">
-          <span class="telemetry-label" style="color: var(--accent-gold); font-size: var(--font-kicker); font-family: var(--font-mono); font-weight: 700;">
-            ${t('colloc.title', undefined, 'COLLOCATION VAULT')}
-          </span>
-          <h2 style="margin: 0; font-size: var(--font-h3, 16px); font-weight: 700; color: var(--ink-primary); line-height: 1.3;">
-            ${this.viewMode === 'drill' ? t('colloc.active_srs') : t('colloc.full_lexicon', { total: total.toLocaleString() })}
-          </h2>
-          <div style="font-size: var(--font-kicker); color: var(--ink-secondary); display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-            <span>CEFR ${this.activeLevel === 'ALL' ? t('category.all') : this.activeLevel}</span>
-            <span style="white-space: nowrap;"><span style="margin-right: 8px;">•</span>${this.activeCategory === 'DUE' ? t('colloc.srs_due') : this.activeCategory === 'ALL' ? t('category.all_categories') : this.activeCategory === 'EVERYDAY' ? t('category.everyday') : this.activeCategory === 'BUSINESS' ? t('category.business') : this.activeCategory === 'ACADEMIC' ? t('category.academic') : this.activeCategory === 'IDIOMS' ? t('category.idioms') : this.activeCategory}</span>
-            ${this.viewMode === 'drill' ? `<span style="white-space: nowrap;"><span style="margin-right: 8px;">•</span>${t('colloc.total_count', { total: total.toLocaleString() })}</span>` : ''}
-          </div>
-        </div>
-        <div class="app-hero-banner-art">
-          ${illustration('knowledge', { size: 'banner', ariaLabel: t('colloc.title', undefined, 'Collocation Forge') })}
-        </div>
-      </div>
-
       <div class="collocations-mode-header">
         <div class="view-mode-toggle">
           <button class="hud-btn view-toggle-btn ${this.viewMode === 'drill' ? 'active' : ''}" data-view="drill">${icon('zap')} ${t('colloc.active_srs')}</button>
@@ -139,21 +118,14 @@ export class CollocationsDossier {
       </div>
 
       <div class="dossier-control-bar">
-        <div class="dossier-tabs collocations-category-tabs">
-          ${this.viewMode === 'drill' ? `<button class="hud-btn filter-tab ${this.activeCategory === 'DUE' ? 'active' : ''}" data-cat="DUE">${icon('zap')} ${t('colloc.srs_due')}</button>` : ''}
-          <button class="hud-btn filter-tab ${this.activeCategory === 'ALL' ? 'active' : ''}" data-cat="ALL">${t('category.all_categories')}</button>
-          <button class="hud-btn filter-tab ${this.activeCategory === 'EVERYDAY' ? 'active' : ''}" data-cat="EVERYDAY">${t('category.everyday')}</button>
-          <button class="hud-btn filter-tab ${this.activeCategory === 'BUSINESS' ? 'active' : ''}" data-cat="BUSINESS">${t('category.business')}</button>
-          <button class="hud-btn filter-tab ${this.activeCategory === 'ACADEMIC' ? 'active' : ''}" data-cat="ACADEMIC">${t('category.academic')}</button>
-          <button class="hud-btn filter-tab ${this.activeCategory === 'IDIOMS' ? 'active' : ''}" data-cat="IDIOMS">${t('category.idioms')}</button>
+        <div class="collocations-category-tabs">
+          <button type="button" class="ui-filter-pill btn-colloc-filter-pill">
+            <span>${t('common.filter', undefined, 'Filter')}: ${this.activeCategory === 'DUE' ? t('colloc.srs_due') : this.activeCategory === 'ALL' ? t('category.all_categories') : this.activeCategory === 'EVERYDAY' ? t('category.everyday') : this.activeCategory === 'BUSINESS' ? t('category.business') : this.activeCategory === 'ACADEMIC' ? t('category.academic') : t('category.idioms')} ▾</span>
+          </button>
         </div>
         <div class="control-row">
-        ${this.activeCategory === 'DUE' && this.viewMode === 'drill' ? '' : `<div class="vocab-level-selector">
-          <span class="telemetry-label" style="margin-right: 8px;">${t('category.level')}:</span>
-          ${levelChips}
-        </div>`}
         <div class="dossier-search-wrapper">
-          <input type="search" aria-label="Search collocations" class="dossier-search-input" placeholder="${this.escapeHtml(placeholderText)}" value="${this.escapeHtml(this.searchQuery)}" />
+          <input type="search" aria-label="${t('colloc.search_aria', undefined, 'Search collocations')}" class="dossier-search-input" placeholder="${this.escapeHtml(placeholderText)}" value="${this.escapeHtml(this.searchQuery)}" />
         </div>
         </div>
       </div>
@@ -164,6 +136,12 @@ export class CollocationsDossier {
     this.bindEvents();
     if (this.viewMode === 'drill') {
       this.renderCurrentCard();
+      attachTapContent(this.container, '.card-main-text', {
+        onTap: (el) => {
+          const txt = el.textContent?.trim();
+          if (txt) AudioSynthesizer.speak(txt);
+        },
+      });
     } else {
       this.bindDictionaryTableEvents();
     }
@@ -174,11 +152,6 @@ export class CollocationsDossier {
   private getDrillHtml(): string {
     return `
       <div class="dossier-card-slot"></div>
-      <div class="dossier-nav-bar">
-        <button class="hud-btn nav-btn-prev">${icon('arrowLeft')} ${t('action.prev')}</button>
-        <span class="telemetry-value card-counter">${t('colloc.counter', { current: this.currentIndex + 1, total: Math.max(1, this.currentList.length) }, `VAULT ${this.currentIndex + 1} / ${Math.max(1, this.currentList.length)}`)}</span>
-        <button class="hud-btn nav-btn-next">${t('action.next')} ${icon('arrowRight')}</button>
-      </div>
     `;
   }
 
@@ -273,23 +246,29 @@ export class CollocationsDossier {
       });
     });
 
-    // Level chips
-    this.container.querySelectorAll('.level-tab').forEach(chip => {
-      chip.addEventListener('click', () => {
-        this.activeLevel = ((chip as HTMLElement).dataset.cefr as Cefr | 'ALL') || 'ALL';
-        this.filterCards();
-        this.render();
-      });
-    });
-
     // Category tabs
-    const tabs = this.container.querySelectorAll('.filter-tab');
-    tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        const cat = (tab as HTMLElement).dataset.cat || 'ALL';
-        this.activeCategory = cat;
-        this.filterCards();
-        this.render();
+    this.container.querySelector('.btn-colloc-filter-pill')?.addEventListener('click', () => {
+      AudioSynthesizer.play('click');
+      const cats = [
+        ...(this.viewMode === 'drill' ? [{ id: 'DUE', label: t('colloc.srs_due') }] : []),
+        { id: 'ALL', label: t('category.all_categories') },
+        { id: 'EVERYDAY', label: t('category.everyday') },
+        { id: 'BUSINESS', label: t('category.business') },
+        { id: 'ACADEMIC', label: t('category.academic') },
+        { id: 'IDIOMS', label: t('category.idioms') },
+      ];
+      openBottomSheet({
+        title: t('common.filter', undefined, 'Filter'),
+        items: cats.map(c => ({
+          id: c.id,
+          label: c.label,
+          active: this.activeCategory === c.id,
+          onSelect: () => {
+            this.activeCategory = c.id;
+            this.filterCards();
+            this.render();
+          },
+        })),
       });
     });
 
@@ -300,22 +279,10 @@ export class CollocationsDossier {
       this.filterCards();
       if (this.viewMode === 'drill') {
         this.renderCurrentCard();
-        const counter = this.container.querySelector('.card-counter');
-        if (counter) {
-          counter.textContent = t('colloc.counter', { current: this.currentIndex + 1, total: Math.max(1, this.currentList.length) }, `VAULT ${this.currentIndex + 1} / ${Math.max(1, this.currentList.length)}`);
-        }
       } else {
         this.updateDictionaryView();
       }
     });
-
-    // Drill navigation buttons
-    if (this.viewMode === 'drill') {
-      const prevBtn = this.container.querySelector('.nav-btn-prev');
-      const nextBtn = this.container.querySelector('.nav-btn-next');
-      prevBtn?.addEventListener('click', () => this.navigateCard(-1));
-      nextBtn?.addEventListener('click', () => this.navigateCard(1));
-    }
   }
 
   private updateDictionaryView(): void {
@@ -430,13 +397,12 @@ export class CollocationsDossier {
       id: item.id,
       pillar: 'COLLOC',
       category: item.category,
-      indexStr: `[ ${this.currentIndex + 1} / ${this.currentList.length} ]`,
+      indexStr: `${this.currentIndex + 1} / ${this.currentList.length}`,
       statusBadge,
       hideFrontRating: true,
       front: {
         promptLabel: t('colloc.prompt_label', undefined, 'COLLOCATION // RECALL MEANING'),
-        mainText: item.phrase,
-        subText: t('colloc.flip_hint', undefined, 'Activate lexical retrieval before flipping')
+        mainText: item.phrase
       },
       back: {
         promptLabel: t('colloc.meaning_label', undefined, 'TARGET MEANING & USAGE'),

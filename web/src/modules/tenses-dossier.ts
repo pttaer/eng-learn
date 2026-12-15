@@ -12,6 +12,7 @@ import { ProgressionEngine } from '../core/progression-engine';
 import { ScrollAffordance } from '../core/scroll-affordance';
 import tensesData from '../assets/data/tenses-bank.json';
 import { t, getLocale } from '../core/i18n';
+import { openBottomSheet } from '../core/mobile-ui-kit';
 import { illustration } from '../utils/illustrations';
 
 export interface TenseMetadata {
@@ -173,35 +174,14 @@ export class TensesDossier {
         </div>
       </div>
 
-      <div class="tenses-mode-header">
-        <div class="view-mode-toggle" role="tablist" aria-label="Tenses View Modes">
-          <button class="hud-btn view-toggle-btn ${this.viewMode === 'drill' ? 'active' : ''}" data-view="drill" role="tab" aria-selected="${this.viewMode === 'drill'}">
-            ${icon('dice', 12)} <span class="toggle-text-full">${t('tenses.random_drill', { count: this.currentPool.length })}</span><span class="toggle-text-short">${t('tenses.drill_short', undefined, 'Drill')}</span>
-          </button>
-          <button class="hud-btn view-toggle-btn ${this.viewMode === 'gauntlet' ? 'active' : ''}" data-view="gauntlet" data-mode="gauntlet" role="tab" aria-selected="${this.viewMode === 'gauntlet'}">
-            ${icon('target', 12)} <span class="toggle-text-full">${t('tenses.gauntlet')}</span><span class="toggle-text-short">${t('tenses.gauntlet_short', undefined, 'Gauntlet')}</span>
-          </button>
-          <button class="hud-btn view-toggle-btn ${this.viewMode === 'reference' ? 'active' : ''}" data-view="reference" data-mode="codex" role="tab" aria-selected="${this.viewMode === 'reference'}">
-            ${icon('book', 12)} <span class="toggle-text-full">${t('tenses.codex')}</span><span class="toggle-text-short">${t('tenses.codex_short', undefined, 'Codex')}</span>
-          </button>
-        </div>
-
-        <div class="tenses-top-actions">
-          <button class="hud-btn btn-switch-grammar" style="border: none !important; background: transparent !important; box-shadow: none !important; color: var(--cyan, #38bdf8); padding: 4px 6px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
-            <span style="font-size: 14px; font-weight: 700;">&lt;</span> ${t('tenses.advanced_syntax')}
-          </button>
-        </div>
+      <div class="tenses-mode-header" style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button type="button" class="ui-filter-pill btn-tenses-mode-pill">
+          <span>${this.viewMode === 'drill' ? t('tenses.drill_short', undefined, 'Drill') : this.viewMode === 'gauntlet' ? t('tenses.gauntlet_short', undefined, 'Practice') : t('tenses.codex_short', undefined, 'Codex')}${this.viewMode !== 'gauntlet' ? ` · ${this.activeFamily === 'ALL' ? t('tenses.all_tenses') : this.activeFamily === 'PRESENT' ? t('tenses.present') : this.activeFamily === 'PAST' ? t('tenses.past') : t('tenses.future')}` : ''} ▾</span>
+        </button>
       </div>
 
       ${this.viewMode !== 'gauntlet' ? `
         <div class="dossier-control-bar tenses-control-bar ${this.viewMode === 'drill' ? 'drill-control-bar' : ''}">
-          <div class="dossier-tabs tenses-family-tabs">
-            <button class="hud-btn filter-tab ${this.activeFamily === 'ALL' ? 'active' : ''}" data-family="ALL">${t('tenses.all_tenses')}</button>
-            <button class="hud-btn filter-tab ${this.activeFamily === 'PRESENT' ? 'active' : ''}" data-family="PRESENT">${t('tenses.present')}</button>
-            <button class="hud-btn filter-tab ${this.activeFamily === 'PAST' ? 'active' : ''}" data-family="PAST">${t('tenses.past')}</button>
-            <button class="hud-btn filter-tab ${this.activeFamily === 'FUTURE' ? 'active' : ''}" data-family="FUTURE">${t('tenses.future')}</button>
-          </div>
-
           <div class="tenses-dropdown-selector">
             <label for="tense-select" class="telemetry-label" style="margin-right: 8px;">${t('tenses.filter_tense')}</label>
             <select id="tense-select" class="tenses-select-input">
@@ -270,7 +250,8 @@ export class TensesDossier {
     const tenseMeta = (tensesData as any).tenses.find((t: TenseMetadata) => t.id === q.tenseId);
     const isVi = getLocale() === 'vi';
     const vnName = (isVi && tenseMeta) ? tenseMeta.vietnameseName : '';
-    const spokenText = q.prompt.replace(/_{3,}/g, q.blankTarget);
+    // Before answering, read the sentence with a pause instead of the answer
+    const spokenText = q.prompt.replace(/_{3,}/g, this.hasAnswered ? q.blankTarget : "...");
 
     return `
       <div class="tenses-drill-container">
@@ -288,10 +269,10 @@ export class TensesDossier {
           </div>
 
           ${q.signal ? `
-            <div class="tenses-signal-pill tense-signal-callout">
-              <span class="telemetry-label" style="color: var(--accent-gold);">${icon('target', 12)} ${t('feedback.keyword_signal')}:</span>
+            <details class="tenses-signal-pill tense-signal-callout" ${this.hasAnswered ? 'open' : ''}>
+              <summary class="telemetry-label" style="color: var(--accent-gold); min-height: var(--touch-target-min, 44px); display: flex; align-items: center; gap: 6px; cursor: pointer;">${icon('lightbulb', 12)} ${t('tenses.show_hint', undefined, 'Hint')}</summary>
               <strong style="color: var(--ink-primary);">${this.escapeHtml(q.signal)}</strong>
-            </div>
+            </details>
           ` : ''}
 
           <div class="tenses-choices-grid" role="group" aria-label="${t('tenses.select_verb_form_aria', undefined, 'Select the correct verb form')}">
@@ -359,7 +340,8 @@ export class TensesDossier {
     }
 
     const progressPct = Math.round((this.gauntletIndex / 12) * 100);
-    const spokenText = q.prompt.replace(/_{3,}/g, q.blankTarget);
+    // Before answering, read the sentence with a pause instead of the answer
+    const spokenText = q.prompt.replace(/_{3,}/g, this.hasAnswered ? q.blankTarget : "...");
 
     return `
       <div class="tenses-drill-container">
@@ -388,10 +370,10 @@ export class TensesDossier {
           </div>
 
           ${q.signal ? `
-            <div class="tenses-signal-pill tense-signal-callout">
-              <span class="telemetry-label" style="color: var(--accent-gold);">${icon('target', 12)} ${t('feedback.keyword_signal', undefined, 'Keyword signal')}:</span>
+            <details class="tenses-signal-pill tense-signal-callout" ${this.hasAnswered ? 'open' : ''}>
+              <summary class="telemetry-label" style="color: var(--accent-gold); min-height: var(--touch-target-min, 44px); display: flex; align-items: center; gap: 6px; cursor: pointer;">${icon('lightbulb', 12)} ${t('tenses.show_hint', undefined, 'Hint')}</summary>
               <strong style="color: var(--ink-primary);">${this.escapeHtml(q.signal)}</strong>
-            </div>
+            </details>
           ` : ''}
 
           <div class="tenses-choices-grid" role="group" aria-label="${t('tenses.select_verb_form_aria', undefined, 'Select the correct verb form')}">
@@ -497,7 +479,7 @@ export class TensesDossier {
               ${icon('target', 14)} ${t('tenses.retake_gauntlet', undefined, 'RE-TAKE 12-TENSE GAUNTLET')}
             </button>
             <button class="hud-btn btn-go-codex" style="padding: 12px 24px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">
-              ${icon('sparkles', 14)} ${t('tenses.view_codex', undefined, 'VIEW 12 TENSES CODEX')}
+              ${icon('book', 14)} ${t('tenses.view_codex', undefined, 'VIEW 12 TENSES CODEX')}
             </button>
             <button class="hud-btn btn-go-drill" style="padding: 12px 24px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">
               ${icon('dice', 14)} ${t('tenses.free_drill', undefined, 'FREE RANDOM DRILL')}
@@ -567,9 +549,14 @@ export class TensesDossier {
   }
 
   private formatPromptWithBlank(prompt: string): string {
+    // Transform items are stored as "<sentence> -> [Transform]: <instruction>"; show them as sentence + instruction line
+    const transform = prompt.match(/^(.*?)\s*->\s*\[Transform\]:\s*(.*)$/s);
+    if (transform) {
+      return `${this.escapeHtml(transform[1])}<span class="tenses-transform-task" style="display: block; margin-top: 8px; font-size: var(--font-body-compact); font-weight: 600; color: var(--accent-gold);">${t('tenses.transform_label', undefined, 'Rewrite:')} ${this.escapeHtml(transform[2])}</span>`;
+    }
     return this.escapeHtml(prompt).replace(
       /_{3,}/g,
-      '<span class="tenses-blank-marker">[ &nbsp; ? &nbsp; ]</span>'
+      '<span class="tenses-blank-marker" aria-label="blank">&nbsp;</span>'
     );
   }
 
@@ -595,6 +582,15 @@ export class TensesDossier {
       this.streak++;
       AudioSynthesizer.play('absorb');
       ProgressionEngine.addXP(15);
+      const modeSnapshot = this.viewMode;
+      window.setTimeout(() => {
+        if (!document.body.contains(this.container) || !this.hasAnswered) return;
+        if (modeSnapshot === 'gauntlet') this.advanceGauntlet();
+        else {
+          this.pickNextRandomQuestion();
+          this.render();
+        }
+      }, 950);
     } else {
       this.streak = 0;
       AudioSynthesizer.play('alarm');
@@ -620,43 +616,51 @@ export class TensesDossier {
   private bindEvents(): void {
     ScrollAffordance.scan(this.container);
 
-    // Mode toggle
-    this.container.querySelectorAll('.view-toggle-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const mode = (btn as HTMLElement).dataset.view as TensesViewMode;
-        if (mode === 'gauntlet') {
-          AudioSynthesizer.play('click');
-          this.startGauntlet();
-          this.render();
-        } else if (mode && mode !== this.viewMode) {
-          this.viewMode = mode;
-          AudioSynthesizer.play('click');
-          this.render();
-        }
-      });
-    });
-
-    // Back to Advanced Syntax Grammar button
-    this.container.querySelector('.btn-switch-grammar')?.addEventListener('click', () => {
-      if (this.onNavigateBackToGrammar) {
-        this.onNavigateBackToGrammar();
-      } else {
-        window.location.hash = '#grammar';
-      }
-    });
-
-    // Family filter tabs
-    this.container.querySelectorAll('.filter-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        const family = (tab as HTMLElement).dataset.family as any;
-        if (family && family !== this.activeFamily) {
-          this.activeFamily = family;
-          this.selectedTenseId = 'ALL';
-          AudioSynthesizer.play('click');
-          this.filterPool();
-          this.pickNextRandomQuestion();
-          this.render();
-        }
+    // Mode & family picker sheet
+    this.container.querySelector('.btn-tenses-mode-pill')?.addEventListener('click', () => {
+      AudioSynthesizer.play('click');
+      const families: Array<{ id: 'ALL' | 'PRESENT' | 'PAST' | 'FUTURE'; label: string }> = [
+        { id: 'ALL', label: t('tenses.all_tenses') },
+        { id: 'PRESENT', label: t('tenses.present') },
+        { id: 'PAST', label: t('tenses.past') },
+        { id: 'FUTURE', label: t('tenses.future') },
+      ];
+      openBottomSheet({
+        title: t('tenses.view_modes_aria', undefined, 'Tenses Mode & Filter'),
+        items: [
+          {
+            id: 'drill',
+            label: t('tenses.drill_short', undefined, 'Drill'),
+            active: this.viewMode === 'drill',
+            onSelect: () => { if (this.viewMode !== 'drill') { this.viewMode = 'drill'; this.render(); } },
+          },
+          {
+            id: 'gauntlet',
+            label: t('tenses.gauntlet_short', undefined, 'Practice'),
+            active: this.viewMode === 'gauntlet',
+            onSelect: () => { this.startGauntlet(); this.render(); },
+          },
+          {
+            id: 'reference',
+            label: t('tenses.codex_short', undefined, 'Codex'),
+            active: this.viewMode === 'reference',
+            onSelect: () => { if (this.viewMode !== 'reference') { this.viewMode = 'reference'; this.render(); } },
+          },
+          ...families.map(f => ({
+            id: `fam-${f.id}`,
+            label: `${t('common.filter', undefined, 'Filter')}: ${f.label}`,
+            active: this.activeFamily === f.id,
+            onSelect: () => {
+              if (this.activeFamily !== f.id) {
+                this.activeFamily = f.id;
+                this.selectedTenseId = 'ALL';
+                this.filterPool();
+                this.pickNextRandomQuestion();
+                this.render();
+              }
+            },
+          })),
+        ],
       });
     });
 

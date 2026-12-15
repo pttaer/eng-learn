@@ -6,6 +6,7 @@ import { AdversaryRegistry } from '../adversary-registry';
 import { AcousticHaptics } from '../../acoustic-haptics';
 import { normaliseAnswer } from '../../exercise-engine';
 import { t } from '../../i18n';
+import { backStack } from '../../back-stack';
 
 export class InterceptionModal {
   private static overlay: HTMLElement | null = null;
@@ -43,7 +44,7 @@ export class InterceptionModal {
     card.innerHTML = `
       <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
         <span class="telemetry-label" style="color: var(--accent-gold, #f59e0b); font-weight: 700; letter-spacing: 0.08em; font-size: 11px;">
-          ${t('adversary.header', undefined, '⚡ QUICK REFLEX CHECK')}
+          ${t('adversary.header', undefined, 'QUICK REFLEX CHECK')}
         </span>
         <span id="interception-timer" style="font-family: monospace; font-weight: 800; color: var(--danger, #ef4444); font-size: 16px;">
           ${challenge.timeLimitSec}s
@@ -110,6 +111,10 @@ export class InterceptionModal {
     card.querySelector('#interception-defer-btn')?.addEventListener('click', () => {
       this.finish(false, bottleneck, challenge, onComplete);
     });
+    backStack.push('interception-modal', () => {
+      this.finish(false, bottleneck, challenge, onComplete);
+      return true;
+    });
   }
 
   private static finish(passed: boolean, bottleneck: CognitiveBottleneck, challenge: AdversaryChallenge, callback?: (passed: boolean) => void): void {
@@ -144,6 +149,7 @@ export class InterceptionModal {
   }
 
   public static close(): void {
+    backStack.remove('interception-modal');
     if (this.timerId) {
       clearInterval(this.timerId);
       this.timerId = null;

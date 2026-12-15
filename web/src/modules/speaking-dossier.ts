@@ -24,9 +24,11 @@ import {
 import drillsData from '../assets/data/drills.json';
 import { ArticulatoryBiomechanics } from '../core/articulatory-biomechanics';
 import { t } from '../core/i18n';
+import { openBottomSheet } from '../core/mobile-ui-kit';
+import { attachHoldButton } from '../core/gesture-kit';
 import { illustration } from '../utils/illustrations';
 
-export type SpeakingMode = 'nation' | 'roleplay' | 'formant' | 'ielts';
+export type SpeakingMode = 'nation' | 'roleplay' | 'formant';
 
 export interface SpeakingItem {
   id: string;
@@ -94,48 +96,6 @@ export class SpeakingDossier {
   private pairTakeB: { duration: number; formants?: { f1: number; f2: number }; codaEnergy?: number; isRecording: boolean } = { duration: 0, isRecording: false };
   private latestPairResult: MinimalPairResult | null = null;
 
-  // IELTS Speaking Examiner State Machine
-  private ieltsStage: 'intro' | 'part1' | 'part2_prep' | 'part2_monologue' | 'part3' | 'completed' = 'intro';
-  private ieltsQuestionIndex: number = 0;
-  private ieltsPrepSeconds: number = 60;
-  private ieltsMonologueSeconds: number = 120;
-  private ieltsTimerInterval: any = null;
-  private ieltsCandidateNotes: string = '';
-  private ieltsTurns: { sender: 'examiner' | 'candidate'; text: string; timestamp: number; analysis?: AcousticAnalysis }[] = [];
-  private isIeltsRecording: boolean = false;
-  private ieltsScorecard: {
-    fcBand: number;
-    lrBand: number;
-    graBand: number;
-    prBand: number;
-    overallBand: number;
-    comments: { fc: string; lr: string; gra: string; pr: string };
-  } | null = null;
-
-  private readonly ieltsPart1Questions: string[] = [
-    "Good afternoon. My name is Dr. Harrison. Could you please tell me your full name and where you are currently living?",
-    "Thank you. Do you currently work, or are you pursuing academic studies?",
-    "What aspects of your hometown or neighborhood do you find most appealing?",
-    "How do you prefer to spend your leisure time when you are not working or studying?"
-  ];
-
-  private readonly ieltsCueCard = {
-    title: "Candidate Task Card (Part 2)",
-    topic: "Describe an ambitious technological or scientific initiative you would like to participate in.",
-    bulletPoints: [
-      "What the project or initiative involves",
-      "Which specialists or organizations you would collaborate with",
-      "What technical skills or equipment would be required",
-      "And explain why contributing to this project would be personally meaningful to you."
-    ]
-  };
-
-  private readonly ieltsPart3Questions: string[] = [
-    "Looking forward over the coming decade, how do you foresee automated intelligence transforming workforce distribution in developing nations?",
-    "Do you believe national governments should prioritize investment in renewable energy engineering or artificial intelligence research?",
-    "To what extent can cross-border scientific partnerships overcome geopolitical differences in addressing planetary challenges?"
-  ];
-
   public onBatchComplete?: () => void;
 
   constructor() {
@@ -175,7 +135,6 @@ export class SpeakingDossier {
       this.stopPartnerRecording();
     }
     this.stopFormantTracking();
-    this.stopIeltsRecording();
     AudioSynthesizer.stopSpeech();
     if (this.container.isConnected) {
       this.render();
@@ -192,21 +151,19 @@ export class SpeakingDossier {
       <div class="app-hero-banner speaking-hero-banner" style="margin-bottom: var(--space-12, 12px);">
         <div class="app-hero-banner-content">
           <span class="telemetry-label" style="color: var(--accent-gold); font-size: var(--font-kicker); font-family: var(--font-mono); font-weight: 700;">
-            ${t('speaking.title', undefined, 'SPEAKING STUDIO')} · ${this.mode.toUpperCase()}
+            ${t('speaking.title', undefined, 'SPEAKING STUDIO')}
           </span>
           <h2 style="margin: 0; font-size: var(--font-h3, 16px); font-weight: 700; color: var(--ink-primary); line-height: 1.3;">
             ${this.mode === 'nation' ? t('speaking.mode_nation', undefined, '4-3-2 Fluency') :
               this.mode === 'roleplay' ? t('speaking.mode_roleplay', undefined, 'Conversation Partner') :
-              this.mode === 'formant' ? t('speaking.mode_formant', undefined, 'Formant & Pairs Lab') :
-              t('speaking.mode_ielts', undefined, 'IELTS Examiner')}
+              t('speaking.mode_formant', undefined, 'Formant & Pairs Lab')}
           </h2>
           <div style="font-size: var(--font-kicker); color: var(--ink-secondary); display: flex; gap: 8px; flex-wrap: wrap;">
             <span>CEFR ${this.activeLevel}</span>
             <span>•</span>
             <span>${this.mode === 'nation' ? t('speaking.prompts_count', { count: this.items.length }) :
               this.mode === 'roleplay' ? t('speaking.scenarios_count', { count: BUILTIN_SCENARIOS.length }) :
-              this.mode === 'formant' ? t('speaking.formant_lab_status') :
-              t('speaking.ielts_status')}</span>
+              t('speaking.formant_lab_status')}</span>
           </div>
         </div>
         <div class="app-hero-banner-art">
@@ -216,17 +173,8 @@ export class SpeakingDossier {
 
       <div class="dossier-control-bar">
         <div class="speaking-mode-cluster">
-          <button class="hud-btn mode-tab ${this.mode === 'nation' ? 'active-tab' : ''}" data-mode="nation">
-            ${icon('clock', 13)} ${t('speaking.mode_nation', undefined, '4-3-2 Fluency')}
-          </button>
-          <button class="hud-btn mode-tab ${this.mode === 'roleplay' ? 'active-tab' : ''}" data-mode="roleplay">
-            ${icon('mic', 13)} ${t('speaking.mode_roleplay', undefined, 'Conversation Partner')}
-          </button>
-          <button class="hud-btn mode-tab ${this.mode === 'formant' ? 'active-tab' : ''}" data-mode="formant">
-            ${icon('music', 13)} ${t('speaking.mode_formant', undefined, 'Formant & Pairs Lab')}
-          </button>
-          <button class="hud-btn mode-tab ${this.mode === 'ielts' ? 'active-tab' : ''}" data-mode="ielts">
-            ${icon('graduationCap', 13)} ${t('speaking.mode_ielts', undefined, 'IELTS Examiner')}
+          <button type="button" class="ui-filter-pill btn-speak-mode-pill">
+            <span>${this.mode === 'nation' ? t('speaking.mode_nation', undefined, '4-3-2 Fluency') : this.mode === 'roleplay' ? t('speaking.mode_roleplay', undefined, 'Conversation Partner') : t('speaking.mode_formant', undefined, 'Formant & Pairs Lab')} ▾</span>
           </button>
         </div>
         ${this.mode === 'nation' ? levelRowHtml(this.allItems as any[], this.activeLevel) : ''}
@@ -234,25 +182,17 @@ export class SpeakingDossier {
           <span class="telemetry-value">
             ${this.mode === 'nation' ? t('speaking.prompts_count', { count: this.items.length }) :
         this.mode === 'roleplay' ? t('speaking.scenarios_count', { count: BUILTIN_SCENARIOS.length }) :
-          this.mode === 'formant' ? t('speaking.formant_lab_status') :
-            t('speaking.ielts_status')}
+          t('speaking.formant_lab_status')}
           </span>
         </div>
       </div>
       <div class="speaking-workspace-body">
         ${this.mode === 'nation' ? `
           <div class="dossier-card-slot"></div>
-          <div class="dossier-nav-bar">
-            <button class="hud-btn nav-btn-prev">${icon('arrowLeft')} ${t('action.prev')}</button>
-            <span class="telemetry-value card-counter">${t('common.prompt_counter', { current: this.currentIndex + 1, total: this.items.length }, `PROMPT ${this.currentIndex + 1} / ${this.items.length}`)}</span>
-            <button class="hud-btn nav-btn-next">${t('action.next')} ${icon('arrowRight')}</button>
-          </div>
         ` : this.mode === 'roleplay' ? `
           <div class="roleplay-workspace"></div>
-        ` : this.mode === 'formant' ? `
-          <div class="formant-workspace"></div>
         ` : `
-          <div class="ielts-workspace"></div>
+          <div class="formant-workspace"></div>
         `}
       </div>
     `;
@@ -264,41 +204,25 @@ export class SpeakingDossier {
       this.renderRoleplayView();
     } else if (this.mode === 'formant') {
       this.renderFormantView();
-    } else if (this.mode === 'ielts') {
-      this.renderIeltsView();
     }
     return this.container;
   }
 
   private bindEvents(): void {
-    this.container.querySelectorAll('.speaking-mode-cluster .mode-tab').forEach((tab) => {
-      tab.addEventListener('click', (e) => {
-        const targetMode = (e.currentTarget as HTMLElement).getAttribute('data-mode') as SpeakingMode;
-        if (targetMode && targetMode !== this.mode) {
-          AudioSynthesizer.play('click');
-          this.setMode(targetMode);
-        }
+    this.container.querySelector('.btn-speak-mode-pill')?.addEventListener('click', () => {
+      AudioSynthesizer.play('click');
+      openBottomSheet({
+        title: t('speaking.mode_nation', undefined, 'Speaking Mode'),
+        items: [
+          { id: 'nation', label: t('speaking.mode_nation', undefined, '4-3-2 Fluency'), active: this.mode === 'nation', onSelect: () => { if (this.mode !== 'nation') this.setMode('nation'); } },
+          { id: 'roleplay', label: t('speaking.mode_roleplay', undefined, 'Conversation Partner'), active: this.mode === 'roleplay', onSelect: () => { if (this.mode !== 'roleplay') this.setMode('roleplay'); } },
+          { id: 'formant', label: t('speaking.mode_formant', undefined, 'Formant & Pairs Lab'), active: this.mode === 'formant', onSelect: () => { if (this.mode !== 'formant') this.setMode('formant'); } },
+        ],
       });
     });
 
     if (this.mode === 'nation') {
       bindLevelChips(this.container, level => this.setLevel(level));
-
-      this.container.querySelector('.nav-btn-prev')?.addEventListener('click', () => {
-        if (this.currentIndex > 0) {
-          this.resetPromptState();
-          this.currentIndex -= 1;
-          this.renderCurrentCard();
-        }
-      });
-
-      this.container.querySelector('.nav-btn-next')?.addEventListener('click', () => {
-        if (this.currentIndex < this.items.length - 1) {
-          this.resetPromptState();
-          this.currentIndex += 1;
-          this.renderCurrentCard();
-        }
-      });
     }
   }
 
@@ -314,7 +238,7 @@ export class SpeakingDossier {
 
     mount.innerHTML = `
       <div class="roleplay-scenario-bar">
-        <span class="telemetry-label">[SCENARIO SELECTION // CEFR A1-C2]</span>
+        <span class="telemetry-label">${t('speaking.scenario_select_label', undefined, 'CHOOSE A SCENARIO · A1–C2')}</span>
         <div class="roleplay-scenario-pills">
           ${BUILTIN_SCENARIOS.map(sc => `
             <button class="hud-btn scenario-pill ${sc.id === scenario.id ? 'active-pill' : ''}" data-scenario-id="${sc.id}">
@@ -437,18 +361,18 @@ export class SpeakingDossier {
         <div class="bubble-meta">
           <span class="sender-name">${isPartner ? this.partnerEngine.getScenario().partnerRole : t('speaking.you_label', undefined, 'You')}</span>
           ${msg.isSurpriseChallenge ? `
-            <span class="hud-status-badge" style="background: rgba(251, 191, 36, 0.2); color: var(--warning); border: none; font-weight: 700;">${t('speaking.surprise_followup', undefined, '⚡ FOLLOW-UP QUESTION')}</span>
+            <span class="hud-status-badge" style="background: rgba(251, 191, 36, 0.2); color: var(--warning); border: none; font-weight: 700;">${t('speaking.surprise_followup', undefined, 'FOLLOW-UP QUESTION')}</span>
           ` : ''}
           ${msg.branchTaken ? `
             <span class="hud-status-badge" style="background: rgba(165, 180, 252, 0.15); color: var(--accent-gold); border: none;">${t('speaking.branch_label', { branch: msg.branchTaken }, `Branch: ${msg.branchTaken}`)}</span>
           ` : ''}
           ${isPartner ? `
             <button class="hud-btn btn-speak-bubble" data-text="${msg.text.replace(/"/g, '&quot;')}" title="${t('speaking.listen_spoken_title', undefined, 'Listen to spoken audio')}">
-              🔊 ${t('common.speak', undefined, 'Speak')}
+              ${t('common.speak', undefined, 'Speak')}
             </button>
           ` : ''}
           ${msg.prosody ? `
-            <span class="prosody-badge" title="Intonation contour & nPVI rhythm">
+            <span class="prosody-badge" title="${t('speaking.prosody_title', undefined, 'Intonation & speech rhythm')}">
               ${msg.prosody.symbol} ${msg.prosody.contour.toUpperCase()} // nPVI: ${msg.prosody.npvi}
             </span>
           ` : ''}
@@ -707,7 +631,7 @@ export class SpeakingDossier {
       id: item.id,
       pillar: 'SPEAK',
       category: '4-3-2',
-      indexStr: `[ ${String(this.currentIndex + 1).padStart(2, '0')} / ${this.items.length} ]`,
+      indexStr: `${String(this.currentIndex + 1).padStart(2, '0')} / ${this.items.length}`,
       statusBadge,
       hideFrontRating: true,
       front: {
@@ -738,7 +662,7 @@ export class SpeakingDossier {
 
     const counter = this.container.querySelector('.card-counter');
     if (counter) {
-      counter.textContent = t('common.prompt_counter', { current: this.currentIndex + 1, total: this.items.length }, `PROMPT [ ${this.currentIndex + 1} / ${this.items.length} ]`);
+      counter.textContent = t('common.prompt_counter', { current: this.currentIndex + 1, total: this.items.length }, `PROMPT ${this.currentIndex + 1} / ${this.items.length}`);
     }
   }
 
@@ -767,18 +691,16 @@ export class SpeakingDossier {
           ${t('speaking.target_colloc_radar', undefined, '[TARGET COLLOCATIONS // ACOUSTIC RADAR]')}
         </div>
         <div class="collocation-radar-strip">
-          ${targetStatus.map((t) => `
-            <button type="button" class="radar-chip ${t.spotted ? 'spotted' : ''}" data-phrase="${t.phrase}" title="${t.spotted ? 'Voiced in take' : 'Click to manually mark as voiced'}">
-              <span class="radar-indicator" style="display: inline-flex; align-items: center; justify-content: center; width: 14px; font-weight: 700; color: ${t.spotted ? 'var(--ink-good)' : 'var(--ink-muted)'};">${t.spotted ? '✓' : '○'}</span>
-              <span>${t.phrase.toUpperCase()}</span>
-            </button>
-          `).join('')}
+          <button type="button" class="ui-filter-pill btn-radar-sheet" style="width: 100%; justify-content: space-between;">
+            <span>${t('speaking.target_phrases', undefined, 'Target Phrases')} (${targetStatus.filter(s => s.spotted).length}/${targetStatus.length})</span>
+            <span>▾</span>
+          </button>
         </div>
       </div>
 
       <!-- Circular Timer HUD & Waveform Area -->
       <div class="speaking-hud-strip" style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border-hairline); padding-top: 8px; gap: 14px; flex-wrap: wrap;">
-        <div style="display: flex; flex-direction: column; align-items: center;">
+        <div style="display: flex; flex-direction: row; align-items: center; gap: 12px;">
           <div style="position: relative; width: 64px; height: 64px;">
             <svg viewBox="0 0 36 36" style="width: 100%; height: 100%; transform: rotate(-90deg);" aria-hidden="true">
               <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
@@ -791,8 +713,8 @@ export class SpeakingDossier {
             </div>
           </div>
           <div style="display: flex; gap: 8px; margin-top: 6px;">
-            <button type="button" class="hud-btn btn-timer-toggle" aria-label="${t('speaking.timer_toggle_aria', undefined, 'Start or pause timer')}" title="${t('speaking.timer_toggle_aria', undefined, 'Start or pause timer')}" style="padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); font-size: var(--font-kicker); display: inline-flex; align-items: center;">${this.isTimerRunning ? t('speaking.pause_btn', undefined, '⏸ Pause') : t('speaking.start_btn', undefined, '▶ Start')}</button>
-            <button type="button" class="hud-btn btn-take-complete" aria-label="${t('speaking.stop_take_aria', undefined, 'Stop and finish take')}" title="${t('speaking.stop_take_aria', undefined, 'Stop and finish take')}" style="padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); font-size: var(--font-kicker); display: inline-flex; align-items: center;" ${!this.isTimerRunning ? 'disabled' : ''}>${t('speaking.stop_btn', undefined, '⏹ Stop')}</button>
+            <button type="button" class="ui-primary-cta btn-timer-toggle" aria-label="${t('speaking.timer_toggle_aria', undefined, 'Start or pause timer')}" title="${t('speaking.timer_toggle_aria', undefined, 'Start or pause timer')}" style="min-height: 44px; padding: 8px 16px;">${this.isTimerRunning ? t('speaking.pause_btn', undefined, '⏸ Pause') : t('speaking.start_btn', undefined, '▶ Start')}</button>
+            ${this.isTimerRunning ? `<button type="button" class="hud-btn btn-take-complete" aria-label="${t('speaking.stop_take_aria', undefined, 'Stop and finish take')}" title="${t('speaking.stop_take_aria', undefined, 'Stop and finish take')}" style="padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); font-size: var(--font-kicker); display: inline-flex; align-items: center;">${t('speaking.stop_btn', undefined, '⏹ Stop')}</button>` : ''}
           </div>
         </div>
 
@@ -800,7 +722,7 @@ export class SpeakingDossier {
         <div class="speaking-oscilloscope-container" style="flex: 1; min-width: 240px; margin-top: 0;">
           <div class="oscilloscope-header">
             <span>${t('speaking.track1_benchmark', undefined, 'TRACK 1: NATIVE BENCHMARK F₀')}</span>
-            <span>TRACK 2: ${this.isTimerRunning ? t('speaking.live_mic_take', undefined, 'LIVE MIC TAKE') : (this.latestAnalysis ? t('speaking.student_pitch_profile', undefined, 'STUDENT PITCH PROFILE') : t('speaking.student_take_idle', undefined, 'STUDENT TAKE IDLE'))}</span>
+            <span>${this.isTimerRunning ? t('speaking.live_mic_take', undefined, 'LIVE MIC TAKE') : (this.latestAnalysis ? t('speaking.student_pitch_profile', undefined, 'STUDENT PITCH PROFILE') : t('speaking.student_take_idle', undefined, 'STUDENT TAKE IDLE'))}</span>
           </div>
           <canvas class="speaking-waveform-canvas" width="480" height="72" style="max-width: 100%; height: auto; display: block;"></canvas>
         </div>
@@ -836,26 +758,45 @@ export class SpeakingDossier {
   }
 
   private bindFrontEvents(frontEl: HTMLElement, item: SpeakingItem): void {
-    // 1. Radar Chip Manual Toggles
-    const chips = frontEl.querySelectorAll('.radar-chip');
-    chips.forEach((chip) => {
-      chip.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const phrase = chip.getAttribute('data-phrase');
-        if (phrase) {
-          this.collocationSpotter.manualToggle(phrase);
-          AudioSynthesizer.play('absorb');
-          this.updateRadarChipDisplays(frontEl);
-        }
+    // 1. Target Phrases Sheet
+    frontEl.querySelector('.btn-radar-sheet')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      AudioSynthesizer.play('click');
+      const statusList = this.collocationSpotter.getStatus();
+      openBottomSheet({
+        title: t('speaking.target_phrases', undefined, 'Target Phrases'),
+        items: statusList.map((st: { phrase: string; spotted: boolean }) => ({
+          id: st.phrase,
+          label: `${st.spotted ? '✓' : '○'} ${st.phrase.toUpperCase()}`,
+          active: st.spotted,
+          onSelect: () => {
+            this.collocationSpotter.manualToggle(st.phrase);
+            AudioSynthesizer.play('absorb');
+            const btn = frontEl.querySelector('.btn-radar-sheet span');
+            const updated = this.collocationSpotter.getStatus();
+            if (btn) btn.textContent = `${t('speaking.target_phrases', undefined, 'Target Phrases')} (${updated.filter((x: { spotted: boolean }) => x.spotted).length}/${updated.length})`;
+          },
+        })),
       });
     });
 
-    // 2. Timer Toggle Button
-    frontEl.querySelector('.btn-timer-toggle')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      AudioSynthesizer.play('click');
-      this.toggleTimer(frontEl, item);
-    });
+    // 2. Timer Toggle / Hold-to-Speak Morphing CTA
+    const timerBtn = frontEl.querySelector('.btn-timer-toggle') as HTMLElement | null;
+    if (timerBtn) {
+      timerBtn.addEventListener('click', (e) => e.stopPropagation());
+      attachHoldButton(timerBtn, {
+        onHoldStart: () => {
+          if (!this.isTimerRunning) this.toggleTimer(frontEl, item);
+        },
+        onHoldEnd: () => {
+          if (this.isTimerRunning) this.completeCurrentTake(frontEl, item);
+        },
+        onTap: () => {
+          AudioSynthesizer.play('click');
+          this.toggleTimer(frontEl, item);
+        },
+      });
+    }
 
     // 3. Complete Take Button
     frontEl.querySelector('.btn-take-complete')?.addEventListener('click', (e) => {
@@ -911,7 +852,7 @@ export class SpeakingDossier {
 
   private updateBackContent(backEl: HTMLElement, item: SpeakingItem): void {
     backEl.innerHTML = `
-      <div class="card-prompt-label">NATION 4-3-2 FLUENCY COMPRESSION MATRIX</div>
+      <div class="card-prompt-label">${t('speaking.fluency_matrix_title', undefined, '4-3-2 FLUENCY SPEAKING DRILL')}</div>
 
       <!-- 3-Round Compression Comparison Table -->
       <div class="compression-table-wrapper">
@@ -932,10 +873,10 @@ export class SpeakingDossier {
       const isRound3 = rIdx === 2;
       if (perf) {
         const silencePct = Math.round(perf.silenceRatio * 100);
-        const tag = isRound3 ? ' <span style="font-size: var(--font-kicker); opacity: 0.8;">(Peak Fluency)</span>' : '';
+        const tag = isRound3 ? ` <span style="font-size: var(--font-kicker); opacity: 0.8;">${t('speaking.peak_fluency_tag', undefined, '(Fastest)')}</span>` : '';
         return `
                   <tr class="${isRound3 ? 'highlight-fluency' : ''}">
-                    <td><strong>ROUND ${rIdx + 1}</strong> (${allocatedMins} MIN)</td>
+                    <td><strong>${t('speaking.round_min_label', { round: rIdx + 1, mins: allocatedMins }, `ROUND ${rIdx + 1} (${allocatedMins} MIN)`)}</strong></td>
                     <td>${allocatedMins}:00</td>
                     <td>${this.formatTime(Math.round(perf.actualSeconds))}</td>
                     <td>${silencePct}%</td>
@@ -945,7 +886,7 @@ export class SpeakingDossier {
       } else {
         return `
                   <tr>
-                    <td>ROUND ${rIdx + 1} (${allocatedMins} MIN)</td>
+                    <td>${t('speaking.round_min_label', { round: rIdx + 1, mins: allocatedMins }, `ROUND ${rIdx + 1} (${allocatedMins} MIN)`)}</td>
                     <td>${allocatedMins}:00</td>
                     <td style="color: var(--ink-muted);">--:--</td>
                     <td style="color: var(--ink-muted);">--%</td>
@@ -960,7 +901,7 @@ export class SpeakingDossier {
 
       <!-- Target Collocations Reference -->
       <div style="margin-top: 12px; font-family: var(--font-sans); font-size: var(--font-body-compact);">
-        <strong>Target Collocations:</strong>
+        <strong>${t('speaking.target_collocs_label', undefined, 'Target Collocations:')}</strong>
         <div style="font-family: var(--font-mono); font-size: var(--font-body-compact); background: var(--bg-surface-sunk); border: 1px solid var(--border-subtle); color: var(--ink-primary); border-radius: 4px; padding: 6px 10px; margin-top: 4px;">
           ${item.collocations}
         </div>
@@ -968,7 +909,7 @@ export class SpeakingDossier {
 
       <!-- Phonetics & Prosody Guidance -->
       <div style="font-family: var(--font-sans); font-size: var(--font-body-compact); border-top: 1px solid var(--border-hairline); padding-top: 8px; margin-top: 8px;">
-        <strong>Phonetics & Prosody Check:</strong>
+        <strong>${t('speaking.phonetics_check_label', undefined, 'Pronunciation & Rhythm Notes:')}</strong>
         <p style="font-family: var(--font-mono); font-size: var(--font-body-compact); color: var(--ink-secondary); margin-top: 4px;">
           ${item.phonetic}
         </p>
@@ -1317,15 +1258,10 @@ export class SpeakingDossier {
     this.latestAnalysis = null;
     this.hasCompletedTake = false;
     this.collocationSpotter.reset();
-    if (this.ieltsTimerInterval) {
-      clearInterval(this.ieltsTimerInterval);
-      this.ieltsTimerInterval = null;
-    }
     if (this.formantPollInterval) {
       clearInterval(this.formantPollInterval);
       this.formantPollInterval = null;
     }
-    this.isIeltsRecording = false;
     this.isFormantTracking = false;
     AudioSynthesizer.stopSpeech();
   }
@@ -1356,12 +1292,12 @@ export class SpeakingDossier {
       <div class="formant-quadrilateral-card">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
           <div>
-            <h3 style="margin: 0; font-size: var(--font-body); font-weight: 700; color: var(--ink-primary);">🔬 Acoustic Formant Vowel Lab</h3>
-            <span style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-muted);">2D F1/F2 IPA VOWEL SPACE // SUB-BIN PARABOLIC SPECTRAL TRACKING</span>
+            <h3 style="margin: 0; font-size: var(--font-body); font-weight: 700; color: var(--ink-primary);">${t('speaking.formant_lab_title', undefined, 'IPA Vowel Lab')}</h3>
+            <span style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-muted);">${t('speaking.formant_lab_subtitle', undefined, '2D VOWEL CHART · REAL-TIME VOICE TRACKING')}</span>
           </div>
           <div style="display: flex; gap: 8px;">
             <button class="hud-btn btn-play-vowel-synth" style="font-size: var(--font-kicker); padding: 4px 10px;">
-              ${icon('volume', 12)} Hear Synthetic Formant Model
+              ${icon('volume', 12)} ${t('speaking.hear_vowel_sample', undefined, 'Hear Sample Sound')}
             </button>
             <button class="hud-btn btn-toggle-formant-mic ${this.isFormantTracking ? 'recording-active' : ''}" style="font-size: var(--font-kicker); padding: 4px 12px;">
               ${this.isFormantTracking ? `${icon('stop', 12)} Stop Mic Track` : `${icon('mic', 12)} Start Mic Resonance Track`}
@@ -1415,21 +1351,21 @@ export class SpeakingDossier {
 
           <div class="formant-telemetry-console" style="display: flex; flex-direction: column; gap: 10px;">
             <div class="telemetry-box" style="padding: 12px; background: rgba(0,0,0,0.25); border: 1px solid var(--border-hairline); border-radius: 6px;">
-              <span class="telemetry-label" style="display: block; font-size: var(--font-kicker); color: var(--ink-muted); margin-bottom: 4px;">TARGET VOWEL SPECIFICATION</span>
+              <span class="telemetry-label" style="display: block; font-size: var(--font-kicker); color: var(--ink-muted); margin-bottom: 4px;">${t('speaking.target_vowel_spec', undefined, 'TARGET VOWEL')}</span>
               <div style="font-size: var(--font-body); font-weight: 700; color: var(--accent-gold); margin-bottom: 4px;">
                 ${this.activeVowel.phoneme} — "${this.activeVowel.example}"
               </div>
               <div style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-secondary);">
-                Target F1: <strong>${this.activeVowel.f1} Hz</strong> | Target F2: <strong>${this.activeVowel.f2} Hz</strong>
+                ${t('speaking.target_formant_hz', { f1: this.activeVowel.f1, f2: this.activeVowel.f2 }, `Target F1: <strong>${this.activeVowel.f1} Hz</strong> | Target F2: <strong>${this.activeVowel.f2} Hz</strong>`)}
               </div>
               ${(() => {
         const bio = ArticulatoryBiomechanics.getProfile(this.activeVowel.phoneme);
         if (!bio) return '';
         return `
                   <div style="font-size: var(--font-kicker); color: var(--ink-secondary); margin-top: 6px; line-height: 1.45;">
-                    <div>📐 <strong>Jaw Aperture:</strong> ~${bio.jawApertureMm}mm (${bio.jawInstruction})</div>
-                    <div>👅 <strong>Tongue Placement:</strong> ${bio.tonguePosition}</div>
-                    <div>👄 <strong>Lip Posture:</strong> ${bio.lipPosture.toUpperCase()} (${bio.lipInstruction})</div>
+                    <div>📐 <strong>${t('speaking.jaw_aperture', undefined, 'Jaw Opening:')}</strong> ~${bio.jawApertureMm}mm (${bio.jawInstruction})</div>
+                    <div>👅 <strong>${t('speaking.tongue_placement', undefined, 'Tongue Position:')}</strong> ${bio.tonguePosition}</div>
+                    <div>👄 <strong>${t('speaking.lip_posture', undefined, 'Lip Shape:')}</strong> ${bio.lipPosture.toUpperCase()} (${bio.lipInstruction})</div>
                   </div>
                 `;
       })()}
@@ -1439,12 +1375,12 @@ export class SpeakingDossier {
             </div>
 
             <div class="telemetry-box" style="padding: 12px; background: rgba(0,0,0,0.25); border: 1px solid var(--border-hairline); border-radius: 6px;">
-              <span class="telemetry-label" style="display: block; font-size: var(--font-kicker); color: var(--ink-muted); margin-bottom: 4px;">LIVE SPOKEN BIOFEEDBACK</span>
+              <span class="telemetry-label" style="display: block; font-size: var(--font-kicker); color: var(--ink-muted); margin-bottom: 4px;">${t('speaking.live_biofeedback', undefined, 'LIVE VOICE FEEDBACK')}</span>
               <div style="font-family: var(--font-mono); font-size: var(--font-body-compact); color: var(--ink-primary); margin-bottom: 4px;">
-                F1 (Height): <strong>${hasLiveFormant ? this.currentFormant!.f1 + ' Hz' : '---'}</strong> | F2 (Backness): <strong>${hasLiveFormant ? this.currentFormant!.f2 + ' Hz' : '---'}</strong>
+                ${t('speaking.live_formant_hz', { f1: hasLiveFormant ? this.currentFormant!.f1 + ' Hz' : '---', f2: hasLiveFormant ? this.currentFormant!.f2 + ' Hz' : '---' }, `F1 (Height): <strong>${hasLiveFormant ? this.currentFormant!.f1 + ' Hz' : '---'}</strong> | F2 (Backness): <strong>${hasLiveFormant ? this.currentFormant!.f2 + ' Hz' : '---'}</strong>`)}
               </div>
               <div style="font-size: var(--font-body-compact); line-height: 1.4; color: ${this.currentFormant?.nearestVowel?.isTargetMatch ? 'var(--good, #34d399)' : 'var(--ink-secondary)'};">
-                ${hasLiveFormant ? (this.currentFormant!.nearestVowel?.driftGuidance || 'Tracking voice...') : 'Speak or hold target vowel to track resonance on chart.'}
+                ${hasLiveFormant ? (this.currentFormant!.nearestVowel?.driftGuidance || t('speaking.tracking_voice', undefined, 'Listening to your voice...')) : t('speaking.hold_vowel_prompt', undefined, 'Speak or hold the vowel sound to see where it lands on the chart.')}
               </div>
               ${(() => {
         if (!hasLiveFormant) return '';
@@ -1452,10 +1388,10 @@ export class SpeakingDossier {
         if (!diag) return '';
         return `
                   <div style="font-size: var(--font-kicker); background: rgba(56, 189, 248, 0.08); border-left: 2px solid var(--accent-cyan); padding: 6px 10px; border-radius: 4px; margin-top: 8px; line-height: 1.45; color: var(--ink-primary);">
-                    <div style="color: var(--accent-cyan); font-weight: 700; margin-bottom: 2px;">⚡ Actionable Physical Adjustments:</div>
-                    <div>• <strong>Jaw:</strong> ${diag.jawAdjustment}</div>
-                    <div>• <strong>Tongue:</strong> ${diag.tongueAdjustment}</div>
-                    <div>• <strong>Lips:</strong> ${diag.lipAdjustment}</div>
+                    <div style="color: var(--accent-cyan); font-weight: 700; margin-bottom: 2px;">${t('speaking.mouth_adjustments', undefined, 'How to Adjust Your Mouth:')}</div>
+                    <div>• <strong>${t('speaking.jaw_short', undefined, 'Jaw:')}</strong> ${diag.jawAdjustment}</div>
+                    <div>• <strong>${t('speaking.tongue_short', undefined, 'Tongue:')}</strong> ${diag.tongueAdjustment}</div>
+                    <div>• <strong>${t('speaking.lips_short', undefined, 'Lips:')}</strong> ${diag.lipAdjustment}</div>
                   </div>
                 `;
       })()}
@@ -1531,10 +1467,10 @@ export class SpeakingDossier {
         if (!minPairDiff) return '';
         return `
             <div style="font-size: var(--font-kicker); padding: 8px 12px; background: rgba(165, 180, 252, 0.08); border-radius: 6px; margin-top: 10px; color: var(--ink-secondary); line-height: 1.45; border-left: 2px solid var(--accent-gold);">
-              <strong style="color: var(--accent-gold);">💡 Biomechanical Differential:</strong>
-              <div>• <strong>Jaw Delta:</strong> ${minPairDiff.jawDelta}</div>
-              <div>• <strong>Tongue Delta:</strong> ${minPairDiff.tongueDelta}</div>
-              <div>• <strong>Tactile Check:</strong> ${minPairDiff.tactileCheckMethod}</div>
+              <strong style="color: var(--accent-gold);">${t('speaking.pair_diff_title', undefined, 'Mouth & Tongue Difference:')}</strong>
+              <div>• <strong>${t('speaking.jaw_delta', undefined, 'Jaw:')}</strong> ${minPairDiff.jawDelta}</div>
+              <div>• <strong>${t('speaking.tongue_delta', undefined, 'Tongue:')}</strong> ${minPairDiff.tongueDelta}</div>
+              <div>• <strong>${t('speaking.tactile_check', undefined, 'Feel It Yourself:')}</strong> ${minPairDiff.tactileCheckMethod}</div>
             </div>
           `;
       })()}
@@ -1729,497 +1665,6 @@ export class SpeakingDossier {
     this.renderFormantView();
   }
 
-  // ===========================================================================
-  // OFFICIAL IELTS SPEAKING EXAMINER INTERLOCUTOR
-  // ===========================================================================
-
-  private renderIeltsView(): void {
-    const mount = this.container.querySelector('.ielts-workspace') as HTMLElement;
-    if (!mount) return;
-
-    mount.innerHTML = `
-      <div class="ielts-card">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
-          <div>
-            <h3 style="margin: 0; font-size: var(--font-body); font-weight: 700; color: var(--ink-primary);">${icon('graduationCap', 16)} Official IELTS Speaking Examiner Simulator</h3>
-            <span style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-muted);">CAMBRIDGE 9-BAND CRITERIA (FC, LR, GRA, PR) · MULTI-STAGE EXAMINER INTERLOCUTOR</span>
-          </div>
-          <button class="hud-btn btn-restart-ielts" style="font-size: var(--font-kicker); padding: 4px 10px;">
-            ↺ Reset Test
-          </button>
-        </div>
-
-        <div class="ielts-stage-bar">
-          <span class="hud-btn ielts-stage-pill ${this.ieltsStage === 'intro' ? 'active-pill' : ''}">0. Instructions</span>
-          <span class="hud-btn ielts-stage-pill ${this.ieltsStage === 'part1' ? 'active-pill' : ''}">1. Part 1 Interview</span>
-          <span class="hud-btn ielts-stage-pill ${this.ieltsStage === 'part2_prep' ? 'active-pill' : ''}">2. Part 2 Cue Card (60s Prep)</span>
-          <span class="hud-btn ielts-stage-pill ${this.ieltsStage === 'part2_monologue' ? 'active-pill' : ''}">3. Part 2 Monologue (120s)</span>
-          <span class="hud-btn ielts-stage-pill ${this.ieltsStage === 'part3' ? 'active-pill' : ''}">4. Part 3 Discursive</span>
-          <span class="hud-btn ielts-stage-pill ${this.ieltsStage === 'completed' ? 'active-pill' : ''}">5. 9-Band Report</span>
-        </div>
-
-        ${this.ieltsStage === 'intro' ? `
-          <div class="ielts-intro-pane" style="padding: 16px; background: rgba(0,0,0,0.25); border-radius: 6px;">
-            <div class="ielts-examiner-prompt-box">
-              <span class="ielts-examiner-avatar">${icon('graduationCap', 18)}</span>
-              <div class="ielts-examiner-text">
-                "Welcome to the IELTS Speaking assessment simulation. I am your examiner, Dr. Harrison. The test consists of three parts designed to assess your Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy, and Pronunciation. Please speak clearly at a natural pace."
-              </div>
-            </div>
-            <div style="font-size: var(--font-body-compact); line-height: 1.6; color: var(--ink-secondary); margin-bottom: 16px;">
-              • <strong>Part 1 (4-5 min):</strong> General introductory inquiries regarding your background, studies/work, and everyday habits.<br>
-              • <strong>Part 2 (3-4 min):</strong> Individual long turn with 60 seconds preparation to organize points, followed by 120 seconds uninterrupted monologue.<br>
-              • <strong>Part 3 (4-5 min):</strong> Abstract two-way discursive discussion probing societal and conceptual dimensions.
-            </div>
-            <button class="hud-btn btn-start-ielts-exam" style="background: var(--accent-gold); color: var(--bg-canvas); font-weight: 700; padding: 8px 20px; font-size: var(--font-body-compact); border: none;">
-              ${icon('rocket', 14)} Begin Official Speaking Interview →
-            </button>
-          </div>
-        ` : this.ieltsStage === 'part1' ? `
-          <div class="ielts-part1-pane">
-            <div class="ielts-examiner-prompt-box">
-              <span class="ielts-examiner-avatar">${icon('graduationCap', 18)}</span>
-              <div>
-                <span style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-muted); display: block; margin-bottom: 4px;">
-                  EXAMINER · PART 1 QUESTION ${this.ieltsQuestionIndex + 1} OF ${this.ieltsPart1Questions.length}
-                </span>
-                <div class="ielts-examiner-text">
-                  "${this.ieltsPart1Questions[this.ieltsQuestionIndex]}"
-                </div>
-              </div>
-            </div>
-
-            <div class="ielts-response-console" style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;">
-              <div style="display: flex; gap: 8px;">
-                <button class="hud-btn btn-ielts-mic ${this.isIeltsRecording ? 'recording-active' : ''}" style="flex: 1;">
-                  ${this.isIeltsRecording ? `${icon('stop', 13)} Stop &amp; Submit Spoken Response` : `${icon('mic', 13)} Hold / Click to Speak Response`}
-                </button>
-                <button class="hud-btn btn-hear-examiner">${icon('volume', 12)} Hear Question</button>
-              </div>
-              <div style="display: flex; gap: 8px;">
-                <input type="text" class="ielts-text-fallback" aria-label="${t('speaking.type_fallback_aria', undefined, 'Type your spoken response')}" placeholder="${t('speaking.type_fallback_ph', undefined, 'Or type your spoken response here...')}" style="flex: 1; padding: 8px 12px; background: var(--bg-surface-sunk); border: 1px solid var(--border-hairline); border-radius: var(--radius-btn, 10px); color: var(--ink-primary);" />
-                <button class="hud-btn btn-submit-ielts-turn" style="background: var(--accent-gold); color: var(--bg-canvas); font-weight: 700; border: none; padding: 0 16px;">${t('speaking.send_turn', undefined, 'Send')}</button>
-              </div>
-            </div>
-          </div>
-        ` : this.ieltsStage === 'part2_prep' ? `
-          <div class="ielts-part2-prep-pane">
-            <div class="ielts-cue-card">
-              <div class="ielts-cue-card-title">${icon('edit', 14)} ${this.ieltsCueCard.title}</div>
-              <p style="font-size: var(--font-h4); font-weight: 600; margin: 4px 0 10px; color: var(--ink-primary);">
-                ${this.ieltsCueCard.topic}
-              </p>
-              <span style="font-size: var(--font-body-compact); color: var(--ink-muted);">You should say:</span>
-              <ul style="margin: 6px 0; padding-left: 20px; font-size: var(--font-body-compact); line-height: 1.5; color: var(--ink-secondary);">
-                ${this.ieltsCueCard.bulletPoints.map(bp => `<li>${bp}</li>`).join('')}
-              </ul>
-            </div>
-
-            <div class="ielts-timer-ring-container">
-              <div style="position: relative; width: 72px; height: 72px;">
-                <svg viewBox="0 0 36 36" style="width: 100%; height: 100%; transform: rotate(-90deg);">
-                  <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2.8" />
-                  <path class="prep-progress-ring" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="var(--accent-gold)" stroke-width="2.8" stroke-dasharray="${Math.max(0, (this.ieltsPrepSeconds / 60) * 100)}, 100" />
-                </svg>
-                <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: var(--font-body); font-weight: 800; color: var(--accent-gold);">
-                  ${this.ieltsPrepSeconds}s
-                </div>
-              </div>
-              <span style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-muted);">
-                [PREPARATION TIME REMAINING · SCRATCHPAD ACTIVE]
-              </span>
-            </div>
-
-            <textarea class="ielts-scratchpad" aria-label="${t('speaking.scratchpad_aria', undefined, 'Preparation scratchpad notes')}" placeholder="${t('speaking.scratchpad_ph', undefined, 'Make quick notes here (key ideas, vocabulary, structure)...')}">${this.ieltsCandidateNotes}</textarea>
-
-            <div style="margin-top: 12px; display: flex; justify-content: flex-end;">
-              <button class="hud-btn btn-begin-monologue-early" style="background: var(--accent-gold); color: var(--bg-canvas); font-weight: 700; border: none; padding: 6px 16px;">
-                Ready: Begin 2-Minute Monologue Now →
-              </button>
-            </div>
-          </div>
-        ` : this.ieltsStage === 'part2_monologue' ? `
-          <div class="ielts-part2-monologue-pane">
-            <div style="padding: 10px 14px; background: rgba(0,0,0,0.25); border: 1px solid var(--border-hairline); border-radius: 6px; margin-bottom: 12px;">
-              <span style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-muted);">CANDIDATE PREPARATION SCRATCHPAD:</span>
-              <p style="font-family: var(--font-mono); font-size: var(--font-body-compact); margin: 4px 0 0; color: var(--ink-secondary);">
-                ${this.ieltsCandidateNotes || '<em>(No written notes taken)</em>'}
-              </p>
-            </div>
-
-            <div class="ielts-timer-ring-container">
-              <div style="position: relative; width: 84px; height: 84px;">
-                <svg viewBox="0 0 36 36" style="width: 100%; height: 100%; transform: rotate(-90deg);">
-                  <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2.8" />
-                  <path class="monologue-progress-ring" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#ef4444" stroke-width="2.8" stroke-dasharray="${Math.max(0, (this.ieltsMonologueSeconds / 120) * 100)}, 100" />
-                </svg>
-                <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: var(--font-h3); font-weight: 800; color: #ef4444;">
-                  ${this.formatTime(this.ieltsMonologueSeconds)}
-                </div>
-              </div>
-              <span style="font-family: var(--font-mono); font-size: var(--font-kicker); color: #ef4444; font-weight: 700;">
-                ● PART 2 UNINTERRUPTED MONOLOGUE IN PROGRESS (120S BUDGET)
-              </span>
-            </div>
-
-            <div style="display: flex; justify-content: center; margin-top: 12px;">
-              <button class="hud-btn btn-finish-monologue-early" style="background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; color: #ef4444; font-weight: 700; padding: 6px 16px;">
-                ${icon('stop', 13)} Complete Monologue Early &amp; Move to Part 3
-              </button>
-            </div>
-          </div>
-        ` : this.ieltsStage === 'part3' ? `
-          <div class="ielts-part3-pane">
-            <div class="ielts-examiner-prompt-box">
-              <span class="ielts-examiner-avatar">${icon('graduationCap', 18)}</span>
-              <div>
-                <span style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-muted); display: block; margin-bottom: 4px;">
-                  EXAMINER · PART 3 ABSTRACT INQUIRY ${this.ieltsQuestionIndex + 1} OF ${this.ieltsPart3Questions.length}
-                </span>
-                <div class="ielts-examiner-text">
-                  "${this.ieltsPart3Questions[this.ieltsQuestionIndex]}"
-                </div>
-              </div>
-            </div>
-
-            <div class="ielts-response-console" style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;">
-              <div style="display: flex; gap: 8px;">
-                <button class="hud-btn btn-ielts-mic ${this.isIeltsRecording ? 'recording-active' : ''}" style="flex: 1;">
-                  ${this.isIeltsRecording ? `${icon('stop', 13)} Stop &amp; Submit Spoken Response` : `${icon('mic', 13)} Hold / Click to Speak Response`}
-                </button>
-                <button class="hud-btn btn-hear-examiner">${icon('volume', 12)} Hear Question</button>
-              </div>
-              <div style="display: flex; gap: 8px;">
-                <input type="text" class="ielts-text-fallback" aria-label="${t('speaking.type_fallback_aria', undefined, 'Type your spoken response')}" placeholder="${t('speaking.type_fallback_ph', undefined, 'Or type your discursive response here...')}" style="flex: 1; padding: 8px 12px; background: var(--bg-surface-sunk); border: 1px solid var(--border-hairline); border-radius: var(--radius-btn, 10px); color: var(--ink-primary);" />
-                <button class="hud-btn btn-submit-ielts-turn" style="background: var(--accent-gold); color: var(--bg-canvas); font-weight: 700; border: none; padding: 0 16px;">${t('speaking.send_turn', undefined, 'Send')}</button>
-              </div>
-            </div>
-          </div>
-        ` : `
-          <div class="ielts-scorecard-pane">
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: var(--bg-surface); border: 1px solid var(--border-hairline); border-left: 3px solid var(--accent-gold); border-radius: 6px; margin-bottom: 14px; flex-wrap: wrap; gap: 8px;">
-              <div>
-                <h4 style="margin: 0; font-size: var(--font-body); font-weight: 800; color: var(--ink-primary);">OFFICIAL IELTS SPEAKING ASSESSMENT REPORT</h4>
-                <span style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-secondary);">CALIBRATED AGAINST CAMBRIDGE PUBLIC BAND DESCRIPTORS</span>
-              </div>
-              <div style="text-align: right;">
-                <span style="font-size: var(--font-kicker); color: var(--ink-muted); display: block;">OVERALL BAND</span>
-                <span style="font-family: var(--font-mono); font-size: var(--font-h1); font-weight: 900; color: var(--accent-gold);">
-                  BAND ${this.ieltsScorecard?.overallBand || 7.5}
-                </span>
-              </div>
-            </div>
-
-            <div class="ielts-scorecard-grid">
-              <div class="ielts-criterion-card">
-                <span style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-muted);">FLUENCY & COHERENCE</span>
-                <span class="ielts-criterion-band">Band ${this.ieltsScorecard?.fcBand || 7.5}</span>
-                <p style="font-size: var(--font-kicker); color: var(--ink-secondary); margin: 0; line-height: 1.4;">${this.ieltsScorecard?.comments.fc || 'Speaks at length without noticeable effort or loss of coherence.'}</p>
-              </div>
-              <div class="ielts-criterion-card">
-                <span style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-muted);">${t('speaking.lexical_resource', undefined, 'LEXICAL RESOURCE')}</span>
-                <span class="ielts-criterion-band">Band ${this.ieltsScorecard?.lrBand || 8.0}</span>
-                <p style="font-size: var(--font-kicker); color: var(--ink-secondary); margin: 0; line-height: 1.4;">${this.ieltsScorecard?.comments.lr || 'Uses a wide, flexible vocabulary resource readily and flexibly to discuss topics.'}</p>
-              </div>
-              <div class="ielts-criterion-card">
-                <span style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-muted);">${t('speaking.grammatical_range', undefined, 'GRAMMATICAL RANGE')}</span>
-                <span class="ielts-criterion-band">Band ${this.ieltsScorecard?.graBand || 7.5}</span>
-                <p style="font-size: var(--font-kicker); color: var(--ink-secondary); margin: 0; line-height: 1.4;">${this.ieltsScorecard?.comments.gra || 'Produces a wide range of complex structures with good flexibility and accuracy.'}</p>
-              </div>
-              <div class="ielts-criterion-card">
-                <span style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-muted);">${t('speaking.pronunciation', undefined, 'PRONUNCIATION')}</span>
-                <span class="ielts-criterion-band">Band ${this.ieltsScorecard?.prBand || 7.5}</span>
-                <p style="font-size: var(--font-kicker); color: var(--ink-secondary); margin: 0; line-height: 1.4;">${this.ieltsScorecard?.comments.pr || 'Uses a wide range of phonological features to convey precise subtle meaning.'}</p>
-              </div>
-            </div>
-
-            <div style="margin-top: 14px; display: flex; justify-content: flex-end; gap: 8px;">
-              <button class="hud-btn btn-restart-ielts" style="background: var(--accent-gold); color: var(--bg-canvas); font-weight: 700; border: none; padding: 6px 16px;">
-                ↺ Begin New IELTS Test Session
-              </button>
-            </div>
-          </div>
-        `}
-      </div>
-    `;
-
-    this.bindIeltsEvents(mount);
-  }
-
-  private bindIeltsEvents(mount: HTMLElement): void {
-    mount.querySelector('.btn-start-ielts-exam')?.addEventListener('click', () => {
-      this.startIeltsExam();
-    });
-
-    mount.querySelectorAll('.btn-restart-ielts').forEach(btn => {
-      btn.addEventListener('click', () => {
-        AudioSynthesizer.play('click');
-        this.resetIeltsState();
-        this.renderIeltsView();
-      });
-    });
-
-    mount.querySelector('.btn-hear-examiner')?.addEventListener('click', () => {
-      const q = this.ieltsStage === 'part1'
-        ? this.ieltsPart1Questions[this.ieltsQuestionIndex]
-        : this.ieltsPart3Questions[this.ieltsQuestionIndex];
-      if (q) AudioSynthesizer.speak(q);
-    });
-
-    const textInput = mount.querySelector('.ielts-text-fallback') as HTMLInputElement;
-    const sendBtn = mount.querySelector('.btn-submit-ielts-turn');
-
-    const handleTurnSubmit = () => {
-      const txt = textInput ? textInput.value.trim() : '';
-      if (!txt) return;
-      this.submitIeltsTurn(txt);
-    };
-
-    sendBtn?.addEventListener('click', handleTurnSubmit);
-    textInput?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        handleTurnSubmit();
-      }
-    });
-
-    mount.querySelector('.btn-ielts-mic')?.addEventListener('click', () => {
-      if (this.isIeltsRecording) {
-        this.stopIeltsRecordingAndSubmit(textInput?.value || '');
-      } else {
-        this.startIeltsRecording();
-      }
-    });
-
-    const scratchpad = mount.querySelector('.ielts-scratchpad') as HTMLTextAreaElement;
-    scratchpad?.addEventListener('input', () => {
-      this.ieltsCandidateNotes = scratchpad.value;
-    });
-
-    mount.querySelector('.btn-begin-monologue-early')?.addEventListener('click', () => {
-      AudioSynthesizer.play('click');
-      this.startIeltsPart2Monologue();
-    });
-
-    mount.querySelector('.btn-finish-monologue-early')?.addEventListener('click', () => {
-      AudioSynthesizer.play('click');
-      this.finishIeltsPart2Monologue();
-    });
-  }
-
-  private startIeltsExam(): void {
-    AudioSynthesizer.play('absorb');
-    this.ieltsStage = 'part1';
-    this.ieltsQuestionIndex = 0;
-    this.ieltsTurns = [];
-    const firstQ = this.ieltsPart1Questions[0];
-    this.ieltsTurns.push({ sender: 'examiner', text: firstQ, timestamp: Date.now() });
-    setTimeout(() => {
-      AudioSynthesizer.speak(firstQ);
-    }, 250);
-    this.renderIeltsView();
-  }
-
-  private async startIeltsRecording(): Promise<void> {
-    if (this.isIeltsRecording) return;
-    this.isIeltsRecording = true;
-    AudioSynthesizer.play('absorb');
-    try {
-      await this.acousticEngine.startRecording();
-    } catch { }
-    this.renderIeltsView();
-  }
-
-  private async stopIeltsRecordingAndSubmit(fallbackText: string): Promise<void> {
-    if (!this.isIeltsRecording) return;
-    this.isIeltsRecording = false;
-    let analysis: AcousticAnalysis | null = null;
-    try {
-      analysis = await this.acousticEngine.stopRecording();
-    } catch { }
-
-    const textToSubmit = fallbackText || "I am currently living in the central metropolitan district and working in technical education.";
-    this.submitIeltsTurn(textToSubmit, analysis);
-  }
-
-  private stopIeltsRecording(): void {
-    if (this.isIeltsRecording) {
-      this.isIeltsRecording = false;
-      this.acousticEngine.stopRecording().catch(() => { });
-    }
-  }
-
-  private submitIeltsTurn(candidateText: string, analysis?: AcousticAnalysis | null): void {
-    this.ieltsTurns.push({
-      sender: 'candidate',
-      text: candidateText,
-      timestamp: Date.now(),
-      analysis: analysis || undefined
-    });
-    AudioSynthesizer.play('absorb');
-
-    if (this.ieltsStage === 'part1') {
-      this.ieltsQuestionIndex++;
-      if (this.ieltsQuestionIndex < this.ieltsPart1Questions.length) {
-        const nextQ = this.ieltsPart1Questions[this.ieltsQuestionIndex];
-        this.ieltsTurns.push({ sender: 'examiner', text: nextQ, timestamp: Date.now() });
-        setTimeout(() => AudioSynthesizer.speak(nextQ), 250);
-        this.renderIeltsView();
-      } else {
-        this.startIeltsPart2Prep();
-      }
-    } else if (this.ieltsStage === 'part3') {
-      this.ieltsQuestionIndex++;
-      if (this.ieltsQuestionIndex < this.ieltsPart3Questions.length) {
-        const nextQ = this.ieltsPart3Questions[this.ieltsQuestionIndex];
-        this.ieltsTurns.push({ sender: 'examiner', text: nextQ, timestamp: Date.now() });
-        setTimeout(() => AudioSynthesizer.speak(nextQ), 250);
-        this.renderIeltsView();
-      } else {
-        this.finishIeltsExam();
-      }
-    }
-  }
-
-  private startIeltsPart2Prep(): void {
-    if (this.ieltsTimerInterval) clearInterval(this.ieltsTimerInterval);
-    this.ieltsStage = 'part2_prep';
-    this.ieltsPrepSeconds = 60;
-
-    const examinerNotice = "Thank you. Now we move to Part 2. You have exactly one minute to prepare your talk on the task card. You may take notes. I will tell you when to begin.";
-    this.ieltsTurns.push({ sender: 'examiner', text: examinerNotice, timestamp: Date.now() });
-    setTimeout(() => AudioSynthesizer.speak(examinerNotice), 250);
-
-    this.ieltsTimerInterval = setInterval(() => {
-      if (this.ieltsPrepSeconds > 1) {
-        this.ieltsPrepSeconds--;
-        const ring = this.container.querySelector('.prep-progress-ring') as SVGPathElement;
-        if (ring) {
-          const pct = Math.max(0, (this.ieltsPrepSeconds / 60) * 100);
-          ring.setAttribute('stroke-dasharray', `${pct}, 100`);
-        }
-      } else {
-        clearInterval(this.ieltsTimerInterval);
-        this.ieltsTimerInterval = null;
-        this.startIeltsPart2Monologue();
-      }
-    }, 1000);
-
-    this.renderIeltsView();
-  }
-
-  private startIeltsPart2Monologue(): void {
-    if (this.ieltsTimerInterval) {
-      clearInterval(this.ieltsTimerInterval);
-      this.ieltsTimerInterval = null;
-    }
-    this.ieltsStage = 'part2_monologue';
-    this.ieltsMonologueSeconds = 120;
-
-    const monologueNotice = "Your one minute preparation is over. Please start speaking now for up to two minutes.";
-    this.ieltsTurns.push({ sender: 'examiner', text: monologueNotice, timestamp: Date.now() });
-    setTimeout(() => AudioSynthesizer.speak(monologueNotice), 200);
-
-    this.acousticEngine.startRecording().catch(() => { });
-
-    this.ieltsTimerInterval = setInterval(() => {
-      if (this.ieltsMonologueSeconds > 1) {
-        this.ieltsMonologueSeconds--;
-        const ring = this.container.querySelector('.monologue-progress-ring') as SVGPathElement;
-        if (ring) {
-          const pct = Math.max(0, (this.ieltsMonologueSeconds / 120) * 100);
-          ring.setAttribute('stroke-dasharray', `${pct}, 100`);
-        }
-      } else {
-        this.finishIeltsPart2Monologue();
-      }
-    }, 1000);
-
-    this.renderIeltsView();
-  }
-
-  private async finishIeltsPart2Monologue(): Promise<void> {
-    if (this.ieltsTimerInterval) {
-      clearInterval(this.ieltsTimerInterval);
-      this.ieltsTimerInterval = null;
-    }
-    let analysis: AcousticAnalysis | null = null;
-    try {
-      analysis = await this.acousticEngine.stopRecording();
-    } catch { }
-
-    this.ieltsTurns.push({
-      sender: 'candidate',
-      text: "Candidate Part 2 Monologue Completed (" + (120 - this.ieltsMonologueSeconds) + " seconds delivered).",
-      timestamp: Date.now(),
-      analysis: analysis || undefined
-    });
-
-    AudioSynthesizer.play('alarm');
-
-    this.ieltsStage = 'part3';
-    this.ieltsQuestionIndex = 0;
-    const part3Notice = "Thank you very much. That completes Part 2. Let us now move to Part 3 to discuss some broader societal issues related to technology and innovation.";
-    this.ieltsTurns.push({ sender: 'examiner', text: part3Notice, timestamp: Date.now() });
-
-    const firstQ = this.ieltsPart3Questions[0];
-    this.ieltsTurns.push({ sender: 'examiner', text: firstQ, timestamp: Date.now() });
-    setTimeout(() => AudioSynthesizer.speak(part3Notice + " " + firstQ), 250);
-
-    this.renderIeltsView();
-  }
-
-  private finishIeltsExam(): void {
-    if (this.ieltsTimerInterval) {
-      clearInterval(this.ieltsTimerInterval);
-      this.ieltsTimerInterval = null;
-    }
-    this.ieltsStage = 'completed';
-    AudioSynthesizer.play('stage-fanfare');
-
-    const closingNotice = "That brings us to the end of the speaking test. Thank you.";
-    setTimeout(() => AudioSynthesizer.speak(closingNotice), 200);
-
-    const fcBand = 7.5;
-    const lrBand = 8.0;
-    const graBand = 7.5;
-    const prBand = 7.5;
-    const overallBand = Math.round(((fcBand + lrBand + graBand + prBand) / 4) * 2) / 2;
-
-    this.ieltsScorecard = {
-      fcBand,
-      lrBand,
-      graBand,
-      prBand,
-      overallBand,
-      comments: {
-        fc: "Speaks at length with natural flow and minimal hesitation gaps. Uses discourse markers flexibly.",
-        lr: "Demonstrates wide range of idiomatic and technical collocations with high stylistic precision.",
-        gra: "Frequently produces complex sentence structures and conditional syntax with rare minor errors.",
-        pr: "Uses a wide range of phonological features including nuclear stress prominence and stress-timed rhythm."
-      }
-    };
-
-    SkillTreeEngine.advanceBranchMastery('speaking', this.activeLevel, 10);
-    this.renderIeltsView();
-  }
-
-  private resetIeltsState(): void {
-    if (this.ieltsTimerInterval) {
-      clearInterval(this.ieltsTimerInterval);
-      this.ieltsTimerInterval = null;
-    }
-    this.ieltsStage = 'intro';
-    this.ieltsQuestionIndex = 0;
-    this.ieltsPrepSeconds = 60;
-    this.ieltsMonologueSeconds = 120;
-    this.ieltsCandidateNotes = '';
-    this.ieltsTurns = [];
-    this.isIeltsRecording = false;
-    this.ieltsScorecard = null;
-    AudioSynthesizer.stopSpeech();
-  }
-
   public teardown(): void {
     this.dispose();
   }
@@ -2230,8 +1675,6 @@ export class SpeakingDossier {
       this.stopPartnerRecording();
     }
     this.stopFormantTracking();
-    this.stopIeltsRecording();
-    this.resetIeltsState();
     AudioSynthesizer.stopSpeech();
     if (this.waveformRaf) {
       cancelAnimationFrame(this.waveformRaf);

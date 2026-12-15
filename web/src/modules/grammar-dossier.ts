@@ -6,27 +6,22 @@ import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { computeDiffTokens, ProofreadDiffToken } from './writing-dossier';
 import grammarData from '../assets/data/grammar.json';
 import { Cefr, srsTier } from '../core/cefr';
-import { levelsWithContent, defaultLevel, levelChipsHtml } from '../core/level-filter';
+import { defaultLevel } from '../core/level-filter';
 import { SkillTreeEngine } from '../core/skill-tree-engine';
 import { feedback } from '../core/feedback';
 import { t } from '../core/i18n';
+import { openBottomSheet } from '../core/mobile-ui-kit';
+import { attachSwipeCard } from '../core/gesture-kit';
 import { illustration } from '../utils/illustrations';
 import { TensesDossier } from './tenses-dossier';
 
 export type GrammarMode = string;
 
 const MODE_TABS: Record<string, string> = {
-  INVERSION_EMPHASIS: 'Mode A: Inversion',
-  SUBJUNCTIVE_UNREAL: 'Mode B: Subjunctive',
-  CLAUSAL_CONDENSATION: 'Mode C: Condensation',
+  INVERSION_EMPHASIS: 'Inversion',
+  SUBJUNCTIVE_UNREAL: 'Subjunctive',
+  CLAUSAL_CONDENSATION: 'Condensation',
   SYNTACTIC_PRECISION: 'Mode D: Precision'
-};
-
-const MODE_TITLES: Record<string, string> = {
-  INVERSION_EMPHASIS: 'MODE A: INVERSION & EMPHASIS',
-  SUBJUNCTIVE_UNREAL: 'MODE B: SUBJUNCTIVE & UNREAL',
-  CLAUSAL_CONDENSATION: 'MODE C: CLAUSAL CONDENSATION',
-  SYNTACTIC_PRECISION: 'MODE D: SYNTACTIC PRECISION'
 };
 
 const prettyMode = (m: string) => m.split('_').map(w => w.charAt(0) + w.slice(1).toLowerCase()).join(' ');
@@ -136,70 +131,31 @@ export class GrammarDossier {
       return this.container;
     }
 
-    const modeTitles = MODE_TITLES;
-    const modes = this.modesAtLevel();
-
     this.container.innerHTML = `
       ${this.sectionSwitcherHtml()}
 
-      <!-- Grammar Codex Hero Banner -->
-      <div class="app-hero-banner grammar-hero-banner" style="margin-bottom: var(--space-12, 12px);">
-        <div class="app-hero-banner-content">
-          <span class="telemetry-label" style="color: var(--accent-gold); font-size: var(--font-kicker); font-family: var(--font-mono); font-weight: 700;">
-            ${t('grammar.title', undefined, 'GRAMMAR CODEX & GAUNTLET')}
-          </span>
-          <h2 style="margin: 0; font-size: var(--font-h3, 16px); font-weight: 700; color: var(--ink-primary); line-height: 1.3;">
-            ${modeTitles[this.activeMode] || prettyMode(this.activeMode)}
-          </h2>
-          <div style="font-size: var(--font-kicker); color: var(--ink-secondary); display: flex; gap: 8px; flex-wrap: wrap;">
-            <span>CEFR ${this.activeLevel}</span>
-            <span>•</span>
-            <span>NODE ${this.currentIndex + 1} / ${Math.max(1, this.currentList.length)}</span>
-          </div>
-        </div>
-        <div class="app-hero-banner-art">
-          ${illustration('grammar', { size: 'banner', ariaLabel: t('grammar.title', undefined, 'Grammar Codex') })}
-        </div>
-      </div>
-
       <div class="dossier-control-bar">
-        <div class="dossier-tabs grammar-mode-tabs">
-          ${modes.map(m => `<button class="hud-btn mode-tab ${this.activeMode === m ? 'active' : ''}" data-mode="${m}">${MODE_TABS[m] || prettyMode(m)}</button>`).join('')}
-        </div>
-
-        <div class="grammar-level-selector">
-          <span class="telemetry-label" style="margin-right: 8px;">${t('category.level')}:</span>
-          ${levelChipsHtml(levelsWithContent(this.allDeck), this.activeLevel)}
-        </div>
-      </div>
-
-      <div class="vocab-telemetry-banner">
-        <div class="telemetry-item">
-          <span class="telemetry-label">${t('grammar.syntactic_drill_run', undefined, 'SYNTACTIC DRILL RUN')}</span>
-          <span class="telemetry-value streak-counter">${this.reviewCountInRun} ${t('grammar.transformations', undefined, 'TRANSFORMATIONS')}</span>
-        </div>
-        <div class="telemetry-item">
-          <span class="telemetry-label">${t('grammar.cognitive_load_factor', undefined, 'COGNITIVE LOAD FACTOR')}</span>
-          <span class="telemetry-value">${this.activeLevel === 'C1' || this.activeLevel === 'C2' ? t('grammar.tier_advanced', undefined, 'Advanced Tier') : t('grammar.tier_standard', undefined, 'Standard Tier')}</span>
-        </div>
-        <div class="telemetry-item">
-          <span class="telemetry-label">${t('grammar.syntax_classifier', undefined, 'SYNTAX CLASSIFIER')}</span>
-          <span class="telemetry-value">${modeTitles[this.activeMode] || prettyMode(this.activeMode).toUpperCase()}</span>
+        <div class="grammar-mode-tabs">
+          <button type="button" class="ui-filter-pill btn-grammar-topic-pill">
+            <span>${MODE_TABS[this.activeMode] || prettyMode(this.activeMode)} ▾</span>
+          </button>
         </div>
       </div>
 
       <div class="dossier-card-slot"></div>
-
-      <div class="dossier-nav-bar">
-        <button class="hud-btn nav-btn-prev">${icon('arrowLeft')} ${t('action.prev')}</button>
-        <span class="telemetry-value card-counter">${t('grammar.syntax_node_counter', { current: this.currentIndex + 1, total: Math.max(1, this.currentList.length) }, `SYNTAX NODE ${this.currentIndex + 1} / ${Math.max(1, this.currentList.length)}`)}</span>
-        <button class="hud-btn nav-btn-next">${t('action.next')} ${icon('arrowRight')}</button>
-      </div>
     `;
 
     this.bindSectionSwitch();
     this.bindEvents();
     this.renderCurrentCard();
+    const slotEl = this.container.querySelector('.dossier-card-slot') as HTMLElement | null;
+    if (slotEl) {
+      attachSwipeCard(slotEl, {
+        nudgeKey: 'grammar_card',
+        onSwipeLeft: () => this.navigateCard(1),
+        onSwipeRight: () => this.navigateCard(-1),
+      });
+    }
     return this.container;
   }
 
@@ -216,40 +172,31 @@ export class GrammarDossier {
   }
 
   private bindEvents(): void {
-    // Mode tabs
-    const modeTabs = this.container.querySelectorAll('.mode-tab');
-    modeTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        this.activeMode = (tab as HTMLElement).dataset.mode as GrammarMode;
-        AudioSynthesizer.play('click');
-        this.filterDeck();
-        this.render();
+    this.container.querySelector('.btn-grammar-topic-pill')?.addEventListener('click', () => {
+      AudioSynthesizer.play('click');
+      const modes = this.modesAtLevel();
+      const curItem = this.currentList[this.currentIndex];
+      openBottomSheet({
+        title: t('grammar.section_syntax', undefined, 'Syntax Topics & Audio'),
+        items: [
+          ...(curItem ? [{
+            id: 'listen-prompt',
+            label: `🔊 ${t('action.pronounce', undefined, 'Listen to pronunciation')}`,
+            onSelect: () => AudioSynthesizer.speak(curItem.targetTransformation),
+          }] : []),
+          ...modes.map(m => ({
+            id: m,
+            label: MODE_TABS[m] || prettyMode(m),
+            active: this.activeMode === m,
+            onSelect: () => {
+              this.activeMode = m;
+              this.filterDeck();
+              this.render();
+            },
+          })),
+        ],
       });
     });
-
-    // Level tabs
-    const levelTabs = this.container.querySelectorAll('.level-tab');
-    levelTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        const newLevel = (tab as HTMLElement).dataset.cefr as Cefr;
-        const order = levelsWithContent(this.allDeck);
-        if (order.indexOf(newLevel) > order.indexOf(this.activeLevel)) {
-          feedback.emit({ type: 'milestone', label: `Level ${newLevel}` });
-        } else {
-          AudioSynthesizer.play('click');
-        }
-        this.activeLevel = newLevel;
-        this.filterDeck();
-        this.render();
-      });
-    });
-
-    // Navigation buttons
-    const prevBtn = this.container.querySelector('.nav-btn-prev');
-    const nextBtn = this.container.querySelector('.nav-btn-next');
-
-    prevBtn?.addEventListener('click', () => this.navigateCard(-1));
-    nextBtn?.addEventListener('click', () => this.navigateCard(1));
   }
 
   private navigateCard(delta: number): void {
@@ -273,7 +220,7 @@ export class GrammarDossier {
           <div class="app-illustration-wrap" style="margin-bottom: var(--space-12, 12px);">
             ${illustration('no-data', { size: 'empty', ariaLabel: t('vocab.empty_tier') })}
           </div>
-          <div class="telemetry-label">[TIER DEPLETED]</div>
+          <div class="telemetry-label">${t('grammar.tier_empty_label', undefined, 'NO ITEMS IN LEVEL')}</div>
           <p>${t('vocab.empty_tier')}</p>
         </div>
       `;
@@ -294,21 +241,21 @@ export class GrammarDossier {
     const frontEl = document.createElement('div');
     frontEl.className = 'grammar-front-content';
     frontEl.innerHTML = `
-      <div class="card-prompt-label">SYNTAX // ${item.title.toUpperCase()}</div>
+      <div class="card-prompt-label">${item.title}</div>
       <div class="card-main-text" style="font-family: var(--font-sans); font-size: var(--font-learn-prompt, clamp(17px, 2.5vw, 20px)); line-height: var(--font-learn-prompt-line, 1.55); font-weight: 600; max-width: 68ch; margin: 10px 0; letter-spacing: -0.01em;">
         "${item.promptSentence}"
       </div>
       <div class="card-sub-text" style="font-family: var(--font-mono); font-size: var(--font-body-compact); margin-bottom: 8px;">
-        CUE: ${item.grammaticalCue}
+        ${t('grammar.cue_label', undefined, 'Tip:')} ${item.grammaticalCue}
       </div>
       <div class="grammar-formula-bar" style="margin-bottom: 12px;">
-        [ ${t('grammar.formula_step', undefined, 'STEP-BY-STEP SYNTACTIC FORMULA')} ]: ${item.formula}
+        ${t('grammar.formula_step', undefined, 'STEP-BY-STEP SYNTACTIC FORMULA')}: ${item.formula}
       </div>
 
       <!-- Interactive Syntactic Transformation Console (ENG-60) -->
       <div class="grammar-transform-console">
         <label for="grammar-transform-input" class="telemetry-label" style="display: block; margin-bottom: 6px;">
-          [ ${t('grammar.active_input', undefined, 'SYNTACTIC TRANSFORMATION (OPTIONAL BEFORE FLIP)')} ]:
+          ${t('grammar.active_input', undefined, 'SYNTACTIC TRANSFORMATION (OPTIONAL BEFORE FLIP)')}
         </label>
         <div class="grammar-input-row">
           <input
@@ -321,7 +268,7 @@ export class GrammarDossier {
             aria-label="${t('grammar.transform_input_aria', undefined, 'Type transformed syntactic resolution')}"
           />
           <button type="button" class="hud-btn grammar-verify-btn" aria-label="${t('grammar.verify_transformation_aria', undefined, 'Verify Transformation')}" data-i18n="grammar.verify_transformation">
-            ${icon('zap', 14)} [ ${t('grammar.verify_transformation', undefined, 'Verify Transformation')} ]
+            ${icon('zap', 14)} ${t('grammar.verify_transformation', undefined, 'Verify Transformation')}
           </button>
         </div>
         <div class="grammar-diff-feedback grammar-diff-preview" aria-live="polite"></div>
@@ -379,7 +326,7 @@ export class GrammarDossier {
       id: item.id,
       pillar: 'GRAMMAR',
       category: categoryLabel,
-      indexStr: `[ ${this.currentIndex + 1} / ${this.currentList.length} ]`,
+      indexStr: `${this.currentIndex + 1} / ${this.currentList.length}`,
       statusBadge,
       hideFrontRating: true,
       front: {
@@ -390,7 +337,6 @@ export class GrammarDossier {
         customContent: backEl,
         mainText: item.targetTransformation
       },
-      audioText: item.targetTransformation,
       onRate: (rating: 'again' | 'good') => {
         this.handleRate(item.id, rating, srsTier(item.cefrLevel));
       }
@@ -419,7 +365,7 @@ export class GrammarDossier {
 
       if (userText.length === 0) {
         diffFeedback.className = 'grammar-diff-feedback grammar-diff-preview match-mismatch';
-        diffFeedback.innerHTML = `<span class="diff-token-delete" style="padding: 4px 8px;">Please enter a transformation before verifying.</span>`;
+        diffFeedback.innerHTML = `<span class="diff-token-delete" style="padding: 4px 8px;">${t('grammar.enter_before_verify', undefined, 'Please type your rewritten sentence before checking.')}</span>`;
         AudioSynthesizer.play('alarm');
         transformInput.focus();
         return;
@@ -504,9 +450,9 @@ export class GrammarDossier {
       if (currentType === 'match') {
         html += `<span class="diff-token-match">${escaped}</span>`;
       } else if (currentType === 'delete') {
-        html += `<span class="diff-token-delete" title="Omission / Baseline Element">[del: ${escaped}]</span>`;
+        html += `<span class="diff-token-delete" title="${t('grammar.diff_omission_title', undefined, 'Missing or original word')}">[del: ${escaped}]</span>`;
       } else {
-        html += `<span class="diff-token-insert" title="Syntactic Repair / Transformation">[ins: ${escaped}]</span>`;
+        html += `<span class="diff-token-insert" title="${t('grammar.diff_insert_title', undefined, 'Added or corrected word')}">[ins: ${escaped}]</span>`;
       }
     };
 
@@ -544,7 +490,7 @@ export class GrammarDossier {
     this.reviewCountInRun += 1;
     const streakEl = this.container.querySelector('.streak-counter');
     if (streakEl) {
-      streakEl.textContent = `${this.reviewCountInRun} TRANSFORMATIONS`;
+      streakEl.textContent = t('grammar.transformations_count', { count: this.reviewCountInRun }, `${this.reviewCountInRun} REWRITES`);
     }
 
     // Standard progression
