@@ -22,7 +22,6 @@ export interface UnifiedProfile {
   version: 5;
   metadata: ProfileMetadata;
   singularity: AppStorageState;
-  ielts: Record<string, any>;
 }
 
 export type ImportMode = 'merge' | 'overwrite';
@@ -34,7 +33,6 @@ export interface ImportResult {
   migratedFromLegacy: boolean;
   itemsRestored: {
     singularityCards: number;
-    ieltsKeys: number;
     errorRecords: number;
   };
   errors?: string[];
@@ -43,24 +41,6 @@ export interface ImportResult {
 export class ProfileSyncEngine {
   public static readonly SCHEMA_VERSION = 5;
   public static readonly APP_VERSION = '0.5.4';
-
-  /**
-   * Identifies whether a localStorage key belongs to the IELTS Cockpit ecosystem.
-   */
-  public static isIeltsKey(key: string): boolean {
-    if (!key || typeof key !== 'string') return false;
-    const lower = key.toLowerCase();
-    if (lower.startsWith('ielts') || lower.startsWith('cd_ielts')) return true;
-
-    const specificKeys = [
-      'attempts',
-      'readiness',
-      'diagnosticresult',
-      'writingdrafts',
-      'speakingtakes'
-    ];
-    return specificKeys.includes(lower);
-  }
 
   /**
    * Fast, deterministic 32-bit FNV-1a hash algorithm returning an 8-character hex string.
@@ -75,43 +55,13 @@ export class ProfileSyncEngine {
   }
 
   /**
-   * Scans localStorage and gathers all IELTS progress, attempts, diagnostics, and drafts.
-   */
-  public static collectIeltsData(): Record<string, any> {
-    const data: Record<string, any> = {};
-    if (typeof localStorage === 'undefined') return data;
-
-    try {
-      for (let i = 0; i < localStorage.length; i++) {
-        const key = localStorage.key(i);
-        if (!key) continue;
-        if (this.isIeltsKey(key)) {
-          const raw = localStorage.getItem(key);
-          if (raw !== null) {
-            try {
-              data[key] = JSON.parse(raw);
-            } catch {
-              data[key] = raw;
-            }
-          }
-        }
-      }
-    } catch (err) {
-      console.warn('[PROFILE-SYNC] Warning scanning localStorage for IELTS keys:', err);
-    }
-
-    return data;
-  }
-
-  /**
    * Constructs a complete v5 UnifiedProfile envelope with metadata and checksum.
    */
   public static createUnifiedProfile(): UnifiedProfile {
     const singularity = StorageManager.loadState();
-    const ielts = this.collectIeltsData();
     const exportedAt = new Date().toISOString();
 
-    const payload = JSON.stringify({ singularity, ielts });
+    const payload = JSON.stringify({ singularity });
     const checksum = this.computeChecksum(payload);
 
     return {
@@ -124,8 +74,7 @@ export class ProfileSyncEngine {
         totalCards: Object.keys(singularity.cardStates || {}).length,
         totalReviews: singularity.totalCardsReviewed || 0
       },
-      singularity,
-      ielts
+      singularity
     };
   }
 
@@ -170,7 +119,7 @@ export class ProfileSyncEngine {
         mode,
         detectedVersion: 0,
         migratedFromLegacy: false,
-        itemsRestored: { singularityCards: 0, ieltsKeys: 0, errorRecords: 0 },
+        itemsRestored: { singularityCards: 0, errorRecords: 0 },
         errors: ['Invalid JSON syntax']
       };
     }
@@ -181,7 +130,7 @@ export class ProfileSyncEngine {
         mode,
         detectedVersion: 0,
         migratedFromLegacy: false,
-        itemsRestored: { singularityCards: 0, ieltsKeys: 0, errorRecords: 0 },
+        itemsRestored: { singularityCards: 0, errorRecords: 0 },
         errors: ['Import payload must be a non-null object']
       };
     }
@@ -189,17 +138,15 @@ export class ProfileSyncEngine {
     let detectedVersion = 5;
     let migratedFromLegacy = false;
     let rawSingularity: any;
-    let rawIelts: Record<string, any> = {};
 
     // Detect Envelope vs Legacy Backup
     if (parsed.version === 5 || parsed.singularity) {
       detectedVersion = 5;
       rawSingularity = parsed.singularity || {};
-      rawIelts = (parsed.ielts && typeof parsed.ielts === 'object') ? parsed.ielts : {};
 
       // Optional checksum verification (non-blocking warning)
       if (parsed.metadata?.checksum) {
-        const expectedPayload = JSON.stringify({ singularity: rawSingularity, ielts: rawIelts });
+        const expectedPayload = JSON.stringify({ singularity: rawSingularity });
         const calcHash = this.computeChecksum(expectedPayload);
         if (calcHash !== parsed.metadata.checksum) {
           console.warn(`[PROFILE-SYNC] Checksum mismatch. Expected ${parsed.metadata.checksum}, calculated ${calcHash}`);
@@ -210,14 +157,13 @@ export class ProfileSyncEngine {
       migratedFromLegacy = true;
       detectedVersion = typeof parsed.version === 'number' ? parsed.version : 1;
       rawSingularity = parsed;
-      rawIelts = {};
     } else {
       return {
         success: false,
         mode,
         detectedVersion: 0,
         migratedFromLegacy: false,
-        itemsRestored: { singularityCards: 0, ieltsKeys: 0, errorRecords: 0 },
+        itemsRestored: { singularityCards: 0, errorRecords: 0 },
         errors: ['Unrecognized backup schema: missing both singularity envelope and legacy card states']
       };
     }
@@ -226,36 +172,10 @@ export class ProfileSyncEngine {
     const migratedSingularity = this.migrateSingularityState(rawSingularity);
 
     if (mode === 'overwrite') {
-      // 1. Overwrite Singularity state
       StorageManager.saveState(migratedSingularity);
-
-      // 2. Clear existing IELTS keys and write new ones
-      if (typeof localStorage !== 'undefined') {
-        const keysToRemove: string[] = [];
-        for (let i = 0; i < localStorage.length; i++) {
-          const k = localStorage.key(i);
-          if (k && this.isIeltsKey(k)) {
-            keysToRemove.push(k);
-          }
-        }
-        for (const k of keysToRemove) {
-          localStorage.removeItem(k);
-        }
-
-        // Apply imported IELTS state
-        for (const [k, v] of Object.entries(rawIelts)) {
-          try {
-            const serialized = typeof v === 'string' ? v : JSON.stringify(v);
-            localStorage.setItem(k, serialized);
-          } catch (e) {
-            console.warn(`[PROFILE-SYNC] Failed to restore IELTS key "${k}":`, e);
-          }
-        }
-      }
     } else {
       // Merge mode
       this.mergeSingularity(migratedSingularity);
-      this.mergeIelts(rawIelts);
     }
 
     // Bust storage cache so subsequent reads immediately reflect fresh data
@@ -271,7 +191,6 @@ export class ProfileSyncEngine {
       migratedFromLegacy,
       itemsRestored: {
         singularityCards: Object.keys(migratedSingularity.cardStates || {}).length,
-        ieltsKeys: Object.keys(rawIelts).length,
         errorRecords: Object.keys(migratedSingularity.errorLedger?.records || {}).length
       }
     };
@@ -453,73 +372,6 @@ export class ProfileSyncEngine {
   }
 
   /**
-   * Intelligently merges incoming IELTS state items into local storage.
-   */
-  private static mergeIelts(incoming: Record<string, any>): void {
-    if (typeof localStorage === 'undefined') return;
-
-    for (const [key, incVal] of Object.entries(incoming)) {
-      try {
-        const lower = key.toLowerCase();
-        if (lower === 'ielts_state') {
-          // Merge Cambridge attempts array
-          let curState: { attempts: any[] } = { attempts: [] };
-          const raw = localStorage.getItem(key) || localStorage.getItem('IELTS_STATE');
-          if (raw) {
-            try { curState = JSON.parse(raw); } catch {}
-          }
-          if (!Array.isArray(curState.attempts)) curState.attempts = [];
-
-          const incAttempts = (incVal && Array.isArray(incVal.attempts))
-            ? incVal.attempts
-            : (Array.isArray(incVal) ? incVal : []);
-
-          const existingSigs = new Set(curState.attempts.map((a: any) => `${a.skill}_${a.itemId}_${a.date}`));
-          for (const att of incAttempts) {
-            const sig = `${att.skill}_${att.itemId}_${att.date}`;
-            if (!existingSigs.has(sig)) {
-              curState.attempts.push(att);
-              existingSigs.add(sig);
-            }
-          }
-          curState.attempts.sort((a: any, b: any) => new Date(a.date).getTime() - new Date(b.date).getTime());
-          localStorage.setItem(key, JSON.stringify(curState));
-        } else if (lower.includes('diagnostic')) {
-          // Merge diagnostic reports: retain newer report
-          const curRaw = localStorage.getItem(key);
-          if (curRaw && incVal && typeof incVal === 'object' && incVal.timestamp) {
-            try {
-              const curObj = JSON.parse(curRaw);
-              if (curObj.timestamp && curObj.timestamp > incVal.timestamp) {
-                continue; // Current is newer
-              }
-            } catch {}
-          }
-          localStorage.setItem(key, typeof incVal === 'string' ? incVal : JSON.stringify(incVal));
-        } else {
-          // General object shallow merge or fallback set
-          const curRaw = localStorage.getItem(key);
-          if (!curRaw) {
-            localStorage.setItem(key, typeof incVal === 'string' ? incVal : JSON.stringify(incVal));
-          } else if (incVal && typeof incVal === 'object' && !Array.isArray(incVal)) {
-            try {
-              const curObj = JSON.parse(curRaw);
-              if (curObj && typeof curObj === 'object' && !Array.isArray(curObj)) {
-                const merged = { ...curObj, ...incVal };
-                localStorage.setItem(key, JSON.stringify(merged));
-                continue;
-              }
-            } catch {}
-            localStorage.setItem(key, JSON.stringify(incVal));
-          }
-        }
-      } catch (err) {
-        console.warn(`[PROFILE-SYNC] Failed to merge IELTS key "${key}":`, err);
-      }
-    }
-  }
-
-  /**
    * Dispatches storage and learner change events across the browser environment.
    */
   private static dispatchUpdateEvents(mode: ImportMode): void {
@@ -531,9 +383,6 @@ export class ProfileSyncEngine {
           detail: { mode, schemaVersion: this.SCHEMA_VERSION }
         }));
         window.dispatchEvent(new CustomEvent('learner-level-change'));
-        window.dispatchEvent(new CustomEvent('ielts-storage-update', {
-          detail: { mode }
-        }));
         window.dispatchEvent(new Event('storage'));
       }
     } catch {}

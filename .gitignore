@@ -15,3 +15,4 @@ web/scripts/*-findings.json
 web/scripts/*-output.txt
 __pycache__/
 *.py[cod]
+.kokoro-cache/

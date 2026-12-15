@@ -9,6 +9,7 @@ import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
 import android.util.Log;
@@ -36,11 +37,16 @@ public class MainActivity extends Activity {
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
     private PermissionRequest pendingAudioPermissionRequest;
+    private long lastBackPressMs = 0L;
 
     private TextToSpeech tts;
     private final Object ttsLock = new Object();
     private boolean ttsReady = false;
     private boolean ttsInitializing = false;
+    private boolean ttsTriedGoogle = false;
+    private String activeTtsEngine = "";
+    private String lastAppliedTtsLang = null;
+    private String lastAppliedPreferredVoice = null;
     private String activeUtteranceId = null;
     private String pendingText = null;
     private String pendingLang = "en-US";
@@ -73,6 +79,15 @@ public class MainActivity extends Activity {
                 }
                 if (obj.has("level")) {
                     editor.putInt(SingularityWidgetProvider.PREF_LEVEL, obj.optInt("level", 1));
+                }
+                if (obj.has("cefr_level")) {
+                    editor.putString(SingularityWidgetProvider.PREF_CEFR_LEVEL, obj.optString("cefr_level", "A1"));
+                }
+                if (obj.has("guide_tier")) {
+                    editor.putInt(SingularityWidgetProvider.PREF_GUIDE_TIER, obj.optInt("guide_tier", 1));
+                }
+                if (obj.has("reviews_count")) {
+                    editor.putInt(SingularityWidgetProvider.PREF_REVIEWS_COUNT, obj.optInt("reviews_count", 0));
                 }
                 if (obj.has("completed_quests")) {
                     editor.putInt(SingularityWidgetProvider.PREF_COMPLETED_QUESTS, obj.optInt("completed_quests", 0));
@@ -181,13 +196,72 @@ public class MainActivity extends Activity {
         public void stopSpeak() {
             stopNativeSpeak();
         }
+
+        @JavascriptInterface
+        public String getTtsInfo() {
+            synchronized (ttsLock) {
+                if (tts == null && !ttsInitializing) {
+                    initNativeTts();
+                }
+                if (!ttsReady || tts == null) {
+                    return "{\"ready\":false,\"engine\":\"" + activeTtsEngine + "\",\"voices\":[]}";
+                }
+                String pref = getPreferredTtsVoice();
+                org.json.JSONObject obj = TtsVoiceHelper.buildTtsInfoJson(tts, activeTtsEngine, pref);
+                try {
+                    obj.put("ready", true);
+                } catch (Exception ignored) {}
+                return obj.toString();
+            }
+        }
+
+        @JavascriptInterface
+        public void setPreferredTtsVoice(String voiceName) {
+            String clean = voiceName != null ? voiceName.trim() : "";
+            getSharedPreferences(SingularityWidgetProvider.PREFS_NAME, Context.MODE_PRIVATE)
+                .edit()
+                .putString(TtsVoiceHelper.PREF_TTS_VOICE, clean)
+                .apply();
+            synchronized (ttsLock) {
+                lastAppliedTtsLang = null;
+                lastAppliedPreferredVoice = null;
+                if (ttsReady && tts != null) {
+                    TtsVoiceHelper.applyBestVoice(tts, pendingLang, clean);
+                }
+            }
+        }
+
+        @JavascriptInterface
+        public boolean openTtsSettings() {
+            try {
+                Intent intent = new Intent("com.android.settings.TTS_SETTINGS");
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(intent);
+                return true;
+            } catch (Exception e) {
+                Log.e(TAG, "Error opening Android TTS settings", e);
+                return false;
+            }
+        }
+    }
+
+    private String getPreferredTtsVoice() {
+        return getSharedPreferences(SingularityWidgetProvider.PREFS_NAME, Context.MODE_PRIVATE)
+            .getString(TtsVoiceHelper.PREF_TTS_VOICE, "");
     }
 
     private void initNativeTts() {
+        initNativeTtsInternal(true);
+    }
+
+    private void initNativeTtsInternal(final boolean preferGoogle) {
         synchronized (ttsLock) {
             if (tts != null || ttsInitializing) return;
             ttsInitializing = true;
-            tts = new TextToSpeech(getApplicationContext(), new TextToSpeech.OnInitListener() {
+            final boolean usingGoogle = preferGoogle && TtsVoiceHelper.isPackageInstalled(getApplicationContext(), TtsVoiceHelper.GOOGLE_TTS_PACKAGE);
+            ttsTriedGoogle = usingGoogle;
+            activeTtsEngine = usingGoogle ? TtsVoiceHelper.GOOGLE_TTS_PACKAGE : "system-default";
+            tts = TtsVoiceHelper.createEngine(getApplicationContext(), new TextToSpeech.OnInitListener() {
                 @Override
                 public void onInit(int status) {
                     String queuedText = null;
@@ -195,11 +269,21 @@ public class MainActivity extends Activity {
                     float queuedRate = 1.0f;
                     float queuedPitch = 1.0f;
                     String queuedId = null;
+                    boolean shouldFallbackToSystem = false;
 
                     synchronized (ttsLock) {
                         ttsInitializing = false;
                         if (status == TextToSpeech.SUCCESS && tts != null) {
                             ttsReady = true;
+                            TtsVoiceHelper.configureAudioAttributes(tts);
+                            lastAppliedTtsLang = null;
+                            lastAppliedPreferredVoice = null;
+                            try {
+                                String realEngine = tts.getDefaultEngine();
+                                if (!usingGoogle && realEngine != null && !realEngine.isEmpty()) {
+                                    activeTtsEngine = realEngine;
+                                }
+                            } catch (Exception ignored) {}
                             tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
                                 @Override
                                 public void onStart(String utteranceId) {
@@ -230,6 +314,14 @@ public class MainActivity extends Activity {
                                 pendingText = null;
                                 pendingUtteranceId = null;
                             }
+                        } else if (usingGoogle) {
+                            // Google TTS failed to bind; fall back to system default TTS engine
+                            ttsReady = false;
+                            if (tts != null) {
+                                try { tts.shutdown(); } catch (Exception ignored) {}
+                                tts = null;
+                            }
+                            shouldFallbackToSystem = true;
                         } else {
                             ttsReady = false;
                             if (pendingUtteranceId != null) {
@@ -240,13 +332,17 @@ public class MainActivity extends Activity {
                         }
                     }
 
+                    if (shouldFallbackToSystem) {
+                        initNativeTtsInternal(false);
+                        return;
+                    }
                     if (queuedText != null) {
                         speakNative(queuedText, queuedLang, queuedRate, queuedPitch, queuedId);
                     } else if (queuedId != null) {
                         notifyTtsEvent(queuedId, "error");
                     }
                 }
-            });
+            }, preferGoogle);
         }
     }
 
@@ -278,23 +374,14 @@ public class MainActivity extends Activity {
     }
 
     private void applyTtsLocale(TextToSpeech engine, String langTag) {
-        String normalized = (langTag != null && !langTag.trim().isEmpty())
-            ? langTag.trim().replace('_', '-')
-            : "en-US";
-        Locale target = Locale.forLanguageTag(normalized);
-        int res = engine.setLanguage(target);
-        if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
-            String lower = normalized.toLowerCase(Locale.ROOT);
-            if (lower.startsWith("en-gb") || lower.startsWith("en-au") || lower.startsWith("en-in") || lower.startsWith("en-sg")) {
-                res = engine.setLanguage(Locale.UK);
-            }
-            if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
-                res = engine.setLanguage(Locale.US);
-            }
-            if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
-                engine.setLanguage(Locale.getDefault());
-            }
+        String normLang = (langTag != null && !langTag.trim().isEmpty()) ? langTag.trim() : "en-US";
+        String prefVoice = getPreferredTtsVoice();
+        if (normLang.equals(lastAppliedTtsLang) && prefVoice.equals(lastAppliedPreferredVoice)) {
+            return;
         }
+        TtsVoiceHelper.applyBestVoice(engine, normLang, prefVoice);
+        lastAppliedTtsLang = normLang;
+        lastAppliedPreferredVoice = prefVoice;
     }
 
     private void speakNative(String text, String langTag, float rate, float pitch, String utteranceId) {
@@ -474,6 +561,12 @@ public class MainActivity extends Activity {
                 return "file:///android_asset/index.html#speaking";
             } else if (SingularityWidgetProvider.ACTION_OPEN_TREE.equals(action)) {
                 return "file:///android_asset/index.html#tree";
+            } else if (SingularityWidgetProvider.ACTION_OPEN_SKILLS.equals(action)) {
+                return "file:///android_asset/index.html#skills";
+            } else if (SingularityWidgetProvider.ACTION_OPEN_WORDS.equals(action)) {
+                return "file:///android_asset/index.html#words";
+            } else if (SingularityWidgetProvider.ACTION_OPEN_ME.equals(action)) {
+                return "file:///android_asset/index.html#me";
             }
         }
         return "file:///android_asset/" + defaultPage;
@@ -536,6 +629,12 @@ public class MainActivity extends Activity {
                 navigateToTarget("index.html", "#speaking");
             } else if (SingularityWidgetProvider.ACTION_OPEN_TREE.equals(action)) {
                 navigateToTarget("index.html", "#tree");
+            } else if (SingularityWidgetProvider.ACTION_OPEN_SKILLS.equals(action)) {
+                navigateToTarget("index.html", "#skills");
+            } else if (SingularityWidgetProvider.ACTION_OPEN_WORDS.equals(action)) {
+                navigateToTarget("index.html", "#words");
+            } else if (SingularityWidgetProvider.ACTION_OPEN_ME.equals(action)) {
+                navigateToTarget("index.html", "#me");
             }
         }
     }
@@ -562,12 +661,30 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        // Step back through in-app history first; leave the app only from the first screen
-        if (webView.canGoBack()) {
-            webView.goBack();
-        } else {
-            super.onBackPressed();
+        if (webView != null) {
+            webView.evaluateJavascript(
+                "(function(){ return typeof window.__handleNativeBack === 'function' ? window.__handleNativeBack() : false; })()",
+                value -> {
+                    if ("true".equals(value)) {
+                        return;
+                    }
+                    runOnUiThread(() -> {
+                        long now = SystemClock.elapsedRealtime();
+                        if (now - lastBackPressMs <= 2000L) {
+                            MainActivity.super.onBackPressed();
+                        } else {
+                            lastBackPressMs = now;
+                            webView.evaluateJavascript(
+                                "(function(){ if (typeof window.__showExitBackToast === 'function') window.__showExitBackToast(); })()",
+                                null
+                            );
+                        }
+                    });
+                }
+            );
+            return;
         }
+        super.onBackPressed();
     }
 
     private void checkAndRequestNotificationPermission() {

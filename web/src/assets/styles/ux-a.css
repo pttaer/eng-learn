@@ -25,7 +25,48 @@
 
   .dossier-reading .dossier-control-bar {
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+  }
+
+  .dossier-reading .reading-mode-bar .hud-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .dossier-reading .article-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .dossier-reading .level-selector-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    width: 100%;
+    gap: 4px;
+  }
+
+  .dossier-reading .reading-pass-stepper {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 4px !important;
+    gap: 6px !important;
+  }
+
+  .dossier-reading .stepper-step {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 6px 12px !important;
+  }
+
+  .dossier-reading .skim-timer-bar {
+    padding: 6px 8px;
+    gap: 6px;
+    margin-bottom: 6px;
   }
 }
 
@@ -154,13 +195,14 @@
   }
 
   .card-header-bar {
-    flex-wrap: wrap;
-    gap: 6px;
+    flex-wrap: nowrap;
+    gap: 8px;
   }
 
   .card-meta-left {
-    flex-wrap: wrap;
-    gap: 4px 8px;
+    flex-wrap: nowrap;
+    min-width: 0;
+    gap: 6px;
   }
 }
 

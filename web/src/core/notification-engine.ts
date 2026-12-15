@@ -12,7 +12,6 @@ import { SRSEngine, SRSCardState } from './srs-engine';
 import { StorageManager } from '../utils/storage';
 import { ProgressionEngine, getTodayString } from './progression-engine';
 import { UsageTracker, localDayKey } from './usage-tracker';
-import { recentBand, Skill } from '../ielts/progress';
 import collocationsData from '../assets/data/collocations.json';
 import { I18n, t, type Locale } from './i18n';
 import { NotificationCatalog, type NotificationPayload } from './notification-catalog';
@@ -65,19 +64,7 @@ function dueWords(states: Record<string, SRSCardState>, limit = 3): { words: str
   return { words, total: due.length };
 }
 
-const IELTS_SKILLS: Skill[] = ['listening', 'reading', 'writing', 'speaking'];
-
-/** Weakest IELTS skill by recent band, or null when there are no IELTS attempts yet. */
-function weakestIeltsSkill(): { skill: Skill; band: number } | null {
-  let weakest: { skill: Skill; band: number } | null = null;
-  for (const skill of IELTS_SKILLS) {
-    const band = recentBand(skill, 3);
-    if (band !== null && (!weakest || band < weakest.band)) weakest = { skill, band };
-  }
-  return weakest;
-}
-
-/** Opens an in-app hash route, or a separate page such as ielts.html#writing. */
+/** Opens an in-app hash route. */
 export function navigateTo(route: string): void {
   if (typeof window === 'undefined') return;
   if (route.includes('.html')) window.location.href = `/${route}`;
@@ -383,14 +370,11 @@ export class NotificationEngine {
         mistakesCount = SerlGauntletEngine.getActiveRecords().length;
       } catch {}
       const left = this.questsLeft();
-      const focus = weakestIeltsSkill();
 
       const notif = NotificationCatalog.getDailyReminderNotification({
         level: info.level,
         xpToNext,
         questsLeft: left,
-        weakSkill: focus?.skill,
-        weakBand: focus?.band,
         mistakesCount
       }, currentLocale);
 
@@ -418,7 +402,6 @@ export class NotificationEngine {
       const prog = ProgressionEngine.getState();
       const streak = prog.streak || 0;
       const questsLeft = this.questsLeft();
-      const focus = weakestIeltsSkill();
       const info = ProgressionEngine.getLevelInfo();
       const xpToNext = info.spanInLevel - info.progressInLevel;
       let mistakesCount = 0;
@@ -455,8 +438,6 @@ export class NotificationEngine {
             xpToNext,
             questsLeft,
             streak,
-            weakSkill: focus?.skill,
-            weakBand: focus?.band,
             mistakesCount
           }, currentLocale);
         }
@@ -567,17 +548,19 @@ export class NotificationEngine {
     toast.setAttribute('aria-live', 'polite'); // aria-live="polite"
     toast.style.cssText = [
       'pointer-events: auto',
-      'background: var(--bg-card, #121622)',
-      'color: var(--text-primary, #f8fafc)',
-      'border: 1px solid var(--accent-gold, #ca8a04)',
-      'border-radius: 8px',
+      'background: var(--bg-surface-elevated, #182030)',
+      'backdrop-filter: blur(16px)',
+      '-webkit-backdrop-filter: blur(16px)',
+      'color: var(--ink-primary, #f8fafc)',
+      'border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.12))',
+      'border-radius: var(--radius-squircle-md, 14px)',
       'padding: 12px 16px',
-      'box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 0 15px rgba(202, 138, 4, 0.15)',
+      'box-shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.45)',
       'cursor: pointer',
       'display: flex',
       'align-items: flex-start',
       'gap: 12px',
-      'font-family: Inter, -apple-system, sans-serif',
+      'font-family: var(--font-sans)',
       'transition: opacity 0.3s ease, transform 0.3s ease'
     ].join(';');
 

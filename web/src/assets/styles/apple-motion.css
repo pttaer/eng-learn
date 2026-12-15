@@ -99,11 +99,22 @@ button:not(:disabled) {
 @keyframes apple-modal-enter {
   0% {
     opacity: 0;
-    transform: scale(0.96) translateY(10px);
+    transform: scale(0.98) translateY(12px);
   }
   100% {
     opacity: 1;
     transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes apple-sheet-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -118,8 +129,22 @@ button:not(:disabled) {
 .progression-modal-card,
 .cd-band-modal-card,
 .cd-submit-modal-card,
-.ie-tip-modal-box {
-  animation: apple-modal-enter 280ms var(--spring-smooth, cubic-bezier(0.16, 1, 0.3, 1)) both;
+.ie-tip-modal-box,
+.ios-hub-help-card {
+  animation: apple-modal-enter 300ms var(--spring-smooth, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+
+.mobile-action-sheet,
+.mistake-vault-sheet,
+.commute-player-sheet {
+  animation: apple-sheet-enter 300ms var(--spring-smooth, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+
+@media (width > 768px) {
+  .mistake-vault-sheet,
+  .commute-player-sheet {
+    animation: apple-modal-enter 300ms var(--spring-smooth, cubic-bezier(0.16, 1, 0.3, 1)) both;
+  }
 }
 
 .modal-backdrop.is-open,
@@ -127,9 +152,13 @@ button:not(:disabled) {
 .progression-modal-overlay,
 .multi-skill-modal-overlay,
 .cd-test-hub-overlay,
+.cd-band-modal-overlay,
 .hud-modal-overlay,
-.ie-tip-modal-overlay.is-active {
-  animation: apple-backdrop-enter 200ms ease-out both;
+.ie-tip-modal-overlay.is-active,
+.ios-hub-help-overlay,
+.mistake-vault-modal-overlay,
+.commute-player-overlay {
+  animation: apple-backdrop-enter 220ms ease-out both;
 }
 
 /* Staggered Content Mask-Rise */
@@ -213,15 +242,28 @@ html[data-theme="light"] .apple-glass {
   transition: opacity 220ms ease, background-color 200ms ease;
 }
 
-.reading-text-pane:hover .reading-paragraph:not(:hover),
 .reading-text-pane:focus-within .reading-paragraph:not(:focus) {
   opacity: 0.45;
 }
 
-.reading-paragraph:hover,
+@media (hover: hover) {
+
+.reading-text-pane:hover .reading-paragraph:not(:hover) {
+  opacity: 0.45;
+}
+}
+
 .reading-paragraph:focus {
   opacity: 1 !important;
   background-color: rgba(165, 180, 252, 0.06);
+}
+
+@media (hover: hover) {
+
+.reading-paragraph:hover {
+  opacity: 1 !important;
+  background-color: rgba(165, 180, 252, 0.06);
+}
 }
 
 .paragraph-dimmed {
@@ -312,13 +354,21 @@ html[data-theme="light"] .apple-glass {
   .cd-band-modal-card,
   .cd-submit-modal-card,
   .ie-tip-modal-box,
+  .ios-hub-help-card,
+  .mobile-action-sheet,
+  .mistake-vault-sheet,
+  .commute-player-sheet,
   .modal-backdrop.is-open,
   .completion-modal-overlay,
   .progression-modal-overlay,
   .multi-skill-modal-overlay,
   .cd-test-hub-overlay,
+  .cd-band-modal-overlay,
   .hud-modal-overlay,
   .ie-tip-modal-overlay,
+  .ios-hub-help-overlay,
+  .mistake-vault-modal-overlay,
+  .commute-player-overlay,
   .motion-rise,
   .ie-rise-in,
   .skeleton-box,
@@ -399,13 +449,21 @@ html[data-motion="reduce"] .progression-modal-card,
 html[data-motion="reduce"] .cd-band-modal-card,
 html[data-motion="reduce"] .cd-submit-modal-card,
 html[data-motion="reduce"] .ie-tip-modal-box,
+html[data-motion="reduce"] .ios-hub-help-card,
+html[data-motion="reduce"] .mobile-action-sheet,
+html[data-motion="reduce"] .mistake-vault-sheet,
+html[data-motion="reduce"] .commute-player-sheet,
 html[data-motion="reduce"] .modal-backdrop.is-open,
 html[data-motion="reduce"] .completion-modal-overlay,
 html[data-motion="reduce"] .progression-modal-overlay,
 html[data-motion="reduce"] .multi-skill-modal-overlay,
 html[data-motion="reduce"] .cd-test-hub-overlay,
+html[data-motion="reduce"] .cd-band-modal-overlay,
 html[data-motion="reduce"] .hud-modal-overlay,
 html[data-motion="reduce"] .ie-tip-modal-overlay,
+html[data-motion="reduce"] .ios-hub-help-overlay,
+html[data-motion="reduce"] .mistake-vault-modal-overlay,
+html[data-motion="reduce"] .commute-player-overlay,
 html[data-motion="reduce"] .motion-rise,
 html[data-motion="reduce"] .ie-rise-in,
 html[data-motion="reduce"] .skeleton-box,

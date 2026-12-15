@@ -9,6 +9,7 @@ import { SemanticParaphraseEvaluator } from './semantic-paraphrase-evaluator';
 import { AdversaryRegistry } from './adversary/adversary-registry';
 import { ProgressionEngine } from './progression-engine';
 import { illustration } from '../utils/illustrations';
+import { backStack } from './back-stack';
 
 export class MistakeVault {
   private static isInitialized = false;
@@ -18,6 +19,10 @@ export class MistakeVault {
   private static remainingSeconds: number = 0;
   private static feedbackTimeout: number | null = null;
   private static escHandler: ((e: KeyboardEvent) => void) | null = null;
+
+  public static getPendingCount(): number {
+    return SerlGauntletEngine.getActiveRecords().length;
+  }
 
   public static init(): void {
     if (this.isInitialized) return;
@@ -33,7 +38,6 @@ export class MistakeVault {
         sourceModule: detail.sourceModule || 'general',
         category: detail.category as ErrorCategory,
         cefrLevel: detail.cefrLevel as Cefr,
-        ieltsBandEquivalent: detail.ieltsBandEquivalent,
         prompt: detail.prompt,
         learnerInput: detail.learnerInput,
         expectedOutput: detail.expectedOutput,
@@ -103,6 +107,10 @@ export class MistakeVault {
       }
     };
     window.addEventListener('keydown', this.escHandler, true);
+    backStack.push('mistake-vault', () => {
+      this.close();
+      return true;
+    });
 
     const isL1 = typeof window !== 'undefined' && (window.location.hash.includes('l1') || window.location.hash.includes('trap'));
     if (isL1) {
@@ -113,6 +121,7 @@ export class MistakeVault {
   }
 
   public static close(): void {
+    backStack.remove('mistake-vault');
     if (this.escHandler) {
       window.removeEventListener('keydown', this.escHandler, true);
       this.escHandler = null;
@@ -147,12 +156,12 @@ export class MistakeVault {
 
       <!-- Hero L1 Vietnamese Trap Breaker Card (Elevated for High Engagement) -->
       <div class="vault-hero-l1-card" style="margin-bottom: 16px; padding: 16px; background: var(--bg-surface-sunk); border: none; border-radius: var(--radius-squircle-md, 16px);">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-          <span style="font-size: var(--font-kicker); font-weight: 700; color: var(--accent-gold); letter-spacing: 0.08em; text-transform: uppercase;">${t('vault.hero_kicker', undefined, '⚡ VIETNAMESE L1 TRAP BREAKER')}</span>
-          <span style="font-size: 11px; font-weight: 700; background: rgba(202, 138, 4, 0.2); color: var(--accent-gold); padding: 2px 8px; border-radius: var(--radius-pill, 9999px);">${t('vault.classic_traps_count', { count: 11 }, '11 BẪY KINH ĐIỂN')}</span>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
+          <span style="font-size: var(--font-kicker); font-weight: 700; color: var(--accent-gold); letter-spacing: 0.08em; text-transform: uppercase;">${t('vault.hero_kicker', undefined, 'VIETNAMESE L1 TRAP BREAKER')}</span>
+          <span style="font-size: 11px; font-weight: 700; background: rgba(202, 138, 4, 0.2); color: var(--accent-gold); padding: 2px 8px; border-radius: var(--radius-pill, 9999px); white-space: nowrap; flex-shrink: 0;">${t('vault.classic_traps_count', { count: 11 }, '11 BẪY KINH ĐIỂN')}</span>
         </div>
         <h3 style="margin: 0 0 6px 0; font-size: 15px; font-weight: 700; color: var(--ink-primary); line-height: 1.3;">
-          ${t('vault.hero_title', undefined, '🎯 Tiêu diệt thói quen dịch thô tiếng Việt (The Escape Path)')}
+          ${t('vault.hero_title', undefined, 'Tiêu diệt thói quen dịch thô tiếng Việt (The Escape Path)')}
         </h3>
         <p style="font-size: var(--font-body-compact); color: var(--ink-secondary); margin: 0 0 12px 0; line-height: 1.45;">
           ${t('vault.hero_desc', undefined, 'Khắc phục 11 bẫy chuyển di: discuss about, although... but, there have, informations, open light, plays indispensable role...')}
@@ -180,14 +189,14 @@ export class MistakeVault {
       <div class="vault-main-action" style="margin-top: 14px;">
         ${activeRecords.length > 0 ? `
           <button type="button" class="vault-btn-primary btn-start-blitz" style="width: 100%; justify-content: center; min-height: 44px; border-radius: var(--radius-btn, 10px); font-weight: 700; display: inline-flex; align-items: center; gap: 8px;">
-            ${icon('zap', 18)} ⚔️ ${t('vault.start_blitz', { count: activeRecords.length }, `Phục thù lỗi sai (${activeRecords.length} câu)`)}
+            ${icon('zap', 18)} ${t('vault.start_blitz', { count: activeRecords.length }, `Phục thù lỗi sai (${activeRecords.length} câu)`)}
           </button>
         ` : `
           <div class="vault-empty-state" style="padding: 18px 14px; text-align: center; background: var(--bg-surface-sunk, rgba(0,0,0,0.2)); border-radius: var(--radius-squircle-sm, 10px);">
             <div class="app-illustration-wrap" style="margin-bottom: var(--space-8, 8px);">
-              ${illustration('completed', { size: 'compact', ariaLabel: t('vault.all_stabilized', undefined, 'All Engrams Stabilized') })}
+              ${illustration('completed', { size: 'compact', ariaLabel: allRecords.length === 0 ? t('vault.no_mistakes_yet', undefined, 'No Mistakes Logged Yet') : t('vault.all_stabilized', undefined, 'All Errors Mastered') })}
             </div>
-            <div style="font-weight: 700; font-size: 14px; color: var(--ink-primary); margin: 4px 0;">${t('vault.all_stabilized', undefined, 'All Engrams Stabilized')}</div>
+            <div style="font-weight: 700; font-size: 14px; color: var(--ink-primary); margin: 4px 0;">${allRecords.length === 0 ? t('vault.no_mistakes_yet', undefined, 'No Mistakes Logged Yet') : t('vault.all_stabilized', undefined, 'All Errors Mastered')}</div>
             <p style="font-size: var(--font-kicker); color: var(--ink-muted); margin: 0;">${t('vault.no_mistakes', undefined, 'Không còn lỗi tồn đọng. Các câu làm sai trong test sẽ tự động lưu vào đây.')}</p>
           </div>
         `}
@@ -201,11 +210,11 @@ export class MistakeVault {
               <div class="vault-record-item ${r.status === 'graduated' ? 'is-graduated' : ''}">
                 <div class="record-meta">
                   <span class="record-source">[${r.sourceModule.toUpperCase()}]</span>
-                  <span class="record-streak">Streak: ${r.rehabStreak}/3</span>
+                  <span class="record-streak">${t('vault.streak_label', { streak: r.rehabStreak }, `Streak: ${r.rehabStreak}/3`)}</span>
                 </div>
                 <div class="record-prompt">${r.prompt}</div>
-                <div class="record-expected">Target: <b>${r.expectedOutput}</b></div>
-                ${r.l1VietnameseTip ? `<div class="record-tip">💡 ${r.l1VietnameseTip}</div>` : ''}
+                <div class="record-expected">${t('vault.target_label', undefined, 'Target:')} <b>${r.expectedOutput}</b></div>
+                ${r.l1VietnameseTip ? `<div class="record-tip">${r.l1VietnameseTip}</div>` : ''}
               </div>
             `).join('')}
           </div>
@@ -261,7 +270,7 @@ export class MistakeVault {
         <div class="drill-instructions">${drill.instructions}</div>
         <div class="drill-prompt-box">
           <div class="drill-prompt-text">${drill.prompt}</div>
-          ${drill.l1Tip ? `<div class="drill-hint-box">💡 ${t('common.hint', undefined, 'Hint')}: ${drill.l1Tip}</div>` : ''}
+          ${drill.l1Tip ? `<div class="drill-hint-box">${t('common.hint', undefined, 'Hint')}: ${drill.l1Tip}</div>` : ''}
         </div>
 
         ${drill.options && drill.options.length > 0 ? `
@@ -387,7 +396,7 @@ export class MistakeVault {
         <div class="vault-header">
           <div class="vault-title-group">
             <span class="vault-kicker">${t('vault.l1_transfer_kicker', undefined, 'L1 TRANSFER REMEDIATION')}</span>
-            <h2 class="vault-title">${t('vault.all_traps_cleared', { xp: 50 }, '🎉 Toàn bộ bẫy đã được phá giải (+50 XP)!')}</h2>
+            <h2 class="vault-title">${t('vault.all_traps_cleared', { xp: 50 }, 'Toàn bộ bẫy đã được phá giải (+50 XP)!')}</h2>
           </div>
         </div>
         <div style="padding: 24px; text-align: center;">
@@ -416,7 +425,7 @@ export class MistakeVault {
     container.innerHTML = `
       <div class="vault-header" style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
         <div class="vault-title-group" style="min-width: 0; flex: 1;">
-          <span class="vault-kicker" style="color: var(--accent-gold);">⚡ L1 TRAP BREAKER [${drillIdx + 1} / ${drills.length}]</span>
+          <span class="vault-kicker" style="color: var(--accent-gold);">L1 TRAP BREAKER ${drillIdx + 1} / ${drills.length}</span>
           <h2 class="vault-title" style="font-size: 15px; margin: 4px 0 0 0;">${drill.title}</h2>
         </div>
         <span class="vault-timer-badge" style="font-size: 12px; font-weight: 700; color: var(--accent-cyan); background: rgba(56,189,248,0.1); padding: 4px 8px; border-radius: 6px;">+25 XP</span>
@@ -432,7 +441,7 @@ export class MistakeVault {
 
         <!-- Vietnamese contrastive root cause explanation -->
         <div style="padding: 10px 12px; background: var(--bg-surface-sunk, rgba(0,0,0,0.25)); border-radius: var(--radius-squircle-sm, 10px); margin-bottom: 16px; font-size: var(--font-kicker); line-height: 1.5; color: var(--ink-secondary);">
-          <strong style="color: var(--accent-gold);">💡 ${t('vault.l1_root_cause', undefined, 'Nguyên nhân nhầm')}:</strong> ${drill.contrastiveAnalysis}
+          <strong style="color: var(--accent-gold);">${t('vault.l1_root_cause', undefined, 'Nguyên nhân nhầm')}:</strong> ${drill.contrastiveAnalysis}
         </div>
 
         <!-- 1-Thumb One-Touch Choice Options -->

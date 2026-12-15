@@ -63,7 +63,7 @@ export class ConstellationEngine {
     const readingMastered = readingPerks.filter(p => p.status === 'mastered').length;
     const readingUnlocked = readingPerks.filter(p => p.status !== 'locked').length;
     const readingPct = readingPerks.length > 0
-      ? Math.round((readingUnlocked / readingPerks.length) * 100)
+      ? Math.round((readingMastered / readingPerks.length) * 100)
       : 0;
 
     // 2. Writing Branch
@@ -79,7 +79,7 @@ export class ConstellationEngine {
     const writingMastered = writingPerks.filter(p => p.status === 'mastered').length;
     const writingUnlocked = writingPerks.filter(p => p.status !== 'locked').length;
     const writingPct = writingPerks.length > 0
-      ? Math.round((writingUnlocked / writingPerks.length) * 100)
+      ? Math.round((writingMastered / writingPerks.length) * 100)
       : 0;
 
     // 3. Listening Branch
@@ -107,7 +107,7 @@ export class ConstellationEngine {
     });
     const listeningMastered = listeningPerks.filter(p => p.status === 'mastered').length;
     const listeningUnlocked = listeningPerks.filter(p => p.status !== 'locked').length;
-    const listeningPct = listeningPerks.length > 0 ? Math.round((listeningUnlocked / listeningPerks.length) * 100) : 0;
+    const listeningPct = listeningPerks.length > 0 ? Math.round((listeningMastered / listeningPerks.length) * 100) : 0;
 
     // 4. Speaking Branch
     const speakingNodes = SKILL_BRANCHES.speaking.nodes;
@@ -122,7 +122,7 @@ export class ConstellationEngine {
     const speakingMastered = speakingPerks.filter(p => p.status === 'mastered').length;
     const speakingUnlocked = speakingPerks.filter(p => p.status !== 'locked').length;
     const speakingPct = speakingPerks.length > 0
-      ? Math.round((speakingUnlocked / speakingPerks.length) * 100)
+      ? Math.round((speakingMastered / speakingPerks.length) * 100)
       : 0;
 
     // 5. Collocations / Grammar Branch (Combined Core)
@@ -140,7 +140,7 @@ export class ConstellationEngine {
     const cgMastered = collocGrammarPerks.filter(p => p.status === 'mastered').length;
     const cgUnlocked = collocGrammarPerks.filter(p => p.status !== 'locked').length;
     const cgPct = collocGrammarPerks.length > 0
-      ? Math.round((cgUnlocked / collocGrammarPerks.length) * 100)
+      ? Math.round((cgMastered / collocGrammarPerks.length) * 100)
       : 0;
 
     // Today's drills count
@@ -285,23 +285,26 @@ export class ConstellationEngine {
       }
     };
 
+    const clampPan = () => {
+      const maxPanX = Math.max(0, (containerEl.clientWidth * (scale - 1)) / 2);
+      const maxPanY = Math.max(0, (containerEl.clientHeight * (scale - 1)) / 2);
+      translateX = Math.max(-maxPanX, Math.min(maxPanX, translateX));
+      translateY = Math.max(-maxPanY, Math.min(maxPanY, translateY));
+    };
+
     const onTouchMove = (e: TouchEvent) => {
       if (e.touches.length === 1 && isPanning && scale > 1.0) {
         e.preventDefault();
         translateX = e.touches[0].clientX - startX;
         translateY = e.touches[0].clientY - startY;
-
-        // Clamp translation to container bounds
-        const maxPanX = (containerEl.clientWidth * (scale - 1)) / 2;
-        const maxPanY = (containerEl.clientHeight * (scale - 1)) / 2;
-        translateX = Math.max(-maxPanX, Math.min(maxPanX, translateX));
-        translateY = Math.max(-maxPanY, Math.min(maxPanY, translateY));
+        clampPan();
         applyTransform();
       } else if (e.touches.length === 2) {
         e.preventDefault();
         const dist = getDistance(e.touches[0], e.touches[1]);
         if (initialDistance > 0) {
           scale = Math.max(0.9, Math.min(3.0, initialScale * (dist / initialDistance)));
+          clampPan();
           applyTransform();
         }
       }

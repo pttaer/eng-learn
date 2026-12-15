@@ -47,11 +47,12 @@ assert.ok(modalSource.includes('progression-xp-fill'), 'Modal must render progre
 assert.ok(modalSource.includes('progression-quest-list'), 'Modal must render quest list');
 assert.ok(modalSource.includes('btn-modal-close') || modalSource.includes('progression-btn-close'), 'Modal must include close button');
 
-// Verify HeaderHUD Hook
-assert.ok(hudSource.includes('btn-progression-pill'), 'HeaderHUD must include btn-progression-pill trigger pill');
+// Verify Me Hub & HeaderHUD Progression Hook
+const hubsSource = fs.readFileSync(path.join(__dirname, '..', 'src', 'modules', 'ios-hubs.ts'), 'utf8');
+assert.ok(hubsSource.includes('ios-profile-hero'), 'MeHubView must include ios-profile-hero trigger');
 assert.ok(hudSource.includes('ProgressionEngine'), 'HeaderHUD must import ProgressionEngine');
-assert.ok(hudSource.includes('ProgressionModal'), 'HeaderHUD must import ProgressionModal');
-assert.ok(hudSource.includes('LVL'), 'HeaderHUD trigger pill must display LVL');
+assert.ok(hubsSource.includes('ProgressionModal'), 'MeHubView must import ProgressionModal');
+assert.ok(hubsSource.includes('XP'), 'MeHubView hero must display XP');
 
 // Verify CSS Styles
 assert.ok(cssSource.includes('.progression-modal-overlay'), 'dossiers.css must define .progression-modal-overlay');

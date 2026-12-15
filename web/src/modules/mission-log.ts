@@ -5,8 +5,9 @@ import { MotionEngine } from '../core/motion-engine';
 import { ScrollAffordance } from '../core/scroll-affordance';
 import { Cefr } from '../core/cefr';
 import habitsData from '../assets/data/habits.json';
-import { t } from '../core/i18n';
+import { t, getLocale } from '../core/i18n';
 import { illustration } from '../utils/illustrations';
+import { attachHorizontalSwipe } from '../core/gesture-kit';
 
 export interface HabitDay {
   day: number;
@@ -14,7 +15,9 @@ export interface HabitDay {
   phase: string;
   title: string;
   tasks: string[];
+  tasksEn?: string[];
   tasksByLevel?: Partial<Record<Cefr, string[]>>;
+  tasksByLevelEn?: Partial<Record<Cefr, string[]>>;
 }
 
 // Habit tasks are authored in markdown: render the inline subset, drop links (they point at local files).
@@ -41,6 +44,13 @@ export class MissionLog {
     this.container.className = 'dossier-workspace dossier-habits interactive';
     this.days = (habitsData as any).days || [];
     this.activeLevel = StorageManager.getLearnerLevel() || 'B2';
+    window.addEventListener('learner-level-change', () => {
+      this.activeLevel = StorageManager.getLearnerLevel() || 'B2';
+      if (this.container.isConnected) this.render();
+    });
+    window.addEventListener('eng:locale-changed', () => {
+      if (this.container.isConnected) this.render();
+    });
   }
 
   public getActiveLevel(): Cefr {
@@ -77,13 +87,6 @@ export class MissionLog {
       <div class="dossier-control-bar mission-control-bar" style="display: flex; flex-direction: column; align-items: stretch; gap: 8px; width: 100%;">
         <div class="mission-header-row" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
           <span class="telemetry-label" style="color: var(--accent-gold); font-weight: 700; font-family: var(--font-mono); font-size: var(--font-kicker);">${t('habits.kicker', undefined, 'HABITS · LEARNING ROADMAP')}</span>
-          <div class="habit-level-chips" style="display: inline-flex; gap: 6px;">
-            ${(['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as Cefr[]).map(lvl => `
-              <button class="hud-chip habit-level-chip ${lvl === this.activeLevel ? 'active' : ''}" data-level="${lvl}" style="padding: 3px 8px; font-size: var(--font-kicker); cursor: pointer; border-radius: var(--radius-btn, 10px); border: 1px solid ${lvl === this.activeLevel ? 'var(--accent-gold)' : 'var(--border-subtle)'}; background: ${lvl === this.activeLevel ? 'var(--accent-gold)' : 'var(--bg-surface)'}; color: ${lvl === this.activeLevel ? 'var(--bg-canvas)' : 'var(--ink-secondary)'}; font-weight: 700; white-space: nowrap;">
-                ${lvl}
-              </button>
-            `).join('')}
-          </div>
         </div>
         <div class="dossier-status-pill" style="display: flex; justify-content: space-between; align-items: center; padding: 0;">
           <span class="telemetry-value" style="font-size: var(--font-body-compact); font-weight: 700;">${t('habits.level_label', undefined, 'LEVEL:')} ${this.activeLevel} · ${t('habits.daily_workout', undefined, 'DAILY PRACTICE')}</span>
@@ -105,6 +108,26 @@ export class MissionLog {
     this.renderDayPicker();
     this.renderActiveDayCard();
     this.bindEvents();
+
+    const daySlot = this.container.querySelector('.mission-day-card-slot') as HTMLElement | null;
+    if (daySlot) {
+      attachHorizontalSwipe(daySlot, {
+        onSwipeLeft: () => {
+          if (this.activeDayIndex < this.days.length - 1) {
+            this.activeDayIndex++;
+            this.renderDayPicker();
+            this.renderActiveDayCard();
+          }
+        },
+        onSwipeRight: () => {
+          if (this.activeDayIndex > 0) {
+            this.activeDayIndex--;
+            this.renderDayPicker();
+            this.renderActiveDayCard();
+          }
+        },
+      });
+    }
     return this.container;
   }
 
@@ -134,6 +157,9 @@ export class MissionLog {
     });
 
     ScrollAffordance.attach(track as HTMLElement);
+    // Days are one horizontal strip on phones: keep the selected day in view
+    const selected = track.querySelector<HTMLElement>('.day-chip.selected');
+    if (selected) (track as HTMLElement).scrollLeft = selected.offsetLeft - (track as HTMLElement).clientWidth / 2 + selected.offsetWidth / 2;
   }
 
   private renderActiveDayCard(): void {
@@ -144,29 +170,25 @@ export class MissionLog {
     const state = StorageManager.loadState();
     const progress = state.habitProgress[day.day] || { completed: false, completedTasks: [] };
     const currentLevel = this.activeLevel || StorageManager.getLearnerLevel() || 'B2';
-    const tasks = (day.tasksByLevel && day.tasksByLevel[currentLevel] && day.tasksByLevel[currentLevel]!.length > 0)
-      ? day.tasksByLevel[currentLevel]!
-      : day.tasks;
+    const isEn = getLocale() === 'en';
+    const levelMap = (isEn && day.tasksByLevelEn) ? day.tasksByLevelEn : day.tasksByLevel;
+    const defaultTasks = (isEn && day.tasksEn && day.tasksEn.length > 0) ? day.tasksEn : day.tasks;
+    const tasks = (levelMap && levelMap[currentLevel] && levelMap[currentLevel]!.length > 0)
+      ? levelMap[currentLevel]!
+      : defaultTasks;
 
     const phaseKey = `habits.phase_week_${day.week}`;
     const localizedPhase = t(phaseKey, undefined, day.phase);
     const weekText = t('habits.week_phase', { week: String(day.week).padStart(2, '0'), phase: localizedPhase }, `WEEK 0${day.week} · ${localizedPhase}`);
-    const dayNumberText = t('habits.day_number', { day: String(day.day).padStart(2, '0') }, `DAY ${String(day.day).padStart(2, '0')}`);
 
     slot.innerHTML = `
       <div class="mission-card">
         <div class="card-header-bar">
           <div class="card-meta-left" style="display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 auto;">
-            <span class="mission-phase-badge" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${weekText}</span>
-            <span class="hud-status-badge" style="font-size: var(--font-kicker); padding: 2px 8px; border-radius: var(--radius-squircle-sm, 10px); border: none !important; background: rgba(165, 180, 252, 0.16); color: var(--accent-gold); font-weight: 700;">
-              ${t('habits.level_label', undefined, 'LEVEL:')} ${currentLevel}
-            </span>
+            <span class="mission-phase-badge" style="min-width: 0;">${weekText}</span>
             <span class="card-badge-status ${progress.completed ? 'badge-completed' : ''}">
               ${progress.completed ? t('habits.status_completed', undefined, 'COMPLETED ✓') : t('habits.status_in_progress', undefined, 'IN PROGRESS')}
             </span>
-          </div>
-          <div class="card-meta-right">
-            <span>${dayNumberText}</span>
           </div>
         </div>
 
@@ -241,17 +263,6 @@ export class MissionLog {
   }
 
   private bindEvents(): void {
-    // Level switcher chips
-    this.container.querySelectorAll('.habit-level-chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        const lvl = (chip as HTMLElement).dataset.level as Cefr;
-        if (lvl && lvl !== this.activeLevel) {
-          AudioSynthesizer.play('click');
-          this.setActiveLevel(lvl);
-        }
-      });
-    });
-
     this.container.querySelector('.nav-btn-prev-day')?.addEventListener('click', () => {
       if (this.activeDayIndex > 0) {
         this.activeDayIndex -= 1;

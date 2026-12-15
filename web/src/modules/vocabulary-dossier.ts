@@ -1,12 +1,11 @@
 import { AtomicCard } from '../core/atomic-card';
-import { icon } from '../utils/icons';
 import { SRSEngine } from '../core/srs-engine';
 import { StorageManager } from '../utils/storage';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { HeaderHUD } from './header-hud';
 import vocabularyData from '../assets/data/vocabulary.json';
 import { Cefr, srsTier } from '../core/cefr';
-import { levelsWithContent, defaultLevel, levelChipsHtml } from '../core/level-filter';
+import { defaultLevel } from '../core/level-filter';
 import { UndoManager } from '../core/undo-manager';
 import { AcousticHaptics } from '../core/acoustic-haptics';
 import { t } from '../core/i18n';
@@ -14,9 +13,9 @@ import { t } from '../core/i18n';
 export type VocabMode = string;
 
 const MODE_TABS: Record<string, string> = {
-  ROOT_FORGE: 'Mode A: Root Forge',
-  CEFR_ASCENT: 'Mode B: CEFR Ascent',
-  PARTICLE_LAB: 'Mode C: Particle Lab'
+  ROOT_FORGE: 'Root Forge',
+  CEFR_ASCENT: 'CEFR Ascent',
+  PARTICLE_LAB: 'Particle Lab'
 };
 
 const prettyMode = (m: string) => m.split('_').map(w => w.charAt(0) + w.slice(1).toLowerCase()).join(' ');
@@ -91,6 +90,7 @@ export class VocabularyDossier {
 
     this.container.innerHTML = `
       <div class="vocab-apple-header">
+        ${modes.length > 1 ? `
         <!-- Segmented Mode Control -->
         <div class="vocab-segmented-control" role="tablist" aria-label="${t('vocab.title')}">
           ${modes.map(m => `
@@ -99,12 +99,10 @@ export class VocabularyDossier {
             </button>
           `).join('')}
         </div>
+        ` : ''}
 
-        <!-- CEFR Level Chips & Progress Strip -->
+        <!-- Progress Strip -->
         <div class="vocab-meta-bar">
-          <div class="vocab-level-chips" role="radiogroup" aria-label="${t('action.filter_level')}">
-            ${levelChipsHtml(levelsWithContent(this.allDeck), this.activeLevel)}
-          </div>
           <div class="vocab-progress-badge">
             <span class="vocab-count-indicator"><strong class="card-counter">${t('vocab.card_counter', { current: this.currentIndex + 1, total: totalCount })}</strong></span><span class="vocab-counter-divider" style="opacity: 0.4; margin: 0 6px;">·</span><span class="streak-counter">${t('vocab.reviewed_count', { count: this.reviewCountInRun })}</span>
           </div>
@@ -118,19 +116,6 @@ export class VocabularyDossier {
 
       <!-- Flashcard Slot -->
       <div class="dossier-card-slot"></div>
-
-      <!-- Minimal Apple Navigation Bar -->
-      <div class="vocab-apple-nav">
-        <button type="button" class="vocab-nav-btn nav-btn-prev" aria-label="${t('vocab.prev')} (←)">
-          ${icon('arrowLeft', 14)} <span>${t('vocab.prev')}</span>
-        </button>
-        <div class="vocab-hints-pill">
-          <span>${t('vocab.shortcut_hint')}</span>
-        </div>
-        <button type="button" class="vocab-nav-btn nav-btn-next" aria-label="${t('vocab.next')} (→)">
-          <span>${t('vocab.next')}</span> ${icon('arrowRight', 14)}
-        </button>
-      </div>
     `;
 
     this.bindEvents();
@@ -149,30 +134,6 @@ export class VocabularyDossier {
         this.render();
       });
     });
-
-    // Level tabs
-    const levelTabs = this.container.querySelectorAll('.level-tab');
-    levelTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        const newLevel = (tab as HTMLElement).dataset.cefr as Cefr;
-        const order = levelsWithContent(this.allDeck);
-        if (order.indexOf(newLevel) > order.indexOf(this.activeLevel)) {
-          AudioSynthesizer.play('level-up');
-        } else {
-          AudioSynthesizer.play('click');
-        }
-        this.activeLevel = newLevel;
-        this.filterDeck();
-        this.render();
-      });
-    });
-
-    // Navigation buttons
-    const prevBtn = this.container.querySelector('.nav-btn-prev');
-    const nextBtn = this.container.querySelector('.nav-btn-next');
-
-    prevBtn?.addEventListener('click', () => this.navigateCard(-1));
-    nextBtn?.addEventListener('click', () => this.navigateCard(1));
   }
 
   private navigateCard(delta: number): void {
@@ -250,23 +211,23 @@ export class VocabularyDossier {
       backSubText = `
         <div class="morph-breakdown-box">
           <div class="morph-item morph-prefix">
-            <span class="morph-label">Prefix</span>
-            <span class="morph-val">${this.escapeHtml(b.prefix || 'None')}</span>
+            <span class="morph-label">${t('vocab.lbl_prefix', undefined, 'Prefix')}</span>
+            <span class="morph-val">${this.escapeHtml(b.prefix || t('vocab.lbl_none', undefined, 'None'))}</span>
           </div>
           <div class="morph-item morph-root">
-            <span class="morph-label">Root</span>
+            <span class="morph-label">${t('vocab.lbl_root', undefined, 'Root')}</span>
             <span class="morph-val highlight-root">${this.escapeHtml(b.root || '—')}</span>
           </div>
           <div class="morph-item morph-suffix">
-            <span class="morph-label">Suffix</span>
-            <span class="morph-val">${this.escapeHtml(b.suffix || 'None')}</span>
+            <span class="morph-label">${t('vocab.lbl_suffix', undefined, 'Suffix')}</span>
+            <span class="morph-val">${this.escapeHtml(b.suffix || t('vocab.lbl_none', undefined, 'None'))}</span>
           </div>
           <div class="morph-item morph-family">
-            <span class="morph-label">Family</span>
+            <span class="morph-label">${t('vocab.lbl_family', undefined, 'Family')}</span>
             <span class="morph-val morph-chips">${familyChips}</span>
           </div>
           <div class="morph-item morph-analysis">
-            <span class="morph-label">Core Analysis</span>
+            <span class="morph-label">${t('vocab.lbl_analysis', undefined, 'Analysis')}</span>
             <span class="morph-val">${this.escapeHtml(b.morphologyAnalysis || '—')}</span>
           </div>
         </div>
@@ -284,11 +245,11 @@ export class VocabularyDossier {
             <span class="morph-val">${this.escapeHtml(b.cefrRank || '')} · ${this.escapeHtml(b.register || '')}</span>
           </div>
           <div class="morph-item">
-            <span class="morph-label">Collocates</span>
+            <span class="morph-label">${t('vocab.lbl_collocates', undefined, 'Collocations')}</span>
             <span class="morph-val">${this.escapeHtml(Array.isArray(b.collocates) ? b.collocates.join(', ') : (b.collocates || '—'))}</span>
           </div>
           <div class="morph-item morph-family">
-            <span class="morph-label">Synonyms</span>
+            <span class="morph-label">${t('vocab.lbl_synonyms', undefined, 'Synonyms')}</span>
             <span class="morph-val morph-chips">${synonymsChips}</span>
           </div>
         </div>
@@ -298,19 +259,19 @@ export class VocabularyDossier {
       backSubText = `
         <div class="morph-breakdown-box">
           <div class="morph-item">
-            <span class="morph-label">Verb</span>
+            <span class="morph-label">${t('vocab.lbl_verb', undefined, 'Verb')}</span>
             <span class="morph-val">${this.escapeHtml(b.verb || '—')}</span>
           </div>
           <div class="morph-item morph-root">
-            <span class="morph-label">Particle</span>
+            <span class="morph-label">${t('vocab.lbl_particle', undefined, 'Particle')}</span>
             <span class="morph-val highlight-root">[ ${this.escapeHtml(b.particle || '—')} ]</span>
           </div>
           <div class="morph-item">
-            <span class="morph-label">Archetype</span>
+            <span class="morph-label">${t('vocab.lbl_archetype', undefined, 'Meaning')}</span>
             <span class="morph-val">${this.escapeHtml(b.semanticArchetype || '—')}</span>
           </div>
           <div class="morph-item morph-analysis">
-            <span class="morph-label">Logic</span>
+            <span class="morph-label">${t('vocab.lbl_logic', undefined, 'Usage')}</span>
             <span class="morph-val">${this.escapeHtml(b.particleLogic || '—')}</span>
           </div>
         </div>
@@ -321,7 +282,7 @@ export class VocabularyDossier {
       id: item.id,
       pillar: 'VOCAB',
       category: categoryLabel,
-      indexStr: `[ ${this.currentIndex + 1} / ${this.currentList.length} ]`,
+      indexStr: `${this.currentIndex + 1} / ${this.currentList.length}`,
       statusBadge,
       hideFrontRating: true,
       front: {

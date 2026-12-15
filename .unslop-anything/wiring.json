@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "targets": [
+    "web/src/modules/skill-tree-view.ts",
+    "web/src/modules/onboarding-checkin.ts",
+    "web/src/modules/header-hud.ts",
+    "web/src/core/i18n.ts",
+    "web/src/assets/styles/apple-toast.css",
+    "web/src/assets/styles/tour-spotlight.css",
+    "web/src/assets/styles/hud-base.css"
+  ],
+  "items": [
+    {
+      "kind": "file",
+      "value": "web/src/modules/skill-tree-view.ts",
+      "file": "web/src/modules/skill-tree-view.ts",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "constellation-nebula-canvas",
+      "line": 115,
+      "file": "web/src/modules/skill-tree-view.ts"
+    },
+    {
+      "kind": "id",
+      "value": "skyrimNodeGlow",
+      "line": 483,
+      "file": "web/src/modules/skill-tree-view.ts"
+    },
+    {
+      "kind": "file",
+      "value": "web/src/modules/onboarding-checkin.ts",
+      "file": "web/src/modules/onboarding-checkin.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "web/src/modules/header-hud.ts",
+      "file": "web/src/modules/header-hud.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "web/src/core/i18n.ts",
+      "file": "web/src/core/i18n.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "web/src/assets/styles/apple-toast.css",
+      "file": "web/src/assets/styles/apple-toast.css",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "web/src/assets/styles/tour-spotlight.css",
+      "file": "web/src/assets/styles/tour-spotlight.css",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "web/src/assets/styles/hud-base.css",
+      "file": "web/src/assets/styles/hud-base.css",
+      "line": 1
+    }
+  ]
+}

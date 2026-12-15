@@ -6451,6 +6451,1291 @@
 - **Morphology**: pseudo- (false) + nym (name) -> false name
 - **Remind Candidate**: false
 
+
+<!-- FILE: b1-b2-core-expansion.md -->
+
+# Mode: CEFR Ascent (B1-B2 Practical Core Expansion)
+
+## allowance
+- **ID**: vocab-exp-1
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: allowance
+- **IPA**: /əˈlaʊ.əns/
+- **Definition**: A fixed amount of money given regularly or permitted for a purpose.
+- **Vietnamese**: tiền trợ cấp, hạn mức chi
+- **Context**: My monthly travel allowance covers train tickets.
+- **CEFR Rank**: B1
+- **Collocates**: travel allowance, daily allowance, baggage allowance
+- **Synonyms**: stipend, budget
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## deadline
+- **ID**: vocab-exp-2
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: deadline
+- **IPA**: /ˈded.laɪn/
+- **Definition**: A time or date by which something must be completed.
+- **Vietnamese**: hạn chót
+- **Context**: The team worked late to meet the Friday deadline.
+- **CEFR Rank**: B1
+- **Collocates**: meet a deadline, tight deadline, miss a deadline
+- **Synonyms**: time limit, cutoff
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## colleague
+- **ID**: vocab-exp-3
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: colleague
+- **IPA**: /ˈkɒl.iːɡ/
+- **Definition**: A person you work with in a profession or business.
+- **Vietnamese**: đồng nghiệp
+- **Context**: I asked a colleague to review my presentation slides.
+- **CEFR Rank**: B1
+- **Collocates**: work colleague, former colleague, close colleague
+- **Synonyms**: coworker, teammate
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## agenda
+- **ID**: vocab-exp-4
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: agenda
+- **IPA**: /əˈdʒen.də/
+- **Definition**: A list of items to be discussed at a formal meeting.
+- **Vietnamese**: chương trình nghị sự
+- **Context**: The first item on today's agenda is the mobile release.
+- **CEFR Rank**: B1
+- **Collocates**: on the agenda, set the agenda, hidden agenda
+- **Synonyms**: schedule, program
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## voucher
+- **ID**: vocab-exp-5
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: voucher
+- **IPA**: /ˈvaʊ.tʃər/
+- **Definition**: A printed or digital ticket that can be exchanged for goods or a discount.
+- **Vietnamese**: phiếu mua hàng, mã giảm giá
+- **Context**: You can redeem this voucher at any branch before Friday.
+- **CEFR Rank**: B1
+- **Collocates**: gift voucher, discount voucher, redeem a voucher
+- **Synonyms**: coupon, token
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## refund
+- **ID**: vocab-exp-6
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: refund
+- **IPA**: /ˈriː.fʌnd/
+- **Definition**: A sum of money paid back when a product or service is returned.
+- **Vietnamese**: tiền hoàn lại
+- **Context**: The airline offered a full refund after the flight was cancelled.
+- **CEFR Rank**: B1
+- **Collocates**: full refund, claim a refund, offer a refund
+- **Synonyms**: reimbursement, repayment
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## invoice
+- **ID**: vocab-exp-7
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: invoice
+- **IPA**: /ˈɪn.vɔɪs/
+- **Definition**: A bill listing goods or services provided and the amount due.
+- **Vietnamese**: hóa đơn thanh toán
+- **Context**: Please send the invoice to our accounting department.
+- **CEFR Rank**: B1
+- **Collocates**: issue an invoice, pay an invoice, overdue invoice
+- **Synonyms**: bill, statement
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## renewal
+- **ID**: vocab-exp-8
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: renewal
+- **IPA**: /rɪˈnjuː.əl/
+- **Definition**: The extension or continuation of a subscription, license, or agreement.
+- **Vietnamese**: sự gia hạn
+- **Context**: Automatic renewal keeps your membership active without interruption.
+- **CEFR Rank**: B1
+- **Collocates**: annual renewal, contract renewal, automatic renewal
+- **Synonyms**: extension, continuation
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## complaint
+- **ID**: vocab-exp-9
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: complaint
+- **IPA**: /kəmˈpleɪnt/
+- **Definition**: A statement that something is unsatisfactory or unacceptable.
+- **Vietnamese**: lời phàn nàn, khiếu nại
+- **Context**: Customer support handled the complaint within two hours.
+- **CEFR Rank**: B1
+- **Collocates**: file a complaint, formal complaint, handle complaints
+- **Synonyms**: grievance, objection
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## warranty
+- **ID**: vocab-exp-10
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: warranty
+- **IPA**: /ˈwɒr.ən.ti/
+- **Definition**: A written guarantee promising repair or replacement within a period.
+- **Vietnamese**: bảo hành
+- **Context**: The laptop comes with a two-year manufacturer warranty.
+- **CEFR Rank**: B1
+- **Collocates**: under warranty, extended warranty, void the warranty
+- **Synonyms**: guarantee, coverage
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## delivery
+- **ID**: vocab-exp-11
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: delivery
+- **IPA**: /dɪˈlɪv.ər.i/
+- **Definition**: The act of bringing goods or packages to a destination.
+- **Vietnamese**: sự giao hàng
+- **Context**: Free delivery is available for orders over fifty dollars.
+- **CEFR Rank**: B1
+- **Collocates**: express delivery, delivery address, on delivery
+- **Synonyms**: shipment, dispatch
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## bargain
+- **ID**: vocab-exp-12
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: bargain
+- **IPA**: /ˈbɑː.ɡɪn/
+- **Definition**: A thing bought or offered for sale much more cheaply than usual.
+- **Vietnamese**: món hời
+- **Context**: At half price, that winter coat was a real bargain.
+- **CEFR Rank**: B1
+- **Collocates**: real bargain, strike a bargain, bargain price
+- **Synonyms**: deal, steal
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## exchange
+- **ID**: vocab-exp-13
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: exchange
+- **IPA**: /ɪksˈtʃeɪndʒ/
+- **Definition**: The act of giving one thing and receiving another in return.
+- **Vietnamese**: sự trao đổi, đổi trả
+- **Context**: This store allows a free exchange within fourteen days.
+- **CEFR Rank**: B1
+- **Collocates**: exchange rate, foreign exchange, fair exchange
+- **Synonyms**: swap, trade
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## savings
+- **ID**: vocab-exp-14
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: savings
+- **IPA**: /ˈseɪ.vɪŋz/
+- **Definition**: Money that you have saved over time, usually in a bank.
+- **Vietnamese**: tiền tiết kiệm
+- **Context**: She used her savings to pay the deposit on an apartment.
+- **CEFR Rank**: B1
+- **Collocates**: life savings, savings account, dip into savings
+- **Synonyms**: reserves, nest egg
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## deposit
+- **ID**: vocab-exp-15
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: deposit
+- **IPA**: /dɪˈpɒz.ɪt/
+- **Definition**: A first payment made to secure a purchase or rental.
+- **Vietnamese**: tiền đặt cọc
+- **Context**: Landlords usually ask for a one-month security deposit.
+- **CEFR Rank**: B1
+- **Collocates**: security deposit, pay a deposit, bank deposit
+- **Synonyms**: down payment, retainer
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## loan
+- **ID**: vocab-exp-16
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: loan
+- **IPA**: /ləʊn/
+- **Definition**: Money borrowed that is expected to be paid back with interest.
+- **Vietnamese**: khoản vay
+- **Context**: They applied for a small business loan at the local bank.
+- **CEFR Rank**: B1
+- **Collocates**: student loan, bank loan, pay off a loan
+- **Synonyms**: credit, advance
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## insurance
+- **ID**: vocab-exp-17
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: insurance
+- **IPA**: /ɪnˈʃʊə.rəns/
+- **Definition**: An arrangement guaranteeing compensation for loss, damage, or illness.
+- **Vietnamese**: bảo hiểm
+- **Context**: Travel insurance covers medical emergencies abroad.
+- **CEFR Rank**: B1
+- **Collocates**: health insurance, travel insurance, insurance policy
+- **Synonyms**: coverage, protection
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## symptom
+- **ID**: vocab-exp-18
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: symptom
+- **IPA**: /ˈsɪmp.təm/
+- **Definition**: A physical or mental sign that indicates a disease or condition.
+- **Vietnamese**: triệu chứng
+- **Context**: A persistent cough can be a symptom of a cold or allergy.
+- **CEFR Rank**: B1
+- **Collocates**: early symptom, mild symptoms, treat symptoms
+- **Synonyms**: sign, indicator
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## prescription
+- **ID**: vocab-exp-19
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: prescription
+- **IPA**: /prɪˈskrɪp.ʃən/
+- **Definition**: A doctor's written order authorizing medicine for a patient.
+- **Vietnamese**: đơn thuốc
+- **Context**: You need a prescription to buy this antibiotic.
+- **CEFR Rank**: B1
+- **Collocates**: doctor's prescription, fill a prescription, prescription drug
+- **Synonyms**: medical order, script
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## appointment
+- **ID**: vocab-exp-20
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: appointment
+- **IPA**: /əˈpɔɪnt.mənt/
+- **Definition**: An arrangement to meet someone at a fixed time and place.
+- **Vietnamese**: cuộc hẹn
+- **Context**: I have a dental appointment at ten tomorrow morning.
+- **CEFR Rank**: B1
+- **Collocates**: make an appointment, miss an appointment, cancel an appointment
+- **Synonyms**: booking, meeting
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## ingredient
+- **ID**: vocab-exp-21
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: ingredient
+- **IPA**: /ɪnˈɡriː.di.ənt/
+- **Definition**: One of the foods or substances used to make a dish or product.
+- **Vietnamese**: nguyên liệu, thành phần
+- **Context**: Fresh herbs are the secret ingredient in this soup.
+- **CEFR Rank**: B1
+- **Collocates**: fresh ingredients, key ingredient, list of ingredients
+- **Synonyms**: component, element
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## nutrition
+- **ID**: vocab-exp-22
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: nutrition
+- **IPA**: /njuːˈtrɪʃ.ən/
+- **Definition**: The process of getting the food necessary for health and growth.
+- **Vietnamese**: dinh dưỡng
+- **Context**: Good nutrition helps you stay focused throughout the day.
+- **CEFR Rank**: B1
+- **Collocates**: balanced nutrition, poor nutrition, nutrition label
+- **Synonyms**: nourishment, diet
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## suitcase
+- **ID**: vocab-exp-23
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: suitcase
+- **IPA**: /ˈsuːt.keɪs/
+- **Definition**: A case with a handle used for carrying clothes when traveling.
+- **Vietnamese**: va li
+- **Context**: Pack a light suitcase so you can move easily at the station.
+- **CEFR Rank**: B1
+- **Collocates**: pack a suitcase, carry-on suitcase, heavy suitcase
+- **Synonyms**: baggage, trunk
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## itinerary
+- **ID**: vocab-exp-24
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: itinerary
+- **IPA**: /aɪˈtɪn.ər.ər.i/
+- **Definition**: A planned route or detailed schedule for a trip.
+- **Vietnamese**: lịch trình chuyến đi
+- **Context**: Our travel itinerary includes three museums and a river cruise.
+- **CEFR Rank**: B1
+- **Collocates**: travel itinerary, packed itinerary, flexible itinerary
+- **Synonyms**: schedule, route plan
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## departure
+- **ID**: vocab-exp-25
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: departure
+- **IPA**: /dɪˈpɑː.tʃər/
+- **Definition**: The act of leaving a place, especially to start a journey.
+- **Vietnamese**: sự khởi hành
+- **Context**: Passengers should arrive two hours before departure.
+- **CEFR Rank**: B1
+- **Collocates**: departure gate, departure time, sudden departure
+- **Synonyms**: exit, leaving
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## arrival
+- **ID**: vocab-exp-26
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: arrival
+- **IPA**: /əˈraɪ.vəl/
+- **Definition**: The act of reaching a destination.
+- **Vietnamese**: sự đến nơi
+- **Context**: Please text me as soon as you confirm your arrival.
+- **CEFR Rank**: B1
+- **Collocates**: arrival time, upon arrival, new arrival
+- **Synonyms**: reaching, appearance
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## commute
+- **ID**: vocab-exp-27
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: commute
+- **IPA**: /kəˈmjuːt/
+- **Definition**: To travel regularly between home and work or school.
+- **Vietnamese**: đi làm hằng ngày
+- **Context**: My morning commute takes forty minutes by train.
+- **CEFR Rank**: B1
+- **Collocates**: daily commute, long commute, commute to work
+- **Synonyms**: travel, journey
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## neighborhood
+- **ID**: vocab-exp-28
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: neighborhood
+- **IPA**: /ˈneɪ.bə.hʊd/
+- **Definition**: A local area or district within a town or city.
+- **Vietnamese**: khu phố, vùng lân cận
+- **Context**: This is a quiet neighborhood with plenty of cafes.
+- **CEFR Rank**: B1
+- **Collocates**: quiet neighborhood, local neighborhood, safe neighborhood
+- **Synonyms**: district, community
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## accommodation
+- **ID**: vocab-exp-29
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: accommodation
+- **IPA**: /əˌkɒm.əˈdeɪ.ʃən/
+- **Definition**: A place to live, stay, or work in.
+- **Vietnamese**: chỗ ở
+- **Context**: We booked affordable accommodation near the train station.
+- **CEFR Rank**: B1
+- **Collocates**: rented accommodation, student accommodation, book accommodation
+- **Synonyms**: lodging, housing
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## volunteer
+- **ID**: vocab-exp-30
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: volunteer
+- **IPA**: /ˌvɒl.ənˈtɪər/
+- **Definition**: Someone who freely offers to do work without being paid.
+- **Vietnamese**: tình nguyện viên
+- **Context**: Volunteers helped clean up the beach after the storm.
+- **CEFR Rank**: B1
+- **Collocates**: volunteer work, local volunteer, volunteer to help
+- **Synonyms**: helper, unpaid worker
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## permission
+- **ID**: vocab-exp-31
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: permission
+- **IPA**: /pəˈmɪʃ.ən/
+- **Definition**: Official consent allowing someone to do something.
+- **Vietnamese**: sự cho phép
+- **Context**: You must ask for permission before recording the meeting.
+- **CEFR Rank**: B1
+- **Collocates**: ask for permission, written permission, grant permission
+- **Synonyms**: consent, approval
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## instruction
+- **ID**: vocab-exp-32
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: instruction
+- **IPA**: /ɪnˈstrʌk.ʃən/
+- **Definition**: Detailed information telling how something should be done.
+- **Vietnamese**: hướng dẫn, chỉ dẫn
+- **Context**: Follow the instructions on the box to assemble the desk.
+- **CEFR Rank**: B1
+- **Collocates**: clear instructions, follow instructions, step-by-step instructions
+- **Synonyms**: direction, guidance
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## suggestion
+- **ID**: vocab-exp-33
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: suggestion
+- **IPA**: /səˈdʒes.tʃən/
+- **Definition**: An idea or plan put forward for consideration.
+- **Vietnamese**: gợi ý, đề xuất
+- **Context**: Do you have any suggestions for improving the onboarding flow?
+- **CEFR Rank**: B1
+- **Collocates**: make a suggestion, open to suggestions, helpful suggestion
+- **Synonyms**: proposal, recommendation
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## apology
+- **ID**: vocab-exp-34
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: apology
+- **IPA**: /əˈpɒl.ə.dʒi/
+- **Definition**: A regretful acknowledgement of an offense or failure.
+- **Vietnamese**: lời xin lỗi
+- **Context**: The company issued a public apology for the service outage.
+- **CEFR Rank**: B1
+- **Collocates**: sincere apology, public apology, owe an apology
+- **Synonyms**: regret, excuse
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## confidence
+- **ID**: vocab-exp-35
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: confidence
+- **IPA**: /ˈkɒn.fɪ.dəns/
+- **Definition**: A feeling of self-assurance and trust in one's abilities.
+- **Vietnamese**: sự tự tin, niềm tin
+- **Context**: Speaking every day builds real confidence in English.
+- **CEFR Rank**: B1
+- **Collocates**: self-confidence, build confidence, gain confidence
+- **Synonyms**: assurance, poise
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## patience
+- **ID**: vocab-exp-36
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: patience
+- **IPA**: /ˈpeɪ.ʃəns/
+- **Definition**: The ability to wait or deal with problems calmly.
+- **Vietnamese**: sự kiên nhẫn
+- **Context**: Learning a new skill requires daily patience.
+- **CEFR Rank**: B1
+- **Collocates**: lose patience, test someone's patience, great patience
+- **Synonyms**: tolerance, endurance
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## curiosity
+- **ID**: vocab-exp-37
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: curiosity
+- **IPA**: /ˌkjʊə.riˈɒs.ə.ti/
+- **Definition**: A strong desire to know or learn something.
+- **Vietnamese**: sự tò mò, ham học hỏi
+- **Context**: Healthy curiosity keeps your mind sharp at any age.
+- **CEFR Rank**: B1
+- **Collocates**: out of curiosity, spark curiosity, natural curiosity
+- **Synonyms**: inquisitiveness, interest
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## habit
+- **ID**: vocab-exp-38
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: habit
+- **IPA**: /ˈhæb.ɪt/
+- **Definition**: A settled or regular tendency or practice.
+- **Vietnamese**: thói quen
+- **Context**: Reading ten pages before bed is a great daily habit.
+- **CEFR Rank**: B1
+- **Collocates**: daily habit, break a habit, form a habit
+- **Synonyms**: routine, practice
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## mistake
+- **ID**: vocab-exp-39
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: mistake
+- **IPA**: /mɪˈsteɪk/
+- **Definition**: An action or judgment that is misguided or wrong.
+- **Vietnamese**: lỗi sai, nhầm lẫn
+- **Context**: Making mistakes is a normal part of mastering pronunciation.
+- **CEFR Rank**: B1
+- **Collocates**: common mistake, learn from mistakes, by mistake
+- **Synonyms**: error, slip
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## progress
+- **ID**: vocab-exp-40
+- **Mode**: CEFR_ASCENT
+- **Level**: 1
+- **CEFR**: B1
+- **Word**: progress
+- **IPA**: /ˈprəʊ.ɡres/
+- **Definition**: Forward movement toward a goal or higher stage.
+- **Vietnamese**: sự tiến bộ
+- **Context**: You can track your weekly progress in the analytics tab.
+- **CEFR Rank**: B1
+- **Collocates**: make progress, steady progress, track progress
+- **Synonyms**: advancement, improvement
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## negotiate
+- **ID**: vocab-exp-41
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: negotiate
+- **IPA**: /nɪˈɡəʊ.ʃi.eɪt/
+- **Definition**: To discuss terms in order to reach a formal agreement.
+- **Vietnamese**: đàm phán, thương lượng
+- **Context**: She managed to negotiate a higher starting salary.
+- **CEFR Rank**: B2
+- **Collocates**: negotiate a deal, negotiate terms, negotiate with clients
+- **Synonyms**: bargain, confer
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## collaborate
+- **ID**: vocab-exp-42
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: collaborate
+- **IPA**: /kəˈlæb.ə.reɪt/
+- **Definition**: To work jointly with others on an activity or project.
+- **Vietnamese**: cộng tác, phối hợp
+- **Context**: Designers and engineers collaborate closely on every release.
+- **CEFR Rank**: B2
+- **Collocates**: collaborate closely, collaborate on a project, cross-team collaboration
+- **Synonyms**: cooperate, partner
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## delegate
+- **ID**: vocab-exp-43
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: delegate
+- **IPA**: /ˈdel.ɪ.ɡeɪt/
+- **Definition**: To entrust a task or responsibility to another person.
+- **Vietnamese**: ủy quyền, giao việc
+- **Context**: Good managers know when to delegate routine tasks.
+- **CEFR Rank**: B2
+- **Collocates**: delegate tasks, delegate authority, learn to delegate
+- **Synonyms**: assign, entrust
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## prioritize
+- **ID**: vocab-exp-44
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: prioritize
+- **IPA**: /praɪˈɒr.ə.taɪz/
+- **Definition**: To arrange tasks or items in order of importance.
+- **Vietnamese**: ưu tiên
+- **Context**: We should prioritize fixing the login bug before adding features.
+- **CEFR Rank**: B2
+- **Collocates**: prioritize tasks, prioritize safety, top priority
+- **Synonyms**: rank, put first
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## deadline-driven
+- **ID**: vocab-exp-45
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: deadline-driven
+- **IPA**: /ˈded.laɪn ˌdrɪv.ən/
+- **Definition**: Guided or motivated primarily by strict completion dates.
+- **Vietnamese**: làm việc theo áp lực hạn chót
+- **Context**: In a deadline-driven environment, clear communication saves hours.
+- **CEFR Rank**: B2
+- **Collocates**: deadline-driven team, deadline-driven project
+- **Synonyms**: time-sensitive, schedule-bound
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## feedback
+- **ID**: vocab-exp-46
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: feedback
+- **IPA**: /ˈfiːd.bæk/
+- **Definition**: Helpful criticism or information given to improve performance.
+- **Vietnamese**: phản hồi, góp ý
+- **Context**: Constructive feedback helped me polish the final draft.
+- **CEFR Rank**: B2
+- **Collocates**: constructive feedback, ask for feedback, positive feedback
+- **Synonyms**: input, critique
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## stakeholder
+- **ID**: vocab-exp-47
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: stakeholder
+- **IPA**: /ˈsteɪkˌhəʊl.dər/
+- **Definition**: A person or group with an interest or concern in a project.
+- **Vietnamese**: bên liên quan
+- **Context**: All key stakeholders approved the quarterly roadmap.
+- **CEFR Rank**: B2
+- **Collocates**: key stakeholder, stakeholder meeting, align stakeholders
+- **Synonyms**: participant, interested party
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## milestone
+- **ID**: vocab-exp-48
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: milestone
+- **IPA**: /ˈmaɪl.stəʊn/
+- **Definition**: A significant stage or event in the development of something.
+- **Vietnamese**: cột mốc quan trọng
+- **Context**: Shipping the offline Android build was a major milestone.
+- **CEFR Rank**: B2
+- **Collocates**: major milestone, reach a milestone, project milestone
+- **Synonyms**: landmark, turning point
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## bottleneck
+- **ID**: vocab-exp-49
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: bottleneck
+- **IPA**: /ˈbɒt.əl.nek/
+- **Definition**: A point of congestion that slows down an entire process.
+- **Vietnamese**: điểm nghẽn
+- **Context**: Manual testing became the biggest bottleneck in our release cycle.
+- **CEFR Rank**: B2
+- **Collocates**: create a bottleneck, remove a bottleneck, supply bottleneck
+- **Synonyms**: choke point, congestion
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## streamline
+- **ID**: vocab-exp-50
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: streamline
+- **IPA**: /ˈstriːm.laɪn/
+- **Definition**: To make a system or process simpler and more efficient.
+- **Vietnamese**: tinh giản, tối ưu hóa
+- **Context**: Automation helped streamline our weekly reporting workflow.
+- **CEFR Rank**: B2
+- **Collocates**: streamline operations, streamline a process, streamline workflows
+- **Synonyms**: simplify, optimize
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## benchmark
+- **ID**: vocab-exp-51
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: benchmark
+- **IPA**: /ˈbentʃ.mɑːk/
+- **Definition**: A standard or point of reference against which things are compared.
+- **Vietnamese**: chuẩn mực, điểm chuẩn
+- **Context**: This battery test sets a new benchmark for mid-range phones.
+- **CEFR Rank**: B2
+- **Collocates**: industry benchmark, set a benchmark, benchmark performance
+- **Synonyms**: standard, yardstick
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## scalable
+- **ID**: vocab-exp-52
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: scalable
+- **IPA**: /ˈskeɪ.lə.bəl/
+- **Definition**: Able to be changed in size or capacity to handle growth.
+- **Vietnamese**: có thể mở rộng quy mô
+- **Context**: We need a scalable architecture before onboarding more users.
+- **CEFR Rank**: B2
+- **Collocates**: scalable solution, highly scalable, scalable system
+- **Synonyms**: expandable, adaptable
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## resilient
+- **ID**: vocab-exp-53
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: resilient
+- **IPA**: /rɪˈzɪl.i.ənt/
+- **Definition**: Able to recover quickly from difficulties or setbacks.
+- **Vietnamese**: kiên cường, phục hồi nhanh
+- **Context**: Resilient learners treat difficult feedback as fuel.
+- **CEFR Rank**: B2
+- **Collocates**: economically resilient, emotionally resilient, resilient system
+- **Synonyms**: tough, adaptable
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## transparent
+- **ID**: vocab-exp-54
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: transparent
+- **IPA**: /trænsˈpær.ənt/
+- **Definition**: Open, honest, and easy to understand without hidden motives.
+- **Vietnamese**: minh bạch, rõ ràng
+- **Context**: The team kept pricing transparent from day one.
+- **CEFR Rank**: B2
+- **Collocates**: transparent pricing, transparent process, be transparent
+- **Synonyms**: open, candid
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## accountable
+- **ID**: vocab-exp-55
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: accountable
+- **IPA**: /əˈkaʊn.tə.bəl/
+- **Definition**: Required or expected to justify actions or decisions.
+- **Vietnamese**: chịu trách nhiệm
+- **Context**: Leaders should hold themselves accountable for missed goals.
+- **CEFR Rank**: B2
+- **Collocates**: hold accountable, fully accountable, socially accountable
+- **Synonyms**: responsible, answerable
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## proactive
+- **ID**: vocab-exp-56
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: proactive
+- **IPA**: /ˌprəʊˈæk.tɪv/
+- **Definition**: Creating or controlling a situation rather than just reacting.
+- **Vietnamese**: chủ động
+- **Context**: Taking a proactive approach prevents small issues from escalating.
+- **CEFR Rank**: B2
+- **Collocates**: proactive approach, stay proactive, proactive measures
+- **Synonyms**: forward-looking, enterprising
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## constructive
+- **ID**: vocab-exp-57
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: constructive
+- **IPA**: /kənˈstrʌk.tɪv/
+- **Definition**: Serving a useful purpose and tending to build up or improve.
+- **Vietnamese**: mang tính xây dựng
+- **Context**: Keep the discussion constructive so everyone feels heard.
+- **CEFR Rank**: B2
+- **Collocates**: constructive criticism, constructive dialogue, constructive feedback
+- **Synonyms**: helpful, productive
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## adaptable
+- **ID**: vocab-exp-58
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: adaptable
+- **IPA**: /əˈdæp.tə.bəl/
+- **Definition**: Able to adjust to new conditions or different uses.
+- **Vietnamese**: dễ thích nghi, linh hoạt
+- **Context**: An adaptable workflow lets teams pivot without chaos.
+- **CEFR Rank**: B2
+- **Collocates**: highly adaptable, adaptable mindset, adaptable design
+- **Synonyms**: flexible, versatile
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## authentic
+- **ID**: vocab-exp-59
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: authentic
+- **IPA**: /ɔːˈθen.tɪk/
+- **Definition**: Genuine, real, and not a copy or imitation.
+- **Vietnamese**: chân thực, nguyên bản
+- **Context**: Reading authentic articles exposes you to natural phrasing.
+- **CEFR Rank**: B2
+- **Collocates**: authentic voice, authentic materials, feel authentic
+- **Synonyms**: genuine, real
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## sustainable
+- **ID**: vocab-exp-60
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: sustainable
+- **IPA**: /səˈsteɪ.nə.bəl/
+- **Definition**: Able to be maintained at a steady level over the long term.
+- **Vietnamese**: bền vững
+- **Context**: Twenty minutes a day is a much more sustainable study pace.
+- **CEFR Rank**: B2
+- **Collocates**: sustainable growth, sustainable habit, environmentally sustainable
+- **Synonyms**: viable, maintainable
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## affordable
+- **ID**: vocab-exp-61
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: affordable
+- **IPA**: /əˈfɔː.də.bəl/
+- **Definition**: Inexpensive enough for ordinary people to buy.
+- **Vietnamese**: giá cả phải chăng
+- **Context**: Public transit makes the city more affordable for students.
+- **CEFR Rank**: B2
+- **Collocates**: affordable housing, affordable price, remain affordable
+- **Synonyms**: reasonably priced, accessible
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## convenient
+- **ID**: vocab-exp-62
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: convenient
+- **IPA**: /kənˈviː.ni.ənt/
+- **Definition**: Fitting well with a person's needs, activities, and plans.
+- **Vietnamese**: thuận tiện, tiện lợi
+- **Context**: Offline mode is especially convenient during long flights.
+- **CEFR Rank**: B2
+- **Collocates**: convenient location, mutually convenient, highly convenient
+- **Synonyms**: handy, accessible
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## reliable
+- **ID**: vocab-exp-63
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: reliable
+- **IPA**: /rɪˈlaɪ.ə.bəl/
+- **Definition**: Consistently good in quality or performance; able to be trusted.
+- **Vietnamese**: đáng tin cậy
+- **Context**: Always verify statistics from a reliable primary source.
+- **CEFR Rank**: B2
+- **Collocates**: reliable source, reliable data, proven reliable
+- **Synonyms**: dependable, trustworthy
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## thorough
+- **ID**: vocab-exp-64
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: thorough
+- **IPA**: /ˈθʌr.ə/
+- **Definition**: Complete with regard to every detail; not superficial.
+- **Vietnamese**: kỹ lưỡng, thấu đáo
+- **Context**: She did a thorough audit of the app's mobile screens.
+- **CEFR Rank**: B2
+- **Collocates**: thorough review, thorough research, thorough check
+- **Synonyms**: comprehensive, meticulous
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## efficient
+- **ID**: vocab-exp-65
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: efficient
+- **IPA**: /ɪˈfɪʃ.ənt/
+- **Definition**: Achieving maximum productivity with minimum wasted effort.
+- **Vietnamese**: hiệu quả, tối ưu
+- **Context**: Spaced repetition is a highly efficient way to retain words.
+- **CEFR Rank**: B2
+- **Collocates**: energy efficient, time-efficient, efficient workflow
+- **Synonyms**: effective, streamlined
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## compelling
+- **ID**: vocab-exp-66
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: compelling
+- **IPA**: /kəmˈpel.ɪŋ/
+- **Definition**: Evoking interest, attention, or admiration in a powerful way.
+- **Vietnamese**: thuyết phục, lôi cuốn
+- **Context**: She presented a compelling case for redesigning the home screen.
+- **CEFR Rank**: B2
+- **Collocates**: compelling argument, compelling story, compelling evidence
+- **Synonyms**: persuasive, gripping
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## nuance
+- **ID**: vocab-exp-67
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: nuance
+- **IPA**: /ˈnjuː.ɑːns/
+- **Definition**: A subtle difference in meaning, expression, or tone.
+- **Vietnamese**: sắc thái tinh tế
+- **Context**: Understanding nuance helps you choose the right word in context.
+- **CEFR Rank**: B2
+- **Collocates**: subtle nuance, cultural nuance, capture the nuance
+- **Synonyms**: subtlety, shade of meaning
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## blueprint
+- **ID**: vocab-exp-68
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: blueprint
+- **IPA**: /ˈbluː.prɪnt/
+- **Definition**: A detailed plan or design guide for achieving something.
+- **Vietnamese**: bản thiết kế, kế hoạch chi tiết
+- **Context**: The curriculum serves as a clear blueprint for daily study.
+- **CEFR Rank**: B2
+- **Collocates**: detailed blueprint, strategic blueprint, follow a blueprint
+- **Synonyms**: plan, master plan
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## viewpoint
+- **ID**: vocab-exp-69
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: viewpoint
+- **IPA**: /ˈvjuː.pɔɪnt/
+- **Definition**: A person's particular way of thinking about or judging something.
+- **Vietnamese**: quan điểm, góc nhìn
+- **Context**: Consider the customer's viewpoint before changing the layout.
+- **CEFR Rank**: B2
+- **Collocates**: from a viewpoint, different viewpoints, personal viewpoint
+- **Synonyms**: standpoint, angle
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## compromise
+- **ID**: vocab-exp-70
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: compromise
+- **IPA**: /ˈkɒm.prə.maɪz/
+- **Definition**: An agreement reached by each side making concessions.
+- **Vietnamese**: sự thỏa hiệp
+- **Context**: Both teams reached a fair compromise on the launch date.
+- **CEFR Rank**: B2
+- **Collocates**: reach a compromise, fair compromise, without compromise
+- **Synonyms**: settlement, middle ground
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## hurdle
+- **ID**: vocab-exp-71
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: hurdle
+- **IPA**: /ˈhɜː.dəl/
+- **Definition**: A problem or difficulty that must be overcome.
+- **Vietnamese**: rào cản, trở ngại
+- **Context**: Pronouncing final consonants is a common hurdle for learners.
+- **CEFR Rank**: B2
+- **Collocates**: overcome a hurdle, first hurdle, major hurdle
+- **Synonyms**: barrier, snag
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## breakthrough
+- **ID**: vocab-exp-72
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: breakthrough
+- **IPA**: /ˈbreɪk.θruː/
+- **Definition**: A sudden, dramatic, and important discovery or development.
+- **Vietnamese**: bước đột phá
+- **Context**: Hearing native podcasts daily triggered a listening breakthrough.
+- **CEFR Rank**: B2
+- **Collocates**: major breakthrough, scientific breakthrough, achieve a breakthrough
+- **Synonyms**: advance, leap forward
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## momentum
+- **ID**: vocab-exp-73
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: momentum
+- **IPA**: /məʊˈmen.təm/
+- **Definition**: The strength or force gained by motion or a series of events.
+- **Vietnamese**: đà phát triển, động lực
+- **Context**: Daily streaks help you keep momentum even on busy days.
+- **CEFR Rank**: B2
+- **Collocates**: build momentum, lose momentum, gain momentum
+- **Synonyms**: impetus, drive
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## burnout
+- **ID**: vocab-exp-74
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: burnout
+- **IPA**: /ˈbɜːn.aʊt/
+- **Definition**: Physical or mental collapse caused by overwork or stress.
+- **Vietnamese**: kiệt sức, cháy sạch năng lượng
+- **Context**: Taking real weekends off prevents creative burnout.
+- **CEFR Rank**: B2
+- **Collocates**: prevent burnout, career burnout, signs of burnout
+- **Synonyms**: exhaustion, fatigue
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## compassion
+- **ID**: vocab-exp-75
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: compassion
+- **IPA**: /kəmˈpæʃ.ən/
+- **Definition**: Sympathetic concern for the sufferings or difficulties of others.
+- **Vietnamese**: lòng trắc ẩn, sự cảm thông
+- **Context**: Great teachers correct errors with patience and compassion.
+- **CEFR Rank**: B2
+- **Collocates**: show compassion, deep compassion, act with compassion
+- **Synonyms**: kindness, sympathy
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## diplomacy
+- **ID**: vocab-exp-76
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: diplomacy
+- **IPA**: /dɪˈpləʊ.mə.si/
+- **Definition**: Skill in managing negotiations and relationships without arousing hostility.
+- **Vietnamese**: sự khéo léo, ngoại giao
+- **Context**: Resolving team conflict takes patience and quiet diplomacy.
+- **CEFR Rank**: B2
+- **Collocates**: tact and diplomacy, corporate diplomacy, subtle diplomacy
+- **Synonyms**: tact, discretion
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## elaborate
+- **ID**: vocab-exp-77
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: elaborate
+- **IPA**: /ɪˈlæb.ə.reɪt/
+- **Definition**: To explain or develop something in greater detail.
+- **Vietnamese**: giải thích chi tiết, mở rộng ý
+- **Context**: Could you elaborate on how the SRS timer schedules reviews?
+- **CEFR Rank**: B2
+- **Collocates**: elaborate on a point, elaborate plan, ask to elaborate
+- **Synonyms**: expand, detail
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## summarize
+- **ID**: vocab-exp-78
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: summarize
+- **IPA**: /ˈsʌm.ə.raɪz/
+- **Definition**: To give a brief statement of the main points of something.
+- **Vietnamese**: tóm tắt
+- **Context**: Let me summarize our three action items before we wrap up.
+- **CEFR Rank**: B2
+- **Collocates**: summarize briefly, summarize findings, summarize key points
+- **Synonyms**: recap, condense
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## verify
+- **ID**: vocab-exp-79
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: verify
+- **IPA**: /ˈver.ɪ.faɪ/
+- **Definition**: To make sure or demonstrate that something is true or accurate.
+- **Vietnamese**: xác minh, kiểm chứng
+- **Context**: Always verify the numbers before sending the report.
+- **CEFR Rank**: B2
+- **Collocates**: verify facts, verify identity, independently verify
+- **Synonyms**: confirm, validate
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
+## overwhelm
+- **ID**: vocab-exp-80
+- **Mode**: CEFR_ASCENT
+- **Level**: 2
+- **CEFR**: B2
+- **Word**: overwhelm
+- **IPA**: /ˌəʊ.vəˈwelm/
+- **Definition**: To bury or drown beneath a huge mass of tasks or emotions.
+- **Vietnamese**: làm choáng ngợp, quá tải
+- **Context**: Too many notifications can quickly overwhelm new users.
+- **CEFR Rank**: B2
+- **Collocates**: feel overwhelmed, overwhelm the system, completely overwhelm
+- **Synonyms**: swamp, overload
+- **Register**: Neutral / Workplace & Everyday
+- **Remind Candidate**: false
+
 <!-- SECTION: AWL_CORPUS -->
 
 ---

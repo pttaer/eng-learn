@@ -1,0 +1,371 @@
+{
+  "mode": "android-device",
+  "serial": "192.168.1.31:5555",
+  "timestamp": "2026-12-14T09:09:14.737Z",
+  "durationMs": 172772,
+  "total": 36,
+  "passed": 36,
+  "failed": 0,
+  "results": [
+    {
+      "flow": "01-onboarding-shell",
+      "id": "F01-01",
+      "name": "Cold-start onboarding & empty-name guard",
+      "passed": true,
+      "severity": "logic-flaw",
+      "durationMs": 4335,
+      "detail": "emptyBlocked=true, overlayClosed=true, keys=3",
+      "screenshot": null
+    },
+    {
+      "flow": "01-onboarding-shell",
+      "id": "F01-02",
+      "name": "4-Tab bottom nav & progressive unlock check",
+      "passed": true,
+      "severity": "logic-flaw",
+      "durationMs": 4450,
+      "detail": "initialTabs=2, unlockedTabs=4, skills=true, words=true, me=true, smallTouchTargets=0",
+      "screenshot": null
+    },
+    {
+      "flow": "01-onboarding-shell",
+      "id": "F01-03",
+      "name": "Floating Note popup open, write, save & minimize",
+      "passed": true,
+      "severity": "ui-bug",
+      "durationMs": 2464,
+      "detail": "opened=true, hasArea=true, overflow=0px",
+      "screenshot": null
+    },
+    {
+      "flow": "01-onboarding-shell",
+      "id": "F01-04",
+      "name": "Real Android Back-stack LIFO navigation",
+      "passed": true,
+      "severity": "logic-flaw",
+      "durationMs": 5413,
+      "detail": "after1=#skills, after2=#tree",
+      "screenshot": null
+    },
+    {
+      "flow": "01-onboarding-shell",
+      "id": "F01-05",
+      "name": "Header HUD Level & Progression modals open/close on Back",
+      "passed": true,
+      "severity": "ui-bug",
+      "durationMs": 2872,
+      "detail": "prog=false/true, level=false/true, smallTargets=",
+      "screenshot": null
+    },
+    {
+      "flow": "01-onboarding-shell",
+      "id": "F01-06",
+      "name": "Commute Audio controls & Quick Skill Check full quiz completion",
+      "passed": true,
+      "severity": "logic-flaw",
+      "durationMs": 13319,
+      "detail": "commute=true, quizOpen=true, answered=15, quizFinished=false, smallTargets=",
+      "screenshot": null
+    },
+    {
+      "flow": "01-onboarding-shell",
+      "id": "F01-07",
+      "name": "Skills Help popup & Dossier Quick Guide popup open/close",
+      "passed": true,
+      "severity": "ui-bug",
+      "durationMs": 2520,
+      "detail": "help=true/true, replay=true/false, smallTargets=",
+      "screenshot": null
+    },
+    {
+      "flow": "01-onboarding-shell",
+      "id": "F01-08",
+      "name": "Input font-size >= 16px & modal layering across key views",
+      "passed": true,
+      "severity": "ui-bug",
+      "durationMs": 5286,
+      "detail": "All checked views have >=16px inputs & zero overflow",
+      "screenshot": null
+    },
+    {
+      "flow": "02-tree-singularity",
+      "id": "F02-01",
+      "name": "Today/Skill Tree render, CTA touch target & dossier launch",
+      "passed": true,
+      "severity": "logic-flaw",
+      "durationMs": 4064,
+      "detail": "overflow=0px, innerOverflowY=visible, cta={\"found\":true,\"w\":44,\"h\":44,\"text\":\"\"}, navigated=true, uiBackReturned=true, returned=true",
+      "screenshot": null
+    },
+    {
+      "flow": "02-tree-singularity",
+      "id": "F02-02",
+      "name": "Singularity canvas view render & zero overflow",
+      "passed": true,
+      "severity": "ui-bug",
+      "durationMs": 2215,
+      "detail": "hasCanvas=true, overflow=0px, badTokens=",
+      "screenshot": null
+    },
+    {
+      "flow": "02-tree-singularity",
+      "id": "F02-03",
+      "name": "Skill Tree deck toggle, node interaction & XP telemetry",
+      "passed": true,
+      "severity": "logic-flaw",
+      "durationMs": 2508,
+      "detail": "deckBtn=true, nodeClick=true, overflow=0px, badTokens=",
+      "screenshot": null
+    },
+    {
+      "flow": "03-core-skills",
+      "id": "F03-01",
+      "name": "Reading dossier split-tab, vocab drawer & Back isolation",
+      "passed": true,
+      "severity": "logic-flaw",
+      "durationMs": 7352,
+      "detail": "tab=text->analysis, wordTap=true/true, stillOnRead=true, receipt=true, xpChanged=true",
+      "screenshot": null
+    },
+    {
+      "flow": "03-core-skills",
+      "id": "F03-02",
+      "name": "Writing Copywork empty-submit guard, smart quotes & Myers Diff",
+      "passed": true,
+      "severity": "logic-flaw",
+      "durationMs": 3366,
+      "detail": "emptyDiff=false, typed=true, rateBtns=4, overflow=0px",
+      "screenshot": null
+    },
+    {
+      "flow": "03-core-skills",
+      "id": "F03-03",
+      "name": "Listening dossier mode switch, audio trigger, speed & reset",
+      "passed": true,
+      "severity": "logic-flaw",
+      "durationMs": 2693,
+      "detail": "clozeActive=true, speedActive=true, overflow=0px",
+      "screenshot": null
+    },
+    {
+      "flow": "03-core-skills",
+      "id": "F03-04",
+      "name": "Speaking dossier mode tabs, navigation & coach toggle",
+      "passed": true,
+      "severity": "logic-flaw",
+      "durationMs": 3259,
+      "detail": "textLen=1308, overflow=0px",
+      "screenshot": null
+    },
+    {
+      "flow": "03-core-skills",
+      "id": "F03-05",
+      "name": "Reading controls & Writing Copywork reset/persistence",
+      "passed": true,
+      "severity": "logic-flaw",
+      "durationMs": 2139,
+      "detail": "fontBtn=false, resetBtn=false, readOverflow=0px, writeOverflow=0px",
+      "screenshot": null
+    },
+    {
+      "flow": "03-core-skills",
+      "id": "F03-06",
+      "name": "Android TTS bridge & audio playback stability",
+      "passed": true,
+      "severity": "runtime-error",
+      "durationMs": 3232,
+      "detail": "androidTTS=false, speechSynth=false, overflow=0px",
+      "screenshot": null
+    },
+    {
+      "flow": "04-words-grammar",
+      "id": "F04-01",
+      "name": "Vocabulary atomic card flip, SRS rating & Lexicon drawer",
+      "passed": true,
+      "severity": "logic-flaw",
+      "durationMs": 4138,
+      "detail": "hasRate=true, undoWorked=true, lex=false/false, overflow=0px",
+      "screenshot": null
+    },
+    {
+      "flow": "04-words-grammar",
+      "id": "F04-02",
+      "name": "Collocations search, speak, drill mode & UI health",
+      "passed": true,
+      "severity": "logic-flaw",
+      "durationMs": 2117,
+      "detail": "overflow=0px, smallInputs=, smallTargets=",
+      "screenshot": null
+    },
+    {
+      "flow": "04-words-grammar",
+      "id": "F04-03",
+      "name": "Grammar transform input, flip & UI health",
+      "passed": true,
+      "severity": "logic-flaw",
+      "durationMs": 1768,
+      "detail": "overflow=0px, smallInputs=, smallTargets=",
+      "screenshot": null
+    },
+    {
+      "flow": "04-words-grammar",
+      "id": "F04-04",
+      "name": "12 Tenses gauntlet choice, codex toggle & zero overflow",
+      "passed": true,
+      "severity": "logic-flaw",
+      "durationMs": 2373,
+      "detail": "codexHasCards=true, overflow=0px",
+      "screenshot": null
+    },
+    {
+      "flow": "04-words-grammar",
+      "id": "F04-05",
+      "name": "Collocations empty search & Grammar special-char boundary",
+      "passed": true,
+      "severity": "logic-flaw",
+      "durationMs": 4222,
+      "detail": "searched=true, collocOverflow=0px, gramOverflow=0px",
+      "screenshot": null
+    },
+    {
+      "flow": "05-practice-drills",
+      "id": "F05-01",
+      "name": "Habits mission log render & interaction",
+      "passed": true,
+      "severity": "logic-flaw",
+      "durationMs": 1589,
+      "detail": "textLen=1277, overflow=0px",
+      "screenshot": null
+    },
+    {
+      "flow": "05-practice-drills",
+      "id": "F05-02",
+      "name": "Blitz dossier start, answer & exit guard",
+      "passed": true,
+      "severity": "logic-flaw",
+      "durationMs": 3214,
+      "detail": "textLen=374, overflow=0px",
+      "screenshot": null
+    },
+    {
+      "flow": "05-practice-drills",
+      "id": "F05-03",
+      "name": "Mediation empty-submit guard, exemplar & evaluation",
+      "passed": true,
+      "severity": "logic-flaw",
+      "durationMs": 2731,
+      "detail": "feedbackLen=649, overflow=0px",
+      "screenshot": null
+    },
+    {
+      "flow": "05-practice-drills",
+      "id": "F05-04",
+      "name": "Drills empty-check guard, pick option, check & back",
+      "passed": true,
+      "severity": "logic-flaw",
+      "durationMs": 2586,
+      "detail": "emptyCheckScored=true, overflow=0px, smallTargets=",
+      "screenshot": null
+    },
+    {
+      "flow": "05-practice-drills",
+      "id": "F05-05",
+      "name": "Escape Path, Sounds & Email Builder deep interactions & UI health",
+      "passed": true,
+      "severity": "ui-bug",
+      "durationMs": 4851,
+      "detail": "[{\"h\":\"#escape\",\"ok\":true,\"smallTargets\":[]},{\"h\":\"#sounds\",\"ok\":true,\"smallTargets\":[]},{\"h\":\"#email\",\"ok\":true,\"smallTargets\":[]}]",
+      "screenshot": null
+    },
+    {
+      "flow": "05-practice-drills",
+      "id": "F05-06",
+      "name": "Blitz/Drills Back exit cleanup & no stuck overlays",
+      "passed": true,
+      "severity": "logic-flaw",
+      "durationMs": 4440,
+      "detail": "stuckBackdrop=0, overflow=0px",
+      "screenshot": null
+    },
+    {
+      "flow": "06-analytics-cockpit-settings",
+      "id": "F06-01",
+      "name": "Analytics telemetry (no NaN/undefined) & SERL drill",
+      "passed": true,
+      "severity": "logic-flaw",
+      "durationMs": 2065,
+      "detail": "badTokens=, overflow=0px",
+      "screenshot": null
+    },
+    {
+      "flow": "06-analytics-cockpit-settings",
+      "id": "F06-02",
+      "name": "Exam Cockpit full test: answer, Back guard, submit & score",
+      "passed": true,
+      "severity": "logic-flaw",
+      "durationMs": 5307,
+      "detail": "started=true, answered=1, stayedInExam=true, submitModal=true, resultShown=true, xpChanged=true, smallTargets=",
+      "screenshot": null
+    },
+    {
+      "flow": "06-analytics-cockpit-settings",
+      "id": "F06-03",
+      "name": "Settings CEFR/theme/locale update & reload persistence",
+      "passed": true,
+      "severity": "logic-flaw",
+      "durationMs": 6031,
+      "detail": "theme=dark->light(persisted=light), b2Active=true, overflow=0px",
+      "screenshot": null
+    },
+    {
+      "flow": "06-analytics-cockpit-settings",
+      "id": "F06-04",
+      "name": "Vietnamese (VI) locale switch & key views UI health",
+      "passed": true,
+      "severity": "ui-bug",
+      "durationMs": 11943,
+      "detail": "All 7 VI views clean",
+      "screenshot": null
+    },
+    {
+      "flow": "06-analytics-cockpit-settings",
+      "id": "F06-05",
+      "name": "Settings & Notification popups open, interact & dismiss",
+      "passed": true,
+      "severity": "ui-bug",
+      "durationMs": 3004,
+      "detail": "notifNow=true, notifSched=true, clearLogs=true, resetActive=true, smallTargets=",
+      "screenshot": null
+    },
+    {
+      "flow": "06-analytics-cockpit-settings",
+      "id": "F06-06",
+      "name": "Reload persistence of profile, locale & settings",
+      "passed": true,
+      "severity": "logic-flaw",
+      "durationMs": 4015,
+      "detail": "keysBefore=14, keysAfter=15, overflow=0px",
+      "screenshot": null
+    },
+    {
+      "flow": "06-analytics-cockpit-settings",
+      "id": "F06-07",
+      "name": "Scroll up/down, overlap, occlusion & Back audit (Hubs + Core)",
+      "passed": true,
+      "severity": "ui-bug",
+      "durationMs": 14596,
+      "detail": "All 12 routes clean across full scroll & have Back nav",
+      "screenshot": null
+    },
+    {
+      "flow": "06-analytics-cockpit-settings",
+      "id": "F06-08",
+      "name": "Scroll up/down, overlap, occlusion & Back audit (Labs + Me)",
+      "passed": true,
+      "severity": "ui-bug",
+      "durationMs": 13927,
+      "detail": "All 11 routes clean across full scroll & have Back nav",
+      "screenshot": null
+    }
+  ]
+}

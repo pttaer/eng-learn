@@ -61,8 +61,9 @@ console.log('✓ Verified 3-stage adaptive micro-drill taxonomy (spot, repair, t
 
 // Assert Router contains 'analytics'
 assert.ok(routerSrc.includes("'analytics'"), "router.ts must include 'analytics' in RouteId");
-assert.ok(mainSrc.includes("case 'analytics':"), "main.ts must handle route 'analytics'");
-assert.ok(mainSrc.includes("analyticsDossier"), "main.ts must mount analyticsDossier");
+const manifestSrc = fs.readFileSync(path.join(__dirname, '../src/core/route-manifest.ts'), 'utf8');
+assert.ok(manifestSrc.includes("analytics: { dossier: 'analytics' }"), "route manifest must map route 'analytics'");
+assert.ok(manifestSrc.includes("import('../modules/analytics-dossier')"), "route manifest must lazy-load AnalyticsDossier");
 console.log('✓ Verified router and main.ts integration for #analytics route');
 
 // 2. Mathematical Half-Life Decay Scheduling Invariants

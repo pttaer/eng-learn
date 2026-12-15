@@ -8,7 +8,6 @@ const shared = { root: '.', base: './', json: { stringify: true } };
 
 const inputMap: Record<string, string> = {
   singularity: resolve(__dirname, 'index.html'),
-  ielts:       resolve(__dirname, 'ielts.html'),
 };
 
 export default defineConfig(phonePage ? {
@@ -35,9 +34,7 @@ export default defineConfig(phonePage ? {
     chunkSizeWarningLimit: 4000,
     sourcemap: process.env.SOURCEMAP === 'true',
     rollupOptions: {
-      input: appTarget
-        ? inputMap[appTarget]
-        : { main: inputMap.singularity, ielts: inputMap.ielts },
+      input: inputMap.singularity,
     },
   },
 });

@@ -13,6 +13,8 @@ import {
   ESCAPE_PARAPHRASE_BANK
 } from '../core/escape-path-engine';
 import { AcousticHaptics } from '../core/acoustic-haptics';
+import { openBottomSheet } from '../core/mobile-ui-kit';
+import { attachSwipeCard } from '../core/gesture-kit';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { t } from '../core/i18n';
 
@@ -38,8 +40,8 @@ export function renderEscapePathPanel(): HTMLElement {
       <section class="escape-panel-card">
         <div class="escape-head-row">
           <div>
-            <span class="drill-kicker">${t('escape.kicker_cognitive', undefined, 'COGNITIVE ORTHOPEDICS // THE ESCAPE PATH')}</span>
-            <h3 class="escape-title">${t('escape.deprogramming_title', undefined, 'Deprogramming Vietnamese Exam Habits')}</h3>
+            <span class="drill-kicker">${t('escape.kicker_cognitive', undefined, 'THE ESCAPE PATH')}</span>
+            <h3 class="escape-title">${t('escape.deprogramming_title', undefined, 'Breaking Mechanical Writing Habits')}</h3>
           </div>
           <div class="escape-telemetry-badge">
             <span class="drill-mono">XP: ${progress.totalScore}</span>
@@ -47,19 +49,17 @@ export function renderEscapePathPanel(): HTMLElement {
         </div>
 
         <p class="drill-note">
-          Vietnamese students are trained to translate word-by-word into multiple-choice tests.
-          The Escape Path deprograms these fossilized habits through contrastive radar spotting, formulaic chunk assembly, and anti-template de-slopping.
+          ${t('escape.intro_desc', undefined, 'Vietnamese learners often translate word-for-word from habit. The Escape Path helps break those habits through error spotting, natural chunk building, and rewriting.')}
         </p>
 
-        <div class="escape-mode-bar" role="tablist">
-          <button type="button" class="escape-mode-btn ${currentMode === 'radar' ? 'active' : ''}" data-mode="radar">
-            🎯 1. Calque Radar (${progress.spottingCompleted.length}/${ESCAPE_SPOTTING_BANK.length})
-          </button>
-          <button type="button" class="escape-mode-btn ${currentMode === 'jigsaw' ? 'active' : ''}" data-mode="jigsaw">
-            🧩 2. Chunk Jigsaw (${progress.jigsawCompleted.length}/${ESCAPE_JIGSAW_BANK.length})
-          </button>
-          <button type="button" class="escape-mode-btn ${currentMode === 'deslop' ? 'active' : ''}" data-mode="deslop">
-            ⚡ 3. De-Slop Studio (${progress.paraphraseCompleted.length}/${ESCAPE_PARAPHRASE_BANK.length})
+        <div class="escape-mode-bar">
+          <button type="button" class="ui-filter-pill btn-escape-mode-pill" style="width: 100%; justify-content: space-between;">
+            <span>${currentMode === 'radar'
+              ? t('escape.tab_radar', { done: progress.spottingCompleted.length, total: ESCAPE_SPOTTING_BANK.length }, `1. Calque Radar (${progress.spottingCompleted.length}/${ESCAPE_SPOTTING_BANK.length})`)
+              : currentMode === 'jigsaw'
+                ? t('escape.tab_jigsaw', { done: progress.jigsawCompleted.length, total: ESCAPE_JIGSAW_BANK.length }, `2. Chunk Jigsaw (${progress.jigsawCompleted.length}/${ESCAPE_JIGSAW_BANK.length})`)
+                : t('escape.tab_deslop', { done: progress.paraphraseCompleted.length, total: ESCAPE_PARAPHRASE_BANK.length }, `3. Naturalness Studio (${progress.paraphraseCompleted.length}/${ESCAPE_PARAPHRASE_BANK.length})`)}</span>
+            <span>▾</span>
           </button>
         </div>
 
@@ -67,12 +67,31 @@ export function renderEscapePathPanel(): HTMLElement {
       </section>
     `;
 
-    // Bind mode tabs
-    root.querySelectorAll('.escape-mode-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        AcousticHaptics.tap();
-        currentMode = (btn as HTMLElement).dataset.mode as EscapeMode;
-        draw();
+    // Bind mode sheet pill
+    root.querySelector('.btn-escape-mode-pill')?.addEventListener('click', () => {
+      AcousticHaptics.tap();
+      openBottomSheet({
+        title: t('escape.title', undefined, 'Escape Path Mode'),
+        items: [
+          {
+            id: 'radar',
+            label: t('escape.tab_radar', { done: progress.spottingCompleted.length, total: ESCAPE_SPOTTING_BANK.length }, `1. Calque Radar (${progress.spottingCompleted.length}/${ESCAPE_SPOTTING_BANK.length})`),
+            active: currentMode === 'radar',
+            onSelect: () => { currentMode = 'radar'; draw(); },
+          },
+          {
+            id: 'jigsaw',
+            label: t('escape.tab_jigsaw', { done: progress.jigsawCompleted.length, total: ESCAPE_JIGSAW_BANK.length }, `2. Chunk Jigsaw (${progress.jigsawCompleted.length}/${ESCAPE_JIGSAW_BANK.length})`),
+            active: currentMode === 'jigsaw',
+            onSelect: () => { currentMode = 'jigsaw'; draw(); },
+          },
+          {
+            id: 'deslop',
+            label: t('escape.tab_deslop', { done: progress.paraphraseCompleted.length, total: ESCAPE_PARAPHRASE_BANK.length }, `3. Naturalness Studio (${progress.paraphraseCompleted.length}/${ESCAPE_PARAPHRASE_BANK.length})`),
+            active: currentMode === 'deslop',
+            onSelect: () => { currentMode = 'deslop'; draw(); },
+          },
+        ],
       });
     });
 
@@ -80,6 +99,19 @@ export function renderEscapePathPanel(): HTMLElement {
     if (currentMode === 'radar') renderRadarMode(mount);
     else if (currentMode === 'jigsaw') renderJigsawMode(mount);
     else renderDeslopMode(mount);
+
+    const card = mount.querySelector('.escape-exercise-card') as HTMLElement | null;
+    if (card) {
+      attachSwipeCard(card, {
+        nudgeKey: 'escape_card',
+        onSwipeLeft: () => {
+          (mount.querySelector('.next-btn') as HTMLButtonElement | null)?.click();
+        },
+        onSwipeRight: () => {
+          (mount.querySelector('.prev-btn') as HTMLButtonElement | null)?.click();
+        },
+      });
+    }
   }
 
   function renderRadarMode(container: HTMLElement): void {
@@ -89,7 +121,7 @@ export function renderEscapePathPanel(): HTMLElement {
     container.innerHTML = `
       <div class="escape-exercise-card">
         <div class="escape-item-meta">
-          <span class="drill-kicker">STAGE 1: DECONSTRUCTION // DRILL ${spottingIndex + 1} OF ${ESCAPE_SPOTTING_BANK.length}</span>
+          <span class="drill-kicker">${t('escape.stage1_kicker', { current: spottingIndex + 1, total: ESCAPE_SPOTTING_BANK.length }, `STAGE 1: SPOT THE TRAP · DRILL ${spottingIndex + 1} OF ${ESCAPE_SPOTTING_BANK.length}`)}</span>
           <span class="drill-mono cefr-chip">${item.cefr}</span>
         </div>
         <h4 class="escape-item-title">${item.title}</h4>
@@ -102,7 +134,7 @@ export function renderEscapePathPanel(): HTMLElement {
         </div>
 
         <div class="radar-feedback-card" style="display: ${isDone ? 'block' : 'none'};">
-          <div class="feedback-badge-good">✓ L1 TRAP NEUTRALIZED</div>
+          <div class="feedback-badge-good">${t('escape.trap_neutralized', undefined, '✓ L1 TRAP SPOTTED')}</div>
           <div class="radar-explanation-body">
             <strong>${t('escape.l1_cause_label', undefined, 'L1 Transfer Cause:')}</strong> ${item.contrastiveL1Rationale}
           </div>
@@ -128,8 +160,8 @@ export function renderEscapePathPanel(): HTMLElement {
           EscapePathEngine.markCompleted('spotting', item.id, 15);
           feedbackCard.style.display = 'block';
           feedbackCard.innerHTML = `
-            <div class="feedback-badge-good">✓ L1 TRANSFER TRAP NEUTRALIZED</div>
-            <p class="radar-explanation-text"><strong>Linguistic Invalidation:</strong> ${tok.faultExplanation}</p>
+            <div class="feedback-badge-good">${t('escape.trap_neutralized', undefined, '✓ L1 TRANSFER TRAP FIXED')}</div>
+            <p class="radar-explanation-text"><strong>${t('escape.why_wrong', undefined, 'Why this sounds unnatural:')}</strong> ${tok.faultExplanation}</p>
             <p class="radar-explanation-vn"><strong>${t('escape.l1_nature_label', undefined, 'L1 Error Nature:')}</strong> ${item.contrastiveL1Rationale}</p>
           `;
         } else {
@@ -166,11 +198,11 @@ export function renderEscapePathPanel(): HTMLElement {
     container.innerHTML = `
       <div class="escape-exercise-card">
         <div class="escape-item-meta">
-          <span class="drill-kicker">STAGE 2: SCAFFOLDING // CHUNK JIGSAW ${jigsawIndex + 1} OF ${ESCAPE_JIGSAW_BANK.length}</span>
+          <span class="drill-kicker">${t('escape.stage2_meta', { current: jigsawIndex + 1, total: ESCAPE_JIGSAW_BANK.length }, `STAGE 2: PHRASE ORDER · PUZZLE ${jigsawIndex + 1} OF ${ESCAPE_JIGSAW_BANK.length}`)}</span>
           <span class="drill-mono cefr-chip">${item.cefr}</span>
         </div>
         <h4 class="escape-item-title">${item.title}</h4>
-        <p class="escape-goal-text"><strong>Intent:</strong> ${item.communicativeGoal}</p>
+        <p class="escape-goal-text"><strong>${t('escape.intent_label', undefined, 'Meaning to express:')}</strong> ${item.communicativeGoal}</p>
 
         <div class="assembly-slot-box ${assembledTiles.length > 0 ? 'has-tiles' : ''}">
           <span class="slot-placeholder">${assembledTiles.length === 0 ? t('escape.jigsaw_placeholder', undefined, 'Tap chunks below in natural sequence (avoid word-by-word traps)...') : ''}</span>
@@ -180,7 +212,7 @@ export function renderEscapePathPanel(): HTMLElement {
         </div>
 
         <div class="tile-palette-box">
-          <span class="palette-label">AVAILABLE MULTI-WORD CHUNKS:</span>
+          <span class="palette-label">${t('escape.available_chunks', undefined, 'AVAILABLE PHRASES:')}</span>
           <div class="tiles-flex">
             ${availableTiles.map((t, idx) => `
               <button type="button" class="palette-tile-btn" data-idx="${idx}">${t}</button>
@@ -194,8 +226,8 @@ export function renderEscapePathPanel(): HTMLElement {
         </div>
 
         <div class="jigsaw-feedback-card" style="display: ${isDone ? 'block' : 'none'};">
-          <div class="feedback-badge-good">✓ FORMULAIC SEQUENCE VALIDATED</div>
-          <p class="jigsaw-note-text"><strong>Frame Note:</strong> ${item.grammaticalFrameNote}</p>
+          <div class="feedback-badge-good">${t('escape.sequence_valid', undefined, '✓ NATURAL ENGLISH PHRASING')}</div>
+          <p class="jigsaw-note-text"><strong>${t('escape.frame_note', undefined, 'Structure Note:')}</strong> ${item.grammaticalFrameNote}</p>
           <p class="jigsaw-vn-text"><strong>${t('escape.l1_escape_label', undefined, 'L1 Contrast:')}</strong> ${item.vietnameseContrast}</p>
         </div>
 
@@ -247,8 +279,8 @@ export function renderEscapePathPanel(): HTMLElement {
         EscapePathEngine.markCompleted('jigsaw', item.id, 20);
         feedback.style.display = 'block';
         feedback.innerHTML = `
-          <div class="feedback-badge-good">✓ FORMULAIC SEQUENCE VALIDATED (NO L1 WORD-BY-WORD CALQUE)</div>
-          <p class="jigsaw-note-text"><strong>Grammatical Frame:</strong> ${item.grammaticalFrameNote}</p>
+          <div class="feedback-badge-good">${t('escape.sequence_valid', undefined, '✓ NATURAL ENGLISH PHRASING')}</div>
+          <p class="jigsaw-note-text"><strong>${t('escape.frame_note', undefined, 'Structure Note:')}</strong> ${item.grammaticalFrameNote}</p>
           <p class="jigsaw-vn-text"><strong>${t('escape.l1_escape_label', undefined, 'L1 Contrast:')}</strong> ${item.vietnameseContrast}</p>
         `;
       } else {
@@ -256,8 +288,8 @@ export function renderEscapePathPanel(): HTMLElement {
         feedback.style.display = 'block';
         const hasDistractor = assembledTiles.some(t => item.distractors.includes(t));
         feedback.innerHTML = `
-          <div class="feedback-badge-bad">✕ SEQUENCE MISMATCH</div>
-          <p class="jigsaw-note-text">${hasDistractor ? '⚠️ You selected a Vietnamese literal calque tile! English does not assemble words this way.' : 'The chunks are not in canonical native order. Try assembling the frame again.'}</p>
+          <div class="feedback-badge-bad">${t('escape.sequence_mismatch', undefined, '✕ ORDER DOES NOT SOUND RIGHT')}</div>
+          <p class="jigsaw-note-text">${hasDistractor ? t('escape.distractor_warning', undefined, 'You picked a word-for-word Vietnamese translation! English phrases do not order words that way.') : t('escape.order_retry', undefined, 'The phrases are not in natural order yet. Try rearranging them.')}</p>
         `;
       }
     });
@@ -285,34 +317,34 @@ export function renderEscapePathPanel(): HTMLElement {
     container.innerHTML = `
       <div class="escape-exercise-card">
         <div class="escape-item-meta">
-          <span class="drill-kicker">STAGE 3: RECONSTRUCTION // DE-SLOP STUDIO ${paraphraseIndex + 1} OF ${ESCAPE_PARAPHRASE_BANK.length}</span>
+          <span class="drill-kicker">${t('escape.stage3_meta', { current: paraphraseIndex + 1, total: ESCAPE_PARAPHRASE_BANK.length }, `STAGE 3: REWRITE · CLEAN EXPRESSION ${paraphraseIndex + 1} OF ${ESCAPE_PARAPHRASE_BANK.length}`)}</span>
           <span class="drill-mono cefr-chip">${item.cefr}</span>
         </div>
         <h4 class="escape-item-title">${item.title}</h4>
 
         <div class="bloated-sentence-box">
-          <span class="kicker-muted">BLOATED CRAM-SCHOOL TEMPLATE (BAND 5.5 - 6.0):</span>
+          <span class="kicker-muted">${t('escape.bloated_label', undefined, 'WORDY TEMPLATE SENTENCE (B1-B2):')}</span>
           <p class="bloated-text">"${item.bloatedSentence}"</p>
-          <div class="detected-cliche-pill">❌ ${t('escape.cliche_detected', undefined, 'Cliché detected:')} <strong>${item.detectedCliche}</strong></div>
+          <div class="detected-cliche-pill">${t('escape.cliche_detected', undefined, 'Cliché detected:')} <strong>${item.detectedCliche}</strong></div>
         </div>
 
         <div class="deslop-guidelines">
-          <div class="guideline-chip">Catalyst Verb: <strong>${item.catalystKeyword}</strong></div>
-          <div class="guideline-chip">Word Ceiling: <strong>&le; ${item.maxWordCount} words</strong></div>
+          <div class="guideline-chip">${t('escape.catalyst_verb', undefined, 'Key Verb:')} <strong>${item.catalystKeyword}</strong></div>
+          <div class="guideline-chip">${t('escape.word_ceiling', undefined, 'Max Length:')} <strong>${t('escape.words_max', { count: item.maxWordCount }, `≤ ${item.maxWordCount} words`)}</strong></div>
         </div>
 
         <div class="deslop-input-area">
-          <label for="deslop-textarea" class="kicker-muted">${t('escape.deslop_textarea_label', undefined, 'YOUR CONCISE ACADEMIC REWRITE (BAND 8.5+):')}</label>
+          <label for="deslop-textarea" class="kicker-muted">${t('escape.deslop_textarea_label', undefined, 'YOUR CONCISE ACADEMIC REWRITE (CEFR C2):')}</label>
           <textarea id="deslop-textarea" class="deslop-textarea" rows="2" placeholder="${t('escape.deslop_placeholder', { catalyst: item.catalystKeyword }, `Rewrite concisely without cram clichés using catalyst '${item.catalystKeyword}'...`)}"></textarea>
           <div class="deslop-action-bar">
             <button type="button" class="drill-btn evaluate-deslop-btn">${t('escape.evaluate_deslop', undefined, 'Evaluate De-Slop')}</button>
-            <button type="button" class="drill-btn reveal-model-btn">${t('escape.reveal_model', undefined, 'Reveal Band 8.5 Model')}</button>
+            <button type="button" class="drill-btn reveal-model-btn">${t('escape.reveal_model', undefined, 'Reveal C2 Model')}</button>
           </div>
         </div>
 
         <div class="deslop-feedback-card" style="display: ${isDone ? 'block' : 'none'};">
-          <div class="feedback-badge-good">✓ DE-SLOP SUCCESSFUL</div>
-          <p class="model-rewrite-box"><strong>Band 8.5 Model:</strong> "${item.exemplaryRewrite}"</p>
+          <div class="feedback-badge-good">${t('escape.deslop_success', undefined, '✓ CLEAN & NATURAL REWRITE')}</div>
+          <p class="model-rewrite-box"><strong>${t('escape.c2_model_label', undefined, 'Natural C2 Example:')}</strong> "${item.exemplaryRewrite}"</p>
           <p class="deslop-analysis-vn"><strong>${t('escape.deslop_analysis_label', undefined, 'Concision Analysis:')}</strong> ${item.vietnameseAnalysis}</p>
         </div>
 
@@ -334,14 +366,14 @@ export function renderEscapePathPanel(): HTMLElement {
         feedback.style.display = 'block';
         feedback.innerHTML = `
           <div class="feedback-badge-good">✓ ${result.feedback}</div>
-          <p class="model-rewrite-box"><strong>Band 8.5 Native Model:</strong> "${item.exemplaryRewrite}"</p>
+          <p class="model-rewrite-box"><strong>${t('escape.c2_model_label', undefined, 'Natural C2 Example:')}</strong> "${item.exemplaryRewrite}"</p>
           <p class="deslop-analysis-vn"><strong>${t('escape.academic_analysis_label', undefined, 'Academic Analysis:')}</strong> ${item.vietnameseAnalysis}</p>
         `;
       } else {
         AcousticHaptics.nudge();
         feedback.style.display = 'block';
         feedback.innerHTML = `
-          <div class="feedback-badge-bad">✕ REVISION CRITIQUE</div>
+          <div class="feedback-badge-bad">${t('escape.revision_critique', undefined, '✕ NEEDS ANOTHER TRY')}</div>
           <p class="deslop-analysis-vn">${result.feedback}</p>
         `;
       }
@@ -351,9 +383,9 @@ export function renderEscapePathPanel(): HTMLElement {
       AcousticHaptics.flip();
       feedback.style.display = 'block';
       feedback.innerHTML = `
-        <div class="feedback-badge-neutral">ℹ BAND 8.5 NATIVE MODEL</div>
+        <div class="feedback-badge-neutral">${t('escape.c2_model_badge', undefined, 'ℹ NATURAL C2 EXAMPLE')}</div>
         <p class="model-rewrite-box">"${item.exemplaryRewrite}"</p>
-        <p class="deslop-analysis-vn"><strong>Phân tích học thuật:</strong> ${item.vietnameseAnalysis}</p>
+        <p class="deslop-analysis-vn"><strong>${t('escape.academic_analysis_label', undefined, 'Academic Analysis:')}</strong> ${item.vietnameseAnalysis}</p>
       `;
       AudioSynthesizer.speak(item.exemplaryRewrite, { accent: 'uk-rp' });
     });

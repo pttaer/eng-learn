@@ -31,9 +31,10 @@ assert(modalCode.includes('radar-value-polygon'), 'radar-value-polygon must be i
 assert(modalCode.includes('polygon points='), 'SVG polygon with calculated coordinates must be generated');
 assert(modalCode.includes('radar-axis-spoke'), 'Spoke axes must be generated for each skill');
 
-// 1.4 Header HUD Integration
-assert(hudCode.includes('btn-skill-radar'), 'header-hud.ts must render .btn-skill-radar');
-assert(hudCode.includes("MultiSkillQuizModal.open('radar')"), 'header-hud.ts must bind .btn-skill-radar to MultiSkillQuizModal.open');
+// 1.4 Me Hub & Level Picker Radar Integration
+const hubsCode = fs.readFileSync(path.join(SRC, 'modules', 'ios-hubs.ts'), 'utf8');
+assert(hubsCode.includes("MultiSkillQuizModal.open('radar')"), 'ios-hubs.ts must bind Quick Skill Check to MultiSkillQuizModal.open');
+assert(hudCode.includes("MultiSkillQuizModal.open('radar')"), 'header-hud.ts level picker must bind radar diagnostic');
 
 console.log('PASSED: MultiSkillQuizModal structural contracts verified.');
 

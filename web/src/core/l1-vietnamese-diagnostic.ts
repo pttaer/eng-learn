@@ -189,7 +189,7 @@ export const L1_TAXONOMY: Record<L1FaultType, L1PatternDefinition> = {
   PRAGMATIC_OVER_BLUNTNESS: {
     type: 'PRAGMATIC_OVER_BLUNTNESS',
     title: 'Pragmatic Bluntness & Missing Modal Softening',
-    vietnameseRootCause: 'Tiếng Việt biểu đạt lễ phép qua đại từ xưng hô (em, thầy) và tiểu từ cuối câu (ạ, dạ). Khi dịch thô sang tiếng Anh mà bỏ qua khiếm khuyết động từ tình thái (Could you/Would you mind), câu trở nên thô lỗ hoặc ra lệnh.',
+    vietnameseRootCause: 'Tiếng Việt biểu đạt lễ phép qua đại từ xưng hô (em, thầy) và tiểu từ cuối câu (ạ, dạ). Khi dịch thô sang tiếng Anh mà bỏ qua động từ tình thái giảm nhẹ (Could you/Would you mind), câu trở nên thô lỗ hoặc ra lệnh.',
     linguisticExplanation: 'Translating Vietnamese deference particles without English epistemic modal softening results in harsh imperative commands in professional contexts.',
     commonExamples: [
       { bad: 'I want you to send me the report now.', good: 'Could you please forward the report when you have a moment?' },
@@ -298,7 +298,7 @@ const REMEDIATION_BANK: RemediationDrill[] = [
     faultySentence: 'Digital infrastructure plays an indispensable role in economic resilience.',
     expectedCorrection: 'Digital infrastructure underpins economic resilience.',
     vietnameseExplanation: 'Thay thế cụm từ rườm rà "plays an indispensable role in" bằng động từ học thuật cô đọng "underpins" hoặc "is fundamental to".',
-    contrastiveAnalysis: 'Lò luyện thi thường nhồi nhét cấu trúc dài dòng để đếm chữ, trong khi chuẩn viết học thuật Band 8.5+ đánh giá cao tính súc tích và từ động từ mạnh.'
+    contrastiveAnalysis: 'Lò luyện thi thường nhồi nhét cấu trúc dài dòng để đếm chữ, trong khi chuẩn viết học thuật Band 8.5+ đánh giá cao tính súc tích và động từ mạnh.'
   },
   {
     id: 'rem-bluntness-1',

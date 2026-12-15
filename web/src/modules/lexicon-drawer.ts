@@ -13,6 +13,7 @@ import { AcousticHaptics } from '../core/acoustic-haptics';
 import vocabularyData from '../assets/data/vocabulary.json';
 import collocationsData from '../assets/data/collocations.json';
 import { t } from '../core/i18n';
+import { backStack } from '../core/back-stack';
 
 export interface LexiconEntry {
   id?: string;
@@ -449,8 +450,8 @@ export class LexiconDrawer {
 
       if (target) {
         const word = target.getAttribute('data-lexicon-word') ||
-                     target.getAttribute('data-word') ||
-                     target.textContent || '';
+          target.getAttribute('data-word') ||
+          target.textContent || '';
         if (word.trim()) {
           e.preventDefault();
           e.stopPropagation();
@@ -585,6 +586,10 @@ export class LexiconDrawer {
 
     this.previousActiveElement = document.activeElement as HTMLElement | null;
     this.isOpenState = true;
+    backStack.push('lexicon-drawer', () => {
+      this.close();
+      return true;
+    });
 
     this.backdrop.classList.add('open');
     this.backdrop.setAttribute('aria-hidden', 'false');
@@ -604,6 +609,7 @@ export class LexiconDrawer {
    * Closes the drawer and restores focus.
    */
   public close(): void {
+    backStack.remove('lexicon-drawer');
     if (!this.isOpenState) return;
     this.isOpenState = false;
 
@@ -640,7 +646,7 @@ export class LexiconDrawer {
 
     const level = entry.level || 3;
     const tierLabel = level === 3 ? t('lexicon.tier_c2', undefined, 'C2 Mastery') : (level === 2 ? t('lexicon.tier_c1', undefined, 'C1 Advanced') : t('lexicon.tier_b2', undefined, 'B2 Intermediate'));
-    this.badgeEl.textContent = `LEXICON // ${tierLabel.toUpperCase()} · TIER ${level}`;
+    this.badgeEl.textContent = t('lexicon.badge_format', { tier: tierLabel.toUpperCase(), level }, `DICTIONARY // ${tierLabel.toUpperCase()} · LEVEL ${level}`);
     this.badgeEl.title = t('lexicon.tier_tooltip', undefined, `Tier ${level}: Advanced Lexical Item`);
 
     if (entry.ipa) {
@@ -742,11 +748,11 @@ export class LexiconDrawer {
       const cleanHead = this.normalizeKey(entry.word);
       const regex = new RegExp(`\\b(${cleanHead})\\b`, 'gi');
       const highlighted = entry.contextSentence.replace(regex, '<strong class="lexicon-highlight">$1</strong>');
-      this.contextValueEl.innerHTML = `“${highlighted}”`;
+      this.contextValueEl.innerHTML = `"${highlighted}"`;
       this.contextSection.style.display = 'flex';
 
       const vnTrans = entry.contextTranslation || (entry.word.toLowerCase() === 'ephemeral'
-        ? 'Sự nổi tiếng lan truyền trên mạng xã hội nổi tiếng là phù du, tan biến ngay khi các thuật toán phân bổ lại sự chú ý của người dùng.'
+        ? 'Sự nổi tiếng lan truyền trên mạng xã hội vốn rất phù du, tan biến ngay khi các thuật toán phân bổ lại sự chú ý của người dùng.'
         : '');
       if (vnTrans) {
         this.contextVnEl.textContent = vnTrans;

@@ -1,6 +1,8 @@
 import { t } from '../core/i18n';
 import { AcousticHaptics } from '../core/acoustic-haptics';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
+import { attachSwipeCard } from '../core/gesture-kit';
+import { openBottomSheet, renderOverflowButton } from '../core/mobile-ui-kit';
 /**
  * Drills route: 36 Cambridge-style practice sets, a phonemic chart (Sounds) and a
  * business email builder (Email). Sets run in-place: answer, check, read the why.
@@ -50,6 +52,7 @@ export class DrillsDossier {
   private readonly root = document.createElement('div');
   private readonly sets = (drillData as unknown as DrillSetFile).sets;
   private tab: Tab = 'drills';
+  private standaloneMode: boolean = false;
   private skill: DrillSkill | 'all' = 'all';
   private active: DrillSet | null = null;
   private responses: Record<string, DrillResponse> = {};
@@ -79,19 +82,60 @@ export class DrillsDossier {
     return this.root;
   }
 
+  public openLab(tab: Tab, standalone: boolean = true): void {
+    this.tab = tab;
+    this.standaloneMode = standalone;
+    if (tab !== 'drills') {
+      this.active = null;
+      this.stopPlayback();
+    }
+    if (this.root.isConnected) {
+      this.draw();
+    }
+  }
+
   public teardown(): void {
     this.stopPlayback();
   }
 
   private draw(): void {
+    const isSoundsPair = this.standaloneMode && (this.tab === 'sounds' || this.tab === 'accents');
+    const visibleTabs = isSoundsPair
+      ? [
+          ...TABS.filter(tabItem => tabItem.id === 'sounds'),
+          ...TABS.filter(tabItem => tabItem.id === 'accents'),
+        ]
+      : this.standaloneMode
+        ? []
+        : TABS;
+
+    const headerTitle = (() => {
+      if (!this.standaloneMode) return t('drills.head_title', undefined, 'Practice sets');
+      switch (this.tab) {
+        case 'escape': return t('drills.tab_escape', undefined, 'Escape Path');
+        case 'sounds':
+        case 'accents': return t('hub.lab_sounds_title', undefined, 'Sounds & Accents');
+        case 'email': return t('drills.tab_email', undefined, 'Email Builder');
+        default: return t('drills.head_title', undefined, 'Practice sets');
+      }
+    })();
+
+    const tabsHtml = visibleTabs.length > 0
+      ? isSoundsPair
+        ? `<div class="ios-segmented-control drills-sounds-switch" role="tablist">${visibleTabs.map(tTab => `
+            <button type="button" role="tab" class="ios-seg-btn ${tTab.id === this.tab ? 'is-active' : ''}" data-action="tab" data-value="${tTab.id}" aria-selected="${tTab.id === this.tab}">${t(('drills.tab_' + tTab.id) as any, undefined, tTab.label)}</button>`).join('')}
+          </div>`
+        : `<div class="drills-tabs" role="tablist">${visibleTabs.map(tTab => `
+            <button type="button" role="tab" class="drill-tab" data-action="tab" data-value="${tTab.id}" aria-selected="${tTab.id === this.tab}">${t(('drills.tab_' + tTab.id) as any, undefined, tTab.label)}</button>`).join('')}
+          </div>`
+      : '';
+
     this.root.innerHTML = `
       <header class="drills-head">
         <span class="drill-kicker">${t('drills.head_kicker', undefined, 'DRILLS')}</span>
-        <h2 class="drills-title">${t('drills.head_title', undefined, 'Practice sets')}</h2>
+        <h2 class="drills-title">${headerTitle}</h2>
       </header>
-      <div class="drills-tabs" role="tablist">${TABS.map(tTab => `
-        <button type="button" role="tab" class="drill-tab" data-action="tab" data-value="${tTab.id}" aria-selected="${tTab.id === this.tab}">${t(('drills.tab_' + tTab.id) as any, undefined, tTab.label)}</button>`).join('')}
-      </div>
+      ${tabsHtml}
       <section class="drills-panel" role="tabpanel"></section>`;
     const panel = this.root.querySelector('.drills-panel') as HTMLElement;
     if (this.tab === 'drills') this.renderDrills(panel);
@@ -101,47 +145,144 @@ export class DrillsDossier {
     else panel.appendChild(renderEmailBuilder());
   }
 
+  private selectedSetIdx = 0;
+
+  private loadSavedSkill(): DrillSkill | 'all' {
+    try {
+      const saved = localStorage.getItem('eng_drills_last_skill') as DrillSkill | 'all' | null;
+      if (saved && SKILLS.some(s => s.id === saved)) return saved;
+    } catch { /* ignore */ }
+    return 'all';
+  }
+
   private renderDrills(panel: HTMLElement): void {
     if (this.active) {
       panel.innerHTML = this.runnerHtml(this.active);
       return;
     }
-    const chips = SKILLS.map(s => `
-      <button type="button" class="drill-chip" data-action="skill" data-value="${s.id}" aria-pressed="${this.skill === s.id}">${t(('drills.skill_' + s.id) as any, undefined, s.label)}</button>`).join('');
+    if (this.skill === 'all') {
+      const saved = this.loadSavedSkill();
+      if (saved !== 'all') this.skill = saved;
+    }
+    const curSkill = SKILLS.find(s => s.id === this.skill) || SKILLS[0];
     const list = this.sets.filter(s => this.skill === 'all' || s.skill === this.skill);
-    const cards = list.map(s => `
-      <article class="drill-card" data-action="open" data-value="${s.id}" style="cursor: pointer;" tabindex="0" role="button" aria-label="${esc(s.title)}">
-        <div class="drill-card-head-row" style="display: flex; justify-content: space-between; align-items: flex-start;">
-          <div class="drill-card-meta"><span class="drill-kicker">${esc(s.skill)}</span><span class="drill-mono">${s.cefrLevel}</span><span class="drill-mono">${s.minutes} min</span></div>
-          <span class="drill-card-arrow" aria-hidden="true" style="font-size: 18px; color: var(--accent-gold); opacity: 0.8;">→</span>
-        </div>
-        <h3 class="drill-card-title">${esc(s.title)}</h3>
-        <p class="drill-card-objective">${esc(s.objective)}</p>
-      </article>`).join('');
+    if (this.selectedSetIdx >= list.length) this.selectedSetIdx = 0;
+    const featured = list[this.selectedSetIdx];
+
     panel.innerHTML = `
-      <div class="drill-chips" role="group" aria-label="${t('drills.skill_chips_aria', undefined, 'Filter by skill')}">${chips}</div>
-      <p class="drill-note">${list.length} ${t('drills.sets_count', undefined, 'sets')}</p>
-      <div class="drill-list">${cards}</div>`;
+      <div class="drills-top-bar">
+        <button type="button" class="ui-filter-pill btn-drills-filter-pill">
+          <span>${t('common.filter', undefined, 'Filter')}: ${t(('drills.skill_' + curSkill.id) as any, undefined, curSkill.label)} (${this.selectedSetIdx + 1}/${Math.max(1, list.length)}) ▾</span>
+        </button>
+        <div class="drills-overflow-slot"></div>
+      </div>
+      ${featured ? `
+        <article class="drill-card swipeable-drill-card">
+          <div class="drill-card-meta">
+            <span class="drill-kicker">${esc(featured.skill)}</span>
+            <span class="drill-meta-pill">${featured.cefrLevel} · ${featured.minutes} min</span>
+          </div>
+          <h3 class="drill-card-title">${esc(featured.title)}</h3>
+          <p class="drill-card-objective">${esc(featured.objective)}</p>
+          <button type="button" class="ui-primary-cta" data-action="open" data-value="${featured.id}">
+            <span>${t('drills.start_btn', undefined, 'Start Drill')}</span>
+          </button>
+        </article>
+      ` : ''}`;
+
+    const stepSet = (delta: number) => {
+      if (list.length <= 1) return;
+      this.selectedSetIdx = (this.selectedSetIdx + delta + list.length) % list.length;
+      this.renderDrills(panel);
+    };
+
+    const card = panel.querySelector('.swipeable-drill-card') as HTMLElement | null;
+    if (card) {
+      attachSwipeCard(card, {
+        nudgeKey: 'drills_card',
+        ariaLabel: t('drills.swipe_hint_aria', undefined, 'Swipe left or right to switch drill set'),
+        onSwipeLeft: () => stepSet(1),
+        onSwipeRight: () => stepSet(-1),
+      });
+    }
+
+    const overflowSlot = panel.querySelector('.drills-overflow-slot');
+    if (overflowSlot) {
+      overflowSlot.appendChild(
+        renderOverflowButton(t('drills.sets_count', undefined, 'Drill Options'), [
+          {
+            id: 'prev-set',
+            label: t('common.prev', undefined, 'Previous'),
+            disabled: list.length <= 1,
+            onSelect: () => stepSet(-1),
+          },
+          {
+            id: 'next-set',
+            label: t('common.next', undefined, 'Next'),
+            disabled: list.length <= 1,
+            onSelect: () => stepSet(1),
+          },
+          ...list.map((s, idx) => ({
+            id: s.id,
+            label: s.title,
+            subtitle: `${s.skill.toUpperCase()} · ${s.cefrLevel} · ${s.minutes} min`,
+            active: idx === this.selectedSetIdx,
+            onSelect: () => {
+              this.selectedSetIdx = idx;
+              this.active = s;
+              this.renderDrills(panel);
+            },
+          })),
+        ])
+      );
+    }
+
+    panel.querySelector('.btn-drills-filter-pill')?.addEventListener('click', () => {
+      AudioSynthesizer.play('click');
+      openBottomSheet({
+        title: t('drills.skill_chips_aria', undefined, 'Filter by skill'),
+        items: SKILLS.map(s => ({
+          id: s.id,
+          label: t(('drills.skill_' + s.id) as any, undefined, s.label),
+          active: this.skill === s.id,
+          onSelect: () => {
+            this.skill = s.id;
+            try { localStorage.setItem('eng_drills_last_skill', s.id); } catch { /* ignore */ }
+            this.selectedSetIdx = 0;
+            this.renderDrills(panel);
+          },
+        })),
+      });
+    });
   }
 
   private runnerHtml(set: DrillSet): string {
     const hasAudio = set.items.some(i => i.speak);
     const score = this.checked ? scoreSet(set, this.responses) : null;
+    const answeredCount = set.items.filter(item => {
+      const r = this.responses[item.id];
+      return r !== undefined && r !== null && r !== '';
+    }).length;
     const passage = set.passage ? `<div class="drill-passage">${esc(set.passage)}</div>` : '';
     const listen = hasAudio
       ? `<button type="button" class="drill-btn drill-btn-ghost" data-action="listen-all">${this.playingId ? t('drills.stop', undefined, 'Stop') : t('drills.listen_along', undefined, 'Listen along')}</button>`
       : '';
     const footer = score
-      ? `<div class="drill-score" aria-live="polite"><span class="drill-mono">${score.correct} / ${score.total}</span> correct</div>
-         <button type="button" class="drill-btn" data-action="reset">${t('drills.try_again', undefined, 'Try again')}</button>`
-      : `<button type="button" class="drill-btn" data-action="check">${t('drills.check_answers', undefined, 'Check answers')}</button>`;
+      ? `<div class="drill-score ${score.correct === score.total ? 'is-perfect' : ''}" aria-live="polite">
+           <span class="drill-score-num">${score.correct}/${score.total}</span>
+           <span class="drill-score-label">${t('drills.score_correct', undefined, 'correct')}</span>
+         </div>
+         <button type="button" class="ui-primary-cta" data-action="reset">${t('drills.try_again', undefined, 'Try again')}</button>`
+      : `<button type="button" class="ui-primary-cta" data-action="check">${t('drills.check_answers', undefined, 'Check answers')}</button>`;
     return `
       <div class="drill-runner-head">
-        <button type="button" class="drill-btn drill-btn-ghost" data-action="back">${t('drills.all_sets', undefined, 'All sets')}</button>
-        <span class="drill-mono">${set.cefrLevel} • ${set.minutes} min</span>
+        <button type="button" class="drill-btn drill-btn-ghost drill-back-btn" data-action="back">‹ ${t('drills.all_sets', undefined, 'All sets')}</button>
+        <span class="drill-meta-pill">${set.cefrLevel} · ${set.minutes} min · ${answeredCount}/${set.items.length}</span>
       </div>
-      <h3 class="drill-card-title">${esc(set.title)}</h3>
-      <p class="drill-card-objective">${esc(set.objective)}</p>
+      <div class="drill-runner-intro">
+        <h3 class="drill-card-title">${esc(set.title)}</h3>
+        <p class="drill-card-objective">${esc(set.objective)}</p>
+      </div>
       ${passage}
       <div class="drill-items">${set.items.map((item, n) => this.itemHtml(item, n)).join('')}</div>
       <div class="drill-actions">${listen}${footer}</div>`;
@@ -149,11 +290,15 @@ export class DrillsDossier {
 
   private itemHtml(item: DrillItem, n: number): string {
     const resp = this.responses[item.id];
-    const status = this.checked ? (isItemCorrect(item, resp) ? 'is-right' : 'is-wrong') : '';
+    const isCorrect = this.checked ? isItemCorrect(item, resp) : false;
+    const status = this.checked ? (isCorrect ? 'is-right' : 'is-wrong') : '';
+    const statusMark = this.checked
+      ? `<span class="drill-item-status" aria-hidden="true">${isCorrect ? '✓' : '✕'}</span>`
+      : '';
     const playing = this.playingId === item.id ? 'is-playing' : '';
     const disabled = this.checked ? 'disabled' : '';
     const play = item.speak
-      ? `<button type="button" class="drill-btn drill-btn-ghost" data-action="play" data-item="${item.id}" aria-label="Play item ${n + 1}">${t('drills.play_btn', undefined, 'Play ▶')}</button>`
+      ? `<button type="button" class="drill-btn drill-btn-ghost drill-play-btn" data-action="play" data-item="${item.id}" aria-label="Play item ${n + 1}">${t('drills.play_btn', undefined, 'Play ▶')}</button>`
       : '';
     let body = '';
     switch (item.type) {
@@ -161,7 +306,7 @@ export class DrillsDossier {
         body = `<p class="drill-prompt">${esc(item.prompt)}</p>${this.optionsHtml(item.id, item.options, resp, disabled, '')}`;
         break;
       case 'stress':
-        body = `<p class="drill-prompt">Stress pattern for <strong class="drill-mono">${esc(item.word)}</strong></p>${this.optionsHtml(item.id, item.options, resp, disabled, 'drill-mono')}`;
+        body = `<p class="drill-prompt">${t('drills.stress_for', undefined, 'Stress pattern for')} <strong class="drill-mono">${esc(item.word)}</strong></p>${this.optionsHtml(item.id, item.options, resp, disabled, 'drill-mono')}`;
         break;
       case 'gap': {
         const value = typeof resp === 'string' ? esc(resp) : '';
@@ -171,31 +316,37 @@ export class DrillsDossier {
       }
       case 'truefalse':
         body = `<p class="drill-prompt">${esc(item.statement)}</p>
-          <div class="drill-options">${[true, false].map(v => `
-            <button type="button" class="drill-option ${resp === v ? 'is-selected' : ''}" data-action="tf" data-item="${item.id}" data-value="${v}" aria-pressed="${resp === v}" ${disabled}>${v ? 'True' : 'False'}</button>`).join('')}
+          <div class="drill-options drill-options-tf">${[true, false].map(v => `
+            <button type="button" class="drill-option ${resp === v ? 'is-selected' : ''}" data-action="tf" data-item="${item.id}" data-value="${v}" aria-pressed="${resp === v}" ${disabled}>${v ? t('drills.true_btn', undefined, 'True') : t('drills.false_btn', undefined, 'False')}</button>`).join('')}
           </div>`;
         break;
       case 'match': {
         const rights = item.pairs.map(p => p.right);
         const shown = [...rights.slice(1), rights[0]];
         const chosen = Array.isArray(resp) ? resp : [];
-        body = `<p class="drill-prompt">${t('drills.match_partner', undefined, 'Match each item to its partner')}</p>` + item.pairs.map((p, i) => `
+        body = `<p class="drill-prompt">${t('drills.match_partner', undefined, 'Match each item to its partner')}</p><div class="drill-pairs">` + item.pairs.map((p, i) => `
           <div class="drill-pair">
             <span class="drill-pair-left">${esc(p.left)}</span>
             <select class="drill-select" data-match="${item.id}" data-pair="${i}" aria-label="Match for ${esc(p.left)}" ${disabled}>
               <option value="">${t('drills.choose_option', undefined, 'Choose…')}</option>
               ${shown.map(r => `<option value="${esc(r)}" ${chosen[i] === r ? 'selected' : ''}>${esc(r)}</option>`).join('')}
             </select>
-          </div>`).join('');
+          </div>`).join('') + `</div>`;
         break;
       }
     }
     const feedback = this.checked
-      ? `<p class="drill-answer">Answer: ${esc(answerText(item))}</p><p class="drill-why">${esc(item.why)}</p>`
+      ? `<div class="drill-feedback">
+           <p class="drill-answer"><strong>${t('drills.answer_prefix', undefined, 'Answer:')}</strong> ${esc(answerText(item))}</p>
+           <p class="drill-why">${esc(item.why)}</p>
+         </div>`
       : '';
     return `
       <div class="drill-item ${status} ${playing}" data-item-card="${item.id}">
-        <div class="drill-item-head"><span class="drill-mono">${n + 1}</span>${play}</div>
+        <div class="drill-item-head">
+          <span class="drill-item-num">${String(n + 1).padStart(2, '0')}</span>
+          <div class="drill-item-head-actions">${play}${statusMark}</div>
+        </div>
         ${body}
         ${feedback}
       </div>`;

@@ -633,8 +633,8 @@ export class ConversationPartnerEngine {
       this.activeScenario.surpriseFollowUps.length > 0
     ) {
       const surprise = this.activeScenario.surpriseFollowUps[0];
-      partnerText = `${partnerText} [⚡ Examiner Follow-up: ${surprise.question}]`;
-      coachTip = `⚡ Unexpected Spontaneous Challenge: ${surprise.coachTip}`;
+      partnerText = `${partnerText} [Examiner Follow-up: ${surprise.question}]`;
+      coachTip = `Unexpected Spontaneous Challenge: ${surprise.coachTip}`;
       this.surpriseTurnTriggered = true;
       isSurprise = true;
     }

@@ -201,21 +201,19 @@ it('Verifies Header HUD streak pill markup and click handler in header-hud.ts', 
 
   // Streak pill click handler
   assert(code.includes("querySelector('.btn-streak-pill')"), 'header-hud.ts must query .btn-streak-pill');
-  assert(code.includes('streakPill?.addEventListener(\'click\', navigateToTreeOrWorkout)'), 'streak pill must wire click to navigateToTreeOrWorkout');
-  assert(code.includes("window.location.hash = '#tree'"), 'navigateToTreeOrWorkout must navigate to #tree');
+  assert(code.includes("navigateTo('tree')"), 'streak pill click must navigate to tree/workout');
 });
 
 // -----------------------------------------------------------------------------
-// 7. Settings Modal Notification Permission Toggle (web/src/modules/header-hud.ts)
+// 7. Settings Dossier Notification Permission Toggle (web/src/modules/settings-dossier.ts)
 // -----------------------------------------------------------------------------
-it('Verifies Settings Modal contains interactive notification toggle', () => {
-  const file = path.join(__dirname, '../src/modules/header-hud.ts');
+it('Verifies Settings Dossier contains interactive notification toggle', () => {
+  const file = path.join(__dirname, '../src/modules/settings-dossier.ts');
   const code = fs.readFileSync(file, 'utf8');
 
   // Toggle button markup
-  assert(code.includes('btn-notifications-toggle'), 'Settings modal must contain button with class btn-notifications-toggle');
-  assert(code.includes('Daily Review Alerts'), 'Toggle button must display Daily Review Alerts text');
-  assert(code.includes('role="switch" aria-checked="${notifEnabled}"') || code.includes('aria-pressed="${StorageManager.isNotificationsEnabled()}"'), 'Toggle button must reflect checked/pressed state');
+  assert(code.includes('btn-toggle-notifications'), 'SettingsDossier must contain button with class btn-toggle-notifications');
+  assert(code.includes('settings.notif_toggle_label'), 'Toggle button must use localized notification toggle label');
 
   // Request permission invocation
   assert(code.includes('Notification.requestPermission()'), 'Toggle handler must call Notification.requestPermission()');

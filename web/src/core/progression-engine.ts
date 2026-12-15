@@ -90,7 +90,7 @@ export function generateDynamicQuests(): DailyQuest[] {
       return plan.actions.slice(0, 3).map((act, idx) => ({
         id: `quest_goap_${act.id}_${idx}`,
         title: act.title,
-        description: `Complete ${act.title} to overcome ${ws.weakestSkill} bottlenecks`,
+        description: `One ${act.title} session`,
         current: 0,
         target: act.id === 'act_srs_review' ? 15 : (act.id === 'act_mistake_blitz' ? 2 : 1),
         xpReward: 50 + idx * 25,

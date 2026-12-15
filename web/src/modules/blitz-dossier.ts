@@ -16,6 +16,7 @@ import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { ParticleCanvas } from '../core/particle-canvas';
 import { ProgressionEngine } from '../core/progression-engine';
 import { feedback } from '../core/feedback';
+import { backStack } from '../core/back-stack';
 import collocationsData from '../assets/data/collocations.json';
 import vocabularyData from '../assets/data/vocabulary.json';
 import { pickDecoys, meaningsOverlap } from '../core/decoys';
@@ -213,6 +214,13 @@ export class BlitzDossier {
           ${t('blitz.ready_desc', undefined, 'Test your lexical fluency with a timed rapid-recall session. 60 seconds of high-frequency collocation and advanced vocabulary practice. Chain correct answers to build your streak multiplier!')}
         </p>
 
+        <div class="blitz-ready-actions">
+          <button type="button" class="hud-btn blitz-start-btn" id="blitz-start-btn" aria-label="${t('blitz.start_aria', undefined, 'Start 60-Second Blitz Drill')}">
+            ${icon('zap')} ${t('blitz.start')}
+          </button>
+          <span class="blitz-hotkey-hint">${t('blitz.launch_hint', undefined, 'Press Space or Enter to Launch')}</span>
+        </div>
+
         <div class="blitz-mechanics-grid">
           <div class="blitz-mechanic-card">
             <div class="mechanic-icon">${icon('clock', 22)}</div>
@@ -229,13 +237,6 @@ export class BlitzDossier {
             <div class="mechanic-title">${t('blitz.instant_hotkeys', undefined, 'Instant Hotkeys')}</div>
             <div class="mechanic-detail">${t('blitz.hotkeys_detail', undefined, 'Press [1] or [←] for Left • [2] or [→] for Right.')}</div>
           </div>
-        </div>
-
-        <div class="blitz-ready-actions">
-          <button type="button" class="hud-btn blitz-start-btn" id="blitz-start-btn" aria-label="${t('blitz.start_aria', undefined, 'Start 60-Second Blitz Drill')}">
-            ${icon('zap')} ${t('blitz.start')}
-          </button>
-          <span class="blitz-hotkey-hint">${t('blitz.launch_hint', undefined, 'Press Space or Enter to Launch')}</span>
         </div>
       </div>
     `;
@@ -437,6 +438,28 @@ export class BlitzDossier {
     this.isProcessingAnswer = false;
 
     this.currentPrompt = this.generatePrompt();
+    const onBlitzBack = () => {
+      if (this.state === 'READY') return false;
+      if (this.state === 'RUNNING') {
+        void (async () => {
+          const canExit = await this.canDeactivate();
+          if (!canExit) {
+            if (this.state === 'RUNNING') backStack.push('blitz-active-session', onBlitzBack);
+            return;
+          }
+          this.teardownTimer();
+          this.state = 'READY';
+          backStack.remove('blitz-active-session');
+          this.render();
+        })();
+        return true;
+      }
+      this.state = 'READY';
+      backStack.remove('blitz-active-session');
+      this.render();
+      return true;
+    };
+    backStack.push('blitz-active-session', onBlitzBack);
     this.render();
 
     AudioSynthesizer.play('chime');
@@ -681,7 +704,7 @@ export class BlitzDossier {
 
     return this.twoChoice(
       'collocation-stem',
-      'COLLOCATION // PARTNER COMPLETION',
+      'Collocation · Complete the pair',
       `Complete the phrase meaning <em>"${this.escapeHtml(item.vietnamese)}"</em>: <br/><strong class="stem-highlight">_____ ${this.escapeHtml(rest)}</strong>`,
       words[0],
       decoy,
@@ -701,7 +724,7 @@ export class BlitzDossier {
 
     return this.twoChoice(
       'collocation-vn',
-      'COLLOCATION // MEANING IDENTIFICATION',
+      'Collocation · Pick the meaning',
       `Select the idiomatic Vietnamese meaning for: <br/><strong class="stem-highlight">${this.escapeHtml(target.phrase)}</strong>`,
       target.vietnamese,
       decoy.vietnamese,
@@ -802,6 +825,7 @@ export class BlitzDossier {
   }
 
   public teardown(): void {
+    backStack.remove('blitz-active-session');
     this.teardownTimer();
     if (this.keyListener) {
       document.removeEventListener('keydown', this.keyListener);

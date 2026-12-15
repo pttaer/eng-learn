@@ -97,22 +97,24 @@ assert.ok(stylesSrc.includes('.cd-drag-resizer'), 'Missing .cd-drag-resizer clas
 assert.ok(stylesSrc.includes(':focus-visible'), 'Missing WCAG AAA focus visible ring styles in dossiers.css');
 console.log('  [PASS] CSS architecture & 100dvh viewport locking verified.');
 
-// 11. Assert Header HUD Integration
+// 11. Assert Me Hub & Header HUD Integration
+const hubsSrc = fs.readFileSync(path.join(WEB_ROOT, 'src', 'modules', 'ios-hubs.ts'), 'utf8');
 assert.ok(hudSrc.includes("cockpit: 'IELTS COCKPIT'"), 'ROUTE_NAMES must contain cockpit route');
-assert.ok(hudSrc.includes('btn-ielts-cockpit'), 'Header HUD must have btn-ielts-cockpit button');
+assert.ok(hubsSrc.includes("route: 'cockpit'"), 'Me Hub must expose CD-IELTS Exam Station cockpit route');
 assert.ok(hudSrc.includes('onNavigateToCockpit'), 'Header HUD must declare onNavigateToCockpit');
-console.log('  [PASS] Header HUD launch button & route label verified.');
+console.log('  [PASS] Me Hub & Header HUD cockpit integration verified.');
 
 // 12. Assert Router Integration
 assert.ok(routerSrc.includes("'cockpit'"), 'Router RouteId & validRoutes must include cockpit');
 console.log('  [PASS] Router RouteId registration verified.');
 
 // 13. Assert Main Orchestrator Integration
-assert.ok(mainSrc.includes("import { ExamCockpitDossier } from './modules/exam-cockpit-dossier';"), 'main.ts must import ExamCockpitDossier');
-assert.ok(mainSrc.includes('(window as any).ExamCockpitDossier = ExamCockpitDossier;'), 'main.ts must expose ExamCockpitDossier on window');
-assert.ok(mainSrc.includes('case \'cockpit\':'), 'main.ts handleRouteChange must handle cockpit route');
+const manifestSrc = fs.readFileSync(path.join(__dirname, '..', 'src/core/route-manifest.ts'), 'utf8');
+assert.ok(manifestSrc.includes("import('../modules/exam-cockpit-dossier')"), 'route manifest must lazy-load ExamCockpitDossier');
+assert.ok(manifestSrc.includes("windowName: 'ExamCockpitDossier'"), 'ExamCockpitDossier must be exposed on window once loaded');
+assert.ok(manifestSrc.includes("cockpit: { dossier: 'cockpit', mountClass: 'cockpit-mode' }"), 'route manifest must map cockpit route');
 assert.ok(mainSrc.includes('this.headerHud.onNavigateToCockpit'), 'main.ts must bind onNavigateToCockpit');
-assert.ok(mainSrc.includes('this.examCockpit.onTestSubmitted'), 'main.ts must bind onTestSubmitted ritual');
+assert.ok(manifestSrc.includes("hook: 'onTestSubmitted'"), 'route manifest must bind onTestSubmitted ritual');
 assert.ok(mainSrc.includes("e.key === 'c' || e.key === 'C'"), 'main.ts must support hotkey C for cockpit navigation');
 console.log('  [PASS] main.ts application orchestrator integration verified.');
 

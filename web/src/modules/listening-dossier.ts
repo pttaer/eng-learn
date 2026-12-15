@@ -7,6 +7,8 @@ import { StorageManager } from '../utils/storage';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import listeningData from '../assets/data/listening.json';
 import { t } from '../core/i18n';
+import { openBottomSheet, renderOverflowButton } from '../core/mobile-ui-kit';
+import { attachTapContent } from '../core/gesture-kit';
 import { illustration } from '../utils/illustrations';
 
 export type ListeningMode = 'passive' | 'cloze';
@@ -257,12 +259,9 @@ export class ListeningDossier {
             <span class="telemetry-value">${this.currentMode === 'cloze' ? t('listening.active_cloze') : t('listening.three_pass_protocol')}</span>
           </div>
         </div>
-        <div class="listening-mode-cluster" role="tablist" aria-label="${t('listening.mode_cluster_aria', undefined, 'Listening Mode')}">
-          <button type="button" class="hud-btn mode-tab ${this.currentMode === 'passive' ? 'active' : ''}" data-mode="passive" aria-pressed="${this.currentMode === 'passive'}">
-            ${icon('headphones', 13)} <span class="tab-label">${t('listening.passive_passages')}</span>
-          </button>
-          <button type="button" class="hud-btn mode-tab ${this.currentMode === 'cloze' ? 'active' : ''}" data-mode="cloze" aria-pressed="${this.currentMode === 'cloze'}">
-            ${icon('edit', 13)} <span class="tab-label">${t('listening.cloze_transcription')}</span>
+        <div class="listening-mode-cluster">
+          <button type="button" class="ui-filter-pill btn-listen-mode-pill" aria-label="${t('listening.mode_cluster_aria', undefined, 'Listening Mode')}">
+            <span>${this.currentMode === 'cloze' ? t('listening.cloze_transcription') : t('listening.passive_passages')} ▾</span>
           </button>
         </div>
         ${levelRowHtml(this.allPassages, this.activeLevel)}
@@ -282,13 +281,24 @@ export class ListeningDossier {
       this.render();
     });
 
-    this.container.querySelectorAll('.mode-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        const mode = (tab as HTMLElement).dataset.mode as ListeningMode;
-        if (mode && mode !== this.currentMode) {
-          AudioSynthesizer.play('click');
-          this.setMode(mode);
-        }
+    this.container.querySelector('.btn-listen-mode-pill')?.addEventListener('click', () => {
+      AudioSynthesizer.play('click');
+      openBottomSheet({
+        title: t('listening.mode_cluster_aria', undefined, 'Listening Mode'),
+        items: [
+          {
+            id: 'passive',
+            label: t('listening.passive_passages'),
+            active: this.currentMode === 'passive',
+            onSelect: () => { if (this.currentMode !== 'passive') this.setMode('passive'); },
+          },
+          {
+            id: 'cloze',
+            label: t('listening.cloze_transcription'),
+            active: this.currentMode === 'cloze',
+            onSelect: () => { if (this.currentMode !== 'cloze') this.setMode('cloze'); },
+          },
+        ],
       });
     });
   }
@@ -366,9 +376,8 @@ export class ListeningDossier {
       <div style="font-family: var(--font-sans); font-size: var(--font-body); font-weight: 600; margin-bottom: 8px;">
         ${t('listening.topic_label', undefined, 'Topic')}: ${item.title}
       </div>
-      <div style="display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;">
-        <button type="button" class="hud-btn btn-play-audio" style="font-size: var(--font-kicker); padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center; border: none; background: var(--bg-surface-sunk);">${t('listening.play_normal', undefined, '▶ Play 1.0x')}</button>
-        <button type="button" class="hud-btn btn-play-slow" style="font-size: var(--font-kicker); padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center; border: none; background: var(--bg-surface-sunk);">${t('listening.play_slow', undefined, '⏵ Play 0.8x')}</button>
+      <div class="listen-passive-actions" style="display: flex; gap: 8px; margin-bottom: 12px; align-items: center;">
+        <button type="button" class="ui-primary-cta btn-play-audio" style="flex: 1;">${t('listening.play_normal', undefined, '▶ Play 1.0x')}</button>
       </div>
       <textarea class="listening-transcribe-box" aria-label="${t('listening.transcribe_aria', undefined, 'Transcribe spoken audio word-for-word')}" placeholder="${t('listening.transcribe_ph', undefined, 'Pass 2: Transcribe word-for-word here...')}" rows="3" style="width: 100%; font-family: var(--font-mono); font-size: max(16px, var(--font-body)); padding: 10px; border: none; background: var(--bg-surface-sunk); color: var(--ink-primary); border-radius: var(--radius-squircle-sm, 10px); resize: none; box-sizing: border-box;"></textarea>
       <div style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-muted); margin-top: 6px;">
@@ -384,11 +393,22 @@ export class ListeningDossier {
       e.stopPropagation();
       speak(1.0);
     });
-
-    frontEl.querySelector('.btn-play-slow')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      speak(0.8);
+    attachTapContent(frontEl, '.card-prompt-label', {
+      onTap: () => speak(1.0),
     });
+
+    const passiveActions = frontEl.querySelector('.listen-passive-actions');
+    if (passiveActions) {
+      passiveActions.appendChild(
+        renderOverflowButton(t('listening.play_slow', undefined, 'Audio Options'), [
+          {
+            id: 'play-slow',
+            label: t('listening.play_slow', undefined, '⏵ Play 0.8x'),
+            onSelect: () => speak(0.8),
+          },
+        ])
+      );
+    }
 
     return frontEl;
   }

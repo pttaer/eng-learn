@@ -128,6 +128,19 @@ export class AccentThemeManager {
     root.style.setProperty('--accent-star', cfg.accentStar);
     root.style.setProperty('--accent-star-glow', cfg.accentStarGlow);
     root.style.setProperty('--focus-ring-outer', activeColor);
+    if (isLight) {
+      root.style.setProperty('--cta-bg', activeColor);
+      root.style.setProperty('--cta-fg', '#ffffff');
+      root.style.setProperty('--btn-active-bg', activeColor);
+      root.style.setProperty('--btn-active-fg', '#ffffff');
+      root.style.setProperty('--btn-active-border', activeColor);
+    } else {
+      root.style.setProperty('--cta-bg', `color-mix(in srgb, ${activeColor} 42%, #111622)`);
+      root.style.setProperty('--cta-fg', '#f8fafc');
+      root.style.setProperty('--btn-active-bg', `color-mix(in srgb, ${activeColor} 18%, #182030)`);
+      root.style.setProperty('--btn-active-fg', '#f8fafc');
+      root.style.setProperty('--btn-active-border', `color-mix(in srgb, ${activeColor} 50%, transparent)`);
+    }
   }
 
   public static init(): void {

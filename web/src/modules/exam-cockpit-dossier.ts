@@ -19,9 +19,31 @@ import { icon } from '../utils/icons';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { I18n, t } from '../core/i18n';
 import { HeaderHUD } from './header-hud';
-import readingData from '../ielts/data/reading.json';
-import originalReadingData from '../ielts/data/originals-reading.json';
-import { ReadingPassage } from '../ielts/types';
+import { backStack } from '../core/back-stack';
+import readingData from '../assets/data/cockpit-reading.json';
+import originalReadingData from '../assets/data/cockpit-originals-reading.json';
+
+interface ReadingQuestion {
+  id: string;
+  type: string;
+  prompt: string;
+  options?: string[];
+  answer: string | string[];
+  why: string;
+  maxWords?: number;
+  allowNumber?: boolean;
+  instruction?: string;
+  evidence?: { paraIndex: number; start: number; end: number; evidenceText?: string } | null;
+}
+
+interface ReadingPassage {
+  id: string;
+  title: string;
+  topic: string;
+  band: number;
+  paragraphs: { label: string; text: string }[];
+  questions: ReadingQuestion[];
+}
 
 export type CambridgeTheme = 'app-theme' | 'standard-light' | 'dark-obsidian' | 'yellow-black' | 'blue-cream';
 
@@ -72,7 +94,7 @@ export class ExamCockpitDossier {
   // Test Selection & Lobby state
   private isExamStarted: boolean = false;
   private isTimerPaused: boolean = false;
-  private showTestHubModal: boolean = true;
+  private showTestHubModal: boolean = false;
   private selectedTestIndex: number = 0;
 
   public readonly testCatalog: CockpitTestMeta[] = [
@@ -421,6 +443,26 @@ export class ExamCockpitDossier {
     this.isExamStarted = true;
     this.isTimerPaused = false;
     this.showTestHubModal = false;
+    const onExamBack = () => {
+      if (!this.isExamStarted) return false;
+      void (async () => {
+        const canExit = await this.canDeactivate();
+        if (!canExit) {
+          if (this.isExamStarted) backStack.push('cockpit-active-exam', onExamBack);
+          return;
+        }
+        this.isExamStarted = false;
+        this.isReviewMode = false;
+        if (this.timerInterval) {
+          clearInterval(this.timerInterval);
+          this.timerInterval = null;
+        }
+        backStack.remove('cockpit-active-exam');
+        this.render();
+      })();
+      return true;
+    };
+    backStack.push('cockpit-active-exam', onExamBack);
     this.render();
     this.startTimer();
   }
@@ -505,7 +547,7 @@ export class ExamCockpitDossier {
                   `).join('')}
                 </div>
                 <div class="cd-test-card-meta">
-                  <span>⏱️ ${tItem.durationMinutes} ${t('cockpit.mins_upper', undefined, 'MINS')} · 📝 ${tItem.questionCount} ${t('cockpit.questions_upper', undefined, 'QUESTIONS')}</span>
+                  <span>⏱️ ${tItem.durationMinutes} ${t('cockpit.mins_upper', undefined, 'MINS')} · ${tItem.questionCount} ${t('cockpit.questions_upper', undefined, 'QUESTIONS')}</span>
                   <span class="cd-test-card-badge">${this.selectedTestIndex === idx ? t('cockpit.card_selected', undefined, '✓ SELECTED') : t('cockpit.card_select_this', undefined, 'SELECT THIS TEST')}</span>
                 </div>
               </div>
@@ -829,7 +871,7 @@ export class ExamCockpitDossier {
 
             <p class="cd-paragraph" data-paragraph="F">
               <span class="cd-p-marker">Paragraph F</span>
-              Ultimately, language evolved not merely as an acoustic signal system, but as an engine of cognitive representation. Through recursive syntax, humans conceptualize past and future, formulate counterfactual hypotheses, transmit cumulative cultural innovations across generations, and establish intricate institutional cooperation on a global planetary scale.
+              Ultimately, language evolved as an engine of cognitive representation rather than just an acoustic signal system. Through recursive syntax, humans conceptualize past and future, formulate counterfactual hypotheses, transmit cumulative cultural innovations across generations, and establish intricate institutional cooperation on a global planetary scale.
             </p>
           </article>
         `;
@@ -898,9 +940,9 @@ export class ExamCockpitDossier {
               ${icon('target', 12)} ${t('cockpit.jump_to_para', { anchor: q.paragraphAnchor }, `Jump to Paragraph ${q.paragraphAnchor}`)}
             </button>
           ` : ''}
-          ${q.isFlagged ? `<span class="cd-flagged-tag">${t('cockpit.flagged_tag', undefined, '🚩 Flagged for review')}</span>` : ''}
+          ${q.isFlagged ? `<span class="cd-flagged-tag">${t('cockpit.flagged_tag', undefined, 'Flagged for review')}</span>` : ''}
           ${this.isReviewMode ? `
-            <span class="cd-review-badge ${isCorrect ? 'is-correct' : 'is-incorrect'}" style="font-weight: 700; font-size: var(--font-kicker); padding: 2px 8px; border-radius: 4px; background: ${isCorrect ? 'rgba(16,185,129,0.2)' : 'rgba(239,68,68,0.2)'}; color: ${isCorrect ? '#10b981' : '#ef4444'};">
+            <span class="cd-review-badge ${isCorrect ? 'is-correct' : 'is-incorrect'}" style="font-weight: 700; font-size: var(--font-kicker); padding: 2px 8px; border-radius: 4px; background: ${isCorrect ? 'var(--good-soft)' : 'var(--critical-soft)'}; color: ${isCorrect ? 'var(--ink-good)' : 'var(--ink-critical)'};">
               ${isCorrect ? t('cockpit.correct', undefined, '✓ Correct') : t('cockpit.incorrect', undefined, '✗ Incorrect')}
             </span>
           ` : ''}
@@ -941,7 +983,7 @@ export class ExamCockpitDossier {
 
         ${this.isReviewMode ? `
           <div class="cd-review-explanation-box">
-            <div style="font-weight: 700; margin-bottom: 4px; color: ${isCorrect ? '#10b981' : '#ef4444'};">
+            <div style="font-weight: 700; margin-bottom: 4px; color: ${isCorrect ? 'var(--ink-good)' : 'var(--ink-critical)'};">
               ${isCorrect ? t('cockpit.verified_text', undefined, '✓ Verified Against Text') : t('cockpit.correct_ans_is', { ans: this.escapeHtml(q.correctAnswer || '') }, `✗ Correct Answer: "${this.escapeHtml(q.correctAnswer || '')}"`)}
             </div>
             <div style="font-size: var(--font-body-compact); color: var(--ink-secondary); line-height: 1.5;">
@@ -1433,13 +1475,13 @@ export class ExamCockpitDossier {
 
         // 10-minute warning banner alert
         if (this.timerSeconds === 600) {
-          this.showTimerAlert(t('cockpit.alert_10min', undefined, '⚠️ 10-MINUTE ALERT: 10 minutes remaining. Verify that answers for Passages 1 and 2 are recorded.'), 'is-10min-warning');
+          this.showTimerAlert(t('cockpit.alert_10min', undefined, '10-MINUTE ALERT: 10 minutes remaining. Verify that answers for Passages 1 and 2 are recorded.'), 'is-10min-warning');
           AudioSynthesizer.play('alarm');
         }
 
         // 5-minute urgent banner alert
         if (this.timerSeconds === 300) {
-          this.showTimerAlert(t('cockpit.alert_5min', undefined, '🚨 5-MINUTE URGENT ALERT: 5 minutes remaining! Finalize all flagged questions now.'), 'is-5min-urgent');
+          this.showTimerAlert(t('cockpit.alert_5min', undefined, '5-MINUTE URGENT ALERT: 5 minutes remaining! Finalize all flagged questions now.'), 'is-5min-urgent');
           AudioSynthesizer.play('alarm');
         }
       } else {
@@ -1650,6 +1692,7 @@ export class ExamCockpitDossier {
     `;
 
     const closeModal = () => {
+      backStack.remove('cockpit-submit-modal');
       window.removeEventListener('keydown', onKeyDown, true);
       modal.remove();
     };
@@ -1662,6 +1705,10 @@ export class ExamCockpitDossier {
       }
     };
     window.addEventListener('keydown', onKeyDown, true);
+    backStack.push('cockpit-submit-modal', () => {
+      closeModal();
+      return true;
+    });
 
     modal.addEventListener('click', (e) => {
       if (e.target === modal) {
@@ -1686,6 +1733,8 @@ export class ExamCockpitDossier {
 
   public submitAndGradeExam(timeExpired = false): void {
     if (this.timerInterval) clearInterval(this.timerInterval);
+    this.isExamStarted = false;
+    backStack.remove('cockpit-active-exam');
 
     let rawScore = 0;
     let p1Correct = 0;
@@ -1876,17 +1925,17 @@ export class ExamCockpitDossier {
         <!-- Action Buttons -->
         <div class="cd-modal-actions">
           <div class="cd-modal-btn-row">
-            <button type="button" class="cd-modal-action-btn btn-review-exam apple-press">
+            <button type="button" class="cd-modal-action-btn btn-review-exam apple-press" style="min-height: 44px;">
               ${icon('search', 16)}<span>${t('cockpit.btn_review_answers', undefined, isVi ? 'Xem lại câu trả lời' : 'Review Answers')}</span>
             </button>
-            <button type="button" class="cd-modal-action-btn btn-retake-exam apple-press">
+            <button type="button" class="cd-modal-action-btn btn-retake-exam apple-press" style="min-height: 44px;">
               ${icon('rotateCcw', 16)}<span>${t('cockpit.btn_retake_test', undefined, isVi ? 'Làm lại bài thi' : 'Retake Test')}</span>
             </button>
-            <button type="button" class="cd-modal-action-btn btn-hub-return apple-press">
+            <button type="button" class="cd-modal-action-btn btn-hub-return apple-press" style="min-height: 44px;">
               ${icon('book', 16)}<span>${t('cockpit.btn_test_catalog', undefined, isVi ? 'Danh mục bài thi' : 'Test Catalog')}</span>
             </button>
           </div>
-          <button type="button" class="apple-bottom-close-btn btn-close-report apple-press">
+          <button type="button" class="apple-bottom-close-btn btn-close-report apple-press" style="min-height: 44px;">
             ${t('cockpit.btn_close_report', undefined, isVi ? 'Đóng báo cáo kết quả' : 'Close Score Report')}
           </button>
         </div>
@@ -1896,6 +1945,7 @@ export class ExamCockpitDossier {
     document.body.appendChild(modal);
 
     const closeModal = () => {
+      backStack.remove('cockpit-band-modal');
       window.removeEventListener('keydown', onKeyDown, true);
       modal.remove();
     };
@@ -1908,6 +1958,10 @@ export class ExamCockpitDossier {
       }
     };
     window.addEventListener('keydown', onKeyDown, true);
+    backStack.push('cockpit-band-modal', () => {
+      closeModal();
+      return true;
+    });
 
     modal.addEventListener('click', (e) => {
       if (e.target === modal) {
@@ -1958,6 +2012,7 @@ export class ExamCockpitDossier {
   }
 
   public teardown(): void {
+    backStack.remove('cockpit-active-exam');
     if (this.timerInterval) clearInterval(this.timerInterval);
     if (this.autosaveTimer) clearTimeout(this.autosaveTimer);
     this.removeHighlightPopover();

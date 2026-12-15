@@ -6,6 +6,7 @@ import { AdversaryRegistry } from '../adversary-registry';
 import { AcousticHaptics } from '../../acoustic-haptics';
 import { normaliseAnswer } from '../../exercise-engine';
 import { t } from '../../i18n';
+import { backStack } from '../../back-stack';
 
 export class InterceptionModal {
   private static overlay: HTMLElement | null = null;
@@ -19,7 +20,7 @@ export class InterceptionModal {
 
     try {
       AcousticHaptics.nudge();
-    } catch {}
+    } catch { }
 
     const overlay = document.createElement('div');
     overlay.className = 'completion-modal-overlay interactive cognitive-interception-overlay';
@@ -43,7 +44,7 @@ export class InterceptionModal {
     card.innerHTML = `
       <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
         <span class="telemetry-label" style="color: var(--accent-gold, #f59e0b); font-weight: 700; letter-spacing: 0.08em; font-size: 11px;">
-          ⚡ COGNITIVE INTERCEPTION · REFLEX AUDIT
+          ${t('adversary.header', undefined, 'QUICK REFLEX CHECK')}
         </span>
         <span id="interception-timer" style="font-family: monospace; font-weight: 800; color: var(--danger, #ef4444); font-size: 16px;">
           ${challenge.timeLimitSec}s
@@ -72,7 +73,7 @@ export class InterceptionModal {
         <div style="display: flex; gap: 8px;">
           <button type="submit" style="flex: 1; height: 44px; border-radius: var(--radius-btn, 10px);
                   background: var(--accent, #6366f1); color: #fff; font-weight: 700; border: none; cursor: pointer;">
-            ${t('interception.verify_btn', undefined, 'Verify Engram')}
+            ${t('interception.verify_btn', undefined, 'Check Answer')}
           </button>
           <button type="button" id="interception-defer-btn" style="height: 44px; padding: 0 16px; border-radius: var(--radius-btn, 10px);
                   background: transparent; border: 1px solid var(--border-hairline, rgba(255,255,255,0.1)); color: var(--ink-muted, #94a3b8); cursor: pointer;">
@@ -110,6 +111,10 @@ export class InterceptionModal {
     card.querySelector('#interception-defer-btn')?.addEventListener('click', () => {
       this.finish(false, bottleneck, challenge, onComplete);
     });
+    backStack.push('interception-modal', () => {
+      this.finish(false, bottleneck, challenge, onComplete);
+      return true;
+    });
   }
 
   private static finish(passed: boolean, bottleneck: CognitiveBottleneck, challenge: AdversaryChallenge, callback?: (passed: boolean) => void): void {
@@ -124,7 +129,7 @@ export class InterceptionModal {
       } else {
         AcousticHaptics.nudge();
       }
-    } catch {}
+    } catch { }
 
     AdversaryRegistry.recordEncounter({
       sourceModule: 'cognitive_interception',
@@ -144,6 +149,7 @@ export class InterceptionModal {
   }
 
   public static close(): void {
+    backStack.remove('interception-modal');
     if (this.timerId) {
       clearInterval(this.timerId);
       this.timerId = null;

@@ -9,6 +9,9 @@ import { SkillTreeEngine } from '../core/skill-tree-engine';
 import readingData from '../assets/data/reading.json';
 import { t } from '../core/i18n';
 import { ExtensiveReaderDossier } from './extensive-reader-dossier';
+import { backStack } from '../core/back-stack';
+import { openBottomSheet, renderOverflowButton } from '../core/mobile-ui-kit';
+import { attachHorizontalSwipe, attachTapContent } from '../core/gesture-kit';
 
 export interface ReadingArticle {
   id: string;
@@ -418,9 +421,9 @@ export class ReadingDossier {
       this.container.innerHTML = `
         <div class="dossier-control-bar reading-control-bar">
           <div class="reading-controls-primary">
-            <div class="reading-mode-bar" role="group" aria-label="Reading mode">
-              <button class="hud-btn btn-mode-intensive" title="${t('reading.mode_intensive_title', undefined, 'Intensive (4-Pass)')}">${t('reading.mode_intensive', undefined, '🔬 Intensive')}</button>
-              <button class="hud-btn btn-mode-extensive active" title="${t('reading.mode_extensive_title', undefined, 'Extensive (Comprehensible Input)')}">${t('reading.mode_extensive', undefined, '📖 Extensive')}</button>
+            <div class="reading-mode-bar" role="group" aria-label="${t('reading.mode_group_aria', undefined, 'Reading mode')}">
+              <button class="hud-btn btn-mode-intensive" title="${t('reading.mode_intensive_title', undefined, 'Intensive (4-Pass)')}">${t('reading.mode_intensive', undefined, 'Intensive')}</button>
+              <button class="hud-btn btn-mode-extensive active" title="${t('reading.mode_extensive_title', undefined, 'Extensive (Comprehensible Input)')}">${t('reading.mode_extensive', undefined, 'Extensive')}</button>
             </div>
           </div>
         </div>
@@ -433,47 +436,125 @@ export class ReadingDossier {
     }
 
     const article = this.articles[this.currentArticleIndex];
+    const mm = String(Math.floor(this.skimSecondsRemaining / 60)).padStart(2, '0');
+    const ss = String(this.skimSecondsRemaining % 60).padStart(2, '0');
 
     this.container.innerHTML = `
-      <div class="dossier-control-bar reading-control-bar">
-        <div class="reading-mode-bar" role="group" aria-label="Reading mode">
-          <button class="hud-btn btn-mode-intensive active" title="${t('reading.mode_intensive_title', undefined, 'Intensive (4-Pass)')}">${t('reading.mode_intensive', undefined, '🔬 Intensive')}</button>
-          <button class="hud-btn btn-mode-extensive" title="${t('reading.mode_extensive_title', undefined, 'Extensive (Comprehensible Input)')}">${t('reading.mode_extensive', undefined, '📖 Extensive')}</button>
-        </div>
-
-        <div class="dossier-tabs article-tabs" role="tablist" aria-label="${t('reading.articles')}">
-          ${this.articles.map((art, idx) => `
-            <button role="tab" aria-selected="${idx === this.currentArticleIndex}" tabindex="${idx === this.currentArticleIndex ? '0' : '-1'}" class="hud-btn article-tab ${idx === this.currentArticleIndex ? 'active' : ''}" data-idx="${idx}" title="${this.escapeHtml(art.title)}" aria-label="Article ${idx + 1}: ${this.escapeHtml(art.title)}">
-              <span class="art-num">Art 0${idx + 1}</span><span class="art-sep">: </span><span class="art-title">${this.escapeHtml(art.title)}</span>
+      <div class="dossier-control-bar reading-topbar">
+        <button type="button" class="reading-article-pill" aria-label="${t('reading.articles', undefined, 'Articles')}">
+          <span class="reading-article-pill-label">${t('reading.article_n', { n: this.currentArticleIndex + 1 }, `Article ${this.currentArticleIndex + 1}`)}/${this.articles.length}</span>
+          <span class="reading-article-pill-sep">·</span>
+          <span class="reading-article-pill-time">${this.formatReadingTime(article.readingTime)}</span>
+          <span class="reading-article-pill-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="reading-topbar-actions">
+          ${this.currentPass === 1 ? `
+            <button type="button" class="reading-skim-chip btn-toggle-timer ${this.isSkimTimerRunning ? 'is-running' : ''}" title="${t('reading.start_timer', undefined, 'Start 60s Skim Timer')}" aria-label="${t('reading.start_timer', undefined, 'Start 60s Skim Timer')}">
+              <span aria-hidden="true">⏱</span>
+              <span class="timer-display-text val-time" role="timer" aria-live="polite" aria-atomic="true">${mm}:${ss}</span>
             </button>
-          `).join('')}
-        </div>
-
-        ${levelRowHtml(this.allArticles, this.activeLevel)}
-
-        <div class="article-meta-telemetry reading-meta-telemetry" aria-label="Article telemetry">
-          <span class="telemetry-value reading-meta-words">${t('reading.words_count', { count: article.wordCount })}</span>
-          <span class="reading-meta-dot" aria-hidden="true">•</span>
-          <span class="telemetry-value reading-meta-time">${this.formatReadingTime(article.readingTime)}</span>
+          ` : ''}
+          ${levelRowHtml(this.allArticles, this.activeLevel)}
+          <div class="reading-overflow-slot"></div>
         </div>
       </div>
 
-      <!-- Stepped 4-Pass Cognitive Scaffolding Header -->
-      <div class="reading-pass-stepper" role="tablist" aria-label="Reading passes" data-i18n-aria-label="reading.reading_passes">
-        ${READING_PASS_CONFIGS.map(cfg => {
-      const isActive = cfg.pass === this.currentPass;
-      const isCompleted = cfg.pass < this.currentPass;
-      const statusPrefix = isCompleted ? '✓ ' : '';
-      return `
-            <button role="tab" id="reading-pass-tab-${cfg.pass}" aria-controls="reading-pass-panel" aria-selected="${isActive}" tabindex="${isActive ? '0' : '-1'}" class="stepper-step ${isActive ? 'active' : ''} ${isCompleted ? 'completed' : ''}" data-pass="${cfg.pass}" aria-label="Pass ${cfg.pass}: ${cfg.badge}">
-              <span class="step-badge">${statusPrefix}${getReadingPassBadge(cfg.pass)}</span>
-            </button>
-          `;
-    }).join('<span class="stepper-arrow" aria-hidden="true">→</span>')}
-      </div>
+      <nav class="reading-pass-pills reading-pass-stepper" role="tablist" aria-label="${t('reading.reading_passes', undefined, 'Reading passes')}">
+        ${READING_PASS_CONFIGS.map(cfg => `
+          <button
+            type="button"
+            id="reading-pass-tab-${cfg.pass}"
+            class="reading-pass-pill stepper-step ${cfg.pass === this.currentPass ? 'is-active' : ''}"
+            data-pass="${cfg.pass}"
+            role="tab"
+            aria-selected="${cfg.pass === this.currentPass}"
+          >
+            ${getReadingPassBadge(cfg.pass)}
+          </button>
+        `).join('')}
+      </nav>
 
       <div class="reading-content-slot" id="reading-pass-panel" role="tabpanel" aria-labelledby="reading-pass-tab-${this.currentPass}"></div>
     `;
+
+    this.container.querySelector('.reading-article-pill')?.addEventListener('click', () => {
+      AudioSynthesizer.play('click');
+      openBottomSheet({
+        title: t('reading.articles', undefined, 'Articles'),
+        items: this.articles.map((art, idx) => ({
+          id: `art-${idx}`,
+          label: `${idx + 1}. ${art.title}`,
+          subtitle: `${art.genre} · ${this.formatReadingTime(art.readingTime)}`,
+          active: idx === this.currentArticleIndex,
+          onSelect: () => {
+            this.clearSkimTimer();
+            this.currentArticleIndex = idx;
+            this.miningCardIndex = 0;
+            this.currentPass = 1;
+            this.activeVocabDrawerWord = null;
+            this.render();
+          },
+        })),
+      });
+    });
+
+    const panelSlot = this.container.querySelector('.reading-content-slot') as HTMLElement | null;
+    if (panelSlot) {
+      attachHorizontalSwipe(panelSlot, {
+        onSwipeLeft: () => { if (this.currentPass < 4) this.switchPass((this.currentPass + 1) as ReadingPass); },
+        onSwipeRight: () => { if (this.currentPass > 1) this.switchPass((this.currentPass - 1) as ReadingPass); },
+      });
+    }
+
+    const overflowSlot = this.container.querySelector('.reading-overflow-slot');
+    if (overflowSlot) {
+      overflowSlot.appendChild(
+        renderOverflowButton(t('reading.reading_passes', undefined, 'Reading Controls'), [
+          {
+            id: 'mode-extensive',
+            label: t('reading.mode_extensive', undefined, 'Switch to Extensive Reader'),
+            onSelect: () => { this.readingMode = 'extensive'; this.render(); },
+          },
+          ...this.articles.map((art, idx) => ({
+            id: `art-${idx}`,
+            label: `Art 0${idx + 1}: ${art.title}`,
+            active: idx === this.currentArticleIndex,
+            onSelect: () => {
+              this.clearSkimTimer();
+              this.currentArticleIndex = idx;
+              this.currentPass = 1;
+              this.render();
+            },
+          })),
+          ...READING_PASS_CONFIGS.map(cfg => ({
+            id: `pass-${cfg.pass}`,
+            label: getReadingPassBadge(cfg.pass),
+            active: cfg.pass === this.currentPass,
+            onSelect: () => { this.switchPass(cfg.pass); },
+          })),
+          {
+            id: 'toggle-skim',
+            label: this.isSkimTimerRunning ? t('reading.pause_timer', undefined, '⏸ Pause 60s Skim') : t('reading.start_skim', undefined, '⏱ Start 60s Skim'),
+            onSelect: () => {
+              const btn = this.container.querySelector('.btn-toggle-timer') as HTMLElement | null;
+              if (btn) btn.click();
+              else {
+                this.isSkimTimerRunning = !this.isSkimTimerRunning;
+                this.renderCurrentPass();
+              }
+            },
+          },
+          {
+            id: 'toggle-focus',
+            label: this.isFocusModeActive ? t('reading.unblur_detail', undefined, 'Unblur Detail') : t('reading.focus_headings', undefined, 'Focus Headings'),
+            onSelect: () => {
+              this.isFocusModeActive = !this.isFocusModeActive;
+              this.renderCurrentPass();
+            },
+          },
+        ])
+      );
+    }
 
     this.bindModeEvents();
     this.bindEvents();
@@ -643,12 +724,8 @@ export class ReadingDossier {
     this.activeVocabDrawerWord = term;
     AudioSynthesizer.play('click');
 
-    const drawerSlot = this.container.querySelector('.vocab-drawer-slot');
-    if (drawerSlot) {
-      const article = this.articles[this.currentArticleIndex];
-      const info = this.getVocabInfo(term, article);
-      this.renderVocabDrawerInto(drawerSlot as HTMLElement, info);
-    }
+    const article = this.articles[this.currentArticleIndex];
+    const info = this.getVocabInfo(term, article);
 
     // Update active highlight class on matching targets
     const targets = this.container.querySelectorAll('.vocab-target');
@@ -660,9 +737,67 @@ export class ReadingDossier {
         el.classList.remove('active');
       }
     });
+
+    if (window.innerWidth <= 768) {
+      const sheetBody = document.createElement('div');
+      sheetBody.className = 'reading-vocab-sheet-content';
+      sheetBody.innerHTML = `
+        <div class="reading-vocab-sheet-actions">
+          <button type="button" class="hud-btn btn-vocab-speak" title="${t('action.pronounce', undefined, 'Listen to pronunciation')}">
+            ${icon('volume')} ${t('common.listen', undefined, 'Listen')}
+          </button>
+        </div>
+        <div class="vocab-drawer-field">
+          <span class="vocab-field-label">${t('reading.english_definition', undefined, 'ENGLISH DEFINITION')}</span>
+          <p class="vocab-field-value">${this.escapeHtml(info.definition)}</p>
+        </div>
+        <div class="vocab-drawer-field vocab-vietnamese-field">
+          <span class="vocab-field-label">${t('reading.vietnamese_meaning', undefined, 'VIETNAMESE MEANING')}</span>
+          <p class="vocab-field-value vietnamese-meaning">${this.escapeHtml(info.vietnamese)}</p>
+        </div>
+        ${info.collocations && info.collocations.length > 0 ? `
+          <div class="vocab-drawer-field">
+            <span class="vocab-field-label">${t('reading.collocation_partners', undefined, 'COLLOCATION PARTNERS')}</span>
+            <div class="vocab-colloc-tags">
+              ${info.collocations.map(c => `<span class="colloc-pill">${this.escapeHtml(c)}</span>`).join('')}
+            </div>
+          </div>
+        ` : ''}
+        ${info.etymology ? `
+          <div class="vocab-drawer-field">
+            <span class="vocab-field-label">${t('reading.etymology_roots', undefined, 'ETYMOLOGY & ROOTS')}</span>
+            <p class="vocab-field-value" style="font-size: var(--font-kicker); font-style: italic; color: var(--ink-muted);">${this.escapeHtml(info.etymology)}</p>
+          </div>
+        ` : ''}
+      `;
+      sheetBody.querySelector('.btn-vocab-speak')?.addEventListener('click', () => {
+        AudioSynthesizer.speak(info.targetWord);
+      });
+      openBottomSheet({
+        title: info.targetWord,
+        subtitle: `${info.partOfSpeech}${info.ipa ? ` · ${info.ipa}` : ''}`,
+        content: sheetBody,
+        onClose: () => {
+          this.activeVocabDrawerWord = null;
+          this.container.querySelectorAll('.vocab-target').forEach(el => el.classList.remove('active'));
+        },
+      });
+      return;
+    }
+
+    backStack.push('reading-vocab-drawer', () => {
+      this.closeVocabDrawer();
+      return true;
+    });
+
+    const drawerSlot = this.container.querySelector('.vocab-drawer-slot');
+    if (drawerSlot) {
+      this.renderVocabDrawerInto(drawerSlot as HTMLElement, info);
+    }
   }
 
   public closeVocabDrawer(): void {
+    backStack.remove('reading-vocab-drawer');
     this.activeVocabDrawerWord = null;
     const targets = this.container.querySelectorAll('.vocab-target');
     targets.forEach(el => el.classList.remove('active'));
@@ -720,8 +855,8 @@ export class ReadingDossier {
     if (!info) {
       slot.innerHTML = `
         <div class="vocab-drawer-empty">
-          <div class="telemetry-label" style="margin-bottom: 6px;">Vocabulary Drawer</div>
-          <p>Click any highlighted term in the essay to reveal Vietnamese translation & collocations.</p>
+          <div class="telemetry-label" style="margin-bottom: 6px;">${t('reading.vocab_drawer_title', undefined, 'Vocabulary Notes')}</div>
+          <p>${t('reading.vocab_drawer_empty_hint', undefined, 'Tap any highlighted word in the text to see its meaning, Vietnamese translation, and common phrases.')}</p>
         </div>
       `;
       return;
@@ -731,7 +866,7 @@ export class ReadingDossier {
       <div class="vocab-drawer" role="dialog" aria-label="${t('reading.vocab_def_aria', { word: info.targetWord }, `Vocabulary definition for ${info.targetWord}`)}">
         <div class="vocab-drawer-header">
           <div class="vocab-drawer-title-cluster">
-            <span class="telemetry-label">Lexical Target · Footnote</span>
+            <span class="telemetry-label">${t('reading.lexical_target_footnote', undefined, 'Key Word · Note')}</span>
             <h3 class="vocab-drawer-word">${this.escapeHtml(info.targetWord)}</h3>
             <span class="vocab-drawer-pos">${this.escapeHtml(info.partOfSpeech)}${info.ipa ? ` • ${this.escapeHtml(info.ipa)}` : ''}</span>
           </div>
@@ -786,10 +921,11 @@ export class ReadingDossier {
   private formatReadingTime(timeStr: string): string {
     if (!timeStr) return '';
     return timeStr
+      .replace(/^([\d.]+)\.0\b/, "$1")
       .replace(/\bmin\b/i, t('common.minute_short', undefined, 'min'))
       .replace(/\(Intensive\)/i, `(${t('reading.mode_intensive_label', undefined, 'Intensive')})`)
       .replace(/\(Extensive\)/i, `(${t('reading.mode_extensive_label', undefined, 'Extensive')})`)
-      .toUpperCase();
+      .replace(/\s*@\s*\d+\s*WPM/i, "");
   }
 
   private escapeHtml(str: string): string {
@@ -823,11 +959,18 @@ export class ReadingDossier {
         const escaped = target.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
         const regex = new RegExp(`\\b(${escaped})\\b`, 'gi');
         const parts = text.split(/(<[^>]+>)/g);
-        for (let i = 0; i < parts.length; i += 2) {
-          parts[i] = parts[i].replace(
-            regex,
-            `<mark class="reading-target-word vocab-target" data-word="${this.escapeHtml(target)}" tabindex="0" role="button" aria-haspopup="dialog" title="Click to view definition & Vietnamese translation">$1</mark>`
-          );
+        let markDepth = 0;
+        for (let i = 0; i < parts.length; i++) {
+          const part = parts[i];
+          if (i % 2 === 1) {
+            if (/^<mark\b/i.test(part)) markDepth += 1;
+            else if (/^<\/mark>/i.test(part)) markDepth = Math.max(0, markDepth - 1);
+          } else if (markDepth === 0) {
+            parts[i] = part.replace(
+              regex,
+              `<mark class="reading-target-word vocab-target" data-word="${this.escapeHtml(target)}" title="${t('reading.word_tooltip_hint', undefined, 'Tap to view definition & Vietnamese meaning')}">$1</mark>`
+            );
+          }
         }
         text = parts.join('');
       }
@@ -835,23 +978,6 @@ export class ReadingDossier {
     }).join('');
 
     slot.innerHTML = `
-      <!-- Pass 1 Skim Timer & Focus Mode Bar -->
-      <div class="skim-timer-bar">
-        <div class="skim-timer-info">
-          <span class="skim-timer-label-full">${t('reading.skim_countdown', undefined, 'SKIM COUNTDOWN:')} </span>
-          <span class="skim-timer-label-compact" aria-hidden="true">⏱ </span>
-          <strong class="timer-display-text val-time" role="timer" aria-live="polite" aria-atomic="true">${String(Math.floor(this.skimSecondsRemaining / 60)).padStart(2, '0')}:${String(this.skimSecondsRemaining % 60).padStart(2, '0')}</strong>
-        </div>
-        <div class="skim-timer-actions">
-          <button type="button" class="hud-btn btn-toggle-timer ${this.isSkimTimerRunning ? 'is-running' : ''}">
-            ${this.isSkimTimerRunning ? t('reading.pause_timer', undefined, '⏸ Pause Timer') : t('reading.start_skim', undefined, '⏱ Start 60s Skim')}
-          </button>
-          <button type="button" class="hud-btn btn-toggle-focus ${this.isFocusModeActive ? 'is-active' : ''}">
-            ${this.isFocusModeActive ? icon('eye') + ' ' + t('reading.unblur_detail', undefined, 'Unblur Detail') : icon('target') + ' ' + t('reading.focus_headings', undefined, 'Focus Headings')}
-          </button>
-        </div>
-      </div>
-
       <!-- Mobile Segmented Split-Screen Tab Switcher (<= 768px) -->
       <nav class="reading-mobile-tab-bar" role="tablist" aria-label="${t('reading.mobile_view_switcher_aria', undefined, 'Reading Mobile View Switcher')}">
         <button
@@ -874,56 +1000,58 @@ export class ReadingDossier {
         </button>
       </nav>
 
-      <div class="reading-pass1-layout" data-mobile-active="${this.mobileActiveTab}" style="display: flex; gap: 24px; width: 100%; align-items: flex-start; overflow-y: auto;">
-        <!-- Calm Document Reader (Strict 68ch measure & relaxed 1.75 line-height) -->
-        <article class="calm-reader reading-text-pane" style="max-width: 68ch;">
-          <div class="reading-header">
-            <span class="telemetry-label"></span>
-            <h2 class="reading-article-title">${article.title}</h2>
-            <div class="reading-source-line">${article.genre} • Source: ${article.source}</div>
-          </div>
+      <div class="reading-pass1-layout" data-mobile-active="${this.mobileActiveTab}">
+        <!-- Calm Document Reader (Strict 68ch measure & relaxed 1.72 line-height) -->
+        <article class="calm-reader reading-text-pane">
+          <header class="reading-header">
+            <div class="reading-meta-row">
+              <span class="reading-genre-pill">${this.escapeHtml(article.genre)}</span>
+              <span class="reading-meta-dot">${t('reading.words_short', { count: article.wordCount }, `${article.wordCount} words`)} · ${this.formatReadingTime(article.readingTime)}</span>
+            </div>
+            <h2 class="reading-article-title">${this.escapeHtml(article.title)}</h2>
+          </header>
           <div class="reading-body ${this.isFocusModeActive ? 'skim-focused' : ''}">
             ${highlightedContent}
           </div>
 
           <div class="pass-progression-bar">
-            <button class="hud-btn btn-proceed-next" style="padding: 8px 16px; font-weight: 700;">
-              Proceed to Pass 2: Skeleton ${icon('arrowRight')}
+            <button type="button" class="hud-btn btn-proceed-next reading-proceed-btn">
+              ${t('reading.proceed_pass2', undefined, 'Proceed to Pass 2: Structure')} ${icon('arrowRight')}
             </button>
           </div>
         </article>
 
-        <aside class="reading-sidebar-pane" style="width: 100%; max-width: 320px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px;">
-          <!-- Dedicated Vocabulary Drawer Slot -->
-          <div class="vocab-drawer-slot"></div>
+        <aside class="reading-sidebar-pane">
+          <!-- Dedicated Vocabulary Drawer Slot (Desktop) -->
+          <div class="vocab-drawer-slot reading-desktop-only"></div>
 
-          <div class="reading-sidebar-card">
+          <div class="reading-sidebar-card reading-gist-card">
             <div class="telemetry-label">${t('reading.thesis_gist', undefined, 'Thesis Gist')}</div>
-            <p class="reading-gist-text" style="font-size: var(--font-body-compact); line-height: 1.5; margin-top: 6px;">${data.thesisGist}</p>
+            <p class="reading-gist-text">${data.thesisGist}</p>
           </div>
 
           <div class="reading-sidebar-card">
-            <div class="telemetry-label">${t('reading.marked_targets', undefined, 'Marked Lexical Targets')} (${data.markedLexicalTargets.length})</div>
-            <div class="reading-tag-cloud">
-              ${data.markedLexicalTargets.map((t: string) => `
-                <button type="button" class="reading-tag vocab-chip" data-word="${this.escapeHtml(t)}">
-                  ${this.escapeHtml(t)}
-                </button>
+            <div class="telemetry-label">${t('reading.marked_targets', undefined, 'Key Vocabulary')} (${data.markedLexicalTargets.length})</div>
+            <div class="reading-vocab-chips">
+              ${(data.markedLexicalTargets || []).map((w: string) => `
+                <button type="button" class="reading-vocab-chip" data-word="${this.escapeHtml(w)}">${this.escapeHtml(w)}</button>
               `).join('')}
             </div>
           </div>
 
           <div class="reading-sidebar-card">
-            <div class="telemetry-label" style="margin-bottom: 8px;">${t('reading.comprehension_checks', undefined, 'COMPREHENSION CHECKS')}</div>
-            ${data.comprehensionChecks.map((check: any, idx: number) => `
-              <div class="comp-check-item">
-                <div class="comp-question">${idx + 1}. ${check.question}</div>
-                <details class="comp-answer-reveal">
-                  <summary class="hud-btn-link" style="cursor: pointer; color: var(--accent-gold); font-weight: 600;">${t('reading.reveal_verification', undefined, 'Reveal Verification')}</summary>
-                  <p class="comp-answer">${check.answer}</p>
-                </details>
-              </div>
-            `).join('')}
+            <div class="telemetry-label" style="margin-bottom: 10px;">${t('reading.comprehension_checks', undefined, 'COMPREHENSION CHECKS')}</div>
+            <div class="reading-checks-list">
+              ${data.comprehensionChecks.map((check: any, idx: number) => `
+                <div class="comp-check-item">
+                  <div class="comp-question">${idx + 1}. ${check.question}</div>
+                  <details class="comp-answer-reveal">
+                    <summary class="comp-reveal-summary">${t('reading.reveal_verification', undefined, 'Reveal Verification')}</summary>
+                    <p class="comp-answer">${check.answer}</p>
+                  </details>
+                </div>
+              `).join('')}
+            </div>
           </div>
         </aside>
       </div>
@@ -970,20 +1098,30 @@ export class ReadingDossier {
       });
     });
 
-    // Bind sidebar vocabulary chips
-    const vocabChips = slot.querySelectorAll('.vocab-chip');
-    vocabChips.forEach(chip => {
-      const word = (chip as HTMLElement).dataset.word || chip.textContent || '';
-      chip.addEventListener('click', () => {
-        this.openVocabDrawer(word);
+    slot.querySelectorAll('.reading-vocab-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const w = (btn as HTMLElement).dataset.word || '';
+        if (w) this.openVocabDrawer(w);
       });
     });
 
-    // Timer controls
-    const toggleTimerBtn = slot.querySelector('.btn-toggle-timer');
+    // Timer controls (mounted in .reading-topbar)
+    const toggleTimerBtn = this.container.querySelector('.btn-toggle-timer');
     const toggleFocusBtn = slot.querySelector('.btn-toggle-focus');
-    const timerText = slot.querySelector('.timer-display-text');
+    const timerText = this.container.querySelector('.timer-display-text');
     const readingBody = slot.querySelector('.reading-body');
+    if (readingBody) {
+      attachTapContent(readingBody as HTMLElement, '.reading-target-word', {
+        onTap: (el) => {
+          const w = el.dataset.word || el.textContent || '';
+          if (w) AudioSynthesizer.speak(w);
+        },
+        onLongPress: (el) => {
+          const w = el.dataset.word || el.textContent || '';
+          if (w) this.openVocabDrawer(w);
+        },
+      });
+    }
     const proceedBtn = slot.querySelector('.btn-proceed-next');
 
     toggleTimerBtn?.addEventListener('click', () => {
@@ -992,11 +1130,10 @@ export class ReadingDossier {
         if (this.skimTimerInterval) clearInterval(this.skimTimerInterval);
         this.isSkimTimerRunning = false;
         toggleTimerBtn.classList.remove('is-running');
-        toggleTimerBtn.textContent = t('reading.resume_skim', undefined, '▶ Resume Skim');
       } else {
         this.isSkimTimerRunning = true;
+        toggleTimerBtn.classList.remove('is-completed');
         toggleTimerBtn.classList.add('is-running');
-        toggleTimerBtn.textContent = t('reading.pause_timer', undefined, '⏸ Pause Timer');
         this.skimTimerInterval = setInterval(() => {
           if (this.skimSecondsRemaining > 0) {
             this.skimSecondsRemaining -= 1;
@@ -1007,7 +1144,6 @@ export class ReadingDossier {
             AudioSynthesizer.play('chime');
             toggleTimerBtn.classList.remove('is-running');
             toggleTimerBtn.classList.add('is-completed');
-            toggleTimerBtn.textContent = t('reading.skim_completed', undefined, '✓ Skim Completed');
           }
         }, 1000);
       }
@@ -1039,35 +1175,35 @@ export class ReadingDossier {
     slot.innerHTML = `
       <div class="reading-syntax-layout">
         <div class="syntax-intro-bar">
-          <span class="telemetry-label">Pass 2 · Clausal & Syntactic Architecture</span>
-          <p class="syntax-subtitle">Deconstructing core subject-verb-object predicates and subordinate functional clauses.</p>
+          <span class="telemetry-label">${t('reading.pass2_kicker', undefined, 'Pass 2 · Sentence Structure')}</span>
+          <p class="syntax-subtitle">${t('reading.pass2_sub', undefined, 'Breaking down main Subject-Verb-Object cores and subordinate clauses.')}</p>
         </div>
         <div class="syntax-cards-grid">
           ${dissections.map((d, idx) => `
             <div class="syntax-card">
               <div class="syntax-header">
-                <span class="telemetry-label">Dissection 0${idx + 1}</span>
+                <span class="telemetry-label">${t('reading.dissection_n', { n: `0${idx + 1}` }, `Sentence 0${idx + 1}`)}</span>
               </div>
               <blockquote class="syntax-sentence" style="max-width: 68ch; line-height: 1.62;">"${d.sentence}"</blockquote>
 
               <div class="syntax-svo-breakdown">
                 <div class="svo-field">
-                  <span class="svo-label">SUBJECT</span>
+                  <span class="svo-label">${t('reading.svo_subject', undefined, 'SUBJECT')}</span>
                   <span class="svo-value">${d.coreSVO.subject}</span>
                 </div>
                 <div class="svo-field">
-                  <span class="svo-label">PREDICATE (VERB)</span>
+                  <span class="svo-label">${t('reading.svo_predicate', undefined, 'VERB')}</span>
                   <span class="svo-value">${d.coreSVO.verb}</span>
                 </div>
                 <div class="svo-field">
-                  <span class="svo-label">OBJECT / COMPLEMENT</span>
+                  <span class="svo-label">${t('reading.svo_object', undefined, 'OBJECT / COMPLEMENT')}</span>
                   <span class="svo-value">${d.coreSVO.objectOrComplement}</span>
                 </div>
               </div>
 
               ${d.subordinateClauses && d.subordinateClauses.length > 0 ? `
                 <div class="syntax-clauses-box">
-                  <div class="telemetry-label" style="margin-bottom: 8px;">Subordinate Clauses</div>
+                  <div class="telemetry-label" style="margin-bottom: 8px;">${t('reading.sub_clauses', undefined, 'Subordinate Clauses')}</div>
                   ${d.subordinateClauses.map((c: any) => `
                     <div class="sub-clause-item">
                       <div class="clause-type">${c.type}</div>
@@ -1079,7 +1215,7 @@ export class ReadingDossier {
               ` : ''}
 
               <div class="syntax-rhetoric-box">
-                <span class="telemetry-label">Rhetorical Analysis</span>
+                <span class="telemetry-label">${t('reading.rhetoric_analysis', undefined, 'Why It Works')}</span>
                 <p class="syntax-analysis-text" style="max-width: 68ch; line-height: 1.5;">${d.syntacticAnalysis}</p>
               </div>
             </div>
@@ -1088,7 +1224,7 @@ export class ReadingDossier {
 
         <div class="pass-progression-bar">
           <button class="hud-btn btn-proceed-next" style="padding: 8px 16px; font-weight: 700;">
-            Proceed to Pass 3: Lexical Mining ${icon('arrowRight')}
+            ${t('reading.proceed_pass3', undefined, 'Proceed to Pass 3: Vocabulary')} ${icon('arrowRight')}
           </button>
         </div>
       </div>
@@ -1103,23 +1239,18 @@ export class ReadingDossier {
 
   private renderPass3SentenceMining(slot: Element, miningCards: any[]): void {
     if (miningCards.length === 0) {
-      slot.innerHTML = `<div class="empty-state-notice"><div class="telemetry-label">NO MINING CARDS</div></div>`;
+      slot.innerHTML = `<div class="empty-state-notice"><div class="telemetry-label">${t('reading.no_mining', undefined, 'NO VOCABULARY CARDS')}</div></div>`;
       return;
     }
 
     const item = miningCards[this.miningCardIndex];
     slot.innerHTML = `
       <div class="reading-mining-layout">
-        <div class="dossier-nav-bar" style="margin-bottom: 16px;">
-          <button class="hud-btn mine-btn-prev">${icon('arrowLeft')} Prev Card</button>
-          <span class="telemetry-value mine-counter">MINED ITEM ${this.miningCardIndex + 1} / ${miningCards.length}</span>
-          <button class="hud-btn mine-btn-next">Next Card ${icon('arrowRight')}</button>
-        </div>
         <div class="mining-card-mount"></div>
 
         <div class="pass-progression-bar" style="margin-top: 16px;">
           <button class="hud-btn btn-proceed-next" style="padding: 8px 16px; font-weight: 700;">
-            Proceed to Pass 4: Critical Synthesis ${icon('arrowRight')}
+            ${t('reading.proceed_pass4', undefined, 'Proceed to Pass 4: Summary')} ${icon('arrowRight')}
           </button>
         </div>
       </div>
@@ -1161,17 +1292,6 @@ export class ReadingDossier {
 
     cardMount.appendChild(this.currentCardHandle.element);
 
-    // Navigation buttons
-    slot.querySelector('.mine-btn-prev')?.addEventListener('click', () => {
-      this.miningCardIndex = (this.miningCardIndex - 1 + miningCards.length) % miningCards.length;
-      this.renderPass3SentenceMining(slot, miningCards);
-    });
-
-    slot.querySelector('.mine-btn-next')?.addEventListener('click', () => {
-      this.miningCardIndex = (this.miningCardIndex + 1) % miningCards.length;
-      this.renderPass3SentenceMining(slot, miningCards);
-    });
-
     slot.querySelector('.btn-proceed-next')?.addEventListener('click', () => {
       this.currentPass = 4;
       AudioSynthesizer.play('click');
@@ -1196,17 +1316,17 @@ export class ReadingDossier {
     slot.innerHTML = `
       <div class="reading-synthesis-layout">
         <div class="synthesis-card">
-          <div class="telemetry-label">Pass 4 · 50-Word Benchmark Précis</div>
+          <div class="telemetry-label">${t('reading.pass4_precis_label', undefined, 'Pass 4 · 50-Word Model Summary')}</div>
           <blockquote class="synthesis-precis-box" style="max-width: 68ch; line-height: 1.62;">
             ${synthesis.modelPrécis}
           </blockquote>
           <div class="synthesis-meta">
-            Word Count: ~<span class="telemetry-value">${synthesis.modelPrécis.split(/\s+/).length}</span> words • Density: Maximum Academic Conciseness
+            ${t('reading.pass4_word_meta', { count: `<span class="telemetry-value">${synthesis.modelPrécis.split(/\s+/).length}</span>` }, `Length: ~<span class="telemetry-value">${synthesis.modelPrécis.split(/\s+/).length}</span> words`)}
           </div>
         </div>
 
         <div class="synthesis-card">
-          <div class="telemetry-label">Integrated Target Vocabulary</div>
+          <div class="telemetry-label">${t('reading.integrated_vocab', undefined, 'Target Vocabulary Used')}</div>
           <div class="reading-tag-cloud" style="margin-top: 12px;">
             ${synthesis.incorporatedVocabulary.map((v: string) => `<span class="reading-tag active">${v}</span>`).join('')}
           </div>

@@ -11,13 +11,14 @@
  */
 
 import { StorageManager } from '../utils/storage';
-import { AudioSynthesizer } from '../core/audio-synthesizer';
+import { AudioSynthesizer, AccentCadenceType } from '../core/audio-synthesizer';
 import { ambientMusicEngine, AmbientMusicMode } from '../core/ambient-music-engine';
 import { HapticEngine } from '../core/haptic-engine';
 import { AcousticHaptics } from '../core/acoustic-haptics';
 import { ZenMode } from '../core/zen-mode';
 import { SpotlightTour } from '../core/spotlight-tour';
 import { PlacementQuiz } from './placement-quiz';
+import { OnboardingCheckin } from './onboarding-checkin';
 import { MultiSkillQuizModal } from './multi-skill-quiz-modal';
 import { ProgressionModal } from './progression-modal';
 import { ProgressionEngine } from '../core/progression-engine';
@@ -26,6 +27,10 @@ import { icon } from '../utils/icons';
 import { Cefr, CEFR_ORDER, CEFR_LABELS } from '../core/cefr';
 import { I18n, t } from '../core/i18n';
 import { AccentThemeManager, ACCENT_THEMES, AccentThemeId } from '../core/accent-theme';
+import { FontManager, FONT_PRESETS, FontPresetId } from '../core/font-preset';
+import { isUnlockAllToolsEnabled, setUnlockAllTools } from '../core/progressive-guide';
+import { openBottomSheet, renderAccordionSection } from '../core/mobile-ui-kit';
+import { attachWheelScrub } from '../core/gesture-kit';
 import { FloatingNote } from './floating-note';
 import { NotificationEngine } from '../core/notification-engine';
 import { illustration } from '../utils/illustrations';
@@ -35,6 +40,7 @@ export class SettingsDossier {
   private confirmingReset: boolean = false;
   private resetTimeout: any = null;
   private diagnosticsOpen: boolean = false;
+  private openAccordion: string | null = null;
 
   constructor() {
     this.root = document.createElement('div');
@@ -129,6 +135,10 @@ export class SettingsDossier {
     const musicVol = Math.round(ambientMusicEngine.getMusicVolume() * 100);
     const musicMode = ambientMusicEngine.getMode();
     const ttsRate = localStorage.getItem('eng_tts_rate') || '1.0';
+    const ttsAccent = AudioSynthesizer.getCadence();
+    const cadenceModels = AudioSynthesizer.getAvailableCadences();
+    const isAndroidTts = AudioSynthesizer.isNativeAndroidTts();
+    const androidTtsInfo = isAndroidTts ? AudioSynthesizer.getNativeTtsInfo() : null;
     const hapticsEnabled = localStorage.getItem('eng_haptics_enabled') !== 'false';
 
     const notifEnabled = StorageManager.isNotificationsEnabled();
@@ -138,13 +148,11 @@ export class SettingsDossier {
     const notifLogs = NotificationEngine.getNotificationLogs();
     const dailyGoalXp = localStorage.getItem('eng_daily_goal_xp') || '100';
 
-    const targetBand = StorageManager.getTargetBand();
-    const targetExamDate = StorageManager.getTargetExamDate();
-    const examDaysRemaining = StorageManager.getExamDaysRemaining();
     const dailyTimeBudget = StorageManager.getDailyTimeBudget();
     const weaknessFirst = StorageManager.isWeaknessFirstEnabled();
     const currentAccent = AccentThemeManager.getTheme();
-    const ieltsAccent = localStorage.getItem('eng_ielts_accent') || 'uk-rp';
+    const currentFont = FontManager.getPreset();
+    const userName = StorageManager.getUserName().replace(/"/g, '&quot;');
 
     const telemetry = this.calculateStorageUsage();
     const progression = ProgressionEngine.getState();
@@ -191,91 +199,29 @@ export class SettingsDossier {
             ${t('settings.card1_desc', undefined, 'Your active proficiency level dynamically tunes the complexity of exercises, collocation vaults, and drills across the entire system.')}
           </p>
 
-          <!-- Level Buttons Track -->
-          <div style="display: flex; flex-direction: column; gap: 8px;">
-            <span style="font-size: var(--font-kicker); color: var(--ink-muted); font-weight: 600; text-transform: uppercase;">${t('settings.select_cefr_label', undefined, 'Select Active CEFR Level:')}</span>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px;">
-              ${CEFR_ORDER.map(lvl => `
-                <button type="button" class="hud-btn btn-cefr-pill ${lvl === currentLevel ? 'active' : ''}" data-cefr="${lvl}" aria-pressed="${lvl === currentLevel}" style="min-height: 52px; padding: 8px 6px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; font-family: var(--font-sans);">
-                  <span style="font-family: var(--font-mono); font-weight: 700; font-size: 13px; white-space: nowrap;">${lvl}</span>
-                  <span style="font-size: 11px; font-weight: 500; opacity: 0.85; white-space: nowrap;">${t('cefr.desc.' + lvl, undefined, CEFR_LABELS[lvl].split(' ').slice(1).join(' '))}</span>
-                </button>
-              `).join('')}
-            </div>
+          <!-- Learner Name Input -->
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label for="settings-user-name" style="font-size: var(--font-kicker); color: var(--ink-muted); font-weight: 600; text-transform: uppercase;">${t('settings.user_name_label', undefined, 'Your Name:')}</label>
+            <input type="text" id="settings-user-name" maxlength="30" autocomplete="given-name" value="${userName}" placeholder="${t('onboard.name_placeholder', undefined, 'e.g. Minh, Linh, Alex...')}" style="width: 100%; box-sizing: border-box; min-height: 44px; padding: 8px 12px; font-size: 16px; font-family: inherit; border-radius: var(--radius-btn, 10px); border: 1px solid var(--border-subtle, rgba(255,255,255,0.14)); background: var(--bg-surface-sunk, rgba(255,255,255,0.04)); color: var(--ink-primary);" />
           </div>
 
-          <!-- Daily Goal Selector -->
-          <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">
-            <span style="font-size: var(--font-kicker); color: var(--ink-muted); font-weight: 600; text-transform: uppercase;">${t('settings.daily_xp_goal_label', undefined, 'Daily XP Goal:')}</span>
-            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
-              <button type="button" class="hud-btn btn-xp-goal ${dailyGoalXp === '50' ? 'active' : ''}" data-goal="50" style="min-height: 52px; padding: 6px 4px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px;">
-                <span style="font-weight: 700; font-size: 13px;">50 XP</span>
-                <span style="font-size: 11px; opacity: 0.8; font-weight: 500; white-space: nowrap;">${t('settings.xp_maintain_short', undefined, 'Duy trì')}</span>
-              </button>
-              <button type="button" class="hud-btn btn-xp-goal ${dailyGoalXp === '100' ? 'active' : ''}" data-goal="100" style="min-height: 52px; padding: 6px 4px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px;">
-                <span style="font-weight: 700; font-size: 13px;">100 XP</span>
-                <span style="font-size: 11px; opacity: 0.8; font-weight: 500; white-space: nowrap;">${t('settings.xp_standard_short', undefined, 'Tiêu chuẩn')}</span>
-              </button>
-              <button type="button" class="hud-btn btn-xp-goal ${dailyGoalXp === '200' ? 'active' : ''}" data-goal="200" style="min-height: 52px; padding: 6px 4px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px;">
-                <span style="font-weight: 700; font-size: 13px;">200 XP</span>
-                <span style="font-size: 11px; opacity: 0.8; font-weight: 500; white-space: nowrap;">${t('settings.xp_intensive_short', undefined, 'Chuyên sâu')}</span>
-              </button>
-            </div>
-          </div>
+          <!-- Level Picker Row -->
+          <button type="button" class="hud-btn btn-pick-cefr" style="width: 100%; min-height: var(--touch-target-min, 44px); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 600;">
+            <span>${t('settings.select_cefr_label', undefined, 'Active CEFR Level')}</span>
+            <span style="color: var(--accent-gold); font-family: var(--font-mono); font-weight: 700;">${currentLevel} ▾</span>
+          </button>
 
-          <!-- Target IELTS Band Selector -->
-          <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span style="font-size: var(--font-kicker); color: var(--ink-muted); font-weight: 600; text-transform: uppercase;">${t('settings.target_ielts_band_label', undefined, 'Target IELTS Band:')}</span>
-              <span style="font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--accent-gold);">Band ${targetBand.toFixed(1)}</span>
-            </div>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 6px;">
-              ${[5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5].map(b => `
-                <button type="button" class="hud-btn btn-target-band-pill ${b === targetBand ? 'active' : ''}" data-target-band="${b}" aria-pressed="${b === targetBand}" style="min-height: var(--touch-target-min, 44px); justify-content: center; font-weight: 700; font-family: var(--font-mono);">
-                  ${b.toFixed(1)}
-                </button>
-              `).join('')}
-            </div>
-          </div>
+          <!-- Daily Goal XP Picker Row -->
+          <button type="button" class="hud-btn btn-pick-xp" style="width: 100%; min-height: var(--touch-target-min, 44px); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 600;">
+            <span>${t('settings.daily_xp_goal_label', undefined, 'Daily XP Goal')}</span>
+            <span style="color: var(--accent-gold); font-family: var(--font-mono); font-weight: 700;">${dailyGoalXp} XP ▾</span>
+          </button>
 
-          <!-- Target Exam Date & Live Countdown -->
-          <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px; padding: 12px; background: rgba(255, 255, 255, 0.03); border-radius: var(--radius-squircle-sm, 8px);">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-              <label for="settings-target-exam-date" style="font-size: var(--font-body-compact); font-weight: 600; color: var(--ink-primary); display: flex; align-items: center; gap: 8px;">
-                ${icon('clock', 14)} ${t('settings.target_exam_date_label', undefined, 'Target IELTS Exam Date:')}
-              </label>
-              <input type="date" id="settings-target-exam-date" value="${targetExamDate || ''}" class="hud-input" style="min-height: var(--touch-target-min, 44px); padding: 6px 12px; background: var(--bg-surface-elevated, #161c28); color: var(--ink-primary); border: 1px solid var(--border-hairline); border-radius: var(--radius-btn, 10px); font-family: var(--font-mono); font-size: max(16px, var(--font-body)); cursor: pointer;" />
-            </div>
-            <div style="font-size: 13px; font-family: var(--font-mono); color: var(--accent-cyan); display: flex; align-items: center; gap: 6px;">
-              ${targetExamDate ? (
-        examDaysRemaining != null && examDaysRemaining >= 0
-          ? t('settings.days_remaining_countdown', { days: examDaysRemaining, date: targetExamDate }, `⏳ ${examDaysRemaining} days remaining until exam (${targetExamDate})`)
-          : t('settings.exam_date_passed', { date: targetExamDate }, `⚠️ Exam date has passed (${targetExamDate})`)
-      ) : t('settings.exam_date_unset', undefined, 'ℹ️ No exam date set (select a date to activate countdown)')}
-            </div>
-          </div>
-
-          <!-- Daily Time Budget (15m / 30m / 60m) -->
-          <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span style="font-size: var(--font-kicker); color: var(--ink-muted); font-weight: 600; text-transform: uppercase;">${t('settings.time_budget_label', undefined, 'Daily Study Time Budget:')}</span>
-              <span style="font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--good);">${t('settings.mins_per_day', { mins: dailyTimeBudget }, `${dailyTimeBudget} mins/day`)}</span>
-            </div>
-            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;">
-              <button type="button" class="hud-btn btn-time-budget-pill ${dailyTimeBudget === 15 ? 'active' : ''}" data-budget="15" style="min-height: 52px; padding: 6px 4px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px;">
-                <span style="font-weight: 700; font-size: 13px;">${t('settings.min_short', { n: 15 }, '15 mins')}</span>
-                <span style="font-size: 11px; opacity: 0.8; font-weight: 500; white-space: nowrap;">${t('settings.time_15m_short', undefined, 'Quick')}</span>
-              </button>
-              <button type="button" class="hud-btn btn-time-budget-pill ${dailyTimeBudget === 30 ? 'active' : ''}" data-budget="30" style="min-height: 52px; padding: 6px 4px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px;">
-                <span style="font-weight: 700; font-size: 13px;">${t('settings.min_short', { n: 30 }, '30 mins')}</span>
-                <span style="font-size: 11px; opacity: 0.8; font-weight: 500; white-space: nowrap;">${t('settings.time_30m_short', undefined, 'Standard')}</span>
-              </button>
-              <button type="button" class="hud-btn btn-time-budget-pill ${dailyTimeBudget === 60 ? 'active' : ''}" data-budget="60" style="min-height: 52px; padding: 6px 4px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px;">
-                <span style="font-weight: 700; font-size: 13px;">${t('settings.min_short', { n: 60 }, '60 mins')}</span>
-                <span style="font-size: 11px; opacity: 0.8; font-weight: 500; white-space: nowrap;">${t('settings.time_60m_short', undefined, 'Intensive')}</span>
-              </button>
-            </div>
-          </div>
+          <!-- Daily Time Budget Picker Row -->
+          <button type="button" class="hud-btn btn-pick-budget" style="width: 100%; min-height: var(--touch-target-min, 44px); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 600;">
+            <span>${t('settings.time_budget_label', undefined, 'Daily Study Time Budget')}</span>
+            <span style="color: var(--good); font-family: var(--font-mono); font-weight: 700;">${dailyTimeBudget}m ▾</span>
+          </button>
 
           <!-- Weakness-First Focus Toggle -->
           <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 4px;">
@@ -293,6 +239,9 @@ export class SettingsDossier {
 
           <!-- Quick Action Buttons -->
           <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px;">
+            <button type="button" class="hud-btn btn-action-onboarding" style="flex: 1; min-width: 220px; min-height: var(--touch-target-min, 44px); justify-content: center; font-weight: 700; color: var(--accent-gold); border-color: var(--accent-gold);">
+              ${icon('sliders', 16)}<span>${t('settings.btn_edit_onboarding', undefined, 'Adjust Goals & Learning Pace')}</span>
+            </button>
             <button type="button" class="hud-btn btn-action-placement" style="flex: 1; min-width: 220px; min-height: var(--touch-target-min, 44px); justify-content: center; font-weight: 700; color: var(--accent-cyan, #38bdf8); border-color: var(--accent-cyan, #38bdf8);">
               ${icon('target', 16)}<span>${t('settings.btn_retake_placement', undefined, 'Retake 2-Min Placement Assessment')}</span>
             </button>
@@ -305,7 +254,7 @@ export class SettingsDossier {
         <!-- CARD 2: GIAO DIỆN & TRỢ NĂNG -->
         <section class="settings-card hud-outline-card" style="padding: 16px; border-radius: var(--radius-squircle-md, 12px); border: 1px solid var(--border-hairline); background: var(--bg-card); display: flex; flex-direction: column; gap: 12px; position: relative;">
           <div style="display: flex; align-items: center; gap: 8px;">
-            <span style="color: var(--accent-gold); display: flex; align-items: center;">${icon('sparkles', 18)}</span>
+            <span style="color: var(--accent-gold); display: flex; align-items: center;">${icon('target', 18)}</span>
             <span style="font-size: var(--font-kicker); font-family: var(--font-mono); font-weight: 700; color: var(--accent-gold); letter-spacing: 0.08em; text-transform: uppercase;">
               ${t('settings.card2_kicker', undefined, '02 • INTERFACE & ACCESSIBILITY')}
             </span>
@@ -316,20 +265,11 @@ export class SettingsDossier {
           </h2>
 
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px;">
-            <!-- Language Selector -->
-            <div style="display: flex; flex-direction: column; gap: 6px; grid-column: 1 / -1;">
-              <span style="font-size: var(--font-kicker); color: var(--ink-muted); font-weight: 600; text-transform: uppercase;">
-                ${t('settings.language', undefined, 'Ngôn ngữ giao diện (Interface Language)')}:
-              </span>
-              <div style="display: flex; gap: 8px;">
-                <button type="button" class="hud-btn btn-locale-choice ${I18n.getLocale() === 'en' ? 'active' : ''}" data-locale="en" style="flex: 1; min-height: var(--touch-target-min, 44px); justify-content: center; font-weight: 600;">
-                  English (US/UK)
-                </button>
-                <button type="button" class="hud-btn btn-locale-choice ${I18n.getLocale() === 'vi' ? 'active' : ''}" data-locale="vi" style="flex: 1; min-height: var(--touch-target-min, 44px); justify-content: center; font-weight: 600;">
-                  Tiếng Việt (Bản địa)
-                </button>
-              </div>
-            </div>
+            <!-- Language Picker Row -->
+            <button type="button" class="hud-btn btn-pick-locale" style="width: 100%; min-height: var(--touch-target-min, 44px); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 600;">
+              <span>${t('settings.language', undefined, 'Interface Language')}</span>
+              <span style="color: var(--accent-gold); font-weight: 700;">${I18n.getLocale() === 'en' ? 'English' : 'Tiếng Việt'} ▾</span>
+            </button>
 
             <!-- Theme Toggle -->
             <button type="button" class="hud-btn btn-toggle-theme" style="min-height: var(--touch-target-min, 44px); padding: 10px 14px; justify-content: flex-start; font-weight: 600; gap: 10px;">
@@ -349,6 +289,12 @@ export class SettingsDossier {
               <span>${t('settings.zen_label', { status: isZen ? t('settings.status_on', undefined, 'ON ●') : t('settings.status_off', undefined, 'OFF') }, `Zen Immersion: ${isZen ? 'ON ●' : 'OFF'}`)}</span>
             </button>
 
+            <!-- Full Mode Toggle -->
+            <button type="button" class="hud-btn btn-toggle-full-mode ${isUnlockAllToolsEnabled() ? 'active' : ''}" style="min-height: var(--touch-target-min, 44px); padding: 10px 14px; justify-content: flex-start; font-weight: 600; gap: 10px;">
+              ${icon('grid', 16)}
+              <span>${t('hub.me_full_mode_title', undefined, 'Full Mode (All Tabs & Tools)')}: ${isUnlockAllToolsEnabled() ? t('settings.status_on', undefined, 'ON ●') : t('settings.status_off', undefined, 'OFF')}</span>
+            </button>
+
             <!-- High Contrast Toggle -->
             <button type="button" class="hud-btn btn-toggle-contrast ${isHighContrast ? 'active' : ''}" style="min-height: var(--touch-target-min, 44px); padding: 10px 14px; justify-content: flex-start; font-weight: 600; gap: 10px;">
               ${icon('layers', 16)}
@@ -361,24 +307,17 @@ export class SettingsDossier {
               <span>${t('settings.floating_note', undefined, 'Floating Quick Note')}: <strong style="color: ${isFloatingNote ? 'var(--good)' : 'var(--ink-muted)'};">${isFloatingNote ? t('settings.status_on', undefined, 'ON ●') : t('settings.status_off', undefined, 'OFF')}</strong></span>
             </button>
 
-            <!-- Primary Accent Color Swatches -->
-            <div style="display: flex; flex-direction: column; gap: 8px; grid-column: 1 / -1; margin-top: 6px;">
-              <span style="font-size: var(--font-kicker); color: var(--ink-muted); font-weight: 600; text-transform: uppercase;">
-                ${t('settings.accent_theme_label', undefined, 'Primary Accent Theme:')}
-              </span>
-              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px;">
-                ${(Object.keys(ACCENT_THEMES) as AccentThemeId[]).map(themeKey => {
-        const item = ACCENT_THEMES[themeKey];
-        const isCurrent = currentAccent === themeKey;
-        return `
-                    <button type="button" class="hud-btn btn-accent-swatch ${isCurrent ? 'active' : ''}" data-accent="${themeKey}" aria-pressed="${isCurrent}" style="min-height: var(--touch-target-min, 44px); padding: 8px 10px; justify-content: flex-start; gap: 8px; font-weight: 600; font-size: 13px;">
-                      <span style="display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: ${item.swatch}; box-shadow: 0 0 8px ${item.swatch}; flex-shrink: 0;"></span>
-                      <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${item.label.split(' ')[0]}</span>
-                    </button>
-                  `;
-      }).join('')}
-              </div>
-            </div>
+            <!-- Accent Theme Picker Row -->
+            <button type="button" class="hud-btn btn-pick-accent" style="width: 100%; min-height: var(--touch-target-min, 44px); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 600; grid-column: 1 / -1;">
+              <span>${t('settings.accent_theme_label', undefined, 'Primary Accent Theme')}</span>
+              <span style="color: var(--accent-gold); font-weight: 700;">${ACCENT_THEMES[currentAccent].label.split(' ')[0]} ▾</span>
+            </button>
+
+            <!-- Font Preset Picker Row -->
+            <button type="button" class="hud-btn btn-pick-font" style="width: 100%; min-height: var(--touch-target-min, 44px); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 600; grid-column: 1 / -1;">
+              <span>${t('settings.font_preset_label', undefined, 'Interface Typography (Font)')}</span>
+              <span style="color: var(--accent-gold); font-weight: 700;">${t(FONT_PRESETS.find(p => p.id === currentFont)?.nameKey || '', undefined, FONT_PRESETS.find(p => p.id === currentFont)?.defaultName || 'Auto')} ▾</span>
+            </button>
           </div>
         </section>
 
@@ -438,33 +377,15 @@ export class SettingsDossier {
                 <option value="synthwave-drive" ${musicMode === 'synthwave-drive' ? 'selected' : ''}>${t('settings.ambient_synthwave_label', undefined, 'Synthwave Drive (80 BPM Gamified Sprint)')}</option>
               </select>
             </div>
-
-            <!-- IELTS Exam Accent Cadence Selector -->
-            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
-              <label for="settings-ielts-accent-select" style="font-size: var(--font-body-compact); font-weight: 600;">
-                ${t('settings.ielts_audio_accent_label', undefined, 'Exam Audio Accent:')}
-              </label>
-              <select id="settings-ielts-accent-select" class="hud-select" style="min-height: var(--touch-target-min, 44px); padding: 6px 12px; background: var(--bg-card); color: var(--ink-primary); border: 1px solid var(--border-hairline); border-radius: 8px; font-size: max(16px, var(--font-body)); cursor: pointer;">
-                <option value="uk-rp" ${ieltsAccent === 'uk-rp' ? 'selected' : ''}>${t('settings.accent_uk_rp', undefined, 'UK RP (British Academic - Cambridge Standard)')}</option>
-                <option value="general-american" ${ieltsAccent === 'general-american' ? 'selected' : ''}>${t('settings.accent_general_american', undefined, 'General American (North American)')}</option>
-                <option value="australian" ${ieltsAccent === 'australian' ? 'selected' : ''}>${t('settings.accent_australian', undefined, 'Australian (en-AU)')}</option>
-                <option value="scottish" ${ieltsAccent === 'scottish' ? 'selected' : ''}>${t('settings.accent_scottish', undefined, 'Scottish (en-GB-scotland)')}</option>
-                <option value="random" ${ieltsAccent === 'random' ? 'selected' : ''}>${t('settings.accent_random', undefined, 'Random Exam Mode (International Rotation)')}</option>
-              </select>
-            </div>
           </div>
 
           <!-- Voice / TTS & Haptics row -->
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px;">
-            <!-- TTS Speed -->
-            <div style="display: flex; flex-direction: column; gap: 6px;">
-              <span style="font-size: var(--font-kicker); color: var(--ink-muted); font-weight: 600; text-transform: uppercase;">${t('settings.tts_speed_label', undefined, 'TTS Model Voice Speed:')}</span>
-              <div style="display: flex; gap: 6px;">
-                <button type="button" class="hud-btn btn-tts-rate ${ttsRate === '0.85' ? 'active' : ''}" data-rate="0.85" style="flex: 1; min-height: var(--touch-target-min, 44px); justify-content: center; font-weight: 600;">0.85x</button>
-                <button type="button" class="hud-btn btn-tts-rate ${ttsRate === '1.0' ? 'active' : ''}" data-rate="1.0" style="flex: 1; min-height: var(--touch-target-min, 44px); justify-content: center; font-weight: 600;">${t('settings.tts_rate_normal', undefined, '1.0x (Standard)')}</button>
-                <button type="button" class="hud-btn btn-tts-rate ${ttsRate === '1.2' ? 'active' : ''}" data-rate="1.2" style="flex: 1; min-height: var(--touch-target-min, 44px); justify-content: center; font-weight: 600;">1.2x</button>
-              </div>
-            </div>
+            <!-- TTS Speed Picker Row -->
+            <button type="button" class="hud-btn btn-pick-tts-rate" style="width: 100%; min-height: var(--touch-target-min, 44px); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 600;">
+              <span>${t('settings.tts_speed_label', undefined, 'TTS Model Voice Speed')}</span>
+              <span style="color: var(--accent-gold); font-family: var(--font-mono); font-weight: 700;">${ttsRate}x ▾</span>
+            </button>
 
             <!-- Acoustic Haptics Toggle -->
             <div style="display: flex; flex-direction: column; gap: 6px;">
@@ -472,6 +393,52 @@ export class SettingsDossier {
               <button type="button" class="hud-btn btn-toggle-haptics ${hapticsEnabled ? 'active' : ''}" style="min-height: var(--touch-target-min, 44px); justify-content: center; font-weight: 600;">
                 ${hapticsEnabled ? t('settings.haptics_status_on', undefined, 'Haptic Feedback: Enabled') : t('settings.haptics_status_off', undefined, 'Haptic Feedback: Off')}
               </button>
+            </div>
+          </div>
+
+          <!-- English Accent & Voice Model Controls -->
+          <div style="display: flex; flex-direction: column; gap: 10px; padding: 12px; background: rgba(255, 255, 255, 0.03); border-radius: var(--radius-squircle-sm, 8px);">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <label for="settings-tts-accent-select" style="font-size: var(--font-body-compact); font-weight: 600;">
+                ${t('settings.tts_accent_label', undefined, 'English Accent:')}
+              </label>
+              <select id="settings-tts-accent-select" class="hud-select" style="min-height: var(--touch-target-min, 44px); max-width: 100%; min-width: 0; padding: 6px 12px; background: var(--bg-card); color: var(--ink-primary); border: 1px solid var(--border-hairline); border-radius: 8px; font-size: max(16px, var(--font-body)); cursor: pointer;">
+                ${cadenceModels.map(m => `<option value="${m.id}" ${m.id === ttsAccent ? 'selected' : ''}>${m.label}</option>`).join('')}
+              </select>
+            </div>
+
+            ${isAndroidTts && androidTtsInfo ? `
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0;">
+                  <label for="settings-android-voice-select" style="font-size: var(--font-body-compact); font-weight: 600;">
+                    ${t('settings.tts_voice_label', undefined, 'Android Voice Model:')}
+                  </label>
+                  <span style="font-size: 11px; color: var(--ink-muted); font-family: var(--font-mono); overflow-wrap: anywhere;">
+                    ${androidTtsInfo.engine === 'com.google.android.tts' ? 'Google TTS' : (androidTtsInfo.engine || 'System TTS')}
+                    · ${(androidTtsInfo.activeQuality || 0) >= 400 ? t('settings.tts_quality_high', undefined, 'High Quality') : t('settings.tts_quality_standard', undefined, 'Standard')}
+                  </span>
+                </div>
+                <select id="settings-android-voice-select" class="hud-select" style="min-height: var(--touch-target-min, 44px); max-width: 100%; min-width: 0; padding: 6px 12px; background: var(--bg-card); color: var(--ink-primary); border: 1px solid var(--border-hairline); border-radius: 8px; font-size: max(16px, var(--font-body)); cursor: pointer;">
+                  <option value="" ${!androidTtsInfo.preferredVoice ? 'selected' : ''}>${t('settings.tts_voice_auto', undefined, 'Auto (Best Quality)')}</option>
+                  ${(androidTtsInfo.voices || []).map(v => {
+                    const qLabel = v.quality >= 500 ? 'HD+' : (v.quality >= 400 ? 'HD' : 'Std');
+                    const offlineTag = v.networkRequired ? 'Net' : 'Offline';
+                    const selected = androidTtsInfo.preferredVoice === v.name ? 'selected' : '';
+                    return `<option value="${v.name}" ${selected}>${v.locale} · ${qLabel} · ${offlineTag} (${v.name.slice(0, 18)})</option>`;
+                  }).join('')}
+                </select>
+              </div>
+            ` : ''}
+
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="hud-btn btn-tts-test-voice" style="flex: 1; min-width: 140px; min-height: var(--touch-target-min, 44px); justify-content: center; font-weight: 600; color: var(--accent-cyan, #38bdf8); border-color: var(--accent-cyan, #38bdf8);">
+                ${icon('volume', 14)}<span>${t('settings.tts_test_btn', undefined, 'Test Voice')}</span>
+              </button>
+              ${isAndroidTts ? `
+                <button type="button" class="hud-btn btn-tts-open-android-settings" style="flex: 1; min-width: 140px; min-height: var(--touch-target-min, 44px); justify-content: center; font-weight: 600;">
+                  ${icon('settings', 14)}<span>${t('settings.tts_open_android_settings', undefined, 'Android TTS Settings')}</span>
+                </button>
+              ` : ''}
             </div>
           </div>
         </section>
@@ -512,7 +479,7 @@ export class SettingsDossier {
             <!-- NOTIFICATION DIAGNOSTICS & LOG (F.4) -->
             <details class="notif-diagnostics-section" ${this.diagnosticsOpen ? 'open' : ''} style="margin-top: 6px; padding: 12px; background: var(--bg-surface-sunk); border-radius: 8px; border: none;">
               <summary style="font-size: var(--font-body-compact, 13px); font-weight: 700; color: var(--accent-gold); cursor: pointer; display: flex; align-items: center; justify-content: space-between; user-select: none;">
-                <span>🛠️ ${t('settings.notif_debug_title', undefined, 'Notification Diagnostics & Schedule Log')}</span>
+                <span style="display: inline-flex; align-items: center; gap: 6px;">${icon('wrench', 14)}<span>${t('settings.notif_debug_title', undefined, 'Notification Diagnostics & Schedule Log')}</span></span>
                 <span class="hud-badge" style="font-size: 11px; padding: 2px 8px; border-radius: var(--radius-pill, 9999px); background: ${notifPerm === 'granted' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)'}; color: ${notifPerm === 'granted' ? 'var(--good, #10b981)' : 'var(--critical, #ef4444)'}; font-family: var(--font-mono); font-weight: 600;">
                   ${notifPerm.toUpperCase()}
                 </span>
@@ -637,7 +604,7 @@ export class SettingsDossier {
           </div>
 
           <h2 style="margin: 0; font-size: var(--font-h3, 16px); font-weight: 700; color: var(--ink-primary);">
-            ${t('settings.card6_title', undefined, 'English Singularity & Academic IELTS Suite')}
+            ${t('settings.card6_title', undefined, 'English Singularity')}
           </h2>
 
           <div style="display: flex; flex-direction: column; gap: 6px; font-size: var(--font-body-compact, 13px); color: var(--ink-secondary); line-height: 1.6;">
@@ -659,10 +626,212 @@ export class SettingsDossier {
 
       </div>
     `;
+
+    const container = this.root.querySelector('.settings-container');
+    const cards = container ? Array.from(container.querySelectorAll(':scope > section.settings-card')) : [];
+    if (container && cards.length === 6) {
+      const groups: Array<{ id: string; title: string; summary: string; nodes: Element[] }> = [
+        {
+          id: 'learning',
+          title: t('settings.card1_title', undefined, 'CEFR Proficiency & Learning Targets'),
+          summary: t('settings.targets_summary', { level: currentLevel, xp: dailyGoalXp, min: dailyTimeBudget }, `${currentLevel} · goal ${dailyGoalXp} XP/day · ${dailyTimeBudget} min/day`),
+          nodes: [cards[0]],
+        },
+        {
+          id: 'appearance',
+          title: t('settings.card2_title', undefined, 'Interface, Theme & Language'),
+          summary: `${I18n.getLocale() === 'vi' ? t('settings.vietnamese', undefined, 'Tiếng Việt') : t('settings.english', undefined, 'English')} · ${currentTheme === 'light' ? t('settings.theme_light_short', undefined, 'Light') : t('settings.theme_dark_short', undefined, 'Dark')}`,
+          nodes: [cards[1]],
+        },
+        {
+          id: 'audio',
+          title: t('settings.card3_title', undefined, 'Audio, Voices & Reminders'),
+          summary: `${isMuted ? t('settings.sound_status_muted', undefined, 'Muted') : t('settings.sound_status_on', undefined, 'Audio Enabled')} · ${ttsRate}x`,
+          nodes: [cards[2], cards[3]],
+        },
+        {
+          id: 'data',
+          title: t('settings.card5_title', undefined, 'Data Backup & System Info'),
+          summary: `~${telemetry.kb} KB · ${telemetry.srsCount} SRS`,
+          nodes: [cards[4], cards[5]],
+        },
+      ];
+
+      for (const grp of groups) {
+        const body = document.createElement('div');
+        body.style.display = 'flex';
+        body.style.flexDirection = 'column';
+        body.style.gap = '12px';
+        for (const n of grp.nodes) {
+          body.appendChild(n);
+        }
+        container.appendChild(
+          renderAccordionSection({
+            id: grp.id,
+            title: grp.title,
+            summary: grp.summary,
+            expanded: this.openAccordion === grp.id,
+            onToggle: (exp) => {
+              this.openAccordion = exp ? grp.id : null;
+              if (exp) {
+                container.querySelectorAll('.ui-accordion').forEach(el => {
+                  const aid = (el as HTMLElement).dataset.accordionId;
+                  if (aid !== grp.id) {
+                    el.classList.remove('is-open');
+                    el.querySelector('.ui-accordion-trigger')?.setAttribute('aria-expanded', 'false');
+                    const b = el.querySelector('.ui-accordion-body') as HTMLElement | null;
+                    if (b) b.hidden = true;
+                  }
+                });
+              }
+            },
+            content: body,
+          })
+        );
+      }
+
+      const cefrPick = container.querySelector('.btn-pick-cefr') as HTMLElement | null;
+      if (cefrPick) {
+        attachWheelScrub(cefrPick, {
+          onStep: (delta) => {
+            const idx = Math.max(0, CEFR_ORDER.indexOf(StorageManager.getLearnerLevel()));
+            const next = CEFR_ORDER[(idx + delta + CEFR_ORDER.length) % CEFR_ORDER.length];
+            StorageManager.setLearnerLevel(next);
+            window.dispatchEvent(new CustomEvent('learner-level-change'));
+            this.draw();
+          },
+        });
+      }
+
+      const budgetPick = container.querySelector('.btn-pick-budget') as HTMLElement | null;
+      if (budgetPick) {
+        const budgets = [15, 30, 60];
+        attachWheelScrub(budgetPick, {
+          onStep: (delta) => {
+            const idx = Math.max(0, budgets.indexOf(StorageManager.getDailyTimeBudget()));
+            const next = budgets[(idx + delta + budgets.length) % budgets.length];
+            StorageManager.setDailyTimeBudget(next);
+            this.draw();
+          },
+        });
+      }
+    }
   }
 
   private handleClick(e: MouseEvent): void {
     const target = e.target as HTMLElement;
+
+    if (target.closest('.btn-pick-cefr')) {
+      const currentLevel = StorageManager.getLearnerLevel();
+      openBottomSheet({
+        title: t('settings.select_cefr_label', undefined, 'Active CEFR Level'),
+        items: CEFR_ORDER.map(lvl => ({
+          id: lvl,
+          label: `${lvl} — ${t('cefr.desc.' + lvl, undefined, CEFR_LABELS[lvl].split(' ').slice(1).join(' '))}`,
+          active: lvl === currentLevel,
+          onSelect: () => {
+            HapticEngine.trigger('selection');
+            StorageManager.setLearnerLevel(lvl);
+            window.dispatchEvent(new CustomEvent('learner-level-change'));
+            this.draw();
+          },
+        })),
+      });
+      return;
+    }
+
+    if (target.closest('.btn-pick-xp')) {
+      const cur = localStorage.getItem('eng_daily_goal_xp') || '100';
+      openBottomSheet({
+        title: t('settings.daily_xp_goal_label', undefined, 'Daily XP Goal'),
+        items: [
+          { id: '50', label: `50 XP · ${t('settings.xp_maintain_short', undefined, 'Maintain')}`, active: cur === '50', onSelect: () => { localStorage.setItem('eng_daily_goal_xp', '50'); this.draw(); } },
+          { id: '100', label: `100 XP · ${t('settings.xp_standard_short', undefined, 'Standard')}`, active: cur === '100', onSelect: () => { localStorage.setItem('eng_daily_goal_xp', '100'); this.draw(); } },
+          { id: '200', label: `200 XP · ${t('settings.xp_intensive_short', undefined, 'Intensive')}`, active: cur === '200', onSelect: () => { localStorage.setItem('eng_daily_goal_xp', '200'); this.draw(); } },
+        ],
+      });
+      return;
+    }
+
+    if (target.closest('.btn-pick-budget')) {
+      const cur = StorageManager.getDailyTimeBudget();
+      openBottomSheet({
+        title: t('settings.time_budget_label', undefined, 'Daily Study Time Budget'),
+        items: [15, 30, 60].map(m => ({
+          id: String(m),
+          label: t('settings.mins_per_day', { mins: m }, `${m} mins/day`),
+          active: cur === m,
+          onSelect: () => {
+            HapticEngine.trigger('selection');
+            StorageManager.setDailyTimeBudget(m);
+            this.draw();
+          },
+        })),
+      });
+      return;
+    }
+
+    if (target.closest('.btn-pick-locale')) {
+      const cur = I18n.getLocale();
+      openBottomSheet({
+        title: t('settings.language', undefined, 'Interface Language'),
+        items: [
+          { id: 'en', label: 'English (US/UK)', active: cur === 'en', onSelect: () => { I18n.setLocale('en'); this.draw(); } },
+          { id: 'vi', label: 'Tiếng Việt (Bản địa)', active: cur === 'vi', onSelect: () => { I18n.setLocale('vi'); this.draw(); } },
+        ],
+      });
+      return;
+    }
+
+    if (target.closest('.btn-pick-accent')) {
+      const cur = AccentThemeManager.getTheme();
+      openBottomSheet({
+        title: t('settings.accent_theme_label', undefined, 'Primary Accent Theme'),
+        items: (Object.keys(ACCENT_THEMES) as AccentThemeId[]).map(k => ({
+          id: k,
+          label: ACCENT_THEMES[k].label,
+          active: cur === k,
+          onSelect: () => {
+            HapticEngine.trigger('selection');
+            AccentThemeManager.setTheme(k);
+            this.draw();
+          },
+        })),
+      });
+      return;
+    }
+
+    if (target.closest('.btn-pick-font')) {
+      const cur = FontManager.getPreset();
+      openBottomSheet({
+        title: t('settings.font_preset_label', undefined, 'Interface Typography (Font)'),
+        items: FONT_PRESETS.map(p => ({
+          id: p.id,
+          label: t(p.nameKey, undefined, p.defaultName),
+          subtitle: t(p.descKey, undefined, p.defaultDesc),
+          active: cur === p.id,
+          onSelect: () => {
+            HapticEngine.trigger('selection');
+            FontManager.setPreset(p.id);
+            this.draw();
+          },
+        })),
+      });
+      return;
+    }
+
+    if (target.closest('.btn-pick-tts-rate')) {
+      const cur = localStorage.getItem('eng_tts_rate') || '1.0';
+      openBottomSheet({
+        title: t('settings.tts_speed_label', undefined, 'TTS Model Voice Speed'),
+        items: [
+          { id: '0.85', label: '0.85x', active: cur === '0.85', onSelect: () => { localStorage.setItem('eng_tts_rate', '0.85'); this.draw(); } },
+          { id: '1.0', label: t('settings.tts_rate_normal', undefined, '1.0x (Standard)'), active: cur === '1.0', onSelect: () => { localStorage.setItem('eng_tts_rate', '1.0'); this.draw(); } },
+          { id: '1.2', label: '1.2x', active: cur === '1.2', onSelect: () => { localStorage.setItem('eng_tts_rate', '1.2'); this.draw(); } },
+        ],
+      });
+      return;
+    }
 
     // CEFR Level Pill
     const cefrBtn = target.closest('.btn-cefr-pill') as HTMLElement | null;
@@ -681,16 +850,6 @@ export class SettingsDossier {
       AudioSynthesizer.play('click');
       HapticEngine.trigger('selection');
       localStorage.setItem('eng_daily_goal_xp', goalBtn.dataset.goal);
-      this.draw();
-      return;
-    }
-
-    // Target Band Pill
-    const bandBtn = target.closest('.btn-target-band-pill') as HTMLElement | null;
-    if (bandBtn && bandBtn.dataset.targetBand) {
-      AudioSynthesizer.play('click');
-      HapticEngine.trigger('selection');
-      StorageManager.setTargetBand(parseFloat(bandBtn.dataset.targetBand));
       this.draw();
       return;
     }
@@ -722,6 +881,23 @@ export class SettingsDossier {
       HapticEngine.trigger('selection');
       AccentThemeManager.setTheme(swatchBtn.dataset.accent as AccentThemeId);
       this.draw();
+      return;
+    }
+
+    // Font Preset Switcher
+    const fontBtn = target.closest('.btn-font-preset') as HTMLElement | null;
+    if (fontBtn && fontBtn.dataset.fontPreset) {
+      AudioSynthesizer.play('click');
+      HapticEngine.trigger('selection');
+      FontManager.setPreset(fontBtn.dataset.fontPreset as FontPresetId);
+      this.draw();
+      return;
+    }
+
+    // Edit Onboarding Goals & Pace
+    if (target.closest('.btn-action-onboarding')) {
+      AudioSynthesizer.play('click');
+      OnboardingCheckin.open(() => this.draw());
       return;
     }
 
@@ -785,6 +961,15 @@ export class SettingsDossier {
       return;
     }
 
+    // Full Mode Toggle
+    if (target.closest('.btn-toggle-full-mode')) {
+      AudioSynthesizer.play('click');
+      HapticEngine.trigger('selection');
+      setUnlockAllTools(!isUnlockAllToolsEnabled());
+      this.draw();
+      return;
+    }
+
     // High Contrast Toggle
     if (target.closest('.btn-toggle-contrast')) {
       const cur = localStorage.getItem('eng_high_contrast') === 'true';
@@ -821,6 +1006,21 @@ export class SettingsDossier {
       HapticEngine.trigger('selection');
       localStorage.setItem('eng_tts_rate', rateBtn.dataset.rate);
       this.draw();
+      return;
+    }
+
+    // Test Voice Button
+    if (target.closest('.btn-tts-test-voice')) {
+      HapticEngine.trigger('selection');
+      AudioSynthesizer.speak(t('settings.tts_test_sample', undefined, "Hello! Let's practice clear, natural English together."));
+      return;
+    }
+
+    // Open Android System TTS Settings
+    if (target.closest('.btn-tts-open-android-settings')) {
+      AudioSynthesizer.play('click');
+      HapticEngine.trigger('selection');
+      AudioSynthesizer.openNativeTtsSettings();
       return;
     }
 
@@ -946,6 +1146,11 @@ export class SettingsDossier {
   private handleInput(e: Event): void {
     const target = e.target as HTMLElement;
 
+    if (target.id === 'settings-user-name') {
+      StorageManager.setUserName((target as HTMLInputElement).value);
+      return;
+    }
+
     // SFX Volume Slider
     if (target.id === 'settings-sfx-slider') {
       const val = parseInt((target as HTMLInputElement).value, 10) / 100;
@@ -976,29 +1181,30 @@ export class SettingsDossier {
       return;
     }
 
+    // English Accent Selector
+    if (target.id === 'settings-tts-accent-select') {
+      const accent = (target as HTMLSelectElement).value as AccentCadenceType;
+      AudioSynthesizer.setCadence(accent);
+      AudioSynthesizer.play('click');
+      AudioSynthesizer.speak(t('settings.tts_test_sample', undefined, "Hello! Let's practice clear, natural English together."), { accent });
+      return;
+    }
+
+    // Android Voice Model Selector
+    if (target.id === 'settings-android-voice-select') {
+      const voiceName = (target as HTMLSelectElement).value;
+      AudioSynthesizer.setNativePreferredVoice(voiceName);
+      AudioSynthesizer.play('click');
+      AudioSynthesizer.speak(t('settings.tts_test_sample', undefined, "Hello! Let's practice clear, natural English together."));
+      this.draw();
+      return;
+    }
+
     // Reminder Time Slot Selector
     if (target.id === 'settings-reminder-select') {
       const time = (target as HTMLSelectElement).value;
       localStorage.setItem('eng_reminder_time', time);
       AudioSynthesizer.play('click');
-      return;
-    }
-
-    // Target Exam Date Input
-    if (target.id === 'settings-target-exam-date') {
-      const dateVal = (target as HTMLInputElement).value;
-      StorageManager.setTargetExamDate(dateVal || null);
-      AudioSynthesizer.play('click');
-      this.draw();
-      return;
-    }
-
-    // IELTS Voice Accent Selector
-    if (target.id === 'settings-ielts-accent-select') {
-      const accent = (target as HTMLSelectElement).value;
-      StorageManager.setIeltsAccent(accent);
-      AudioSynthesizer.play('click');
-      this.draw();
       return;
     }
 

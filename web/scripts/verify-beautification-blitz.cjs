@@ -79,9 +79,10 @@ assert.ok(audioSrc.includes('playXpPickup'), 'AudioSynthesizer must implement pl
 assert.ok(writingSrc.includes('playMechanicalClick'), 'writing-dossier.ts must invoke playMechanicalClick() on typing');
 
 // Assert Blitz Mode contracts
+const hubsSrc = fs.readFileSync(path.join(paths.headerHud, '../ios-hubs.ts'), 'utf8');
 assert.ok(blitzSrc.includes('BLITZ_DURATION_SECONDS = 60'), 'blitz-dossier.ts must define 60s duration');
 assert.ok(blitzSrc.includes('isNewHighScore') && blitzSrc.includes('eng_blitz_highscore'), 'blitz-dossier.ts must persist high score');
-assert.ok(hudSrc.includes('btn-launch-blitz') || hudSrc.includes('BLITZ'), 'header-hud.ts must render Blitz HUD button');
+assert.ok(hubsSrc.includes("route: 'blitz'") && hudSrc.includes('words'), 'Words Hub must expose 60-Second Blitz route');
 assert.ok(dossiersCssSrc.includes('blitz-dossier-shell'), 'dossiers.css must style .blitz-dossier-shell');
 
 // Assert Compiler Rhetoric integration

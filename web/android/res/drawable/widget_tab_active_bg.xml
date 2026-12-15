@@ -2,7 +2,7 @@
 <!-- File Explorer Active Folder Tab: Top rounded, elevated surface, accent border -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <solid android:color="#182030" />
+    <solid android:color="#CC171F30" />
     <corners
         android:topLeftRadius="10dp"
         android:topRightRadius="10dp"

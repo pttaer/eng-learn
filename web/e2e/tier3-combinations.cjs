@@ -126,16 +126,16 @@ async function runTier3(ctx) {
   // C09-C20: Pairwise Overlays / Modals / Drawers x Theme x Locale x Keyboard
   const overlayCases = [
     {
-      id: 'C09', name: 'Settings Modal', areaId: 'FA-02', entry: 'index.html', hash: '#tree',
+      id: 'C09', name: 'Level Picker Modal', areaId: 'FA-02', entry: 'index.html', hash: '#tree',
       theme: 'light', locale: 'en', viewport: desktopVp,
-      triggerFn: (p) => p.evaluate(() => { window.HeaderHUD?.openSettingsModal?.(); }),
-      modalSelector: '#settings-modal, #settings-dialog, .settings-modal-card', closeSelector: '.btn-modal-close', testEscape: true,
+      triggerFn: (p) => p.click('.btn-level').catch(() => {}),
+      modalSelector: '#level-modal', closeSelector: '.btn-modal-close', testEscape: true,
     },
     {
-      id: 'C10', name: 'Settings Modal', areaId: 'FA-02', entry: 'index.html', hash: '#tree',
+      id: 'C10', name: 'Level Picker Modal', areaId: 'FA-02', entry: 'index.html', hash: '#tree',
       theme: 'dark', locale: 'vi', viewport: mobileVp,
-      triggerFn: (p) => p.evaluate(() => { window.HeaderHUD?.openSettingsModal?.(); }),
-      modalSelector: '#settings-modal, #settings-dialog, .settings-modal-card', closeSelector: '.btn-modal-close', testEscape: true,
+      triggerFn: (p) => p.click('.btn-level').catch(() => {}),
+      modalSelector: '#level-modal', closeSelector: '.btn-modal-close', testEscape: true,
     },
     {
       id: 'C11', name: 'Lexicon Drawer', areaId: 'FA-02', entry: 'index.html', hash: '#vocab',
@@ -162,12 +162,10 @@ async function runTier3(ctx) {
       modalSelector: '#floating-note-window', closeSelector: '#fn-btn-minimize', testEscape: false,
     },
     {
-      id: 'C15', name: 'Mistake Vault', areaId: 'FA-02', entry: 'index.html', hash: '#tree',
+      id: 'C15', name: 'Mistake Vault', areaId: 'FA-02', entry: 'index.html', hash: '#words',
       theme: 'dark', locale: 'en', viewport: mobileVp,
       triggerFn: async (p) => {
-        await p.click('.btn-mobile-menu-drawer, .bnav-me').catch(() => {});
-        await new Promise((r) => setTimeout(r, 200));
-        await p.click('.sheet-btn-mistake-vault').catch(() => {});
+        await p.click('.ios-grouped-row[data-row-id="mistake-vault"]').catch(() => {});
       },
       modalSelector: '.mistake-vault-modal-overlay, .mistake-vault-sheet', closeSelector: '.vault-btn-close', testEscape: true,
     },
@@ -178,18 +176,18 @@ async function runTier3(ctx) {
       modalSelector: '.mistake-vault-modal-overlay, .mistake-vault-sheet', closeSelector: '.vault-btn-close', testEscape: true,
     },
     {
-      id: 'C17', name: 'Progression Modal', areaId: 'FA-02', entry: 'index.html', hash: '#tree',
+      id: 'C17', name: 'Progression Modal', areaId: 'FA-02', entry: 'index.html', hash: '#me',
       theme: 'dark', locale: 'en', viewport: desktopVp,
-      triggerFn: (p) => p.click('.btn-progression-pill').catch(() => {}),
+      triggerFn: (p) => p.click('.ios-profile-hero').catch(() => {}),
       modalSelector: '#progression-modal, .progression-modal-card', closeSelector: '.progression-btn-close', testEscape: true,
     },
     {
-      id: 'C18', name: 'Spotlight Tour', areaId: 'FA-02', entry: 'index.html', hash: '#tree',
+      id: 'C18', name: 'Spotlight Tour', areaId: 'FA-02', entry: 'index.html', hash: '#settings',
       theme: 'dark', locale: 'vi', viewport: mobileVp,
       triggerFn: async (p) => {
-        await p.click('.btn-mobile-menu-drawer, .bnav-me').catch(() => {});
-        await new Promise((r) => setTimeout(r, 200));
-        await p.click('.sheet-btn-tour').catch(() => {});
+        await p.evaluate(() => {
+          document.querySelector('.btn-rerun-tour')?.click();
+        });
       },
       modalSelector: '#tourOverlay.open, #tourCard', closeSelector: '#tourCloseBtn, #tourSkipBtn', testEscape: true,
     },
@@ -208,9 +206,9 @@ async function runTier3(ctx) {
       modalSelector: '#preflight-rules-modal', closeSelector: '.btn-modal-cancel, .btn-modal-save', testEscape: true,
     },
     {
-      id: 'C20', name: 'Level Picker / Multi-Skill Radar', areaId: 'FA-02', entry: 'index.html', hash: '#tree',
+      id: 'C20', name: 'Level Picker / Multi-Skill Radar', areaId: 'FA-02', entry: 'index.html', hash: '#me',
       theme: 'light', locale: 'en', viewport: desktopVp,
-      triggerFn: (p) => p.click('.btn-skill-radar').catch(() => {}),
+      triggerFn: (p) => p.evaluate(() => document.querySelector('.ios-grouped-row[data-row-id="radar-check"]')?.click()),
       modalSelector: '#multi-skill-quiz-modal, .multi-skill-card', closeSelector: '.multi-skill-card-close-btn', testEscape: true,
     },
   ];

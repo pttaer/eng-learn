@@ -2,6 +2,7 @@ import { HapticEngine } from './haptic-engine';
 import { AudioSynthesizer } from './audio-synthesizer';
 import { icon } from '../utils/icons';
 import { t } from './i18n';
+import { backStack } from './back-stack';
 
 export interface CommuteAudioItem {
   id: string;
@@ -310,6 +311,10 @@ export class CommuteAudioPlayer {
       }
     };
     window.addEventListener('keydown', this.escHandler, true);
+    backStack.push('commute-audio-player', () => {
+      this.close();
+      return true;
+    });
 
     this.renderPlayer(sheet);
     void this.ensurePlaylist();
@@ -317,6 +322,7 @@ export class CommuteAudioPlayer {
 
   // Closing the sheet always stops playback, so the loop never runs unseen
   public static close(): void {
+    backStack.remove('commute-audio-player');
     if (this.escHandler) {
       window.removeEventListener('keydown', this.escHandler, true);
       this.escHandler = null;

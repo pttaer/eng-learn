@@ -18,21 +18,19 @@ assert(headerHudTs.includes('currentStreak = progression.streak || state.streak.
 console.log('✓ Suite 1: Dynamic streak counter pill (🔥 <N>d) verified in header-hud.ts');
 
 // 2. Header HUD: Streak Pill Click Navigation
-assert(headerHudTs.includes('navigateToTreeOrWorkout'), 'header-hud.ts must define navigation to tree / workout on streak click');
-assert(headerHudTs.includes('onNavigateToTree') && headerHudTs.includes('#tree'),
-  'header-hud.ts streak click handler must navigate to #tree');
+assert(headerHudTs.includes('.btn-streak-pill'), 'header-hud.ts must define navigation to tree / workout on streak click');
+assert(headerHudTs.includes("navigateTo('tree')"), 'header-hud.ts streak click handler must navigate to #tree');
 assert(headerHudTs.includes('workout-banner') || headerHudTs.includes('workout-panel'),
   'header-hud.ts streak click handler must support scrolling to workout panel');
 console.log('✓ Suite 2: Streak pill click navigation to #tree/workout verified in header-hud.ts');
 
-// 3. Settings Modal: Notification Toggle Switch
-assert(headerHudTs.includes('btn-notifications-toggle'), 'header-hud.ts must include .btn-notifications-toggle in settings modal');
-assert(headerHudTs.includes('Daily Review Alerts') || headerHudTs.includes('settings.daily_alerts'), 'header-hud.ts must include "Daily Review Alerts" label');
-assert(headerHudTs.includes('StorageManager.isNotificationsEnabled()') && (headerHudTs.includes('daily_alerts') || headerHudTs.includes('Daily Review Alerts')),
-  'header-hud.ts must render "Daily Review Alerts" switch based on StorageManager');
-assert(headerHudTs.includes('StorageManager.setNotificationsEnabled'),
-  'header-hud.ts must persist notification toggle state via StorageManager');
-console.log('✓ Suite 3: Notification permission toggle switch in settings modal verified');
+// 3. Settings Dossier: Notification Toggle Switch
+const settingsTs = fs.readFileSync(path.join(__dirname, '../src/modules/settings-dossier.ts'), 'utf8');
+assert(settingsTs.includes('btn-toggle-notifications'), 'settings-dossier.ts must include .btn-toggle-notifications');
+assert(settingsTs.includes('settings.notif_toggle_label'), 'settings-dossier.ts must include localized notifications toggle label');
+assert(settingsTs.includes('StorageManager.isNotificationsEnabled()'), 'settings-dossier.ts must render notifications status from StorageManager');
+assert(settingsTs.includes('StorageManager.setNotificationsEnabled'), 'settings-dossier.ts must persist notification toggle state via StorageManager');
+console.log('✓ Suite 3: Notification permission toggle switch in settings-dossier.ts verified');
 
 // 4. StorageManager: Notification Methods & Schema
 assert(storageTs.includes('isNotificationsEnabled'), 'storage.ts must expose isNotificationsEnabled()');

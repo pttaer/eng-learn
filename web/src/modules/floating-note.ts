@@ -9,10 +9,12 @@ import { icon } from '../utils/icons';
 import { t } from '../core/i18n';
 import { AcousticHaptics } from '../core/acoustic-haptics';
 import { HapticEngine } from '../core/haptic-engine';
+import { isPackUnlocked } from '../core/progressive-guide';
 import { StorageManager } from '../utils/storage';
 import { NotificationEngine } from '../core/notification-engine';
+import { backStack } from '../core/back-stack';
 
-export type NoteCategory = 'brainstorm' | 'boost' | 'ponytail' | 'vocab' | 'grammar' | 'ielts' | 'ideas' | 'general';
+export type NoteCategory = 'brainstorm' | 'boost' | 'ponytail' | 'vocab' | 'grammar' | 'ideas' | 'general';
 
 export interface NoteItem {
   id: string;
@@ -31,18 +33,18 @@ const STORAGE_MAXIMIZED_KEY = 'eng_floating_note_maximized';
 const DEFAULT_NOTE: NoteItem = {
   id: 'default-welcome-note',
   title: 'Sổ tay ghi chú học tập',
-  content: `# 💡 Sổ tay ghi chú học tập
+  content: `# Sổ tay ghi chú học tập
 
 - **Kéo thả linh hoạt:** Di chuyển biểu tượng sổ tay đến bất kỳ vị trí thuận tiện trên màn hình.
-- **Mẫu ghi chú nhanh:** Cung cấp sẵn mẫu dàn ý, bứt phá từ vựng, tóm tắt cốt lõi và IELTS.
+- **Mẫu ghi chú nhanh:** Cung cấp sẵn mẫu dàn ý, từ vựng trọng tâm, tóm tắt cốt lõi và kế hoạch học.
 - **Tự động lưu:** Mọi ghi chú đều được lưu tự động trên thiết bị của bạn.
 - **Phím tắt:** \`Alt+N\` bật/tắt nhanh, \`Esc\` thu nhỏ, \`Tab\` thụt dòng.
 
 ### Ghi chú mẫu
 - [ ] Ôn tập cấu trúc Đảo ngữ & Câu chẻ (Inversion & Clefting)
-- [ ] Viết dàn ý IELTS Task 2 cho đề bài Education
+- [ ] Viết dàn ý bài luận chủ đề Education (CEFR C1)
 - [ ] Ghi lại 3 cụm Collocations tâm đắc hôm nay`,
-  category: 'brainstorm',
+  category: 'ideas',
   createdAt: Date.now(),
   updatedAt: Date.now()
 };
@@ -102,7 +104,7 @@ export class FloatingNote {
     this.isEnabledState = StorageManager.isFloatingNoteEnabled();
     this.loadNotes();
     this.createDOM();
-    if (!this.isEnabledState) {
+    if (!this.shouldShowBubble()) {
       this.bubbleEl.style.display = 'none';
     }
     this.restorePositions();
@@ -110,6 +112,16 @@ export class FloatingNote {
     this.renderTabs();
     this.renderActiveNote();
     this.updateBadge();
+
+    window.addEventListener('eng:guide-changed', () => {
+      if (!this.isOpenState) {
+        this.bubbleEl.style.display = this.shouldShowBubble() ? '' : 'none';
+      }
+    });
+  }
+
+  private shouldShowBubble(): boolean {
+    return this.isEnabledState && isPackUnlocked('labs');
   }
 
   public static getInstance(): FloatingNote {
@@ -149,7 +161,7 @@ export class FloatingNote {
       this.minimize();
       this.bubbleEl.style.display = 'none';
     } else {
-      this.bubbleEl.style.display = '';
+      this.bubbleEl.style.display = this.shouldShowBubble() ? '' : 'none';
       this.clampBubblePosition();
       this.applyBubbleTransform();
     }
@@ -263,18 +275,17 @@ export class FloatingNote {
 
   private createDOM(): void {
     // 1. Draggable Floating Bubble (The Collapsed Object)
-    this.bubbleEl = document.createElement('div');
+    this.bubbleEl = document.createElement('button');
+    (this.bubbleEl as HTMLButtonElement).type = 'button';
     this.bubbleEl.className = 'floating-note-bubble interactive';
     this.bubbleEl.id = 'floating-note-bubble';
-    this.bubbleEl.setAttribute('role', 'button');
-    this.bubbleEl.setAttribute('tabindex', '0');
-    this.bubbleEl.setAttribute('aria-label', 'Open Floating Scratchpad');
-    this.bubbleEl.setAttribute('title', 'Quick Notes (Drag anywhere, click to expand, Alt+N)');
+    this.bubbleEl.setAttribute('aria-label', t('note.bubble_aria', undefined, 'Open Quick Notes'));
+    this.bubbleEl.setAttribute('title', t('note.bubble_title', undefined, 'Quick Notes (Drag anywhere, click to open, Alt+N)'));
 
     this.bubbleEl.innerHTML = `
       <span class="bubble-grip" aria-hidden="true">${icon('grip', 13)}</span>
       <span class="bubble-icon" aria-hidden="true">${icon('note', 15)}</span>
-      <span class="bubble-label">Notes</span>
+      <span class="bubble-label">${t('note.bubble_label', undefined, 'Notes')}</span>
       <span class="bubble-badge" id="floating-note-bubble-badge">1</span>
     `;
     this.bubbleBadgeEl = this.bubbleEl.querySelector('#floating-note-bubble-badge') as HTMLElement;
@@ -312,13 +323,9 @@ export class FloatingNote {
 
       <div class="floating-note-categories" id="floating-note-categories">
         <button type="button" class="floating-cat-chip active" data-cat="all">${t('note.cat_all', undefined, 'All')}</button>
-        <button type="button" class="floating-cat-chip" data-cat="brainstorm">${t('note.cat_brainstorm', undefined, '💡 Brainstorm')}</button>
-        <button type="button" class="floating-cat-chip" data-cat="boost">${t('note.cat_boost', undefined, '⚡ Boost')}</button>
-        <button type="button" class="floating-cat-chip" data-cat="ponytail">${t('note.cat_ponytail', undefined, '✂️ Ponytail Ultra')}</button>
-        <button type="button" class="floating-cat-chip" data-cat="ielts">${t('note.cat_ielts', undefined, '🎯 IELTS')}</button>
-        <button type="button" class="floating-cat-chip" data-cat="vocab">${t('note.cat_vocab', undefined, '📚 Vocab')}</button>
-        <button type="button" class="floating-cat-chip" data-cat="grammar">${t('note.cat_grammar', undefined, '⚡ Grammar')}</button>
-        <button type="button" class="floating-cat-chip" data-cat="ideas">${t('note.cat_ideas', undefined, '💡 Ideas')}</button>
+        <button type="button" class="floating-cat-chip" data-cat="vocab">${t('note.cat_vocab', undefined, 'Vocab')}</button>
+        <button type="button" class="floating-cat-chip" data-cat="grammar">${t('note.cat_grammar', undefined, 'Grammar')}</button>
+        <button type="button" class="floating-cat-chip" data-cat="ideas">${t('note.cat_ideas', undefined, 'Ideas')}</button>
       </div>
 
       <div class="floating-note-tabs-strip" id="floating-note-tabs-strip"></div>
@@ -327,34 +334,27 @@ export class FloatingNote {
         <input type="text" class="floating-note-title-input" id="floating-note-title-input" placeholder="${t('note.title_placeholder', undefined, 'Note Title...')}" aria-label="${t('note.title_aria', undefined, 'Note Title')}" />
 
         <div class="floating-note-toolbar">
-          <button type="button" class="floating-note-tool-btn btn-template" id="fn-tool-brainstorm" title="${t('note.tool_brainstorm_title', undefined, 'Insert Strategy & Outline Template')}">${t('note.tool_brainstorm', undefined, '💡 Outline')}</button>
-          <button type="button" class="floating-note-tool-btn btn-template" id="fn-tool-boost" title="${t('note.tool_boost_title', undefined, 'Insert High-Impact Goal Template')}">${t('note.tool_boost', undefined, '⚡ High Impact')}</button>
-          <button type="button" class="floating-note-tool-btn btn-template" id="fn-tool-ponytail" title="${t('note.tool_ponytail_title', undefined, 'Insert Core Summary Template')}">${t('note.tool_ponytail', undefined, '✂️ Core Summary')}</button>
-          <button type="button" class="floating-note-tool-btn btn-template" id="fn-tool-ielts" title="${t('note.tool_ielts_title', undefined, 'Insert IELTS Academic Blueprint')}">${t('note.tool_ielts', undefined, '🎯 IELTS Plan')}</button>
-          <button type="button" class="floating-note-tool-btn" id="fn-tool-context" title="${t('note.tool_context_title', undefined, 'Attach Current View & Date')}">${t('note.tool_context', undefined, '📍 Context')}</button>
+          <button type="button" class="floating-note-tool-btn" id="fn-tool-context" title="${t('note.tool_context_title', undefined, 'Attach Current View & Date')}">${t('note.tool_context', undefined, 'Context')}</button>
           <button type="button" class="floating-note-tool-btn" id="fn-tool-bullet" title="${t('note.tool_bullet_title', undefined, 'Add Bullet')}">${t('note.tool_bullet', undefined, '• Bullet')}</button>
-          <button type="button" class="floating-note-tool-btn" id="fn-tool-check" title="${t('note.tool_check_title', undefined, 'Add Checklist Box')}">${t('note.tool_check', undefined, '☑ Check')}</button>
-          <button type="button" class="floating-note-tool-btn" id="fn-tool-bold" title="${t('note.tool_bold_title', undefined, 'Make Bold')}">${t('note.tool_bold', undefined, '**B**')}</button>
-          <button type="button" class="floating-note-tool-btn" id="fn-tool-copy" title="${t('note.tool_copy_title', undefined, 'Copy to Clipboard')}">${t('note.tool_copy', undefined, '📋 Copy')}</button>
-          <button type="button" class="floating-note-tool-btn" id="fn-tool-export" title="${t('note.tool_export_title', undefined, 'Export as Markdown')}">${t('note.tool_export', undefined, '⬇ Export')}</button>
-          <button type="button" class="floating-note-tool-btn" id="fn-tool-delete" title="${t('note.tool_delete_title', undefined, 'Delete Note')}">${t('note.tool_delete', undefined, '🗑 Delete')}</button>
+          <button type="button" class="floating-note-tool-btn" id="fn-tool-check" title="${t('note.tool_check_title', undefined, 'Add Checklist Box')}">${t('note.tool_check', undefined, 'Check')}</button>
+          <button type="button" class="floating-note-tool-btn" id="fn-tool-bold" title="${t('note.tool_bold_title', undefined, 'Make Bold')}">${t('note.tool_bold', undefined, 'Bold')}</button>
+          <button type="button" class="floating-note-tool-btn" id="fn-tool-copy" title="${t('note.tool_copy_title', undefined, 'Copy to Clipboard')}">${t('note.tool_copy', undefined, 'Copy')}</button>
+          <button type="button" class="floating-note-tool-btn" id="fn-tool-export" title="${t('note.tool_export_title', undefined, 'Export as Markdown')}">${t('note.tool_export', undefined, 'Export')}</button>
+          <button type="button" class="floating-note-tool-btn" id="fn-tool-delete" title="${t('note.tool_delete_title', undefined, 'Delete Note')}">${t('note.tool_delete', undefined, 'Delete')}</button>
         </div>
 
         <div class="floating-note-editor-wrapper">
-          <textarea class="floating-note-textarea" id="floating-note-textarea" placeholder="${t('note.textarea_placeholder', undefined, 'Type anything... ideas, vocabulary, grammar notes, IELTS arguments, daily reflections...')}" aria-label="${t('note.textarea_aria', undefined, 'Note Content')}" spellcheck="false"></textarea>
+          <textarea class="floating-note-textarea" id="floating-note-textarea" placeholder="${t('note.textarea_placeholder', undefined, 'Type anything... ideas, vocabulary, grammar notes, daily reflections...')}" aria-label="${t('note.textarea_aria', undefined, 'Note Content')}" spellcheck="false"></textarea>
         </div>
       </div>
 
       <footer class="floating-note-footer">
         <div class="floating-note-telemetry-left">
-          <span id="fn-word-count">0 words</span>
+          <span id="fn-word-count">${t('note.words_count', { count: 0 }, '0 words')}</span>
           <span>•</span>
-          <span id="fn-char-count">0 chars</span>
+          <span id="fn-char-count">${t('note.chars_count', { count: 0 }, '0 chars')}</span>
         </div>
         <div class="floating-note-telemetry-right">
-          <button type="button" class="floating-note-turn-off-link" id="fn-footer-turn-off" title="${t('note.turn_off_title', undefined, 'Turn off floating note (re-enable in Settings)')}">
-            ${icon('power', 11)} <span>${t('note.turn_off', undefined, 'Tắt ghi chú')}</span>
-          </button>
           <span id="fn-save-status"><span class="save-status-dot"></span>${t('note.saved', undefined, 'Saved')}</span>
         </div>
       </footer>
@@ -430,7 +430,6 @@ export class FloatingNote {
       );
     };
     this.windowEl.querySelector('#fn-btn-turn-off')?.addEventListener('click', handleTurnOff);
-    this.windowEl.querySelector('#fn-footer-turn-off')?.addEventListener('click', handleTurnOff);
 
     // 4. Categories filter click
     this.categoriesEl.addEventListener('click', (e) => {
@@ -457,30 +456,7 @@ export class FloatingNote {
       }
     });
 
-    // 6. Quick Tool Buttons: Outline, High-Impact Goal, Core Summary, IELTS Blueprint
-    this.windowEl.querySelector('#fn-tool-brainstorm')?.addEventListener('click', () => {
-      this.insertTemplate(
-        `### 💡 Dàn ý & Chiến lược học\n- **Mục tiêu chính:** \n- **Ý chính & Luận điểm:** \n- **Từ vựng & Cấu trúc trọng tâm:** \n- **Hành động cụ thể:** \n  - [ ] `
-      );
-    });
-
-    this.windowEl.querySelector('#fn-tool-boost')?.addEventListener('click', () => {
-      this.insertTemplate(
-        `### ⚡ Mục tiêu bứt phá\n- **Kỹ năng cần cải thiện:** \n- **Cụm từ then chốt (Collocations):** \n- **Mẫu câu ghi nhớ sâu:** \n- **Mục tiêu luyện tập hôm nay:** \n  - [ ] `
-      );
-    });
-
-    this.windowEl.querySelector('#fn-tool-ponytail')?.addEventListener('click', () => {
-      this.insertTemplate(
-        `### ✂️ Tóm tắt cốt lõi\n- **Điểm quan trọng nhất:** \n- **Quy tắc / Bài học rút ra:** \n- **Ví dụ ngắn gọn:** \n- **Lỗi cần tránh:** `
-      );
-    });
-
-    this.windowEl.querySelector('#fn-tool-ielts')?.addEventListener('click', () => {
-      this.insertTemplate(
-        `### 🎯 Kế hoạch IELTS Academic\n- **Mục tiêu Band:** 7.5+\n- **Dạng bài / Đề bài:** \n- **Từ vựng nâng cao (Lexical Resource):** \n- **Cấu trúc ngữ pháp đa dạng:** \n- **Ý tưởng triển khai:** \n  1. \n  2. `
-      );
-    });
+    // 6. Quick Tool Buttons: Context & Markdown formatting
 
     this.windowEl.querySelector('#fn-tool-context')?.addEventListener('click', () => {
       const hash = window.location.hash || '#tree';
@@ -734,7 +710,7 @@ export class FloatingNote {
     this.windowEl.style.display = 'flex';
     this.windowEl.setAttribute('aria-hidden', 'false');
     this.windowEl.classList.add('is-open');
-    if (this.isEnabledState) {
+    if (this.shouldShowBubble()) {
       this.bubbleEl.style.display = '';
       this.bubbleEl.style.opacity = '0.35';
     } else {
@@ -752,19 +728,26 @@ export class FloatingNote {
     setTimeout(() => {
       this.textareaEl.setSelectionRange(0, 0);
       this.textareaEl.scrollTop = 0;
-      this.textareaEl.focus();
+      if (window.innerWidth > 768) {
+        this.textareaEl.focus();
+      }
     }, 50);
 
     AcousticHaptics.tap();
     HapticEngine.trigger('light');
+    backStack.push('floating-note', () => {
+      this.minimize();
+      return true;
+    });
   }
 
   public minimize(): void {
+    backStack.remove('floating-note');
     this.isOpenState = false;
     this.windowEl.style.display = 'none';
     this.windowEl.setAttribute('aria-hidden', 'true');
     this.windowEl.classList.remove('is-open');
-    if (this.isEnabledState) {
+    if (this.shouldShowBubble()) {
       this.bubbleEl.style.display = '';
       this.bubbleEl.style.opacity = '1';
     } else {
@@ -780,11 +763,11 @@ export class FloatingNote {
     if (this.isMaximizedState) {
       this.windowEl.classList.add('is-maximized');
       this.maximizeBtnEl.innerHTML = icon('minimize', 13);
-      this.maximizeBtnEl.setAttribute('title', 'Restore Compact Size');
+      this.maximizeBtnEl.setAttribute('title', t('note.restore_size', undefined, 'Restore Compact Size'));
     } else {
       this.windowEl.classList.remove('is-maximized');
       this.maximizeBtnEl.innerHTML = icon('maximize', 13);
-      this.maximizeBtnEl.setAttribute('title', 'Maximize Window');
+      this.maximizeBtnEl.setAttribute('title', t('note.maximize_window', undefined, 'Maximize Window'));
     }
     localStorage.setItem(STORAGE_MAXIMIZED_KEY, String(this.isMaximizedState));
     this.clampWindowPosition();
@@ -833,7 +816,7 @@ export class FloatingNote {
       tab.dataset.id = note.id;
       tab.innerHTML = `
         <span class="tab-icon" aria-hidden="true">${this.getCategoryIcon(note.category)}</span>
-        <span class="tab-title-text">${note.title || 'Untitled Note'}</span>
+        <span class="tab-title-text">${note.title || t('note.untitled', undefined, 'Untitled Note')}</span>
       `;
       tab.addEventListener('click', () => {
         this.activeNoteId = note.id;
@@ -847,14 +830,13 @@ export class FloatingNote {
 
   private getCategoryIcon(cat: NoteCategory): string {
     switch (cat) {
-      case 'brainstorm': return '💡';
-      case 'boost': return '⚡';
-      case 'ponytail': return '✂️';
-      case 'vocab': return '📚';
-      case 'grammar': return '⚡';
-      case 'ielts': return '🎯';
-      case 'ideas': return '💡';
-      default: return '📝';
+      case 'brainstorm': return icon('lightbulb', 16);
+      case 'boost': return icon('zap', 16);
+      case 'ponytail': return icon('edit', 16);
+      case 'vocab': return icon('book', 16);
+      case 'grammar': return icon('zap', 16);
+      case 'ideas': return icon('lightbulb', 16);
+      default: return icon('edit', 16);
     }
   }
 
@@ -869,7 +851,7 @@ export class FloatingNote {
   }
 
   private createNewNote(): void {
-    const newCategory: NoteCategory = (this.selectedCategory !== 'all' ? this.selectedCategory : 'brainstorm') as NoteCategory;
+    const newCategory: NoteCategory = (this.selectedCategory !== 'all' ? this.selectedCategory : 'ideas') as NoteCategory;
     const newCatLabel = newCategory.charAt(0).toUpperCase() + newCategory.slice(1);
     const newNote: NoteItem = {
       id: 'note-' + Date.now(),
@@ -897,7 +879,7 @@ export class FloatingNote {
       // If only one note exists, simply clear content
       const note = this.getActiveNote();
       if (note) {
-        note.title = 'Quick Scratchpad';
+        note.title = t('note.scratchpad_default', undefined, 'Quick Notes');
         note.content = '';
         note.updatedAt = Date.now();
         this.saveNotes();

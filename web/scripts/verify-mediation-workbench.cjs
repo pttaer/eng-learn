@@ -162,13 +162,12 @@ it('Verifies 4-Pillar evaluation rubric calculation and pragmatic linter', () =>
   assert(hasAsap, "Pragmatic linter must catch 'asap'");
 });
 
-// 5. Header HUD Integration
-it('Verifies Header HUD [ ⚖️ MEDIATION ] action button and hotkey M', () => {
+// 5. Skills Hub & Hotkey M Integration
+it('Verifies Skills Hub Mediation entry and hotkey M', () => {
   const hudCode = fs.readFileSync(path.join(__dirname, '../src/modules/header-hud.ts'), 'utf8');
-  assert(hudCode.includes('btn-mediation'), 'header-hud.ts must include .btn-mediation');
-  assert(hudCode.includes('MEDIATION'), 'header-hud.ts must include MEDIATION button text');
+  const hubsCode = fs.readFileSync(path.join(__dirname, '../src/modules/ios-hubs.ts'), 'utf8');
+  assert(hubsCode.includes("route: 'mediate'"), 'ios-hubs.ts must expose mediate route in SkillsHubView');
   assert(hudCode.includes('onNavigateToMediation'), 'header-hud.ts must declare onNavigateToMediation hook');
-  assert(hudCode.includes("window.location.hash = '#mediate'"), 'header-hud.ts must navigate to #mediate');
 
   const mainCode = fs.readFileSync(path.join(__dirname, '../src/main.ts'), 'utf8');
   assert(mainCode.includes("this.headerHud.onNavigateToMediation"), 'main.ts must bind onNavigateToMediation');
@@ -182,9 +181,10 @@ it('Verifies route registration in router.ts and main.ts', () => {
   assert(routerCode.includes("'mediate'"), "RouteId must include 'mediate'");
 
   const mainCode = fs.readFileSync(path.join(__dirname, '../src/main.ts'), 'utf8');
-  assert(mainCode.includes("import { MediationDossier } from './modules/mediation-dossier'"), 'main.ts must import MediationDossier');
-  assert(mainCode.includes("case 'mediate':"), "main.ts switch must include case 'mediate'");
-  assert(mainCode.includes("this.workspaceMount.appendChild(this.mediationDossier.render())"), 'main.ts must mount mediationDossier');
+  const manifest = fs.readFileSync(path.join(__dirname, '..', 'src/core/route-manifest.ts'), 'utf8');
+  assert(manifest.includes("import('../modules/mediation-dossier')"), 'route manifest must lazy-load MediationDossier');
+  assert(manifest.includes("mediate: { dossier: 'mediate' }"), "route manifest must map 'mediate'");
+  assert(mainCode.includes("this.workspaceMount.appendChild(instance.render())"), 'main.ts must mount the resolved dossier');
 });
 
 // 7. CSS Layout & WCAG 2.2 AAA Invariants

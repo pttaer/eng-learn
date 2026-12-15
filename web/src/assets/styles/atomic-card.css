@@ -98,6 +98,8 @@
   top: 0;
   left: 0;
   width: 100%;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .atomic-card-flipper.is-flipped > .card-face-front,
@@ -108,6 +110,8 @@
   top: 0;
   left: 0;
   width: 100%;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 
@@ -130,6 +134,10 @@
   display: flex;
   align-items: center;
   gap: var(--space-8);
+}
+
+.dossier-vocabulary .card-index-counter {
+  display: none;
 }
 
 .card-badge-status,
@@ -181,10 +189,13 @@
   box-shadow: 0 0 0 2px var(--focus-ring-outer);
 }
 
+@media (hover: hover) {
+
 .card-audio-btn:hover,
 .btn-audio-speak:hover {
   background: var(--ink-primary);
   color: var(--ink-inverted);
+}
 }
 
 /* Zone 2 & 4: Body Content Areas */
@@ -326,7 +337,7 @@
   white-space: pre-line;
 }
 
-/* Zone 5: Universal Bottom Dock & Rating Bar */
+/* Zone 5: Universal Bottom Dock & Gesture Note */
 .card-bottom-dock,
 .card-action-dock,
 .card-rating-dock {
@@ -338,6 +349,25 @@
   padding-top: var(--space-16);
   gap: var(--space-12);
   margin-top: auto;
+}
+
+.card-gesture-dock {
+  justify-content: center;
+  padding-top: var(--space-12, 12px);
+  cursor: pointer;
+}
+
+.card-gesture-note {
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: var(--font-kicker, 12px);
+  font-weight: 500;
+  color: var(--ink-muted);
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .dock-btn {
@@ -368,6 +398,8 @@
   box-shadow: 0 0 0 2px var(--focus-ring-outer);
 }
 
+@media (hover: hover) {
+
 .dock-btn:hover {
   background: var(--bg-card);
   border-color: var(--accent-gold);
@@ -375,17 +407,24 @@
   transform: translateY(-1px);
   box-shadow: var(--shadow-glow);
 }
+}
+
+@media (hover: hover) {
 
 .dock-btn-again:hover {
   border-color: var(--critical) !important;
   color: var(--critical) !important;
-  box-shadow: 0 0 14px var(--critical-soft) !important;
+  box-shadow: none !important;
 }
+}
+
+@media (hover: hover) {
 
 .dock-btn-good:hover {
   border-color: var(--good) !important;
   color: var(--good) !important;
-  box-shadow: 0 0 14px var(--good-soft) !important;
+  box-shadow: none !important;
+}
 }
 
 .dock-btn:active {
@@ -411,7 +450,7 @@
 
   .card-body,
   .card-content-slot {
-    padding-bottom: 64px !important;
+    padding-bottom: 12px !important;
   }
 
   .card-header-bar,
@@ -433,19 +472,27 @@
     gap: 6px;
     min-width: 0;
     flex: 1 1 auto;
-  }
-
-  .card-meta-left {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    overflow: hidden;
   }
 
   .card-meta-left .telemetry-badge {
-    font-size: 11px;
-    white-space: nowrap;
-    flex-shrink: 0;
+    font-size: var(--font-kicker, 11px);
+    white-space: normal;
+    line-height: 1.25;
+    min-width: 0;
+    flex: 0 1 auto;
   }
 
-  .card-badge-status,
+  .dossier-vocabulary .card-index-counter {
+    display: none;
+  }
+
+  .dossier-vocabulary .card-index-counter {
+  display: none;
+}
+
+.card-badge-status,
   .card-status-badge {
     font-size: var(--font-kicker);
     padding: 2px 6px;
@@ -469,16 +516,25 @@
     white-space: nowrap;
   }
 
+  .dossier-vocabulary .card-index-counter {
+    display: none;
+  }
+
   .card-audio-btn,
   .btn-audio-speak {
     min-width: var(--touch-target-min);
     min-height: var(--touch-target-min);
-    padding: 2px 8px;
+    padding: 0 10px;
     font-size: var(--font-kicker);
     border-radius: var(--radius-btn, 10px);
     white-space: nowrap;
     gap: 4px;
     flex-shrink: 0;
+  }
+
+  .card-audio-btn .audio-label,
+  .btn-audio-speak .audio-label {
+    display: none;
   }
 
   .card-bottom-dock,

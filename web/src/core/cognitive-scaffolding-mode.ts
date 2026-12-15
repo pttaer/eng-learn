@@ -114,7 +114,7 @@ export class CognitiveScaffoldingEngine {
     if (this.isGentle()) {
       return {
         mode: 'gentle',
-        label: '🌱 Gentle Student Mode',
+        label: 'Gentle Student Mode',
         icon: '🌱',
         description: 'Low-stress, step-by-step scaffolding with clean typography and hidden raw telemetry.',
         badgeStyle: 'background: rgba(52, 211, 153, 0.15); color: var(--good); border: 1px solid rgba(52, 211, 153, 0.3);'
@@ -122,7 +122,7 @@ export class CognitiveScaffoldingEngine {
     } else {
       return {
         mode: 'cockpit',
-        label: '⚡ Tactical Cockpit Mode',
+        label: 'Tactical Cockpit Mode',
         icon: '⚡',
         description: 'High-density tactical examiner cockpit with full telemetry HUD, live WPM, and acoustic meters.',
         badgeStyle: 'background: rgba(165, 180, 252, 0.15); color: var(--accent-gold); border: 1px solid rgba(165, 180, 252, 0.3);'

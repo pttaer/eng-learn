@@ -510,6 +510,10 @@ export class AudioSynthesizer {
         const parsed = parseFloat(savedMusic);
         if (!isNaN(parsed) && parsed >= 0 && parsed <= 1) this.musicVolume = parsed;
       }
+      const savedCadence = localStorage.getItem('eng_accent_cadence') as AccentCadenceType | null;
+      if (savedCadence && ACCENT_CADENCE_MODELS[savedCadence]) {
+        this.activeCadence = savedCadence;
+      }
     } catch {
       this.isMuted = false;
       this.masterVolume = 0.8;
@@ -2204,6 +2208,9 @@ export class AudioSynthesizer {
     isTtsAvailable?: () => boolean;
     speakText?: (text: string, langTag: string, rate: number, pitch: number, utteranceId: string) => void;
     stopSpeak?: () => void;
+    getTtsInfo?: () => string;
+    setPreferredTtsVoice?: (voiceName: string) => void;
+    openTtsSettings?: () => boolean;
   } | null {
     if (typeof window === 'undefined') return null;
     const bridge = (window as any).AndroidWidgetBridge;
@@ -2214,6 +2221,61 @@ export class AudioSynthesizer {
       return bridge;
     }
     return null;
+  }
+
+  public static isNativeAndroidTts(): boolean {
+    return this.getNativeTtsBridge() !== null;
+  }
+
+  public static getNativeTtsInfo(): {
+    ready: boolean;
+    engine: string;
+    preferredVoice?: string;
+    activeVoice?: string;
+    activeQuality?: number;
+    activeLocale?: string;
+    voices: Array<{ name: string; locale: string; quality: number; networkRequired: boolean }>;
+  } | null {
+    const bridge = this.getNativeTtsBridge();
+    if (!bridge || typeof bridge.getTtsInfo !== 'function') return null;
+    try {
+      const raw = bridge.getTtsInfo();
+      return JSON.parse(raw);
+    } catch {
+      return null;
+    }
+  }
+
+  public static setNativePreferredVoice(voiceName: string): void {
+    const bridge = this.getNativeTtsBridge();
+    if (bridge && typeof bridge.setPreferredTtsVoice === 'function') {
+      try {
+        bridge.setPreferredTtsVoice(voiceName || '');
+      } catch {}
+    }
+  }
+
+  public static openNativeTtsSettings(): boolean {
+    const bridge = this.getNativeTtsBridge();
+    if (bridge && typeof bridge.openTtsSettings === 'function') {
+      try {
+        return Boolean(bridge.openTtsSettings());
+      } catch {
+        return false;
+      }
+    }
+    return false;
+  }
+
+  private static getUserTtsRateMultiplier(): number {
+    try {
+      const raw = localStorage.getItem('eng_tts_rate');
+      if (raw !== null) {
+        const parsed = parseFloat(raw);
+        if (!isNaN(parsed) && parsed >= 0.5 && parsed <= 2.0) return parsed;
+      }
+    } catch {}
+    return 1.0;
   }
 
   private static ensureNativeTtsListener(): void {
@@ -2245,7 +2307,7 @@ export class AudioSynthesizer {
 
   public static speak(
     text: string,
-    rateOrOptions:
+    rateOrOptions?:
       | number
       | {
           rate?: number;
@@ -2256,12 +2318,19 @@ export class AudioSynthesizer {
           onStart?: () => void;
           onEnd?: () => void;
           onError?: (err?: any) => void;
-        } = 0.95,
+        },
     maybeAccent?: AccentCadenceType
   ): void {
-    let rate = 0.95;
-    let pitch = 1.0;
+    const userRateMult = this.getUserTtsRateMultiplier();
     let accent: AccentCadenceType = this.activeCadence;
+    if (typeof rateOrOptions === 'number' && maybeAccent) {
+      accent = maybeAccent;
+    } else if (typeof rateOrOptions === 'object' && rateOrOptions !== null && rateOrOptions.accent) {
+      accent = rateOrOptions.accent;
+    }
+    const defaultModel = this.getCadenceModel(accent);
+    let rate = Math.max(0.5, Math.min(2.0, defaultModel.rate * userRateMult));
+    let pitch = defaultModel.pitch;
     let explicitLang: string | undefined;
     let explicitVoice: SpeechSynthesisVoice | null | undefined;
     let onStartCb: (() => void) | undefined;
@@ -2270,12 +2339,9 @@ export class AudioSynthesizer {
 
     if (typeof rateOrOptions === 'number') {
       rate = rateOrOptions;
-      if (maybeAccent) accent = maybeAccent;
     } else if (typeof rateOrOptions === 'object' && rateOrOptions !== null) {
-      if (rateOrOptions.accent) accent = rateOrOptions.accent;
-      const model = this.getCadenceModel(accent);
-      rate = rateOrOptions.rate ?? model.rate;
-      pitch = rateOrOptions.pitch ?? model.pitch;
+      rate = rateOrOptions.rate ?? Math.max(0.5, Math.min(2.0, defaultModel.rate * userRateMult));
+      pitch = rateOrOptions.pitch ?? defaultModel.pitch;
       explicitLang = rateOrOptions.lang;
       explicitVoice = rateOrOptions.voice;
       onStartCb = rateOrOptions.onStart;
@@ -2312,7 +2378,13 @@ export class AudioSynthesizer {
     }
 
     try {
-      window.speechSynthesis.cancel();
+      const wasBusy = window.speechSynthesis.speaking || window.speechSynthesis.pending;
+      if (wasBusy) {
+        window.speechSynthesis.cancel();
+      }
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
 
       const UtteranceClass = (window as any).SpeechSynthesisUtterance || SpeechSynthesisUtterance;
       const utterance = new UtteranceClass(text);
@@ -2354,7 +2426,23 @@ export class AudioSynthesizer {
         else if (onEndCb) onEndCb();
       };
 
-      window.speechSynthesis.speak(utterance);
+      const triggerSpeak = () => {
+        try {
+          if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+          window.speechSynthesis.speak(utterance);
+        } catch (err) {
+          console.warn('[SPEECH] Speech playback failed:', err);
+          this.activeUtterance = null;
+          if (onErrorCb) onErrorCb(err);
+          else if (onEndCb) onEndCb();
+        }
+      };
+
+      if (wasBusy) {
+        setTimeout(triggerSpeak, 40);
+      } else {
+        triggerSpeak();
+      }
     } catch (err) {
       console.warn('[SPEECH] Speech playback failed:', err);
       onErrorCb ? onErrorCb() : onEndCb?.();
@@ -2381,6 +2469,22 @@ export class AudioSynthesizer {
     }
 
     this.stopSpeech();
+
+    // On native Android TTS, pass full text directly so the neural engine handles comma/period prosody naturally
+    if (this.getNativeTtsBridge()) {
+      this.speak(text, {
+        accent: opts?.accent,
+        rate: opts?.rate,
+        pitch: opts?.pitch,
+        onEnd: opts?.onEnd,
+        onError: () => opts?.onEnd?.()
+      });
+      return {
+        stop: () => {
+          this.stopSpeech();
+        }
+      };
+    }
 
     const accent = opts?.accent || this.activeCadence;
     const model = this.getCadenceModel(accent);

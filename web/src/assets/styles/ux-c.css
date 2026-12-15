@@ -47,9 +47,9 @@
     display: none !important;
   }
 
-  /* Reserve safe padding above the 60px mobile bottom navigation bar */
+  /* #workspace-mount scrolls edge-to-edge beneath translucent 56px .hud-bottom-nav */
   #workspace-mount:not(.cockpit-mode):not(:has(.cd-cockpit-shell)):not(.tree-mode):not(:has(.skill-tree-view)) {
-    padding: 16px var(--pad-screen-right, 12px) calc(var(--safe-bottom-dock, 84px) + env(safe-area-inset-bottom, 0px) + 16px) var(--pad-screen-left, 12px) !important;
+    padding: 8px var(--pad-screen-right, 12px) calc(var(--bottom-nav-height, 56px) + env(safe-area-inset-bottom, 0px) + 12px) var(--pad-screen-left, 12px) !important;
     box-sizing: border-box !important;
     margin-bottom: 0 !important;
     height: 100% !important;
@@ -60,9 +60,14 @@
     -webkit-overflow-scrolling: touch !important;
   }
 
+  #workspace-mount:has(.ios-hub-shell) {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
   #workspace-mount.tree-mode,
   #workspace-mount:has(.skill-tree-view) {
-    padding: 4px var(--pad-screen-right, 12px) calc(var(--safe-bottom-dock, 84px) + env(safe-area-inset-bottom, 0px) + 16px) var(--pad-screen-left, 12px) !important;
+    padding: 4px var(--pad-screen-right, 12px) calc(var(--bottom-nav-height, 56px) + env(safe-area-inset-bottom, 0px) + 12px) var(--pad-screen-left, 12px) !important;
     margin: 0 !important;
     box-sizing: border-box !important;
     height: 100% !important;
@@ -102,6 +107,20 @@
     padding-right: var(--pad-screen-right, 12px) !important;
   }
 
+  .hud-header.hud-header--subview {
+    min-height: 0 !important;
+    height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-bottom: none !important;
+    gap: 0 !important;
+  }
+
+  .hud-header.hud-header--subview .hud-brand,
+  .hud-header.hud-header--subview .hud-actions {
+    display: none !important;
+  }
+
   .hud-header .hud-brand {
     display: flex !important;
     align-items: center !important;
@@ -112,9 +131,20 @@
   }
 
   .hud-header .hud-brand-title {
-    font-size: var(--font-kicker) !important;
+    font-size: 24px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.02em !important;
+    text-transform: none !important;
     white-space: nowrap !important;
     overflow: hidden !important;
+  }
+
+  .hud-brand-full {
+    display: none !important;
+  }
+
+  .hud-brand-compact {
+    display: inline !important;
   }
 
   .hud-header .active-route-badge {
@@ -207,9 +237,14 @@
   }
 
   .dossier-workspace {
-    padding-bottom: calc(var(--safe-bottom-dock, 84px) + env(safe-area-inset-bottom, 0px) + 32px) !important;
-    gap: var(--gap-section, 16px) !important;
+    /* #workspace-mount owns safe-area bottom clearance */
+    padding-bottom: 0 !important;
+    gap: var(--gap-group, 12px) !important;
     box-sizing: border-box !important;
+  }
+
+  .dossier-workspace:has(.dossier-workspace) {
+    padding-bottom: 0 !important;
   }
 
   /* Section 11 Flush Left Edge Invariant: all cards, hero banners, and control bars align flush at screen inset (12px) */
@@ -268,6 +303,39 @@
     max-width: 100% !important;
     box-sizing: border-box !important;
     margin: 0 !important;
+  }
+
+  /* Hero cards that only repeat the back-bar title */
+  .settings-hero-banner,
+  .mission-control-bar .mission-header-row,
+  .mission-control-bar {
+    display: none !important;
+  }
+
+  /* Single flashcard screens: fill the screen and keep the card at the top */
+  .dossier-workspace:has(> .dossier-card-slot) {
+    flex: 1 0 auto !important;
+  }
+
+  .dossier-workspace > .dossier-card-slot {
+    margin-block: 0 auto !important;
+  }
+
+  /* Overflow "⋯" menu belongs at the end of its title row, not stranded on its own line */
+  .control-row:has(> .mediation-overflow-slot),
+  .reading-control-bar {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+  .reading-control-bar > :first-child {
+    flex: 1 1 0 !important;
+  }
+
+  .reading-control-bar > :nth-child(n + 3) {
+    flex-basis: 100% !important;
   }
 
   .dossier-control-bar .control-row .dossier-search-wrapper {
@@ -759,11 +827,14 @@
   }
 
   .day-picker-track {
-    display: grid !important;
-    grid-template-columns: repeat(7, 1fr) !important;
+    /* One swipeable row of days instead of a 30-cell wall */
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    scroll-snap-type: x proximity;
+
     gap: 6px !important;
     width: 100% !important;
-    overflow-x: visible !important;
+    overflow-x: auto !important;
     overflow-y: visible !important;
   }
 
@@ -901,10 +972,10 @@
   /* Star Map / Skill Deck switch spans the card width with clean 12px rhythm without double margin */
   .constellation-view-switcher {
     display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important;
+    grid-template-columns: repeat(3, 1fr) !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 8px !important;
+    gap: 6px !important;
     margin: 0 0 12px 0 !important;
     width: 100% !important;
     padding: 0 !important;
@@ -914,9 +985,11 @@
     width: 100% !important;
     min-width: 0 !important;
     min-height: var(--touch-target-min, 44px) !important;
-    padding: 10px 12px !important;
+    padding: 8px 6px !important;
+    font-size: 12px !important;
     border-radius: var(--radius-btn, 10px) !important;
-    gap: 8px !important;
+    gap: 5px !important;
+    white-space: nowrap !important;
   }
 
   /* 13. Mobile Skill Deck: Elegant Viewport-Filling 2-Column Grid (Flexible, iPhone 6+ Ready) */
@@ -927,7 +1000,7 @@
     display: flex !important;
     flex-direction: column !important;
     justify-content: flex-start !important;
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
     overflow-y: visible !important;
     -webkit-overflow-scrolling: touch !important;
     width: 100% !important;
@@ -1127,6 +1200,7 @@
     align-items: center !important;
     justify-content: flex-start !important;
     gap: 8px !important;
+    font-family: inherit !important;
     font-size: 12.5px !important;
     color: var(--ink-secondary) !important;
     line-height: 1.2 !important;
@@ -1135,19 +1209,29 @@
     min-height: var(--touch-target-min, 44px) !important;
     height: auto !important;
     padding: 6px 8px !important;
+    background: transparent !important;
+    border: none !important;
     border-radius: var(--radius-btn, 10px) !important;
+    text-align: left !important;
     box-sizing: border-box !important;
     cursor: pointer !important;
     flex-shrink: 0 !important;
     transition: background 0.15s ease, color 0.15s ease !important;
   }
 
-  .workout-task-chip:hover,
   .workout-task-chip:active,
-  .workout-item-row:hover,
   .workout-item-row:active {
     background: rgba(255, 255, 255, 0.04) !important;
     color: var(--ink-primary) !important;
+  }
+
+  @media (hover: hover) {
+
+  .workout-task-chip:hover,
+  .workout-item-row:hover {
+    background: rgba(255, 255, 255, 0.04) !important;
+    color: var(--ink-primary) !important;
+  }
   }
 
   .workout-task-left {
@@ -1192,8 +1276,8 @@
     letter-spacing: 0.02em !important;
     width: 100% !important;
     border-radius: var(--radius-btn, 10px) !important;
-    background: var(--accent-lavender, #a5b4fc) !important;
-    color: #0b0f19 !important;
+    background: var(--cta-bg, #43479b) !important;
+    color: var(--cta-fg, #f8fafc) !important;
     border: none !important;
     box-shadow: none !important;
     box-sizing: border-box !important;
@@ -1212,10 +1296,10 @@
 
   .constellation-view-switcher {
     display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important;
+    grid-template-columns: repeat(3, 1fr) !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 8px !important;
+    gap: 6px !important;
     margin: 0 !important;
     width: 100% !important;
     padding: 0 !important;
@@ -1226,9 +1310,11 @@
     width: 100% !important;
     min-width: 0 !important;
     min-height: var(--touch-target-min, 44px) !important;
-    padding: 8px 12px !important;
+    padding: 8px 6px !important;
     font-size: 12px !important;
     border-radius: var(--radius-btn, 10px) !important;
+    gap: 5px !important;
+    white-space: nowrap !important;
   }
 
   .mobile-skill-deck {
@@ -1351,7 +1437,7 @@
 
   /* Category hues (cyan, violet, pink, teal, indigo) - No collision with status amber/green */
   .deck-branch-card[data-branch="reading"] .deck-branch-icon-badge {
-    background: rgba(56, 189, 248, 0.12) !important;
+    background: var(--accent-gold-soft) !important;
     color: #38bdf8 !important;
     border: none !important;
   }
@@ -1361,7 +1447,7 @@
   }
 
   .deck-branch-card[data-branch="writing"] .deck-branch-icon-badge {
-    background: rgba(168, 85, 247, 0.12) !important;
+    background: var(--accent-gold-soft) !important;
     color: #c084fc !important;
     border: none !important;
   }
@@ -1518,13 +1604,22 @@
     z-index: 2 !important;
   }
 
-  .deck-branch-card:hover .btn-enter-dossier,
   .deck-branch-card:active .btn-enter-dossier,
   .deck-branch-card .btn-enter-dossier:active {
     background: transparent !important;
     border: none !important;
     color: var(--ink-primary) !important;
     transform: translateX(2px) !important;
+  }
+
+  @media (hover: hover) {
+
+  .deck-branch-card:hover .btn-enter-dossier {
+    background: transparent !important;
+    border: none !important;
+    color: var(--ink-primary) !important;
+    transform: translateX(2px) !important;
+  }
   }
 
   .deck-card-perks-section {
@@ -1563,14 +1658,20 @@
   }
 
   .calm-reader {
-    padding: 16px !important;
+    padding: 18px 16px !important;
     margin: 0 !important;
-    border-radius: 12px !important;
+    border-radius: 14px !important;
   }
 
   .reading-pass1-layout {
+    display: flex !important;
+    flex-direction: column !important;
     gap: 12px !important;
     margin: 0 !important;
+  }
+
+  .reading-desktop-only {
+    display: none !important;
   }
 
   .collocations-mode-header {
@@ -1842,11 +1943,21 @@
 
 @media (max-width: 768px) {
   .analytics-dashboard-grid {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: minmax(0, 1fr) !important;
     padding: 8px 0 !important;
     gap: 16px !important;
     box-sizing: border-box !important;
     width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .analytics-visuals-col,
+  .analytics-serl-col,
+  .analytics-card {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-wrap: anywhere;
   }
 }
 
@@ -1965,6 +2076,10 @@
   .progression-modal-card {
     max-height: calc(100dvh - 32px);
     overflow-y: auto;
+  }
+
+  .progression-modal-card:has(.modal-scroll-body) {
+    overflow: hidden !important;
   }
 }
 
@@ -2193,8 +2308,11 @@
   width: 100% !important;
 }
 
+@media (hover: hover) {
+
 .mobile-sheet-row:hover {
   background: rgba(255, 255, 255, 0.08) !important;
+}
 }
 
 .mobile-sheet-row:active {
@@ -2238,7 +2356,7 @@
   flex-shrink: 0;
 }
 
-.mobile-sheet-row .row-val + .row-chev {
+.mobile-sheet-row .row-val+.row-chev {
   margin-left: 8px;
 }
 
@@ -2256,8 +2374,11 @@
   box-sizing: border-box;
 }
 
+@media (hover: hover) {
+
 .sheet-stat-card:hover {
   background: rgba(255, 255, 255, 0.08);
+}
 }
 
 .mobile-action-sheet .apple-modal-footer {
@@ -2328,29 +2449,11 @@ html[data-cognitive-mode="cockpit"] .gentle-only {
     box-sizing: border-box !important;
   }
 
-  /* Compact Reading Skim Timer Card */
+  /* Compact Reading Skim Timer Card — canonical layout lives in dossiers.css */
   .skim-timer-panel {
     padding: 10px 12px !important;
     gap: 8px !important;
     flex-wrap: wrap !important;
-  }
-
-  .skim-timer-actions {
-    display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important;
-    width: 100% !important;
-    gap: 8px !important;
-  }
-
-  .skim-timer-actions .hud-btn {
-    min-height: var(--touch-target-min, 44px) !important;
-    padding: 6px 10px !important;
-    border-radius: var(--radius-btn, 10px) !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    white-space: normal !important;
-    line-height: 1.2 !important;
-    text-align: center !important;
   }
 
   /* Collocations SRS / Lexicon mode switcher side-by-side with 50/50 uniform distribution */
@@ -2408,7 +2511,9 @@ html[data-cognitive-mode="cockpit"] .gentle-only {
   /* Habit tracker day picker: anti-truncation & 360px viewport grid fit */
   .day-picker-track .day-chip {
     min-width: var(--touch-target-min, 44px) !important;
-    width: 100% !important;
+    width: 44px !important;
+    flex: 0 0 44px !important;
+    scroll-snap-align: center;
     min-height: 44px !important;
     display: inline-flex !important;
     align-items: center !important;
@@ -2452,15 +2557,32 @@ html[data-cognitive-mode="cockpit"] .gentle-only {
   }
 }
 
-/* Progression modal on phones: sections keep their natural height (achievement tiers no longer spill out) and the card scrolls */
+/* Progression modal on phones: sections keep their natural height (achievement tiers no longer spill out) and the body scrolls while header stays pinned */
 @media (max-width: 768px) {
   .progression-modal-card {
     overflow-y: auto !important;
     padding-bottom: 24px !important;
   }
 
+  .progression-modal-card:has(.modal-scroll-body) {
+    overflow: hidden !important;
+    padding-bottom: 16px !important;
+  }
+
   .progression-modal-card>* {
     flex-shrink: 0 !important;
+  }
+
+  /* Sections inside the scrolling body keep full height; the badges list was squeezed to a sliver */
+  .progression-modal-body>* {
+    flex-shrink: 0 !important;
+  }
+
+  .progression-modal-card>.modal-scroll-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    flex-shrink: 1 !important;
+    padding-bottom: 8px !important;
   }
 }
 
@@ -2489,7 +2611,7 @@ html[data-cognitive-mode="cockpit"] .gentle-only {
 
   .skill-level-btn.active {
     background: var(--accent-gold, #a5b4fc) !important;
-    color: #080a0f !important;
+    color: var(--ink-inverted, #080a0f) !important;
     border: none !important;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
   }
@@ -2538,8 +2660,8 @@ html[data-cognitive-mode="cockpit"] .gentle-only {
   }
 
   .tenses-blank-marker {
-    border: 1px solid transparent !important;
-    background: var(--bg-surface-sunk) !important;
+    border-bottom: 2px solid var(--accent-gold) !important;
+    background: transparent !important;
   }
 
   .codex-formula-box {
@@ -2625,6 +2747,58 @@ html[data-cognitive-mode="cockpit"] .gentle-only {
     backdrop-filter: blur(12px) !important;
     -webkit-backdrop-filter: blur(12px) !important;
   }
+
+  /* Zero-scroll mobile compaction for single-task dossiers (#colloc, #listen, #tenses) */
+  .dossier-collocations .collocations-hero-banner,
+  .dossier-listening .listening-hero-banner,
+  .dossier-listening .listening-header-row,
+  .dossier-grammar .tenses-hero-banner {
+    display: none !important;
+  }
+
+  .dossier-collocations,
+  .dossier-listening,
+  .dossier-grammar {
+    gap: var(--gap-group, 8px) !important;
+  }
+
+  .dossier-collocations .collocations-mode-header,
+  .dossier-collocations .dossier-control-bar,
+  .dossier-listening .dossier-control-bar,
+  .dossier-grammar .dossier-control-bar {
+    gap: var(--gap-element, 6px) !important;
+  }
+
+  .dossier-collocations .atomic-card-container,
+  .dossier-collocations .card-face,
+  .dossier-listening .atomic-card-container,
+  .dossier-listening .card-face {
+    min-height: 0 !important;
+  }
+
+  .dossier-collocations .dossier-nav-bar {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  .dossier-grammar .tenses-telemetry-cluster {
+    margin-bottom: 2px !important;
+    padding: 4px 10px !important;
+  }
+
+  .dossier-grammar .tenses-card-question {
+    padding: 10px 12px !important;
+    gap: 6px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .dossier-grammar .tense-signal-callout {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    padding: 4px 10px !important;
+    margin-bottom: 2px !important;
+  }
 }
 
 /* Settings modal consolidated in hud-base.css */
@@ -2635,6 +2809,7 @@ html[data-cognitive-mode="cockpit"] .gentle-only {
   outline: none !important;
   box-shadow: none !important;
 }
+
 .completion-receipt-card.placement-quiz-card .hud-btn,
 .completion-receipt-card.placement-quiz-card .placement-option,
 .completion-receipt-card.placement-quiz-card .placement-skip {
@@ -2652,4 +2827,236 @@ html[data-cognitive-mode="cockpit"] .gentle-only {
   -webkit-line-clamp: unset !important;
   line-clamp: unset !important;
   max-width: 100% !important;
-}
+}
+
+/* Reading Dossier Editorial Overhaul */
+.dossier-reading .reading-topbar {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  margin-bottom: 8px !important;
+  min-height: 44px !important;
+  width: 100% !important;
+}
+
+.dossier-reading .reading-article-pill {
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  color: var(--ink-primary);
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.dossier-reading .reading-article-pill-label {
+  flex-shrink: 0;
+}
+
+.dossier-reading .reading-article-pill-time {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dossier-reading .reading-article-pill-caret {
+  flex-shrink: 0;
+}
+
+.dossier-reading .reading-article-pill-time,
+.dossier-reading .reading-article-pill-sep {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.dossier-reading .reading-topbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.dossier-reading .reading-skim-chip {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  color: var(--ink-primary);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.dossier-reading .reading-skim-chip.is-running {
+  background: color-mix(in srgb, var(--accent-gold) 18%, var(--bg-surface));
+  border-color: var(--accent-gold);
+  color: var(--accent-gold);
+}
+
+.dossier-reading .reading-pass-pills {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-bottom: 10px;
+  padding: 2px 0;
+}
+
+.dossier-reading .reading-pass-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.dossier-reading .reading-pass-pill {
+  flex: 1 0 auto;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.dossier-reading .reading-pass-pill.is-active {
+  background: color-mix(in srgb, var(--accent-gold) 16%, var(--bg-surface));
+  border-color: color-mix(in srgb, var(--accent-gold) 55%, transparent);
+  color: var(--ink-primary);
+}
+
+.dossier-reading .reading-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.dossier-reading .reading-genre-pill {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  background: color-mix(in srgb, var(--accent-gold) 12%, transparent);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.dossier-reading .reading-meta-dot {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.dossier-reading .reading-article-title {
+  margin-top: 4px;
+  margin-bottom: 14px;
+}
+
+.dossier-reading .reading-target-word {
+  background: color-mix(in srgb, var(--accent-gold) 13%, transparent);
+  border-bottom: 1.5px solid color-mix(in srgb, var(--accent-gold) 65%, transparent);
+  border-radius: 4px;
+  padding: 1px 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.dossier-reading .reading-sidebar-pane {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.dossier-reading .reading-gist-card {
+  border-left: 3px solid var(--accent-gold);
+}
+
+.dossier-reading .reading-gist-text {
+  font-size: var(--font-body-compact);
+  line-height: 1.55;
+  margin-top: 6px;
+}
+
+.dossier-reading .reading-vocab-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.dossier-reading .reading-vocab-chip {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface-sunk, var(--bg-canvas));
+  color: var(--ink-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dossier-reading .reading-checks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dossier-reading .comp-reveal-summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--accent-gold);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.dossier-reading .reading-proceed-btn {
+  width: 100%;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-weight: 700;
+}
+
+.reading-vocab-sheet-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 8px;
+}
+
+.reading-vocab-sheet-actions {
+  display: flex;
+  justify-content: flex-start;
+}

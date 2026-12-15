@@ -21,6 +21,9 @@ import { StorageManager } from '../utils/storage';
 import { ProgressionEngine } from '../core/progression-engine';
 import { ScrollAffordance } from '../core/scroll-affordance';
 import { t } from '../core/i18n';
+import { backStack } from '../core/back-stack';
+import { renderOverflowButton } from '../core/mobile-ui-kit';
+import { attachAutoEvaluate } from '../core/gesture-kit';
 
 export type MediationMode = 'TEXT_STREAMLINE' | 'DATA_EXPLAIN' | 'PRAGMATIC_REPAIR' | 'SPEED_BLITZ';
 
@@ -243,40 +246,18 @@ export class MediationDossier {
     this.container.innerHTML = '';
     const scenario = this.getCurrentScenario();
     if (!scenario) {
-      this.container.innerHTML = `<div class="dossier-empty-state">No mediation scenarios found for current filter.</div>`;
+      this.container.innerHTML = `<div class="dossier-empty-state">${t('mediation.no_scenarios', undefined, 'No scenarios found for this filter.')}</div>`;
       return this.container;
     }
 
     this.container.innerHTML = `
       <!-- Top Control Bar (Mode Tabs & Level Filter) -->
       <header class="mediation-control-bar" role="toolbar" aria-label="${t('mediation.toolbar_aria', undefined, 'Mediation Navigation Toolbar')}">
-        <div class="control-row">
-          <div class="mediation-category-selector" role="tablist" aria-label="${t('mediation.modes_aria', undefined, 'Mediation Modes')}">
-            <button class="hud-btn mode-tab ${this.currentMode === 'TEXT_STREAMLINE' ? 'active' : ''}" data-mode="TEXT_STREAMLINE" role="tab" aria-selected="${this.currentMode === 'TEXT_STREAMLINE'}">
-              ${icon('book', 12)} <span class="tab-label">${t('mediation.tab_streamline', undefined, 'Text Streamlining')}</span>
-            </button>
-            <button class="hud-btn mode-tab ${this.currentMode === 'DATA_EXPLAIN' ? 'active' : ''}" data-mode="DATA_EXPLAIN" role="tab" aria-selected="${this.currentMode === 'DATA_EXPLAIN'}">
-              ${icon('target', 12)} <span class="tab-label">Data &amp; Visuals</span>
-            </button>
-            <button class="hud-btn mode-tab ${this.currentMode === 'PRAGMATIC_REPAIR' ? 'active' : ''}" data-mode="PRAGMATIC_REPAIR" role="tab" aria-selected="${this.currentMode === 'PRAGMATIC_REPAIR'}">
-              ${icon('zap', 12)} <span class="tab-label">${t('mediation.tab_netiquette', undefined, 'Pragmatic Netiquette')}</span>
-            </button>
-            <button class="hud-btn mode-tab ${this.currentMode === 'SPEED_BLITZ' ? 'active' : ''}" data-mode="SPEED_BLITZ" role="tab" aria-selected="${this.currentMode === 'SPEED_BLITZ'}">
-              ${icon('clock', 12)} <span class="tab-label">${t('mediation.tab_blitz', undefined, 'Rapid Blitz')}</span>
-            </button>
-          </div>
-
-          <div class="mediation-pagination-cluster">
-            <button class="hud-btn btn-prev-scenario" title="${t('common.prev_scenario', undefined, 'Previous Scenario')}" aria-label="${t('common.prev_scenario', undefined, 'Previous Scenario')}" ${this.currentScenarioIndex === 0 ? 'disabled' : ''}>
-              ${icon('arrowLeft', 12)}
-            </button>
-            <span class="mediation-page-indicator">
-              ${t('mediation.scenario_progress', { current: this.currentScenarioIndex + 1, total: this.currentScenarios.length }, `Scenario <strong>${this.currentScenarioIndex + 1}</strong> of ${this.currentScenarios.length}`)}
-            </span>
-            <button class="hud-btn btn-next-scenario" title="${t('common.next_scenario', undefined, 'Next Scenario')}" aria-label="${t('common.next_scenario', undefined, 'Next Scenario')}" ${this.currentScenarioIndex >= this.currentScenarios.length - 1 ? 'disabled' : ''}>
-              ${icon('arrowRight', 12)}
-            </button>
-          </div>
+        <div class="control-row" style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+          <span class="mediation-page-indicator" style="font-size: 13px; font-weight: 700;">
+            ${this.currentMode === 'TEXT_STREAMLINE' ? t('mediation.tab_streamline', undefined, 'Text Streamlining') : this.currentMode === 'DATA_EXPLAIN' ? t('mediation.tab_data_visuals', undefined, 'Data & Visuals') : this.currentMode === 'PRAGMATIC_REPAIR' ? t('mediation.tab_netiquette', undefined, 'Pragmatic Netiquette') : t('mediation.tab_blitz', undefined, 'Rapid Blitz')} · ${this.currentScenarioIndex + 1}/${this.currentScenarios.length}
+          </span>
+          <div class="mediation-overflow-slot"></div>
         </div>
 
         <!-- Mobile Segmented Tab Selector (<768px viewport) -->
@@ -352,14 +333,8 @@ export class MediationDossier {
           </div>
 
           <div class="workbench-actions-bar">
-            <button class="hud-btn btn-evaluate-resolution" id="btn-evaluate" title="${t('mediation.eval_title', undefined, 'Evaluate Resolution against CEFR Mediation Rubric (Ctrl+Enter)')}">
-              ${icon('zap', 14)} <span class="btn-text">${t('mediation.evaluate_btn', undefined, 'Evaluate Response')} <span class="kbd-badge kbd-only">[Ctrl+Enter]</span></span>
-            </button>
-            <button class="hud-btn btn-toggle-exemplar" id="btn-exemplar" title="${t('mediation.inspect_exemplar_title', undefined, 'Inspect Exemplar Benchmark')}">
-              ${icon('eye', 14)} <span class="btn-text">${t('mediation.model_benchmark', undefined, 'Model Benchmark')}</span>
-            </button>
-            <button class="hud-btn btn-reset-draft" id="btn-reset" title="${t('mediation.clear_draft_title', undefined, 'Clear Draft')}">
-              ${icon('rotateCcw', 14)} <span class="btn-text">${t('mediation.clear_draft', undefined, 'Clear')}</span>
+            <button class="ui-primary-cta btn-evaluate-resolution" id="btn-evaluate" title="${t('mediation.eval_title', undefined, 'Evaluate Resolution against CEFR Mediation Rubric (Ctrl+Enter)')}">
+              ${icon('zap', 14)} <span class="btn-text">${t('mediation.evaluate_btn', undefined, 'Evaluate Response')}</span>
             </button>
           </div>
 
@@ -411,7 +386,7 @@ export class MediationDossier {
         <div class="placeholder-icon">${icon('target', 24)}</div>
         <div class="placeholder-title">${t('mediation.awaiting_eval', undefined, 'Awaiting Evaluation')}</div>
         <p class="placeholder-text">
-          Compose your synthesized resolution above and <span class="desktop-only">press <kbd>Ctrl+Enter</kbd> or </span>click <strong>Evaluate Response</strong> to inspect rubric feedback.
+          ${t('mediation.eval_prompt_hint', undefined, 'Write your response above and <span class="desktop-only">press <kbd>Ctrl+Enter</kbd> or </span>tap <strong>Evaluate</strong> to see your feedback.')}
         </p>
       </div>
     `;
@@ -516,23 +491,52 @@ export class MediationDossier {
       this.evaluateDraft();
     });
 
-    // Exemplar button
-    this.container.querySelector('#btn-exemplar')?.addEventListener('click', () => {
-      AudioSynthesizer.play('click');
-      this.toggleExemplarModal();
-    });
+    const actionsBar = this.container.querySelector('.workbench-actions-bar') as HTMLElement | null;
+    if (textarea && actionsBar) {
+      attachAutoEvaluate(textarea, {
+        delayMs: 1500,
+        minChars: 12,
+        barHost: actionsBar,
+        cancelLabel: t('common.cancel_auto_eval', undefined, 'Auto-evaluating... Tap to cancel'),
+        onTrigger: () => this.evaluateDraft(),
+      });
+    }
 
-    // Reset button
-    this.container.querySelector('#btn-reset')?.addEventListener('click', () => {
-      if (textarea) {
-        AudioSynthesizer.play('click');
-        textarea.value = '';
-        if (wordBadge) wordBadge.textContent = `0 / ${this.getCurrentScenario()?.targetWordRange[1] || 0} WORDS`;
-        const feedbackEl = this.container.querySelector('#mediation-feedback-console');
-        if (feedbackEl) feedbackEl.innerHTML = this.renderInitialFeedbackPlaceholder();
-        textarea.focus();
-      }
-    });
+    const overflowSlot = this.container.querySelector('.mediation-overflow-slot');
+    if (overflowSlot) {
+      const switchMode = (m: MediationMode) => {
+        if (m === this.currentMode) return;
+        this.currentMode = m;
+        this.filterScenarios();
+        this.lastEvaluation = null;
+        this.render();
+      };
+      overflowSlot.appendChild(
+        renderOverflowButton(t('mediation.modes_aria', undefined, 'Mediation Options'), [
+          { id: 'TEXT_STREAMLINE', label: t('mediation.tab_streamline', undefined, 'Text Streamlining'), active: this.currentMode === 'TEXT_STREAMLINE', onSelect: () => switchMode('TEXT_STREAMLINE') },
+          { id: 'DATA_EXPLAIN', label: t('mediation.tab_data_visuals', undefined, 'Data & Visuals'), active: this.currentMode === 'DATA_EXPLAIN', onSelect: () => switchMode('DATA_EXPLAIN') },
+          { id: 'PRAGMATIC_REPAIR', label: t('mediation.tab_netiquette', undefined, 'Pragmatic Netiquette'), active: this.currentMode === 'PRAGMATIC_REPAIR', onSelect: () => switchMode('PRAGMATIC_REPAIR') },
+          { id: 'SPEED_BLITZ', label: t('mediation.tab_blitz', undefined, 'Rapid Blitz'), active: this.currentMode === 'SPEED_BLITZ', onSelect: () => switchMode('SPEED_BLITZ') },
+          { id: 'prev-scen', label: t('common.prev_scenario', undefined, 'Previous Scenario'), disabled: this.currentScenarioIndex === 0, onSelect: () => { this.currentScenarioIndex--; this.lastEvaluation = null; this.render(); } },
+          { id: 'next-scen', label: t('common.next_scenario', undefined, 'Next Scenario'), disabled: this.currentScenarioIndex >= this.currentScenarios.length - 1, onSelect: () => { this.currentScenarioIndex++; this.lastEvaluation = null; this.render(); } },
+          { id: 'benchmark', label: t('mediation.model_benchmark', undefined, 'Model Benchmark'), onSelect: () => this.toggleExemplarModal() },
+          {
+            id: 'clear',
+            label: t('mediation.clear_draft', undefined, 'Clear'),
+            danger: true,
+            onSelect: () => {
+              if (textarea) {
+                textarea.value = '';
+                if (wordBadge) wordBadge.textContent = t('mediation.words_zero_counter', { max: this.getCurrentScenario()?.targetWordRange[1] || 0 }, `0 / ${this.getCurrentScenario()?.targetWordRange[1] || 0} WORDS`);
+                const feedbackEl = this.container.querySelector('#mediation-feedback-console');
+                if (feedbackEl) feedbackEl.innerHTML = this.renderInitialFeedbackPlaceholder();
+                textarea.focus();
+              }
+            },
+          },
+        ])
+      );
+    }
   }
 
   public handleGlobalKey(key: string): boolean {
@@ -800,22 +804,22 @@ export class MediationDossier {
         <!-- 4-Pillar CEFR Rubric Grid -->
         <div class="rubric-metrics-grid">
           <div class="metric-card ${evalResult.scoreFidelity >= 75 ? 'metric-good' : 'metric-warn'}">
-            <span class="metric-label">1. FIDELITY (F)</span>
+            <span class="metric-label">${t('mediation.metric_fidelity', undefined, '1. KEY IDEAS (F)')}</span>
             <span class="metric-val">${evalResult.scoreFidelity}%</span>
             <span class="metric-desc">${t('mediation.key_concepts_count', { matched: evalResult.matchedAnchors.length, total: scenario.keyAnchors.length }, `${evalResult.matchedAnchors.length}/${scenario.keyAnchors.length} key concepts`)}</span>
           </div>
           <div class="metric-card ${evalResult.scoreSelection >= 75 ? 'metric-good' : 'metric-warn'}">
-            <span class="metric-label">2. SELECTION (S)</span>
+            <span class="metric-label">${t('mediation.metric_selection', undefined, '2. CONCISENESS (S)')}</span>
             <span class="metric-val">${evalResult.scoreSelection}%</span>
             <span class="metric-desc">${t('mediation.words_compression', { words: evalResult.wordCount, ratio: evalResult.compressionRatio }, `${evalResult.wordCount} words (${evalResult.compressionRatio}% size)`)}</span>
           </div>
           <div class="metric-card ${evalResult.scoreReformulation >= 75 ? 'metric-good' : 'metric-warn'}">
-            <span class="metric-label">3. REFORMULATION (R)</span>
+            <span class="metric-label">${t('mediation.metric_reformulation', undefined, '3. OWN WORDS (R)')}</span>
             <span class="metric-val">${evalResult.scoreReformulation}%</span>
             <span class="metric-desc">${evalResult.verbatimPenalties.length === 0 ? t('mediation.zero_verbatim', undefined, 'Zero verbatim leaks') : t('mediation.verbatim_leaks_count', { count: evalResult.verbatimPenalties.length }, `${evalResult.verbatimPenalties.length} leaks`)}</span>
           </div>
           <div class="metric-card ${evalResult.scoreRegister >= 75 ? 'metric-good' : 'metric-warn'}">
-            <span class="metric-label">4. REGISTER (A)</span>
+            <span class="metric-label">${t('mediation.metric_register', undefined, '4. TONE (A)')}</span>
             <span class="metric-val">${evalResult.scoreRegister}%</span>
             <span class="metric-desc">${t('mediation.tone_netiquette', undefined, 'Tone & Netiquette')}</span>
           </div>
@@ -826,7 +830,7 @@ export class MediationDossier {
           <div class="pragmatic-linter-alert">
             <span class="alert-icon">${icon('zap', 14)}</span>
             <div class="alert-content">
-              <strong>Pragmatic Tone Flags Detected:</strong>
+              <strong>${t('mediation.pragmatic_flags', undefined, 'Tone Check:')}</strong>
               <ul>
                 ${evalResult.pragmaticFlags.map(f => `
                   <li>Phrasing <code>"${this.escapeHtml(f.phrase)}"</code> reads harsh/curt. Suggestion: <em>"${this.escapeHtml(f.fix)}"</em></li>
@@ -841,7 +845,7 @@ export class MediationDossier {
           <div class="verbatim-linter-alert">
             <span class="alert-icon">⚠</span>
             <div class="alert-content">
-              <strong>Verbatim Copying Detected:</strong> Rephrase in your own words instead of copying source phrases:
+              <strong>${t('mediation.verbatim_copy', undefined, 'Copied Directly:')}</strong> ${t('mediation.verbatim_hint', undefined, 'Try paraphrasing in your own words instead of copying:')}
               <code>${this.escapeHtml(evalResult.verbatimPenalties.join(', '))}</code>
             </div>
           </div>
@@ -850,11 +854,11 @@ export class MediationDossier {
         <!-- Myers Word-Level Diff Preview -->
         <div class="myers-diff-preview-box">
           <div class="diff-header-row">
-            <span class="telemetry-label">[ MYERS WORD-LEVEL SEMANTIC DIFF (VS BENCHMARK) ]</span>
+            <span class="telemetry-label">${t('mediation.diff_header', undefined, 'WORD-BY-WORD COMPARISON (VS MODEL)')}</span>
             <div class="diff-legend">
-              <span class="legend-chip legend-match">Match</span>
-              <span class="legend-chip legend-insert">Your Synthesis</span>
-              <span class="legend-chip legend-delete">Benchmark Element</span>
+              <span class="legend-chip legend-match">${t('mediation.diff_match', undefined, 'Match')}</span>
+              <span class="legend-chip legend-insert">${t('mediation.diff_yours', undefined, 'Your Draft')}</span>
+              <span class="legend-chip legend-delete">${t('mediation.diff_model', undefined, 'Model')}</span>
             </div>
           </div>
           <div class="diff-stream-container">
@@ -878,21 +882,23 @@ export class MediationDossier {
 
     modal.innerHTML = `
       <div class="completion-receipt-card exemplar-modal-card">
-        <div class="telemetry-label" style="margin-bottom: 8px;">[EXEMPLAR MEDIATION BENCHMARK // ${scenario.level}]</div>
-        <h3 style="font-family: var(--font-mono); font-size: var(--font-body); font-weight: 700; margin-bottom: 12px; color: var(--accent-gold);">
-          ${scenario.title}
-        </h3>
-        
-        <div class="exemplar-text-box" style="background: var(--bg-surface-sunk); padding: 14px; border: 1px solid var(--border-subtle); border-radius: 6px; font-size: var(--font-h4); line-height: 1.6; margin-bottom: 16px; color: var(--ink-primary);">
-          "${this.escapeHtml(scenario.exemplarModel)}"
-        </div>
-
-        ${scenario.vietnameseExplanation ? `
-          <div class="vietnamese-pedagogy-box" style="background: var(--bg-surface); padding: 12px; border-left: 3px solid var(--accent-gold); margin-bottom: 16px; font-size: var(--font-body-compact); line-height: 1.5; color: var(--ink-secondary);">
-            <strong>Phân tích sư phạm (CEFR Companion 2020):</strong><br>
-            ${this.escapeHtml(scenario.vietnameseExplanation)}
+        <div class="telemetry-label" style="margin-bottom: 8px;">[${t('mediation.exemplar_header', { level: scenario.level }, `MODEL ANSWER · ${scenario.level}`)}]</div>
+        <div class="modal-scroll-body">
+          <h3 style="font-family: var(--font-mono); font-size: var(--font-body); font-weight: 700; margin-bottom: 12px; color: var(--accent-gold);">
+            ${scenario.title}
+          </h3>
+          
+          <div class="exemplar-text-box" style="background: var(--bg-surface-sunk); padding: 14px; border: 1px solid var(--border-subtle); border-radius: 6px; font-size: var(--font-h4); line-height: 1.6; margin-bottom: 16px; color: var(--ink-primary);">
+            "${this.escapeHtml(scenario.exemplarModel)}"
           </div>
-        ` : ''}
+
+          ${scenario.vietnameseExplanation ? `
+            <div class="vietnamese-pedagogy-box" style="background: var(--bg-surface); padding: 12px; border-left: 3px solid var(--accent-gold); margin-bottom: 4px; font-size: var(--font-body-compact); line-height: 1.5; color: var(--ink-secondary);">
+              <strong>${t('mediation.pedagogy_label', undefined, 'Teaching Note (CEFR Companion 2020):')}</strong><br>
+              ${this.escapeHtml(scenario.vietnameseExplanation)}
+            </div>
+          ` : ''}
+        </div>
 
         <div class="apple-modal-footer">
           <button type="button" class="apple-bottom-close-btn btn-close-modal">
@@ -903,6 +909,7 @@ export class MediationDossier {
     `;
 
     const closeModal = () => {
+      backStack.remove('mediation-exemplar-modal');
       window.removeEventListener('keydown', onKeyDown, true);
       modal.remove();
     };
@@ -915,6 +922,10 @@ export class MediationDossier {
       }
     };
     window.addEventListener('keydown', onKeyDown, true);
+    backStack.push('mediation-exemplar-modal', () => {
+      closeModal();
+      return true;
+    });
 
     modal.addEventListener('click', (e) => {
       if (e.target === modal) {

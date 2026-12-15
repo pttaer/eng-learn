@@ -9,6 +9,8 @@
  * 100% offline, zero external dependencies.
  */
 
+import { t } from './i18n';
+
 export interface ArticulatoryProfile {
   symbol: string;
   ipa: string;
@@ -255,7 +257,7 @@ export class ArticulatoryBiomechanics {
    */
   public static getProfile(symbol: string): ArticulatoryProfile | null {
     const clean = symbol.replace(/[\/\[\]]/g, '').trim();
-    return PHONEME_PROFILES[clean] || null;
+    return PHONEME_PROFILES[clean] || PHONEME_PROFILES[clean.replace(/:/g, 'ː')] || null;
   }
 
   /**
@@ -302,32 +304,32 @@ export class ArticulatoryBiomechanics {
     const jawAdjustment = formatDeltaAdjustment(
       deltaF1,
       90,
-      d => `Your jaw is dropped too low by ~${(d / 200).toFixed(1)}cm. Close your lower jaw slightly and elevate your tongue blade.`,
-      d => `Your jaw is too closed / tongue too high. Drop your lower jaw lower by ~${(d / 180).toFixed(1)}cm and flatten the tongue floor.`,
-      'Jaw aperture is on target.'
+      d => t('speaking.bio_jaw_too_open', { cm: (d / 200).toFixed(1) }, `Your jaw is too open (~${(d / 200).toFixed(1)}cm). Close your mouth slightly.`),
+      d => t('speaking.bio_jaw_too_closed', { cm: (d / 180).toFixed(1) }, `Your jaw is too closed. Open your mouth a bit more (~${(d / 180).toFixed(1)}cm).`),
+      t('speaking.bio_jaw_ok', undefined, 'Jaw opening is right on target.')
     );
 
     const tongueAdjustment = formatDeltaAdjustment(
       deltaF2,
       130,
-      'Your tongue is too far forward. Pull the tongue body backward toward the velum (soft palate).',
-      'Your tongue is retracted too far back. Push the tongue blade forward toward the front teeth.',
-      'Tongue posture is well aligned.'
+      t('speaking.bio_tongue_forward', undefined, 'Your tongue is too far forward. Pull it slightly back.'),
+      t('speaking.bio_tongue_back', undefined, 'Your tongue is too far back. Push the tip slightly toward your front teeth.'),
+      t('speaking.bio_tongue_ok', undefined, 'Tongue position looks good.')
     );
 
     const lipAdjustment = deltaF2 > 130 && (profile.lipPosture === 'rounded' || profile.lipPosture === 'protruded')
-      ? 'Round and protrude your lips more tightly into an "O" shape.'
+      ? t('speaking.bio_lip_round', undefined, 'Round your lips more into an "O" shape.')
       : deltaF2 < -130 && profile.lipPosture === 'spread'
-      ? 'Spread your lips wider horizontally into a clearer smile.'
-      : 'Lip posture is correct.';
+      ? t('speaking.bio_lip_spread', undefined, 'Stretch your lips wider like a gentle smile.')
+      : t('speaking.bio_lip_ok', undefined, 'Lip shape is right.');
 
     const isWithinAcousticTarget = Math.abs(deltaF1) <= 90 && Math.abs(deltaF2) <= 130;
 
     let overallBiomechanicalSummary = '';
     if (isWithinAcousticTarget) {
-      overallBiomechanicalSummary = `✓ Superb resonance! F1 (${measuredF1}Hz) and F2 (${measuredF2}Hz) match the target acoustic envelope for ${profile.ipa}.`;
+      overallBiomechanicalSummary = t('speaking.bio_summary_match', { f1: measuredF1, f2: measuredF2, ipa: profile.ipa }, `✓ Nice! Your sound matches ${profile.ipa} well (F1: ${measuredF1}Hz, F2: ${measuredF2}Hz).`);
     } else {
-      overallBiomechanicalSummary = `Acoustic deviation detected (ΔF1: ${deltaF1 > 0 ? '+' : ''}${deltaF1}Hz, ΔF2: ${deltaF2 > 0 ? '+' : ''}${deltaF2}Hz). Follow physical adjustments above to align vocal tract resonance.`;
+      overallBiomechanicalSummary = t('speaking.bio_summary_adjust', { df1: `${deltaF1 > 0 ? '+' : ''}${deltaF1}`, df2: `${deltaF2 > 0 ? '+' : ''}${deltaF2}` }, `Slightly off target (ΔF1: ${deltaF1 > 0 ? '+' : ''}${deltaF1}Hz, ΔF2: ${deltaF2 > 0 ? '+' : ''}${deltaF2}Hz). Try the mouth tips above.`);
     }
 
     return {

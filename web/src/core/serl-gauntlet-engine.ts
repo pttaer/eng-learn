@@ -25,14 +25,15 @@ export type ErrorCategory =
   | 'PRAGMATIC_REGISTER'
   | 'EXAM_STRATEGY';
 
+import { t } from './i18n';
+
 export type RehabStage = 'spot' | 'repair' | 'transfer';
 
 export interface SerlErrorRecord {
   id: string;
-  sourceModule: string; // 'grammar' | 'vocab' | 'reading' | 'writing' | 'speaking' | 'mediation' | 'ielts'
+  sourceModule: string; // 'grammar' | 'vocab' | 'reading' | 'writing' | 'speaking' | 'mediation'
   category: ErrorCategory;
   cefrLevel: Cefr;
-  ieltsBandEquivalent: number;
   prompt: string;
   learnerInput: string;
   expectedOutput: string;
@@ -143,7 +144,6 @@ export class SerlGauntletEngine {
     sourceModule: string;
     category: ErrorCategory;
     cefrLevel: Cefr;
-    ieltsBandEquivalent?: number;
     prompt: string;
     learnerInput: string;
     expectedOutput: string;
@@ -173,7 +173,6 @@ export class SerlGauntletEngine {
         sourceModule: input.sourceModule,
         category: input.category,
         cefrLevel: input.cefrLevel,
-        ieltsBandEquivalent: input.ieltsBandEquivalent ?? this.cefrToBand(input.cefrLevel),
         prompt: input.prompt,
         learnerInput: input.learnerInput,
         expectedOutput: input.expectedOutput,
@@ -210,7 +209,7 @@ export class SerlGauntletEngine {
     if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
       try {
         window.dispatchEvent(new CustomEvent('serl-error-recorded', { detail: { record } }));
-      } catch {}
+      } catch { }
     }
 
     return record;
@@ -233,8 +232,8 @@ export class SerlGauntletEngine {
     const stage: RehabStage = record.rehabStreak === 0
       ? 'spot'
       : record.rehabStreak === 1
-      ? 'repair'
-      : 'transfer';
+        ? 'repair'
+        : 'transfer';
 
     if (stage === 'spot') {
       return this.buildSpotDrill(record);
@@ -262,8 +261,8 @@ export class SerlGauntletEngine {
       stage: 'spot',
       category: record.category,
       cefrLevel: record.cefrLevel,
-      instructions: 'STAGE 1: SPOT THE FLAW — Identify the erroneous or non-standard token in this context.',
-      prompt: `Context: "${record.prompt}"\nWhich token represents the error that occurred?`,
+      instructions: t('serl.stage1_inst', undefined, 'STAGE 1: SPOT THE ERROR. Find the incorrect word or phrase in this sentence.'),
+      prompt: t('serl.stage1_prompt', { prompt: record.prompt }, `Context: "${record.prompt}"\nWhich part has the error?`),
       options: rotatedOptions,
       targetToken: flawed,
       expectedAnswer: flawed, // Learner must spot the flawed token
@@ -289,7 +288,7 @@ export class SerlGauntletEngine {
       stage: 'repair',
       category: record.category,
       cefrLevel: record.cefrLevel,
-      instructions: 'STAGE 2: CONTRASTIVE REPAIR — Fill in the correct target structure or preposition.',
+      instructions: t('serl.stage2_inst', undefined, 'STAGE 2: FIX THE ERROR. Fill in the correct structure or preposition.'),
       prompt: cloze,
       clozeTemplate: cloze,
       targetToken: correct,
@@ -307,8 +306,8 @@ export class SerlGauntletEngine {
       stage: 'transfer',
       category: record.category,
       cefrLevel: record.cefrLevel,
-      instructions: 'STAGE 3: GENERATIVE PRODUCTION — Type the correct canonical construction to seal engram mastery.',
-      prompt: `Apply the rule: "${record.explanation}".\nProvide the correct phrase for: "${record.prompt}"`,
+      instructions: t('serl.stage3_inst', undefined, 'STAGE 3: WRITE IT YOURSELF. Type the correct sentence to lock it in.'),
+      prompt: t('serl.stage3_prompt', { explanation: record.explanation, prompt: record.prompt }, `Apply the rule: "${record.explanation}".\nWrite the correct phrase for: "${record.prompt}"`),
       expectedAnswer: record.expectedOutput,
       l1Tip: record.l1VietnameseTip,
       timeLimitSec: 30
@@ -329,7 +328,7 @@ export class SerlGauntletEngine {
         newStreak: 0,
         graduated: false,
         nextDueTimestamp: Date.now(),
-        feedback: 'Error record not found.'
+        feedback: t('serl.not_found', undefined, 'Error record not found.')
       };
     }
 
@@ -363,7 +362,7 @@ export class SerlGauntletEngine {
           newStreak: record.rehabStreak,
           graduated: true,
           nextDueTimestamp: record.nextDueTimestamp,
-          feedback: `☆ ENGRAM SEALED! "${record.expectedOutput}" successfully rehabilitated and graduated from the active Gauntlet.`
+          feedback: t('serl.graduated', { output: record.expectedOutput }, `MASTERED! "${record.expectedOutput}" has been cleared from your active review list.`)
         };
       } else {
         // Advance to next interval
@@ -381,7 +380,7 @@ export class SerlGauntletEngine {
           graduated: false,
           nextStage,
           nextDueTimestamp: record.nextDueTimestamp,
-          feedback: `✓ Correct! Advanced to Streak ${record.rehabStreak}/3. Next interval: ${record.intervalHours}h.`
+          feedback: t('serl.correct_streak', { streak: record.rehabStreak, hours: record.intervalHours }, `✓ Correct! Streak ${record.rehabStreak}/3. Next review in ${record.intervalHours}h.`)
         };
       }
     } else {
@@ -402,7 +401,7 @@ export class SerlGauntletEngine {
         graduated: false,
         nextStage: 'spot',
         nextDueTimestamp: record.nextDueTimestamp,
-        feedback: `✗ Incorrect. Expected: "${currentDrill.expectedAnswer}". Streak reset to 0; re-queued in 1 hour.`
+        feedback: t('serl.incorrect_reset', { expected: currentDrill.expectedAnswer }, `✗ Incorrect. Expected: "${currentDrill.expectedAnswer}". Streak reset to 0; review again in 1 hour.`)
       };
     }
   }
@@ -413,7 +412,7 @@ export class SerlGauntletEngine {
         window.dispatchEvent(new CustomEvent('serl-drill-completed', {
           detail: { record, success, graduated }
         }));
-      } catch {}
+      } catch { }
     }
   }
 
@@ -490,18 +489,6 @@ export class SerlGauntletEngine {
   }
 
   // --- Helper methods ---
-
-  private static cefrToBand(cefr: Cefr): number {
-    switch (cefr) {
-      case 'A1': return 3.5;
-      case 'A2': return 4.5;
-      case 'B1': return 5.5;
-      case 'B2': return 6.5;
-      case 'C1': return 7.5;
-      case 'C2': return 8.5;
-      default: return 5.0;
-    }
-  }
 
   private static categoryToErrorCode(category: ErrorCategory): any {
     switch (category) {

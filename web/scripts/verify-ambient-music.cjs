@@ -160,26 +160,14 @@ it('Verifies smooth 1.5s crossfade envelope and pop-free gain ramping', () => {
 // -----------------------------------------------------------------------------
 // 5. Header HUD UI Bindings & Dual Volume Sliders
 // -----------------------------------------------------------------------------
-it('Verifies Header HUD ambient music toggle button in header-hud.ts', () => {
-  const file = path.join(__dirname, '../src/modules/header-hud.ts');
-  const code = fs.readFileSync(file, 'utf8');
+it('Verifies Soundscape controls & dual volume sliders live cleanly in settings-dossier.ts', () => {
+  const settingsFile = path.join(__dirname, '../src/modules/settings-dossier.ts');
+  const code = fs.readFileSync(settingsFile, 'utf8');
 
-  // Button markup
-  assert(code.includes('btn-ambient-music'), 'header-hud.ts must render button with class .btn-ambient-music');
-  assert(code.includes('icon(\'music\''), 'ambient music button must render music icon');
-
-  // Button interaction & cycling
-  assert(code.includes('ambientMusicEngine.cycleMode()'), 'ambient music button click must call cycleMode()');
-});
-
-it('Verifies Settings modal contains dual volume sliders and mode select', () => {
-  const file = path.join(__dirname, '../src/modules/header-hud.ts');
-  const code = fs.readFileSync(file, 'utf8');
-
-  // Sliders and select markup
-  assert(code.includes('id="sfx-volume-slider"'), 'Settings modal must contain #sfx-volume-slider');
-  assert(code.includes('id="music-volume-slider"'), 'Settings modal must contain #music-volume-slider');
-  assert(code.includes('id="music-mode-select"'), 'Settings modal must contain #music-mode-select');
+  // Sliders and select markup in SettingsDossier
+  assert(code.includes('id="settings-sfx-slider"'), 'SettingsDossier must contain #settings-sfx-slider');
+  assert(code.includes('id="settings-music-slider"'), 'SettingsDossier must contain #settings-music-slider');
+  assert(code.includes('id="settings-soundscape-select"'), 'SettingsDossier must contain #settings-soundscape-select');
 
   // Event bindings
   assert(code.includes('AudioSynthesizer.setMasterVolume'), 'sfx slider must bind to AudioSynthesizer.setMasterVolume');

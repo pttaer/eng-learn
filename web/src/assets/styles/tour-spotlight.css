@@ -44,7 +44,7 @@
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--accent-gold);
   border-radius: var(--radius-sm, 8px);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), 0 0 16px color-mix(in srgb, var(--accent-gold) 20%, transparent);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
   padding: 16px 16px;
   display: flex;
   flex-direction: column;
@@ -82,7 +82,7 @@
   position: fixed;
   border-radius: var(--radius-sm, 8px);
   /* Static deep dark curtain shadow with frosted blur clearance */
-  box-shadow: 0 0 0 9999px rgba(5, 7, 13, 0.65), 0 0 16px var(--accent-gold);
+  box-shadow: 0 0 0 9999px rgba(5, 7, 13, 0.65);
   border: 2px solid var(--accent-gold);
   pointer-events: auto;
   cursor: pointer;
@@ -97,9 +97,12 @@
   will-change: top, left, width, height;
 }
 
+@media (hover: hover) {
+
 .tour-spotlight:hover {
   border-color: #ffffff;
-  box-shadow: 0 0 0 9999px rgba(10, 10, 12, 0.85), 0 0 28px var(--accent-gold), inset 0 0 18px rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 9999px rgba(10, 10, 12, 0.85);
+}
 }
 
 .tour-spotlight:active {
@@ -203,6 +206,7 @@
   z-index: 3;
   width: min(400px, calc(100vw - 28px));
   max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
   box-sizing: border-box;
   overflow-y: auto;
   background: var(--bg-card, #182030);
@@ -210,7 +214,7 @@
   -webkit-backdrop-filter: blur(16px);
   border: 1.5px solid var(--accent-gold);
   border-radius: var(--radius-squircle-md, 16px);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 24px color-mix(in srgb, var(--accent-gold) 25%, transparent);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
   padding: 16px 20px;
   display: flex;
   flex-direction: column;
@@ -320,9 +324,12 @@
   transition: color 0.15s ease, background-color 0.15s ease;
 }
 
+@media (hover: hover) {
+
 .tour-card-close:hover {
   color: var(--ink-primary);
   background-color: var(--border-hairline, rgba(255, 255, 255, 0.08));
+}
 }
 
 /* Tour Card Content */
@@ -420,11 +427,21 @@
   box-sizing: border-box;
 }
 
+.tour-btn:focus-visible,
+.tour-card-btn:focus-visible,
+.tour-card-actions .ctrl:focus-visible {
+  background: color-mix(in srgb, var(--accent-gold) 15%, var(--bg-surface));
+  border-color: var(--accent-gold);
+}
+
+@media (hover: hover) {
+
 .tour-btn:hover,
 .tour-card-btn:hover,
 .tour-card-actions .ctrl:hover {
   background: color-mix(in srgb, var(--accent-gold) 15%, var(--bg-surface));
   border-color: var(--accent-gold);
+}
 }
 
 .tour-btn-primary,
@@ -438,6 +455,19 @@
   box-shadow: 0 2px 8px color-mix(in srgb, var(--accent-gold) 35%, transparent);
 }
 
+.tour-btn-primary:focus-visible,
+.tour-card-btn.primary:focus-visible,
+.tour-btn-next:focus-visible,
+.tour-card-actions .ctrl-primary:focus-visible {
+  background: var(--accent-star, #c4b5fd);
+  border-color: var(--accent-star, #c4b5fd);
+  color: var(--bg-canvas, #080a0f);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--accent-gold) 45%, transparent);
+}
+
+@media (hover: hover) {
+
 .tour-btn-primary:hover,
 .tour-card-btn.primary:hover,
 .tour-btn-next:hover,
@@ -447,6 +477,7 @@
   color: var(--bg-canvas, #080a0f);
   transform: translateY(-1px);
   box-shadow: 0 4px 14px color-mix(in srgb, var(--accent-gold) 45%, transparent);
+}
 }
 
 /* Fullscreen Confetti Particle Canvas */

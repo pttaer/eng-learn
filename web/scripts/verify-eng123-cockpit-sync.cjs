@@ -67,11 +67,10 @@ assert.ok(mockSrc.includes('btn-launch-cockpit-mock'), 'Mock view must provide l
 console.log('✓ 6. IELTS Mock View cockpit integration verified.');
 
 // 7. Header HUD & Settings Modal Profile Export/Import
-assert.ok(hudSrc.includes('btn-export-profile'), 'Header HUD must include btn-export-profile');
-assert.ok(hudSrc.includes('btn-import-profile'), 'Header HUD must include btn-import-profile');
-assert.ok(hudSrc.includes('hud-profile-file-input'), 'Header HUD must include hud-profile-file-input file picker');
-assert.ok(hudSrc.includes('btn-profile-export'), 'Settings modal must include btn-profile-export');
-assert.ok(hudSrc.includes('btn-profile-import'), 'Settings modal must include btn-profile-import');
+const settingsSrc = fs.readFileSync(path.join(WEB_ROOT, 'src', 'modules', 'settings-dossier.ts'), 'utf8');
+assert.ok(settingsSrc.includes('btn-export-profile'), 'Settings dossier must include btn-export-profile');
+assert.ok(settingsSrc.includes('btn-import-profile'), 'Settings dossier must include btn-import-profile');
+assert.ok(settingsSrc.includes('settings-file-input'), 'Settings dossier must include settings-file-input file picker');
 assert.ok(hudSrc.includes('static exportUnifiedProfile('), 'HeaderHUD must export static exportUnifiedProfile');
 assert.ok(hudSrc.includes('static async importUnifiedProfile('), 'HeaderHUD must export static importUnifiedProfile');
 assert.ok(hudSrc.includes('static showStatusDialog('), 'HeaderHUD must export static showStatusDialog');

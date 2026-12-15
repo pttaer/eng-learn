@@ -1,4 +1,5 @@
 import { PlacementQuiz } from './modules/placement-quiz';
+import { OnboardingCheckin } from './modules/onboarding-checkin';
 import { MultiSkillQuizModal } from './modules/multi-skill-quiz-modal';
 import { icon } from './utils/icons';
 import { illustration } from './utils/illustrations';
@@ -6,20 +7,23 @@ import { AudioSynthesizer } from './core/audio-synthesizer';
 import { AcousticHaptics } from './core/acoustic-haptics';
 import { CursorTracker } from './core/cursor-tracker';
 import { PerspectiveCanvas } from './core/perspective-canvas';
-import { Router, RouteId } from './core/router';
+import { Router, RouteId, HubTabId, getParentHub, isHubUnlocked } from './core/router';
+import { backStack } from './core/back-stack';
 import { MotionEngine } from './core/motion-engine';
-import { HeaderHUD } from './modules/header-hud';
+import { HeaderHUD, getRouteName } from './modules/header-hud';
 import { CornerCompass } from './modules/corner-compass';
+import { SkillsHubView, WordsHubView, MeHubView, renderIosBackBar } from './modules/ios-hubs';
+import {
+  GuideFeatureId,
+  checkAndFormatTierUnlock,
+  getPendingDiscoveryChoice,
+  hasContextualTip,
+  recordCompletedSession,
+  renderContextualTip,
+  unlockPack,
+  type DiscoveryPackId,
+} from './core/progressive-guide';
 import { SkillTreeView } from './modules/skill-tree-view';
-import { ReadingDossier } from './modules/reading-dossier';
-import { WritingDossier } from './modules/writing-dossier';
-import { ListeningDossier } from './modules/listening-dossier';
-import { SpeakingDossier } from './modules/speaking-dossier';
-import { VocabularyDossier } from './modules/vocabulary-dossier';
-import { CollocationsDossier } from './modules/collocations-dossier';
-import { GrammarDossier } from './modules/grammar-dossier';
-import { TensesDossier } from './modules/tenses-dossier';
-import { MissionLog } from './modules/mission-log';
 import { StorageManager } from './utils/storage';
 import { registerServiceWorker } from './core/pwa';
 import { ParticleCanvas } from './core/particle-canvas';
@@ -29,17 +33,12 @@ import { ProgressionModal } from './modules/progression-modal';
 import { ZenMode } from './core/zen-mode';
 import { LexiconDrawer } from './modules/lexicon-drawer';
 import { FloatingNote } from './modules/floating-note';
-import { BlitzDossier } from './modules/blitz-dossier';
-import { MediationDossier } from './modules/mediation-dossier';
-import { DrillsDossier } from './modules/drills-dossier';
-import { AnalyticsDossier } from './modules/analytics-dossier';
-import { ExamCockpitDossier } from './modules/exam-cockpit-dossier';
-import { SettingsDossier } from './modules/settings-dossier';
 import { SerlGauntletEngine } from './core/serl-gauntlet-engine';
 import { HapticEngine } from './core/haptic-engine';
 import { CommuteAudioPlayer } from './core/commute-audio-player';
 import { MistakeVault } from './core/mistake-vault';
 import { CardTiltController, NebulaCanvas } from './core/perspective-canvas';
+import { attachElasticScroll, attachTabSwipe } from './core/gesture-kit';
 import { NotificationEngine } from './core/notification-engine';
 import { UsageTracker } from './core/usage-tracker';
 import { AmbientMusicEngine, ambientMusicEngine } from './core/ambient-music-engine';
@@ -49,7 +48,8 @@ import { ConstellationEngine } from './modules/constellation-engine';
 import { ScrollAffordance } from './core/scroll-affordance';
 import { syncAndroidWidget, WidgetBridge } from './core/widget-bridge';
 import { I18n, t, LOCALE_EVENT } from './core/i18n';
-import collocationsData from './assets/data/collocations.json';
+import { FontManager } from './core/font-preset';
+import { DOSSIERS, DOSSIER_ROUTES, DossierKey } from './core/route-manifest';
 import { AdversaryRegistry } from './core/adversary/adversary-registry';
 import { AmbushController } from './core/adversary/ambush-controller';
 import { InterceptionModal } from './core/adversary/ui/interception-modal';
@@ -68,11 +68,6 @@ import { InterceptionModal } from './core/adversary/ui/interception-modal';
 (window as any).ZenMode = ZenMode;
 (window as any).LexiconDrawer = LexiconDrawer;
 (window as any).FloatingNote = FloatingNote;
-(window as any).BlitzDossier = BlitzDossier;
-(window as any).MediationDossier = MediationDossier;
-(window as any).AnalyticsDossier = AnalyticsDossier;
-(window as any).ExamCockpitDossier = ExamCockpitDossier;
-(window as any).SettingsDossier = SettingsDossier;
 (window as any).SerlGauntletEngine = SerlGauntletEngine;
 (window as any).MultiSkillQuizModal = MultiSkillQuizModal;
 (window as any).PlacementQuiz = PlacementQuiz;
@@ -100,31 +95,56 @@ class App {
   private perspectiveCanvas: PerspectiveCanvas;
 
   private skillTreeView: SkillTreeView;
-  private readingDossier: ReadingDossier;
-  private writingDossier: WritingDossier;
-  private listeningDossier: ListeningDossier;
-  private speakingDossier: SpeakingDossier;
-  private vocabularyDossier: VocabularyDossier;
-  private collocationsDossier: CollocationsDossier;
-  private grammarDossier: GrammarDossier;
-  private tensesDossier: TensesDossier;
-  private missionLog: MissionLog;
-  private blitzDossier: BlitzDossier;
-  private mediationDossier: MediationDossier;
-  private drillsDossier: DrillsDossier;
-  private analyticsDossier: AnalyticsDossier;
-  private examCockpit: ExamCockpitDossier;
-  private settingsDossier: SettingsDossier;
+  private skillsHubView: SkillsHubView;
+  private wordsHubView: WordsHubView;
+  private meHubView: MeHubView;
+  /** Lazily created dossier instances (route manifest driven). */
+  private dossiers = new Map<DossierKey, Promise<any>>();
+  private loadedDossiers = new Map<DossierKey, any>();
+  /** Incremented per route change; stale async loads bail out. */
+  private navSeq = 0;
 
   private workspaceMount: HTMLElement;
   private activeDossierHandle: any = null;
+  private lastHubIndex: number | null = null;
 
   constructor() {
     this.workspaceMount = document.getElementById('workspace-mount')!;
+    attachElasticScroll(this.workspaceMount);
+    const hubOrder: HubTabId[] = ['tree', 'skills', 'words', 'me'];
+    attachTabSwipe(this.workspaceMount, {
+      canSwipe: () => {
+        const cur = this.router.getCurrentRoute();
+        return (cur === 'tree' || cur === 'skills' || cur === 'words' || cur === 'me') &&
+          !(cur === 'tree' && this.skillTreeView.getViewMode() === '3d');
+      },
+      onNextTab: () => {
+        const cur = this.router.getCurrentRoute() as HubTabId;
+        const idx = hubOrder.indexOf(cur);
+        for (let i = idx + 1; i < hubOrder.length; i++) {
+          if (isHubUnlocked(hubOrder[i])) {
+            this.router.navigate(hubOrder[i]);
+            return;
+          }
+        }
+      },
+      onPrevTab: () => {
+        const cur = this.router.getCurrentRoute() as HubTabId;
+        const idx = hubOrder.indexOf(cur);
+        for (let i = idx - 1; i >= 0; i--) {
+          if (isHubUnlocked(hubOrder[i])) {
+            this.router.navigate(hubOrder[i]);
+            return;
+          }
+        }
+      },
+    });
 
-    // 0. Initialize theme
+    // 0. Initialize theme & font preset
     const savedTheme = localStorage.getItem('eng_theme') || 'dark';
     document.documentElement.setAttribute('data-theme', savedTheme);
+    FontManager.init();
+    (window as any).FontManager = FontManager;
     if (localStorage.getItem('eng_motion') === 'reduce') document.documentElement.dataset.motion = 'reduce';
 
     // 1. Initialize Subsystems
@@ -147,7 +167,18 @@ class App {
     }, { capture: true });
 
     const canvasEl = document.getElementById('canvas-2d') as HTMLCanvasElement;
-    this.perspectiveCanvas = new PerspectiveCanvas(canvasEl, collocationsData);
+    this.perspectiveCanvas = new PerspectiveCanvas(canvasEl);
+
+    const nebulaBgEl = document.getElementById('nebula-bg-canvas') as HTMLCanvasElement | null;
+    if (nebulaBgEl) {
+      new NebulaCanvas(nebulaBgEl);
+    }
+    // Defer the collocations payload until the shell has painted
+    const hydrateCanvas = () => import('./assets/data/collocations.json')
+      .then(m => this.perspectiveCanvas.setCollocations((m as any).default ?? m))
+      .catch(err => console.warn('[BOOT] Collocations hydrate failed:', err));
+    if ('requestIdleCallback' in window) (window as any).requestIdleCallback(hydrateCanvas, { timeout: 2000 });
+    else setTimeout(hydrateCanvas, 300);
 
     const confettiEl = document.getElementById('confettiCanvas') as HTMLCanvasElement;
     if (confettiEl) {
@@ -162,90 +193,16 @@ class App {
     document.getElementById('compass-mount')?.appendChild(this.cornerCompass.getElement());
     (window as any).CornerCompass = this.cornerCompass;
 
-    // 3. Initialize Study Dossiers (Skill Tree + 6 Pillars + Habits + Mediation + Analytics)
+    // 3. Initialize Study Dossiers & iOS Hubs
     this.skillTreeView = new SkillTreeView();
-    this.readingDossier = new ReadingDossier();
-    this.writingDossier = new WritingDossier();
-    this.listeningDossier = new ListeningDossier();
-    this.speakingDossier = new SpeakingDossier();
-    this.vocabularyDossier = new VocabularyDossier();
-    this.collocationsDossier = new CollocationsDossier();
-    this.grammarDossier = new GrammarDossier();
-    this.tensesDossier = new TensesDossier();
-    this.tensesDossier.onNavigateBackToGrammar = () => this.router.navigate('grammar');
-    this.missionLog = new MissionLog();
-    this.blitzDossier = new BlitzDossier();
-    this.mediationDossier = new MediationDossier();
-    this.drillsDossier = new DrillsDossier();
-    this.analyticsDossier = new AnalyticsDossier();
-    this.examCockpit = new ExamCockpitDossier();
-    this.settingsDossier = new SettingsDossier();
+    this.skillsHubView = new SkillsHubView();
+    this.wordsHubView = new WordsHubView();
+    this.meHubView = new MeHubView();
     (window as any).__singularityApp = this;
-
-    // Bind Completion Rituals
-    this.examCockpit.onTestSubmitted = () => {
-      ProgressionEngine.recordActivity('studio', 2);
-      ProgressionEngine.addXP(150);
-      this.showCompletionReceipt('IELTS // CD-EXAM SIMULATION SUBMITTED');
-    };
-    this.mediationDossier.onBatchComplete = () => {
-      ProgressionEngine.recordActivity('studio', 1);
-      ProgressionEngine.addXP(65);
-      this.showCompletionReceipt('MEDIATE // CEFR SPLIT-SCREEN WORKBENCH COMPLETE');
-    };
-    this.blitzDossier.onBatchComplete = () => {
-      this.showCompletionReceipt('BLITZ // 60-SECOND SPRINT COMPLETE');
-    };
-    this.readingDossier.onBatchComplete = () => {
-      ProgressionEngine.recordActivity('reading', 1);
-      ProgressionEngine.addXP(50);
-      this.showCompletionReceipt('READ // INTENSIVE 4-PASS COMPLETE');
-    };
-    this.writingDossier.onBatchComplete = () => {
-      ProgressionEngine.recordActivity('copywork', 1);
-      ProgressionEngine.addXP(75);
-      this.showCompletionReceipt('WRITE // FRANKLIN COPYWORK COMPLETE');
-    };
-    this.listeningDossier.onBatchComplete = () => {
-      ProgressionEngine.recordActivity('studio', 1);
-      ProgressionEngine.addXP(50);
-      this.showCompletionReceipt('LISTEN // ACTIVE TRANSCRIPTION COMPLETE');
-    };
-    this.speakingDossier.onBatchComplete = () => {
-      ProgressionEngine.recordActivity('studio', 1);
-      ProgressionEngine.addXP(75);
-      this.showCompletionReceipt('SPEAK // 4-3-2 DRILL COMPLETE');
-    };
-    this.vocabularyDossier.onBatchComplete = () => {
-      ProgressionEngine.recordActivity('srs', 5);
-      ProgressionEngine.addXP(50);
-      this.showCompletionReceipt('VOCAB // ROGUELIKE RUN COMPLETE');
-    };
-    this.collocationsDossier.onBatchComplete = () => {
-      ProgressionEngine.recordActivity('srs', 10);
-      ProgressionEngine.addXP(50);
-      this.showCompletionReceipt('COLLOC // 1,000 VAULT BATCH COMPLETE');
-    };
-    this.grammarDossier.onBatchComplete = () => {
-      ProgressionEngine.recordActivity('studio', 1);
-      ProgressionEngine.addXP(50);
-      this.showCompletionReceipt('GRAMMAR // ADVANCED SYNTACTIC MATRIX COMPLETE');
-    };
-    this.missionLog.onDayCompleted = (day) => {
-      ProgressionEngine.addXP(100);
-      this.showCompletionReceipt(`MISSION DAY ${day}`);
-    };
 
     // 4. Initialize Router
     this.router = new Router();
     this.router.setBeforeNavigate(async (toRoute) => {
-      if (this.activeDossierHandle && typeof this.activeDossierHandle.canDeactivate === 'function') {
-        const allowed = await this.activeDossierHandle.canDeactivate(toRoute);
-        if (!allowed) return false;
-      }
-      return true;
-    });
-    this.router.setBeforeNavigate(async (toRoute, _fromRoute) => {
       if (this.activeDossierHandle && typeof this.activeDossierHandle.canDeactivate === 'function') {
         const allowed = await this.activeDossierHandle.canDeactivate(toRoute);
         if (!allowed) return false;
@@ -267,35 +224,84 @@ class App {
       }
     });
 
-    // 5. First run: placement quiz, then the Spotlight Onboarding Tour prompt
-    const promptTour = () => {
-      if (!localStorage.getItem('eng_onboarding_completed') && !SpotlightTour.isCompleted()) {
-        setTimeout(() => {
-          if (!localStorage.getItem('eng_onboarding_completed') && !SpotlightTour.isCompleted() && !document.getElementById('tour-welcome-toast')) {
-            this.showWelcomeToast();
-          }
-        }, 700);
-      }
-    };
-
+    // 5. Explicit deep-links (#placement/#mistakes) work on demand; first-run opens empathetic 3-step check-in
     const hasQuizHash = window.location.hash === '#placement' || window.location.hash === '#quiz';
     const hasMistakesHash = window.location.hash === '#mistakes';
     if (hasQuizHash) {
-      setTimeout(() => PlacementQuiz.open(promptTour), 300);
+      setTimeout(() => PlacementQuiz.open(), 300);
     } else if (hasMistakesHash) {
       setTimeout(() => MistakeVault.open(), 300);
-    } else if (StorageManager.isPlacementDone()) {
-      promptTour();
-    } else {
-      setTimeout(() => PlacementQuiz.open(promptTour), 300);
+    } else if (!StorageManager.isPlacementDone()) {
+      setTimeout(() => OnboardingCheckin.open(), 300);
     }
   }
 
+  /** Test/telemetry hook: cockpit instance once loaded (undefined before first visit). */
+  public get examCockpit(): any {
+    return this.loadedDossiers.get('cockpit');
+  }
+
+  /** Lazily import + instantiate a dossier once; wires completion rewards from the manifest. */
+  public getDossier(key: DossierKey): Promise<any> {
+    let pending = this.dossiers.get(key);
+    if (!pending) {
+      const entry = DOSSIERS[key];
+      pending = entry.load().then((DossierClass) => {
+        const instance = new DossierClass();
+        if (entry.windowName) (window as any)[entry.windowName] = DossierClass;
+        if (entry.reward) {
+          const r = entry.reward;
+          instance[r.hook ?? 'onBatchComplete'] = (summary?: { accuracyPct?: number }) => {
+            if (r.activity) ProgressionEngine.recordActivity(r.activity[0], r.activity[1]);
+            if (r.xp) ProgressionEngine.addXP(r.xp);
+            this.showCompletionReceipt(t(r.labelKey, undefined, r.fallback), summary);
+          };
+        }
+        if (key === 'habits') {
+          instance.onDayCompleted = (day: number) => {
+            ProgressionEngine.addXP(100);
+            this.showCompletionReceipt(t('completion.mission_day', { day }, `MISSION DAY ${day}`));
+          };
+        }
+        this.loadedDossiers.set(key, instance);
+        return instance;
+      });
+      // Failed chunk (e.g. offline PWA) must be retryable
+      pending.catch(() => this.dossiers.delete(key));
+      this.dossiers.set(key, pending);
+    }
+    return pending;
+  }
+
+  private renderRouteLoadError(route: RouteId): void {
+    const box = document.createElement('div');
+    box.className = 'route-load-error';
+    box.setAttribute('role', 'alert');
+    box.innerHTML = `
+      <p class="route-load-error__msg">${t('nav.route_load_failed', undefined, 'This section could not be loaded. Check your connection and try again.')}</p>
+      <button type="button" class="ios-unlock-milestone-btn route-load-error__retry">
+        ${icon('rotateCcw', 15)} <span>${t('common.retry', undefined, 'Retry')}</span>
+      </button>`;
+    box.querySelector('button')?.addEventListener('click', () => this.handleRouteChange(route));
+    this.workspaceMount.appendChild(box);
+  }
+
   private bindNavigation(): void {
-    // Skill Tree navigation
+    // Skill Tree & Hubs navigation
     this.skillTreeView.onNavigate = (route) => {
       this.router.navigate(route);
     };
+    this.skillTreeView.on3DModeChange = (active) => {
+      this.perspectiveCanvas.setVisible(active);
+      if (active) {
+        this.workspaceMount.classList.remove('workspace-active');
+      } else {
+        this.workspaceMount.classList.add('workspace-active');
+      }
+    };
+    this.skillsHubView.onNavigate = (route) => this.router.navigate(route);
+    this.wordsHubView.onNavigate = (route) => this.router.navigate(route);
+    this.meHubView.onNavigate = (route) => this.router.navigate(route);
 
     // Canvas & Urchin navigation
     this.perspectiveCanvas.onNavigate = (pillar) => {
@@ -306,12 +312,16 @@ class App {
       this.headerHud.updateTelemetry(this.router.getCurrentRoute());
     };
 
-    // Compass navigation
+    // Keep CornerCompass suppressed in 4-tab iOS layout
+    this.cornerCompass.setVisible(false);
     this.cornerCompass.onNavigate = (route) => {
       this.router.navigate(route as RouteId);
     };
 
-    // Header Back to Tree navigation
+    // Header navigation
+    this.headerHud.onNavigate = (route) => {
+      this.router.navigate(route);
+    };
     this.headerHud.onNavigateToTree = () => {
       this.router.navigate('tree');
     };
@@ -341,28 +351,14 @@ class App {
       this.router.navigate('settings');
     };
 
-    // Bottom nav IELTS: leaving the page must still respect the active dossier's exit guard
-    this.headerHud.onOpenIelts = async () => {
-      const handle = this.activeDossierHandle;
-      if (handle && typeof handle.canDeactivate === 'function' && !(await handle.canDeactivate('tree'))) return;
-      const target = './' + 'ielts.html';
-      window.location.assign(target);
-    };
-
-    this.headerHud.onLaunchExternalApp = (appId) => {
-      if (appId === 'ielts') {
-        const target = './' + appId + '.html';
-        window.location.assign(target);
-      }
-    };
-
     // Route listener
     this.router.onRoute((route) => {
       this.handleRouteChange(route);
     });
   }
 
-  private handleRouteChange(route: RouteId): void {
+  private async handleRouteChange(route: RouteId): Promise<void> {
+    const seq = ++this.navSeq;
     AudioSynthesizer.play('whoosh');
     MotionEngine.cancelAll();
     AudioSynthesizer.stopSpeech();
@@ -372,16 +368,21 @@ class App {
       ZenMode.setZenMode(false);
     }
     PlacementQuiz.close();
+    OnboardingCheckin.close();
     MultiSkillQuizModal.closeActive();
     LexiconDrawer.close();
     MistakeVault.close();
     CommuteAudioPlayer.close();
-    SpotlightTour.close();
+    if (route !== 'tree') {
+      SpotlightTour.close();
+    }
     ParticleCanvas.clear();
     HeaderHUD.setContextualDock(null);
 
     // Clean up any stray modals or floating toasts attached to document.body
-    document.querySelectorAll('.completion-modal-overlay, .hud-modal-overlay, #skill-node-modal, #tour-welcome-toast, #hud-confirm-dialog').forEach(el => el.remove());
+    document.querySelectorAll(
+      '.completion-modal-overlay, .hud-modal-overlay, #skill-node-modal, #tour-welcome-toast, #hud-confirm-dialog, #hud-status-dialog, .ios-hub-help-overlay, .progression-modal-overlay, .mediation-exemplar-modal, .guide-tip-modal'
+    ).forEach(el => el.remove());
 
     if (this.activeDossierHandle && typeof this.activeDossierHandle.teardown === 'function') {
       try {
@@ -390,6 +391,7 @@ class App {
         console.warn('[ROUTER] Active dossier teardown error:', err);
       }
     }
+    backStack.clear();
     this.headerHud.updateTelemetry(route);
     this.workspaceMount.innerHTML = '';
     this.workspaceMount.classList.remove('tree-mode');
@@ -400,87 +402,120 @@ class App {
     this.workspaceMount.scrollTop = 0;
     this.workspaceMount.scrollLeft = 0;
 
+    // Suppress floating CornerCompass in favor of 4-tab iOS Hubs + Back Bar
+    this.cornerCompass.setVisible(false);
+    this.perspectiveCanvas.setVisible(false);
+
     if (route === 'singularity') {
-      this.perspectiveCanvas.setVisible(true);
-      this.workspaceMount.classList.remove('workspace-active');
-      this.cornerCompass.setVisible(false);
+      this.workspaceMount.classList.add('tree-mode');
+      const prev = this.router.getPreviousRoute();
+      const backHub: HubTabId = (prev === 'tree' || prev === 'skills' || prev === 'words' || prev === 'me') ? prev : 'tree';
+      this.workspaceMount.appendChild(
+        renderIosBackBar(backHub, getRouteName('singularity'), () => this.router.goBack())
+      );
+      this.skillTreeView.setViewMode('3d');
+      this.workspaceMount.appendChild(this.skillTreeView.render());
+      this.activeDossierHandle = this.skillTreeView;
+      I18n.localizeDom(this.workspaceMount);
+      ScrollAffordance.scan(this.workspaceMount);
       return;
     }
 
-    // Active workspace in foreground: hide background canvas to eliminate overlapping collision
-    this.perspectiveCanvas.setVisible(false);
     this.workspaceMount.classList.add('workspace-active');
-    this.cornerCompass.setVisible(route !== 'tree');
+
+    const parentHub = getParentHub(route);
+    const tipFeature = (route === 'escape' || route === 'sounds' || route === 'email' || route === 'drills' ||
+      route === 'read' || route === 'write' || route === 'listen' || route === 'speak' ||
+      route === 'mediate' || route === 'vocab' || route === 'colloc' || route === 'grammar' ||
+      route === 'tenses' || route === 'blitz' || route === 'analytics' || route === 'habits' || route === 'cockpit')
+      ? (route as GuideFeatureId)
+      : null;
+
+    if (parentHub && route !== 'cockpit') {
+      const toggleTip = tipFeature && hasContextualTip(tipFeature)
+        ? () => {
+          const existing = document.querySelector('.ios-hub-help-overlay.ios-advisor-popup');
+          if (existing) {
+            existing.remove();
+            return;
+          }
+          const popup = renderContextualTip(tipFeature, true);
+          if (popup) {
+            document.body.appendChild(popup);
+          }
+        }
+        : undefined;
+      const prevRoute = this.router.getPreviousRoute();
+      const backHub: HubTabId = (prevRoute === 'tree' || prevRoute === 'skills' || prevRoute === 'words' || prevRoute === 'me')
+        ? prevRoute
+        : parentHub;
+      this.workspaceMount.appendChild(
+        renderIosBackBar(backHub, getRouteName(route), () => this.router.goBack(), toggleTip)
+      );
+    }
+
+    if (tipFeature && route !== 'cockpit') {
+      const tipPopup = renderContextualTip(tipFeature);
+      if (tipPopup) document.body.appendChild(tipPopup);
+    }
+
+    const hubOrderList: HubTabId[] = ['tree', 'skills', 'words', 'me'];
+    const targetHubIdx = hubOrderList.indexOf(route as HubTabId);
+    const slideClass = (targetHubIdx !== -1 && this.lastHubIndex !== null && targetHubIdx !== this.lastHubIndex)
+      ? (targetHubIdx > this.lastHubIndex ? 'tab-enter-right' : 'tab-enter-left')
+      : null;
+    this.lastHubIndex = targetHubIdx !== -1 ? targetHubIdx : null;
+
+    const mountHub = (el: HTMLElement) => {
+      if (slideClass) {
+        el.classList.remove('tab-enter-right', 'tab-enter-left');
+        el.classList.add(slideClass);
+        el.addEventListener('animationend', () => el.classList.remove('tab-enter-right', 'tab-enter-left'), { once: true });
+      }
+      this.workspaceMount.appendChild(el);
+    };
 
     switch (route) {
       case 'tree':
         this.workspaceMount.classList.add('tree-mode');
-        this.workspaceMount.appendChild(this.skillTreeView.render());
+        if (this.skillTreeView.getViewMode() === '3d') {
+          this.skillTreeView.setViewMode(ConstellationEngine.isMobileViewport() ? 'deck' : 'map');
+        }
+        mountHub(this.skillTreeView.render());
         this.activeDossierHandle = this.skillTreeView;
         break;
-      case 'read':
-        this.workspaceMount.appendChild(this.readingDossier.render());
-        this.activeDossierHandle = this.readingDossier;
+      case 'skills':
+        mountHub(this.skillsHubView.render());
+        this.activeDossierHandle = this.skillsHubView;
         break;
-      case 'write':
-        this.workspaceMount.appendChild(this.writingDossier.render());
-        this.activeDossierHandle = this.writingDossier;
+      case 'words':
+        mountHub(this.wordsHubView.render());
+        this.activeDossierHandle = this.wordsHubView;
         break;
-      case 'listen':
-        this.workspaceMount.appendChild(this.listeningDossier.render());
-        this.activeDossierHandle = this.listeningDossier;
+      case 'me':
+        mountHub(this.meHubView.render());
+        this.activeDossierHandle = this.meHubView;
         break;
-      case 'speak':
-        this.workspaceMount.appendChild(this.speakingDossier.render());
-        this.activeDossierHandle = this.speakingDossier;
+      default: {
+        const spec = DOSSIER_ROUTES[route];
+        if (!spec) break;
+        if (spec.mountClass) this.workspaceMount.classList.add(spec.mountClass);
+        let instance: any;
+        try {
+          instance = await this.getDossier(spec.dossier);
+        } catch (err) {
+          if (seq !== this.navSeq) return;
+          console.warn('[ROUTER] Route chunk failed to load:', route, err);
+          this.renderRouteLoadError(route);
+          break;
+        }
+        // A newer navigation started while this chunk was loading
+        if (seq !== this.navSeq) return;
+        spec.prepare?.(instance);
+        this.workspaceMount.appendChild(instance.render());
+        this.activeDossierHandle = instance;
         break;
-      case 'vocab':
-        this.workspaceMount.appendChild(this.vocabularyDossier.render());
-        this.activeDossierHandle = this.vocabularyDossier;
-        break;
-      case 'colloc':
-        this.workspaceMount.appendChild(this.collocationsDossier.render());
-        this.activeDossierHandle = this.collocationsDossier;
-        break;
-      case 'grammar':
-        this.workspaceMount.appendChild(this.grammarDossier.render());
-        this.activeDossierHandle = this.grammarDossier;
-        break;
-      case 'tenses':
-        this.workspaceMount.appendChild(this.tensesDossier.render());
-        this.activeDossierHandle = this.tensesDossier;
-        break;
-      case 'habits':
-        this.workspaceMount.appendChild(this.missionLog.render());
-        this.activeDossierHandle = this.missionLog;
-        break;
-      case 'blitz':
-        this.workspaceMount.appendChild(this.blitzDossier.render());
-        this.activeDossierHandle = this.blitzDossier;
-        break;
-      case 'mediate':
-        this.workspaceMount.appendChild(this.mediationDossier.render());
-        this.activeDossierHandle = this.mediationDossier;
-        break;
-      case 'drills':
-        this.workspaceMount.appendChild(this.drillsDossier.render());
-        this.activeDossierHandle = this.drillsDossier;
-        break;
-      case 'analytics':
-        this.workspaceMount.appendChild(this.analyticsDossier.render());
-        this.activeDossierHandle = this.analyticsDossier;
-        break;
-      case 'cockpit':
-        this.workspaceMount.classList.add('cockpit-mode');
-        this.workspaceMount.appendChild(this.examCockpit.render());
-        this.activeDossierHandle = this.examCockpit;
-        break;
-      case 'settings':
-        this.workspaceMount.appendChild(this.settingsDossier.render());
-        this.activeDossierHandle = this.settingsDossier;
-        break;
-      default:
-        break;
+      }
     }
 
     I18n.localizeDom(this.workspaceMount);
@@ -515,10 +550,8 @@ class App {
         e.preventDefault();
         if (this.router.getCurrentRoute() !== 'colloc') {
           this.router.navigate('colloc');
-          setTimeout(() => this.collocationsDossier.focusSearch(), 50);
-        } else {
-          this.collocationsDossier.focusSearch();
         }
+        this.getDossier('colloc').then(d => setTimeout(() => d.focusSearch(), 50)).catch(() => {});
         return;
       }
 
@@ -557,35 +590,72 @@ class App {
     });
   }
 
-  private showCompletionReceipt(moduleName: string): void {
+  private showCompletionReceipt(moduleName: string, meta?: { accuracyPct?: number }): void {
     AudioSynthesizer.play('celebration');
+    recordCompletedSession();
 
     const state = StorageManager.loadState();
+    const discoveryChoice = getPendingDiscoveryChoice(meta);
+    const tierUnlock = discoveryChoice ? null : checkAndFormatTierUnlock();
     const modal = document.createElement('div');
     modal.className = 'completion-modal-overlay interactive';
 
     modal.innerHTML = `
       <div class="completion-receipt-card">
-        <div class="app-illustration-wrap" style="margin-bottom: var(--space-12, 12px);">
-          ${illustration('completed', { size: 'card', ariaLabel: t('completion.directive_complete', undefined, 'MISSION DIRECTIVE COMPLETE') })}
-        </div>
-        <div class="telemetry-label" style="margin-bottom: 8px;">${t('completion.directive_complete', undefined, 'MISSION COMPLETED')}</div>
-        <h2 style="font-family: var(--font-mono); font-size: var(--font-h2); font-weight: 700; margin-bottom: 16px;">
-          ${moduleName}
-        </h2>
-        <div style="border-top: 1px solid rgba(255, 255, 255, 0.12); border-bottom: 1px solid rgba(255, 255, 255, 0.12); width: 100%; padding: 16px 0; margin-bottom: 20px; display: flex; justify-content: space-around;">
-          <div>
-            <div class="telemetry-label">${t('nav.daily_streak', undefined, 'STREAK')}</div>
-            <div class="telemetry-value" style="font-size: var(--font-h3);">${state.streak.currentStreak} ${t('common.days', undefined, 'DAYS')}</div>
+        <div class="modal-scroll-body">
+          <div class="app-illustration-wrap" style="margin-bottom: var(--space-12, 12px);">
+            ${illustration('completed', { size: 'card', ariaLabel: t('completion.directive_complete', undefined, 'SESSION COMPLETE') })}
           </div>
-          <div>
-            <div class="telemetry-label">${t('completion.total_reviews', undefined, 'TOTAL REVIEWS')}</div>
-            <div class="telemetry-value" style="font-size: var(--font-h3);">${state.totalCardsReviewed}</div>
+          <div class="telemetry-label" style="margin-bottom: 8px;">${StorageManager.getUserName() ? t('completion.directive_complete_named', { name: StorageManager.getUserName().toUpperCase() }, `GREAT JOB, ${StorageManager.getUserName().toUpperCase()}!`) : t('completion.directive_complete', undefined, 'SESSION COMPLETE')}</div>
+          <h2 style="font-family: var(--font-mono); font-size: var(--font-h2); font-weight: 700; margin-bottom: 16px;">
+            ${moduleName}
+          </h2>
+          <div style="border-top: 1px solid rgba(255, 255, 255, 0.12); border-bottom: 1px solid rgba(255, 255, 255, 0.12); width: 100%; padding: 16px 0; margin-bottom: 16px; display: flex; justify-content: space-around;">
+            <div>
+              <div class="telemetry-label">${t('nav.daily_streak', undefined, 'STREAK')}</div>
+              <div class="telemetry-value" style="font-size: var(--font-h3);">${state.streak.currentStreak} ${t('common.days', undefined, 'DAYS')}</div>
+            </div>
+            <div>
+              <div class="telemetry-label">${t('completion.total_reviews', undefined, 'TOTAL REVIEWS')}</div>
+              <div class="telemetry-value" style="font-size: var(--font-h3);">${state.totalCardsReviewed}</div>
+            </div>
           </div>
+          ${discoveryChoice ? `
+            <div class="ios-discovery-choice-card">
+              <div class="ios-discovery-choice-kicker">
+                ${icon('compass', 14)} <span>${discoveryChoice.title}</span>
+              </div>
+              <p class="ios-discovery-choice-sub">${discoveryChoice.subtitle}</p>
+              <div class="ios-discovery-pack-list">
+                ${discoveryChoice.options.map(opt => `
+                  <button type="button" class="ios-discovery-pack-btn" data-pack="${opt.id}" data-route="${opt.route}">
+                    <span class="ios-discovery-pack-icon" aria-hidden="true">${icon(opt.iconName, 18)}</span>
+                    <span class="ios-discovery-pack-copy">
+                      <strong>${opt.title}</strong>
+                      <span>${opt.desc}</span>
+                    </span>
+                    <span class="ios-discovery-pack-arrow" aria-hidden="true">${icon('arrowRight', 15)}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          ` : tierUnlock ? `
+            <div class="ios-unlock-milestone-card" style="width: 100%; background: var(--bg-surface, rgba(255,255,255,0.06)); border: 1px solid var(--accent-gold-soft, rgba(255,255,255,0.16)); border-radius: 14px; padding: 14px; margin-bottom: 16px; text-align: left;">
+              <div style="display: flex; align-items: center; gap: 6px; font-size: var(--font-kicker); font-weight: 700; color: var(--accent-gold); margin-bottom: 4px;">
+                ${icon('trophy', 14)} <span>${tierUnlock.title}</span>
+              </div>
+              <p style="font-size: var(--font-body-compact); line-height: 1.4; margin: 0 0 10px 0; color: var(--ink-secondary);">
+                ${tierUnlock.label}
+              </p>
+              <button type="button" class="ios-unlock-milestone-btn" data-route="${tierUnlock.route}" style="width: 100%; justify-content: center;">
+                ${icon('zap', 15)} <span>${tierUnlock.ctaLabel}</span> ${icon('arrowRight', 14)}
+              </button>
+            </div>
+          ` : ''}
+          <p style="font-size: var(--font-body-compact); line-height: 1.4; margin-bottom: 0;">
+            ${t('completion.receipt_desc', undefined, 'Progress saved locally. Review intervals have been updated.')}
+          </p>
         </div>
-        <p style="font-size: var(--font-body-compact); line-height: 1.4; margin-bottom: 24px;">
-          ${t('completion.receipt_desc', undefined, 'Neural engrams indexed and synchronized into browser memory. All spaced repetition intervals successfully updated.')}
-        </p>
         <div class="apple-modal-footer">
           <button type="button" class="apple-bottom-close-btn btn-receipt-close">
             ${t('common.close', undefined, 'Close')}
@@ -595,6 +665,7 @@ class App {
     `;
 
     const cleanup = () => {
+      backStack.remove('completion-receipt-modal');
       window.removeEventListener('keydown', onKeyDown);
       modal.remove();
     };
@@ -602,7 +673,7 @@ class App {
     const closeModal = () => {
       AudioSynthesizer.play('click');
       cleanup();
-      this.router.navigate('singularity');
+      this.router.navigate('tree');
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -613,6 +684,10 @@ class App {
       }
     };
     window.addEventListener('keydown', onKeyDown);
+    backStack.push('completion-receipt-modal', () => {
+      closeModal();
+      return true;
+    });
 
     modal.addEventListener('click', (e) => {
       if (e.target === modal) {
@@ -620,55 +695,47 @@ class App {
       }
     });
 
+    modal.querySelectorAll<HTMLButtonElement>('.ios-discovery-pack-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const packId = btn.dataset.pack as DiscoveryPackId | undefined;
+        const route = btn.dataset.route as RouteId | undefined;
+        if (!packId) return;
+        AudioSynthesizer.play('click');
+        unlockPack(packId);
+        cleanup();
+        if (route) this.router.navigate(route);
+      });
+    });
+
+    modal.querySelector('.ios-unlock-milestone-btn')?.addEventListener('click', () => {
+      AudioSynthesizer.play('click');
+      cleanup();
+      if (tierUnlock) this.router.navigate(tierUnlock.route);
+    });
+
     const closeBtn = modal.querySelector('.btn-receipt-close');
     closeBtn?.addEventListener('click', closeModal);
 
     document.body.appendChild(modal);
   }
-
-  private showWelcomeToast(): void {
-    const existing = document.getElementById('tour-welcome-toast');
-    if (existing) existing.remove();
-
-    const toast = document.createElement('div');
-    toast.id = 'tour-welcome-toast';
-    toast.className = 'tour-welcome-toast interactive';
-    toast.innerHTML = `
-      <div class="toast-title">
-        <span>${icon('compass', 16)}</span>
-        <span>${t('tour.welcome_title', undefined, 'ORIENTATION ADVISORY')}</span>
-      </div>
-      <p class="toast-desc">
-        ${t('tour.welcome_desc', undefined, 'Welcome to English Singularity. Would you like a 60-second interactive guided tour of your command telemetry, skill tree, and habit loop?')}
-      </p>
-      <div class="toast-actions">
-        <button class="hud-btn btn-toast-dismiss" style="padding: 4px 10px; font-size: var(--font-kicker);">
-          ${t('common.dismiss', undefined, 'DISMISS')}
-        </button>
-        <button class="hud-btn btn-toast-start" style="padding: 4px 12px; font-size: var(--font-kicker); font-weight: 700; color: var(--accent-gold); border-color: var(--accent-gold);">
-          ${t('tour.start_tour', undefined, 'START TOUR')} ${icon('arrowRight')}
-        </button>
-      </div>
-    `;
-
-    toast.querySelector('.btn-toast-dismiss')?.addEventListener('click', () => {
-      SpotlightTour.setCompleted(true);
-      toast.remove();
-    });
-
-    toast.querySelector('.btn-toast-start')?.addEventListener('click', () => {
-      toast.remove();
-      SpotlightTour.start(true);
-    });
-
-    document.body.appendChild(toast);
-  }
 }
 
 // Bootstrap Application on DOM Ready
 document.addEventListener('DOMContentLoaded', () => {
+  (window as any).__showExitBackToast = () => {
+    const existing = document.getElementById('es-exit-back-toast');
+    existing?.remove();
+    const toast = document.createElement('div');
+    toast.id = 'es-exit-back-toast';
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+    toast.textContent = t('common.press_back_again_exit', undefined, 'Press back again to exit');
+    toast.style.cssText = 'position:fixed;left:50%;bottom:calc(var(--safe-bottom-dock, 72px) + 16px);transform:translateX(-50%);z-index:var(--z-toast, 2500);background:var(--surface-card, rgba(19,23,34,0.94));color:var(--ink-primary, #f1f5f9);border:1px solid var(--border-hairline, rgba(255,255,255,0.14));border-radius:9999px;padding:10px 18px;font-size:13px;font-weight:600;box-shadow:var(--shadow-ambient, 0 8px 24px rgba(0,0,0,0.35));pointer-events:none;white-space:nowrap;';
+    document.body.appendChild(toast);
+    window.setTimeout(() => toast.remove(), 1900);
+  };
   (window as any).MotionEngine = MotionEngine;
-  new App();
+  (window as any).__singularityApp = new App();
   document.getElementById('boot')?.remove();
   registerServiceWorker();
   NotificationEngine.schedulePeriodicCheck();
@@ -682,6 +749,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (candidate) {
         InterceptionModal.launch(candidate);
       }
-    } catch {}
+    } catch { }
   }, 3500);
 });
