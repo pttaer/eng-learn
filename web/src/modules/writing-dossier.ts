@@ -187,9 +187,9 @@ export class WritingDossier {
             ${levelRowHtml(this.allItems, this.activeLevel)}
           </div>
           <div class="step-indicator copywork-stepper-grid" role="tablist" aria-label="${t('writing.copywork_steps_aria', undefined, 'Copywork steps')}">
-            <span class="step-item ${this.currentStep === 'analyze' ? 'active-step' : ''}">${t('writing.step1_analyze')}</span>
-            <span class="step-item ${this.currentStep === 'type' ? 'active-step' : ''}">${t('writing.step2_type')}</span>
-            <span class="step-item ${this.currentStep === 'diff' ? 'active-step' : ''}">${t('writing.step3_evaluate')}</span>
+            <button type="button" role="tab" aria-selected="${this.currentStep === 'analyze'}" data-step="analyze" class="step-item ${this.currentStep === 'analyze' ? 'active-step' : ''}">${t('writing.step1_analyze')}</button>
+            <button type="button" role="tab" aria-selected="${this.currentStep === 'type'}" data-step="type" class="step-item ${this.currentStep === 'type' ? 'active-step' : ''}">${t('writing.step2_type')}</button>
+            <button type="button" role="tab" aria-selected="${this.currentStep === 'diff'}" data-step="diff" class="step-item ${this.currentStep === 'diff' ? 'active-step' : ''}">${t('writing.step3_evaluate')}</button>
           </div>
         </div>
 
@@ -342,14 +342,12 @@ export class WritingDossier {
             <div class="copywork-diff-container" role="region" aria-label="${t('writing.diff_eval_aria', undefined, 'Sentence comparison')}" aria-live="polite" aria-atomic="true" style="margin-bottom: 16px;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 8px;">
                 <div class="telemetry-label">${t('writing.reconstruction_corrections', undefined, 'YOUR RECONSTRUCTION (HIGHLIGHTED ERRORS)')}</div>
-                <div class="diff-legend" style="display: flex; gap: 8px; font-size: var(--font-kicker); font-family: var(--font-mono);">
-                  <span style="color: var(--ink-primary); display: inline-flex; align-items: center; gap: 4px;">${t('writing.diff_matched', undefined, '● Matched')}</span>
-                  <span style="color: var(--status-warning, #fbbf24); display: inline-flex; align-items: center; gap: 4px; text-decoration: line-through;">${t('writing.diff_needs_correction', undefined, '● Needs correction')}</span>
+                <div class="diff-legend" style="display: flex; flex-wrap: wrap; gap: 14px; font-size: var(--font-kicker); font-family: var(--font-mono);">
+                  <span style="color: var(--ink-primary); display: inline-flex; align-items: center; gap: 5px;">${t('writing.diff_matched', undefined, '● Matched')}</span>
+                  <span style="color: var(--status-warning, #fbbf24); display: inline-flex; align-items: center; gap: 5px;">${t('writing.diff_needs_correction', undefined, '● Needs correction')}</span>
                 </div>
               </div>
-              <div class="diff-sub-block candidate-attempt-container" style="font-size: var(--font-body); line-height: 1.8; padding: 14px; border: none; border-left: 3px solid var(--status-warning, #fbbf24); border-radius: var(--radius-squircle-sm, 10px); background: var(--bg-surface-sunk); white-space: pre-wrap; word-break: break-word; margin-bottom: 14px;">
-                ${this.renderCandidateDiffHTML(tokens)}
-              </div>
+              <div class="diff-sub-block candidate-attempt-container" style="font-size: var(--font-body); line-height: 1.8; padding: 14px; border: none; border-left: 3px solid var(--status-warning, #fbbf24); border-radius: var(--radius-squircle-sm, 10px); background: var(--bg-surface-sunk); white-space: normal; word-break: break-word; margin-bottom: 14px;">${this.renderCandidateDiffHTML(tokens)}</div>
 
               <!-- Exemplar Model with Missed Targets -->
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 8px;">
@@ -358,9 +356,7 @@ export class WritingDossier {
                   <span style="color: var(--accent-gold); display: inline-flex; align-items: center; gap: 4px; font-weight: 600;">${t('writing.diff_target_missed', undefined, '● Target / Missed')}</span>
                 </div>
               </div>
-              <div class="diff-sub-block target-exemplar-container" style="font-size: var(--font-body); line-height: 1.8; padding: 14px; border-left: 3px solid var(--accent-gold); border-radius: var(--radius-squircle-sm, 10px); background: var(--bg-surface-sunk); white-space: pre-wrap; word-break: break-word;">
-                ${this.renderTargetDiffHTML(tokens)}
-              </div>
+              <div class="diff-sub-block target-exemplar-container" style="font-size: var(--font-body); line-height: 1.8; padding: 14px; border-left: 3px solid var(--accent-gold); border-radius: var(--radius-squircle-sm, 10px); background: var(--bg-surface-sunk); white-space: normal; word-break: break-word;">${this.renderTargetDiffHTML(tokens)}</div>
             </div>
 
             <!-- Intelligent Semantic Paraphrase Evaluation & Flexibility Diagnostic -->
@@ -418,7 +414,7 @@ export class WritingDossier {
                 <button class="hud-btn btn-rate-srs" data-rating="0" style="padding: 10px 0; justify-content: center; font-size: var(--font-body-compact); border-radius: var(--radius-btn, 10px);"><span style="color: var(--critical); font-weight: 700;">✗</span> ${t('card.again', undefined, 'Again')} (1)</button>
                 <button class="hud-btn btn-rate-srs" data-rating="2" style="padding: 10px 0; justify-content: center; font-size: var(--font-body-compact); border-radius: var(--radius-btn, 10px);"><span style="color: var(--warning); font-weight: 700;">▲</span> ${t('card.hard', undefined, 'Hard')} (2)</button>
                 <button class="hud-btn btn-rate-srs" data-rating="3" style="padding: 10px 0; justify-content: center; font-size: var(--font-body-compact); font-weight: 700; border-radius: var(--radius-btn, 10px);"><span style="color: var(--good); font-weight: 700;">✓</span> ${t('card.good', undefined, 'Good')} (3)</button>
-                <button class="hud-btn btn-rate-srs" data-rating="5" style="padding: 10px 0; justify-content: center; font-size: var(--font-body-compact); color: var(--accent-gold); font-weight: 700; border-radius: var(--radius-btn, 10px);">☆ ${t('card.easy', undefined, 'Easy')} (4)</button>
+                <button class="hud-btn btn-rate-srs" data-rating="5" style="padding: 10px 0; justify-content: center; font-size: var(--font-body-compact); color: var(--accent-gold); font-weight: 700; border-radius: var(--radius-btn, 10px);">${t('card.easy', undefined, 'Easy')} (4)</button>
               </div>
             </div>
           </div>
@@ -513,6 +509,24 @@ export class WritingDossier {
         this.typedContent = '';
         this.render();
       }
+    });
+
+    this.container.querySelectorAll<HTMLButtonElement>('.copywork-stepper-grid [data-step]').forEach((tabBtn) => {
+      tabBtn.addEventListener('click', () => {
+        const nextStep = tabBtn.dataset.step as 'analyze' | 'type' | 'diff' | undefined;
+        if (!nextStep || nextStep === this.currentStep) return;
+        AudioSynthesizer.play('click');
+        this.currentStep = nextStep;
+        if (nextStep === 'type') {
+          this.elapsedSeconds = 0;
+          this.render();
+          this.startTypingTimer();
+          (this.container.querySelector('.copywork-input') as HTMLTextAreaElement | null)?.focus();
+        } else {
+          this.clearTimer();
+          this.render();
+        }
+      });
     });
 
     // Step 1: Speak Model

@@ -103,12 +103,12 @@ h4,
 
 .hud-kicker,
 .telemetry-label {
-  font-family: var(--font-mono);
-  font-size: var(--font-kicker);
-  line-height: var(--font-kicker-line);
-  font-weight: var(--font-kicker-weight);
-  letter-spacing: var(--font-kicker-spacing);
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
   color: var(--ink-muted);
 }
 
@@ -287,6 +287,7 @@ svg.icon.icon--solid .icon-fill,
   height: 100%;
   z-index: var(--z-base, 0);
   pointer-events: none;
+  opacity: 0.22;
   transition: opacity var(--duration-fast) var(--ease-snappy);
 }
 
@@ -594,9 +595,9 @@ html[data-theme="light"] #nebula-bg-canvas {
 
 #settings-modal .settings-group-kicker,
 .settings-group-kicker {
-  font: 700 11px/1.2 var(--font-mono) !important;
-  letter-spacing: 0.08em !important;
-  text-transform: uppercase !important;
+  font: 600 12px/1.3 var(--font-sans) !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
   color: var(--ink-muted, #94a3b8) !important;
   margin: 0 !important;
   display: flex !important;
@@ -608,15 +609,15 @@ html[data-theme="light"] #nebula-bg-canvas {
 #settings-modal .settings-card-surface,
 .settings-card-surface {
   background: var(--bg-surface-sunk, rgba(255, 255, 255, 0.03)) !important;
-  border: 1px solid var(--border-hairline) !important;
+  border: none !important;
   border-radius: var(--radius-squircle-md, 16px) !important;
-  padding: 16px !important;
+  padding: 14px !important;
   box-sizing: border-box !important;
   width: 100% !important;
   min-width: 0 !important;
   display: flex !important;
   flex-direction: column !important;
-  gap: 12px !important;
+  gap: 10px !important;
   text-align: left !important;
 }
 
@@ -847,10 +848,10 @@ html[data-theme="light"] #nebula-bg-canvas {
   background: transparent;
   border: none;
   color: var(--ink-primary);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-transform: none;
   cursor: pointer;
   padding: var(--space-4) 0;
   display: inline-flex;
@@ -3868,12 +3869,12 @@ body:has(.floating-note-window.is-open) .toast-container {
 }
 
 .ios-section-kicker {
-  font-family: var(--font-mono);
-  font-size: var(--font-kicker, 11px);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--ink-secondary);
   padding: 0 4px;
 }
 
@@ -3948,9 +3949,41 @@ body:has(.floating-note-window.is-open) .toast-container {
   }
 
   .ios-grouped-list {
-    background: transparent;
-    border-radius: 0;
-    border: none;
+    background: var(--bg-surface);
+    border-radius: var(--radius-squircle-md, 16px);
+    border: 1px solid var(--border-hairline);
+    margin: 0 var(--pad-screen-left, 12px);
+    overflow: hidden;
+  }
+
+  .ios-locked-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-squircle-md, 16px);
+    margin: 12px var(--pad-screen-left, 12px) 0;
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .ios-locked-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .ios-locked-desc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--ink-secondary);
+  }
+
+  .ios-locked-cta {
+    margin-top: 6px;
+    width: 100%;
   }
 
   .ios-grouped-row {
@@ -3978,16 +4011,18 @@ body:has(.floating-note-window.is-open) .toast-container {
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
-  gap: 8px;
+  gap: 10px;
   overflow-x: auto;
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  margin: 8px 0 4px;
-  padding: 2px var(--pad-screen-right, 12px) 6px var(--pad-screen-left, 12px);
+  margin: 12px 0 6px;
+  padding: 2px 28px 8px var(--pad-screen-left, 12px);
   scroll-snap-type: x proximity;
   width: 100%;
   box-sizing: border-box;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 82%, transparent 100%);
 }
 
 .ios-quick-rail::-webkit-scrollbar {
@@ -3995,18 +4030,18 @@ body:has(.floating-note-window.is-open) .toast-container {
 }
 
 .ios-rail-tile {
-  flex: 0 0 132px;
-  min-height: 76px;
-  padding: 10px 12px;
+  flex: 0 0 130px;
+  min-height: 84px;
+  padding: 13px 12px;
   border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-squircle-sm, 12px);
+  border-radius: var(--radius-lg, 12px);
   background: var(--bg-surface);
   color: var(--ink-primary);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   text-align: left;
   cursor: pointer;
   scroll-snap-align: start;

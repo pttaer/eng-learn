@@ -112,7 +112,11 @@ export class CollocationsDossier {
         </div>
         ${this.viewMode === 'dictionary' ? `
           <div class="lexicon-badge-summary" style="text-align: left; margin: 4px 0 0 0;">
-            <span class="telemetry-value" style="text-align: left;">${t('colloc.total_count', { total: total.toLocaleString() })}</span>
+            <span class="telemetry-value" style="text-align: left;">${
+              this.currentList.length !== total
+                ? t('colloc.filtered_count', { shown: this.currentList.length.toLocaleString(), total: total.toLocaleString() }, `${this.currentList.length.toLocaleString()} / ${total.toLocaleString()} matches`)
+                : t('colloc.total_count', { total: total.toLocaleString() })
+            }</span>
           </div>
         ` : ''}
       </div>
@@ -286,6 +290,13 @@ export class CollocationsDossier {
   }
 
   private updateDictionaryView(): void {
+    const total = (collocationsData as CollocationItem[]).length;
+    const summaryVal = this.container.querySelector('.lexicon-badge-summary .telemetry-value');
+    if (summaryVal) {
+      summaryVal.textContent = this.currentList.length !== total
+        ? t('colloc.filtered_count', { shown: this.currentList.length.toLocaleString(), total: total.toLocaleString() }, `${this.currentList.length.toLocaleString()} / ${total.toLocaleString()} matches`)
+        : t('colloc.total_count', { total: total.toLocaleString() });
+    }
     const tableContainer = this.container.querySelector('.lexicon-table-container');
     if (!tableContainer) return;
 

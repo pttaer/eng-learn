@@ -1257,11 +1257,18 @@ export class ExamCockpitDossier {
       }
     });
 
-    // Flag for review button
+    // Flag for review button (in-place patch, preserves scroll & DOM)
     this.container.querySelector('#btn-flag-q')?.addEventListener('click', () => {
       AudioSynthesizer.play('click');
-      this.questions[this.activeQuestionIndex].isFlagged = !this.questions[this.activeQuestionIndex].isFlagged;
-      this.render();
+      const q = this.questions[this.activeQuestionIndex];
+      q.isFlagged = !q.isFlagged;
+      const flagText = this.container.querySelector('#btn-flag-q .btn-text');
+      if (flagText) {
+        flagText.textContent = q.isFlagged
+          ? t('cockpit.btn_unflag_short', undefined, 'Bỏ cờ')
+          : t('cockpit.btn_flag_short', undefined, 'Cờ');
+      }
+      this.updateMatrixState();
     });
 
     // Test Hub modal triggers & events
@@ -1355,9 +1362,11 @@ export class ExamCockpitDossier {
   private updateMatrixState(): void {
     const currentBtn = this.container.querySelector(`.cd-q-matrix-btn[data-qidx="${this.activeQuestionIndex}"]`);
     if (currentBtn) {
-      const isAnswered = Boolean(this.questions[this.activeQuestionIndex].userAnswer);
+      const q = this.questions[this.activeQuestionIndex];
+      const isAnswered = Boolean(q.userAnswer);
       currentBtn.classList.toggle('is-answered', isAnswered);
       currentBtn.classList.toggle('is-unanswered', !isAnswered);
+      currentBtn.classList.toggle('is-flagged', Boolean(q.isFlagged));
     }
   }
 

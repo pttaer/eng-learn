@@ -408,6 +408,198 @@
       "audioText": "Central banking authorities emphasized that maintaining countercyclical capital buffers ensures financial institutions can absorb sudden liquidity contractions without destabilizing credit markets.",
       "ipa": "/ˈsɛntrəl ˈbæŋkɪŋ ɔːˈθɒrətiz ˈɛmfəsaɪzd ðət meɪnˈteɪnɪŋ ˌkaʊntəˈsɪklɪkl ˈkæpɪtl ˈbʌfəz ɪnˈʃʊəz faɪˈnænʃl ˌɪnstɪˈtjuːʃənz kən əbˈzɔːb ˈsʌdn lɪˈkwɪdəti kənˈtrækʃənz wɪˈðaʊt diːˈsteɪbəlaɪzɪŋ ˈkrɛdɪt ˈmɑːkɪts/",
       "traps": "Assimilation inside \"banking\": /n/ -> [ŋ] before /k/ [ˈbæŋkɪŋ]; linking in \"can absorb\" [kən‿əbˈzɔːb]; glottal stop in \"credit markets\"."
+    },
+    {
+      "id": "listen-a1-conv-1",
+      "cefrLevel": "A1",
+      "title": "Ordering Morning Coffee",
+      "audioText": "Good morning! Can I help you? Yes, please. I would like a hot coffee and a small muffin. Sure! For here or to go? To go, please. How much is that? That is four dollars. Here you go. Thank you very much. Have a nice day!",
+      "ipa": "/ɡʊd ˈmɔːnɪŋ kən aɪ ˈhɛlp juː jɛs pliːz aɪ wʊd laɪk ə hɒt ˈkɒfi ənd ə smɔːl ˈmʌfɪn ʃʊə fə hɪər ɔː tə ɡəʊ tə ɡəʊ pliːz haʊ mʌtʃ ɪz ðæt ðæt ɪz fɔː ˈdɒləz hɪə juː ɡəʊ ˈθæŋk juː ˈvɛri mʌtʃ hæv ə naɪs deɪ/",
+      "traps": "Weak forms: \"can\" -> /kən/, \"for\" -> /fə/, \"to\" -> /tə/. Notice rising tone on \"For here or to go?\" (giọng lên ở câu lựa chọn rồi hạ xuống cuối câu)."
+    },
+    {
+      "id": "listen-a1-conv-2",
+      "cefrLevel": "A1",
+      "title": "Finding the Bus Stop",
+      "audioText": "Excuse me, where is the bus stop? It is near the park. Go straight and turn right at the big bank. Is it far? No, it is very close. About three minutes on foot. Thank you so much! You are welcome.",
+      "ipa": "/ɪkˈskjuːs miː wɛər ɪz ðə ˈbʌs stɒp ɪt ɪz nɪə ðə pɑːk ɡəʊ streɪt ənd tɜːn raɪt æt ðə bɪɡ bæŋk ɪz ɪt fɑː nəʊ ɪt ɪz ˈvɛri kləʊs əˈbaʊt θriː ˈmɪnɪts ɒn fʊt ˈθæŋk juː səʊ mʌtʃ juː ɑː ˈwɛlkəm/",
+      "traps": "Linking in \"where is\" [wɛər‿ɪz], \"turn right at\" [tɜːn raɪt‿æt]. Keep final /s/ in \"close\" and \"bus\" (đừng bỏ âm đuôi /s/)."
+    },
+    {
+      "id": "listen-a1-conv-3",
+      "cefrLevel": "A1",
+      "title": "Buying Fruit at the Market",
+      "audioText": "Hello, do you have fresh oranges? Yes, we do. They are very sweet today. Great! Can I have one kilo of oranges and six bananas, please? Here you are. Do you need a bag? Yes, please. Thank you!",
+      "ipa": "/həˈləʊ dʊ juː hæv frɛʃ ˈɒrɪndʒɪz jɛs wiː duː ðeɪ ɑː ˈvɛri swiːt təˈdeɪ ɡreɪt kən aɪ hæv wʌn ˈkiːləʊ əv ˈɒrɪndʒɪz ənd sɪks bəˈnɑːnəz pliːz hɪə juː ɑː dʊ juː niːd ə bæɡ jɛs pliːz ˈθæŋk juː/",
+      "traps": "Weak \"of\" -> /əv/ in \"kilo of oranges\". Watch plural endings: \"oranges\" /ɪz/, \"bananas\" /z/ (phân biệt âm cuối số nhiều)."
+    },
+    {
+      "id": "listen-a1-conv-4",
+      "cefrLevel": "A1",
+      "title": "Talking About the Weather",
+      "audioText": "Oh, it is raining again! Do you have an umbrella? No, I left it at home. We can share mine. That is very kind of you. Where are you going? Just to the train station. Me too! Let us walk together.",
+      "ipa": "/əʊ ɪt ɪz ˈreɪnɪŋ əˈɡɛn dʊ juː hæv ən ʌmˈbrɛlə nəʊ aɪ lɛft ɪt æt həʊm wiː kən ʃɛə maɪn ðæt ɪz ˈvɛri kaɪnd əv juː wɛər ɑː juː ˈɡəʊɪŋ dʒʌst tə ðə treɪn ˈsteɪʃən miː tuː lɛt ʌs wɔːk təˈɡɛðə/",
+      "traps": "Linking in \"left it at\" [lɛft‿ɪt‿æt] and \"kind of\" [kaɪnd‿əv]. Weak \"an\" -> /ən/ before vowel sound."
+    },
+    {
+      "id": "listen-a1-conv-5",
+      "cefrLevel": "A1",
+      "title": "What Time Is It?",
+      "audioText": "Hi, do you have the time? Yes, it is half past eight. Oh no, I am late for class! Where is your class? In room twenty-four on the second floor. Run! You can still make it. Thanks, see you later!",
+      "ipa": "/haɪ dʊ juː hæv ðə taɪm jɛs ɪt ɪz hɑːf pɑːst eɪt əʊ nəʊ aɪ æm leɪt fə klɑːs wɛər ɪz jɔː klɑːs ɪn ruːm ˈtwɛnti fɔːr ɒn ðə ˈsɛkənd flɔː rʌn juː kən stɪl meɪk ɪt θæŋks siː juː ˈleɪtə/",
+      "traps": "Linking in \"make it\" [meɪk‿ɪt] and \"half past eight\" [hɑːf pɑːst‿eɪt]. Notice /θ/ in \"thanks\" (đặt nhẹ đầu lưỡi giữa hai răng)."
+    },
+    {
+      "id": "listen-a1-conv-6",
+      "cefrLevel": "A1",
+      "title": "Meeting a Classmate",
+      "audioText": "Hi, I am Linh. What is your name? My name is Tom. Nice to meet you, Linh. Nice to meet you too! Where are you from? I am from Canada. And you? I am from Da Nang. Welcome to our class!",
+      "ipa": "/haɪ aɪ æm lɪŋ wɒt ɪz jɔː neɪm maɪ neɪm ɪz tɒm naɪs tə miːt juː lɪŋ naɪs tə miːt juː tuː wɛər ɑː juː frɒm aɪ æm frɒm ˈkænədə ænd juː aɪ æm frɒm dɑː næŋ ˈwɛlkəm tə ˈaʊə klɑːs/",
+      "traps": "Notice assimilation in \"meet you\" -> often sounds like [miːtʃuː] in fast speech. Keep \"from\" clear at the end of the question."
+    },
+    {
+      "id": "listen-a2-conv-1",
+      "cefrLevel": "A2",
+      "title": "Checking Into a Small Hotel",
+      "audioText": "Good afternoon, I have a reservation under the name Tran. Welcome! Let me check. Yes, a double room for three nights. May I see your passport, please? Sure, here it is. What time is breakfast served? Breakfast is from seven to ten in the dining room on the first floor. And here is your key card, room 412. The elevator is just to your left.",
+      "ipa": "/ɡʊd ˌɑːftəˈnuːn aɪ hæv ə ˌrɛzəˈveɪʃən ˈʌndə ðə neɪm træn ˈwɛlkəm lɛt miː tʃɛk jɛs ə ˈdʌbl ruːm fə θriː naɪts meɪ aɪ siː jɔː ˈpɑːspɔːt pliːz ʃʊə hɪər ɪt ɪz wɒt taɪm ɪz ˈbrɛkfəst sɜːvd ˈbrɛkfəst ɪz frəm ˈsɛvən tə tɛn ɪn ðə ˈdaɪnɪŋ ruːm ɒn ðə fɜːst flɔː/",
+      "traps": "Linking in \"here it is\" [hɪər‿ɪt‿ɪz] and \"check in\" rhythm. Weak forms: \"for\" -> /fə/, \"from\" -> /frəm/, \"to\" -> /tə/."
+    },
+    {
+      "id": "listen-a2-conv-2",
+      "cefrLevel": "A2",
+      "title": "Ordering Dinner With a Friend",
+      "audioText": "Are you ready to order yet? I think so. I will have the grilled chicken with rice and a glass of iced tea. Sounds great. What about you? I am going to try the vegetable soup and some garlic bread. Oh, could we also ask for no peanuts in the soup? Of course! I will let the kitchen know right away.",
+      "ipa": "/ɑː juː ˈrɛdi tə ˈɔːdə jɛt aɪ θɪŋk səʊ aɪ wɪl hæv ðə ɡrɪld ˈtʃɪkɪn wɪð raɪs ənd ə ɡlɑːs əv aɪst tiː saʊndz ɡreɪt wɒt əˈbaʊt juː aɪ æm ˈɡəʊɪŋ tə traɪ ðə ˈvɛdʒtəbl suːp ənd sʌm ˈɡɑːlɪk brɛd/",
+      "traps": "Notice fast \"going to\" -> often heard as \"gonna\" [ˈɡɒnə]. Note \"vegetable\" has 3 syllables /ˈvɛdʒ-tə-bl/, not 4."
+    },
+    {
+      "id": "listen-a2-conv-3",
+      "cefrLevel": "A2",
+      "title": "At the Pharmacy",
+      "audioText": "Excuse me, do you have something for a sore throat and a mild cough? Yes, these honey lozenges work really well. Should I take them after meals? You can take one every three to four hours, and drink plenty of warm water. If the fever gets worse, you should see a doctor. Got it, thank you. How much are they? They are six fifty.",
+      "ipa": "/ɪkˈskjuːs miː dʊ juː hæv ˈsʌmθɪŋ fər ə sɔː θrəʊt ənd ə maɪld kɒf jɛs ðiːz ˈhʌni ˈlɒzɪndʒɪz wɜːk ˈrɪəli wɛl ʃʊd aɪ teɪk ðəm ˈɑːftə miːlz/",
+      "traps": "Linking in \"for a\" [fər‿ə] and \"after meals\". Pay attention to \"sore throat\" — final /t/ is crisp before a pause, softer in fast speech."
+    },
+    {
+      "id": "listen-a2-conv-4",
+      "cefrLevel": "A2",
+      "title": "Planning a Saturday Trip",
+      "audioText": "Hey, do you want to visit the beach this Saturday? I would love to, but I heard it might rain in the morning. Oh, really? Then how about going to the museum instead, and grabbing lunch nearby? That sounds like a much better plan. Let us meet at the coffee shop across from the station at ten thirty. Perfect, I will bring my camera!",
+      "ipa": "/heɪ dʊ juː wɒnt tə ˈvɪzɪt ðə biːtʃ ðɪs ˈsætədeɪ aɪ wʊd lʌv tə bʌt aɪ hɜːd ɪt maɪt reɪn ɪn ðə ˈmɔːnɪŋ əʊ ˈrɪəli ðɛn haʊ əˈbaʊt ˈɡəʊɪŋ tə ðə mjuːˈziːəm ɪnˈstɛd/",
+      "traps": "In natural speech, \"want to\" reduces to [ˈwɒnə] and \"would love to\" uses weak /tə/. Notice \"heard\" has the vowel /ɜː/."
+    },
+    {
+      "id": "listen-a2-conv-5",
+      "cefrLevel": "A2",
+      "title": "Returning a Shirt at a Store",
+      "audioText": "Hi, I bought this blue shirt yesterday, but it is a bit too tight. Do you have a larger size? Let me check the rack for you. Yes, we have one medium left. Do you still have your receipt? Yes, it is right here in my wallet. Great, I can exchange it for you right away. Would you like to try it on first? No need, medium usually fits me well.",
+      "ipa": "/haɪ aɪ bɔːt ðɪs bluː ʃɜːt ˈjɛstədeɪ bʌt ɪt ɪz ə bɪt tuː taɪt dʊ juː hæv ə ˈlɑːdʒə saɪz lɛt miː tʃɛk ðə ræk fə juː/",
+      "traps": "Linking in \"try it on\" [traɪ‿ɪt‿ɒn] and \"bit too tight\" (two /t/ sounds merge into one longer stop). Weak \"for you\" -> /fə juː/."
+    },
+    {
+      "id": "listen-a2-conv-6",
+      "cefrLevel": "A2",
+      "title": "Calling About a Late Delivery",
+      "audioText": "Hello, I ordered a desk lamp online on Tuesday, and the tracking says it arrived today, but I cannot find the box. I am sorry about that. Could you check if a neighbor signed for it, or if it is by the side gate? Oh, wait a second. Let me look near the mailbox. Ah, there it is behind the flower pot! Sorry to bother you. No problem at all, glad you found it!",
+      "ipa": "/həˈləʊ aɪ ˈɔːdəd ə dɛsk læmp ˈɒnlaɪn ɒn ˈtjuːzdeɪ ənd ðə ˈtrækɪŋ sɛz ɪt əˈraɪvd təˈdeɪ bʌt aɪ ˈkænɒt faɪnd ðə bɒks/",
+      "traps": "Notice \"signed for it\" [saɪnd fər‿ɪt] and \"there it is\" [ðɛər‿ɪt‿ɪz]. Past tense \"ordered\" ends in /d/, not /ɪd/."
+    },
+    {
+      "id": "listen-b1-conv-1",
+      "cefrLevel": "B1",
+      "title": "Coffee-Break Catch-Up at Work",
+      "audioText": "Morning! You look a little tired today. Everything okay? Yeah, I am fine—I just stayed up late finishing the quarterly slides for our client call this morning. Tell me about it. Those last-minute chart changes always take twice as long as you expect. How did the call go, though? Surprisingly well! They liked the new timeline and only asked us to adjust two small numbers. Nice! You definitely deserve a quiet lunch break after that.",
+      "ipa": "/ˈmɔːnɪŋ juː lʊk ə ˈlɪtl ˈtaɪəd təˈdeɪ ˈɛvrɪθɪŋ əʊˈkeɪ jɛə aɪ æm faɪn aɪ dʒʌst steɪd ʌp leɪt ˈfɪnɪʃɪŋ ðə ˈkwɔːtəli slaɪdz fər ˈaʊə ˈklaɪənt kɔːl ðɪs ˈmɔːnɪŋ/",
+      "traps": "Linking in \"stayed up\" [steɪd‿ʌp] and \"twice as long\" [twaɪs‿əz lɒŋ]. Notice the discourse marker \"though\" at the end of a question lowers tone slightly."
+    },
+    {
+      "id": "listen-b1-conv-2",
+      "cefrLevel": "B1",
+      "title": "Reporting a Leak to the Landlord",
+      "audioText": "Hi David, sorry to bother you during lunch, but the pipe under my kitchen sink started dripping steadily last night. Oh no, is it getting worse? It slows down when I turn off the main tap, and I placed a bucket underneath so the wood cabinet stays dry. Thanks for catching that early. I will ask our plumber to stop by tomorrow morning between nine and eleven. Would you be home then? Yes, I am working remotely tomorrow, so just have him buzz apartment 3B.",
+      "ipa": "/haɪ ˈdeɪvɪd ˈsɒri tə ˈbɒðə juː ˈdjʊərɪŋ lʌntʃ bʌt ðə paɪp ˈʌndə maɪ ˈkɪtʃɪn sɪŋk ˈstɑːtɪd ˈdrɪpɪŋ ˈstɛdɪli lɑːst naɪt/",
+      "traps": "Weak \"to\" and \"for\" throughout. Notice final /t/ deletion in \"last night\" [lɑːs naɪt] before the nasal /n/."
+    },
+    {
+      "id": "listen-b1-conv-3",
+      "cefrLevel": "B1",
+      "title": "Politely Turning Down an Invite",
+      "audioText": "Hey, a few of us from the running club are grabbing ramen tonight after work. Want to come along? Oh, I really wish I could, but I promised my sister I would help her move some boxes tonight. That makes total sense—moving always takes forever. Do you want to join us next Wednesday instead? Absolutely, count me in! Just drop the address in the group chat a day before so I do not forget.",
+      "ipa": "/heɪ ə fjuː əv ʌs frəm ðə ˈrʌnɪŋ klʌb ɑː ˈɡræbɪŋ ˈrɑːmən təˈnaɪt ˈɑːftə wɜːk wɒnt tə kʌm əˈlɒŋ/",
+      "traps": "Notice fast chunk \"a few of us\" [ə fjuː‿əv‿ʌs] and phrasal verb linking \"come along\" [kʌm‿əˈlɒŋ], \"count me in\" [kaʊnt miː‿ɪn]."
+    },
+    {
+      "id": "listen-b1-conv-4",
+      "cefrLevel": "B1",
+      "title": "Rescheduling a Dentist Appointment",
+      "audioText": "Good morning, Bright Smile Dental, how may I help you? Hi, I have an appointment scheduled for this Thursday at two o'clock, but something urgent came up at work. Could I move it to next week? Let me check our calendar. We have an opening on Tuesday morning at ten or Wednesday afternoon at three thirty. Tuesday at ten works great for me. All right, I have updated your booking and will send a confirmation text shortly.",
+      "ipa": "/ɡʊd ˈmɔːnɪŋ braɪt smaɪl ˈdɛntl haʊ meɪ aɪ ˈhɛlp juː haɪ aɪ hæv ən əˈpɔɪntmənt ˈʃɛdjuːld fə ðɪs ˈθɜːzdeɪ æt tuː əˈklɒk/",
+      "traps": "Phrasal verb \"came up\" links smoothly [keɪm‿ʌp]. Note UK /ˈʃɛdjuːl/ vs US /ˈskɛdʒuːl/ for \"schedule\"."
+    },
+    {
+      "id": "listen-b1-conv-5",
+      "cefrLevel": "B1",
+      "title": "Talking About a Weekend Trip",
+      "audioText": "How was your trip to the mountains? Honestly, it was just what I needed. The air was cool, the trails were quiet, and we hardly looked at our phones for two whole days. That sounds amazing. Did the weather hold up? Mostly, yes—we got a quick shower on Saturday afternoon, so we ducked into a little bakery and drank hot chocolate until it passed. Now I am definitely adding that town to my travel list.",
+      "ipa": "/haʊ wɒz jɔː trɪp tə ðə ˈmaʊntɪnz ˈɒnɪstli ɪt wɒz dʒʌst wɒt aɪ ˈniːdɪd ði ɛə wɒz kuːl ðə treɪlz wɜː ˈkwaɪət/",
+      "traps": "Silent /h/ in \"honestly\" [ˈɒnɪstli]. Phrasal verbs link tightly: \"hold up\" [həʊld‿ʌp], \"ducked into\" [dʌkt‿ˈɪntə]. Notice \"the air\" uses /ði/ before a vowel."
+    },
+    {
+      "id": "listen-b1-conv-6",
+      "cefrLevel": "B1",
+      "title": "Asking a Friend for Tech Help",
+      "audioText": "Hey, do you have a minute? My laptop keeps disconnecting from the office Wi-Fi every ten minutes, and I have a video call coming up. Have you tried forgetting the network and reconnecting? Actually, I only restarted the browser. Let me show you—open Settings, click Wi-Fi, hit Forget, and then sign back in. Oh, that reconnected right away and looks much faster! Thanks, you just saved my afternoon meeting.",
+      "ipa": "/heɪ dʊ juː hæv ə ˈmɪnɪt maɪ ˈlæptɒp kiːps ˌdɪskəˈnɛktɪŋ frəm ði ˈɒfɪs ˈwaɪfaɪ ˈɛvri tɛn ˈmɪnɪts/",
+      "traps": "Linking in \"have a minute\" [hæv‿ə ˈmɪnɪt] and \"sign back in\" [saɪn bæk‿ɪn]. Note syllable stress in \"restarting\" and \"disconnecting\"."
+    },
+    {
+      "id": "listen-b2-conv-1",
+      "cefrLevel": "B2",
+      "title": "Handling a Group Bill Mix-Up",
+      "audioText": "Excuse me, I hate to bring this up when you are busy, but I think there might be a small mix-up on our table's bill. Not a problem at all—let me look closely. I see two extra appetizers and a sparkling water that we never ordered. Ah, you are right, those belong to the booth right behind you. My apologies! Let me pull them off right away and print a corrected receipt. Would you prefer to pay on one card or split it four ways?",
+      "ipa": "/ɪkˈskjuːs miː aɪ heɪt tə brɪŋ ðɪs ʌp wɛn juː ɑː ˈbɪzi bʌt aɪ θɪŋk ðɛə maɪt biː ə smɔːl ˈmɪksʌp ɒn ˈaʊə ˈteɪblz bɪl/",
+      "traps": "Softening hedges: \"I hate to bring this up\" and \"I think there might be\" make disagreement polite. Linking: \"bring this up\" [brɪŋ ðɪs‿ʌp], \"pull them off\" [pʊl ðəm‿ɒf]."
+    },
+    {
+      "id": "listen-b2-conv-2",
+      "cefrLevel": "B2",
+      "title": "Answering a Job Interview Question",
+      "audioText": "Could you walk me through a time when you had to adjust a plan at the last minute? Sure. Earlier this year, a key vendor pushed back their delivery by ten days right before a product launch. Rather than delaying everything, I mapped out which features could ship with our existing components and pitched a phased rollout to leadership. Our marketing team got clear dates, and customers received the core release right on schedule. Looking back, I would have built a buffer into our vendor timeline much earlier.",
+      "ipa": "/kʊd juː wɔːk miː θruː ə taɪm wɛn juː hæd tə əˈdʒʌst ə plæn æt ðə lɑːst ˈmɪnɪt ʃʊə ˈɜːliə ðɪs jɪə/",
+      "traps": "Natural chunks: \"walk me through\", \"pushed back\", \"mapped out\", \"looking back\". Notice reduced \"to\" in \"had to adjust\" [hæd tə‿əˈdʒʌst]."
+    },
+    {
+      "id": "listen-b2-conv-3",
+      "cefrLevel": "B2",
+      "title": "Giving Balanced Feedback to a Teammate",
+      "audioText": "I really appreciated how naturally you opened the demo—the customer story immediately grabbed everyone's attention. Thanks, I practiced that part a few times. Where I think you could make it even sharper is on the pricing slides. There is a lot of text on screen, so people start reading instead of listening to you. That makes sense. Would you recommend cutting the bullets in half and moving the detailed breakdown to an appendix? Exactly. Keep the headline metric big and bold, and let your voice carry the explanation.",
+      "ipa": "/aɪ ˈrɪəli əˈpriːʃieɪtɪd haʊ ˈnætʃərəli juː ˈəʊpənd ðə ˈdɛməʊ ðə ˈkʌstəmə ˈstɔːri ɪˈmiːdiətli ɡræbd ˈɛvrɪwʌnz əˈtɛnʃən/",
+      "traps": "Notice contrastive stress on \"reading instead of listening\". Linking in \"cut the bullets in half\" and \"keep the headline\"."
+    },
+    {
+      "id": "listen-b2-conv-4",
+      "cefrLevel": "B2",
+      "title": "Discussing Remote vs Office Days",
+      "audioText": "Our team is debating whether to keep two or three office days a week. What is your take? Honestly, I think it depends on the kind of work people are doing. For deep writing or coding, quiet mornings at home easily beat an open-plan floor. On the other hand, quick whiteboard brainstorming and onboarding new hires happen way faster face to face. Maybe the sweet spot is clustering meetings onto Tuesday and Wednesday, while protecting the other days for focused work.",
+      "ipa": "/ˈaʊə tiːm ɪz dɪˈbeɪtɪŋ ˈwɛðə tə kiːp tuː ɔː θriː ˈɒfɪs deɪz ə wiːk wɒt ɪz jɔː teɪk/",
+      "traps": "Notice idiomatic spoken markers: \"What is your take?\", \"On the other hand\", \"the sweet spot\". Fast link in \"depends on the\" [dɪˈpɛndz‿ɒn ðə]."
+    },
+    {
+      "id": "listen-b2-conv-5",
+      "cefrLevel": "B2",
+      "title": "Resolving a Flight Rebooking Delay",
+      "audioText": "Excuse me, my connecting flight just got delayed by three hours, which means I am going to miss my final leg home. Is there any chance of switching to an earlier partner airline? Let me pull up your itinerary. Because this delay is weather-related, seats on the next direct flight are limited, but there is one aisle seat leaving at six fifteen from gate B4. Does that get me back tonight? Yes, you would land around nine thirty, and I can transfer your checked bag right now.",
+      "ipa": "/ɪkˈskjuːs miː maɪ kəˈnɛktɪŋ flaɪt dʒʌst ɡɒt dɪˈleɪd baɪ θriː ˈaʊəz wɪtʃ miːnz aɪ æm ˈɡəʊɪŋ tə mɪs maɪ ˈfaɪnl lɛɡ həʊm/",
+      "traps": "Notice conditional softening: \"you would land around nine thirty\". Linking in \"pull up your\" [pʊl‿ʌp jɔː] and \"one aisle seat\" [wʌn‿aɪl siːt] (silent 's' in aisle)."
+    },
+    {
+      "id": "listen-b2-conv-6",
+      "cefrLevel": "B2",
+      "title": "Debating a Habit Change With a Friend",
+      "audioText": "I finally deleted all social media apps from my phone for a month, and I was shocked by how restless I felt the first three days. Really? I have been tempted to try that, but I worry I would fall out of touch with friends. What surprised me most is that my real friends still texted me directly. I only missed the mindless scrolling before bed. If you do not want to quit completely, even turning off notifications after eight at night makes a noticeable difference.",
+      "ipa": "/aɪ ˈfaɪnəli dɪˈliːtɪd ɔːl ˈsəʊʃl ˈmiːdiə æps frəm maɪ fəʊn fər ə mʌnθ ənd aɪ wɒz ʃɒkt baɪ haʊ ˈrɛstləs aɪ fɛlt ðə fɜːst θriː deɪz/",
+      "traps": "Notice \"deleted\" ends in /ɪd/, \"shocked\" ends in /t/, and \"missed\" ends in /t/. Fast chunk: \"fall out of touch\" [fɔːl‿aʊt‿əv tʌtʃ]."
     }
   ]
 }

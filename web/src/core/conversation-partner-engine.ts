@@ -459,6 +459,609 @@ export const BUILTIN_SCENARIOS: RoleplayScenario[] = [
         contextHint: 'Epistemic verification challenge'
       }
     ]
+  },
+  {
+    id: 'a1-directions',
+    cefrLevel: 'A1',
+    title: 'Asking for Directions',
+    setting: 'A sunny street corner near a busy bus stop.',
+    partnerRole: 'Friendly Local',
+    learnerRole: 'Visitor',
+    learnerGoal: 'Ask how to get to the train station and confirm the distance.',
+    phraseBox: [
+      'Excuse me, where is the train station?',
+      'Is it far from here?',
+      'Thank you so much for your help!'
+    ],
+    maxTurns: 3,
+    openingPartnerLine: 'Hi there! You look a little lost. Do you need some help finding a place?',
+    dialogueScript: [
+      {
+        turnIndex: 0,
+        expectedKeywords: ['station', 'train', 'where', 'excuse', 'find', 'go', 'looking'],
+        partnerReply: 'The train station is easy to find. Go straight down this street and turn left at the big bank.',
+        coachTip: 'Keep your question short and polite: "Excuse me, where is the train station?"',
+        branches: [
+          {
+            condition: ['bus', 'stop', 'metro', 'subway'],
+            reply: 'The main bus stop is right behind that bakery. Turn right at the corner and you will see it.',
+            coachTip: 'Repeat the direction back to check you heard it right.'
+          },
+          {
+            condition: ['pharmacy', 'bank', 'hospital', 'supermarket'],
+            reply: 'That place is on Park Street, about two blocks away. Walk straight past the traffic light.',
+            coachTip: 'Ask "Is it far?" to check the walking time.'
+          }
+        ],
+        recasts: {
+          'where train station': 'Excuse me, where is the train station?'
+        }
+      },
+      {
+        turnIndex: 1,
+        expectedKeywords: ['far', 'walk', 'minutes', 'long', 'left', 'right', 'straight'],
+        partnerReply: 'No, it is not far at all—about a five-minute walk. You will see a big clock above the door.',
+        coachTip: 'Confirm the landmark: "A big clock. Got it!"'
+      },
+      {
+        turnIndex: 2,
+        expectedKeywords: ['thank', 'thanks', 'got', 'great', 'bye', 'day'],
+        partnerReply: 'You are welcome! Have a safe trip and enjoy your day.',
+        coachTip: 'Close warmly with "Thanks! You too!"'
+      }
+    ],
+    surpriseFollowUps: [
+      {
+        id: 'directions-surprise-1',
+        question: 'Oh, wait—do you need to buy a ticket before you get on the train?',
+        coachTip: 'Reply simply: "Yes, I do. Is there a ticket machine inside?"',
+        contextHint: 'Quick follow-up question'
+      }
+    ]
+  },
+  {
+    id: 'a1-grocery',
+    cefrLevel: 'A1',
+    title: 'At the Corner Market',
+    setting: 'A neighborhood fruit and grocery shop in the afternoon.',
+    partnerRole: 'Shopkeeper',
+    learnerRole: 'Shopper',
+    learnerGoal: 'Buy apples and milk, ask for the total, and ask for a bag.',
+    phraseBox: [
+      'Do you have fresh apples?',
+      'How much are they?',
+      'Can I have a bag, please?'
+    ],
+    maxTurns: 3,
+    openingPartnerLine: 'Hello! Welcome in. What can I help you find today?',
+    dialogueScript: [
+      {
+        turnIndex: 0,
+        expectedKeywords: ['apple', 'apples', 'milk', 'bread', 'egg', 'eggs', 'have', 'need', 'buy'],
+        partnerReply: 'Yes, we have very fresh red apples right here. How many would you like?',
+        coachTip: 'Give a simple quantity: "Six apples, please" or "One bottle of milk, please."',
+        recasts: {
+          'give me apple': 'Can I have some apples, please?'
+        }
+      },
+      {
+        turnIndex: 1,
+        expectedKeywords: ['six', 'four', 'two', 'three', 'kilo', 'much', 'milk', 'price', 'dollar'],
+        partnerReply: 'Sure, here you go. That is four dollars in total. Would you like a bag?',
+        coachTip: 'Say "Yes, please" or "No, thank you, I have my own bag."'
+      },
+      {
+        turnIndex: 2,
+        expectedKeywords: ['yes', 'no', 'bag', 'here', 'cash', 'card', 'thank', 'thanks'],
+        partnerReply: 'Here is your receipt and your change. Thanks for shopping with us!',
+        coachTip: 'Smile and reply: "Thank you, have a nice day!"'
+      }
+    ],
+    surpriseFollowUps: [
+      {
+        id: 'grocery-surprise-1',
+        question: 'Would you prefer the sweet green apples or the red ones today?',
+        coachTip: 'Pick one simply: "The red ones, please."',
+        contextHint: 'Choice clarification'
+      }
+    ]
+  },
+  {
+    id: 'a1-meet-neighbor',
+    cefrLevel: 'A1',
+    title: 'Meeting a New Neighbor',
+    setting: 'The hallway of a small apartment building.',
+    partnerRole: 'Neighbor',
+    learnerRole: 'New Tenant',
+    learnerGoal: 'Introduce yourself, say where you are from, and greet your neighbor politely.',
+    phraseBox: [
+      'Hi, I am your new neighbor.',
+      'Nice to meet you!',
+      'I live in apartment 3B.'
+    ],
+    maxTurns: 3,
+    openingPartnerLine: 'Oh, hello! Did you just move into the building? I am Sam from downstairs.',
+    dialogueScript: [
+      {
+        turnIndex: 0,
+        expectedKeywords: ['yes', 'hi', 'hello', 'name', 'am', 'moved', 'nice', 'meet', 'neighbor'],
+        partnerReply: 'Nice to meet you! Which floor are you on, and where are you from?',
+        coachTip: 'Share two short facts: "I am on the third floor. I am from Vietnam."',
+        recasts: {
+          'i live three floor': 'I live on the third floor.'
+        }
+      },
+      {
+        turnIndex: 1,
+        expectedKeywords: ['floor', 'apartment', 'from', 'vietnam', 'city', 'hanoi', 'saigon', 'live', 'work', 'study'],
+        partnerReply: 'Oh, wonderful! Welcome to the neighborhood. It is very quiet here, and there is a great café next door.',
+        coachTip: 'React positively: "That sounds great! Thank you."'
+      },
+      {
+        turnIndex: 2,
+        expectedKeywords: ['great', 'nice', 'thank', 'thanks', 'cafe', 'coffee', 'see', 'soon', 'good'],
+        partnerReply: 'If you ever need anything, just knock on door 2A. See you around!',
+        coachTip: 'End with "See you around, Sam! Thanks!"'
+      }
+    ],
+    surpriseFollowUps: [
+      {
+        id: 'neighbor-surprise-1',
+        question: 'Do you know where the recycling bins are behind the building?',
+        coachTip: 'Say honestly: "No, not yet. Could you tell me?"',
+        contextHint: 'Helpful neighbor tip'
+      }
+    ]
+  },
+  {
+    id: 'a2-restaurant',
+    cefrLevel: 'A2',
+    title: 'Ordering Dinner at a Bistro',
+    setting: 'A relaxed neighborhood restaurant on a Friday evening.',
+    partnerRole: 'Server',
+    learnerRole: 'Diner',
+    learnerGoal: 'Order a main dish and drink, ask about ingredients, and request the bill.',
+    phraseBox: [
+      'Could I ask what is in this dish?',
+      'I will have the grilled chicken, please.',
+      'Could we get the bill when you have a moment?'
+    ],
+    maxTurns: 4,
+    openingPartnerLine: 'Good evening! Welcome to Maple Bistro. Can I start you off with something to drink while you look at the menu?',
+    dialogueScript: [
+      {
+        turnIndex: 0,
+        expectedKeywords: ['water', 'juice', 'tea', 'soda', 'menu', 'drink', 'please', 'have', 'glass'],
+        partnerReply: 'I will bring that right out. Are you ready to order your main course, or would you like a few more minutes?',
+        coachTip: 'Either order now or say "Could I have a couple more minutes, please?"',
+        branches: [
+          {
+            condition: ['allergy', 'allergic', 'spicy', 'peanut', 'vegetarian', 'gluten'],
+            reply: 'Good question! Our grilled chicken has no peanuts and is mild. Would you like rice or roasted potatoes with it?',
+            coachTip: 'Always double-check food preferences clearly with "Does it contain...?"'
+          },
+          {
+            condition: ['minutes', 'wait', 'look', 'more time'],
+            reply: 'Of course, take your time! I will check back in two minutes. Ready now, or any questions about the specials?',
+            coachTip: 'Ask about today’s special: "What do you recommend tonight?"'
+          }
+        ],
+        recasts: {
+          'i want water no ice': 'Could I have water with no ice, please?'
+        }
+      },
+      {
+        turnIndex: 1,
+        expectedKeywords: ['chicken', 'pasta', 'fish', 'salad', 'soup', 'rice', 'order', 'recommend', 'dish', 'have'],
+        partnerReply: 'Great choice! How would you like your side—steamed rice, mashed potatoes, or a side salad?',
+        coachTip: 'State your side preference politely: "A side salad, please."'
+      },
+      {
+        turnIndex: 2,
+        expectedKeywords: ['rice', 'potato', 'potatoes', 'salad', 'bill', 'check', 'delicious', 'good', 'thank'],
+        partnerReply: 'I hope you enjoyed your meal! Would you like dessert, or should I bring the bill?',
+        coachTip: 'Use "Could I have the bill, please?" to wrap up.'
+      },
+      {
+        turnIndex: 3,
+        expectedKeywords: ['bill', 'check', 'card', 'cash', 'dessert', 'pay', 'thank', 'thanks', 'no'],
+        partnerReply: 'No problem, I will bring the card reader right over. Thank you for dining with us tonight!',
+        coachTip: 'Thank the server warmly before leaving.'
+      }
+    ],
+    surpriseFollowUps: [
+      {
+        id: 'restaurant-surprise-1',
+        question: 'Sorry, we just ran out of the salmon special. Would you like the grilled chicken instead?',
+        coachTip: 'Stay flexible: "No problem, the grilled chicken sounds good."',
+        contextHint: 'Sold-out dish adaptation'
+      }
+    ]
+  },
+  {
+    id: 'a2-doctor',
+    cefrLevel: 'A2',
+    title: 'At the Walk-In Clinic',
+    setting: 'A calm neighborhood medical clinic reception and check-in.',
+    partnerRole: 'Nurse',
+    learnerRole: 'Patient',
+    learnerGoal: 'Describe simple symptoms, say how long they lasted, and confirm advice.',
+    phraseBox: [
+      'I have had a sore throat since yesterday.',
+      'I also have a slight fever.',
+      'How often should I take this medicine?'
+    ],
+    maxTurns: 4,
+    openingPartnerLine: 'Hello, please have a seat. What brings you in to see the doctor today?',
+    dialogueScript: [
+      {
+        turnIndex: 0,
+        expectedKeywords: ['headache', 'fever', 'cough', 'cold', 'throat', 'stomach', 'hurt', 'pain', 'sick', 'feel'],
+        partnerReply: 'I am sorry to hear that. How long have you had these symptoms, and do you have a fever?',
+        coachTip: 'Use "since + starting point" or "for + length of time" (e.g., "for two days").',
+        recasts: {
+          'i have headache two days': 'I have had a headache for two days.'
+        }
+      },
+      {
+        turnIndex: 1,
+        expectedKeywords: ['since', 'for', 'day', 'days', 'yesterday', 'morning', 'night', 'fever', 'yes', 'no'],
+        partnerReply: 'Okay, I will note that down. Are you taking any medicine right now, or do you have any allergies?',
+        coachTip: 'Answer clearly: "No allergies" or name the medicine you took.'
+      },
+      {
+        turnIndex: 2,
+        expectedKeywords: ['no', 'allergy', 'allergies', 'medicine', 'took', 'water', 'rest', 'doctor', 'none'],
+        partnerReply: 'Great. The doctor will see you in ten minutes. Remember to drink plenty of water and rest at home.',
+        coachTip: 'Ask a clarifying question if you want: "Do I need to wear a mask?"'
+      },
+      {
+        turnIndex: 3,
+        expectedKeywords: ['thank', 'thanks', 'okay', 'ok', 'mask', 'wait', 'medicine', 'often', 'sure'],
+        partnerReply: 'Yes, please keep your mask on in the waiting room. I will call your name shortly!',
+        coachTip: 'Acknowledge clearly with "Okay, thank you very much."'
+      }
+    ],
+    surpriseFollowUps: [
+      {
+        id: 'doctor-surprise-1',
+        question: 'Would you like a medical note for your school or workplace today?',
+        coachTip: 'Answer directly: "Yes, please, that would be very helpful."',
+        contextHint: 'Practical clinic follow-up'
+      }
+    ]
+  },
+  {
+    id: 'a2-weekend-plans',
+    cefrLevel: 'A2',
+    title: 'Making Weekend Plans',
+    setting: 'Chatting with a friend after work about Saturday afternoon.',
+    partnerRole: 'Friend',
+    learnerRole: 'Friend',
+    learnerGoal: 'Suggest an activity, agree on a time and place, and confirm the plan.',
+    phraseBox: [
+      'Are you free this Saturday?',
+      'How about grabbing lunch around noon?',
+      'Let us meet in front of the park.'
+    ],
+    maxTurns: 3,
+    openingPartnerLine: 'Hey! The weekend is almost here. Do you have any plans for Saturday yet?',
+    dialogueScript: [
+      {
+        turnIndex: 0,
+        expectedKeywords: ['free', 'no', 'coffee', 'lunch', 'movie', 'park', 'want', 'saturday', 'meet', 'hang'],
+        partnerReply: 'That sounds fun! I am free in the afternoon, maybe after one o’clock. What time works best for you?',
+        coachTip: 'Suggest a specific time: "Two o’clock works for me."'
+      },
+      {
+        turnIndex: 1,
+        expectedKeywords: ['two', 'three', 'one', 'noon', 'afternoon', 'pm', 'works', 'good', 'great', 'meet'],
+        partnerReply: 'Two o’clock is perfect. Where should we meet? Near the river park or at the mall?',
+        coachTip: 'Choose a clear meeting point and suggest texting when you arrive.'
+      },
+      {
+        turnIndex: 2,
+        expectedKeywords: ['park', 'mall', 'station', 'cafe', 'text', 'message', 'see', 'saturday', 'sounds', 'great'],
+        partnerReply: 'Awesome, see you on Saturday at two! I will text you when I am on my way.',
+        coachTip: 'Wrap up casually: "Sounds great, see you then!"'
+      }
+    ],
+    surpriseFollowUps: [
+      {
+        id: 'weekend-surprise-1',
+        question: 'Wait—the weather app says it might rain on Saturday. Do you have a backup plan?',
+        coachTip: 'Suggest an indoor option: "If it rains, we can go to a café or watch a movie."',
+        contextHint: 'Weather contingency'
+      }
+    ]
+  },
+  {
+    id: 'b1-coworker-chat',
+    cefrLevel: 'B1',
+    title: 'Coffee-Break Small Talk',
+    setting: 'The office kitchen during a quick ten-minute break.',
+    partnerRole: 'Colleague',
+    learnerRole: 'Colleague',
+    learnerGoal: 'Keep a natural small-talk conversation going, ask follow-up questions, and transition back to work.',
+    phraseBox: [
+      'How has your week been going so far?',
+      'That sounds exhausting—did everything work out?',
+      'I should probably head back to my desk soon.'
+    ],
+    maxTurns: 4,
+    openingPartnerLine: 'Morning! Grabbing a second coffee already? How has your week been going so far?',
+    dialogueScript: [
+      {
+        turnIndex: 0,
+        expectedKeywords: ['busy', 'good', 'tired', 'fine', 'week', 'project', 'meeting', 'going', 'you'],
+        partnerReply: 'Tell me about it! We had back-to-back client calls yesterday, so I am trying to catch up today. Do you have much on your plate this afternoon?',
+        coachTip: 'Bounce the question back with "How about you?" to keep small talk balanced.',
+        recasts: {
+          'my week very busy': 'My week has been pretty busy so far.'
+        }
+      },
+      {
+        turnIndex: 1,
+        expectedKeywords: ['finish', 'deadline', 'report', 'meeting', 'calm', 'quiet', 'busy', 'afternoon', 'weekend', 'plan'],
+        partnerReply: 'At least Friday is close. Are you doing anything relaxing this weekend, or just catching up on sleep?',
+        coachTip: 'Give a short detail + ask your colleague back to build rapport.'
+      },
+      {
+        turnIndex: 2,
+        expectedKeywords: ['sleep', 'family', 'friends', 'dinner', 'cook', 'trip', 'read', 'sport', 'movie', 'you'],
+        partnerReply: 'Nice, I might finally try that new noodle place downtown. Oh, look at the time—I have a stand-up in five minutes.',
+        coachTip: 'Signal a polite exit: "Same here—let us catch up again soon!"'
+      },
+      {
+        turnIndex: 3,
+        expectedKeywords: ['stand-up', 'meeting', 'desk', 'back', 'talk', 'later', 'catch', 'good', 'luck', 'see'],
+        partnerReply: 'Sounds good! Hope your afternoon goes smoothly. Catch you later!',
+        coachTip: 'A warm closing phrase keeps office relationships easy and natural.'
+      }
+    ],
+    surpriseFollowUps: [
+      {
+        id: 'coworker-surprise-1',
+        question: 'By the way, have you tried the new espresso beans they put in the machine?',
+        coachTip: 'React casually: "Not yet—are they better than the old ones?"',
+        contextHint: 'Unexpected office banter'
+      }
+    ]
+  },
+  {
+    id: 'b1-apartment',
+    cefrLevel: 'B1',
+    title: 'Reporting a Home Repair',
+    setting: 'A phone call with your apartment landlord about a leaking sink.',
+    partnerRole: 'Landlord',
+    learnerRole: 'Tenant',
+    learnerGoal: 'Explain the problem clearly, mention urgency, and schedule a repair visit.',
+    phraseBox: [
+      'I am calling about a leak under the kitchen sink.',
+      'It started last night and I put a bucket under it.',
+      'Could someone come by tomorrow morning?'
+    ],
+    maxTurns: 4,
+    openingPartnerLine: 'Hello, this is David speaking. How can I help you with the apartment today?',
+    dialogueScript: [
+      {
+        turnIndex: 0,
+        expectedKeywords: ['leak', 'sink', 'water', 'broken', 'pipe', 'ac', 'air', 'repair', 'fix', 'problem'],
+        partnerReply: 'Oh no, I am sorry about that. Is the water leaking constantly, or only when you turn on the tap?',
+        coachTip: 'Describe the symptom clearly so the plumber knows what to bring.'
+      },
+      {
+        turnIndex: 1,
+        expectedKeywords: ['constant', 'slow', 'tap', 'bucket', 'cabinet', 'wet', 'drip', 'dripping', 'started', 'night'],
+        partnerReply: 'Got it. Please keep the valve turned off if you can. I can send our plumber either tomorrow morning or Thursday afternoon. Which works better?',
+        coachTip: 'Confirm your availability and ask if they will call before arriving.'
+      },
+      {
+        turnIndex: 2,
+        expectedKeywords: ['tomorrow', 'morning', 'thursday', 'afternoon', 'home', 'work', 'call', 'text', 'time'],
+        partnerReply: 'Okay, I will book tomorrow between nine and eleven, and I will have him text you twenty minutes before he arrives.',
+        coachTip: 'Ask whether you need to leave anything ready or confirm the contact number.'
+      },
+      {
+        turnIndex: 3,
+        expectedKeywords: ['thank', 'thanks', 'appreciate', 'great', 'confirm', 'number', 'okay', 'sure', 'bye'],
+        partnerReply: 'Thanks for letting me know right away. Have a good rest of your day!',
+        coachTip: 'Wrap up politely by thanking them for responding quickly.'
+      }
+    ],
+    surpriseFollowUps: [
+      {
+        id: 'apartment-surprise-1',
+        question: 'If the plumber needs to enter while you are out, is it okay if he uses my spare key?',
+        coachTip: 'State your preference clearly and politely.',
+        contextHint: 'Access permission question'
+      }
+    ]
+  },
+  {
+    id: 'b1-decline-invite',
+    cefrLevel: 'B1',
+    title: 'Politely Declining an Invitation',
+    setting: 'A friend invites you to dinner tonight, but you need to decline gently.',
+    partnerRole: 'Close Friend',
+    learnerRole: 'Friend',
+    learnerGoal: 'Thank your friend, decline politely without sounding cold, and suggest another day.',
+    phraseBox: [
+      'Thank you so much for inviting me, but I cannot make it tonight.',
+      'I have already committed to something else.',
+      'Can we reschedule for next week instead?'
+    ],
+    maxTurns: 3,
+    openingPartnerLine: 'Hey! A few of us are heading to that new taco place tonight around seven. Want to join us?',
+    dialogueScript: [
+      {
+        turnIndex: 0,
+        expectedKeywords: ['sorry', 'thanks', 'thank', 'cannot', "can't", 'tonight', 'busy', 'already', 'wish', 'make'],
+        partnerReply: 'Aww, that is a shame! Is everything okay, or are you just swamped this week?',
+        coachTip: 'Soften your "no" with appreciation + a brief honest reason.'
+      },
+      {
+        turnIndex: 1,
+        expectedKeywords: ['okay', 'fine', 'swamped', 'family', 'work', 'deadline', 'tired', 'next', 'week', 'reschedule'],
+        partnerReply: 'Totally understand—we all get weeks like that. Should we try again next Friday so you can definitely make it?',
+        coachTip: 'Proposing an alternative proves you still value the friendship.'
+      },
+      {
+        turnIndex: 2,
+        expectedKeywords: ['friday', 'next', 'week', 'yes', 'sounds', 'great', 'fun', 'tonight', 'enjoy', 'thanks'],
+        partnerReply: 'Deal! I will put next Friday on the calendar. Have a restful evening and tell everyone I said hi!',
+        coachTip: 'Wish them fun tonight: "Enjoy tonight, and see you next Friday!"'
+      }
+    ],
+    surpriseFollowUps: [
+      {
+        id: 'decline-surprise-1',
+        question: 'If you finish early, do you want me to text you our table location just in case?',
+        coachTip: 'Reply warmly without overpromising.',
+        contextHint: 'Flexible backup invite'
+      }
+    ]
+  },
+  {
+    id: 'b2-job-interview',
+    cefrLevel: 'B2',
+    title: 'Behavioral Job Interview',
+    setting: 'A mid-level team interview over coffee or video call.',
+    partnerRole: 'Hiring Manager',
+    learnerRole: 'Candidate',
+    learnerGoal: 'Describe a past challenge using the STAR method (Situation, Task, Action, Result).',
+    phraseBox: [
+      'A good example of that was when our team faced a tight deadline.',
+      'To handle it, I broke the work into smaller milestones.',
+      'As a result, we delivered on time without sacrificing quality.'
+    ],
+    maxTurns: 4,
+    openingPartnerLine: 'Thanks for making the time today. To kick things off, could you tell me about a challenging project you worked on and how you handled it?',
+    dialogueScript: [
+      {
+        turnIndex: 0,
+        expectedKeywords: ['deadline', 'problem', 'challenge', 'team', 'project', 'client', 'situation', 'change', 'last'],
+        partnerReply: 'That sounds like a high-pressure situation. What specific role did you play, and how did you decide what to prioritize first?',
+        coachTip: 'Shift from "we" to "I" so the interviewer sees your exact contribution.',
+        recasts: {
+          'we do everything very fast': 'I prioritized the highest-impact tasks first and coordinated daily check-ins'
+        }
+      },
+      {
+        turnIndex: 1,
+        expectedKeywords: ['prioritize', 'plan', 'list', 'role', 'organized', 'spoke', 'communicated', 'split', 'focus', 'decided'],
+        partnerReply: 'I like that approach. How did the project turn out, and is there anything you would do differently next time?',
+        coachTip: 'Share a concrete result (metric, feedback, or outcome) plus one lesson learned.'
+      },
+      {
+        turnIndex: 2,
+        expectedKeywords: ['result', 'time', 'success', 'learned', 'earlier', 'better', 'feedback', 'client', 'happy', 'next'],
+        partnerReply: 'That shows strong self-awareness. Before we wrap up, do you have any questions for me about the team or role?',
+        coachTip: 'Always prepare one thoughtful question about team workflow or success metrics.'
+      },
+      {
+        turnIndex: 3,
+        expectedKeywords: ['question', 'team', 'culture', 'success', 'first', 'months', 'grow', 'thank', 'work', 'how'],
+        partnerReply: 'Great question! We measure success by steady communication and reliable delivery during your first ninety days. We will be in touch soon!',
+        coachTip: 'Close confidently by thanking them for the conversation.'
+      }
+    ],
+    surpriseFollowUps: [
+      {
+        id: 'interview-surprise-1',
+        question: 'What if a teammate strongly disagreed with your prioritization during that crunch?',
+        coachTip: 'Show empathy, data-driven discussion, and alignment on the shared goal.',
+        contextHint: 'Conflict resolution probe'
+      }
+    ]
+  },
+  {
+    id: 'b2-split-bill',
+    cefrLevel: 'B2',
+    title: 'Handling a Billing Mix-Up',
+    setting: 'End of a group dinner where the bill has an extra charge.',
+    partnerRole: 'Restaurant Manager',
+    learnerRole: 'Group Host',
+    learnerGoal: 'Point out the error politely, explain what was ordered, and ask for a corrected receipt.',
+    phraseBox: [
+      'I think there might be a small mistake on our bill.',
+      'We did not order the extra appetizer listed here.',
+      'Could you double-check it and issue a revised receipt?'
+    ],
+    maxTurns: 3,
+    openingPartnerLine: 'Good evening, I hope everything was delicious! Is there anything I can help you with regarding the check?',
+    dialogueScript: [
+      {
+        turnIndex: 0,
+        expectedKeywords: ['mistake', 'error', 'extra', 'bill', 'check', 'order', 'charge', 'twice', 'wrong', 'listed'],
+        partnerReply: 'Let me take a look right away. I see an extra plate of spring rolls and a second iced tea. Are both of those incorrect?',
+        coachTip: 'Stay calm and factual—polite phrasing gets faster resolution.'
+      },
+      {
+        turnIndex: 1,
+        expectedKeywords: ['yes', 'only', 'one', 'no', 'did not', "didn't", 'remove', 'take off', 'tea', 'rolls', 'correct'],
+        partnerReply: 'You are completely right—that was accidentally transferred from the table next to you. Let me take those off and bring back a corrected bill. Would you like to split the total evenly?',
+        coachTip: 'Confirm how your group wants to pay (together or split by card).'
+      },
+      {
+        turnIndex: 2,
+        expectedKeywords: ['split', 'together', 'card', 'cash', 'thank', 'thanks', 'appreciate', 'receipt', 'problem', 'even'],
+        partnerReply: 'Here is your updated receipt, and again I apologize for the mix-up. Thank you for being so patient with us!',
+        coachTip: 'End warmly so the interaction finishes on a positive note.'
+      }
+    ],
+    surpriseFollowUps: [
+      {
+        id: 'bill-surprise-1',
+        question: 'Would you like a quick complimentary dessert to make up for the wait?',
+        coachTip: 'Accept or decline graciously with a smile.',
+        contextHint: 'Service recovery offer'
+      }
+    ]
+  },
+  {
+    id: 'b2-feedback',
+    cefrLevel: 'B2',
+    title: 'Giving Constructive Feedback',
+    setting: 'A private one-on-one chat with a teammate after a presentation.',
+    partnerRole: 'Teammate',
+    learnerRole: 'Peer Reviewer',
+    learnerGoal: 'Acknowledge strengths first, share one actionable improvement, and offer support.',
+    phraseBox: [
+      'I really liked how clear your opening story was.',
+      'One thing that could make it even stronger is trimming the slide text.',
+      'If you want, we can do a quick dry run together tomorrow.'
+    ],
+    maxTurns: 3,
+    openingPartnerLine: 'Hey, thanks for sitting through my practice run! Honestly, how did you think it went?',
+    dialogueScript: [
+      {
+        turnIndex: 0,
+        expectedKeywords: ['good', 'clear', 'strong', 'liked', 'great', 'story', 'pacing', 'energy', 'confident', 'however', 'but'],
+        partnerReply: 'That is encouraging to hear. Was there any part where I lost your attention or went into too much detail?',
+        coachTip: 'Balance genuine praise with one specific, observable suggestion.'
+      },
+      {
+        turnIndex: 1,
+        expectedKeywords: ['slide', 'slides', 'text', 'too much', 'fast', 'detail', 'chart', 'short', 'trim', 'focus', 'example'],
+        partnerReply: 'Fair point—I worried the stakeholders would ask for all the numbers, so I crowded those slides. How would you handle that?',
+        coachTip: 'Offer a concrete fix (e.g., move raw data to an appendix slide).'
+      },
+      {
+        turnIndex: 2,
+        expectedKeywords: ['appendix', 'backup', 'headline', 'bullet', 'practice', 'dry run', 'together', 'happy', 'help', 'tomorrow'],
+        partnerReply: 'Moving the raw data to an appendix is super smart. I would love to do a ten-minute dry run tomorrow—thanks for the honest feedback!',
+        coachTip: 'Confirm the follow-up time and reinforce confidence.'
+      }
+    ],
+    surpriseFollowUps: [
+      {
+        id: 'feedback-surprise-1',
+        question: 'Do you think my closing call-to-action sounded confident enough?',
+        coachTip: 'Give a balanced, encouraging note and one phrasing tip.',
+        contextHint: 'Follow-up coaching request'
+      }
+    ]
   }
 ];
 

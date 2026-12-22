@@ -23,6 +23,7 @@ import { MultiSkillQuizModal } from './multi-skill-quiz-modal';
 import { ProgressionModal } from './progression-modal';
 import { ProgressionEngine } from '../core/progression-engine';
 import { HeaderHUD } from './header-hud';
+import { withPreservedScroll } from '../core/preserve-scroll';
 import { icon } from '../utils/icons';
 import { Cefr, CEFR_ORDER, CEFR_LABELS } from '../core/cefr';
 import { I18n, t } from '../core/i18n';
@@ -67,7 +68,7 @@ export class SettingsDossier {
 
     window.addEventListener('eng-floating-note-changed', () => {
       if (document.body.contains(this.root)) {
-        this.draw();
+        this.patchAppearanceState();
       }
     });
   }
@@ -123,6 +124,10 @@ export class SettingsDossier {
   }
 
   private draw(): void {
+    withPreservedScroll(this.root, () => this.drawInner());
+  }
+
+  private drawInner(): void {
     const currentLevel = StorageManager.getLearnerLevel();
     const currentTheme = document.documentElement.getAttribute('data-theme') || localStorage.getItem('eng_theme') || 'dark';
     const isReducedMotion = document.documentElement.dataset.motion === 'reduce' || localStorage.getItem('eng_motion') === 'reduce';
@@ -253,17 +258,6 @@ export class SettingsDossier {
 
         <!-- CARD 2: GIAO DIỆN & TRỢ NĂNG -->
         <section class="settings-card hud-outline-card" style="padding: 16px; border-radius: var(--radius-squircle-md, 12px); border: 1px solid var(--border-hairline); background: var(--bg-card); display: flex; flex-direction: column; gap: 12px; position: relative;">
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <span style="color: var(--accent-gold); display: flex; align-items: center;">${icon('target', 18)}</span>
-            <span style="font-size: var(--font-kicker); font-family: var(--font-mono); font-weight: 700; color: var(--accent-gold); letter-spacing: 0.08em; text-transform: uppercase;">
-              ${t('settings.card2_kicker', undefined, '02 • INTERFACE & ACCESSIBILITY')}
-            </span>
-          </div>
-
-          <h2 style="margin: 0; font-size: var(--font-h3, 16px); font-weight: 700; color: var(--ink-primary);">
-            ${t('settings.card2_title', undefined, 'Display Modes, Motion & Focus')}
-          </h2>
-
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px;">
             <!-- Language Picker Row -->
             <button type="button" class="hud-btn btn-pick-locale" style="width: 100%; min-height: var(--touch-target-min, 44px); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 600;">
@@ -292,7 +286,7 @@ export class SettingsDossier {
             <!-- Full Mode Toggle -->
             <button type="button" class="hud-btn btn-toggle-full-mode ${isUnlockAllToolsEnabled() ? 'active' : ''}" style="min-height: var(--touch-target-min, 44px); padding: 10px 14px; justify-content: flex-start; font-weight: 600; gap: 10px;">
               ${icon('grid', 16)}
-              <span>${t('hub.me_full_mode_title', undefined, 'Full Mode (All Tabs & Tools)')}: ${isUnlockAllToolsEnabled() ? t('settings.status_on', undefined, 'ON ●') : t('settings.status_off', undefined, 'OFF')}</span>
+              <span>${t('hub.me_full_mode_title', undefined, 'Full Mode (All Tabs & Tools)')}: ${isUnlockAllToolsEnabled() ? t('settings.status_on', undefined, 'ON') : t('settings.status_off', undefined, 'OFF')}</span>
             </button>
 
             <!-- High Contrast Toggle -->
@@ -304,7 +298,7 @@ export class SettingsDossier {
             <!-- Floating Note Toggle -->
             <button type="button" class="hud-btn btn-toggle-floating-note ${isFloatingNote ? 'active' : ''}" style="min-height: var(--touch-target-min, 44px); padding: 10px 14px; justify-content: flex-start; font-weight: 600; gap: 10px;">
               ${icon('note', 16)}
-              <span>${t('settings.floating_note', undefined, 'Floating Quick Note')}: <strong style="color: ${isFloatingNote ? 'var(--good)' : 'var(--ink-muted)'};">${isFloatingNote ? t('settings.status_on', undefined, 'ON ●') : t('settings.status_off', undefined, 'OFF')}</strong></span>
+              <span>${t('settings.floating_note', undefined, 'Floating Quick Note')}: <strong style="color: ${isFloatingNote ? 'inherit' : 'var(--ink-muted)'};">${isFloatingNote ? t('settings.status_on', undefined, 'ON') : t('settings.status_off', undefined, 'OFF')}</strong></span>
             </button>
 
             <!-- Accent Theme Picker Row -->
@@ -315,7 +309,7 @@ export class SettingsDossier {
 
             <!-- Font Preset Picker Row -->
             <button type="button" class="hud-btn btn-pick-font" style="width: 100%; min-height: var(--touch-target-min, 44px); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 600; grid-column: 1 / -1;">
-              <span>${t('settings.font_preset_label', undefined, 'Interface Typography (Font)')}</span>
+              <span>${t('settings.font_preset_label', undefined, 'Font')}</span>
               <span style="color: var(--accent-gold); font-weight: 700;">${t(FONT_PRESETS.find(p => p.id === currentFont)?.nameKey || '', undefined, FONT_PRESETS.find(p => p.id === currentFont)?.defaultName || 'Auto')} ▾</span>
             </button>
           </div>
@@ -718,6 +712,55 @@ export class SettingsDossier {
     }
   }
 
+  private patchAppearanceState(): void {
+    const currentTheme = document.documentElement.getAttribute('data-theme') || localStorage.getItem('eng_theme') || 'dark';
+    const isReducedMotion = document.documentElement.dataset.motion === 'reduce' || localStorage.getItem('eng_motion') === 'reduce';
+    const isZen = ZenMode.isZen();
+    const isFull = isUnlockAllToolsEnabled();
+    const isHighContrast = localStorage.getItem('eng_high_contrast') === 'true';
+    const isFloatingNote = FloatingNote.isEnabled();
+
+    const themeBtn = this.root.querySelector('.btn-toggle-theme');
+    if (themeBtn) {
+      themeBtn.innerHTML = `${currentTheme === 'dark' ? icon('sun', 16) : icon('moon', 16)}<span>${t('settings.theme_label', { mode: currentTheme === 'dark' ? t('settings.theme_dark_mode', undefined, 'Dark Mode') : t('settings.theme_light_mode', undefined, 'Light Mode') }, `Theme: ${currentTheme === 'dark' ? 'Dark Mode' : 'Light Mode'}`)}</span>`;
+    }
+
+    const motionBtn = this.root.querySelector('.btn-toggle-motion');
+    if (motionBtn) {
+      motionBtn.classList.toggle('active', isReducedMotion);
+      motionBtn.innerHTML = `${icon('zap', 16)}<span>${t('settings.motion_label', { mode: isReducedMotion ? t('settings.motion_reduced', undefined, 'Reduced Motion') : t('settings.motion_full', undefined, 'Smooth Animation') }, `Motion: ${isReducedMotion ? 'Reduced Motion' : 'Smooth Animation'}`)}</span>`;
+    }
+
+    const zenBtn = this.root.querySelector('.btn-toggle-zen');
+    if (zenBtn) {
+      zenBtn.classList.toggle('active', isZen);
+      zenBtn.innerHTML = `${icon('eye', 16)}<span>${t('settings.zen_label', { status: isZen ? t('settings.status_on', undefined, 'ON ●') : t('settings.status_off', undefined, 'OFF') }, `Zen Immersion: ${isZen ? 'ON ●' : 'OFF'}`)}</span>`;
+    }
+
+    const fullBtn = this.root.querySelector('.btn-toggle-full-mode');
+    if (fullBtn) {
+      fullBtn.classList.toggle('active', isFull);
+      fullBtn.innerHTML = `${icon('grid', 16)}<span>${t('hub.me_full_mode_title', undefined, 'Full Mode (All Tabs & Tools)')}: ${isFull ? t('settings.status_on', undefined, 'ON') : t('settings.status_off', undefined, 'OFF')}</span>`;
+    }
+
+    const contrastBtn = this.root.querySelector('.btn-toggle-contrast');
+    if (contrastBtn) {
+      contrastBtn.classList.toggle('active', isHighContrast);
+      contrastBtn.innerHTML = `${icon('layers', 16)}<span>${t('settings.contrast_label', { status: isHighContrast ? t('settings.contrast_high', undefined, 'High Contrast') : t('settings.contrast_standard', undefined, 'Standard') }, `High Contrast: ${isHighContrast ? 'High Contrast' : 'Standard'}`)}</span>`;
+    }
+
+    const noteBtn = this.root.querySelector('.btn-toggle-floating-note');
+    if (noteBtn) {
+      noteBtn.classList.toggle('active', isFloatingNote);
+      noteBtn.innerHTML = `${icon('note', 16)}<span>${t('settings.floating_note', undefined, 'Floating Quick Note')}: <strong style="color: ${isFloatingNote ? 'inherit' : 'var(--ink-muted)'};">${isFloatingNote ? t('settings.status_on', undefined, 'ON') : t('settings.status_off', undefined, 'OFF')}</strong></span>`;
+    }
+
+    const summaryEl = this.root.querySelector('.ui-accordion[data-accordion-id="appearance"] .ui-accordion-summary');
+    if (summaryEl) {
+      summaryEl.textContent = `${I18n.getLocale() === 'vi' ? t('settings.vietnamese', undefined, 'Tiếng Việt') : t('settings.english', undefined, 'English')} · ${currentTheme === 'light' ? t('settings.theme_light_short', undefined, 'Light') : t('settings.theme_dark_short', undefined, 'Dark')}`;
+    }
+  }
+
   private handleClick(e: MouseEvent): void {
     const target = e.target as HTMLElement;
 
@@ -936,7 +979,7 @@ export class SettingsDossier {
       localStorage.setItem('eng_theme', next);
       AudioSynthesizer.play('click');
       HapticEngine.trigger('selection');
-      this.draw();
+      this.patchAppearanceState();
       return;
     }
 
@@ -948,7 +991,7 @@ export class SettingsDossier {
       localStorage.setItem('eng_motion', reduce ? 'reduce' : 'full');
       AudioSynthesizer.play('click');
       HapticEngine.trigger('selection');
-      this.draw();
+      this.patchAppearanceState();
       return;
     }
 
@@ -957,7 +1000,7 @@ export class SettingsDossier {
       AudioSynthesizer.play('click');
       HapticEngine.trigger('selection');
       ZenMode.toggle();
-      this.draw();
+      this.patchAppearanceState();
       return;
     }
 
@@ -966,7 +1009,7 @@ export class SettingsDossier {
       AudioSynthesizer.play('click');
       HapticEngine.trigger('selection');
       setUnlockAllTools(!isUnlockAllToolsEnabled());
-      this.draw();
+      this.patchAppearanceState();
       return;
     }
 
@@ -976,7 +1019,7 @@ export class SettingsDossier {
       localStorage.setItem('eng_high_contrast', (!cur).toString());
       AudioSynthesizer.play('click');
       HapticEngine.trigger('selection');
-      this.draw();
+      this.patchAppearanceState();
       return;
     }
 
@@ -986,7 +1029,7 @@ export class SettingsDossier {
       AcousticHaptics.tap();
       HapticEngine.trigger('selection');
       FloatingNote.toggleEnabled();
-      this.draw();
+      this.patchAppearanceState();
       return;
     }
 

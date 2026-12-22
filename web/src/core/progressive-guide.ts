@@ -49,6 +49,7 @@ interface GuideState {
   unlockAll: boolean;
   seenTips: string[];
   celebratedTier: number;
+  celebratedPacks: DiscoveryPackId[];
   acknowledgedUnlocks: string[];
   dismissedWelcome: boolean;
   unlockedPacks: DiscoveryPackId[];
@@ -57,11 +58,13 @@ interface GuideState {
 
 const GUIDE_STORAGE_KEY = 'eng_guide_state_v1';
 const VALID_PACKS: readonly DiscoveryPackId[] = ['words', 'skills', 'labs'];
+const CORE_PACKS: readonly DiscoveryPackId[] = ['words', 'skills'];
 
 const DEFAULT_STATE: GuideState = {
   unlockAll: false,
   seenTips: [],
   celebratedTier: 1,
+  celebratedPacks: [],
   acknowledgedUnlocks: [],
   dismissedWelcome: false,
   unlockedPacks: [],
@@ -98,10 +101,14 @@ function loadGuideState(): GuideState {
     const unlockedPacks = Array.isArray(parsed.unlockedPacks)
       ? parsed.unlockedPacks.filter((p: unknown): p is DiscoveryPackId => VALID_PACKS.includes(p as DiscoveryPackId))
       : [];
+    const celebratedPacks = Array.isArray(parsed.celebratedPacks)
+      ? parsed.celebratedPacks.filter((p: unknown): p is DiscoveryPackId => VALID_PACKS.includes(p as DiscoveryPackId))
+      : [];
     return {
       unlockAll: Boolean(parsed.unlockAll),
       seenTips: Array.isArray(parsed.seenTips) ? parsed.seenTips : [],
       celebratedTier: typeof parsed.celebratedTier === 'number' ? parsed.celebratedTier : 1,
+      celebratedPacks,
       acknowledgedUnlocks: Array.isArray(parsed.acknowledgedUnlocks) ? parsed.acknowledgedUnlocks : [],
       dismissedWelcome: Boolean(parsed.dismissedWelcome),
       unlockedPacks,
@@ -132,12 +139,17 @@ export function getUnlockedPacks(): DiscoveryPackId[] {
   const streak = appState.streak?.currentStreak || 0;
   const sessions = guide.completedSessions || 0;
 
-  // Auto-unlock full arsenal once habit is established or for legacy Tier 3 users
-  if (streak >= 2 || reviews >= 15 || sessions >= 3 || guide.celebratedTier >= 3) {
+  // Beat 3 (Full Arsenal): auto-unlock Labs once habit is well established or for legacy Tier 3 users
+  if (streak >= 4 || reviews >= 40 || sessions >= 6 || guide.celebratedTier >= 3) {
     return [...VALID_PACKS];
   }
 
   const packs = new Set<DiscoveryPackId>(guide.unlockedPacks);
+  // Beat 2 (Core Tabs): auto-unlock both Words & Skills while keeping Labs hidden longer
+  if (streak >= 2 || reviews >= 15 || sessions >= 3) {
+    packs.add('words');
+    packs.add('skills');
+  }
   // Preserve legacy Tier 2 users who had already unlocked Words before Goal-Driven packs existed
   if (guide.unlockedPacks.length === 0 && (guide.celebratedTier === 2 || reviews >= 12)) {
     packs.add('words');
@@ -154,8 +166,11 @@ export function unlockPack(pack: DiscoveryPackId): void {
   if (!guide.unlockedPacks.includes(pack)) {
     guide.unlockedPacks.push(pack);
   }
-  const count = getUnlockedPacks().length;
-  guide.celebratedTier = Math.max(guide.celebratedTier, count >= 3 ? 3 : 2);
+  if (!guide.celebratedPacks.includes(pack)) {
+    guide.celebratedPacks.push(pack);
+  }
+  const nextCount = new Set<DiscoveryPackId>([...getUnlockedPacks(), ...guide.unlockedPacks]).size;
+  guide.celebratedTier = Math.max(guide.celebratedTier, nextCount >= 3 ? 3 : 2);
   saveGuideState(guide);
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent('eng:guide-changed'));
@@ -238,6 +253,7 @@ export function cycleDiscoveryTierForTest(): 1 | 2 | 3 {
   if (next === 1) {
     guide.unlockAll = false;
     guide.unlockedPacks = [];
+    guide.celebratedPacks = [];
     guide.celebratedTier = 1;
     guide.completedSessions = 0;
     const appState = StorageManager.loadState();
@@ -247,6 +263,7 @@ export function cycleDiscoveryTierForTest(): 1 | 2 | 3 {
   } else if (next === 2) {
     guide.unlockAll = false;
     guide.unlockedPacks = ['words'];
+    guide.celebratedPacks = ['words'];
     guide.celebratedTier = 2;
     const appState = StorageManager.loadState();
     appState.totalCardsReviewed = Math.max(appState.totalCardsReviewed || 0, 3);
@@ -257,6 +274,7 @@ export function cycleDiscoveryTierForTest(): 1 | 2 | 3 {
   } else {
     guide.unlockAll = true;
     guide.unlockedPacks = ['words', 'skills', 'labs'];
+    guide.celebratedPacks = ['words', 'skills', 'labs'];
     guide.celebratedTier = 3;
   }
 
@@ -278,20 +296,18 @@ export function getPendingDiscoveryChoice(meta?: { accuracyPct?: number }): Disc
   if (guide.unlockAll || CognitiveScaffoldingEngine.isCockpit()) return null;
 
   const unlocked = getUnlockedPacks();
-  if (unlocked.length >= 3) return null;
+  const hasAnyCore = CORE_PACKS.some(p => unlocked.includes(p));
+  // Beat 1 only: let beginners pick their first core tab (Words or Skills).
+  // Beat 2 (remaining core tab) and Beat 3 (Labs) unlock automatically via checkAndFormatTierUnlock().
+  if (hasAnyCore) return null;
 
   const appState = StorageManager.loadState();
   const reviews = appState.totalCardsReviewed || 0;
   const sessions = guide.completedSessions || 0;
 
-  const ready =
-    (unlocked.length === 0 && (reviews >= 3 || sessions >= 1)) ||
-    (unlocked.length === 1 && (reviews >= 8 || sessions >= 2)) ||
-    (unlocked.length === 2 && (reviews >= 15 || sessions >= 3));
+  if (reviews < 3 && sessions < 1) return null;
 
-  if (!ready) return null;
-
-  const allOptions: DiscoveryPackOption[] = [
+  const coreOptions: DiscoveryPackOption[] = [
     {
       id: 'words',
       iconName: 'layers',
@@ -306,21 +322,12 @@ export function getPendingDiscoveryChoice(meta?: { accuracyPct?: number }): Disc
       desc: t('guide.pack_skills_desc', undefined, 'Unlock Skills tab: Reading, Listening, Writing, Speaking & Mediation'),
       route: 'skills',
     },
-    {
-      id: 'labs',
-      iconName: 'wrench',
-      title: t('guide.pack_labs_title', undefined, 'Labs & Smart Insights'),
-      desc: t('guide.pack_labs_desc', undefined, 'Unlock VN-EN Escape Path, IPA Sounds, Drills, Analytics & Quick Notes'),
-      route: 'escape',
-    },
   ];
 
-  const remaining = allOptions.filter(opt => !unlocked.includes(opt.id));
   const isStruggling = typeof meta?.accuracyPct === 'number' && meta.accuracyPct < 70;
-
   if (isStruggling) {
-    // Prioritize supportive tools (Labs / Words) first when accuracy was low
-    remaining.sort((a, b) => (a.id === 'labs' ? -1 : b.id === 'labs' ? 1 : 0));
+    // Prioritize foundational Vocabulary & Grammar first when accuracy was low
+    coreOptions.sort((a, b) => (a.id === 'words' ? -1 : b.id === 'words' ? 1 : 0));
   }
 
   return {
@@ -330,7 +337,7 @@ export function getPendingDiscoveryChoice(meta?: { accuracyPct?: number }): Disc
     subtitle: isStruggling
       ? t('guide.choice_desc_support', undefined, 'Unlock one area below to reinforce fundamentals at your own pace.')
       : t('guide.choice_desc_well', undefined, 'Choose what you want to unlock next — the rest opens as you keep practicing.'),
-    options: remaining,
+    options: coreOptions,
   };
 }
 
@@ -341,17 +348,27 @@ export function checkAndFormatTierUnlock(): {
   ctaLabel: string;
   route: RouteId;
 } | null {
-  const tier = getDiscoveryTier();
   const guide = loadGuideState();
-  if (tier <= guide.celebratedTier || guide.unlockAll) return null;
+  if (guide.unlockAll) return null;
 
-  guide.celebratedTier = tier;
+  const unlocked = getUnlockedPacks();
+  const uncelebrated = unlocked.filter(p => !guide.celebratedPacks.includes(p));
+  if (uncelebrated.length === 0) return null;
+
+  const tier = getDiscoveryTier();
+  // Celebrate one newly unlocked pack at a time, preferring core packs before Labs.
+  const ordered: DiscoveryPackId[] = ['words', 'skills', 'labs'];
+  const nextPack = ordered.find(p => uncelebrated.includes(p));
+  if (!nextPack) return null;
+
+  guide.celebratedPacks.push(nextPack);
+  guide.celebratedTier = Math.max(guide.celebratedTier, tier);
   saveGuideState(guide);
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent('eng:guide-changed'));
   }
 
-  if (tier === 2) {
+  if (nextPack === 'words') {
     return {
       newTier: 2,
       title: t('guide.unlock_tier2_title', undefined, 'Words Tab Unlocked'),
@@ -364,20 +381,30 @@ export function checkAndFormatTierUnlock(): {
       route: 'words',
     };
   }
-  if (tier === 3) {
+  if (nextPack === 'skills') {
     return {
-      newTier: 3,
+      newTier: 2,
       title: t('guide.unlock_tier3_title', undefined, 'Skills Tab Unlocked'),
       label: t(
         'guide.unlock_tier3',
         undefined,
-        'You are in the rhythm! The Skills tab is now open for Reading, Writing, Listening, Speaking & Labs.'
+        'You are in the rhythm! The Skills tab is now open for Reading, Writing, Listening & Speaking.'
       ),
       ctaLabel: t('guide.explore_now', undefined, 'Explore now'),
       route: 'skills',
     };
   }
-  return null;
+  return {
+    newTier: 3,
+    title: t('guide.unlock_labs_title', undefined, 'Labs & Smart Insights Unlocked'),
+    label: t(
+      'guide.unlock_labs',
+      undefined,
+      'You built a real habit! VN-EN Escape Path, IPA Sounds, Drills, Analytics & Quick Notes are now open.'
+    ),
+    ctaLabel: t('guide.explore_now', undefined, 'Explore now'),
+    route: 'escape',
+  };
 }
 
 interface TipCopySpec {
@@ -521,7 +548,7 @@ export function renderContextualTip(featureId: GuideFeatureId, forceShow = false
     return null;
   }
   if (!forceShow) {
-    if (sessionShownTips.has(featureId)) return null;
+    if (hasSeenTip(featureId) || sessionShownTips.has(featureId)) return null;
     sessionShownTips.add(featureId);
   }
 
@@ -562,14 +589,53 @@ export function renderContextualTip(featureId: GuideFeatureId, forceShow = false
     </div>
   `;
 
+  let scrollArmed = false;
+  let armTimer: ReturnType<typeof setTimeout> | null = null;
+
+  const detachAutoDismiss = () => {
+    if (armTimer) {
+      clearTimeout(armTimer);
+      armTimer = null;
+    }
+    document.removeEventListener('scroll', onOutsideScroll, true);
+    window.removeEventListener('hashchange', onRouteChange);
+  };
+
   // Any dismissal counts as seen; otherwise the tip returns on every launch
   const close = () => {
+    detachAutoDismiss();
     backStack.remove('contextual-tip-modal');
     markTipSeen(featureId);
     overlay.remove();
   };
 
+  const onOutsideScroll = (e: Event) => {
+    if (!scrollArmed) return;
+    if (!overlay.isConnected) {
+      detachAutoDismiss();
+      return;
+    }
+    const target = e.target as Node | null;
+    if (target && overlay.contains(target)) return;
+    close();
+  };
+
+  const onRouteChange = () => {
+    detachAutoDismiss();
+    backStack.remove('contextual-tip-modal');
+    overlay.remove();
+  };
+
+  armTimer = setTimeout(() => {
+    scrollArmed = true;
+    armTimer = null;
+  }, 180);
+
+  document.addEventListener('scroll', onOutsideScroll, true);
+  window.addEventListener('hashchange', onRouteChange);
+
   backStack.push('contextual-tip-modal', () => {
+    detachAutoDismiss();
     overlay.remove();
     return true;
   });

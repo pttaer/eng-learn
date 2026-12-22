@@ -312,8 +312,10 @@ body:has([aria-modal="true"]:not([aria-hidden="true"]):not([inert])) .floating-n
 .floating-cat-chip {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 4px;
-  min-height: 36px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 6px 12px;
   border-radius: var(--radius-btn, 10px);
   border: none !important;

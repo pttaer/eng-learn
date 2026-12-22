@@ -224,13 +224,26 @@ class App {
       }
     });
 
-    // 5. Explicit deep-links (#placement/#mistakes) work on demand; first-run opens empathetic 3-step check-in
-    const hasQuizHash = window.location.hash === '#placement' || window.location.hash === '#quiz';
-    const hasMistakesHash = window.location.hash === '#mistakes';
-    if (hasQuizHash) {
-      setTimeout(() => PlacementQuiz.open(), 300);
-    } else if (hasMistakesHash) {
-      setTimeout(() => MistakeVault.open(), 300);
+    // 5. Explicit deep-links (#placement/#mistakes) work both on startup and runtime hash changes
+    const openDeepLinkModal = (hash: string): boolean => {
+      if (hash === '#placement' || hash === '#quiz') {
+        PlacementQuiz.open();
+        return true;
+      }
+      if (hash === '#mistakes') {
+        MistakeVault.open();
+        return true;
+      }
+      return false;
+    };
+
+    window.addEventListener('hashchange', () => {
+      openDeepLinkModal(window.location.hash.toLowerCase());
+    });
+
+    const initialHash = window.location.hash.toLowerCase();
+    if (initialHash === '#placement' || initialHash === '#quiz' || initialHash === '#mistakes') {
+      setTimeout(() => openDeepLinkModal(initialHash), 300);
     } else if (!StorageManager.isPlacementDone()) {
       setTimeout(() => OnboardingCheckin.open(), 300);
     }

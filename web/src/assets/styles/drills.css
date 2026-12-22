@@ -705,29 +705,29 @@
 }
 
 .biomechanic-card {
-  margin-top: 2px;
-  padding: 12px;
+  margin-top: 4px;
+  padding: 14px 16px;
   background: var(--bg-surface-sunk, rgba(0, 0, 0, 0.16));
-  border-radius: var(--radius-squircle-sm, 10px);
-  border-left: 3px solid var(--accent-gold, #f59e0b);
+  border-radius: var(--radius-lg, 12px);
+  border: 1px solid var(--border-hairline);
   font-size: var(--font-body-compact, 13.5px);
-  line-height: 1.45;
+  line-height: 1.5;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .biomechanic-title {
   font-size: var(--font-kicker, 11px);
   font-weight: 700;
   color: var(--accent-gold, #f59e0b);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
 }
 
 .biomechanic-rows {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 6px;
+  gap: 8px;
 }
 
 .biomechanic-row span {
@@ -741,17 +741,19 @@
   margin-top: 2px;
   font-family: var(--font-mono);
   font-size: var(--font-kicker, 11px);
-  color: var(--accent-gold, #f59e0b);
+  color: var(--ink-muted);
+  opacity: 0.85;
 }
 
 .biomechanic-tip {
   margin-top: 2px;
-  padding: 8px 10px;
-  border-radius: 8px;
-  background: var(--bg-surface, rgba(255, 255, 255, 0.04));
-  border: 1px solid var(--border-hairline);
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg-surface, rgba(255, 255, 255, 0.05));
+  border: none;
   color: var(--ink-secondary);
-  font-size: var(--font-kicker, 12px);
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .biomechanic-tip strong {
@@ -1275,11 +1277,12 @@
   flex-direction: column;
   gap: 8px;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .divergence-table {
   width: 100%;
-  min-width: 540px;
+  min-width: 680px;
   border-collapse: collapse;
   font-size: 13px;
 }
@@ -1289,17 +1292,20 @@
   padding: 8px 10px;
   border: 1px solid var(--border-hairline);
   text-align: left;
+  vertical-align: top;
 }
 
 .divergence-table th {
   background: var(--surface-elevated, rgba(255, 255, 255, 0.05));
   font-family: var(--font-mono);
   font-size: 11px;
+  white-space: nowrap;
 }
 
 .ipa-cell {
   font-family: var(--font-mono);
   color: var(--ink-info);
+  white-space: nowrap;
 }
 
 .feature-note-cell {

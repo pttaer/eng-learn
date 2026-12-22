@@ -442,9 +442,9 @@ html[data-theme="light"] {
   --cta-bg: #4f46e5;
   --cta-bg-hover: #4338ca;
   --cta-fg: #ffffff;
-  --btn-active-bg: #4f46e5;
-  --btn-active-fg: #ffffff;
-  --btn-active-border: #4f46e5;
+  --btn-active-bg: rgba(79, 70, 229, 0.10);
+  --btn-active-fg: #3730a3;
+  --btn-active-border: rgba(79, 70, 229, 0.42);
 }
 
 /* ========================================================================

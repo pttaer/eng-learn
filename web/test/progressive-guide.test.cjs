@@ -64,7 +64,7 @@ test('progressive-guide exports goal-driven discovery APIs', () => {
   }
 });
 
-test('tier 1 starts locked, unlocks choice after 3 reviews or 1 session, and branches by goal', () => {
+test('beat 1 starts locked, offers only Words or Skills choice, and honors low-accuracy sort', () => {
   const { api } = loadGuideModule({ reviews: 0, streak: 0 });
   assert.equal(api.getDiscoveryTier(), 1);
   assert.equal(api.isPackUnlocked('words'), false);
@@ -72,14 +72,22 @@ test('tier 1 starts locked, unlocks choice after 3 reviews or 1 session, and bra
   assert.equal(api.isPackUnlocked('labs'), false);
   assert.equal(api.getPendingDiscoveryChoice(), null);
 
-  // Completing 1 session triggers Milestone 1 even with 0 flashcards (e.g. Reading/Listening)
+  // Completing 1 session triggers Beat 1 with ONLY core packs (no Labs)
   api.recordCompletedSession();
   const choice1 = api.getPendingDiscoveryChoice({ accuracyPct: 90 });
   assert.ok(choice1, 'Should prompt after 1st completed session');
-  assert.equal(choice1.options.length, 3);
+  assert.equal(choice1.options.length, 2);
+  assert.deepEqual(choice1.options.map((o) => o.id), ['words', 'skills']);
   assert.match(choice1.title, /Great momentum/);
 
-  // Pick 'skills' -> only skills pack opens
+  // Low accuracy keeps only core packs and prioritizes Words fundamentals
+  const struggling = api.getPendingDiscoveryChoice({ accuracyPct: 55 });
+  assert.ok(struggling);
+  assert.equal(struggling.options.length, 2);
+  assert.equal(struggling.options[0].id, 'words');
+  assert.match(struggling.title, /Nice start/);
+
+  // Pick 'skills' -> only skills pack opens, no redundant choice or celebration banner
   api.unlockPack('skills');
   assert.equal(api.isPackUnlocked('skills'), true);
   assert.equal(api.isPackUnlocked('words'), false);
@@ -87,28 +95,66 @@ test('tier 1 starts locked, unlocks choice after 3 reviews or 1 session, and bra
   assert.equal(api.isFeatureHighlighted('read'), true);
   assert.equal(api.isFeatureHighlighted('vocab'), false);
   assert.equal(api.isFeatureHighlighted('escape'), false);
-
-  // Not ready for Milestone 2 yet (only 1 session, 0 reviews)
   assert.equal(api.getPendingDiscoveryChoice(), null);
-
-  // 2nd session with low accuracy -> supportive framing & labs prioritized
-  api.recordCompletedSession();
-  const choice2 = api.getPendingDiscoveryChoice({ accuracyPct: 55 });
-  assert.ok(choice2, 'Should prompt after 2nd completed session');
-  assert.equal(choice2.options.length, 2);
-  assert.equal(choice2.options[0].id, 'labs');
-  assert.match(choice2.title, /Nice start/);
+  assert.equal(api.checkAndFormatTierUnlock(), null);
 });
 
-test('auto-unlocks all packs at streak >= 2 or reviews >= 15', () => {
+test('beat 2 auto-unlocks remaining core tab at streak >= 2 or reviews >= 15 while keeping labs locked', () => {
   const byStreak = loadGuideModule({ reviews: 1, streak: 2 }).api;
+  assert.equal(byStreak.getDiscoveryTier(), 2);
+  assert.equal(byStreak.isPackUnlocked('words'), true);
+  assert.equal(byStreak.isPackUnlocked('skills'), true);
+  assert.equal(byStreak.isPackUnlocked('labs'), false);
+  assert.equal(byStreak.getPendingDiscoveryChoice(), null);
+
+  // Celebrates the newly unlocked core packs in order, one per check
+  const firstBanner = byStreak.checkAndFormatTierUnlock();
+  assert.ok(firstBanner);
+  assert.equal(firstBanner.route, 'words');
+  assert.match(firstBanner.title, /Words Tab Unlocked/);
+
+  const secondBanner = byStreak.checkAndFormatTierUnlock();
+  assert.ok(secondBanner);
+  assert.equal(secondBanner.route, 'skills');
+  assert.match(secondBanner.title, /Skills Tab Unlocked/);
+  assert.equal(byStreak.checkAndFormatTierUnlock(), null);
+
+  const byReviews = loadGuideModule({ reviews: 15, streak: 0 }).api;
+  assert.equal(byReviews.getDiscoveryTier(), 2);
+  assert.equal(byReviews.isPackUnlocked('words'), true);
+  assert.equal(byReviews.isPackUnlocked('skills'), true);
+  assert.equal(byReviews.isPackUnlocked('labs'), false);
+  assert.equal(byReviews.getPendingDiscoveryChoice(), null);
+});
+
+test('beat 3 auto-unlocks labs at streak >= 4 or reviews >= 40 and celebrates once', () => {
+  const byStreak = loadGuideModule({ reviews: 1, streak: 4 }).api;
   assert.equal(byStreak.getDiscoveryTier(), 3);
   assert.equal(byStreak.isPackUnlocked('words'), true);
   assert.equal(byStreak.isPackUnlocked('skills'), true);
   assert.equal(byStreak.isPackUnlocked('labs'), true);
 
-  const byReviews = loadGuideModule({ reviews: 15, streak: 0 }).api;
+  // Mark words & skills already celebrated, then only Labs banner appears
+  byStreak.unlockPack('words');
+  byStreak.unlockPack('skills');
+  const labsBanner = byStreak.checkAndFormatTierUnlock();
+  assert.ok(labsBanner);
+  assert.equal(labsBanner.newTier, 3);
+  assert.equal(labsBanner.route, 'escape');
+  assert.match(labsBanner.title, /Labs & Smart Insights Unlocked/);
+  assert.equal(byStreak.checkAndFormatTierUnlock(), null);
+
+  const byReviews = loadGuideModule({ reviews: 40, streak: 0 }).api;
   assert.equal(byReviews.getDiscoveryTier(), 3);
-  assert.equal(byReviews.getPendingDiscoveryChoice(), null);
+  assert.equal(byReviews.isPackUnlocked('labs'), true);
+});
+
+test('full mode bypasses gating and suppresses unlock banners', () => {
+  const { api } = loadGuideModule({ reviews: 0, streak: 0 });
+  api.setUnlockAllTools(true);
+  assert.equal(api.getDiscoveryTier(), 3);
+  assert.equal(api.isPackUnlocked('labs'), true);
+  assert.equal(api.getPendingDiscoveryChoice(), null);
+  assert.equal(api.checkAndFormatTierUnlock(), null);
 });
 

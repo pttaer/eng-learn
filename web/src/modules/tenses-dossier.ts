@@ -14,6 +14,7 @@ import tensesData from '../assets/data/tenses-bank.json';
 import { t, getLocale } from '../core/i18n';
 import { openBottomSheet } from '../core/mobile-ui-kit';
 import { illustration } from '../utils/illustrations';
+import { withPreservedScroll } from '../core/preserve-scroll';
 
 export interface TenseMetadata {
   id: string;
@@ -596,7 +597,7 @@ export class TensesDossier {
       AudioSynthesizer.play('alarm');
     }
 
-    this.render();
+    withPreservedScroll(this.container, () => this.render());
   }
 
   private advanceGauntlet(): void {
@@ -671,7 +672,7 @@ export class TensesDossier {
       AudioSynthesizer.play('click');
       this.filterPool();
       this.pickNextRandomQuestion();
-      this.render();
+      withPreservedScroll(this.container, () => this.render());
     });
 
     // Speak Prompt button

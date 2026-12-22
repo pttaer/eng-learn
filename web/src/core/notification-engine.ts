@@ -507,7 +507,7 @@ export class NotificationEngine {
   /**
    * Renders an accessible in-app HUD notification toast.
    */
-  public static showToast(title: string, body: string, actionRoute: string = '#collocations'): HTMLElement | null {
+  public static showToast(title: string, body: string, actionRoute: string | null = '#collocations'): HTMLElement | null {
     if (typeof document === 'undefined') return null;
 
     let container = document.getElementById('notification-toast-container');
@@ -564,16 +564,18 @@ export class NotificationEngine {
       'transition: opacity 0.3s ease, transform 0.3s ease'
     ].join(';');
 
-    const actionLabel = actionRoute === '#mistakes'
-      ? (I18n.getLocale() === 'vi' ? 'PHỤC THÙ NGAY →' : 'REDEEM ERROR →')
-      : (I18n.getLocale() === 'vi' ? 'LUYỆN TẬP NGAY →' : 'TAP TO DRILL →');
+    const actionLabel = !actionRoute
+      ? ''
+      : actionRoute === '#mistakes'
+        ? (I18n.getLocale() === 'vi' ? 'PHỤC THÙ NGAY →' : 'REDEEM ERROR →')
+        : (I18n.getLocale() === 'vi' ? 'LUYỆN TẬP NGAY →' : 'TAP TO DRILL →');
 
     toast.innerHTML = `
       <img src="${DEFAULT_ICON}" alt="Notification Icon" style="width: 28px; height: 28px; border-radius: 4px; flex-shrink: 0;" />
       <div style="flex: 1; min-width: 0;">
         <div class="toast-title" style="font-weight: 700; font-size: var(--font-body-compact); line-height: 1.3; color: var(--accent-gold, #ca8a04); margin-bottom: 2px;">${title}</div>
         <div class="toast-body" style="font-size: var(--font-body-compact); line-height: 1.4; color: var(--text-secondary, #94a3b8);">${body}</div>
-        <div style="font-size: var(--font-kicker); font-weight: 700; color: var(--accent-cyan, #38bdf8); margin-top: 6px; letter-spacing: 0.05em;">${actionLabel}</div>
+        ${actionLabel ? `<div style="font-size: var(--font-kicker); font-weight: 700; color: var(--accent-cyan, #38bdf8); margin-top: 6px; letter-spacing: 0.05em;">${actionLabel}</div>` : ''}
       </div>
       <button class="btn-toast-close" aria-label="${t('common.dismiss', undefined, 'Dismiss')}" style="background: none; border: none; color: var(--text-muted, #64748b); font-size: var(--font-body); cursor: pointer; min-width: var(--touch-target-min, 44px); min-height: var(--touch-target-min, 44px); display: inline-flex; align-items: center; justify-content: center; margin: -8px -8px -8px 0; touch-action: manipulation;">&times;</button>
     `;

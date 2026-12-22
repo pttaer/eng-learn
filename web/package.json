@@ -26,6 +26,7 @@
     "test:mobile": "node scripts/verify-mobile-touch-qa.cjs",
     "test:gesture": "node scripts/verify-gesture-qa.cjs",
     "test:views": "node scripts/verify-all-views-device.cjs",
+    "record:flow": "node scripts/record-app-flow.cjs",
     "test:device": "node e2e/device/run-device.cjs",
     "undraw": "node C:/Users/thanh/.gemini/config/skills/undraw/scripts/undraw.cjs"
   },

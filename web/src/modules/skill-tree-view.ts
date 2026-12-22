@@ -22,8 +22,8 @@ import { ConstellationEngine } from './constellation-engine';
 import type { Cefr } from '../core/cefr';
 import { t } from '../core/i18n';
 import { getDiscoveryTier, renderWelcomeStarterBanner } from '../core/progressive-guide';
-import { openBottomSheet } from '../core/mobile-ui-kit';
 import { PlacementQuiz } from './placement-quiz';
+import { withPreservedScroll } from '../core/preserve-scroll';
 
 
 export class SkillTreeView {
@@ -31,7 +31,6 @@ export class SkillTreeView {
   private nebulaCanvas: NebulaCanvas | null = null;
   private viewMode: 'map' | 'deck' | '3d' = 'map';
   private activeBranchIdx: number = 0;
-  private showAllStarterDeck: boolean = false;
   private panZoomTeardown: (() => void) | null = null;
   public onNavigate?: (route: RouteId) => void;
   public on3DModeChange?: (active: boolean) => void;
@@ -116,7 +115,9 @@ export class SkillTreeView {
           <!-- 2. Skyrim-Style Rotating Constellation Star Map -->
           <div class="constellation-container skyrim-constellation-stage" style="position: relative; width: 100%; flex: 1 1 auto; min-height: 460px; margin-top: 6px; margin-bottom: 12px; background: radial-gradient(circle at 50% 25%, color-mix(in srgb, var(--accent-gold) 10%, transparent), transparent 72%), var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow-card);">
             <canvas class="constellation-nebula-canvas" id="constellation-nebula-canvas" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;"></canvas>
-            ${this.renderSkyrimConstellation()}
+            <div class="skyrim-constellation-content" style="position: relative; z-index: 2; display: flex; flex-direction: column; flex: 1 1 auto; justify-content: space-between;">
+              ${this.renderSkyrimConstellation()}
+            </div>
           </div>
 
           <!-- 3. 6 Branches Reference Grid -->
@@ -329,23 +330,38 @@ export class SkillTreeView {
   private renderWorkoutBanner(): string {
     const progress = SkillTreeEngine.calculateSummitProgress();
     const workout = this.getWorkout();
+    const appState = StorageManager.loadState();
+    const completedToday = workout.tasks.filter(task => task.ok).length;
+    const totalToday = Math.max(1, workout.tasks.length);
+    const hasRealActivity = (appState.totalCardsReviewed || 0) > 0
+      || (appState.streak?.currentStreak || 0) > 0
+      || completedToday > 0;
+    const displayPct = hasRealActivity
+      ? progress.progressPct
+      : Math.round((completedToday / totalToday) * 100);
+    const progressLabel = hasRealActivity
+      ? t('tree.summit', undefined, 'TARGET:')
+      : t('tree.today_progress', undefined, 'TODAY:');
+    const countLabel = hasRealActivity
+      ? `(${progress.masteredCount}/${progress.totalNodes} ${t('tree.nodes', undefined, 'lessons')})`
+      : `(${completedToday}/${totalToday} ${t('tree.tasks_done', undefined, 'tasks done')})`;
     return `
       <div class="workout-banner tree-command-panel">
         <div class="workout-banner-header">
           <div class="workout-banner-stats">
-            <span class="telemetry-label">${t('tree.roadmap', undefined, 'ROADMAP')}</span>
+            <span class="telemetry-label">${t('tree.roadmap', undefined, 'Roadmap')}</span>
             <span class="workout-rank-metric">
-              ${t('tree.rank', undefined, 'RANK:')} <strong>${t('rank.' + progress.currentRank.toLowerCase().replace(/\s+/g, '_'), undefined, progress.currentRank)}</strong>
+              ${t('tree.rank', undefined, 'Level:')} <strong>${hasRealActivity ? t('rank.' + progress.currentRank.toLowerCase().replace(/\s+/g, '_'), undefined, progress.currentRank) : workout.level}</strong>
             </span>
           </div>
           <div class="workout-summit-row">
             <span class="workout-summit-pct">
-              ${t('tree.summit', undefined, 'SUMMIT:')} <strong class="val-progress-pct">${progress.progressPct}%</strong>
+              ${progressLabel} <strong class="val-progress-pct">${displayPct}%</strong>
             </span>
-            <span class="workout-banner-count">(${progress.masteredCount}/${progress.totalNodes} ${t('tree.nodes', undefined, 'Nodes')})</span>
+            <span class="workout-banner-count">${countLabel}</span>
           </div>
           <div class="workout-summit-bar-track">
-            <div class="workout-summit-bar-fill" style="width: ${progress.progressPct}%;"></div>
+            <div class="workout-summit-bar-fill" style="width: ${displayPct}%;"></div>
           </div>
         </div>
 
@@ -470,11 +486,11 @@ export class SkillTreeView {
           ${icon('chevronLeft', 18)}
         </button>
         <div style="text-align: center; min-width: 0; flex: 1;">
-          <div style="font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--accent-gold); letter-spacing: 0.08em;">
-            ${bName.toUpperCase()} · ${masteredCount}/${nodes.length}
+          <div style="font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; color: var(--accent-gold); letter-spacing: 0.05em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+            ${bName.toUpperCase()}
           </div>
           <div style="font-size: 11px; color: var(--ink-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-            ${bTagline}
+            ${masteredCount}/${nodes.length} · ${bTagline}
           </div>
         </div>
         <button type="button" class="btn-skyrim-next" aria-label="${t('tree.next_constellation_aria', undefined, 'Next skill map')}" style="min-width: 44px; min-height: 44px; border-radius: 10px; border: 1px solid var(--border-subtle); background: var(--bg-surface-elevated); color: var(--ink-primary); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;">
@@ -543,42 +559,34 @@ export class SkillTreeView {
 
   private renderViewSwitcher(): string {
     if (getDiscoveryTier() === 1) return '';
-    const currentLabel = this.viewMode === 'deck'
-      ? t('tree.skill_grid', undefined, 'Skill Grid')
-      : this.viewMode === 'map'
-        ? t('tree.star_map', undefined, 'Star Map')
-        : t('tree.mode_3d', undefined, '3D Core');
+    const modes: Array<{ id: 'deck' | 'map' | '3d'; label: string }> = [
+      { id: 'deck', label: t('tree.skill_grid', undefined, 'List view') },
+      { id: 'map', label: t('tree.star_map', undefined, 'Star Map') },
+      { id: '3d', label: t('tree.mode_3d', undefined, '3D Core') },
+    ];
     return `
-      <div class="constellation-view-switcher" style="display: flex; justify-content: flex-start; gap: 8px; margin-bottom: 8px;">
-        <button type="button" class="ui-filter-pill btn-view-mode-pill" aria-label="${t('tree.display_modes_aria', undefined, 'Skill Map Display Modes')}">
-          <span>${currentLabel} ▾</span>
-        </button>
+      <div class="constellation-view-switcher ui-segmented" role="tablist" aria-label="${t('tree.display_modes_aria', undefined, 'Skill Map Display Modes')}" style="margin-bottom: 10px;">
+        ${modes.map(m => `
+          <button type="button" role="tab" aria-selected="${this.viewMode === m.id}" data-view-mode="${m.id}" class="ui-segmented-tab ${this.viewMode === m.id ? 'is-active' : ''}">
+            ${m.label}
+          </button>
+        `).join('')}
       </div>
     `;
   }
 
   private renderMobileSkillDeck(): string {
-    const allBranches = ConstellationEngine.getMobileDeckBranches();
-    const isStarter = getDiscoveryTier() === 1 && !this.showAllStarterDeck && allBranches.length > 3;
-    const branches = isStarter ? allBranches.slice(0, 3) : allBranches;
-
     return `
-      <section class="mobile-skill-deck ios-grouped-section" role="region" aria-label="${t('tree.grid_roadmap_aria', undefined, 'Skill Grid Roadmap')}">
-        <div class="ios-section-kicker">${t('tree.skill_areas_label', undefined, 'Skill Areas')}</div>
+      <section class="mobile-skill-deck ios-grouped-section" role="region" aria-label="${t('tree.open_skills_title', undefined, 'Practice by skill')}">
         <div class="ios-grouped-list" role="group">
-          ${branches.map(b => `
-            <button type="button" class="ios-grouped-row btn-enter-dossier" data-route="${b.routeTarget}">
-              <span class="ios-row-main">
-                <span class="ios-row-title-line"><span class="ios-row-title">${t(`deck.${b.id}`, undefined, b.name)}</span></span>
-                <span class="ios-row-subtitle">${b.masteryPct}% · ${b.masteredPerks}/${b.totalPerks} ${t('tree.perks', undefined, 'Perks')}</span>
-              </span>
-              <span class="ios-row-value">${b.cefrLevel}</span>
-              <span class="ios-row-chev" aria-hidden="true">${icon('chevronRight', 15)}</span>
-            </button>`).join('')}
-          ${isStarter ? `
-            <button type="button" class="ios-grouped-row btn-expand-all-branches">
-              <span class="ios-row-main"><span class="ios-row-title">${t('guide.expand_branches', { count: allBranches.length }, `Show all ${allBranches.length} areas`)}</span></span>
-            </button>` : ''}
+          <button type="button" class="ios-grouped-row btn-enter-dossier" data-route="skills">
+            <span class="ios-row-icon is-tone-sky" aria-hidden="true">${icon('book', 17, { variant: 'duotone', strokeWidth: 1.85 })}</span>
+            <span class="ios-row-main">
+              <span class="ios-row-title-line"><span class="ios-row-title">${t('tree.open_skills_title', undefined, 'Practice by skill')}</span></span>
+              <span class="ios-row-subtitle">${t('tree.open_skills_desc', undefined, '5 core skills & practice labs')}</span>
+            </span>
+            <span class="ios-row-chev" aria-hidden="true">${icon('chevronRight', 15)}</span>
+          </button>
         </div>
       </section>
     `;
@@ -594,16 +602,13 @@ export class SkillTreeView {
       }
     });
 
-    // View Mode Picker Pill
-    this.container.querySelector('.btn-view-mode-pill')?.addEventListener('click', () => {
-      AudioSynthesizer.play('click');
-      openBottomSheet({
-        title: t('tree.display_modes_aria', undefined, 'Skill Map Display Modes'),
-        items: [
-          { id: 'deck', label: t('tree.skill_grid', undefined, 'Skill Grid'), active: this.viewMode === 'deck', onSelect: () => this.setViewMode('deck') },
-          { id: 'map', label: t('tree.star_map', undefined, 'Star Map'), active: this.viewMode === 'map', onSelect: () => this.setViewMode('map') },
-          { id: '3d', label: t('tree.mode_3d', undefined, '3D Core'), active: this.viewMode === '3d', onSelect: () => this.setViewMode('3d') },
-        ],
+    // View Mode Segmented Tabs (List view | Star Map | 3D Core)
+    this.container.querySelectorAll<HTMLButtonElement>('.constellation-view-switcher [data-view-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextMode = btn.dataset.viewMode as 'deck' | 'map' | '3d' | undefined;
+        if (!nextMode || nextMode === this.viewMode) return;
+        AudioSynthesizer.play('click');
+        this.setViewMode(nextMode);
       });
     });
 
@@ -617,12 +622,6 @@ export class SkillTreeView {
           this.onNavigate(route);
         }
       });
-    });
-
-    this.container.querySelector('.btn-expand-all-branches')?.addEventListener('click', () => {
-      AudioSynthesizer.play('click');
-      this.showAllStarterDeck = true;
-      this.render();
     });
 
     // Enter Dossier 48px CTA buttons in mobile skill deck
@@ -664,53 +663,8 @@ export class SkillTreeView {
       });
     });
 
-    // Skyrim Star Map ring rotation (prev / next / dots / enter / swipe)
-    const totalBranches = Object.values(SKILL_BRANCHES).length;
-    this.container.querySelector('.btn-skyrim-prev')?.addEventListener('click', () => {
-      AudioSynthesizer.play('click');
-      this.activeBranchIdx = (this.activeBranchIdx - 1 + totalBranches) % totalBranches;
-      this.render();
-    });
-    this.container.querySelector('.btn-skyrim-next')?.addEventListener('click', () => {
-      AudioSynthesizer.play('click');
-      this.activeBranchIdx = (this.activeBranchIdx + 1) % totalBranches;
-      this.render();
-    });
-    this.container.querySelectorAll('.skyrim-ring-dot').forEach(dot => {
-      dot.addEventListener('click', () => {
-        const nextIdx = Number((dot as HTMLElement).dataset.branchIdx);
-        if (!Number.isNaN(nextIdx)) {
-          AudioSynthesizer.play('click');
-          this.activeBranchIdx = nextIdx;
-          this.render();
-        }
-      });
-    });
-    this.container.querySelector('.btn-enter-constellation')?.addEventListener('click', (e) => {
-      const route = (e.currentTarget as HTMLElement).dataset.route as RouteId;
-      if (route && this.onNavigate) {
-        AudioSynthesizer.play('click');
-        this.onNavigate(route);
-      }
-    });
-    const swipeEl = this.container.querySelector('.skyrim-constellation-svg-wrap') as HTMLElement | null;
-    if (swipeEl) {
-      let startX = 0;
-      swipeEl.addEventListener('touchstart', (e) => {
-        startX = e.touches[0]?.clientX ?? 0;
-      }, { passive: true });
-      swipeEl.addEventListener('touchend', (e) => {
-        const endX = e.changedTouches[0]?.clientX ?? startX;
-        const dx = endX - startX;
-        if (Math.abs(dx) > 45) {
-          AudioSynthesizer.play('whoosh');
-          this.activeBranchIdx = dx < 0
-            ? (this.activeBranchIdx + 1) % totalBranches
-            : (this.activeBranchIdx - 1 + totalBranches) % totalBranches;
-          this.render();
-        }
-      }, { passive: true });
-    }
+    // Skyrim Star Map ring rotation (in-place patch so canvas, header, and scroll never jump)
+    this.bindSkyrimConstellationEvents();
 
     // Continue workout button
     this.container.querySelector('.btn-blitz-espresso')?.addEventListener('click', () => {
@@ -753,7 +707,63 @@ export class SkillTreeView {
     });
 
     // SVG Node clicks & hover animations
-    this.container.querySelectorAll('.constellation-node').forEach(nodeEl => {
+    this.bindConstellationNodes(this.container);
+  }
+
+  private bindSkyrimConstellationEvents(): void {
+    const scope = this.container.querySelector('.skyrim-constellation-content') as HTMLElement | null;
+    if (!scope) return;
+
+    const totalBranches = Object.values(SKILL_BRANCHES).length;
+    scope.querySelector('.btn-skyrim-prev')?.addEventListener('click', () => {
+      AudioSynthesizer.play('click');
+      this.activeBranchIdx = (this.activeBranchIdx - 1 + totalBranches) % totalBranches;
+      this.updateSkyrimConstellation();
+    });
+    scope.querySelector('.btn-skyrim-next')?.addEventListener('click', () => {
+      AudioSynthesizer.play('click');
+      this.activeBranchIdx = (this.activeBranchIdx + 1) % totalBranches;
+      this.updateSkyrimConstellation();
+    });
+    scope.querySelectorAll('.skyrim-ring-dot').forEach(dot => {
+      dot.addEventListener('click', () => {
+        const nextIdx = Number((dot as HTMLElement).dataset.branchIdx);
+        if (!Number.isNaN(nextIdx)) {
+          AudioSynthesizer.play('click');
+          this.activeBranchIdx = nextIdx;
+          this.updateSkyrimConstellation();
+        }
+      });
+    });
+    scope.querySelector('.btn-enter-constellation')?.addEventListener('click', (e) => {
+      const route = (e.currentTarget as HTMLElement).dataset.route as RouteId;
+      if (route && this.onNavigate) {
+        AudioSynthesizer.play('click');
+        this.onNavigate(route);
+      }
+    });
+    const swipeEl = scope.querySelector('.skyrim-constellation-svg-wrap') as HTMLElement | null;
+    if (swipeEl) {
+      let startX = 0;
+      swipeEl.addEventListener('touchstart', (e) => {
+        startX = e.touches[0]?.clientX ?? 0;
+      }, { passive: true });
+      swipeEl.addEventListener('touchend', (e) => {
+        const endX = e.changedTouches[0]?.clientX ?? startX;
+        const dx = endX - startX;
+        if (Math.abs(dx) > 45) {
+          AudioSynthesizer.play('whoosh');
+          this.activeBranchIdx = dx < 0
+            ? (this.activeBranchIdx + 1) % totalBranches
+            : (this.activeBranchIdx - 1 + totalBranches) % totalBranches;
+          this.updateSkyrimConstellation();
+        }
+      }, { passive: true });
+    }
+  }
+
+  private bindConstellationNodes(scope: ParentNode): void {
+    scope.querySelectorAll('.constellation-node').forEach(nodeEl => {
       const circleEl = nodeEl.querySelector('.node-circle');
 
       nodeEl.addEventListener('mouseenter', () => {
@@ -775,6 +785,17 @@ export class SkillTreeView {
     });
   }
 
+  private updateSkyrimConstellation(): void {
+    const scope = this.container.querySelector('.skyrim-constellation-content') as HTMLElement | null;
+    if (!scope) {
+      withPreservedScroll(this.container, () => this.render());
+      return;
+    }
+    scope.innerHTML = this.renderSkyrimConstellation();
+    this.bindSkyrimConstellationEvents();
+    this.bindConstellationNodes(scope);
+  }
+
   public openNodeModal(nodeId: string): void {
     const allNodes = SkillTreeEngine.getAllNodes();
     const node = allNodes.find(n => n.id === nodeId);
@@ -783,6 +804,11 @@ export class SkillTreeView {
     const status = SkillTreeEngine.getNodeStatus(node.id);
     const mastery = SkillTreeEngine.getNodeMasteryPct(node.id);
     const prereqStatus = SkillTreeEngine.getPrerequisiteStatus(node.id);
+    const appState = StorageManager.loadState();
+    const treeProgress = (appState as any).treeProgress || {};
+    const hasRecordedProgress = typeof treeProgress[node.id] === 'number';
+    const calibratedLevel = StorageManager.getSkillLevel(SkillTreeEngine.getSkillForBranch(node.branchId));
+    const displayMastery = hasRecordedProgress ? mastery : 0;
 
     const existing = document.getElementById('skill-node-modal');
     if (existing) existing.remove();
@@ -826,12 +852,17 @@ export class SkillTreeView {
           ` : `
             <div class="skill-mastery-box">
               <div class="skill-mastery-labels">
-                <span style="color: var(--ink-secondary); font-weight: 500;">${t('tree.mastery_retention', undefined, 'Mastery retention')}</span>
-                <span style="color: var(--ink-primary); font-weight: 700; font-family: var(--font-mono);">${mastery}% <span style="font-size: 11px; font-weight: 500; color: var(--ink-muted);">(${t('tree.target_goal', undefined, 'Goal')}: 80%)</span></span>
+                <span style="color: var(--ink-secondary); font-weight: 500;">${hasRecordedProgress ? t('tree.mastery_retention', undefined, 'Mastery retention') : t('tree.mastery_recorded', undefined, 'Recorded mastery')}</span>
+                <span style="color: var(--ink-primary); font-weight: 700; font-family: var(--font-mono);">${displayMastery}% <span style="font-size: 11px; font-weight: 500; color: var(--ink-muted);">(${t('tree.target_goal', undefined, 'Goal')}: 80%)</span></span>
               </div>
               <div class="skill-mastery-track">
-                <div class="skill-mastery-fill" style="width: ${mastery}%;"></div>
+                <div class="skill-mastery-fill" style="width: ${displayMastery}%;"></div>
               </div>
+              ${!hasRecordedProgress && mastery > 0 ? `
+                <div style="margin-top: 6px; font-size: 11.5px; color: var(--ink-secondary); line-height: 1.4;">
+                  ${t('tree.mastery_estimated_from_level', { level: calibratedLevel }, `No drills logged yet — unlocked from your ${calibratedLevel} profile level.`)}
+                </div>
+              ` : ''}
             </div>
           `}
         </div>

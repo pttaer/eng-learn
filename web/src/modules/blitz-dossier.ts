@@ -21,6 +21,8 @@ import collocationsData from '../assets/data/collocations.json';
 import vocabularyData from '../assets/data/vocabulary.json';
 import { pickDecoys, meaningsOverlap } from '../core/decoys';
 import { I18n, t } from '../core/i18n';
+import { Cefr, cefrIndex, isCefr } from '../core/cefr';
+import { StorageManager } from '../utils/storage';
 import { HeaderHUD } from './header-hud';
 import { illustration } from '../utils/illustrations';
 
@@ -253,7 +255,7 @@ export class BlitzDossier {
    */
   private renderActiveArena(): void {
     const multiplier = this.getMultiplier();
-    const accuracy = this.totalAnswered > 0 ? Math.round((this.correctCount / this.totalAnswered) * 100) : 100;
+    const accuracy = this.totalAnswered > 0 ? Math.round((this.correctCount / this.totalAnswered) * 100) : null;
     const progressOffset = CIRCUMFERENCE - (this.timeRemaining / BLITZ_DURATION_SECONDS) * CIRCUMFERENCE;
 
     this.container.innerHTML = `
@@ -286,7 +288,7 @@ export class BlitzDossier {
 
           <div class="blitz-hud-metric text-right">
             <span class="metric-label">${t('blitz.accuracy_label', undefined, 'ACCURACY')}</span>
-            <span class="metric-value metric-accuracy" id="blitz-accuracy-val">${accuracy}%</span>
+            <span class="metric-value metric-accuracy" id="blitz-accuracy-val">${accuracy === null ? '--' : `${accuracy}%`}</span>
           </div>
         </header>
 
@@ -632,7 +634,7 @@ export class BlitzDossier {
       comboPillEl.className = `blitz-combo-pill multiplier-${mult}`;
       comboPillEl.innerHTML = `
         <span class="multiplier-text">${mult}X ${t('blitz.multiplier_label', undefined, 'MULTIPLIER')}</span>
-        <span class="streak-text">${icon('flame', 12)} ${this.streak} STREAK</span>
+        <span class="streak-text">${icon('flame', 12)} ${this.streak} ${t('blitz.streak_label', undefined, 'STREAK')}</span>
       `;
     }
   }
@@ -649,20 +651,39 @@ export class BlitzDossier {
    * Retries when a roll can't produce a fair item (no verb to blank, definition leaks the word, no related decoy).
    */
   private generatePrompt(): BlitzPrompt {
+    const isVi = I18n.getLocale() === 'vi';
     for (let attempt = 0; attempt < 20; attempt++) {
-      const roll = Math.random();
-      const prompt = roll < 0.40 ? this.collocationStemPrompt()
-        : roll < 0.70 ? this.collocationMeaningPrompt()
-          : this.vocabDefinitionPrompt();
+      let prompt: BlitzPrompt | null = null;
+      if (isVi) {
+        const roll = Math.random();
+        prompt = roll < 0.40 ? this.collocationStemPrompt()
+          : roll < 0.70 ? this.collocationMeaningPrompt()
+            : this.vocabDefinitionPrompt();
+      } else {
+        // In English locale, avoid Vietnamese-only collocation clues/choices
+        prompt = this.vocabDefinitionPrompt();
+      }
       if (prompt) return prompt;
     }
 
     // Fallback safe prompt
+    if (isVi) {
+      return {
+        id: 'blitz-fallback',
+        category: 'collocation-stem',
+        promptTitle: 'RAPID FLASH COLLOCATION',
+        stem: 'Complete the phrase meaning <em>"phạm sai lầm"</em>: <br/><strong class="stem-highlight">_____ a mistake</strong>',
+        optionA: 'make',
+        optionB: 'do',
+        correctIndex: 0,
+        explanation: 'Natural collocation is "make a mistake", never "do a mistake".'
+      };
+    }
     return {
-      id: 'blitz-fallback',
+      id: 'blitz-fallback-en',
       category: 'collocation-stem',
-      promptTitle: 'RAPID FLASH COLLOCATION',
-      stem: 'Complete the phrase meaning <em>"phạm sai lầm"</em>: <br/><strong class="stem-highlight">_____ a mistake</strong>',
+      promptTitle: 'Collocation · Complete the pair',
+      stem: 'Choose the natural verb for: <br/><strong class="stem-highlight">_____ a mistake</strong>',
       optionA: 'make',
       optionB: 'do',
       correctIndex: 0,
@@ -732,14 +753,17 @@ export class BlitzDossier {
     );
   }
 
-  /** 3. Definition match: skip definitions that contain the word; the decoy has the same type and length, ideally the same root. */
+  /** 3. Definition match: filter near learner CEFR (±1), skip definitions that contain the word; decoy matches type, length, and root. */
   private vocabDefinitionPrompt(): BlitzPrompt | null {
-    const target = vocabularyData[Math.floor(Math.random() * vocabularyData.length)];
+    const learnerIdx = cefrIndex(StorageManager.getLearnerLevel() || 'B2');
+    const nearPool = vocabularyData.filter(v => isCefr(v.cefrLevel) && Math.abs(cefrIndex(v.cefrLevel as Cefr) - learnerIdx) <= 1);
+    const pool = nearPool.length >= 10 ? nearPool : vocabularyData;
+    const target = pool[Math.floor(Math.random() * pool.length)];
     if (!target.definition || definitionLeaksWord(target.definition, target.wordOrChunk)) return null;
     const wordCount = (v: { wordOrChunk: string }) => v.wordOrChunk.trim().split(/\s+/).length;
     const root = (v: { breakdown?: { root?: string } }) => v.breakdown?.root;
 
-    const [decoy] = pickDecoys(target, vocabularyData, 1, {
+    const [decoy] = pickDecoys(target, pool, 1, {
       answer: v => v.wordOrChunk,
       text: v => v.wordOrChunk,
       meaning: v => v.vietnamese,
@@ -750,8 +774,8 @@ export class BlitzDossier {
 
     return this.twoChoice(
       'vocab-definition',
-      'C2 LEXICON // DEFINITION MATCH',
-      `Which academic term fits: <br/><em class="stem-definition">"${this.escapeHtml(target.definition)}"</em>?`,
+      `${target.cefrLevel || 'LEXICON'} · DEFINITION MATCH`,
+      `Which term fits: <em class="stem-definition">"${this.escapeHtml(target.definition)}"</em>&#8288;?`,
       target.wordOrChunk,
       decoy.wordOrChunk,
       `"${target.wordOrChunk}" — ${target.definition} (${target.vietnamese}).`

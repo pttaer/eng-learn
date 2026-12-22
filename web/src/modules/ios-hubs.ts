@@ -217,7 +217,7 @@ export class SkillsHubView extends BaseHubView {
         route: 'read',
         valueText: StorageManager.getSkillLevel('reading'),
         title: t('hub.skill_read_title', undefined, 'Reading'),
-        subtitle: t('hub.skill_read_desc', undefined, '4-pass articles, 60s skimming & extensive reader'),
+        subtitle: t('hub.skill_read_desc', undefined, '4-pass articles & 60s skimming'),
       },
       {
         id: 'write',
@@ -227,7 +227,7 @@ export class SkillsHubView extends BaseHubView {
         route: 'write',
         valueText: StorageManager.getSkillLevel('writing'),
         title: t('hub.skill_write_title', undefined, 'Writing'),
-        subtitle: t('hub.skill_write_desc', undefined, 'Guided sentence rewriting & line-by-line diff'),
+        subtitle: t('hub.skill_write_desc', undefined, 'Sentence rewriting & instant diff'),
       },
       {
         id: 'listen',
@@ -237,7 +237,7 @@ export class SkillsHubView extends BaseHubView {
         route: 'listen',
         valueText: StorageManager.getSkillLevel('listening'),
         title: t('hub.skill_listen_title', undefined, 'Listening'),
-        subtitle: t('hub.skill_listen_desc', undefined, 'Active dictation loops with speed controls'),
+        subtitle: t('hub.skill_listen_desc', undefined, 'Dictation loops with speed control'),
       },
       {
         id: 'speak',
@@ -247,7 +247,7 @@ export class SkillsHubView extends BaseHubView {
         route: 'speak',
         valueText: StorageManager.getSkillLevel('speaking'),
         title: t('hub.skill_speak_title', undefined, 'Speaking'),
-        subtitle: t('hub.skill_speak_desc', undefined, '4-3-2 timed speaking fluency rounds'),
+        subtitle: t('hub.skill_speak_desc', undefined, '4-3-2 timed fluency rounds'),
       },
       {
         id: 'mediate',
@@ -257,7 +257,7 @@ export class SkillsHubView extends BaseHubView {
         route: 'mediate',
         valueText: StorageManager.getLearnerLevel(),
         title: t('hub.skill_mediate_title', undefined, 'Mediation'),
-        subtitle: t('hub.skill_mediate_desc', undefined, 'Summarize messages, tables & polite tone'),
+        subtitle: t('hub.skill_mediate_desc', undefined, 'Summarize messages & tone'),
       },
     ];
 
@@ -269,7 +269,7 @@ export class SkillsHubView extends BaseHubView {
         tone: 'indigo',
         route: 'drills',
         title: t('hub.lab_drills_title', undefined, 'Cambridge Drills'),
-        subtitle: t('hub.lab_drills_desc', undefined, '36 short focused sets across all skills'),
+        subtitle: t('hub.lab_drills_desc', undefined, '36 short sets across all skills'),
       },
       {
         id: 'escape',
@@ -278,7 +278,7 @@ export class SkillsHubView extends BaseHubView {
         tone: 'rose',
         route: 'escape',
         title: t('hub.lab_escape_title', undefined, 'Escape Path'),
-        subtitle: t('hub.lab_escape_desc', undefined, 'Spot literal VN-English habits & natural rephrasing'),
+        subtitle: t('hub.lab_escape_desc', undefined, 'Fix literal VN-English habits'),
       },
       {
         id: 'sounds',
@@ -287,7 +287,7 @@ export class SkillsHubView extends BaseHubView {
         tone: 'emerald',
         route: 'sounds',
         title: t('hub.lab_sounds_title', undefined, 'Sounds & Accents'),
-        subtitle: t('hub.lab_sounds_desc', undefined, 'Interactive IPA chart & World Englishes'),
+        subtitle: t('hub.lab_sounds_desc', undefined, 'Interactive IPA & accents'),
       },
       {
         id: 'email',
@@ -296,7 +296,7 @@ export class SkillsHubView extends BaseHubView {
         tone: 'amber',
         route: 'email',
         title: t('hub.lab_email_title', undefined, 'Email Builder'),
-        subtitle: t('hub.lab_email_desc', undefined, 'Structured workplace emails & polite phrasing'),
+        subtitle: t('hub.lab_email_desc', undefined, 'Polite workplace email templates'),
       },
     ];
 
@@ -321,18 +321,32 @@ export class SkillsHubView extends BaseHubView {
     });
 
     const visibleCore = coreRows.filter(r => !r.featureId || isFeatureHighlighted(r.featureId));
-    bindHubMenuAction(this.container, this.onNavigate);
     const visibleLabs = labRows.filter(r => !r.featureId || isFeatureHighlighted(r.featureId));
 
     if (visibleCore.length > 0) {
       this.container.appendChild(
-        renderGroupedSection(t('hub.skills_core_kicker', undefined, 'CORE SKILLS'), visibleCore, this.handleRowActivate)
+        renderGroupedSection(t('hub.skills_core_kicker', undefined, 'Core skills'), visibleCore, this.handleRowActivate)
       );
     }
     if (visibleLabs.length > 0) {
       this.container.appendChild(
-        renderGroupedSection(t('hub.skills_labs_kicker', undefined, 'PRACTICE LABS'), visibleLabs, this.handleRowActivate)
+        renderGroupedSection(t('hub.skills_labs_kicker', undefined, 'Practice labs'), visibleLabs, this.handleRowActivate)
       );
+    }
+    if (visibleCore.length === 0 && visibleLabs.length === 0) {
+      const card = document.createElement('section');
+      card.className = 'ios-locked-card';
+      card.innerHTML = `
+        <h2 class="ios-locked-title">${t('hub.locked_title', undefined, 'Unlocks as you practice')}</h2>
+        <p class="ios-locked-desc">${t('hub.locked_skills_desc', undefined, 'Finish your first few sessions in Today to open Reading, Writing, Listening, Speaking, and Practice Labs.')}</p>
+        <button type="button" class="ui-primary-cta ios-locked-cta">${t('hub.locked_cta', undefined, 'Go to Today')}</button>
+      `;
+      card.querySelector('.ios-locked-cta')?.addEventListener('click', () => {
+        AudioSynthesizer.play('click');
+        if (this.onNavigate) this.onNavigate('tree');
+        else window.location.hash = '#tree';
+      });
+      this.container.appendChild(card);
     }
 
     return this.container;
@@ -415,7 +429,7 @@ export class WordsHubView extends BaseHubView {
         tone: 'indigo',
         route: 'vocab',
         title: t('hub.words_vocab_title', undefined, 'Academic Vocabulary'),
-        subtitle: t('hub.words_vocab_desc', undefined, 'Root families, pronunciation & spaced flashcards'),
+        subtitle: t('hub.words_vocab_desc', undefined, 'Root families & flashcards'),
         valueText: vocabDue > 0 ? t('hub.due_count', { count: vocabDue }, `${vocabDue} due`) : undefined,
       },
       {
@@ -435,7 +449,7 @@ export class WordsHubView extends BaseHubView {
         tone: 'emerald',
         route: 'grammar',
         title: t('hub.words_grammar_title', undefined, 'Grammar & 12 Tenses'),
-        subtitle: t('hub.words_grammar_desc', undefined, 'Syntax drills, timelines & tense challenge'),
+        subtitle: t('hub.words_grammar_desc', undefined, 'Rules, examples & 12 tenses'),
       },
       {
         id: 'blitz',
@@ -483,14 +497,30 @@ export class WordsHubView extends BaseHubView {
 
     if (visibleCore.length > 0) {
       this.container.appendChild(
-        renderGroupedSection(t('hub.words_core_kicker', undefined, 'LEXICON & GRAMMAR'), visibleCore, this.handleRowActivate)
+        renderGroupedSection(t('hub.words_core_kicker', undefined, 'Words & grammar'), visibleCore, this.handleRowActivate)
       );
     }
 
     if (isPackUnlocked('words')) {
       this.container.appendChild(
-        renderGroupedSection(t('hub.words_tools_kicker', undefined, 'REVIEW TOOLS'), toolRows, this.handleRowActivate)
+        renderGroupedSection(t('hub.words_tools_kicker', undefined, 'Review tools'), toolRows, this.handleRowActivate)
       );
+    }
+
+    if (visibleCore.length === 0 && !isPackUnlocked('words')) {
+      const card = document.createElement('section');
+      card.className = 'ios-locked-card';
+      card.innerHTML = `
+        <h2 class="ios-locked-title">${t('hub.locked_title', undefined, 'Unlocks as you practice')}</h2>
+        <p class="ios-locked-desc">${t('hub.locked_words_desc', undefined, 'Complete your first daily workout in Today to unlock Vocabulary, Collocations, Grammar, and Blitz.')}</p>
+        <button type="button" class="ui-primary-cta ios-locked-cta">${t('hub.locked_cta', undefined, 'Go to Today')}</button>
+      `;
+      card.querySelector('.ios-locked-cta')?.addEventListener('click', () => {
+        AudioSynthesizer.play('click');
+        if (this.onNavigate) this.onNavigate('tree');
+        else window.location.hash = '#tree';
+      });
+      this.container.appendChild(card);
     }
 
     return this.container;
@@ -514,8 +544,8 @@ export class MeHubView extends BaseHubView {
         iconName: 'chart',
         tone: 'indigo',
         route: 'analytics',
-        title: t('hub.me_analytics_title', undefined, 'Skill Analytics & SERL'),
-        subtitle: t('hub.me_analytics_desc', undefined, '6-skill balance radar & recovery drills'),
+        title: t('hub.me_analytics_title', undefined, 'Skill Analytics'),
+        subtitle: t('hub.me_analytics_desc', undefined, 'See your strongest & weakest skills'),
       },
       {
         id: 'habits',
@@ -569,7 +599,7 @@ export class MeHubView extends BaseHubView {
       route: 'settings',
       rowClass: 'ios-hub-row-settings',
       title: t('settings.title', undefined, 'Settings & Backup'),
-      subtitle: t('hub.me_settings_desc', undefined, 'Level, language, theme, audio & backup'),
+      subtitle: t('hub.me_settings_desc', undefined, 'Level, audio, reminders & backup'),
     });
 
     const railHtml = visibleTools.length > 0 ? `
@@ -629,7 +659,7 @@ export class MeHubView extends BaseHubView {
     });
 
     this.container.appendChild(
-      renderGroupedSection(t('hub.me_prefs_kicker', undefined, 'PREFERENCES & TOOLS'), mainRows, this.handleRowActivate)
+      renderGroupedSection(t('hub.me_prefs_kicker', undefined, 'Preferences'), mainRows, this.handleRowActivate)
     );
 
     return this.container;

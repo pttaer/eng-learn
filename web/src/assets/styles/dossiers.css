@@ -4135,10 +4135,9 @@
   color: var(--ink-primary, #f4f4f5);
   line-height: 1.5;
   min-height: 64px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  display: block;
+  text-align: center;
+  padding: 6px 0;
 }
 
 .prompt-stem-text .stem-highlight {

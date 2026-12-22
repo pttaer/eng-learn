@@ -6,7 +6,7 @@
  */
 
 import { icon } from '../utils/icons';
-import { t } from '../core/i18n';
+import { I18n, t } from '../core/i18n';
 import { AcousticHaptics } from '../core/acoustic-haptics';
 import { HapticEngine } from '../core/haptic-engine';
 import { isPackUnlocked } from '../core/progressive-guide';
@@ -30,24 +30,36 @@ const STORAGE_BUBBLE_POS_KEY = 'eng_floating_bubble_pos';
 const STORAGE_WINDOW_POS_KEY = 'eng_floating_window_pos';
 const STORAGE_MAXIMIZED_KEY = 'eng_floating_note_maximized';
 
-const DEFAULT_NOTE: NoteItem = {
-  id: 'default-welcome-note',
-  title: 'Sổ tay ghi chú học tập',
-  content: `# Sổ tay ghi chú học tập
+function createDefaultNote(): NoteItem {
+  const isVi = I18n.getLocale() === 'vi';
+  return {
+    id: 'default-welcome-note',
+    title: isVi ? 'Sổ tay ghi chú học tập' : 'Study Notes',
+    content: isVi
+      ? `Sổ tay ghi chú học tập
 
-- **Kéo thả linh hoạt:** Di chuyển biểu tượng sổ tay đến bất kỳ vị trí thuận tiện trên màn hình.
-- **Mẫu ghi chú nhanh:** Cung cấp sẵn mẫu dàn ý, từ vựng trọng tâm, tóm tắt cốt lõi và kế hoạch học.
-- **Tự động lưu:** Mọi ghi chú đều được lưu tự động trên thiết bị của bạn.
-- **Phím tắt:** \`Alt+N\` bật/tắt nhanh, \`Esc\` thu nhỏ, \`Tab\` thụt dòng.
+- Kéo thả linh hoạt: Di chuyển biểu tượng sổ tay đến vị trí thuận tiện.
+- Mẫu ghi chú nhanh: Dàn ý, từ vựng trọng tâm và kế hoạch học.
+- Tự động lưu: Mọi ghi chú được lưu ngay trên thiết bị.
 
-### Ghi chú mẫu
-- [ ] Ôn tập cấu trúc Đảo ngữ & Câu chẻ (Inversion & Clefting)
-- [ ] Viết dàn ý bài luận chủ đề Education (CEFR C1)
-- [ ] Ghi lại 3 cụm Collocations tâm đắc hôm nay`,
-  category: 'ideas',
-  createdAt: Date.now(),
-  updatedAt: Date.now()
-};
+Checklist mẫu:
+[ ] Ôn tập cấu trúc đảo ngữ & câu chẻ
+[ ] Viết dàn ý bài chủ đề Education
+[ ] Ghi lại 3 cụm Collocations hôm nay`
+      : `Quick study scratchpad
+
+- Drag anywhere to tuck the notes pill out of your way.
+- Auto-saved locally on your device.
+
+Sample checklist:
+[ ] Review inversion & cleft sentence rules
+[ ] Save 3 useful collocations from today
+[ ] Draft a short speaking outline`,
+    category: 'ideas',
+    createdAt: Date.now(),
+    updatedAt: Date.now()
+  };
+}
 
 export class FloatingNote {
   private static instance: FloatingNote | null = null;
@@ -212,7 +224,7 @@ export class FloatingNote {
     }
 
     if (!Array.isArray(this.notes) || this.notes.length === 0) {
-      this.notes = [{ ...DEFAULT_NOTE }];
+      this.notes = [createDefaultNote()];
     }
 
     this.activeNoteId = this.notes[0].id;
@@ -425,8 +437,9 @@ export class FloatingNote {
       HapticEngine.trigger('selection');
       this.setEnabled(false);
       NotificationEngine.showToast(
-        t('note.turn_off', undefined, 'Tắt ghi chú nổi'),
-        t('note.disabled_toast', undefined, 'Đã tắt ghi chú nổi. Bạn có thể bật lại bất kỳ lúc nào trong Cài đặt.')
+        t('note.turn_off', undefined, 'Notes turned off'),
+        t('note.disabled_toast', undefined, 'You can re-enable floating notes anytime in Settings.'),
+        null
       );
     };
     this.windowEl.querySelector('#fn-btn-turn-off')?.addEventListener('click', handleTurnOff);

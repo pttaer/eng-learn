@@ -3,6 +3,7 @@ import { AcousticHaptics } from '../core/acoustic-haptics';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { attachSwipeCard } from '../core/gesture-kit';
 import { openBottomSheet, renderOverflowButton } from '../core/mobile-ui-kit';
+import { withPreservedScroll } from '../core/preserve-scroll';
 /**
  * Drills route: 36 Cambridge-style practice sets, a phonemic chart (Sounds) and a
  * business email builder (Email). Sets run in-place: answer, check, read the why.
@@ -416,7 +417,7 @@ export class DrillsDossier {
       default:
         return;
     }
-    this.draw();
+    withPreservedScroll(this.root, () => this.draw());
   }
 
   private onChange(e: Event): void {
