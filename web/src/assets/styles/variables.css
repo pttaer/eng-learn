@@ -286,7 +286,7 @@ html[data-theme="dark"] {
   --gap-micro: 4px;
   --gap-inline: 4px;
   --bottom-nav-height: 56px;
-  --safe-bottom-dock: 56px;
+  --safe-bottom-dock: 84px;
 
   /* Motion & Dynamics (Composite Only) */
   --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);

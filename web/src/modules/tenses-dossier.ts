@@ -583,15 +583,6 @@ export class TensesDossier {
       this.streak++;
       AudioSynthesizer.play('absorb');
       ProgressionEngine.addXP(15);
-      const modeSnapshot = this.viewMode;
-      window.setTimeout(() => {
-        if (!document.body.contains(this.container) || !this.hasAnswered) return;
-        if (modeSnapshot === 'gauntlet') this.advanceGauntlet();
-        else {
-          this.pickNextRandomQuestion();
-          this.render();
-        }
-      }, 950);
     } else {
       this.streak = 0;
       AudioSynthesizer.play('alarm');

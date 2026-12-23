@@ -292,7 +292,8 @@ export class VocabularyDossier {
       },
       back: {
         promptLabel: t('vocab.semantic_matrix', undefined, 'SEMANTIC MATRIX & MORPHOLOGY'),
-        mainText: `${item.definition}\n\n${t('feedback.vietnamese_translation')}: "${item.vietnamese}"`,
+        definition: item.definition,
+        vietnamese: item.vietnamese,
         subText: backSubText,
         ipa: item.ipa
       },

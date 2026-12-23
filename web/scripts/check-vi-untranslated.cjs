@@ -2,8 +2,8 @@ const fs = require('fs');
 const path = require('path');
 
 const rootDir = path.join(__dirname, '..');
-const i18nPath = path.join(rootDir, 'src', 'core', 'i18n.ts');
-const i18nContent = fs.readFileSync(i18nPath, 'utf8');
+const enContent = fs.readFileSync(path.join(rootDir, 'src', 'core', 'i18n-en.ts'), 'utf8');
+const viContent = fs.readFileSync(path.join(rootDir, 'src', 'core', 'i18n-vi.ts'), 'utf8');
 
 function extractDictionary(source, dictName) {
   const marker = `export const ${dictName}: TranslationDictionary = {`;
@@ -26,8 +26,8 @@ function extractDictionary(source, dictName) {
   return dict;
 }
 
-const en = extractDictionary(i18nContent, 'EN_DICTIONARY');
-const vi = extractDictionary(i18nContent, 'VI_DICTIONARY');
+const en = extractDictionary(enContent, 'EN_DICTIONARY');
+const vi = extractDictionary(viContent, 'VI_DICTIONARY');
 
 // Check for values in VI that are still 100% English where they shouldn't be
 console.log('--- Checking for untranslated VI dictionary entries ---');

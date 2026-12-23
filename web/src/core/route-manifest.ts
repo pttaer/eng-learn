@@ -13,7 +13,7 @@ import type { RouteId } from './router';
 
 export type DossierKey =
   | 'read' | 'write' | 'listen' | 'speak' | 'vocab' | 'colloc' | 'grammar'
-  | 'habits' | 'blitz' | 'mediate' | 'drills' | 'analytics' | 'cockpit' | 'settings';
+  | 'habits' | 'blitz' | 'mediate' | 'drills' | 'analytics' | 'settings';
 
 export interface RewardSpec {
   /** Instance callback property to bind (default 'onBatchComplete'). */
@@ -81,11 +81,6 @@ export const DOSSIERS: Record<DossierKey, DossierEntry> = {
     load: () => import('../modules/analytics-dossier').then(m => m.AnalyticsDossier),
     windowName: 'AnalyticsDossier',
   },
-  cockpit: {
-    load: () => import('../modules/exam-cockpit-dossier').then(m => m.ExamCockpitDossier),
-    windowName: 'ExamCockpitDossier',
-    reward: { hook: 'onTestSubmitted', activity: ['studio', 2], xp: 150, labelKey: 'completion.module_cockpit', fallback: 'EXAM SIMULATION SUBMITTED' },
-  },
   settings: {
     load: () => import('../modules/settings-dossier').then(m => m.SettingsDossier),
     windowName: 'SettingsDossier',
@@ -119,6 +114,5 @@ export const DOSSIER_ROUTES: Partial<Record<RouteId, RouteEntry>> = {
   sounds: { dossier: 'drills', prepare: lab('sounds') },
   email: { dossier: 'drills', prepare: lab('email') },
   analytics: { dossier: 'analytics' },
-  cockpit: { dossier: 'cockpit', mountClass: 'cockpit-mode' },
   settings: { dossier: 'settings' },
 };

@@ -5,8 +5,20 @@
  * 100% Binary Monochrome & Frame-Rate Independent.
  */
 
+import { animate, spring, utils } from 'animejs';
 import { AudioSynthesizer } from './audio-synthesizer';
-import { Spring1D, SpringVector2D } from './spring-physics';
+
+const OPEN_TRIGGER_RADIUS = 120;
+const KEEP_ALIVE_ENVELOPE = 220;
+const CLOSE_GRACE_FRAMES = 16; // ~260ms grace period
+const GATEWAY_HOVER_MARGIN = 16;
+const PARTING_SPRING_STIFFNESS = 190;
+const PARTING_INTERACT_THRESHOLD = 0.35;
+const PARTING_DRAW_THRESHOLD = 0.25;
+const RIPPLE_MAX_RADIUS = 64;
+const RIPPLE_DURATION_MS = 400;
+const BASE_GATEWAY_RADIUS = 28;
+const MAX_FRAME_DT_SECONDS = 0.033;
 
 export type PillarId = 'singularity' | 'read' | 'write' | 'listen' | 'speak' | 'vocab' | 'colloc' | 'grammar';
 
@@ -18,7 +30,6 @@ export interface PillarGateway {
   distance: number;
   x: number;
   y: number;
-  springPos: SpringVector2D;
   radius: number;
   hitRadius: number;
   hovered: boolean;
@@ -41,8 +52,9 @@ export class SeaUrchin {
   private spineLengths: number[] = [];
   private spineAngles: number[] = [];
 
-  // Second-Order Harmonic Oscillator for Parting State
-  private partingSpring: Spring1D;
+  // Anime.js spring state for parting progress
+  private partingState = { value: 0 };
+  private partingTarget: number = 0;
   public partingProgress: number = 0; // 0 (closed) to 1 (fully parted)
 
   private pulsePhase: number = 0;
@@ -60,13 +72,13 @@ export class SeaUrchin {
   private reducedMotion: boolean = false;
   public onPillarClick?: (pillar: PillarId) => void;
 
+  private boundTouchStart: ((e: TouchEvent) => void) | null = null;
+  private boundTouchMove: ((e: TouchEvent) => void) | null = null;
+  private boundTouchEnd: (() => void) | null = null;
+  private boundTouchCancel: (() => void) | null = null;
+
   constructor() {
     this.checkReducedMotion();
-    this.partingSpring = new Spring1D(0, {
-      stiffness: 190.0,
-      damping: 2 * Math.sqrt(190.0), // Critically damped
-      precision: 0.001
-    });
 
     this.initSpines();
     this.initGateways();
@@ -117,11 +129,6 @@ export class SeaUrchin {
         distance: dist,
         x: 0,
         y: 0,
-        springPos: new SpringVector2D(0, 0, {
-          stiffness: 220.0,
-          damping: 2 * Math.sqrt(220.0),
-          precision: 0.01
-        }),
         radius: visualRadius,
         hitRadius,
         hovered: false
@@ -132,43 +139,72 @@ export class SeaUrchin {
   private initTouchHandling(): void {
     if (typeof window === 'undefined') return;
 
-    window.addEventListener('touchstart', (e: TouchEvent) => {
-      if (e.touches.length === 1) {
-        const touch = e.touches[0];
-        this.isTouchActive = true;
-        this.touchX = touch.clientX;
-        this.touchY = touch.clientY;
-        this.touchState = 'AIMING';
-      }
-    }, { passive: true });
+    this.boundTouchStart = (e: TouchEvent) => {
+      if (e.touches.length !== 1) return;
+      const touch = e.touches[0];
+      this.isTouchActive = true;
+      this.touchX = touch.clientX;
+      this.touchY = touch.clientY;
+      this.touchState = 'AIMING';
+    };
 
-    window.addEventListener('touchmove', (e: TouchEvent) => {
-      if (this.isTouchActive && e.touches.length === 1) {
-        const touch = e.touches[0];
-        this.touchX = touch.clientX;
-        this.touchY = touch.clientY;
-      }
-    }, { passive: true });
+    this.boundTouchMove = (e: TouchEvent) => {
+      if (!this.isTouchActive || e.touches.length !== 1) return;
+      const touch = e.touches[0];
+      this.touchX = touch.clientX;
+      this.touchY = touch.clientY;
+    };
 
-    window.addEventListener('touchend', () => {
-      if (this.isTouchActive) {
-        this.isTouchActive = false;
-        if (this.hoveredPillar) {
-          this.touchState = 'COMMITTED';
-          AudioSynthesizer.play('void-open');
-          if (this.onPillarClick) {
-            this.onPillarClick(this.hoveredPillar);
-          }
-        } else {
-          this.touchState = 'RESET';
-        }
+    this.boundTouchEnd = () => {
+      if (!this.isTouchActive) return;
+      this.isTouchActive = false;
+      if (this.hoveredPillar) {
+        this.touchState = 'COMMITTED';
+        AudioSynthesizer.play('void-open');
+        this.onPillarClick?.(this.hoveredPillar);
+      } else {
+        this.touchState = 'RESET';
       }
-    }, { passive: true });
+    };
 
-    window.addEventListener('touchcancel', () => {
+    this.boundTouchCancel = () => {
       this.isTouchActive = false;
       this.touchState = 'COLLAPSED';
-    }, { passive: true });
+    };
+
+    window.addEventListener('touchstart', this.boundTouchStart, { passive: true });
+    window.addEventListener('touchmove', this.boundTouchMove, { passive: true });
+    window.addEventListener('touchend', this.boundTouchEnd, { passive: true });
+    window.addEventListener('touchcancel', this.boundTouchCancel, { passive: true });
+  }
+
+  public destroy(): void {
+    if (typeof window === 'undefined') return;
+    if (this.boundTouchStart) window.removeEventListener('touchstart', this.boundTouchStart);
+    if (this.boundTouchMove) window.removeEventListener('touchmove', this.boundTouchMove);
+    if (this.boundTouchEnd) window.removeEventListener('touchend', this.boundTouchEnd);
+    if (this.boundTouchCancel) window.removeEventListener('touchcancel', this.boundTouchCancel);
+    this.boundTouchStart = null;
+    this.boundTouchMove = null;
+    this.boundTouchEnd = null;
+    this.boundTouchCancel = null;
+    utils.remove(this.partingState);
+  }
+
+  private setPartingTarget(target: number): void {
+    if (this.reducedMotion) {
+      utils.remove(this.partingState);
+      this.partingTarget = target;
+      this.partingState.value = target;
+      return;
+    }
+    if (this.partingTarget === target) return;
+    this.partingTarget = target;
+    utils.remove(this.partingState);
+    animate(this.partingState, {
+      value: target,
+      ease: spring({ stiffness: PARTING_SPRING_STIFFNESS, damping: 2 * Math.sqrt(PARTING_SPRING_STIFFNESS) }),
+    });
   }
 
   public update(
@@ -178,7 +214,7 @@ export class SeaUrchin {
     mouseY: number,
     dtSeconds: number = 0.016
   ): void {
-    const dt = Math.min(dtSeconds, 0.033);
+    const dt = Number.isFinite(dtSeconds) && dtSeconds > 0 ? Math.min(dtSeconds, MAX_FRAME_DT_SECONDS) : 0.016;
 
     // If touch active, override pointer coordinates with touch location
     const px = this.isTouchActive ? this.touchX : mouseX;
@@ -196,89 +232,59 @@ export class SeaUrchin {
     let isNearAnyGateway = false;
     if (this.partingProgress > 0.2) {
       for (const gw of this.gateways) {
-        const d = Math.hypot(px - gw.x, py - gw.y);
-        if (d <= gw.hitRadius + 16) {
+        if (Math.hypot(px - gw.x, py - gw.y) <= gw.hitRadius + GATEWAY_HOVER_MARGIN) {
           isNearAnyGateway = true;
           break;
         }
       }
     }
 
-    // Concentric Hysteresis & Keep-Alive Envelope:
-    // 1. OPEN_TRIGGER_RADIUS = 120: pointer hovering near center initiates parting.
-    // 2. KEEP_ALIVE_ENVELOPE = 220: once open, stays open anywhere within 220px radius.
-    // 3. isNearAnyGateway: stays open if cursor is hovering or traversing near any pillar node.
-    const OPEN_TRIGGER_RADIUS = 120;
-    const KEEP_ALIVE_ENVELOPE = 220;
-
-    const shouldStayOpen = (this.partingProgress > 0.15 && distToCenter < KEEP_ALIVE_ENVELOPE)
-      || (distToCenter < OPEN_TRIGGER_RADIUS)
-      || isNearAnyGateway
-      || (this.isTouchActive && this.touchState === 'AIMING');
+    const isInsideKeepAlive = this.partingProgress > 0.15 && distToCenter < KEEP_ALIVE_ENVELOPE;
+    const isInsideTrigger = distToCenter < OPEN_TRIGGER_RADIUS;
+    const isTouchAiming = this.isTouchActive && this.touchState === 'AIMING';
+    const shouldStayOpen = isInsideKeepAlive || isInsideTrigger || isNearAnyGateway || isTouchAiming;
 
     if (shouldStayOpen) {
-      this.closeGraceCounter = 16; // ~260ms grace period
-      this.partingSpring.target = 1.0;
+      this.closeGraceCounter = CLOSE_GRACE_FRAMES;
+      this.setPartingTarget(1.0);
+    } else if (this.closeGraceCounter > 0) {
+      this.closeGraceCounter--;
+      this.setPartingTarget(1.0);
     } else {
-      if (this.closeGraceCounter > 0) {
-        this.closeGraceCounter--;
-        this.partingSpring.target = 1.0;
-      } else {
-        this.partingSpring.target = 0.0;
-      }
+      this.setPartingTarget(0.0);
     }
 
-    // Advance spring-damper simulation for parting progress
-    if (this.reducedMotion) {
-      this.partingSpring.snapTo(this.partingSpring.target);
-    } else {
-      this.partingSpring.update(dt);
-    }
-    this.partingProgress = Math.max(0, Math.min(1.0, this.partingSpring.current));
+    this.partingProgress = Math.max(0, Math.min(1.0, this.partingState.value));
 
-    // Update coordinates of all gateways via individual SpringVector2D
+    // Place gateways directly along the animated parting radius
     for (const gw of this.gateways) {
-      const targetX = cx + Math.cos(gw.angle) * (gw.distance * this.partingProgress);
-      const targetY = cy + Math.sin(gw.angle) * (gw.distance * this.partingProgress);
-
-      gw.springPos.targetX = targetX;
-      gw.springPos.targetY = targetY;
-
-      if (this.reducedMotion) {
-        gw.springPos.snapTo(targetX, targetY);
-      } else {
-        gw.springPos.update(dt);
-      }
-
-      gw.x = gw.springPos.currentX;
-      gw.y = gw.springPos.currentY;
+      gw.x = cx + Math.cos(gw.angle) * (gw.distance * this.partingProgress);
+      gw.y = cy + Math.sin(gw.angle) * (gw.distance * this.partingProgress);
     }
 
     // Evaluate individual pillar hover states & spawn ripples
     this.hoveredPillar = null;
     for (const gw of this.gateways) {
-      if (this.partingProgress > 0.35) {
-        const gwDist = Math.hypot(px - gw.x, py - gw.y);
-        const wasHovered = gw.hovered;
-        gw.hovered = gwDist <= gw.hitRadius;
-
-        if (gw.hovered) {
-          this.hoveredPillar = gw.id;
-          if (!wasHovered) {
-            AudioSynthesizer.play('click');
-            // Spawn concentric wavefront ripple
-            this.ripples.push({
-              x: gw.x,
-              y: gw.y,
-              radius: gw.radius,
-              maxRadius: 64,
-              durationMs: 400,
-              elapsedMs: 0
-            });
-          }
-        }
-      } else {
+      if (this.partingProgress <= PARTING_INTERACT_THRESHOLD) {
         gw.hovered = false;
+        continue;
+      }
+
+      const wasHovered = gw.hovered;
+      gw.hovered = Math.hypot(px - gw.x, py - gw.y) <= gw.hitRadius;
+      if (!gw.hovered) continue;
+
+      this.hoveredPillar = gw.id;
+      if (!wasHovered) {
+        AudioSynthesizer.play('click');
+        this.ripples.push({
+          x: gw.x,
+          y: gw.y,
+          radius: gw.radius,
+          maxRadius: RIPPLE_MAX_RADIUS,
+          durationMs: RIPPLE_DURATION_MS,
+          elapsedMs: 0
+        });
       }
     }
 
@@ -286,7 +292,8 @@ export class SeaUrchin {
     for (let i = this.ripples.length - 1; i >= 0; i--) {
       const r = this.ripples[i];
       r.elapsedMs += dt * 1000;
-      r.radius = gwRadiusEased(r.elapsedMs / r.durationMs, r.maxRadius);
+      const ratio = r.durationMs > 0 ? r.elapsedMs / r.durationMs : 1;
+      r.radius = gwRadiusEased(ratio, r.maxRadius);
       if (r.elapsedMs >= r.durationMs) {
         this.ripples.splice(i, 1);
       }
@@ -426,8 +433,8 @@ export class SeaUrchin {
     }
 
     // 5. Render 7 Pillar Gateways
-    if (this.partingProgress > 0.25) {
-      const alpha = Math.min(1, (this.partingProgress - 0.25) / 0.75);
+    if (this.partingProgress > PARTING_DRAW_THRESHOLD) {
+      const alpha = Math.min(1, (this.partingProgress - PARTING_DRAW_THRESHOLD) / (1 - PARTING_DRAW_THRESHOLD));
       ctx.globalAlpha = alpha;
 
       for (const gw of this.gateways) {
@@ -505,7 +512,7 @@ export class SeaUrchin {
   }
 
   public handleClick(x: number, y: number): boolean {
-    if (this.partingProgress < 0.25) return false;
+    if (this.partingProgress < PARTING_DRAW_THRESHOLD) return false;
 
     for (const gw of this.gateways) {
       const dist = Math.hypot(x - gw.x, y - gw.y);
@@ -529,5 +536,5 @@ function gwRadiusEased(progress: number, maxRadius: number): number {
   const p = Math.max(0, Math.min(1, progress));
   // Ease-out cubic
   const ease = 1 - Math.pow(1 - p, 3);
-  return 28 + ease * (maxRadius - 28);
+  return BASE_GATEWAY_RADIUS + ease * (maxRadius - BASE_GATEWAY_RADIUS);
 }

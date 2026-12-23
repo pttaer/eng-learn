@@ -11,7 +11,6 @@ import { SkillTreeEngine } from '../core/skill-tree-engine';
 import { feedback } from '../core/feedback';
 import { t } from '../core/i18n';
 import { openBottomSheet } from '../core/mobile-ui-kit';
-import { attachSwipeCard } from '../core/gesture-kit';
 import { illustration } from '../utils/illustrations';
 import { TensesDossier } from './tenses-dossier';
 
@@ -148,14 +147,6 @@ export class GrammarDossier {
     this.bindSectionSwitch();
     this.bindEvents();
     this.renderCurrentCard();
-    const slotEl = this.container.querySelector('.dossier-card-slot') as HTMLElement | null;
-    if (slotEl) {
-      attachSwipeCard(slotEl, {
-        nudgeKey: 'grammar_card',
-        onSwipeLeft: () => this.navigateCard(1),
-        onSwipeRight: () => this.navigateCard(-1),
-      });
-    }
     return this.container;
   }
 

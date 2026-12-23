@@ -51,7 +51,8 @@ test('FontManager defaults to auto and toggles data-font attribute safely', () =
 test('variables.css configures iOS native SF Pro fallback stack and offline presets', () => {
   const vars = fs.readFileSync(path.join(WEB, 'src/assets/styles/variables.css'), 'utf8');
   assert.ok(vars.includes("-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter'"));
-  assert.ok(vars.includes("ui-monospace, 'SF Mono', 'JetBrains Mono'"));
+  // 2026-12-15 polish intentionally aliased --font-mono to --font-sans for UI labels
+  assert.ok(vars.includes('--font-mono: var(--font-sans);'));
   assert.ok(vars.includes('html[data-font="inter"]'));
   assert.ok(vars.includes('html[data-font="jakarta"]'));
   assert.ok(vars.includes('html[data-font="vietnam"]'));

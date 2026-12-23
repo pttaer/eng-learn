@@ -964,7 +964,7 @@ public class SingularityWidgetProvider extends AppWidgetProvider {
 
                 views.setTextViewText(R.id.widget_btn_vocab, isFirstRunStarter ? (isVietnamese ? "Bắt đầu" : "Starter") : (isVietnamese ? "Học tiếp" : "Study"));
                 views.setOnClickPendingIntent(R.id.widget_btn_vocab, createActivityPendingIntent(context, compactAction, 300));
-                views.setOnClickPendingIntent(R.id.widget_btn_ielts, createActivityPendingIntent(context, ACTION_OPEN_IELTS, 400));
+                views.setOnClickPendingIntent(R.id.widget_btn_ielts, createActivityPendingIntent(context, ACTION_OPEN_TREE, 400));
             }
         }
 

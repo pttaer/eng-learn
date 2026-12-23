@@ -152,13 +152,16 @@ export class AtomicCard {
       `;
     }
 
-    // Bottom Gesture Note (tap anywhere on card to flip)
+    // Bottom Action Dock (tap button or card body to reveal answer)
     const frontDock = document.createElement('div');
     frontDock.className = 'card-bottom-dock card-action-dock card-gesture-dock';
     frontDock.innerHTML = `
-      <div class="card-gesture-note" role="note">${t('card.tap_to_flip_note', undefined, 'Tap card to reveal answer')}</div>
+      <button type="button" class="dock-btn dock-btn-flip" aria-label="${t('card.tap_to_flip_note', undefined, 'Reveal Answer')}">
+        ${t('card.reveal_answer', undefined, 'Reveal Answer')}
+      </button>
     `;
-    frontDock.addEventListener('click', (e) => {
+    const flipBtn = frontDock.querySelector('.dock-btn-flip') as HTMLButtonElement | null;
+    flipBtn?.addEventListener('click', (e) => {
       e.stopPropagation();
       doFlip();
     });
@@ -270,11 +273,16 @@ export class AtomicCard {
     const backDock = document.createElement('div');
     backDock.className = 'card-bottom-dock card-rating-dock card-gesture-dock';
     backDock.innerHTML = `
-      <div class="card-gesture-note card-gesture-note--swipe" role="note">${t('card.swipe_to_rate_note', undefined, '← Swipe left: Study again · Swipe right: Remembered →')}</div>
+      <button type="button" class="dock-btn dock-btn-again">${t('card.again', undefined, 'Again')}</button>
+      <button type="button" class="dock-btn dock-btn-good">${t('card.good', undefined, 'Good')}</button>
     `;
-    backDock.addEventListener('click', (e) => {
+    backDock.querySelector('.dock-btn-again')?.addEventListener('click', (e) => {
       e.stopPropagation();
-      doFlip();
+      doRate('again');
+    });
+    backDock.querySelector('.dock-btn-good')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      doRate('good');
     });
 
     backBody.addEventListener('click', (e) => {

@@ -79,7 +79,7 @@ export function renderEmailBuilder(): HTMLElement {
     <pre class="email-sample" data-sample>${esc(scenario.registers[register])}</pre>
     <label class="drill-kicker" for="email-draft">${t('email.your_draft', undefined, 'Your draft')}</label>
     <textarea id="email-draft" class="email-draft" rows="6" placeholder="${t('email.placeholder', undefined, 'Tap Phrases to build your email')}">${esc(draft)}</textarea>
-    <div class="drill-actions" style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+    <div class="drill-actions" style="display: flex; flex-direction: row; gap: 8px; align-items: center; flex-wrap: wrap;">
       <button type="button" class="ui-primary-cta" data-copy style="flex: 1; min-height: 44px;">
         <span class="copy-icon" aria-hidden="true" style="display: inline-flex;">${icon('copy', 16)}</span>
         <span class="copy-label">${t('email.copy_draft', undefined, 'Copy draft')}</span>

@@ -35,31 +35,31 @@ export class InterceptionModal {
     const card = document.createElement('div');
     card.className = 'completion-receipt-card';
     card.style.cssText = `
-      max-width: 520px; width: 100%; border: 1px solid var(--border-hairline, rgba(255,255,255,0.1));
+      max-width: 520px; width: 100%; border: 1px solid var(--border-hairline);
       border-radius: var(--radius-squircle-md, 16px); padding: 24px;
-      background: var(--surface-card, #131722); color: var(--ink-base, #f1f5f9);
-      box-shadow: var(--shadow-tactile, 0 8px 32px rgba(0,0,0,0.4));
+      background: var(--bg-card); color: var(--ink-primary);
+      box-shadow: var(--shadow-card);
     `;
 
     card.innerHTML = `
-      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
-        <span class="telemetry-label" style="color: var(--accent-gold, #f59e0b); font-weight: 700; letter-spacing: 0.08em; font-size: 11px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px;">
+        <span class="telemetry-label" style="color: var(--accent-gold); font-weight: 700; letter-spacing: 0.08em; font-size: 11px;">
           ${t('adversary.header', undefined, 'QUICK REFLEX CHECK')}
         </span>
-        <span id="interception-timer" style="font-family: monospace; font-weight: 800; color: var(--danger, #ef4444); font-size: 16px;">
+        <span id="interception-timer" style="font-family: var(--font-mono); font-weight: 800; color: var(--ink-critical); font-size: 16px; white-space: nowrap;">
           ${challenge.timeLimitSec}s
         </span>
       </div>
 
-      <h3 style="font-size: 16px; margin: 0 0 8px 0; font-weight: 700; color: var(--ink-bright, #fff);">
+      <h3 style="font-size: 16px; margin: 0 0 8px 0; font-weight: 700; color: var(--ink-primary);">
         ${bottleneck.academicTitle}
       </h3>
       
-      <p style="font-size: 13px; color: var(--ink-muted, #94a3b8); margin: 0 0 16px 0; line-height: 1.4;">
+      <p style="font-size: 13px; color: var(--ink-secondary); margin: 0 0 16px 0; line-height: 1.4;">
         ${challenge.socraticContext}
       </p>
 
-      <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 14px; margin-bottom: 16px; font-size: 15px; border-left: 3px solid var(--accent, #6366f1);">
+      <div style="background: var(--bg-surface-sunk); color: var(--ink-primary); border-radius: 8px; padding: 14px; margin-bottom: 16px; font-size: 15px; border-left: 3px solid var(--accent-gold);">
         ${challenge.prompt}
       </div>
 
@@ -68,15 +68,15 @@ export class InterceptionModal {
           aria-label="${t('interception.input_aria', undefined, 'Type the precise correction')}"
           placeholder="${t('interception.input_ph', undefined, 'Type the precise correction...')}"
           style="width: 100%; height: 44px; padding: 0 14px; border-radius: var(--radius-btn, 10px);
-                 border: 1px solid var(--border-hairline, rgba(255,255,255,0.1)); background: var(--surface-recessed, #0b0f19);
-                 color: #fff; font-size: max(16px, var(--font-body));" />
+                 border: 1px solid var(--border-subtle); background: var(--bg-surface-sunk);
+                 color: var(--ink-primary); font-size: max(16px, var(--font-body));" />
         <div style="display: flex; gap: 8px;">
           <button type="submit" style="flex: 1; height: 44px; border-radius: var(--radius-btn, 10px);
-                  background: var(--accent, #6366f1); color: #fff; font-weight: 700; border: none; cursor: pointer;">
+                  background: var(--cta-bg); color: var(--cta-fg); font-weight: 700; border: none; cursor: pointer;">
             ${t('interception.verify_btn', undefined, 'Check Answer')}
           </button>
           <button type="button" id="interception-defer-btn" style="height: 44px; padding: 0 16px; border-radius: var(--radius-btn, 10px);
-                  background: transparent; border: 1px solid var(--border-hairline, rgba(255,255,255,0.1)); color: var(--ink-muted, #94a3b8); cursor: pointer;">
+                  background: var(--bg-surface-sunk); border: 1px solid var(--border-hairline); color: var(--ink-secondary); cursor: pointer;">
             ${t('interception.yield_btn', undefined, 'Yield (Lapse)')}
           </button>
         </div>

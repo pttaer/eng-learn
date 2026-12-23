@@ -488,10 +488,6 @@
     display: none;
   }
 
-  .dossier-vocabulary .card-index-counter {
-  display: none;
-}
-
 .card-badge-status,
   .card-status-badge {
     font-size: var(--font-kicker);

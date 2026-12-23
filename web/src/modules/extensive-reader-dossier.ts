@@ -123,15 +123,15 @@ export class ExtensiveReaderDossier {
         </div>
 
         <!-- Session Telemetry Bar -->
-        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: var(--bg-surface-sunk); border-radius: var(--radius-squircle-sm, 10px); font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-secondary);">
-          <div>${t('reader.genre_label', undefined, 'GENRE:')} <strong style="color: var(--accent-gold);">${article.genre.toUpperCase()}</strong></div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px 12px; padding: 10px 14px; background: var(--bg-surface-sunk); border-radius: var(--radius-squircle-sm, 10px); font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-secondary);">
+          <div style="min-width: 0; overflow-wrap: anywhere;">${t('reader.genre_label', undefined, 'GENRE:')} <strong style="color: var(--accent-gold);">${article.genre.toUpperCase()}</strong></div>
           <div>${t('reader.words_label', undefined, 'WORDS:')} <strong style="color: var(--ink-primary);">${article.wordCount}</strong></div>
-          <div>${t('reader.saved_words_label', undefined, 'SAVED WORDS:')} <strong style="color: var(--good);" class="val-saved-count">${this.savedWordsCount}</strong></div>
+          <div>${t('reader.saved_words_label', undefined, 'SAVED WORDS:')} <strong style="color: var(--ink-good);" class="val-saved-count">${this.savedWordsCount}</strong></div>
           <div>${t('reader.time_label', undefined, 'READING TIME:')} <strong style="color: var(--ink-primary);" class="val-session-time">${new Date(this.sessionSeconds * 1000).toISOString().slice(14, 19)}</strong></div>
         </div>
 
         <!-- Article Presentation Card -->
-        <article class="extensive-article-card" style="background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 12px; padding: 24px; box-shadow: var(--shadow-card); position: relative;">
+        <article class="extensive-article-card" style="background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: 12px; padding: var(--pad-card); box-shadow: var(--shadow-card); position: relative;">
           <h2 style="font-size: var(--font-h2); line-height: 1.35; margin: 0 0 8px 0; color: var(--ink-primary);">
             ${article.title}
           </h2>
@@ -145,15 +145,15 @@ export class ExtensiveReaderDossier {
           </div>
 
           <!-- Bottom Action: Finish Immersion -->
-          <div style="margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border-hairline); display: flex; justify-content: space-between; align-items: center;">
-            <button class="hud-btn btn-finish-passage" style="background: var(--accent-gold); color: var(--bg-canvas); padding: 10px 20px; font-weight: 700; border: none; border-radius: var(--radius-btn, 10px); box-shadow: var(--shadow-glow);">
+          <div style="margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border-hairline); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+            <button class="hud-btn btn-finish-passage" style="flex: 1 1 220px; min-height: 44px; background: var(--cta-bg); color: var(--cta-fg); padding: 10px 20px; font-weight: 700; border: none; border-radius: var(--radius-btn, 10px);">
               ${t('reader.finish_btn', { count: article.wordCount }, `✓ Finish Reading (+${article.wordCount} words)`)}
             </button>
-            <div style="display: flex; gap: 8px;">
-              <button class="hud-btn btn-prev-article" ${this.currentIndex === 0 ? 'disabled' : ''} style="border-radius: var(--radius-btn, 10px);">
+            <div style="display: flex; gap: 8px; flex: 1 1 auto; justify-content: flex-end;">
+              <button class="hud-btn btn-prev-article" ${this.currentIndex === 0 ? 'disabled' : ''} style="min-height: 44px; flex: 1 1 0; border-radius: var(--radius-btn, 10px);">
                 ${icon('arrowLeft')} ${t('reader.prev_btn', undefined, 'Prev')}
               </button>
-              <button class="hud-btn btn-next-article" ${this.currentIndex === this.articles.length - 1 ? 'disabled' : ''} style="border-radius: var(--radius-btn, 10px);">
+              <button class="hud-btn btn-next-article" ${this.currentIndex === this.articles.length - 1 ? 'disabled' : ''} style="min-height: 44px; flex: 1 1 0; border-radius: var(--radius-btn, 10px);">
                 ${t('reader.next_btn', undefined, 'Next')} ${icon('arrowRight')}
               </button>
             </div>
@@ -175,7 +175,7 @@ export class ExtensiveReaderDossier {
           return t;
         }
         const cleanWord = t.replace(/[.,!?;:"'()]/g, '');
-        return `<span class="lookup-word" data-word="${cleanWord}" style="cursor: pointer; border-radius: 3px; padding: 0 1px; transition: background 0.15s ease;">${t}</span>`;
+        return `<span class="lookup-word" role="button" tabindex="0" data-word="${cleanWord}" style="cursor: pointer; border-radius: 3px; padding: 0 1px; transition: background 0.15s ease;">${t}</span>`;
       }).join('');
       return `<p style="margin-bottom: 1.4em;">${htmlTokens}</p>`;
     }).join('');
@@ -283,9 +283,9 @@ export class ExtensiveReaderDossier {
     popover.className = 'word-lookup-popover';
     popover.style.cssText = `
       position: fixed;
-      top: ${Math.max(10, rect.bottom + 8)}px;
-      left: ${Math.max(10, Math.min(window.innerWidth - 300, rect.left - 40))}px;
-      width: 280px;
+      top: ${Math.max(12, Math.min(window.innerHeight - 280, rect.bottom + 8))}px;
+      left: ${Math.max(12, Math.min(window.innerWidth - 292, rect.left - 40))}px;
+      width: min(280px, calc(100vw - 24px));
       padding: 14px;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);

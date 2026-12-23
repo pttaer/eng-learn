@@ -3,6 +3,16 @@ import { t } from './i18n';
 
 export type ZenChangeListener = (active: boolean) => void;
 
+const PILL_HIDE_DELAY_MS = 600;
+const PILL_TOUCH_HIDE_DELAY_MS = 2400;
+const CHORD_TIMEOUT_MS = 1500;
+const TOP_HOVER_TRIGGER_PX = 24;
+const TOP_HOVER_EXIT_PX = 56;
+const TOP_TOUCH_TRIGGER_PX = 44;
+const MODAL_BLOCKING_SELECTOR =
+  '.hud-modal-overlay, #hud-confirm-dialog, #ielts-confirm-dialog, .completion-modal-overlay, .mobile-drawer-sheet.is-open';
+const EDITABLE_TAG_NAMES = new Set(['INPUT', 'TEXTAREA', 'SELECT']);
+
 /**
  * ZenMode: Distraction-free study immersion singleton (Cursor / VS Code inspired).
  * - Pure zero-chrome focus: Header HUD and bottom docks vanish into the void.
@@ -99,16 +109,12 @@ export class ZenMode {
 
     if (this.active) {
       AudioSynthesizer.startFocusHum();
-      try {
-        AudioSynthesizer.play('absorb');
-      } catch {}
+      this.playAudioSafe('absorb');
       this.mountFloatingRescuePill();
       this.requestFullscreenSafe();
     } else {
       AudioSynthesizer.stopFocusHum();
-      try {
-        AudioSynthesizer.play('click');
-      } catch {}
+      this.playAudioSafe('click');
       this.unmountFloatingRescuePill();
       this.exitFullscreenSafe();
     }
@@ -164,6 +170,35 @@ export class ZenMode {
     }
   }
 
+  private static playAudioSafe(sound: 'absorb' | 'click'): void {
+    try {
+      AudioSynthesizer.play(sound);
+    } catch {
+      // Non-blocking: audio context may be locked before user gesture
+    }
+  }
+
+  private static clearHideTimer(): void {
+    if (!this.hideTimer) return;
+    clearTimeout(this.hideTimer);
+    this.hideTimer = null;
+  }
+
+  private static schedulePillHide(delayMs: number): void {
+    this.clearHideTimer();
+    this.hideTimer = setTimeout(() => {
+      if (this.pillElement && this.active) {
+        this.pillElement.classList.remove('is-visible');
+      }
+    }, delayMs);
+  }
+
+  private static isEditableTarget(target: HTMLElement | null): boolean {
+    if (!target) return false;
+    const tagName = target.tagName ? target.tagName.toUpperCase() : '';
+    return EDITABLE_TAG_NAMES.has(tagName) || target.isContentEditable || Boolean((target as any).dataset?.noZen);
+  }
+
   /**
    * Mounts the floating Cursor-style rescue pill and top hover trigger.
    */
@@ -199,43 +234,32 @@ export class ZenMode {
 
     // Cursor-style hover retention: hovering over the pill preserves visibility
     pill.addEventListener('mouseenter', () => {
-      if (this.hideTimer) {
-        clearTimeout(this.hideTimer);
-        this.hideTimer = null;
-      }
+      this.clearHideTimer();
       pill.classList.add('is-visible');
     });
     pill.addEventListener('mouseleave', () => {
-      if (this.hideTimer) clearTimeout(this.hideTimer);
-      this.hideTimer = setTimeout(() => {
-        if (this.pillElement && this.active) {
-          this.pillElement.classList.remove('is-visible');
-        }
-      }, 600);
+      this.schedulePillHide(PILL_HIDE_DELAY_MS);
     });
 
     try {
       document.body.appendChild(hotzone);
       document.body.appendChild(pill);
-    } catch {}
+    } catch {
+      // Ignore DOM detach edge cases in headless tests
+    }
 
     this.pillElement = pill;
     this.hotzoneElement = hotzone;
 
-    // Cursor-style mouse detection: hover near top edge (<= 24px) reveals rescue pill
+    // Cursor-style mouse detection: hover near top edge reveals rescue pill
     if (typeof window !== 'undefined') {
       this.boundMouseMoveHandler = (e: MouseEvent) => {
         if (!this.active || !this.pillElement) return;
-        if (e.clientY <= 24) {
-          if (this.hideTimer) clearTimeout(this.hideTimer);
+        if (e.clientY <= TOP_HOVER_TRIGGER_PX) {
+          this.clearHideTimer();
           this.pillElement.classList.add('is-visible');
-        } else if (e.clientY > 56 && this.pillElement.classList.contains('is-visible')) {
-          if (this.hideTimer) clearTimeout(this.hideTimer);
-          this.hideTimer = setTimeout(() => {
-            if (this.pillElement && this.active) {
-              this.pillElement.classList.remove('is-visible');
-            }
-          }, 600);
+        } else if (e.clientY > TOP_HOVER_EXIT_PX && this.pillElement.classList.contains('is-visible')) {
+          this.schedulePillHide(PILL_HIDE_DELAY_MS);
         }
       };
       window.addEventListener('mousemove', this.boundMouseMoveHandler, { passive: true });
@@ -244,14 +268,9 @@ export class ZenMode {
       this.boundTouchStartHandler = (e: TouchEvent) => {
         if (!this.active || !this.pillElement) return;
         const touch = e.touches && e.touches[0];
-        if (touch && touch.clientY <= 44) {
-          if (this.hideTimer) clearTimeout(this.hideTimer);
+        if (touch && touch.clientY <= TOP_TOUCH_TRIGGER_PX) {
           this.pillElement.classList.add('is-visible');
-          this.hideTimer = setTimeout(() => {
-            if (this.pillElement && this.active) {
-              this.pillElement.classList.remove('is-visible');
-            }
-          }, 2400);
+          this.schedulePillHide(PILL_TOUCH_HIDE_DELAY_MS);
         }
       };
       window.addEventListener('touchstart', this.boundTouchStartHandler, { passive: true });
@@ -262,10 +281,7 @@ export class ZenMode {
    * Cleanly unmounts floating rescue pill and clears listeners.
    */
   private static unmountFloatingRescuePill(): void {
-    if (this.hideTimer) {
-      clearTimeout(this.hideTimer);
-      this.hideTimer = null;
-    }
+    this.clearHideTimer();
 
     if (this.boundMouseMoveHandler && typeof window !== 'undefined') {
       window.removeEventListener('mousemove', this.boundMouseMoveHandler);
@@ -332,59 +348,43 @@ export class ZenMode {
    * - Ignores modifier combinations (Ctrl+Z, Meta+Z, Alt+Z) to protect Undo.
    */
   private static handleKeyDown(e: KeyboardEvent): void {
-    // 0. Escape key exit (Cursor / VS Code iconic Zen mode exit)
-    if (this.active && (e.key === 'Escape' || e.key === 'Esc')) {
-      const modal = typeof document !== 'undefined'
-        ? document.querySelector('.hud-modal-overlay, #hud-confirm-dialog, #ielts-confirm-dialog, .completion-modal-overlay, .mobile-drawer-sheet.is-open')
-        : null;
-      if (modal) {
-        // Let the modal dismiss handler process Escape
-        return;
-      }
+    const isEscapeKey = e.key === 'Escape' || e.key === 'Esc';
+    const isZenKey = e.key === 'z' || e.key === 'Z';
+    const isChordLeader = (e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K');
+    const isModifierHeld = e.ctrlKey || e.metaKey || e.altKey;
+
+    if (this.active && isEscapeKey) {
+      const modalOpen = typeof document !== 'undefined' ? Boolean(document.querySelector(MODAL_BLOCKING_SELECTOR)) : false;
+      if (modalOpen) return;
       e.preventDefault();
       this.setZenMode(false);
       return;
     }
 
-    // 0.1 Cursor chord support: Ctrl+K / Cmd+K followed by Z
-    if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
+    // Respect handlers (like UndoManager) that already consumed this keystroke
+    if (e.defaultPrevented) return;
+
+    // Cursor chord support: Ctrl+K / Cmd+K followed by Z
+    if (isChordLeader) {
       this.chordPending = true;
       if (this.chordTimer) clearTimeout(this.chordTimer);
       this.chordTimer = setTimeout(() => {
         this.chordPending = false;
-      }, 1500);
+      }, CHORD_TIMEOUT_MS);
       return;
     }
 
-    if (this.chordPending && (e.key === 'z' || e.key === 'Z')) {
+    if (this.chordPending && isZenKey) {
       e.preventDefault();
       this.chordPending = false;
       this.toggle();
       return;
     }
 
-    // 1. Guard against modifier keys (Ctrl+Z / Cmd+Z is browser undo)
-    if (e.ctrlKey || e.metaKey || e.altKey) {
-      return;
-    }
+    // Ignore modifier combos (protect Undo) and editable inputs
+    if (isModifierHeld || this.isEditableTarget(e.target as HTMLElement | null)) return;
 
-    // 2. Input exclusion guard: ignore if typing in input, textarea, or contenteditable
-    const target = e.target as HTMLElement | null;
-    if (target) {
-      const tagName = target.tagName ? target.tagName.toUpperCase() : '';
-      if (
-        tagName === 'INPUT' ||
-        tagName === 'TEXTAREA' ||
-        tagName === 'SELECT' ||
-        target.isContentEditable ||
-        (target as any).dataset?.noZen
-      ) {
-        return;
-      }
-    }
-
-    // 3. Hotkey 'z' or 'Z' toggle
-    if (e.key === 'z' || e.key === 'Z') {
+    if (isZenKey) {
       e.preventDefault();
       this.toggle();
     }

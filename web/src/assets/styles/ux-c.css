@@ -372,9 +372,19 @@
   .lexicon-table-scroll-wrapper {
     width: 100% !important;
     max-width: 100% !important;
+    max-height: none !important;
     box-sizing: border-box !important;
     min-width: 0 !important;
     overflow-x: visible !important;
+    overflow-y: visible !important;
+  }
+
+  .mediation-dossier-shell,
+  .mediation-workbench-panel,
+  .mediation-feedback-console {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
   }
 
   .lexicon-table {

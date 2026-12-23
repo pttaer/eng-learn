@@ -19,7 +19,6 @@ export type RouteId =
   | 'blitz'
   | 'mediate'
   | 'analytics'
-  | 'cockpit'
   | 'drills'
   | 'escape'
   | 'sounds'
@@ -51,7 +50,6 @@ const PARENT_HUB_MAP: Record<RouteId, ParentHubId | null> = {
   blitz: 'words',
   analytics: 'me',
   habits: 'me',
-  cockpit: 'me',
   settings: 'me',
 };
 
@@ -107,7 +105,7 @@ export class Router {
       'read', 'write', 'listen', 'speak',
       'vocab', 'colloc', 'grammar', 'tenses',
       'habits', 'singularity', 'blitz', 'mediate',
-      'analytics', 'cockpit', 'drills', 'escape',
+      'analytics', 'drills', 'escape',
       'sounds', 'email', 'settings',
     ];
 
@@ -166,7 +164,9 @@ export class Router {
     }
 
     this.currentRoute = targetRoute;
-    if (this.routeStack[this.routeStack.length - 1] !== targetRoute) {
+    if (targetRoute === 'tree') {
+      this.routeStack = ['tree'];
+    } else if (this.routeStack[this.routeStack.length - 1] !== targetRoute) {
       this.routeStack.push(targetRoute);
     }
     backStack.syncSentinel();

@@ -66,14 +66,6 @@ export class SlideMenuDrawer {
         label: t('hub.me_habits_title', undefined, '30-Day Log'),
       },
       {
-        id: 'cockpit',
-        featureId: 'cockpit',
-        pack: 'labs',
-        iconName: 'graduationCap',
-        route: 'cockpit',
-        label: t('hub.me_cockpit_title', undefined, 'Exam'),
-      },
-      {
         id: 'commute-audio',
         pack: 'labs',
         iconName: 'headphones',

@@ -3,7 +3,6 @@ import { Cefr, CEFR_ORDER } from './cefr';
 import { CognitiveScaffoldingEngine } from './cognitive-scaffolding-mode';
 import { AudioSynthesizer } from './audio-synthesizer';
 import { icon } from '../utils/icons';
-import { backStack } from './back-stack';
 import { t } from './i18n';
 import { openBottomSheet } from './mobile-ui-kit';
 import { attachWheelScrub } from './gesture-kit';
@@ -20,7 +19,6 @@ export type GuideFeatureId =
   | 'email'
   | 'analytics'
   | 'habits'
-  | 'cockpit'
   | 'read'
   | 'write'
   | 'listen'
@@ -60,6 +58,46 @@ const GUIDE_STORAGE_KEY = 'eng_guide_state_v1';
 const VALID_PACKS: readonly DiscoveryPackId[] = ['words', 'skills', 'labs'];
 const CORE_PACKS: readonly DiscoveryPackId[] = ['words', 'skills'];
 
+const PACK_UNLOCK_COPY: Record<DiscoveryPackId, {
+  newTier: 2 | 3;
+  titleKey: string;
+  defaultTitle: string;
+  bodyKey: string;
+  defaultBody: string;
+  route: RouteId;
+}> = {
+  words: {
+    newTier: 2,
+    titleKey: 'guide.unlock_tier2_title',
+    defaultTitle: 'Words Tab Unlocked',
+    bodyKey: 'guide.unlock_tier2',
+    defaultBody: 'Words you practice are saved in the new Words tab for quick review & collocations.',
+    route: 'words',
+  },
+  skills: {
+    newTier: 2,
+    titleKey: 'guide.unlock_tier3_title',
+    defaultTitle: 'Skills Tab Unlocked',
+    bodyKey: 'guide.unlock_tier3',
+    defaultBody: 'You are in the rhythm! The Skills tab is now open for Reading, Writing, Listening & Speaking.',
+    route: 'skills',
+  },
+  labs: {
+    newTier: 3,
+    titleKey: 'guide.unlock_labs_title',
+    defaultTitle: 'Labs & Smart Insights Unlocked',
+    bodyKey: 'guide.unlock_labs',
+    defaultBody: 'You built a real habit! VN-EN Escape Path, IPA Sounds, Drills, Analytics & Quick Notes are now open.',
+    route: 'escape',
+  },
+};
+
+function emitGuideChanged(): void {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('eng:guide-changed'));
+  }
+}
+
 const DEFAULT_STATE: GuideState = {
   unlockAll: false,
   seenTips: [],
@@ -89,7 +127,6 @@ const FEATURE_PACK: Record<GuideFeatureId, DiscoveryPackId | 'core'> = {
   email: 'labs',
   analytics: 'labs',
   habits: 'labs',
-  cockpit: 'labs',
 };
 
 function loadGuideState(): GuideState {
@@ -172,9 +209,7 @@ export function unlockPack(pack: DiscoveryPackId): void {
   const nextCount = new Set<DiscoveryPackId>([...getUnlockedPacks(), ...guide.unlockedPacks]).size;
   guide.celebratedTier = Math.max(guide.celebratedTier, nextCount >= 3 ? 3 : 2);
   saveGuideState(guide);
-  if (typeof window !== 'undefined') {
-    window.dispatchEvent(new CustomEvent('eng:guide-changed'));
-  }
+  emitGuideChanged();
 }
 
 export function recordCompletedSession(): void {
@@ -239,9 +274,7 @@ export function setUnlockAllTools(enabled: boolean): void {
   guide.unlockAll = enabled;
   if (enabled) guide.dismissedWelcome = true;
   saveGuideState(guide);
-  if (typeof window !== 'undefined') {
-    window.dispatchEvent(new CustomEvent('eng:guide-changed'));
-  }
+  emitGuideChanged();
 }
 
 /** Test/dev-only helper to cycle Tier 1 -> 2 -> 3 -> 1 for QA. */
@@ -279,9 +312,7 @@ export function cycleDiscoveryTierForTest(): 1 | 2 | 3 {
   }
 
   saveGuideState(guide);
-  if (typeof window !== 'undefined') {
-    window.dispatchEvent(new CustomEvent('eng:guide-changed'));
-  }
+  emitGuideChanged();
   return next;
 }
 
@@ -364,46 +395,15 @@ export function checkAndFormatTierUnlock(): {
   guide.celebratedPacks.push(nextPack);
   guide.celebratedTier = Math.max(guide.celebratedTier, tier);
   saveGuideState(guide);
-  if (typeof window !== 'undefined') {
-    window.dispatchEvent(new CustomEvent('eng:guide-changed'));
-  }
+  emitGuideChanged();
 
-  if (nextPack === 'words') {
-    return {
-      newTier: 2,
-      title: t('guide.unlock_tier2_title', undefined, 'Words Tab Unlocked'),
-      label: t(
-        'guide.unlock_tier2',
-        undefined,
-        'Words you practice are saved in the new Words tab for quick review & collocations.'
-      ),
-      ctaLabel: t('guide.explore_now', undefined, 'Explore now'),
-      route: 'words',
-    };
-  }
-  if (nextPack === 'skills') {
-    return {
-      newTier: 2,
-      title: t('guide.unlock_tier3_title', undefined, 'Skills Tab Unlocked'),
-      label: t(
-        'guide.unlock_tier3',
-        undefined,
-        'You are in the rhythm! The Skills tab is now open for Reading, Writing, Listening & Speaking.'
-      ),
-      ctaLabel: t('guide.explore_now', undefined, 'Explore now'),
-      route: 'skills',
-    };
-  }
+  const copy = PACK_UNLOCK_COPY[nextPack];
   return {
-    newTier: 3,
-    title: t('guide.unlock_labs_title', undefined, 'Labs & Smart Insights Unlocked'),
-    label: t(
-      'guide.unlock_labs',
-      undefined,
-      'You built a real habit! VN-EN Escape Path, IPA Sounds, Drills, Analytics & Quick Notes are now open.'
-    ),
+    newTier: copy.newTier,
+    title: t(copy.titleKey, undefined, copy.defaultTitle),
+    label: t(copy.bodyKey, undefined, copy.defaultBody),
     ctaLabel: t('guide.explore_now', undefined, 'Explore now'),
-    route: 'escape',
+    route: copy.route,
   };
 }
 
@@ -524,12 +524,6 @@ const TIP_SPECS: Partial<Record<GuideFeatureId, TipCopySpec>> = {
     bodyKey: 'guide.tip_habits_body',
     defaultBody: "Check off today's tiny habit to keep momentum without burning out.",
   },
-  cockpit: {
-    titleKey: 'guide.tip_cockpit_title',
-    defaultTitle: 'Timed exam simulator',
-    bodyKey: 'guide.tip_cockpit_body',
-    defaultBody: 'Try a timed Computer-Delivered test when you want realistic pacing under exam conditions.',
-  },
 };
 
 export function hasContextualTip(featureId: GuideFeatureId): boolean {
@@ -557,7 +551,7 @@ export function renderContextualTip(featureId: GuideFeatureId, forceShow = false
   const gotItLabel = t('guide.got_it', undefined, 'Got it');
 
   const overlay = document.createElement('div');
-  overlay.className = 'ios-hub-help-overlay ios-advisor-popup';
+  overlay.className = 'ios-advisor-popup';
   overlay.setAttribute('role', 'dialog');
   // Non-blocking hint card: the screen behind stays usable (see .ios-advisor-popup CSS)
   overlay.setAttribute('aria-modal', 'false');
@@ -604,7 +598,6 @@ export function renderContextualTip(featureId: GuideFeatureId, forceShow = false
   // Any dismissal counts as seen; otherwise the tip returns on every launch
   const close = () => {
     detachAutoDismiss();
-    backStack.remove('contextual-tip-modal');
     markTipSeen(featureId);
     overlay.remove();
   };
@@ -622,7 +615,6 @@ export function renderContextualTip(featureId: GuideFeatureId, forceShow = false
 
   const onRouteChange = () => {
     detachAutoDismiss();
-    backStack.remove('contextual-tip-modal');
     overlay.remove();
   };
 
@@ -633,12 +625,6 @@ export function renderContextualTip(featureId: GuideFeatureId, forceShow = false
 
   document.addEventListener('scroll', onOutsideScroll, true);
   window.addEventListener('hashchange', onRouteChange);
-
-  backStack.push('contextual-tip-modal', () => {
-    detachAutoDismiss();
-    overlay.remove();
-    return true;
-  });
 
   overlay.addEventListener('click', (e) => {
     if (e.target === overlay) {
@@ -652,7 +638,6 @@ export function renderContextualTip(featureId: GuideFeatureId, forceShow = false
   });
   overlay.querySelector('.ios-hub-help-ok')?.addEventListener('click', () => {
     AudioSynthesizer.play('click');
-    markTipSeen(featureId);
     close();
   });
 

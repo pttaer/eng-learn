@@ -249,11 +249,6 @@ class App {
     }
   }
 
-  /** Test/telemetry hook: cockpit instance once loaded (undefined before first visit). */
-  public get examCockpit(): any {
-    return this.loadedDossiers.get('cockpit');
-  }
-
   /** Lazily import + instantiate a dossier once; wires completion rewards from the manifest. */
   public getDossier(key: DossierKey): Promise<any> {
     let pending = this.dossiers.get(key);
@@ -354,11 +349,6 @@ class App {
       this.router.navigate('analytics');
     };
 
-    // Header Cockpit navigation
-    this.headerHud.onNavigateToCockpit = () => {
-      this.router.navigate('cockpit');
-    };
-
     // Header Settings navigation
     this.headerHud.onNavigateToSettings = () => {
       this.router.navigate('settings');
@@ -440,11 +430,11 @@ class App {
     const tipFeature = (route === 'escape' || route === 'sounds' || route === 'email' || route === 'drills' ||
       route === 'read' || route === 'write' || route === 'listen' || route === 'speak' ||
       route === 'mediate' || route === 'vocab' || route === 'colloc' || route === 'grammar' ||
-      route === 'tenses' || route === 'blitz' || route === 'analytics' || route === 'habits' || route === 'cockpit')
+      route === 'tenses' || route === 'blitz' || route === 'analytics' || route === 'habits')
       ? (route as GuideFeatureId)
       : null;
 
-    if (parentHub && route !== 'cockpit') {
+    if (parentHub) {
       const toggleTip = tipFeature && hasContextualTip(tipFeature)
         ? () => {
           const existing = document.querySelector('.ios-hub-help-overlay.ios-advisor-popup');
@@ -467,7 +457,7 @@ class App {
       );
     }
 
-    if (tipFeature && route !== 'cockpit') {
+    if (tipFeature) {
       const tipPopup = renderContextualTip(tipFeature);
       if (tipPopup) document.body.appendChild(tipPopup);
     }
@@ -573,15 +563,6 @@ class App {
         if (this.router.getCurrentRoute() !== 'mediate') {
           AudioSynthesizer.play('click');
           this.router.navigate('mediate');
-          return;
-        }
-      }
-
-      // Hotkey C navigates to CD-IELTS Exam Cockpit (unless modifier key is pressed)
-      if ((e.key === 'c' || e.key === 'C') && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        if (this.router.getCurrentRoute() !== 'cockpit') {
-          AudioSynthesizer.play('click');
-          this.router.navigate('cockpit');
           return;
         }
       }
@@ -743,7 +724,7 @@ document.addEventListener('DOMContentLoaded', () => {
     toast.setAttribute('role', 'status');
     toast.setAttribute('aria-live', 'polite');
     toast.textContent = t('common.press_back_again_exit', undefined, 'Press back again to exit');
-    toast.style.cssText = 'position:fixed;left:50%;bottom:calc(var(--safe-bottom-dock, 72px) + 16px);transform:translateX(-50%);z-index:var(--z-toast, 2500);background:var(--surface-card, rgba(19,23,34,0.94));color:var(--ink-primary, #f1f5f9);border:1px solid var(--border-hairline, rgba(255,255,255,0.14));border-radius:9999px;padding:10px 18px;font-size:13px;font-weight:600;box-shadow:var(--shadow-ambient, 0 8px 24px rgba(0,0,0,0.35));pointer-events:none;white-space:nowrap;';
+    toast.style.cssText = 'position:fixed;left:50%;bottom:calc(var(--safe-bottom-dock, 84px) + env(safe-area-inset-bottom, 0px) + 16px);transform:translateX(-50%);z-index:var(--z-toast, 2500);background:var(--surface-card, rgba(19,23,34,0.94));color:var(--ink-primary, #f1f5f9);border:1px solid var(--border-hairline, rgba(255,255,255,0.14));border-radius:9999px;padding:10px 18px;font-size:13px;font-weight:600;box-shadow:var(--shadow-ambient, 0 8px 24px rgba(0,0,0,0.35));pointer-events:none;white-space:nowrap;';
     document.body.appendChild(toast);
     window.setTimeout(() => toast.remove(), 1900);
   };

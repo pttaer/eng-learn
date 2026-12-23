@@ -29,9 +29,10 @@ assert.ok(dossierSrc.includes('drill-control-bar'), 'tenses-dossier.ts must mark
 assert.ok(dossierSrc.includes('tense-signal-callout'), 'tenses-dossier.ts must include tense-signal-callout class');
 console.log('✓ tenses-dossier.ts contains all responsive markup, short labels, and 1-line HUD elements');
 
-// 2. Check i18n.ts
-const i18nPath = path.join(__dirname, '../src/core/i18n.ts');
-const i18nSrc = fs.readFileSync(i18nPath, 'utf8');
+// 2. Check i18n dictionaries
+const i18nSrc =
+  fs.readFileSync(path.join(__dirname, '../src/core/i18n-en.ts'), 'utf8') + '\n' +
+  fs.readFileSync(path.join(__dirname, '../src/core/i18n-vi.ts'), 'utf8');
 assert.ok(i18nSrc.includes("'tenses.drill_short': 'Drill'"), 'i18n EN must define tenses.drill_short');
 assert.ok(i18nSrc.includes("'tenses.drill_short': 'Luyện'"), 'i18n VI must define tenses.drill_short');
 assert.ok(i18nSrc.includes("'tenses.gauntlet_short': 'Gauntlet'"), 'i18n EN must define tenses.gauntlet_short');

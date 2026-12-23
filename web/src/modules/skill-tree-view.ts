@@ -373,9 +373,9 @@ export class SkillTreeView {
             </div>
             <div class="workout-tasks">
               ${workout.tasks.map(tTask => `
-              <span class="workout-task-chip workout-item-row">
+              <button type="button" class="workout-task-chip workout-item-row" data-route="${tTask.route}">
                 <span${tTask.ok ? ' style="color: var(--accent-gold); font-weight: 700;"' : ''}>${tTask.ok ? '✓' : '○'}</span> <span>${tTask.label}</span>
-              </span>`).join('')}
+              </button>`).join('')}
             </div>
           </div>
           <button type="button" class="ui-primary-cta btn-continue-workout">

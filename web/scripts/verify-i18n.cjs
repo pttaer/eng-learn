@@ -7,10 +7,17 @@ const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
 
-const i18nPath = path.join(__dirname, '..', 'src', 'core', 'i18n.ts');
+const coreDir = path.join(__dirname, '..', 'src', 'core');
+const i18nPath = path.join(coreDir, 'i18n.ts');
+const enPath = path.join(coreDir, 'i18n-en.ts');
+const viPath = path.join(coreDir, 'i18n-vi.ts');
 assert(fs.existsSync(i18nPath), `i18n.ts must exist at ${i18nPath}`);
+assert(fs.existsSync(enPath), `i18n-en.ts must exist at ${enPath}`);
+assert(fs.existsSync(viPath), `i18n-vi.ts must exist at ${viPath}`);
 
 const content = fs.readFileSync(i18nPath, 'utf8');
+const enContent = fs.readFileSync(enPath, 'utf8');
+const viContent = fs.readFileSync(viPath, 'utf8');
 
 // Helper to extract a dictionary object block from TS source
 function extractDictionary(source, dictName) {
@@ -39,8 +46,8 @@ function extractDictionary(source, dictName) {
   return dict;
 }
 
-const en = extractDictionary(content, 'EN_DICTIONARY');
-const vi = extractDictionary(content, 'VI_DICTIONARY');
+const en = extractDictionary(enContent, 'EN_DICTIONARY');
+const vi = extractDictionary(viContent, 'VI_DICTIONARY');
 
 const enKeys = Object.keys(en);
 const viKeys = Object.keys(vi);

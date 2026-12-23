@@ -44,7 +44,6 @@ const ROUTE_NAMES: Record<string, string> = {
   escape: 'ESCAPE PATH',
   sounds: 'SOUNDS & ACCENTS',
   email: 'EMAIL BUILDER',
-  cockpit: 'EXAM COCKPIT',
   settings: 'SETTINGS',
   skills: 'SKILLS',
   words: 'WORDS & GRAMMAR',
@@ -74,7 +73,6 @@ export class HeaderHUD {
   public onNavigateToBlitz?: () => void;
   public onNavigateToMediation?: () => void;
   public onNavigateToAnalytics?: () => void;
-  public onNavigateToCockpit?: () => void;
   public onNavigateToSettings?: () => void;
   private static instance: HeaderHUD | null = null;
   private contextualActions: ContextualDockAction[] | null = null;
@@ -144,6 +142,12 @@ export class HeaderHUD {
       if (!this.contextualActions || this.contextualActions.length === 0) {
         this.render();
       }
+    });
+
+    // Bound once in constructor to avoid leaking duplicate listeners across re-renders
+    window.addEventListener('ambient-music-mode-change', (e: Event) => {
+      const mode = (e as CustomEvent<{ mode?: any }>).detail?.mode || ambientMusicEngine.getMode();
+      this.updateAmbientButtonState(mode);
     });
   }
 
@@ -420,10 +424,6 @@ export class HeaderHUD {
       AcousticHaptics.tap();
       HapticEngine.trigger('selection');
       I18n.toggleLocale();
-    });
-
-    window.addEventListener('ambient-music-mode-change', (e: any) => {
-      this.updateAmbientButtonState(e.detail?.mode || ambientMusicEngine.getMode());
     });
 
     const soundBtn = this.element.querySelector('.btn-sound-toggle') as HTMLButtonElement | null;

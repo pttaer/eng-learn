@@ -508,6 +508,35 @@ export class FloatingNote {
   // Bubble Drag Logic (Zero-Lag PointerCapture)
   // ---------------------------------------------------------------------------
 
+  private isMobileViewport(): boolean {
+    return window.innerWidth <= 768;
+  }
+
+  private setPointerCaptureSafe(el: HTMLElement | null, pointerId: number): void {
+    if (!el || typeof el.setPointerCapture !== 'function') return;
+    try {
+      el.setPointerCapture(pointerId);
+    } catch {
+      // Synthetic or already-released pointer IDs may throw InvalidStateError
+    }
+  }
+
+  private releasePointerCaptureSafe(el: HTMLElement | null, pointerId: number): void {
+    if (!el || typeof el.releasePointerCapture !== 'function') return;
+    try {
+      el.releasePointerCapture(pointerId);
+    } catch {
+      // Pointer may already be released by the browser on cancel
+    }
+  }
+
+  private cancelDragRaf(state: { rafId: number }): void {
+    if (state.rafId) {
+      cancelAnimationFrame(state.rafId);
+      state.rafId = 0;
+    }
+  }
+
   private onBubblePointerDown(e: PointerEvent): void {
     if (e.button !== 0) return; // Only primary mouse button
     this.bubbleDrag.isDragging = true;
@@ -517,9 +546,7 @@ export class FloatingNote {
     this.bubbleDrag.initPosX = this.bubblePos.x;
     this.bubbleDrag.initPosY = this.bubblePos.y;
 
-    try {
-      this.bubbleEl.setPointerCapture(e.pointerId);
-    } catch { }
+    this.setPointerCaptureSafe(this.bubbleEl, e.pointerId);
     this.bubbleEl.classList.add('is-dragging');
     HapticEngine.trigger('light');
   }
@@ -551,11 +578,10 @@ export class FloatingNote {
   private onBubblePointerUp(e: PointerEvent): void {
     if (!this.bubbleDrag.isDragging) return;
     this.bubbleDrag.isDragging = false;
+    this.cancelDragRaf(this.bubbleDrag);
     this.bubbleEl.classList.remove('is-dragging');
 
-    try {
-      this.bubbleEl.releasePointerCapture(e.pointerId);
-    } catch { }
+    this.releasePointerCaptureSafe(this.bubbleEl, e.pointerId);
 
     if (!this.bubbleDrag.moved) {
       // Tap / Click action -> Open note window
@@ -611,7 +637,9 @@ export class FloatingNote {
   private saveBubblePosition(): void {
     try {
       localStorage.setItem(STORAGE_BUBBLE_POS_KEY, JSON.stringify(this.bubblePos));
-    } catch { }
+    } catch {
+      // Ignore storage quota / private mode failures
+    }
   }
 
   // ---------------------------------------------------------------------------
@@ -622,7 +650,7 @@ export class FloatingNote {
     // Only drag from header handle, not from buttons/inputs
     if ((e.target as HTMLElement).closest('button, input')) return;
     if (e.button !== 0) return;
-    if (window.innerWidth <= 768) return; // On mobile, window is docked cleanly
+    if (this.isMobileViewport()) return; // On mobile, window is docked cleanly
 
     this.windowDrag.isDragging = true;
     this.windowDrag.moved = false;
@@ -631,12 +659,8 @@ export class FloatingNote {
     this.windowDrag.initPosX = this.windowPos.x;
     this.windowDrag.initPosY = this.windowPos.y;
 
-    const dragHandle = this.windowEl.querySelector('#floating-note-drag-handle') as HTMLElement;
-    if (dragHandle && dragHandle.setPointerCapture) {
-      try {
-        dragHandle.setPointerCapture(e.pointerId);
-      } catch { }
-    }
+    const dragHandle = this.windowEl.querySelector('#floating-note-drag-handle') as HTMLElement | null;
+    this.setPointerCaptureSafe(dragHandle, e.pointerId);
     this.windowEl.classList.add('is-dragging');
   }
 
@@ -667,14 +691,11 @@ export class FloatingNote {
   private onWindowPointerUp(e: PointerEvent): void {
     if (!this.windowDrag.isDragging) return;
     this.windowDrag.isDragging = false;
+    this.cancelDragRaf(this.windowDrag);
     this.windowEl.classList.remove('is-dragging');
 
-    const dragHandle = this.windowEl.querySelector('#floating-note-drag-handle') as HTMLElement;
-    if (dragHandle && dragHandle.releasePointerCapture) {
-      try {
-        dragHandle.releasePointerCapture(e.pointerId);
-      } catch { }
-    }
+    const dragHandle = this.windowEl.querySelector('#floating-note-drag-handle') as HTMLElement | null;
+    this.releasePointerCaptureSafe(dragHandle, e.pointerId);
 
     if (this.windowDrag.moved) {
       this.clampWindowPosition();
@@ -684,7 +705,7 @@ export class FloatingNote {
   }
 
   private clampWindowPosition(): void {
-    if (window.innerWidth <= 768) return;
+    if (this.isMobileViewport()) return;
 
     const width = this.windowEl.offsetWidth || 420;
     const height = this.windowEl.offsetHeight || 520;
@@ -700,7 +721,7 @@ export class FloatingNote {
   }
 
   private applyWindowTransform(): void {
-    if (window.innerWidth <= 768) {
+    if (this.isMobileViewport()) {
       this.windowEl.style.transform = '';
     } else {
       this.windowEl.style.transform = `translate3d(${this.windowPos.x}px, ${this.windowPos.y}px, 0)`;
@@ -708,10 +729,12 @@ export class FloatingNote {
   }
 
   private saveWindowPosition(): void {
-    if (window.innerWidth <= 768) return;
+    if (this.isMobileViewport()) return;
     try {
       localStorage.setItem(STORAGE_WINDOW_POS_KEY, JSON.stringify(this.windowPos));
-    } catch { }
+    } catch {
+      // Ignore storage quota / private mode failures
+    }
   }
 
   // ---------------------------------------------------------------------------

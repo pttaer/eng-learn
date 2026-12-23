@@ -2946,7 +2946,7 @@
   font-size: var(--font-h1);
   font-family: var(--font-mono);
   font-weight: 900;
-  color: #ffffff;
+  color: var(--ink-primary);
   line-height: 1.1;
 }
 
@@ -2962,7 +2962,7 @@
   font-size: var(--font-body);
   font-weight: 800;
   letter-spacing: 0.06em;
-  color: #ffffff;
+  color: var(--ink-primary);
 }
 
 .progression-hero-sub {
@@ -3009,7 +3009,7 @@
 }
 
 .progression-xp-numbers strong {
-  color: #ffffff;
+  color: var(--ink-primary);
 }
 
 .progression-xp-pct {
@@ -3020,7 +3020,7 @@
 .progression-xp-track {
   width: 100%;
   height: 8px;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--bg-surface-sunk);
   border-radius: 4px;
   overflow: hidden;
   position: relative;
@@ -3053,9 +3053,9 @@
   font-weight: 700;
   padding: 3px 8px;
   border-radius: var(--radius-squircle-sm, 10px);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--bg-surface-sunk);
   border: none !important;
-  color: var(--ink-secondary, #cbd5e1);
+  color: var(--ink-secondary);
 }
 
 .progression-quests-status-badge.all-done {
@@ -3075,7 +3075,7 @@
   align-items: flex-start;
   gap: 12px;
   padding: 10px 12px;
-  background: var(--bg-surface-sunk, rgba(0, 0, 0, 0.25));
+  background: var(--bg-surface-sunk);
   border: none !important;
   border-radius: var(--radius-squircle-sm, 10px);
   transition: background-color 0.15s ease;
@@ -5192,11 +5192,17 @@ html[data-motion="reduce"] {
 
   .level-track {
     grid-template-columns: repeat(6, 1fr) !important;
-    gap: 8px !important;
+    gap: 4px !important;
     background: var(--bg-surface-sunk, #0d121c) !important;
     border: 0 !important;
     border-radius: var(--radius-btn, 10px) !important;
     padding: 4px !important;
+  }
+
+  @media (max-width: 360px) {
+    .level-track {
+      grid-template-columns: repeat(3, 1fr) !important;
+    }
   }
 
   .skill-level-btn {
@@ -5232,6 +5238,7 @@ html[data-motion="reduce"] {
 
 .listening-player-strip {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-8);

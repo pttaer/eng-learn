@@ -122,6 +122,20 @@ fs.mkdirSync(DEX_CACHE, { recursive: true });
 for (const page of ['index.html']) {
   fs.copyFileSync(path.join(WEB, 'release', 'phone', page), path.join(dirs.assets, page));
 }
+// 3b. Pre-rendered offline Kokoro Opus audio clips (stored uncompressed in APK for instant playback)
+const audioSrcDir = path.join(WEB, 'public', 'audio');
+if (fs.existsSync(audioSrcDir)) {
+  const audioDestDir = path.join(dirs.assets, 'audio');
+  fs.mkdirSync(audioDestDir, { recursive: true });
+  let audioCount = 0;
+  for (const f of fs.readdirSync(audioSrcDir)) {
+    if (f.endsWith('.ogg')) {
+      fs.copyFileSync(path.join(audioSrcDir, f), path.join(audioDestDir, f));
+      audioCount++;
+    }
+  }
+  if (audioCount > 0) console.log(`[APK] Bundling ${audioCount} Kokoro Opus audio clips into assets/audio/`);
+}
 
 // 4. Resources: strings/styles from android/res, launcher icon from the PWA icon
 fs.cpSync(path.join(ANDROID_SRC, 'res'), dirs.res, { recursive: true });
@@ -182,8 +196,10 @@ with zipfile.ZipFile(apk, 'r') as zin, zipfile.ZipFile(temp_apk, 'w') as zout:
         if item.filename == 'classes.dex':
             continue
         data = zin.read(item.filename)
-        if item.compress_type == zipfile.ZIP_STORED:
-            zout.writestr(item, data)
+        if item.compress_type == zipfile.ZIP_STORED or item.filename.endswith('.ogg'):
+            zi = zipfile.ZipInfo(item.filename, item.date_time)
+            zi.compress_type = zipfile.ZIP_STORED
+            zout.writestr(zi, data)
         else:
             zi = zipfile.ZipInfo(item.filename, item.date_time)
             zi.compress_type = zipfile.ZIP_DEFLATED

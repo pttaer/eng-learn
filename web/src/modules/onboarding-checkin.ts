@@ -250,28 +250,18 @@ export class OnboardingCheckin {
     };
     document.addEventListener('keydown', this.keyHandler, true);
     const onBack = () => {
-      if (this.step === 5) {
-        this.step = 4;
+      if (typeof this.step === 'number' && this.step > 1) {
+        this.step = (this.step - 1) as 1 | 2 | 3 | 4;
         this.render(true);
         backStack.push('onboarding-checkin', onBack);
-      } else if (this.step === 4) {
-        this.step = 3;
-        this.render(true);
-        backStack.push('onboarding-checkin', onBack);
-      } else if (this.step === 3) {
-        this.step = 2;
-        this.render(true);
-        backStack.push('onboarding-checkin', onBack);
-      } else if (this.step === 2) {
-        this.step = 1;
-        this.render(true);
-        backStack.push('onboarding-checkin', onBack);
-      } else if (this.step === 'skip-level') {
-        this.finishWithLevel(this.level);
-      } else {
-        this.openSkipLevelPicker();
-        backStack.push('onboarding-checkin', onBack);
+        return true;
       }
+      if (this.step === 'skip-level') {
+        this.finishWithLevel(this.level);
+        return true;
+      }
+      this.openSkipLevelPicker();
+      backStack.push('onboarding-checkin', onBack);
       return true;
     };
     backStack.push('onboarding-checkin', onBack);
@@ -327,19 +317,15 @@ export class OnboardingCheckin {
   }
 
   private render(animateStep = false): void {
-    if (this.step === 1) {
-      this.renderLanguageStep(animateStep);
-    } else if (this.step === 2) {
-      this.renderNameStep(animateStep);
-    } else if (this.step === 3) {
-      this.renderStep1(animateStep);
-    } else if (this.step === 4) {
-      this.renderStep2(animateStep);
-    } else if (this.step === 5) {
-      this.renderStep3(animateStep);
-    } else {
-      this.renderSkipLevelPicker(animateStep);
-    }
+    const renderer: Record<typeof this.step, (animate: boolean) => void> = {
+      1: (a) => this.renderLanguageStep(a),
+      2: (a) => this.renderNameStep(a),
+      3: (a) => this.renderStep1(a),
+      4: (a) => this.renderStep2(a),
+      5: (a) => this.renderStep3(a),
+      'skip-level': (a) => this.renderSkipLevelPicker(a),
+    };
+    renderer[this.step](animateStep);
   }
 
   private renderLanguageStep(animateStep = false): void {

@@ -111,7 +111,7 @@ export class AnalyticsDossier {
               ${getRadarAxes().map(axis => {
       const val = masteries[axis.id] || 0;
       return `
-                  <div class="axis-pill-item" style="display: flex; flex-direction: column; gap: 6px; background: rgba(255,255,255,0.03); padding: 6px 10px; border-radius: 8px;">
+                  <div class="axis-pill-item" style="display: flex; flex-direction: column; gap: 6px; background: var(--bg-surface-sunk); padding: 6px 10px; border-radius: 8px;">
                     <span style="font-size: var(--font-kicker); color: var(--ink-muted, #94a3b8); font-weight: 600;">${axis.label}</span>
                     <span style="font-size: var(--font-body-compact); font-weight: 700; color: ${axis.color};">${val}% <small style="font-size: var(--font-kicker); opacity: 0.7;">(${this.pctToCefr(val)})</small></span>
                   </div>
@@ -136,7 +136,7 @@ export class AnalyticsDossier {
             <div style="display: flex; justify-content: space-between; font-size: var(--font-kicker); color: var(--ink-muted, #94a3b8); margin-top: 8px;">
               <span>${t('analytics.day1_baseline', undefined, '● Day 1 (Start)')}</span>
               <span>${t('analytics.trajectory_curve', undefined, '--- Projected Curve (±5%)')}</span>
-              <span>${t('analytics.day30_target', undefined, '☆ Day 30 Target')}</span>
+              <span>${t('analytics.day30_target', undefined, 'Day 30 Target')}</span>
             </div>
           </div>
 
@@ -163,17 +163,17 @@ export class AnalyticsDossier {
 
             <!-- SERL Telemetry Bar -->
             <div class="serl-telemetry-bar" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(85px, 1fr)); gap: 10px; margin-bottom: 16px;">
-              <div style="background: rgba(255,255,255,0.03); padding: 8px 10px; border-radius: 8px; text-align: center;">
-                <div style="font-size: var(--font-kicker); color: var(--ink-muted, #94a3b8);">${t('analytics.active_queue', undefined, 'ACTIVE QUEUE')}</div>
-                <div style="font-size: var(--font-body); font-weight: 700; color: var(--accent-purple, #a855f7);">${serlStats.totalActive}</div>
+              <div style="background: var(--bg-surface-sunk); padding: 8px 10px; border-radius: 8px; text-align: center;">
+                <div style="font-size: var(--font-kicker); color: var(--ink-muted);">${t('analytics.active_queue', undefined, 'ACTIVE QUEUE')}</div>
+                <div style="font-size: var(--font-body); font-weight: 700; color: var(--accent-gold);">${serlStats.totalActive}</div>
               </div>
-              <div style="background: rgba(255,255,255,0.03); padding: 8px 10px; border-radius: 8px; text-align: center;">
-                <div style="font-size: var(--font-kicker); color: var(--ink-muted, #94a3b8);">${t('analytics.total_lapses', undefined, 'TOTAL LAPSES')}</div>
-                <div style="font-size: var(--font-body); font-weight: 700; color: var(--critical, #f43f5e);">${serlStats.totalLapses}</div>
+              <div style="background: var(--bg-surface-sunk); padding: 8px 10px; border-radius: 8px; text-align: center;">
+                <div style="font-size: var(--font-kicker); color: var(--ink-muted);">${t('analytics.total_lapses', undefined, 'TOTAL LAPSES')}</div>
+                <div style="font-size: var(--font-body); font-weight: 700; color: var(--ink-critical);">${serlStats.totalLapses}</div>
               </div>
-              <div style="background: rgba(255,255,255,0.03); padding: 8px 10px; border-radius: 8px; text-align: center;">
-                <div style="font-size: var(--font-kicker); color: var(--ink-muted, #94a3b8);">${t('analytics.sealed_engrams', undefined, 'SEALED ENGRAMS')}</div>
-                <div style="font-size: var(--font-body); font-weight: 700; color: var(--good, #10b981);">${serlStats.totalGraduated}</div>
+              <div style="background: var(--bg-surface-sunk); padding: 8px 10px; border-radius: 8px; text-align: center;">
+                <div style="font-size: var(--font-kicker); color: var(--ink-muted);">${t('analytics.sealed_engrams', undefined, 'SEALED ENGRAMS')}</div>
+                <div style="font-size: var(--font-body); font-weight: 700; color: var(--ink-good);">${serlStats.totalGraduated}</div>
               </div>
             </div>
 
@@ -216,13 +216,13 @@ export class AnalyticsDossier {
       <div class="serl-queue-list" style="display: flex; flex-direction: column; gap: 10px;">
         <div style="font-size: var(--font-kicker); font-weight: 700; color: var(--ink-muted, #94a3b8); letter-spacing: 0.05em;">${t('analytics.items_ready', undefined, 'ITEMS READY FOR REHABILITATION:')}</div>
         ${dueErrors.slice(0, 4).map(err => `
-          <div class="serl-queue-item" data-id="${err.id}" style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-hairline, rgba(255,255,255,0.06)); border-radius: 8px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center;">
-            <div style="display: flex; flex-direction: column; gap: 6px; max-width: 70%;">
-              <span style="font-size: var(--font-kicker); font-weight: 700; color: var(--accent-purple, #a855f7);">${err.category} • ${err.sourceModule.toUpperCase()}</span>
-              <span style="font-size: var(--font-body-compact); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink-primary, #fff);">"${err.prompt}"</span>
-              <span style="font-size: var(--font-kicker); color: var(--critical, #f43f5e);">Flaw: "${err.learnerInput}" &rarr; <span style="color: var(--good, #10b981);">${err.expectedOutput}</span></span>
+          <div class="serl-queue-item" data-id="${err.id}" style="background: var(--bg-surface-sunk); border: 1px solid var(--border-hairline); border-radius: 8px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+            <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1;">
+              <span style="font-size: var(--font-kicker); font-weight: 700; color: var(--accent-gold);">${err.category} • ${err.sourceModule.toUpperCase()}</span>
+              <span style="font-size: var(--font-body-compact); font-weight: 600; white-space: normal; word-break: break-word; color: var(--ink-primary);">"${err.prompt}"</span>
+              <span style="font-size: var(--font-kicker); color: var(--ink-critical);">${t('analytics.flaw_label', undefined, 'Flaw:')} "${err.learnerInput}" &rarr; <span style="color: var(--ink-good);">${err.expectedOutput}</span></span>
             </div>
-            <button class="btn-launch-drill" data-id="${err.id}" style="background: var(--accent-purple, #a855f7); border: none; color: #fff; padding: 6px 14px; border-radius: var(--radius-btn, 10px); font-size: var(--font-kicker); font-weight: 700; cursor: pointer; min-height: var(--touch-target-min, 44px); display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
+            <button class="btn-launch-drill" data-id="${err.id}" style="background: var(--cta-bg); border: none; color: var(--cta-fg); padding: 6px 14px; border-radius: var(--radius-btn, 10px); font-size: var(--font-kicker); font-weight: 700; cursor: pointer; min-height: var(--touch-target-min, 44px); flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
               ${t('analytics.rehab_btn', undefined, 'REHAB &rarr;')}
             </button>
           </div>
@@ -260,15 +260,15 @@ export class AnalyticsDossier {
         ${drill.stage === 'spot' && drill.options ? `
           <div class="drill-options-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
             ${drill.options.map(opt => `
-              <button class="btn-drill-option" data-opt="${opt}" style="background: var(--bg-card, #1e293b); border: 1px solid var(--border-subtle, rgba(255,255,255,0.12)); color: var(--ink-primary, #fff); padding: 10px; border-radius: var(--radius-btn, 10px); font-size: var(--font-body-compact); font-weight: 600; cursor: pointer; text-align: left;">
+              <button class="btn-drill-option" data-opt="${opt}" style="min-height: var(--touch-target-min, 44px); background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--ink-primary); padding: 10px; border-radius: var(--radius-btn, 10px); font-size: var(--font-body-compact); font-weight: 600; cursor: pointer; text-align: left;">
                 ${opt}
               </button>
             `).join('')}
           </div>
         ` : `
-          <div class="drill-input-box" style="display: flex; gap: 8px;">
-            <input type="text" id="drill-answer-input" class="drill-input" aria-label="${t('analytics.type_canonical_aria', undefined, 'Type canonical structure')}" placeholder="${t('analytics.type_canonical', undefined, 'Type canonical structure...')}" style="flex: 1; min-height: 44px; background: var(--bg-surface-sunk, #0b1120); border: 1px solid var(--border-subtle, rgba(255,255,255,0.15)); border-radius: var(--radius-btn, 10px); padding: 8px 12px; color: var(--ink-primary); font-size: max(16px, var(--font-body-compact));" />
-            <button id="btn-submit-drill-input" style="min-height: 44px; background: var(--accent-gold); border: none; color: var(--ink-inverted); padding: 8px 16px; border-radius: var(--radius-btn, 10px); font-size: var(--font-body-compact); font-weight: 700; cursor: pointer;">
+          <div class="drill-input-box" style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <input type="text" id="drill-answer-input" class="drill-input" aria-label="${t('analytics.type_canonical_aria', undefined, 'Type canonical structure')}" placeholder="${t('analytics.type_canonical', undefined, 'Type canonical structure...')}" style="flex: 1 1 180px; min-height: 44px; background: var(--bg-surface-sunk); border: 1px solid var(--border-subtle); border-radius: var(--radius-btn, 10px); padding: 8px 12px; color: var(--ink-primary); font-size: max(16px, var(--font-body-compact));" />
+            <button id="btn-submit-drill-input" style="min-height: 44px; background: var(--cta-bg); border: none; color: var(--cta-fg); padding: 8px 16px; border-radius: var(--radius-btn, 10px); font-size: var(--font-body-compact); font-weight: 700; cursor: pointer;">
               ${t('analytics.submit_answer', undefined, 'Submit Answer')}
             </button>
           </div>
@@ -276,8 +276,8 @@ export class AnalyticsDossier {
 
         <div id="drill-feedback-msg" style="display: none; font-size: var(--font-body-compact); font-weight: 600; padding: 8px 10px; border-radius: 6px;"></div>
 
-        <button class="btn-cancel-drill" style="align-self: flex-start; background: transparent; border: none; color: var(--ink-muted, #94a3b8); font-size: var(--font-kicker); cursor: pointer; padding: 0;">
-          Cancel drill
+        <button class="btn-cancel-drill" style="align-self: flex-start; min-height: var(--touch-target-min, 44px); display: inline-flex; align-items: center; background: transparent; border: none; color: var(--ink-muted); font-size: var(--font-body-compact); font-weight: 600; cursor: pointer; padding: 0 8px;">
+          ${t('common.cancel', undefined, 'Cancel drill')}
         </button>
       </div>
     `;
@@ -550,23 +550,23 @@ export class AnalyticsDossier {
       <svg viewBox="0 0 ${width} ${height}" class="cefr-trajectory-svg" style="width: 100%; height: auto; max-width: 100%; display: block;" role="img" aria-label="${t('analytics.trajectory_aria', undefined, 'CEFR Progress Trajectory Projection')}">
         <!-- Horizontal Grid Lines (20% to 100%) -->
         ${[20, 40, 60, 80, 100].map(p => `
-          <line x1="${padX}" y1="${getY(p).toFixed(1)}" x2="${(width - padX).toFixed(1)}" y2="${getY(p).toFixed(1)}" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
-          <text x="${padX - 8}" y="${getY(p).toFixed(1)}" text-anchor="end" dominant-baseline="central" font-size="11" fill="var(--ink-muted, #94a3b8)">${p}%</text>
+          <line x1="${padX}" y1="${getY(p).toFixed(1)}" x2="${(width - padX).toFixed(1)}" y2="${getY(p).toFixed(1)}" stroke="var(--border-hairline)" stroke-width="1" />
+          <text x="${padX - 8}" y="${getY(p).toFixed(1)}" text-anchor="end" dominant-baseline="central" font-size="11" fill="var(--ink-muted)">${p}%</text>
         `).join('')}
 
         <!-- Target Line -->
-        <line x1="${padX}" y1="${targetY.toFixed(1)}" x2="${(width - padX).toFixed(1)}" y2="${targetY.toFixed(1)}" stroke="var(--accent-gold, #f59e0b)" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.8" />
-        <text x="${width - padX + 4}" y="${targetY.toFixed(1)}" dominant-baseline="central" font-size="11" font-weight="700" fill="var(--accent-gold, #f59e0b)">☆ ${targetPct}%</text>
+        <line x1="${padX}" y1="${targetY.toFixed(1)}" x2="${(width - padX).toFixed(1)}" y2="${targetY.toFixed(1)}" stroke="var(--accent-gold)" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.8" />
+        <text x="${width - padX + 4}" y="${targetY.toFixed(1)}" dominant-baseline="central" font-size="11" font-weight="700" fill="var(--accent-gold)">${targetPct}%</text>
 
         <!-- Confidence Corridor -->
         <polygon points="${corridorPoints}" fill="var(--accent-gold-soft)" />
 
         <!-- Projected Path -->
-        <path d="${trajectoryPath}" fill="none" stroke="var(--cyan, #38bdf8)" stroke-width="2.5" stroke-linecap="round" />
+        <path d="${trajectoryPath}" fill="none" stroke="var(--ink-info, var(--accent-gold))" stroke-width="2.5" stroke-linecap="round" />
 
         <!-- Current & Target Points -->
-        <circle cx="${curvePoints[0].x.toFixed(1)}" cy="${curvePoints[0].y.toFixed(1)}" r="4" fill="var(--cyan, #38bdf8)" stroke="#0f172a" stroke-width="1.5" />
-        <circle cx="${curvePoints[curvePoints.length - 1].x.toFixed(1)}" cy="${curvePoints[curvePoints.length - 1].y.toFixed(1)}" r="5" fill="var(--accent-gold, #f59e0b)" stroke="#0f172a" stroke-width="1.5" />
+        <circle cx="${curvePoints[0].x.toFixed(1)}" cy="${curvePoints[0].y.toFixed(1)}" r="4" fill="var(--ink-info, var(--accent-gold))" stroke="var(--bg-surface)" stroke-width="1.5" />
+        <circle cx="${curvePoints[curvePoints.length - 1].x.toFixed(1)}" cy="${curvePoints[curvePoints.length - 1].y.toFixed(1)}" r="5" fill="var(--accent-gold)" stroke="var(--bg-surface)" stroke-width="1.5" />
       </svg>
     `;
   }

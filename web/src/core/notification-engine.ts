@@ -134,9 +134,12 @@ export class NotificationEngine {
   }
 
   /**
-   * Sets user notification preference.
+   * Sets user notification preference (single source of truth synced with StorageManager).
    */
   public static setEnabled(enabled: boolean): void {
+    try {
+      StorageManager.setNotificationsEnabled(enabled);
+    } catch { }
     if (typeof localStorage === 'undefined') return;
     localStorage.setItem(NOTIFICATIONS_ENABLED_KEY, enabled ? 'true' : 'false');
   }
@@ -359,7 +362,10 @@ export class NotificationEngine {
    */
   private static buildDailyReminder(): { title: string; body: string; route: string } | null {
     try {
-      if (new Date().getHours() < REMINDER_HOUR) return null;
+      const savedTime = typeof localStorage !== 'undefined' ? localStorage.getItem('eng_reminder_time') : null;
+      const parsedHour = savedTime ? parseInt(savedTime.split(':')[0], 10) : NaN;
+      const targetHour = Number.isFinite(parsedHour) && parsedHour >= 0 && parsedHour <= 23 ? parsedHour : REMINDER_HOUR;
+      if (new Date().getHours() < targetHour) return null;
       if (localStorage.getItem(REMINDER_DAY_KEY) === localDayKey()) return null;
       if (UsageTracker.summary().todayMinutes > 0) return null;
       const currentLocale: Locale = (typeof localStorage !== 'undefined' && (localStorage.getItem('eng_locale') as Locale)) || I18n.getLocale() || 'en';

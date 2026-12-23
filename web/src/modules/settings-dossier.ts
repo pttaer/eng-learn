@@ -146,9 +146,9 @@ export class SettingsDossier {
     const androidTtsInfo = isAndroidTts ? AudioSynthesizer.getNativeTtsInfo() : null;
     const hapticsEnabled = localStorage.getItem('eng_haptics_enabled') !== 'false';
 
-    const notifEnabled = StorageManager.isNotificationsEnabled();
+    const notifEnabled = NotificationEngine.isEnabled();
     const reminderTime = localStorage.getItem('eng_reminder_time') || '20:00';
-    const notifPerm = typeof Notification !== 'undefined' ? Notification.permission : 'unsupported';
+    const notifPerm = NotificationEngine.getPermission();
     const isQuietHours = NotificationEngine.isQuietHoursActive();
     const notifLogs = NotificationEngine.getNotificationLogs();
     const dailyGoalXp = localStorage.getItem('eng_daily_goal_xp') || '100';
@@ -1268,39 +1268,40 @@ export class SettingsDossier {
   }
 
   private async toggleNotifications(): Promise<void> {
-    const currentlyEnabled = StorageManager.isNotificationsEnabled();
+    const currentlyEnabled = NotificationEngine.isEnabled();
 
     if (!currentlyEnabled) {
-      if (typeof window !== 'undefined' && 'Notification' in window) {
-        if (Notification.permission === 'granted') {
-          StorageManager.setNotificationsEnabled(true);
+      if (NotificationEngine.isSupported()) {
+        const perm = NotificationEngine.getPermission();
+        if (perm === 'granted') {
+          NotificationEngine.setEnabled(true);
           AudioSynthesizer.play('absorb');
-        } else if (Notification.permission === 'denied') {
+        } else if (perm === 'denied') {
           HeaderHUD.showStatusDialog({
             title: t('settings.notif_blocked_title', undefined, 'NOTIFICATIONS BLOCKED'),
             message: t('settings.notif_blocked_msg', undefined, "Notification permission is blocked in your browser.\nPlease enable notifications in your browser's address bar site settings."),
             type: 'error'
           });
-          StorageManager.setNotificationsEnabled(false);
+          NotificationEngine.setEnabled(false);
         } else {
           try {
-            const res = await Notification.requestPermission();
+            const res = await NotificationEngine.requestPermission();
             if (res === 'granted') {
-              StorageManager.setNotificationsEnabled(true);
+              NotificationEngine.setEnabled(true);
               AudioSynthesizer.play('absorb');
             } else {
-              StorageManager.setNotificationsEnabled(false);
+              NotificationEngine.setEnabled(false);
             }
           } catch {
-            StorageManager.setNotificationsEnabled(true);
+            NotificationEngine.setEnabled(false);
           }
         }
       } else {
-        StorageManager.setNotificationsEnabled(true);
+        NotificationEngine.setEnabled(true);
         AudioSynthesizer.play('absorb');
       }
     } else {
-      StorageManager.setNotificationsEnabled(false);
+      NotificationEngine.setEnabled(false);
     }
 
     this.draw();

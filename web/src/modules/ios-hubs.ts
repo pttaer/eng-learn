@@ -557,15 +557,6 @@ export class MeHubView extends BaseHubView {
         subtitle: t('hub.me_habits_desc', undefined, 'Track daily consistency milestones'),
       },
       {
-        id: 'cockpit',
-        featureId: 'cockpit',
-        iconName: 'graduationCap',
-        tone: 'amber',
-        route: 'cockpit',
-        title: t('hub.me_cockpit_title', undefined, 'Exam Practice Station'),
-        subtitle: t('hub.me_cockpit_desc', undefined, 'Timed computer-delivered practice tests'),
-      },
-      {
         id: 'commute-audio',
         iconName: 'headphones',
         tone: 'sky',
@@ -584,7 +575,7 @@ export class MeHubView extends BaseHubView {
     ];
 
     const visibleTools = toolRows.filter(r => {
-      if (r.id === 'cockpit' || r.id === 'commute-audio' || r.id === 'quick-notes') {
+      if (r.id === 'commute-audio' || r.id === 'quick-notes') {
         if (!isPackUnlocked('labs')) return false;
       }
       return !r.featureId || isFeatureHighlighted(r.featureId);

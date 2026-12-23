@@ -15,7 +15,7 @@ const iosHubsTs = fs.readFileSync(path.join(__dirname, '../src/modules/ios-hubs.
 
 // 2. Assert header + iOS back bar navigation and clean brand title
 assert(headerTs.includes('hud-desktop-nav') && iosHubsTs.includes('renderIosBackBar'), "header-hud.ts and ios-hubs.ts must provide 4-tab nav and back bar");
-assert(headerTs.includes('ENGLISH MASTERY'), "header-hud.ts must feature 'ENGLISH MASTERY' brand title");
+assert(headerTs.includes('ENGLISH SINGULARITY'), "header-hud.ts must feature 'ENGLISH SINGULARITY' brand title");
 assert(!headerTs.includes('STARK // ENG SINGULARITY'), "header-hud.ts must not have sci-fi Stark branding");
 
 // 3. Assert digital clock has been excised

@@ -1,6 +1,7 @@
 import { StorageManager } from '../utils/storage';
 import { HapticEngine } from './haptic-engine';
 import { AcousticHaptics } from './acoustic-haptics';
+import { getKokoroAudioUrl } from './kokoro-audio-manifest';
 
 export type SoundEffectType =
   | 'click'
@@ -473,6 +474,7 @@ export class AudioSynthesizer {
   private static voices: SpeechSynthesisVoice[] = [];
   private static speechInitialized: boolean = false;
   private static activeUtterance: SpeechSynthesisUtterance | null = null;
+  private static activeKokoroAudio: HTMLAudioElement | null = null;
   private static nativeTtsCallbacks = new Map<string, { onStart?: () => void; onEnd?: () => void; onError?: () => void }>();
   private static nativeTtsSeq: number = 0;
   private static activeNativeUtteranceId: string | null = null;
@@ -2300,6 +2302,71 @@ export class AudioSynthesizer {
     };
   }
 
+  private static playKokoroAudio(
+    url: string,
+    rate: number,
+    onStartCb?: () => void,
+    onEndCb?: () => void,
+    onFallback?: () => void
+  ): boolean {
+    if (typeof window === 'undefined' || typeof Audio === 'undefined') return false;
+    try {
+      this.stopKokoroAudio();
+      const audio = new Audio(url);
+      audio.preload = 'auto';
+      audio.playbackRate = Math.max(0.5, Math.min(2.0, rate || 1.0));
+      if ('preservesPitch' in audio) (audio as any).preservesPitch = true;
+      if ('webkitPreservesPitch' in audio) (audio as any).webkitPreservesPitch = true;
+      const vol = this.getMuteState() ? 0 : Math.max(0, Math.min(1, this.getVoiceVolume()));
+      audio.volume = vol;
+
+      let settled = false;
+      this.activeKokoroAudio = audio;
+      audio.onplay = () => {
+        onStartCb?.();
+      };
+      audio.onended = () => {
+        if (settled) return;
+        settled = true;
+        if (this.activeKokoroAudio === audio) this.activeKokoroAudio = null;
+        onEndCb?.();
+      };
+      audio.onerror = () => {
+        if (settled) return;
+        settled = true;
+        if (this.activeKokoroAudio === audio) this.activeKokoroAudio = null;
+        if (onFallback) onFallback();
+        else onEndCb?.();
+      };
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          if (settled) return;
+          settled = true;
+          if (this.activeKokoroAudio === audio) this.activeKokoroAudio = null;
+          if (onFallback) onFallback();
+          else onEndCb?.();
+        });
+      }
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  private static stopKokoroAudio(): void {
+    const audio = this.activeKokoroAudio;
+    if (!audio) return;
+    this.activeKokoroAudio = null;
+    try {
+      audio.onplay = null;
+      audio.onended = null;
+      audio.onerror = null;
+      audio.pause();
+      audio.currentTime = 0;
+    } catch {}
+  }
+
   public static isSpeechSupported(): boolean {
     if (this.getNativeTtsBridge()) return true;
     return typeof window !== 'undefined' && 'speechSynthesis' in window;
@@ -2349,104 +2416,117 @@ export class AudioSynthesizer {
       onErrorCb = rateOrOptions.onError;
     }
 
-    const nativeBridge = this.getNativeTtsBridge();
-    if (nativeBridge && typeof nativeBridge.speakText === 'function') {
-      try {
-        this.ensureNativeTtsListener();
-        this.nativeTtsCallbacks.clear();
-        const utteranceId = `ntts_${++this.nativeTtsSeq}`;
-        this.activeNativeUtteranceId = utteranceId;
-        this.nativeTtsCallbacks.set(utteranceId, {
-          onStart: onStartCb,
-          onEnd: onEndCb,
-          onError: onErrorCb
-        });
-        const model = this.getCadenceModel(accent);
-        const langTag = explicitLang || model.langPrefixes[0] || 'en-GB';
-        nativeBridge.speakText(text, langTag, rate, pitch, utteranceId);
-      } catch (err) {
-        console.warn('[SPEECH] Native Android TTS playback failed:', err);
+    const speakWithFallbackEngine = () => {
+      const nativeBridge = this.getNativeTtsBridge();
+      if (nativeBridge && typeof nativeBridge.speakText === 'function') {
+        try {
+          this.ensureNativeTtsListener();
+          this.nativeTtsCallbacks.clear();
+          const utteranceId = `ntts_${++this.nativeTtsSeq}`;
+          this.activeNativeUtteranceId = utteranceId;
+          this.nativeTtsCallbacks.set(utteranceId, {
+            onStart: onStartCb,
+            onEnd: onEndCb,
+            onError: onErrorCb
+          });
+          const model = this.getCadenceModel(accent);
+          const langTag = explicitLang || model.langPrefixes[0] || 'en-GB';
+          nativeBridge.speakText(text, langTag, rate, pitch, utteranceId);
+        } catch (err) {
+          console.warn('[SPEECH] Native Android TTS playback failed:', err);
+          onErrorCb ? onErrorCb() : onEndCb?.();
+        }
+        return;
+      }
+
+      if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+        console.warn('[SPEECH] Web Speech API not supported in this environment.');
         onErrorCb ? onErrorCb() : onEndCb?.();
-      }
-      return;
-    }
-
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-      console.warn('[SPEECH] Web Speech API not supported in this environment.');
-      onErrorCb ? onErrorCb() : onEndCb?.();
-      return;
-    }
-
-    try {
-      const wasBusy = window.speechSynthesis.speaking || window.speechSynthesis.pending;
-      if (wasBusy) {
-        window.speechSynthesis.cancel();
-      }
-      if (window.speechSynthesis.paused) {
-        window.speechSynthesis.resume();
+        return;
       }
 
-      const UtteranceClass = (window as any).SpeechSynthesisUtterance || SpeechSynthesisUtterance;
-      const utterance = new UtteranceClass(text);
-      const voice = explicitVoice ?? (this.getVoiceForAccent(accent) || this.getPreferredEnglishVoice());
+      try {
+        const wasBusy = window.speechSynthesis.speaking || window.speechSynthesis.pending;
+        if (wasBusy) {
+          window.speechSynthesis.cancel();
+        }
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        }
 
-      if (explicitVoice) {
-        utterance.voice = explicitVoice;
-        utterance.lang = explicitVoice.lang;
-      } else if (explicitLang) {
-        if (voice && voice.lang.toLowerCase().replace('_', '-').startsWith(explicitLang.toLowerCase().replace('_', '-').slice(0, 5))) {
+        const UtteranceClass = (window as any).SpeechSynthesisUtterance || SpeechSynthesisUtterance;
+        const utterance = new UtteranceClass(text);
+        const voice = explicitVoice ?? (this.getVoiceForAccent(accent) || this.getPreferredEnglishVoice());
+
+        if (explicitVoice) {
+          utterance.voice = explicitVoice;
+          utterance.lang = explicitVoice.lang;
+        } else if (explicitLang) {
+          if (voice && voice.lang.toLowerCase().replace('_', '-').startsWith(explicitLang.toLowerCase().replace('_', '-').slice(0, 5))) {
+            utterance.voice = voice;
+            utterance.lang = voice.lang;
+          } else {
+            utterance.lang = explicitLang;
+          }
+        } else if (voice) {
           utterance.voice = voice;
           utterance.lang = voice.lang;
         } else {
-          utterance.lang = explicitLang;
+          const model = this.getCadenceModel(accent);
+          utterance.lang = model.langPrefixes[0] || 'en-GB';
         }
-      } else if (voice) {
-        utterance.voice = voice;
-        utterance.lang = voice.lang;
-      } else {
-        const model = this.getCadenceModel(accent);
-        utterance.lang = model.langPrefixes[0] || 'en-GB';
-      }
 
-      utterance.rate = rate;
-      utterance.pitch = pitch;
+        utterance.rate = rate;
+        utterance.pitch = pitch;
 
-      this.activeUtterance = utterance;
-      if (onStartCb) {
-        utterance.onstart = () => onStartCb?.();
-      }
-      utterance.onend = () => {
-        this.activeUtterance = null;
-        if (onEndCb) onEndCb();
-      };
-      utterance.onerror = (e: any) => {
-        console.warn('[SPEECH] Playback error or cancelled:', e);
-        this.activeUtterance = null;
-        if (onErrorCb) onErrorCb(e);
-        else if (onEndCb) onEndCb();
-      };
-
-      const triggerSpeak = () => {
-        try {
-          if (window.speechSynthesis.paused) window.speechSynthesis.resume();
-          window.speechSynthesis.speak(utterance);
-        } catch (err) {
-          console.warn('[SPEECH] Speech playback failed:', err);
+        this.activeUtterance = utterance;
+        if (onStartCb) {
+          utterance.onstart = () => onStartCb?.();
+        }
+        utterance.onend = () => {
           this.activeUtterance = null;
-          if (onErrorCb) onErrorCb(err);
+          if (onEndCb) onEndCb();
+        };
+        utterance.onerror = (e: any) => {
+          console.warn('[SPEECH] Playback error or cancelled:', e);
+          this.activeUtterance = null;
+          if (onErrorCb) onErrorCb(e);
           else if (onEndCb) onEndCb();
-        }
-      };
+        };
 
-      if (wasBusy) {
-        setTimeout(triggerSpeak, 40);
-      } else {
-        triggerSpeak();
+        const triggerSpeak = () => {
+          try {
+            if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+            window.speechSynthesis.speak(utterance);
+          } catch (err) {
+            console.warn('[SPEECH] Speech playback failed:', err);
+            this.activeUtterance = null;
+            if (onErrorCb) onErrorCb(err);
+            else if (onEndCb) onEndCb();
+          }
+        };
+
+        if (wasBusy) {
+          setTimeout(triggerSpeak, 40);
+        } else {
+          triggerSpeak();
+        }
+      } catch (err) {
+        console.warn('[SPEECH] Speech playback failed:', err);
+        onErrorCb ? onErrorCb() : onEndCb?.();
       }
-    } catch (err) {
-      console.warn('[SPEECH] Speech playback failed:', err);
-      onErrorCb ? onErrorCb() : onEndCb?.();
+    };
+
+    // Prefer bundled offline Kokoro Opus audio when available for this exact text
+    const kokoroUrl = getKokoroAudioUrl(text);
+    if (kokoroUrl) {
+      this.stopSpeech();
+      const started = this.playKokoroAudio(kokoroUrl, rate, onStartCb, onEndCb, speakWithFallbackEngine);
+      if (started) return;
     }
+
+    this.stopKokoroAudio();
+    speakWithFallbackEngine();
   }
 
   /**
@@ -2470,8 +2550,8 @@ export class AudioSynthesizer {
 
     this.stopSpeech();
 
-    // On native Android TTS, pass full text directly so the neural engine handles comma/period prosody naturally
-    if (this.getNativeTtsBridge()) {
+    // On native Android TTS or when a pre-rendered Kokoro clip exists, play full text directly for natural prosody
+    if (this.getNativeTtsBridge() || getKokoroAudioUrl(text)) {
       this.speak(text, {
         accent: opts?.accent,
         rate: opts?.rate,
@@ -2547,6 +2627,7 @@ export class AudioSynthesizer {
   }
 
   public static stopSpeech(): void {
+    this.stopKokoroAudio();
     this.nativeTtsCallbacks.clear();
     this.activeNativeUtteranceId = null;
     const nativeBridge = this.getNativeTtsBridge();

@@ -685,19 +685,21 @@ export class MediationDossier {
     scoreRegister = Math.max(0, Math.min(100, scoreRegister));
 
     // Composite Weighted Score
-    const compositeScore = Math.round(
+    const compositeScore = Math.max(0, Math.min(100, Math.round(
       scoreFidelity * 0.35 +
       scoreSelection * 0.25 +
       scoreReformulation * 0.20 +
       scoreRegister * 0.20
-    );
+    )));
 
-    // CEFR Band Award
-    let awardedCefr: Cefr = 'A2';
-    if (compositeScore >= 90) awardedCefr = 'C2';
-    else if (compositeScore >= 75) awardedCefr = 'C1';
-    else if (compositeScore >= 60) awardedCefr = 'B2';
-    else if (compositeScore >= 45) awardedCefr = 'B1';
+    // CEFR Band Award (threshold table: first matching floor wins)
+    const cefrBands: ReadonlyArray<[number, Cefr]> = [
+      [90, 'C2'],
+      [75, 'C1'],
+      [60, 'B2'],
+      [45, 'B1'],
+    ];
+    const awardedCefr: Cefr = cefrBands.find(([min]) => compositeScore >= min)?.[1] ?? 'A2';
 
     const isPassed = compositeScore >= 70 && verbatimPenalties.length === 0;
 

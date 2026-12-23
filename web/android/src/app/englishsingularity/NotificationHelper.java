@@ -451,14 +451,14 @@ public class NotificationHelper {
                             body = "Micro-learning compounds fast. Pick up 1 sharp C2 expression today!";
                             break;
                         case 2:
-                            title = "Franklin Copywork: ✍️ Elevate Writing";
+                            title = "Franklin Copywork: Elevate Writing";
                             body = "Reconstruct 1 rhetorical model sentence today to elevate essay variety!";
-                            route = "ielts.html#writing";
+                            route = "#write";
                             break;
                         default:
-                            title = "Speaking 4-3-2: 🎙️ AI Fluency Drill";
-                            body = "Your AI examiner is ready. 4 minutes of speech delivery eliminates hesitation!";
-                            route = "ielts.html#speaking";
+                            title = "Speaking 4-3-2: AI Fluency Drill";
+                            body = "Practice 4 minutes of speech delivery to eliminate hesitation!";
+                            route = "#speak";
                             break;
                     }
                 }

@@ -757,7 +757,7 @@
 }
 
 .biomechanic-tip strong {
-  color: var(--warning, #f59e0b);
+  color: var(--ink-warning);
 }
 
 .biomechanic-pitch {
