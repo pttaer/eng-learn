@@ -24,6 +24,7 @@ function loadGuideModule({ reviews = 0, streak = 0, cockpit = false } = {}) {
     '../utils/storage': {
       StorageManager: {
         loadState: () => ({ totalCardsReviewed: reviews, streak: { currentStreak: streak } }),
+        getStreak: () => streak,
         isPlacementDone: () => false,
         getLearnerLevel: () => 'B2',
         setLearnerLevel: () => {},

@@ -2949,7 +2949,9 @@ html[data-cognitive-mode="cockpit"] .gentle-only {
   overflow-x: auto;
   scrollbar-width: none;
   margin-bottom: 10px;
-  padding: 2px 0;
+  padding: 2px 18px 2px 0;
+  -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 88%, transparent 100%);
 }
 
 .dossier-reading .reading-pass-pills::-webkit-scrollbar {
@@ -3009,10 +3011,11 @@ html[data-cognitive-mode="cockpit"] .gentle-only {
 }
 
 .dossier-reading .reading-target-word {
-  background: color-mix(in srgb, var(--accent-gold) 13%, transparent);
+  background: color-mix(in srgb, var(--accent-gold) 11%, transparent);
   border-bottom: 1.5px solid color-mix(in srgb, var(--accent-gold) 65%, transparent);
-  border-radius: 4px;
-  padding: 1px 4px;
+  border-radius: 3px;
+  padding: 0 3px;
+  margin: 0 1px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }

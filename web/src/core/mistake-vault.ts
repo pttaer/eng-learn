@@ -461,10 +461,10 @@ export class MistakeVault {
 
         <!-- Optional keyboard text input for desktop learners -->
         <details style="margin-top: 8px; margin-bottom: 12px;">
-          <summary style="font-size: 12px; color: var(--ink-muted); cursor: pointer; padding: 4px 0;">${t('vault.keyboard_mode_summary', undefined, 'Hoặc tự gõ câu sửa (Keyboard mode)...')}</summary>
+          <summary style="font-size: 12px; color: var(--ink-muted); cursor: pointer; padding: 4px 0;">${t('vault.keyboard_mode_summary', undefined, 'Or type correction yourself (Keyboard mode)...')}</summary>
           <div class="drill-input-group" style="display: flex; gap: 8px; margin-top: 8px;">
-            <input type="text" class="vault-text-input l1-input" aria-label="${t('vault.input_l1_aria', undefined, 'Type the natural English correction')}" placeholder="${t('vault.input_l1_placeholder', undefined, 'Gõ câu tiếng Anh chuẩn xác...')}" style="min-height: 44px; flex: 1; padding: 0 12px; border-radius: var(--radius-btn, 10px); background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--ink-primary);" />
-            <button type="button" class="vault-btn-submit btn-verify-l1" style="min-height: 44px; border-radius: var(--radius-btn, 10px); padding: 0 16px; background: var(--accent-gold); color: #000; font-weight: 700; border: none; cursor: pointer;">${icon('check', 16)} ${t('common.verify', undefined, 'Kiểm tra')}</button>
+            <input type="text" class="vault-text-input l1-input" aria-label="${t('vault.input_l1_aria', undefined, 'Type the natural English correction')}" placeholder="${t('vault.input_l1_placeholder', undefined, 'Type the natural English sentence...')}" style="min-height: 44px; flex: 1; padding: 0 12px; border-radius: var(--radius-btn, 10px); background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--ink-primary);" />
+            <button type="button" class="vault-btn-submit btn-verify-l1" style="min-height: 44px; border-radius: var(--radius-btn, 10px); padding: 0 16px; background: var(--accent-gold); color: #000; font-weight: 700; border: none; cursor: pointer;">${icon('check', 16)} ${t('common.verify', undefined, 'Check')}</button>
           </div>
         </details>
 
@@ -473,7 +473,7 @@ export class MistakeVault {
 
       <div class="apple-modal-footer" style="margin-top: 14px;">
         <button type="button" class="apple-bottom-close-btn btn-exit-l1" aria-label="${t('vault.exit_drill', undefined, 'Exit Drill')}">
-          ${t('vault.return_to_vault', undefined, 'Quay lại Mistake Vault')}
+          ${t('vault.return_to_vault', undefined, 'Return to Vault')}
         </button>
       </div>
     `;

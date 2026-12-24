@@ -33,6 +33,7 @@ export function writeBackupEntries(entries: unknown): void {
   if (!entries || typeof entries !== 'object') return;
   const valid = Object.entries(entries as Record<string, unknown>)
     .filter((e): e is [string, string] => isBackupKey(e[0]) && typeof e[1] === 'string');
+  if (valid.length === 0) return;
   for (const k of Object.keys(readBackupEntries())) localStorage.removeItem(k);
   for (const [k, v] of valid) localStorage.setItem(k, v);
 }

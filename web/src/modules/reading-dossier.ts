@@ -444,7 +444,7 @@ export class ReadingDossier {
         <button type="button" class="reading-article-pill" aria-label="${t('reading.articles', undefined, 'Articles')}">
           <span class="reading-article-pill-label">${t('reading.article_n', { n: this.currentArticleIndex + 1 }, `Article ${this.currentArticleIndex + 1}`)}/${this.articles.length}</span>
           <span class="reading-article-pill-sep">·</span>
-          <span class="reading-article-pill-time">${this.formatReadingTime(article.readingTime)}</span>
+          <span class="reading-article-pill-time">${this.formatReadingTime(article.readingTime, true)}</span>
           <span class="reading-article-pill-caret" aria-hidden="true">▾</span>
         </button>
         <div class="reading-topbar-actions">
@@ -920,9 +920,10 @@ export class ReadingDossier {
     });
   }
 
-  private formatReadingTime(timeStr: string): string {
+  private formatReadingTime(timeStr: string, compact: boolean = false): string {
     if (!timeStr) return '';
-    return timeStr
+    const base = compact ? timeStr.replace(/\s*\([^)]*\)\s*$/, '').trim() : timeStr;
+    return base
       .replace(/^([\d.]+)\.0\b/, "$1")
       .replace(/\bmin\b/i, t('common.minute_short', undefined, 'min'))
       .replace(/\(Intensive\)/i, `(${t('reading.mode_intensive_label', undefined, 'Intensive')})`)

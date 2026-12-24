@@ -1,4 +1,5 @@
 import { AudioSynthesizer } from './audio-synthesizer';
+import { getKokoroAudioUrl } from './kokoro-audio-manifest';
 
 export interface DialogueTurn {
   speaker: string;
@@ -28,10 +29,11 @@ export class DialoguePlayer {
         onEnd?.();
         return;
       }
+      const hasClip = Boolean(getKokoroAudioUrl(turn.text));
       AudioSynthesizer.speak(turn.text, {
         rate,
-        pitch: this.pitchFor(turn, turns, speakers),
-        voice: this.voiceFor(turn, turns, speakers),
+        pitch: hasClip ? 1.0 : this.pitchFor(turn, turns, speakers),
+        voice: hasClip ? null : this.voiceFor(turn, turns, speakers),
         onEnd: () => {
           if (run === this.run) this.timer = setTimeout(() => next(index + 1), TURN_GAP_MS);
         },
@@ -64,6 +66,7 @@ export class DialoguePlayer {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
     const pattern = turn.voice === 'f' ? FEMALE_VOICE : MALE_VOICE;
     const matches = window.speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith('en') && pattern.test(v.name));
+    if (matches.length === 0) return null;
     return matches[this.rankInGender(turn, turns, speakers) % matches.length] ?? null;
   }
 }

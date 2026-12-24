@@ -67,7 +67,7 @@ export class MissionLog {
       <!-- Habits Roadmap Hero Banner -->
       <div class="app-hero-banner habits-hero-banner" style="margin-bottom: var(--space-12, 12px);">
         <div class="app-hero-banner-content">
-          <span class="telemetry-label" style="color: var(--accent-gold); font-size: var(--font-kicker); font-family: var(--font-mono); font-weight: 700;">
+          <span class="telemetry-label" style="color: var(--accent-gold); font-size: var(--font-kicker); font-weight: 700;">
             ${t('habits.kicker', undefined, 'HABITS · LEARNING ROADMAP')}
           </span>
           <h2 style="margin: 0; font-size: var(--font-h3, 16px); font-weight: 700; color: var(--ink-primary); line-height: 1.3;">
@@ -84,14 +84,6 @@ export class MissionLog {
         </div>
       </div>
 
-      <div class="dossier-control-bar mission-control-bar" style="display: flex; flex-direction: column; align-items: stretch; gap: 8px; width: 100%;">
-        <div class="mission-header-row" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-          <span class="telemetry-label" style="color: var(--accent-gold); font-weight: 700; font-family: var(--font-mono); font-size: var(--font-kicker);">${t('habits.kicker', undefined, 'HABITS · LEARNING ROADMAP')}</span>
-        </div>
-        <div class="dossier-status-pill" style="display: flex; justify-content: space-between; align-items: center; padding: 0;">
-          <span class="telemetry-value" style="font-size: var(--font-body-compact); font-weight: 700;">${t('habits.level_label', undefined, 'LEVEL:')} ${this.activeLevel} · ${t('habits.daily_workout', undefined, 'DAILY PRACTICE')}</span>
-        </div>
-      </div>
       <div class="mission-log-main">
         <!-- Day Picker Bar -->
         <div class="day-picker-track"></div>
@@ -99,9 +91,9 @@ export class MissionLog {
         <div class="mission-day-card-slot"></div>
       </div>
       <div class="dossier-nav-bar">
-        <button class="hud-btn nav-btn-prev-day">${icon('arrowLeft')} ${t('habits.prev_day', undefined, 'Prev Day')}</button>
+        <button type="button" class="hud-btn nav-btn-prev-day">${icon('arrowLeft')} ${t('habits.prev_day', undefined, 'Prev Day')}</button>
         <span class="telemetry-value active-day-indicator">${t('habits.day_indicator', { current: this.activeDayIndex + 1, total: 30 }, `DAY ${this.activeDayIndex + 1} / 30`)}</span>
-        <button class="hud-btn nav-btn-next-day">${t('habits.next_day', undefined, 'Next Day')} ${icon('arrowRight')}</button>
+        <button type="button" class="hud-btn nav-btn-next-day">${t('habits.next_day', undefined, 'Next Day')} ${icon('arrowRight')}</button>
       </div>
     `;
 
@@ -143,6 +135,7 @@ export class MissionLog {
       const isSelected = idx === this.activeDayIndex;
 
       const chip = document.createElement('button');
+      chip.type = 'button';
       chip.className = `day-chip ${isSelected ? 'selected' : ''} ${isCompleted ? 'completed' : ''}`;
       chip.textContent = String(d.day).padStart(2, '0');
       chip.title = `Day ${d.day}: ${t('habits.day_title_' + d.day, undefined, d.title)}`;

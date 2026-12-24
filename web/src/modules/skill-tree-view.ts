@@ -307,11 +307,14 @@ export class SkillTreeView {
     const total = Math.max(1, tasks.length);
     const done = tasks.length - left;
     const current = tasks.findIndex(task => !task.ok);
-    const streak = StorageManager.loadState().streak?.currentStreak || 0;
+    const streak = StorageManager.getStreak();
     const streakText = t('tree.streak_days', { n: streak }, `${streak}-day streak`);
+    const ctaLabel = left === 0
+      ? t('tree.all_done', undefined, 'ALL DONE ✓')
+      : t('tree.today_cta', undefined, "Start today's workout");
     const cta = `
       <button type="button" class="ui-primary-cta btn-continue-workout">
-        <span>${t('tree.today_cta', undefined, "Start today's workout")}</span> ${icon('arrowRight')}
+        <span>${ctaLabel}</span>${left === 0 ? '' : ` ${icon('arrowRight')}`}
       </button>`;
 
     if (getAppSkin() === 'metro') {

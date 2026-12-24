@@ -173,7 +173,7 @@ export function getUnlockedPacks(): DiscoveryPackId[] {
 
   const appState = StorageManager.loadState();
   const reviews = appState.totalCardsReviewed || 0;
-  const streak = appState.streak?.currentStreak || 0;
+  const streak = StorageManager.getStreak();
   const sessions = guide.completedSessions || 0;
 
   // Beat 3 (Full Arsenal): auto-unlock Labs once habit is well established or for legacy Tier 3 users

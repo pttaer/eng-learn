@@ -966,7 +966,7 @@ export class MultiSkillQuizModal {
             <button type="button" class="hud-btn btn-reset-diagnosed" style="flex: 1; min-height: 44px; justify-content: center; font-size: 13px; font-weight: 600; border-radius: var(--radius-btn, 10px); background: transparent; border: 1px solid var(--border-hairline); color: var(--ink-secondary);">
               ${t('quiz.reset_diagnosed', undefined, 'Reset to Diagnosed')}
             </button>
-            <button type="button" class="apple-bottom-close-btn btn-cancel-results" style="flex: 1; min-height: 44px; justify-content: center; border-radius: var(--radius-btn, 10px);">
+            <button type="button" class="apple-bottom-close-btn btn-cancel-results" style="flex: 1 1 0; min-width: 0; width: auto !important; min-height: 44px; justify-content: center; border-radius: var(--radius-btn, 10px);">
               ${t('common.close', undefined, 'Close')}
             </button>
           </div>

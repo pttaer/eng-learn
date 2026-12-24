@@ -49,7 +49,7 @@ export function orderForLearner<T extends { cefrLevel: Cefr }>(items: T[], learn
 
 export function levelChipsHtml(levels: Cefr[], active: Cefr): string {
   return levels
-    .map(l => `<button class="hud-btn level-tab ${l === active ? 'active' : ''}" data-cefr="${l}" aria-pressed="${l === active}">${l}</button>`)
+    .map(l => `<button type="button" class="hud-btn level-tab ${l === active ? 'active' : ''}" data-cefr="${l}" aria-pressed="${l === active}">${l}</button>`)
     .join('');
 }
 

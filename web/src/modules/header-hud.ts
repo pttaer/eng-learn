@@ -510,7 +510,7 @@ export class HeaderHUD {
           </div>
         </div>
         <div class="apple-modal-footer" style="display: flex; flex-direction: row !important; gap: 10px; width: 100%;">
-          <button type="button" class="apple-bottom-close-btn btn-modal-close" style="flex: 1;">${t('common.cancel', undefined, 'Cancel')}</button>
+          <button type="button" class="apple-bottom-close-btn btn-modal-close" style="flex: 1 1 0; min-width: 0; width: auto !important;">${t('common.cancel', undefined, 'Cancel')}</button>
           <button type="button" class="hud-btn btn-modal-done" style="flex: 1; justify-content: center; min-height: 44px; font-weight: 700; border: none; background: var(--accent-gold, #a5b4fc); color: #080a0f; border-radius: var(--radius-btn, 10px);">${t('common.done', undefined, 'Done')}</button>
         </div>
       </div>
