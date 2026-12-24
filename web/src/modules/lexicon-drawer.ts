@@ -34,6 +34,21 @@ export interface LexiconEntry {
   contextTranslation?: string;
 }
 
+/** Irregular forms that no ending rule can undo. */
+const IRREGULAR_FORMS: Record<string, string> = Object.fromEntries((
+  'go:went,gone be:am,is,are,was,were,been do:did,done,does have:had,has say:said see:saw,seen take:took,taken get:got,gotten make:made ' +
+  'come:came know:knew,known think:thought give:gave,given find:found tell:told become:became show:shown leave:left feel:felt put:puts ' +
+  'bring:brought begin:began,begun keep:kept hold:held write:wrote,written stand:stood hear:heard mean:meant meet:met run:ran pay:paid ' +
+  'sit:sat speak:spoke,spoken lie:lay,lain lead:led grow:grew,grown lose:lost fall:fell,fallen send:sent build:built understand:understood ' +
+  'draw:drew,drawn break:broke,broken spend:spent rise:rose,risen drive:drove,driven buy:bought wear:wore,worn choose:chose,chosen ' +
+  'eat:ate,eaten drink:drank,drunk sing:sang,sung swim:swam,swum fly:flew,flown forget:forgot,forgotten sleep:slept teach:taught ' +
+  'catch:caught fight:fought win:won sell:sold throw:threw,thrown steal:stole,stolen hide:hid,hidden wake:woke,woken shake:shook,shaken ' +
+  'child:children man:men woman:women person:people foot:feet tooth:teeth mouse:mice good:better,best bad:worse,worst'
+).split(' ').flatMap(entry => {
+  const [base, forms] = entry.split(':');
+  return forms.split(',').map(form => [form, base]);
+}));
+
 export class LexiconDrawer {
   private static instance: LexiconDrawer | null = null;
 
@@ -92,6 +107,11 @@ export class LexiconDrawer {
 
   public static open(term: string): void {
     this.getInstance().open(term);
+  }
+
+  /** Resolves once words can be looked up. A failed load resolves too: lookup then finds nothing. */
+  public static ready(): Promise<void> {
+    return this.getInstance().ensureIndex().catch(() => undefined);
   }
 
   public static close(): void {
@@ -228,6 +248,7 @@ export class LexiconDrawer {
 
     // Stemming checks (strip common morphological suffixes)
     const stemCandidates: string[] = [];
+    if (IRREGULAR_FORMS[term]) stemCandidates.push(IRREGULAR_FORMS[term]);
     if (term.endsWith("'s")) stemCandidates.push(term.slice(0, -2));
     if (term.endsWith("’s")) stemCandidates.push(term.slice(0, -2));
     if (term.endsWith("s") && !term.endsWith("ss")) stemCandidates.push(term.slice(0, -1));
@@ -248,14 +269,19 @@ export class LexiconDrawer {
     if (term.endsWith("ly")) stemCandidates.push(term.slice(0, -2));
     if (term.endsWith("ier")) stemCandidates.push(term.slice(0, -3) + 'y');
     if (term.endsWith("iest")) stemCandidates.push(term.slice(0, -4) + 'y');
-    if (term.endsWith("er")) stemCandidates.push(term.slice(0, -2), term.slice(0, -1)); // e.g. larger -> large
-    if (term.endsWith("est")) stemCandidates.push(term.slice(0, -3), term.slice(0, -2));
 
     for (const cand of stemCandidates) {
       const normalizedCand = this.normalizeKey(cand);
       if (normalizedCand && this.dictionaryIndex.has(normalizedCand)) {
         return this.dictionaryIndex.get(normalizedCand)!;
       }
+    }
+
+    // "larger" -> "large", but not "number" -> "numb": only adjectives compare this way
+    const comparative = term.match(/^(.{2,}?)(?:er|est)$/);
+    for (const base of comparative ? [comparative[1], comparative[1] + 'e'] : []) {
+      const entry = this.dictionaryIndex.get(base);
+      if (entry && /^adj/i.test(entry.pos || entry.partOfSpeech || '')) return entry;
     }
 
     return null;

@@ -21,7 +21,7 @@ import { setPref } from '../utils/storage';
 import { localDayKey } from '../core/usage-tracker';
 import { t } from '../core/i18n';
 import readingData from '../assets/data/reading.json';
-import lexiconData from '../assets/data/lexicon-dictionary.json';
+import { LexiconDrawer } from './lexicon-drawer';
 
 export interface ExtensiveArticle {
   id: string;
@@ -34,6 +34,7 @@ export interface ExtensiveArticle {
 }
 
 export class ExtensiveReaderDossier {
+  private popoverRequest = 0;
   private container: HTMLElement;
   private allArticles: ExtensiveArticle[] = [];
   private articles: ExtensiveArticle[] = [];
@@ -290,8 +291,12 @@ export class ExtensiveReaderDossier {
     }
   }
 
-  private openWordPopover(targetEl: HTMLElement, word: string): void {
+  private async openWordPopover(targetEl: HTMLElement, word: string): Promise<void> {
     this.dismissPopover();
+    const request = ++this.popoverRequest;
+    await LexiconDrawer.ready();
+    // Another word was tapped, or the page changed, while the dictionary was loading
+    if (request !== this.popoverRequest || !targetEl.isConnected) return;
 
     const rect = targetEl.getBoundingClientRect();
     const prefersReducedMotion =
@@ -315,11 +320,7 @@ export class ExtensiveReaderDossier {
     `;
 
     const clean = word.toLowerCase().trim();
-    const dict = lexiconData as Record<string, any>;
-    const entry = dict[clean] ||
-      dict[clean.replace(/s$/, '')] ||
-      dict[clean.replace(/ed$/, '')] ||
-      dict[clean.replace(/ing$/, '')];
+    const entry = LexiconDrawer.getInstance().lookup(clean);
 
     const ipa = entry?.ipa || '';
     const pos = entry?.pos || entry?.partOfSpeech || '';
