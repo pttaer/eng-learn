@@ -12,7 +12,6 @@ import {
   VowelBenchmark,
   MinimalPairItem,
   FormantResult,
-  MinimalPairResult
 } from '../core/audio-synthesizer';
 import { AcousticEngine, AcousticAnalysis } from '../core/acoustic-engine';
 import { CollocationSpotter } from '../core/collocation-spotter';
@@ -24,6 +23,7 @@ import {
   RoleplayScenario
 } from '../core/conversation-partner-engine';
 import drillsData from '../assets/data/drills.json';
+import { Formants, TakeFrame, VowelTake, measureFormants, measureTake, rmsOf } from '../core/vowel-formants';
 import { ArticulatoryBiomechanics } from '../core/articulatory-biomechanics';
 import { t } from '../core/i18n';
 import { openBottomSheet } from '../core/mobile-ui-kit';
@@ -65,6 +65,20 @@ export interface RoundPerformance {
   spottedCollocations: number; // Count of target collocations successfully voiced
   totalCollocations: number;   // Total target collocations for prompt
   analysis?: AcousticAnalysis;
+}
+
+const VOWEL_KEYS: Record<string, string> = { i_long: 'sheep', 'ɪ': 'ship', e: 'bed', 'æ': 'bad', 'ʊ': 'pull', u_long: 'pool', 'ʌ': 'cup', 'ɑ_long': 'cart' };
+
+/** Vowel chart position: tongue forward to back, mouth closed to open. */
+const svgX = (f2: number) => 60 + Math.max(0, Math.min(420, ((2600 - f2) / (2600 - 800)) * 420));
+const svgY = (f1: number) => 40 + Math.max(0, Math.min(260, ((f1 - 250) / (850 - 250)) * 260));
+
+type PairKey = 'A' | 'B';
+
+interface PairTake {
+  /** Null when the recording held no clear vowel. */
+  measured?: VowelTake | null;
+  url?: string;
 }
 
 export class SpeakingDossier {
@@ -110,9 +124,13 @@ export class SpeakingDossier {
   private isFormantTracking: boolean = false;
   private currentFormant: FormantResult | null = null;
   private formantPollInterval: any = null;
-  private pairTakeA: { duration: number; formants?: { f1: number; f2: number }; isRecording: boolean } = { duration: 0, isRecording: false };
-  private pairTakeB: { duration: number; formants?: { f1: number; f2: number }; codaEnergy?: number; isRecording: boolean } = { duration: 0, isRecording: false };
-  private latestPairResult: MinimalPairResult | null = null;
+  private pairTakes: Record<PairKey, PairTake> = { A: {}, B: {} };
+  private pairRecordingKey: PairKey | null = null;
+  private pairFrames: TakeFrame[] = [];
+  private pairFrameTimer: ReturnType<typeof setInterval> | null = null;
+  private pairAudio: HTMLAudioElement | null = null;
+  private micProblem = false;
+  private recentFormants: Formants[] = [];
 
   public onBatchComplete?: () => void;
 
@@ -162,9 +180,10 @@ export class SpeakingDossier {
     this.mode = mode;
     this.resetPromptState();
     if (this.isPartnerRecording) {
-      this.stopPartnerRecording();
+      this.stopPartnerRecording(true);
     }
     this.stopFormantTracking();
+    this.resetPairTakes();
     AudioSynthesizer.stopSpeech();
     if (this.container.isConnected) {
       this.render();
@@ -576,7 +595,7 @@ export class SpeakingDossier {
     this.renderRoleplayView();
   }
 
-  private async stopPartnerRecording(): Promise<void> {
+  private async stopPartnerRecording(discard = false): Promise<void> {
     if (!this.isPartnerRecording) return;
     this.isPartnerRecording = false;
 
@@ -592,6 +611,7 @@ export class SpeakingDossier {
       analysis = await this.acousticEngine.stopRecording();
       this.latestPartnerAnalysis = analysis;
     } catch { }
+    if (discard) return;
 
     const textInput = this.container.querySelector('.roleplay-text-input') as HTMLInputElement;
     const spokenText = (this.liveTranscriptBuffer || textInput?.value || '').trim();
@@ -972,14 +992,14 @@ export class SpeakingDossier {
       clearInterval(this.timerInterval);
       this.isTimerRunning = false;
       this.collocationSpotter.stopListening();
-      this.acousticEngine.stopTake();
+      this.acousticEngine.pauseRecording();
       this.updateFrontContent(frontEl, item);
     } else {
       // Start recording & timer
       this.isTimerRunning = true;
       this.hasCompletedTake = false;
 
-      this.acousticEngine.startRecording().catch(() => { });
+      if (!this.acousticEngine.resumeRecording()) this.acousticEngine.startRecording().catch(() => { });
       this.collocationSpotter.startListening(() => {
         AudioSynthesizer.play('absorb');
         this.updateRadarChipDisplays(frontEl);
@@ -1013,6 +1033,8 @@ export class SpeakingDossier {
     AudioSynthesizer.play('alarm');
 
     const analysis = await this.acousticEngine.stopRecording();
+    // The learner may have rated the card or left while the recording was closing
+    if (!frontEl.isConnected || this.items[this.currentIndex] !== item) return;
     this.latestAnalysis = analysis;
     this.hasCompletedTake = true;
 
@@ -1323,19 +1345,12 @@ export class SpeakingDossier {
     const mount = this.container.querySelector('.formant-workspace') as HTMLElement;
     if (!mount) return;
 
-    const getSvgX = (f2: number) => 60 + Math.max(0, Math.min(420, ((2600 - f2) / (2600 - 800)) * 420));
-    const getSvgY = (f1: number) => 40 + Math.max(0, Math.min(260, ((f1 - 250) / (850 - 250)) * 260));
-
     const quadPoints = [
-      `${getSvgX(2250)},${getSvgY(280)}`, // /iː/
-      `${getSvgX(940)},${getSvgY(310)}`,  // /uː/
-      `${getSvgX(1080)},${getSvgY(720)}`, // /ɑː/
-      `${getSvgX(1660)},${getSvgY(750)}`  // /æ/
+      `${svgX(2250)},${svgY(280)}`, // /iː/
+      `${svgX(940)},${svgY(310)}`,  // /uː/
+      `${svgX(1080)},${svgY(720)}`, // /ɑː/
+      `${svgX(1660)},${svgY(750)}`  // /æ/
     ].join(' ');
-
-    const hasLiveFormant = this.currentFormant && this.currentFormant.f1 > 0 && this.currentFormant.f2 > 0;
-    const liveX = hasLiveFormant ? getSvgX(this.currentFormant!.f2) : 0;
-    const liveY = hasLiveFormant ? getSvgY(this.currentFormant!.f1) : 0;
 
     mount.innerHTML = `
       <div class="formant-quadrilateral-card">
@@ -1349,7 +1364,7 @@ export class SpeakingDossier {
               ${icon('volume', 12)} ${t('speaking.hear_vowel_sample', undefined, 'Hear Sample Sound')}
             </button>
             <button class="hud-btn btn-toggle-formant-mic ${this.isFormantTracking ? 'recording-active' : ''}" style="font-size: var(--font-kicker); padding: 4px 12px;">
-              ${this.isFormantTracking ? `${icon('stop', 12)} Stop Mic Track` : `${icon('mic', 12)} Start Mic Resonance Track`}
+              ${this.isFormantTracking ? `${icon('stop', 12)} ${t('speaking.mic_track_stop', undefined, 'Stop')}` : `${icon('mic', 12)} ${t('speaking.mic_track_start', undefined, 'Use my voice')}`}
             </button>
           </div>
         </div>
@@ -1365,41 +1380,34 @@ export class SpeakingDossier {
 
         <div class="formant-grid">
           <div class="vowel-svg-wrapper" style="position: relative;">
-            <svg class="vowel-quadrilateral-svg" viewBox="0 0 540 340">
-              <line x1="60" y1="40" x2="480" y2="40" stroke="rgba(255,255,255,0.15)" stroke-width="1" />
-              <line x1="60" y1="40" x2="60" y2="300" stroke="rgba(255,255,255,0.15)" stroke-width="1" />
-              <text x="60" y="24" fill="#94a3b8" font-size="10" font-family="monospace">← Front (2600Hz F2)</text>
-              <text x="480" y="24" fill="#94a3b8" font-size="10" font-family="monospace" text-anchor="end">Back (800Hz F2) →</text>
-              <text x="14" y="55" fill="#94a3b8" font-size="10" font-family="monospace">Close (F1 250Hz)</text>
-              <text x="14" y="295" fill="#94a3b8" font-size="10" font-family="monospace">Open (F1 850Hz)</text>
+            <svg class="vowel-quadrilateral-svg" viewBox="0 -44 540 389">
+              <line x1="60" y1="40" x2="480" y2="40" stroke="var(--border-subtle)" stroke-width="1" />
+              <line x1="60" y1="40" x2="60" y2="300" stroke="var(--border-subtle)" stroke-width="1" />
+              <text x="60" y="4" class="vowel-axis">← ${t('speaking.chart_front', undefined, 'Tongue forward')}</text>
+              <text x="480" y="4" class="vowel-axis" text-anchor="end">${t('speaking.chart_back', undefined, 'Tongue back')} →</text>
+              <text x="60" y="-20" class="vowel-axis">${t('speaking.chart_close', undefined, 'Mouth closed')}</text>
+              <text x="60" y="336" class="vowel-axis">${t('speaking.chart_open', undefined, 'Mouth open')}</text>
 
               <polygon points="${quadPoints}" class="vowel-quad-polygon" />
 
               ${VOWEL_BENCHMARKS.map(b => {
-      const cx = getSvgX(b.f2);
-      const cy = getSvgY(b.f1);
+      const cx = svgX(b.f2);
+      const cy = svgY(b.f1);
       const isTarget = b.phoneme === this.activeVowel.phoneme;
       return `
                   <g class="vowel-node ${isTarget ? 'active-target-vowel' : ''}" data-phoneme="${b.phoneme}">
-                    <circle cx="${cx}" cy="${cy}" r="${isTarget ? 24 : 20}" class="vowel-circle" />
-                    <text x="${cx}" y="${cy - 2}" text-anchor="middle" class="vowel-ipa">${b.phoneme}</text>
-                    <text x="${cx}" y="${cy + 10}" text-anchor="middle" class="vowel-sample">${b.example}</text>
+                    <circle cx="${cx}" cy="${cy}" r="${isTarget ? 30 : 26}" class="vowel-circle" />
+                    <text x="${cx}" y="${cy + 8}" text-anchor="middle" class="vowel-ipa">${b.phoneme.replace(/\//g, '')}</text>
                   </g>
                 `;
     }).join('')}
 
-              ${hasLiveFormant ? `
-                <g class="live-formant-group">
-                  <line x1="${liveX}" y1="${liveY}" x2="${getSvgX(this.activeVowel.f2)}" y2="${getSvgY(this.activeVowel.f1)}" stroke="var(--accent-gold)" stroke-width="1.5" stroke-dasharray="4,4" />
-                  <circle cx="${liveX}" cy="${liveY}" r="9" class="formant-cursor" />
-                  <circle cx="${liveX}" cy="${liveY}" r="16" fill="none" stroke="#38bdf8" stroke-width="1" opacity="0.6" />
-                </g>
-              ` : ''}
+              <g class="live-formant-slot">${this.liveCursorHtml()}</g>
             </svg>
           </div>
 
           <div class="formant-telemetry-console" style="display: flex; flex-direction: column; gap: 10px;">
-            <div class="telemetry-box" style="padding: 12px; background: rgba(0,0,0,0.25); border: 1px solid var(--border-hairline); border-radius: 6px;">
+            <div class="telemetry-box" style="padding: 12px; background: var(--bg-surface-sunk); border: 1px solid var(--border-subtle); border-radius: 6px;">
               <span class="telemetry-label" style="display: block; font-size: var(--font-kicker); color: var(--ink-muted); margin-bottom: 4px;">${t('speaking.target_vowel_spec', undefined, 'TARGET VOWEL')}</span>
               <div style="font-size: var(--font-body); font-weight: 700; color: var(--accent-gold); margin-bottom: 4px;">
                 ${this.activeVowel.phoneme} — "${this.activeVowel.example}"
@@ -1412,29 +1420,84 @@ export class SpeakingDossier {
         if (!bio) return '';
         return `
                   <div style="font-size: var(--font-kicker); color: var(--ink-secondary); margin-top: 6px; line-height: 1.45;">
-                    <div>📐 <strong>${t('speaking.jaw_aperture', undefined, 'Jaw Opening:')}</strong> ~${bio.jawApertureMm}mm (${bio.jawInstruction})</div>
-                    <div>👅 <strong>${t('speaking.tongue_placement', undefined, 'Tongue Position:')}</strong> ${bio.tonguePosition}</div>
-                    <div>👄 <strong>${t('speaking.lip_posture', undefined, 'Lip Shape:')}</strong> ${bio.lipPosture.toUpperCase()} (${bio.lipInstruction})</div>
+                    <div><strong>${t('speaking.jaw_aperture', undefined, 'Jaw Opening:')}</strong> ~${bio.jawApertureMm}mm · ${bio.jawInstruction}</div>
+                    <div><strong>${t('speaking.tongue_placement', undefined, 'Tongue Position:')}</strong> ${bio.tonguePosition}</div>
+                    <div><strong>${t('speaking.lip_posture', undefined, 'Lip Shape:')}</strong> ${bio.lipInstruction}</div>
                   </div>
                 `;
       })()}
-              <div style="font-size: var(--font-kicker); color: #f59e0b; margin-top: 6px;">
-                ${icon('alertTriangle', 12)} <em>${this.activeVowel.l1Contrast || 'Focus on precise sustained resonance.'}</em>
+              <div style="font-size: var(--font-kicker); color: var(--ink-primary); margin-top: 6px;">
+                ${icon('alertTriangle', 12)} <em>${this.vowelTip()}</em>
               </div>
             </div>
 
-            <div class="telemetry-box" style="padding: 12px; background: rgba(0,0,0,0.25); border: 1px solid var(--border-hairline); border-radius: 6px;">
+            <div class="telemetry-box" style="padding: 12px; background: var(--bg-surface-sunk); border: 1px solid var(--border-subtle); border-radius: 6px;">
               <span class="telemetry-label" style="display: block; font-size: var(--font-kicker); color: var(--ink-muted); margin-bottom: 4px;">${t('speaking.live_biofeedback', undefined, 'LIVE VOICE FEEDBACK')}</span>
+              <div class="live-voice-slot">${this.liveVoiceHtml()}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="minimal-pairs-card">
+        <h4 style="margin: 0 0 4px; font-size: var(--font-body); font-weight: 700; color: var(--ink-primary);">${t('speaking.pairs_title', undefined, 'Two words that sound alike')}</h4>
+        <p style="margin: 0 0 10px; font-size: var(--font-body-compact); line-height: 1.45; color: var(--ink-secondary);">${t('speaking.pairs_intro', undefined, 'Record both words, then compare them.')}</p>
+
+        <div class="minimal-pairs-pills-bar">
+          ${MINIMAL_PAIRS_CURRICULUM.map(p => `
+            <button type="button" class="hud-btn minimal-pair-pill ${p.id === this.activeMinimalPair.id ? 'active-pill' : ''}" data-pair-id="${p.id}">${p.wordA} / ${p.wordB}</button>
+          `).join('')}
+        </div>
+
+        <div class="minimal-pairs-grid">${this.pairWordHtml('A')}${this.pairWordHtml('B')}</div>
+        ${this.pairVerdictHtml()}
+        ${(() => {
+        const diff = ArticulatoryBiomechanics.getPairDifference(this.activeMinimalPair.vowelA, this.activeMinimalPair.vowelB);
+        if (!diff) return '';
+        return `
+            <div style="font-size: var(--font-body-compact); padding: 8px 12px; background: var(--bg-surface-sunk); border-radius: 6px; margin-top: 10px; color: var(--ink-secondary); line-height: 1.5;">
+              <strong style="color: var(--ink-primary);">${t('speaking.pair_diff_title', undefined, 'Mouth & Tongue Difference:')}</strong>
+              <div><strong>${t('speaking.jaw_delta', undefined, 'Jaw:')}</strong> ${diff.jawDelta}</div>
+              <div><strong>${t('speaking.tongue_delta', undefined, 'Tongue:')}</strong> ${diff.tongueDelta}</div>
+              <div><strong>${t('speaking.tactile_check', undefined, 'Feel It Yourself:')}</strong> ${diff.tactileCheckMethod}</div>
+            </div>
+          `;
+      })()}
+      </div>
+    `;
+
+    this.bindFormantEvents(mount);
+  }
+
+  private vowelTip(): string {
+    const key = this.activeVowel.phoneme.replace(/[/ː]/g, '') + (this.activeVowel.phoneme.includes('ː') ? '_long' : '');
+    return t(`speaking.vowel_tip_${VOWEL_KEYS[key]}`, undefined, this.activeVowel.l1Contrast || '');
+  }
+
+  private liveCursorHtml(): string {
+    const live = this.currentFormant;
+    if (!live?.f1 || !live.f2) return '';
+    const x = svgX(live.f2);
+    const y = svgY(live.f1);
+    return `
+                <line x1="${x}" y1="${y}" x2="${svgX(this.activeVowel.f2)}" y2="${svgY(this.activeVowel.f1)}" stroke="var(--accent-gold)" stroke-width="1.5" stroke-dasharray="4,4" />
+                <circle cx="${x}" cy="${y}" r="9" class="formant-cursor" />`;
+  }
+
+  private liveVoiceHtml(): string {
+    const hasLiveFormant = !!this.currentFormant && this.currentFormant.f1 > 0 && this.currentFormant.f2 > 0;
+    return `
               <div style="font-family: var(--font-mono); font-size: var(--font-body-compact); color: var(--ink-primary); margin-bottom: 4px;">
                 ${t('speaking.live_formant_hz', { f1: hasLiveFormant ? this.currentFormant!.f1 + ' Hz' : '---', f2: hasLiveFormant ? this.currentFormant!.f2 + ' Hz' : '---' }, `F1 (Height): <strong>${hasLiveFormant ? this.currentFormant!.f1 + ' Hz' : '---'}</strong> | F2 (Backness): <strong>${hasLiveFormant ? this.currentFormant!.f2 + ' Hz' : '---'}</strong>`)}
               </div>
-              <div style="font-size: var(--font-body-compact); line-height: 1.4; color: ${this.currentFormant?.nearestVowel?.isTargetMatch ? 'var(--good, #34d399)' : 'var(--ink-secondary)'};">
-                ${hasLiveFormant ? (this.currentFormant!.nearestVowel?.driftGuidance || t('speaking.tracking_voice', undefined, 'Listening to your voice...')) : t('speaking.hold_vowel_prompt', undefined, 'Speak or hold the vowel sound to see where it lands on the chart.')}
+              <div style="font-size: var(--font-body-compact); line-height: 1.4; color: ${'var(--ink-secondary)'};">
+                ${this.micProblem ? t('speaking.mic_needed', undefined, 'The microphone is off. Allow it in your phone settings to use this.') : hasLiveFormant ? '' : this.isFormantTracking ? t('speaking.tracking_voice', undefined, 'Listening to your voice...') : t('speaking.hold_vowel_prompt', undefined, 'Speak or hold the vowel sound to see where it lands on the chart.')}
               </div>
               ${(() => {
         if (!hasLiveFormant) return '';
         const diag = ArticulatoryBiomechanics.diagnoseFormants(this.activeVowel.phoneme, this.currentFormant!.f1, this.currentFormant!.f2);
         if (!diag) return '';
+        if (diag.isWithinAcousticTarget) return `<div style="color: var(--good, #34d399); font-weight: 700; margin-top: 6px;">${icon('check', 13)} ${t('speaking.vowel_match', { ipa: this.activeVowel.phoneme }, `That sounds like ${this.activeVowel.phoneme}.`)}</div>`;
         return `
                   <div style="font-size: var(--font-kicker); background: rgba(56, 189, 248, 0.08); border-left: 2px solid var(--accent-cyan); padding: 6px 10px; border-radius: 4px; margin-top: 8px; line-height: 1.45; color: var(--ink-primary);">
                     <div style="color: var(--accent-cyan); font-weight: 700; margin-bottom: 2px;">${t('speaking.mouth_adjustments', undefined, 'How to Adjust Your Mouth:')}</div>
@@ -1444,110 +1507,69 @@ export class SpeakingDossier {
                   </div>
                 `;
       })()}
-              <div style="margin-top: 8px;">
-                <button class="hud-btn btn-sim-resonance" style="font-size: var(--font-kicker); padding: 2px 8px;">
-                  ${icon('zap', 11)} ${t('speaking.test_resonance', undefined, 'Test Benchmark Resonance')}
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="minimal-pairs-card">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
-          <div>
-            <h4 style="margin: 0; font-size: var(--font-body); font-weight: 700; color: var(--ink-primary);">${icon('zap', 14)} Interactive Minimal Pairs Audio Drill Engine</h4>
-            <span style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-muted);">TRI-FACTOR ACOUSTIC VERIFICATION: DURATION RATIO (>=1.35x), FORMANT DELTA, CODA RELEASE TRANSIENT</span>
-          </div>
-          <button class="hud-btn btn-evaluate-pair" style="font-size: var(--font-kicker); padding: 4px 12px; background: var(--accent-gold); color: var(--bg-canvas); font-weight: 700; border: none;">
-            ${icon('scale', 12)} Evaluate Acoustic Contrast
-          </button>
-        </div>
-
-        <div class="minimal-pairs-pills-bar">
-          ${MINIMAL_PAIRS_CURRICULUM.map(p => `
-            <button class="hud-btn minimal-pair-pill ${p.id === this.activeMinimalPair.id ? 'active-pill' : ''}" data-pair-id="${p.id}">
-              ${p.contrastLabel} (${p.wordA} / ${p.wordB})
-            </button>
-          `).join('')}
-        </div>
-
-        <div class="minimal-pairs-grid">
-          <div class="pair-word-card">
-            <div class="pair-word-header">
-              <span class="pair-word-text">${this.activeMinimalPair.wordA}</span>
-              <span class="pair-word-ipa">${this.activeMinimalPair.ipaA}</span>
-            </div>
-            <div style="display: flex; gap: 6px;">
-              <button class="hud-btn btn-speak-word-a" style="font-size: var(--font-kicker); padding: 2px 8px;">${icon('volume', 11)} Model Audio</button>
-              <button class="hud-btn btn-record-word-a ${this.pairTakeA.isRecording ? 'recording-active' : ''}" style="font-size: var(--font-kicker); padding: 2px 8px;">
-                ${this.pairTakeA.isRecording ? `${icon('stop', 11)} Stop Take` : `${icon('mic', 11)} Record Take A`}
-              </button>
-            </div>
-            <div class="pair-metrics-box">
-              Duration: <strong>${this.pairTakeA.duration ? Math.round(this.pairTakeA.duration) + ' ms' : '285 ms (synthesized)'}</strong><br>
-              Formants: <strong>${this.pairTakeA.formants ? `${this.pairTakeA.formants.f1}Hz / ${this.pairTakeA.formants.f2}Hz` : 'F1: 280Hz / F2: 2250Hz'}</strong>
-            </div>
-          </div>
-
-          <div class="pair-word-card">
-            <div class="pair-word-header">
-              <span class="pair-word-text">${this.activeMinimalPair.wordB}</span>
-              <span class="pair-word-ipa">${this.activeMinimalPair.ipaB}</span>
-            </div>
-            <div style="display: flex; gap: 6px;">
-              <button class="hud-btn btn-speak-word-b" style="font-size: var(--font-kicker); padding: 2px 8px;">${icon('volume', 11)} Model Audio</button>
-              <button class="hud-btn btn-record-word-b ${this.pairTakeB.isRecording ? 'recording-active' : ''}" style="font-size: var(--font-kicker); padding: 2px 8px;">
-                ${this.pairTakeB.isRecording ? `${icon('stop', 11)} Stop Take` : `${icon('mic', 11)} Record Take B`}
-              </button>
-            </div>
-            <div class="pair-metrics-box">
-              Duration: <strong>${this.pairTakeB.duration ? Math.round(this.pairTakeB.duration) + ' ms' : '190 ms (synthesized)'}</strong><br>
-              Formants: <strong>${this.pairTakeB.formants ? `${this.pairTakeB.formants.f1}Hz / ${this.pairTakeB.formants.f2}Hz` : 'F1: 400Hz / F2: 1920Hz'}</strong>
-            </div>
-          </div>
-        </div>
-
-        ${(() => {
-        const minPairDiff = ArticulatoryBiomechanics.getMinimalPairs().find(
-          p => p.pairId === this.activeMinimalPair.id || p.soundA === this.activeMinimalPair.vowelA
-        );
-        if (!minPairDiff) return '';
-        return `
-            <div style="font-size: var(--font-kicker); padding: 8px 12px; background: rgba(165, 180, 252, 0.08); border-radius: 6px; margin-top: 10px; color: var(--ink-secondary); line-height: 1.45; border-left: 2px solid var(--accent-gold);">
-              <strong style="color: var(--accent-gold);">${t('speaking.pair_diff_title', undefined, 'Mouth & Tongue Difference:')}</strong>
-              <div>• <strong>${t('speaking.jaw_delta', undefined, 'Jaw:')}</strong> ${minPairDiff.jawDelta}</div>
-              <div>• <strong>${t('speaking.tongue_delta', undefined, 'Tongue:')}</strong> ${minPairDiff.tongueDelta}</div>
-              <div>• <strong>${t('speaking.tactile_check', undefined, 'Feel It Yourself:')}</strong> ${minPairDiff.tactileCheckMethod}</div>
-            </div>
-          `;
-      })()}
-
-        ${this.latestPairResult ? `
-          <div class="pair-result-panel" style="padding: 12px 16px; background: rgba(0,0,0,0.3); border: 1px solid var(--border-hairline); border-radius: 6px; margin-top: 10px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-              <span style="font-weight: 700; color: ${this.latestPairResult.passed ? 'var(--good, #34d399)' : '#f59e0b'};">
-                ${this.latestPairResult.passed ? `${icon('check', 13)} ACOUSTIC CONTRAST ACCREDITED` : `${icon('alertTriangle', 13)} CONTRAST REFINEMENT REQUIRED`}
-              </span>
-              <span style="font-family: var(--font-mono); font-size: var(--font-h4); font-weight: 800; color: var(--accent-gold);">
-                SCORE: ${this.latestPairResult.overallScore} / 100
-              </span>
-            </div>
-            <div style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-secondary); margin-bottom: 4px;">
-              Duration Ratio: <strong>${this.latestPairResult.durationRatio}x</strong> (${this.latestPairResult.durationPassed ? '✓ Meets target' : '✗ Insufficient length difference'}) |
-              Formant Separation: <strong>${this.latestPairResult.formantDelta} Hz</strong> |
-              Coda Transient: <strong>${this.latestPairResult.codaTransientDetected ? '✓ Detected' : 'No burst'}</strong>
-            </div>
-            <p style="font-size: var(--font-body-compact); margin: 0; color: var(--ink-primary); line-height: 1.4;">
-              ${this.latestPairResult.feedback}
-            </p>
-          </div>
-        ` : ''}
-      </div>
     `;
+  }
 
-    this.bindFormantEvents(mount);
+  /** Only the moving parts change while listening, so buttons stay tappable and the page does not jump. */
+  private updateLiveVoice(): void {
+    const cursor = this.container.querySelector('.live-formant-slot');
+    const voice = this.container.querySelector('.live-voice-slot');
+    if (cursor) cursor.innerHTML = this.liveCursorHtml();
+    if (voice) voice.innerHTML = this.liveVoiceHtml();
+  }
+
+  private pairWordHtml(key: PairKey): string {
+    const pair = this.activeMinimalPair;
+    const word = key === 'A' ? pair.wordA : pair.wordB;
+    const take = this.pairTakes[key];
+    const recording = this.pairRecordingKey === key;
+    let note = t('speaking.pair_not_recorded', undefined, 'Not recorded yet');
+    if (recording) note = t('speaking.pair_say_now', { word }, `Say "${word}", then tap Stop.`);
+    else if (take.measured) note = t('speaking.pair_vowel_length', { ms: take.measured.durationMs }, `Vowel length: ${take.measured.durationMs} ms`);
+    else if (take.measured === null) note = t('speaking.pair_not_heard', undefined, "I couldn't hear the word clearly. Move closer and try again.");
+    return `
+          <div class="pair-word-card">
+            <div class="pair-word-header">
+              <span class="pair-word-text">${word}</span>
+              <span class="pair-word-ipa">${key === 'A' ? pair.ipaA : pair.ipaB}</span>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="hud-btn btn-pair-model" data-key="${key}">${icon('volume', 13)} ${t('speaking.pair_model', undefined, 'Model')}</button>
+              <button type="button" class="hud-btn btn-pair-record ${recording ? 'recording-active' : ''}" data-key="${key}">${recording ? `${icon('stop', 13)} ${t('speaking.mic_track_stop', undefined, 'Stop')}` : `${icon('mic', 13)} ${t('speaking.pair_record', undefined, 'Record')}`}</button>
+              ${take.url && !recording ? `<button type="button" class="hud-btn btn-pair-play" data-key="${key}">${icon('play', 13)} ${t('speaking.pair_my_voice', undefined, 'My voice')}</button>` : ''}
+            </div>
+            <div style="font-size: var(--font-body-compact); line-height: 1.45; color: var(--ink-secondary);" aria-live="polite">${note}</div>
+          </div>`;
+  }
+
+  /** The verdict comes only from the learner's own two recordings. */
+  private pairVerdictHtml(): string {
+    const box = (good: boolean | null, text: string) => `
+        <p class="pair-verdict" role="status" style="margin: 10px 0 0; padding: 10px 12px; border-radius: 6px; background: var(--bg-surface-sunk); font-size: var(--font-body-compact); line-height: 1.5; color: ${good ? 'var(--good, #34d399)' : 'var(--ink-primary)'};">${good === null ? '' : `${icon(good ? 'check' : 'alertTriangle', 13)} `}${text}</p>`;
+    if (this.micProblem) return box(false, t('speaking.mic_needed', undefined, 'The microphone is off. Allow it in your phone settings to use this.'));
+    const pair = this.activeMinimalPair;
+    if (pair.category === 'coda-retention') {
+      return this.pairTakes.A.url && this.pairTakes.B.url
+        ? box(null, t('speaking.pair_listen_end', { word: pair.wordA }, `Play both recordings. Can you hear the last sound of "${pair.wordA}"?`))
+        : '';
+    }
+    const a = this.pairTakes.A.measured;
+    const b = this.pairTakes.B.measured;
+    if (!a || !b) return '';
+    const sameVowel = pair.vowelA === pair.vowelB;
+    const target = pair.targetDurationRatio || 1.35;
+    const result = AudioSynthesizer.evaluateMinimalPairAcoustics({
+      pairId: pair.id,
+      durationA: a.durationMs,
+      durationB: b.durationMs,
+      formantsA: sameVowel ? undefined : a,
+      formantsB: sameVowel ? undefined : b,
+      expectedRatio: target
+    });
+    const params = { a: pair.wordA, b: pair.wordB, ratio: result.durationRatio, target };
+    if (result.passed) return box(true, t('speaking.pair_good', params, `Clear difference. "${pair.wordA}" is ${result.durationRatio} times as long as "${pair.wordB}".`));
+    if (!result.durationPassed) return box(false, t('speaking.pair_longer', params, `Hold the vowel in "${pair.wordA}" longer: it is ${result.durationRatio} times as long as "${pair.wordB}", aim for ${target}.`));
+    return box(false, t('speaking.pair_same_vowel', params, `The two vowels sound almost the same. Change your mouth shape between "${pair.wordA}" and "${pair.wordB}".`));
   }
 
   private bindFormantEvents(mount: HTMLElement): void {
@@ -1575,18 +1597,6 @@ export class SpeakingDossier {
       this.toggleFormantTracking();
     });
 
-    mount.querySelector('.btn-sim-resonance')?.addEventListener('click', () => {
-      AudioSynthesizer.play('absorb');
-      this.currentFormant = {
-        f1: this.activeVowel.f1,
-        f2: this.activeVowel.f2,
-        confidence: 0.95,
-        isVoiced: true,
-        nearestVowel: AudioSynthesizer.classifyVowelFormants(this.activeVowel.f1, this.activeVowel.f2, this.activeVowel.phoneme)
-      };
-      this.renderFormantView();
-    });
-
     mount.querySelectorAll('.minimal-pair-pill').forEach(btn => {
       btn.addEventListener('click', (e) => {
         const id = (e.currentTarget as HTMLElement).getAttribute('data-pair-id');
@@ -1595,31 +1605,22 @@ export class SpeakingDossier {
           if (match) {
             AudioSynthesizer.play('click');
             this.activeMinimalPair = match;
-            this.pairTakeA = { duration: 0, isRecording: false };
-            this.pairTakeB = { duration: 0, isRecording: false };
-            this.latestPairResult = null;
+            this.resetPairTakes();
             this.renderFormantView();
           }
         }
       });
     });
 
-    mount.querySelector('.btn-speak-word-a')?.addEventListener('click', () => {
-      AudioSynthesizer.speak(this.activeMinimalPair.wordA);
-    });
-    mount.querySelector('.btn-speak-word-b')?.addEventListener('click', () => {
-      AudioSynthesizer.speak(this.activeMinimalPair.wordB);
-    });
-
-    mount.querySelector('.btn-record-word-a')?.addEventListener('click', () => {
-      this.recordMinimalPairTake('A');
-    });
-    mount.querySelector('.btn-record-word-b')?.addEventListener('click', () => {
-      this.recordMinimalPairTake('B');
-    });
-
-    mount.querySelector('.btn-evaluate-pair')?.addEventListener('click', () => {
-      this.evaluateActivePair();
+    const onPairButton = (selector: string, action: (key: PairKey) => void) => {
+      mount.querySelectorAll<HTMLElement>(selector).forEach(btn => btn.addEventListener('click', () => action(btn.dataset.key as PairKey)));
+    };
+    onPairButton('.btn-pair-model', key => AudioSynthesizer.speak(key === 'A' ? this.activeMinimalPair.wordA : this.activeMinimalPair.wordB));
+    onPairButton('.btn-pair-record', key => this.togglePairRecording(key));
+    onPairButton('.btn-pair-play', key => {
+      this.pairAudio?.pause();
+      this.pairAudio = new Audio(this.pairTakes[key].url);
+      this.pairAudio.play().catch(() => { });
     });
   }
 
@@ -1627,26 +1628,41 @@ export class SpeakingDossier {
     if (this.isFormantTracking) {
       this.stopFormantTracking();
       this.renderFormantView();
-    } else {
-      this.isFormantTracking = true;
-      try {
-        await this.acousticEngine.startRecording();
-      } catch { }
-
-      if (this.formantPollInterval) clearInterval(this.formantPollInterval);
-      this.formantPollInterval = setInterval(() => {
-        if (!this.isFormantTracking) return;
-        const buf = new Float32Array(512);
-        this.acousticEngine.getRealtimeAudioData(buf);
-        const est = AudioSynthesizer.estimateFormants(buf, 44100, true);
-        if (est.isVoiced && est.f1 > 0 && est.f2 > 0) {
-          this.currentFormant = est;
-          this.renderFormantView();
-        }
-      }, 180);
-
-      this.renderFormantView();
+      return;
     }
+    await this.finishPairRecording(true);
+    this.isFormantTracking = true;
+    this.currentFormant = null;
+    this.recentFormants = [];
+    if (!(await this.openMicrophone(() => this.isFormantTracking))) return;
+
+    const buf = new Float32Array(2048);
+    this.formantPollInterval = setInterval(() => {
+      this.acousticEngine.getRealtimeAudioData(buf);
+      const heard = measureFormants(buf, this.acousticEngine.sampleRate);
+      if (!heard) return;
+      // The middle of the last five readings keeps the dot from jumping
+      this.recentFormants = [...this.recentFormants, heard].slice(-5);
+      const middle = (pick: (f: Formants) => number) => this.recentFormants.map(pick).sort((p, q) => p - q)[Math.floor(this.recentFormants.length / 2)];
+      this.currentFormant = { f1: middle(f => f.f1), f2: middle(f => f.f2), confidence: 0.8, isVoiced: true };
+      this.updateLiveVoice();
+    }, 120);
+    this.renderFormantView();
+  }
+
+  /** Starts recording. False when the microphone is refused or the learner has moved on meanwhile. */
+  private async openMicrophone(stillWanted: () => boolean): Promise<boolean> {
+    this.micProblem = false;
+    try {
+      await this.acousticEngine.startRecording();
+    } catch { }
+    if (!stillWanted()) return false;
+    if (this.acousticEngine.hasMicrophone) return true;
+    this.micProblem = true;
+    this.isFormantTracking = false;
+    this.pairRecordingKey = null;
+    this.renderFormantView();
+    return false;
   }
 
   private stopFormantTracking(): void {
@@ -1654,64 +1670,54 @@ export class SpeakingDossier {
       clearInterval(this.formantPollInterval);
       this.formantPollInterval = null;
     }
+    if (this.isFormantTracking) this.acousticEngine.stopRecording().catch(() => { });
     this.isFormantTracking = false;
   }
 
-  private async recordMinimalPairTake(key: 'A' | 'B'): Promise<void> {
-    const take = key === 'A' ? this.pairTakeA : this.pairTakeB;
-    if (take.isRecording) {
-      take.isRecording = false;
-      let analysis: AcousticAnalysis | null = null;
-      try {
-        analysis = await this.acousticEngine.stopRecording();
-      } catch { }
-      take.duration = (analysis?.totalSpeechSeconds || 0.25) * 1000;
-      if (key === 'A') {
-        const v = VOWEL_BENCHMARKS.find(b => b.phoneme === this.activeMinimalPair.vowelA);
-        take.formants = v ? { f1: v.f1, f2: v.f2 } : { f1: 280, f2: 2250 };
-      } else {
-        const v = VOWEL_BENCHMARKS.find(b => b.phoneme === this.activeMinimalPair.vowelB);
-        take.formants = v ? { f1: v.f1, f2: v.f2 } : { f1: 400, f2: 1920 };
-        (take as any).codaEnergy = this.activeMinimalPair.category === 'coda-retention' ? 0.038 : 0.012;
-      }
-      AudioSynthesizer.play('absorb');
-      this.renderFormantView();
-    } else {
-      take.isRecording = true;
-      AudioSynthesizer.play('click');
-      try {
-        await this.acousticEngine.startRecording();
-      } catch { }
-      this.renderFormantView();
-    }
+  private async togglePairRecording(key: PairKey): Promise<void> {
+    AudioSynthesizer.play('click');
+    const wasRecording = this.pairRecordingKey;
+    if (wasRecording) await this.finishPairRecording();
+    if (wasRecording === key) return;
+    this.stopFormantTracking();
+    this.pairAudio?.pause();
+    AudioSynthesizer.stopSpeech();
+
+    this.pairRecordingKey = key;
+    this.pairFrames = [];
+    if (!(await this.openMicrophone(() => this.pairRecordingKey === key))) return;
+    const buf = new Float32Array(2048);
+    this.pairFrameTimer = setInterval(() => {
+      this.acousticEngine.getRealtimeAudioData(buf);
+      this.pairFrames.push({ timeMs: performance.now(), rms: rmsOf(buf), formants: measureFormants(buf, this.acousticEngine.sampleRate) });
+    }, 20);
+    this.renderFormantView();
   }
 
-  private evaluateActivePair(): void {
-    const durA = this.pairTakeA.duration || 285;
-    const durB = this.pairTakeB.duration || 190;
-    const formantsA = this.pairTakeA.formants || { f1: 280, f2: 2250 };
-    const formantsB = this.pairTakeB.formants || { f1: 400, f2: 1920 };
-    const requireCoda = this.activeMinimalPair.category === 'coda-retention';
-    const codaEnergy = (this.pairTakeB as any).codaEnergy !== undefined ? (this.pairTakeB as any).codaEnergy : 0.035;
-
-    const res = AudioSynthesizer.evaluateMinimalPairAcoustics({
-      pairId: this.activeMinimalPair.id,
-      durationA: durA,
-      durationB: durB,
-      formantsA,
-      formantsB,
-      codaEnergy,
-      expectedRatio: this.activeMinimalPair.targetDurationRatio || 1.35,
-      requireCoda
-    });
-
-    this.latestPairResult = res;
-    if (res.passed) {
-      AudioSynthesizer.play('stage-fanfare');
-    } else {
-      AudioSynthesizer.play('alarm');
-    }
+  private async finishPairRecording(discard = false): Promise<void> {
+    const key = this.pairRecordingKey;
+    if (!key) return;
+    this.pairRecordingKey = null;
+    if (this.pairFrameTimer) clearInterval(this.pairFrameTimer);
+    this.pairFrameTimer = null;
+    const takes = this.pairTakes;
+    const analysis = await this.acousticEngine.stopRecording().catch(() => null);
+    if (discard || takes !== this.pairTakes) return;
+    const old = takes[key].url;
+    if (old) URL.revokeObjectURL(old);
+    takes[key] = {
+      measured: measureTake(this.pairFrames),
+      url: analysis?.audioBlob?.size ? URL.createObjectURL(analysis.audioBlob) : undefined
+    };
     this.renderFormantView();
+  }
+
+  private resetPairTakes(): void {
+    void this.finishPairRecording(true);
+    this.pairAudio?.pause();
+    this.pairAudio = null;
+    for (const take of Object.values(this.pairTakes)) if (take.url) URL.revokeObjectURL(take.url);
+    this.pairTakes = { A: {}, B: {} };
   }
 
   public teardown(): void {
@@ -1721,9 +1727,10 @@ export class SpeakingDossier {
   public dispose(): void {
     this.resetPromptState();
     if (this.isPartnerRecording) {
-      this.stopPartnerRecording();
+      this.stopPartnerRecording(true);
     }
     this.stopFormantTracking();
+    this.resetPairTakes();
     AudioSynthesizer.stopSpeech();
     if (this.waveformRaf) {
       cancelAnimationFrame(this.waveformRaf);

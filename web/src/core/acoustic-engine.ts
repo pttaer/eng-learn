@@ -37,6 +37,10 @@ export class AcousticEngine {
   private isRecordingInternal: boolean = false;
   private recordingStartTime: number = 0;
   private analysisTimer: ReturnType<typeof setInterval> | null = null;
+  private isPaused: boolean = false;
+  private pausedAt: number = 0;
+  /** Changes on every start, stop and dispose, so a late microphone permission cannot start an old recording. */
+  private session: number = 0;
 
   private pitchSamples: number[] = [];
   private energySamples: number[] = [];
@@ -53,6 +57,15 @@ export class AcousticEngine {
 
   public get isRecording(): boolean {
     return this.isRecordingInternal;
+  }
+
+  /** False when the learner refused the microphone or the phone has none. */
+  public get hasMicrophone(): boolean {
+    return !!this.analyser && !!this.micStream?.active;
+  }
+
+  public get sampleRate(): number {
+    return this.audioCtx?.sampleRate ?? 44100;
   }
 
   private checkAvailability(): void {
@@ -86,7 +99,7 @@ export class AcousticEngine {
       }
       if (!this.analyser) {
         this.analyser = this.audioCtx.createAnalyser();
-        this.analyser.fftSize = 1024;
+        this.analyser.fftSize = 2048;
         const source = this.audioCtx.createMediaStreamSource(this.micStream);
         source.connect(this.analyser);
       }
@@ -97,17 +110,23 @@ export class AcousticEngine {
   }
 
   public async startRecording(): Promise<void> {
+    const session = ++this.session;
+    if (this.analysisTimer) {
+      clearInterval(this.analysisTimer);
+      this.analysisTimer = null;
+    }
+    this.recordedChunks = [];
+    this.pitchSamples = [];
+    this.energySamples = [];
+    this.isPaused = false;
     const ready = await this.init();
+    if (session !== this.session) return;
     if (!ready || !this.micStream) {
       // Graceful degraded mode (offline without microphone)
       this.isRecordingInternal = true;
       this.recordingStartTime = Date.now();
       return;
     }
-
-    this.recordedChunks = [];
-    this.pitchSamples = [];
-    this.energySamples = [];
 
     let mimeType = 'audio/webm;codecs=opus';
     if (typeof MediaRecorder !== 'undefined' && !MediaRecorder.isTypeSupported(mimeType)) {
@@ -138,7 +157,7 @@ export class AcousticEngine {
     // 50ms polling loop for pitch and energy envelope
     const buffer = new Float32Array(1024);
     this.analysisTimer = setInterval(() => {
-      if (!this.analyser || !this.audioCtx) return;
+      if (!this.analyser || !this.audioCtx || this.isPaused) return;
       this.analyser.getFloatTimeDomainData(buffer as any);
       const rms = AcousticEngine.computeRMS(buffer);
       const f0 = AcousticEngine.computeF0Autocorrelation(buffer, this.audioCtx.sampleRate);
@@ -147,7 +166,26 @@ export class AcousticEngine {
     }, 50);
   }
 
+  public pauseRecording(): void {
+    if (!this.isRecordingInternal || this.isPaused) return;
+    this.isPaused = true;
+    this.pausedAt = Date.now();
+    if (this.mediaRecorder?.state === 'recording') this.mediaRecorder.pause();
+  }
+
+  /** False when there is no paused recording to continue. */
+  public resumeRecording(): boolean {
+    if (!this.isRecordingInternal || !this.isPaused) return false;
+    this.isPaused = false;
+    this.recordingStartTime += Date.now() - this.pausedAt;
+    if (this.mediaRecorder?.state === 'paused') this.mediaRecorder.resume();
+    return true;
+  }
+
   public async stopRecording(): Promise<AcousticAnalysis> {
+    this.session++;
+    if (this.isPaused) this.recordingStartTime += Date.now() - this.pausedAt;
+    this.isPaused = false;
     if (this.analysisTimer) {
       clearInterval(this.analysisTimer);
       this.analysisTimer = null;
@@ -361,8 +399,16 @@ export class AcousticEngine {
   }
 
   public dispose(): void {
+    this.session++;
+    this.isRecordingInternal = false;
+    this.isPaused = false;
     this.stopTake();
     this.stopExemplar();
+    if (this.mediaRecorder && this.mediaRecorder.state !== 'inactive') {
+      this.mediaRecorder.onstop = null;
+      this.mediaRecorder.stop();
+    }
+    this.mediaRecorder = null;
     if (this.analysisTimer) {
       clearInterval(this.analysisTimer);
       this.analysisTimer = null;

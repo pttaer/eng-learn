@@ -9,7 +9,7 @@
  * 100% offline, zero external dependencies.
  */
 
-import { t } from './i18n';
+import { getLocale, t } from './i18n';
 
 export interface ArticulatoryProfile {
   symbol: string;
@@ -251,13 +251,46 @@ const MINIMAL_PAIRS: MinimalPairDifferential[] = [
   }
 ];
 
+type ProfileText = Pick<ArticulatoryProfile, 'jawInstruction' | 'tonguePosition' | 'lipInstruction'>;
+
+const PROFILES_VI: Record<string, ProfileText> = {
+  'iː': { jawInstruction: 'Khép hàm gần hết, răng trên và dưới chỉ cách nhau khoảng 3mm.', tonguePosition: 'Nâng phần trước của lưỡi lên gần vòm miệng, hai bên lưỡi chạm chắc vào răng hàm trên.', lipInstruction: 'Kéo môi sang hai bên như đang cười.' },
+  'ɪ': { jawInstruction: 'Hạ hàm thấp hơn /iː/ khoảng 4mm.', tonguePosition: 'Lưỡi thả lỏng, hơi cao; không ép vào răng hàm.', lipInstruction: 'Môi thả lỏng, không kéo sang hai bên.' },
+  'æ': { jawInstruction: 'Hạ hàm thật rộng, khoảng 1,5cm (chừng hai ngón tay).', tonguePosition: 'Lưỡi nằm thấp và phẳng, đầu lưỡi chạm nhẹ sau răng cửa dưới.', lipInstruction: 'Kéo hai khóe miệng ra trong khi hàm hạ thấp.' },
+  'e': { jawInstruction: 'Mở hàm vừa phải, khoảng 8mm (một ngón tay).', tonguePosition: 'Phần trước lưỡi nâng vừa, hai bên lưỡi chạm nhẹ răng trên.', lipInstruction: 'Môi thả lỏng tự nhiên.' },
+  'ɑː': { jawInstruction: 'Hạ hàm thẳng xuống thật rộng, như khi bác sĩ khám họng.', tonguePosition: 'Kéo thân lưỡi lùi và hạ xuống phía cổ họng.', lipInstruction: 'Môi mở, thả lỏng, không tròn môi.' },
+  'uː': { jawInstruction: 'Khép hàm, chỉ hở khoảng 4mm.', tonguePosition: 'Kéo lưỡi về sau và nâng phần sau lưỡi lên gần vòm mềm.', lipInstruction: 'Chu môi thành vòng tròn nhỏ và đưa môi ra trước.' },
+  'ə': { jawInstruction: 'Thả lỏng hàm ở vị trí nghỉ (khoảng 6mm).', tonguePosition: 'Lưỡi nằm giữa miệng, không chạm vào đâu.', lipInstruction: 'Môi thả lỏng hoàn toàn.' },
+  'θ': { jawInstruction: 'Hé răng khoảng 4mm.', tonguePosition: 'Đặt lưỡi phẳng, đầu lưỡi ló ra 2-3mm giữa hai hàm răng. Đừng cắn lưỡi.', lipInstruction: 'Môi hé nhẹ.' },
+  'ð': { jawInstruction: 'Hé răng khoảng 4mm.', tonguePosition: 'Đầu lưỡi chạm nhẹ mép răng cửa trên hoặc ló ra một chút.', lipInstruction: 'Môi thả lỏng tự nhiên.' },
+  'v': { jawInstruction: 'Đưa hàm dưới lại gần hàm trên.', tonguePosition: 'Lưỡi thả lỏng dưới sàn miệng.', lipInstruction: 'Đặt mép răng cửa trên lên mặt trong của môi dưới.' },
+  'ŋ': { jawInstruction: 'Mở miệng vừa phải.', tonguePosition: 'Ép chặt phần sau lưỡi vào vòm mềm để chặn hơi ở miệng.', lipInstruction: 'Giữ miệng mở để hơi chỉ thoát qua mũi.' }
+};
+
+const PAIRS_VI: Record<string, Partial<MinimalPairDifferential>> = {
+  'sheep-ship': {
+    jawDelta: 'Với /ɪ/, hạ hàm thêm khoảng 4mm. Với /iː/, giữ hàm cao và khép.',
+    tongueDelta: 'Với /iː/, hai bên lưỡi ép chắc vào răng hàm trên. Với /ɪ/, lưỡi hạ xuống và thả lỏng.',
+    tactileCheckMethod: 'Chạm tay vào hai khóe miệng: khi đọc /iː/ thấy cơ căng, khi đọc /ɪ/ thấy cơ thả lỏng.'
+  },
+  'bed-bad': {
+    jawDelta: 'Khi chuyển từ /e/ sang /æ/, hạ hàm thêm 7-9mm (chừng một ngón tay).',
+    tongueDelta: 'Với /e/, lưỡi ở độ cao vừa. Với /æ/, lưỡi nằm phẳng, thấp dưới sàn miệng.',
+    tactileCheckMethod: 'Đặt ngón cái dưới cằm: khi đọc "bad", cằm đẩy xuống mạnh hơn hẳn.'
+  }
+};
+
+const bare = (symbol: string): string => symbol.replace(/[\/\[\]]/g, '').trim();
+
 export class ArticulatoryBiomechanics {
   /**
    * Retrieves articulatory profile for a given phoneme symbol.
    */
   public static getProfile(symbol: string): ArticulatoryProfile | null {
-    const clean = symbol.replace(/[\/\[\]]/g, '').trim();
-    return PHONEME_PROFILES[clean] || PHONEME_PROFILES[clean.replace(/:/g, 'ː')] || null;
+    const clean = bare(symbol).replace(/:/g, 'ː');
+    const profile = PHONEME_PROFILES[clean];
+    if (!profile) return null;
+    return getLocale() === 'vi' ? { ...profile, ...PROFILES_VI[clean] } : profile;
   }
 
   /**
@@ -265,6 +298,14 @@ export class ArticulatoryBiomechanics {
    */
   public static getMinimalPairs(): MinimalPairDifferential[] {
     return [...MINIMAL_PAIRS];
+  }
+
+  /** Mouth differences between two sounds, given in either order. */
+  public static getPairDifference(soundA: string, soundB: string): MinimalPairDifferential | null {
+    const wanted = [bare(soundA), bare(soundB)].sort().join();
+    const pair = MINIMAL_PAIRS.find(p => [p.soundA, p.soundB].sort().join() === wanted);
+    if (!pair) return null;
+    return getLocale() === 'vi' ? { ...pair, ...PAIRS_VI[pair.pairId] } : pair;
   }
 
   /**

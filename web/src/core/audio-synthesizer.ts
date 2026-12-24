@@ -1,3 +1,4 @@
+import { measureFormants } from './vowel-formants';
 import { StorageManager } from '../utils/storage';
 import { HapticEngine } from './haptic-engine';
 import { AcousticHaptics } from './acoustic-haptics';
@@ -2906,8 +2907,7 @@ export class AudioSynthesizer {
   /**
    * Real-Time Formant Frequency Estimator (F1 / F2):
    * Extracts vowel height (F1: 200-1000Hz) and vowel backness (F2: 850-2800Hz)
-   * using Pre-emphasis, Voiced/Unvoiced gating (ZCR < 0.22, RMS >= 0.02),
-   * and sub-bin Parabolic Peak Interpolation in <0.05ms execution budget.
+   * from microphone samples, or from a magnitude spectrum with parabolic peak interpolation.
    */
   public static estimateFormants(
     input: Float32Array | number[],
@@ -2918,67 +2918,19 @@ export class AudioSynthesizer {
       return { f1: 0, f2: 0, confidence: 0, isVoiced: false };
     }
 
-    let magnitude: number[] = [];
-    let isVoiced = true;
-    let confidence = 0.5;
-
     if (isTimeDomain) {
-      // 1. Time-Domain Voiced Speech Gate (ZCR & RMS)
-      const N = input.length;
-      let zeroCrossings = 0;
-      let sumSq = 0;
-      for (let i = 0; i < N; i++) {
-        const val = input[i];
-        sumSq += val * val;
-        if (i > 0) {
-          if ((input[i] >= 0 && input[i - 1] < 0) || (input[i] < 0 && input[i - 1] >= 0)) {
-            zeroCrossings++;
-          }
-        }
-      }
-      const rms = Math.sqrt(sumSq / N);
-      const zcr = zeroCrossings / (2 * N);
+      const measured = measureFormants(input, sampleRate);
+      if (!measured) return { f1: 0, f2: 0, confidence: 0, isVoiced: false };
+      return { ...measured, confidence: 0.8, isVoiced: true, nearestVowel: this.classifyVowelFormants(measured.f1, measured.f2) };
+    }
 
-      // Voiced vowels have low ZCR (< 0.22) and significant energy (RMS >= 0.02)
-      if (rms < 0.02 || zcr >= 0.22) {
-        return { f1: 0, f2: 0, confidence: 0, isVoiced: false };
-      }
-
-      // 2. Pre-emphasis High-Pass filter: y[n] = x[n] - 0.95 * x[n-1]
-      const pre = new Float32Array(N);
-      pre[0] = input[0];
-      for (let i = 1; i < N; i++) {
-        pre[i] = input[i] - 0.95 * input[i - 1];
-      }
-
-      // 3. Compact DFT across 512 frequency points (up to ~3400Hz)
-      const numBins = 512;
-      magnitude = new Array(numBins).fill(0);
-      const maxFreqTarget = 3400;
-      const binStep = maxFreqTarget / numBins;
-
-      for (let k = 0; k < numBins; k++) {
-        const freq = k * binStep;
-        const omega = (2 * Math.PI * freq) / sampleRate;
-        let real = 0;
-        let imag = 0;
-        const step = Math.max(1, Math.floor(N / 256));
-        for (let n = 0; n < N; n += step) {
-          // Hamming window
-          const w = 0.54 - 0.46 * Math.cos((2 * Math.PI * n) / (N - 1));
-          const val = pre[n] * w;
-          real += val * Math.cos(omega * n);
-          imag -= val * Math.sin(omega * n);
-        }
-        magnitude[k] = Math.sqrt(real * real + imag * imag);
-      }
-    } else {
-      // Magnitude spectrum array provided (e.g. from AnalyserNode or FFT)
-      magnitude = Array.from(input);
-      // If dB values (e.g. -100 to 0), convert to linear magnitude
-      if (magnitude.some(v => v < 0)) {
-        magnitude = magnitude.map(db => Math.pow(10, db / 20));
-      }
+    const isVoiced = true;
+    let confidence = 0.5;
+    // Magnitude spectrum array provided (e.g. from AnalyserNode or FFT)
+    let magnitude: number[] = Array.from(input);
+    // If dB values (e.g. -100 to 0), convert to linear magnitude
+    if (magnitude.some(v => v < 0)) {
+      magnitude = magnitude.map(db => Math.pow(10, db / 20));
     }
 
     const totalBins = magnitude.length;

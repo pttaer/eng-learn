@@ -15,6 +15,7 @@ function loadTs(filePath, deps = {}) {
   const mod = { exports: {} };
   new Function('module', 'exports', 'require', code)(mod, mod.exports, id => {
     if (deps[id]) return deps[id];
+    if (id === './vowel-formants') return {};
     throw new Error(`Unexpected import: ${id}`);
   });
   return mod.exports;

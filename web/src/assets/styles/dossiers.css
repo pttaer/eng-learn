@@ -7179,9 +7179,9 @@ html[data-motion="reduce"] .mediation-dossier-shell * {
   padding: 5px 12px;
   font-size: var(--font-body-compact);
   border-radius: 4px;
-  border: 1px solid var(--border-hairline, rgba(255, 255, 255, 0.15));
-  background: rgba(15, 23, 42, 0.6);
-  color: var(--text-muted, #94a3b8);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-sunk);
+  color: var(--ink-primary);
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -7200,8 +7200,8 @@ html[data-motion="reduce"] .mediation-dossier-shell * {
   width: 100%;
   height: auto;
   max-height: 340px;
-  background: rgba(10, 15, 29, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--bg-surface-sunk);
+  border: 1px solid var(--border-subtle);
   border-radius: 6px;
 }
 
@@ -7216,8 +7216,8 @@ html[data-motion="reduce"] .mediation-dossier-shell * {
 }
 
 .vowel-circle {
-  fill: rgba(15, 23, 42, 0.8);
-  stroke: rgba(255, 255, 255, 0.25);
+  fill: var(--bg-surface);
+  stroke: var(--border-subtle);
   stroke-width: 1.5;
   transition: fill 0.2s ease, stroke 0.2s ease, stroke-width 0.2s ease;
 }
@@ -7239,15 +7239,14 @@ html[data-motion="reduce"] .mediation-dossier-shell * {
 
 .vowel-ipa {
   font-family: var(--font-mono, monospace);
-  font-size: var(--font-body-compact);
+  font-size: 24px; /* chart units: the chart is drawn at about half size on a phone */
   font-weight: 700;
   fill: var(--ink-primary, #f8fafc);
 }
 
-.vowel-sample {
-  font-family: var(--font-sans, sans-serif);
-  font-size: var(--font-kicker);
-  fill: var(--ink-secondary, #94a3b8);
+.vowel-axis {
+  font-size: 22px;
+  fill: var(--ink-secondary);
 }
 
 .formant-cursor {
