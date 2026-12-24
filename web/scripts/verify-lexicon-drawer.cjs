@@ -180,7 +180,7 @@ it('Verifies LexiconDrawer TypeScript source architecture', () => {
   // Click & selection interceptors
   assert(code.includes('.lexicon-word'), 'Must listen to .lexicon-word clicks');
   assert(code.includes('window.getSelection()'), 'Must listen to text selections');
-  assert(code.includes('SRSEngine.addCard'), 'Must invoke SRSEngine.addCard');
+  assert(code.includes('saveWord('), 'Must save words through saved-words.ts');
   assert(code.includes('#hud-overlay'), 'Must mount inside #hud-overlay');
 });
 

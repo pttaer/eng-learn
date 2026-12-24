@@ -5,7 +5,7 @@
  */
 
 import { icon } from '../utils/icons';
-import { SRSEngine } from '../core/srs-engine';
+import { cardIdForWord, saveWord, unsaveWord } from '../core/saved-words';
 import { StorageManager } from '../utils/storage';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { UndoManager } from '../core/undo-manager';
@@ -14,6 +14,7 @@ import { HapticEngine } from '../core/haptic-engine';
 import vocabularyData from '../assets/data/vocabulary.json';
 import collocationsData from '../assets/data/collocations.json';
 import { t } from '../core/i18n';
+import { escapeHtml } from '../utils/html';
 import { backStack } from '../core/back-stack';
 
 export interface LexiconEntry {
@@ -177,13 +178,13 @@ export class LexiconDrawer {
           word: item.phrase,
           ipa: '',
           pos: 'collocation',
-          root: `Category: ${item.category || 'Idiomatic / Academic'}`,
-          definition: `Academic and professional collocation (${item.category || 'General'}).`,
+          root: '',
+          definition: '',
           vietnamese: item.vietnamese || '',
           collocations: [item.phrase],
           level: 2,
-          cefrLevel: 'B2',
-          contextSentence: ''
+          cefrLevel: item.cefrLevel || '',
+          contextSentence: item.example || ''
         };
         this.indexEntry(item.phrase, entry, false);
       }
@@ -231,6 +232,10 @@ export class LexiconDrawer {
     if (term.endsWith("’s")) stemCandidates.push(term.slice(0, -2));
     if (term.endsWith("s") && !term.endsWith("ss")) stemCandidates.push(term.slice(0, -1));
     if (term.endsWith("es")) stemCandidates.push(term.slice(0, -2));
+    if (term.endsWith("ies") || term.endsWith("ied")) stemCandidates.push(term.slice(0, -3) + 'y'); // e.g. studies -> study
+    if (term.endsWith("ying")) stemCandidates.push(term.slice(0, -4) + 'ie'); // e.g. lying -> lie
+    const doubled = term.match(/^(.+)([bdgklmnprt])\2(?:ed|ing|er|est)$/); // e.g. stopped -> stop
+    if (doubled) stemCandidates.push(doubled[1] + doubled[2]);
     if (term.endsWith("ed")) {
       stemCandidates.push(term.slice(0, -2));
       stemCandidates.push(term.slice(0, -1)); // e.g. shared -> share
@@ -239,7 +244,12 @@ export class LexiconDrawer {
       stemCandidates.push(term.slice(0, -3));
       stemCandidates.push(term.slice(0, -3) + 'e'); // e.g. making -> make
     }
+    if (term.endsWith("ily")) stemCandidates.push(term.slice(0, -3) + 'y'); // e.g. easily -> easy
     if (term.endsWith("ly")) stemCandidates.push(term.slice(0, -2));
+    if (term.endsWith("ier")) stemCandidates.push(term.slice(0, -3) + 'y');
+    if (term.endsWith("iest")) stemCandidates.push(term.slice(0, -4) + 'y');
+    if (term.endsWith("er")) stemCandidates.push(term.slice(0, -2), term.slice(0, -1)); // e.g. larger -> large
+    if (term.endsWith("est")) stemCandidates.push(term.slice(0, -3), term.slice(0, -2));
 
     for (const cand of stemCandidates) {
       const normalizedCand = this.normalizeKey(cand);
@@ -266,7 +276,7 @@ export class LexiconDrawer {
     this.container.id = 'lexicon-drawer';
     this.container.setAttribute('role', 'dialog');
     this.container.setAttribute('aria-modal', 'true');
-    this.container.setAttribute('aria-label', 'Lexicon Word Details');
+    this.container.setAttribute('aria-labelledby', 'lexicon-drawer-title');
     this.container.setAttribute('aria-hidden', 'true');
     this.container.setAttribute('tabindex', '-1');
     this.container.inert = true;
@@ -275,7 +285,7 @@ export class LexiconDrawer {
       <div class="lexicon-drawer-handle" aria-hidden="true"></div>
       <div class="lexicon-drawer-header">
         <div class="lexicon-drawer-word-cluster">
-          <div class="lexicon-drawer-badge" id="lexicon-drawer-badge" role="status">LEXICON // C2 MASTERY · TIER 3</div>
+          <div class="lexicon-drawer-badge" id="lexicon-drawer-badge" role="status">${t('lexicon.title', undefined, 'Dictionary')}</div>
           <h2 class="lexicon-drawer-word" id="lexicon-drawer-title">${t('lexicon.word_label', undefined, 'Word')}</h2>
           <div class="lexicon-drawer-subhead">
             <button type="button" class="hud-btn lexicon-audio-btn" id="lexicon-audio-btn" aria-label="${t('tenses.listen_sentence_aria', undefined, 'Listen to pronunciation')}" title="${t('action.pronounce', undefined, 'Pronounce')}">
@@ -335,7 +345,7 @@ export class LexiconDrawer {
 
       <div class="lexicon-drawer-footer apple-modal-footer">
         <button type="button" class="hud-btn lexicon-srs-btn" id="lexicon-srs-btn" aria-label="${t('lexicon.add_to_srs_aria', undefined, 'Add word to SRS Spaced Repetition Deck')}">
-          + ${t('lexicon.add_to_srs_deck', undefined, '+ Add to SRS Deck')}
+          ${t('lexicon.add_to_srs_deck', undefined, '+ Add to SRS Deck')}
         </button>
         <div class="lexicon-srs-status" id="lexicon-srs-status" aria-live="polite"></div>
       </div>
@@ -564,28 +574,15 @@ export class LexiconDrawer {
     let entry = this.lookup(cleanWord);
 
     if (!entry) {
-      // Graceful fallback for arbitrary highlighted words
-      entry = {
-        id: `custom-${cleanWord.replace(/[^a-z0-9]+/g, '-')}`,
-        word: term.trim(),
-        ipa: '',
-        pos: 'adj.',
-        partOfSpeech: 'adj.',
-        root: 'Greco-Latin / Academic Lexical Item',
-        definition: `Highlighted term from current study dossier: "${term.trim()}".`,
-        vietnamese: 'Thuật ngữ học thuật đang nghiên cứu. Bấm để lưu vào bộ thẻ SRS.',
-        collocations: [term.trim()],
-        synonyms: [],
-        level: 3,
-        cefrLevel: 'C2',
-        contextSentence: ''
-      };
+      // Nothing is known about this word, so say that instead of inventing a level or a meaning
+      entry = { word: term.trim(), definition: '', vietnamese: '' };
     }
 
     this.currentEntry = entry;
     this.renderEntry(entry);
 
-    this.previousActiveElement = document.activeElement as HTMLElement | null;
+    // Moving to a synonym inside the drawer must not lose the place to return to
+    if (!this.isOpenState) this.previousActiveElement = document.activeElement as HTMLElement | null;
     this.isOpenState = true;
     backStack.push('lexicon-drawer', () => {
       this.close();
@@ -645,10 +642,7 @@ export class LexiconDrawer {
   private renderEntry(entry: LexiconEntry): void {
     this.titleEl.textContent = entry.word;
 
-    const level = entry.level || 3;
-    const tierLabel = level === 3 ? t('lexicon.tier_c2', undefined, 'C2 Mastery') : (level === 2 ? t('lexicon.tier_c1', undefined, 'C1 Advanced') : t('lexicon.tier_b2', undefined, 'B2 Intermediate'));
-    this.badgeEl.textContent = t('lexicon.badge_format', { tier: tierLabel.toUpperCase(), level }, `DICTIONARY // ${tierLabel.toUpperCase()} · LEVEL ${level}`);
-    this.badgeEl.title = t('lexicon.tier_tooltip', undefined, `Tier ${level}: Advanced Lexical Item`);
+    this.badgeEl.textContent = t('lexicon.title', undefined, 'Dictionary');
 
     if (entry.ipa) {
       this.ipaEl.textContent = entry.ipa;
@@ -662,8 +656,9 @@ export class LexiconDrawer {
     this.posEl.textContent = posStr.toLowerCase();
 
     // CEFR Level Chip
-    const cefrStr = entry.cefrLevel || (level === 3 ? 'C2' : (level === 2 ? 'C1' : 'B2'));
-    this.cefrEl.textContent = cefrStr;
+    this.cefrEl.textContent = entry.cefrLevel || '';
+    this.cefrEl.style.display = entry.cefrLevel ? '' : 'none';
+    this.posEl.style.display = posStr ? '' : 'none';
 
     // Root section
     if (entry.root) {
@@ -674,8 +669,11 @@ export class LexiconDrawer {
     }
 
     // Meaning & Vietnamese
-    this.defValueEl.textContent = entry.definition;
+    const isUnknown = !entry.definition && !entry.vietnamese;
+    this.defValueEl.textContent = isUnknown ? t('lexicon.not_found', undefined, 'This word is not in the dictionary yet.') : entry.definition;
+    (this.defValueEl.closest('.lexicon-section') as HTMLElement).style.display = isUnknown || entry.definition ? '' : 'none';
     this.vnValueEl.textContent = entry.vietnamese;
+    (this.vnValueEl.closest('.lexicon-section') as HTMLElement).style.display = entry.vietnamese ? '' : 'none';
 
     // Synonyms & Relatives
     const synList: string[] = entry.synonyms || [];
@@ -687,7 +685,7 @@ export class LexiconDrawer {
         pill.type = 'button';
         pill.className = 'lexicon-colloc-pill syn-pill';
         pill.setAttribute('aria-label', `Synonym: ${syn}`);
-        pill.innerHTML = `<b class="colloc-partner">${syn}</b>`;
+        pill.innerHTML = `<b class="colloc-partner">${escapeHtml(syn)}</b>`;
         pill.addEventListener('click', (e) => {
           e.stopPropagation();
           AcousticHaptics.tap();
@@ -715,7 +713,7 @@ export class LexiconDrawer {
         pill.setAttribute('aria-label', `Collocation: ${colloc}`);
 
         const lowerColloc = colloc.toLowerCase();
-        let formattedHtml = colloc;
+        let formattedHtml = escapeHtml(colloc);
         if (lowerColloc.includes(cleanHead)) {
           const idx = lowerColloc.indexOf(cleanHead);
           const before = colloc.slice(0, idx);
@@ -723,9 +721,9 @@ export class LexiconDrawer {
           const after = colloc.slice(idx + cleanHead.length);
 
           const parts: string[] = [];
-          if (before) parts.push(`<b class="colloc-partner">${before.trim()}</b>`);
-          parts.push(`<span class="colloc-headword">${headPart}</span>`);
-          if (after) parts.push(`<b class="colloc-partner">${after.trim()}</b>`);
+          if (before) parts.push(`<b class="colloc-partner">${escapeHtml(before.trim())}</b>`);
+          parts.push(`<span class="colloc-headword">${escapeHtml(headPart)}</span>`);
+          if (after) parts.push(`<b class="colloc-partner">${escapeHtml(after.trim())}</b>`);
           formattedHtml = parts.join(' ');
         }
 
@@ -744,8 +742,8 @@ export class LexiconDrawer {
     // Context / Exemplar with highlighted headword and curly quotes
     if (entry.contextSentence) {
       const cleanHead = this.normalizeKey(entry.word);
-      const regex = new RegExp(`\\b(${cleanHead})\\b`, 'gi');
-      const highlighted = entry.contextSentence.replace(regex, '<strong class="lexicon-highlight">$1</strong>');
+      const regex = new RegExp(`\\b(${escapeHtml(cleanHead).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})\\b`, 'gi');
+      const highlighted = escapeHtml(entry.contextSentence).replace(regex, '<strong class="lexicon-highlight">$1</strong>');
       this.contextValueEl.innerHTML = `"${highlighted}"`;
       this.contextSection.style.display = 'flex';
 
@@ -767,15 +765,8 @@ export class LexiconDrawer {
     this.updateSRSButtonState(entry);
   }
 
-  private getCardId(entry: LexiconEntry): string {
-    if (entry.id) return entry.id;
-    const clean = this.normalizeKey(entry.word).replace(/\s+/g, '-');
-    return `lex-${clean}`;
-  }
-
   private updateSRSButtonState(entry: LexiconEntry): void {
-    const cardId = this.getCardId(entry);
-    const existing = StorageManager.getCardState(cardId);
+    const existing = StorageManager.getCardState(cardIdForWord(entry.word));
 
     if (existing) {
       this.srsBtn.textContent = t('lexicon.in_srs_due_today', undefined, '✓ In SRS deck · due today');
@@ -788,6 +779,11 @@ export class LexiconDrawer {
         ? t('lexicon.status_due_today', { reps: existing.repetitions }, `Status: Due for review today (Reps: ${existing.repetitions})`)
         : t('lexicon.status_next_review', { days: existing.interval, date: dueDate.toLocaleDateString() }, `Status: Next review in ${existing.interval}d (${dueDate.toLocaleDateString()})`);
       this.srsStatusEl.textContent = statusText;
+    } else if (!entry.definition && !entry.vietnamese) {
+      this.srsBtn.textContent = t('lexicon.cannot_save', undefined, 'No meaning to review yet');
+      this.srsBtn.classList.remove('is-added');
+      this.srsBtn.disabled = true;
+      this.srsStatusEl.textContent = '';
     } else {
       this.srsBtn.textContent = t('lexicon.add_to_srs_deck', undefined, '+ Add to SRS Deck');
       this.srsBtn.classList.remove('is-added');
@@ -802,39 +798,30 @@ export class LexiconDrawer {
   private handleAddToSRS(): void {
     if (!this.currentEntry) return;
     const entry = this.currentEntry;
-    const cardId = this.getCardId(entry);
-    const level = entry.level || 2;
-
-    // Invoke SRSEngine.addCard
-    SRSEngine.addCard(cardId, level);
+    const cardId = saveWord({
+      word: entry.word,
+      definition: entry.definition,
+      vietnamese: entry.vietnamese,
+      ipa: entry.ipa,
+      pos: entry.pos || entry.partOfSpeech,
+      example: entry.contextSentence,
+      cefrLevel: entry.cefrLevel
+    }, entry.level || 2);
+    if (!cardId) return;
 
     // Audio cue & haptic
     AudioSynthesizer.play('absorb');
     AcousticHaptics.chime();
 
-    // Notify RPG progression engine if available
-    const progEngine = (window as any).ProgressionEngine;
-    if (progEngine && typeof progEngine.recordActivity === 'function') {
-      try {
-        progEngine.recordActivity('srs', 1);
-        progEngine.addXP(15);
-      } catch {
-        // progression engine error guard
-      }
-    }
-
-    // Visual feedback
-    this.srsBtn.textContent = t('lexicon.in_srs_due_today', undefined, '✓ In SRS deck · due today');
-    this.srsBtn.classList.add('is-added');
-    this.srsBtn.disabled = true;
-    this.srsStatusEl.textContent = t('lexicon.status_due_today', { reps: 0 }, 'Status: Due for review today (Reps: 0)');
+    // Saving earns nothing by itself: XP and quests come from reviewing the card
+    this.updateSRSButtonState(entry);
 
     // 4-Second Universal Undo Toast
     UndoManager.register(
       t('lexicon.added_toast', { word: entry.word }, `Added "${entry.word}" to SRS deck`),
       () => {
-        StorageManager.deleteCardState(cardId);
-        this.updateSRSButtonState(entry);
+        unsaveWord(cardId);
+        if (this.currentEntry === entry) this.updateSRSButtonState(entry);
       },
       4000
     );

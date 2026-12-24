@@ -84,7 +84,7 @@ assert.ok(audioSrc.includes('isFocusHumActive'), 'AudioSynthesizer must export i
 
 // Verify Lexicon Drawer imports and SRS integration
 assert.ok(drawerSrc.includes('lexicon-dictionary.json'), 'LexiconDrawer must import lexicon-dictionary.json');
-assert.ok(drawerSrc.includes('SRSEngine.addCard'), 'LexiconDrawer must bind 1-click SRS saving via SRSEngine.addCard');
+assert.ok(drawerSrc.includes('saveWord('), 'LexiconDrawer must bind 1-click saving via saved-words.ts');
 
 // Verify Compiler Lexicon integration
 assert.ok(compilerSrc.includes('compileLexicon'), 'compile-content.cjs must implement compileLexicon()');
