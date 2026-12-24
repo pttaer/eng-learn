@@ -12,7 +12,7 @@
 import { Cefr } from '../core/cefr';
 import { defaultLevel, levelRowHtml, bindLevelChips } from '../core/level-filter';
 import { icon } from '../utils/icons';
-import { SRSEngine } from '../core/srs-engine';
+import { cardIdForWord, saveWord } from '../core/saved-words';
 import { StorageManager } from '../utils/storage';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { AcousticHaptics } from '../core/acoustic-haptics';
@@ -323,14 +323,19 @@ export class ExtensiveReaderDossier {
 
     const ipa = entry?.ipa || '';
     const pos = entry?.pos || entry?.partOfSpeech || '';
-    const definition = entry?.definition || `Core contextual lexical item in ${this.activeLevel} discourse.`;
+    const definition = entry?.definition || '';
     const vietnamese = entry?.vietnamese || '';
+
+    // The dictionary's own headword ("study" for "studied") is what gets saved
+    const headword: string = entry?.word || clean;
+    const canSave = Boolean(definition || vietnamese);
+    const alreadySaved = Boolean(StorageManager.getCardState(cardIdForWord(headword)));
 
     popover.innerHTML = `
       <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
         <div>
           <div style="font-size: var(--font-h4); font-weight: 700; color: var(--ink-primary);">${word} ${ipa ? `<span style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--accent-gold); font-weight: 400;">${ipa}</span>` : ''}</div>
-          <div style="font-size: var(--font-kicker); font-family: var(--font-mono); color: var(--accent-cyan, #38bdf8);">${pos ? `${pos} • ` : ''}CEFR ${this.activeLevel}</div>
+          <div style="font-size: var(--font-kicker); font-family: var(--font-mono); color: var(--accent-cyan, #38bdf8);">${[pos, entry?.cefrLevel ? `CEFR ${entry.cefrLevel}` : ''].filter(Boolean).join(' • ')}</div>
         </div>
         <button type="button" class="btn-popover-speak hud-btn" style="padding: 4px 8px; font-size: var(--font-kicker); border-radius: var(--radius-btn, 10px);" title="${t('action.pronounce', undefined, 'Pronounce')}">
           🔊
@@ -338,7 +343,7 @@ export class ExtensiveReaderDossier {
       </div>
 
       <div style="font-size: var(--font-body-compact); line-height: 1.45; color: var(--ink-secondary); margin-bottom: 8px;">
-        ${definition}
+        ${definition || t('reader.not_in_dictionary', undefined, 'This word is not in the dictionary yet.')}
       </div>
 
       ${vietnamese ? `
@@ -347,9 +352,9 @@ export class ExtensiveReaderDossier {
         </div>
       ` : ''}
 
-      <button type="button" class="btn-popover-save hud-btn" style="width: 100%; justify-content: center; padding: 8px 0; background: var(--good-soft); color: var(--good); border: 1px solid var(--good-border); font-weight: 700; border-radius: var(--radius-btn, 10px);">
-        ${t('reader.save_srs_btn', undefined, 'Save to Review List')}
-      </button>
+      ${canSave ? `<button type="button" class="btn-popover-save hud-btn" ${alreadySaved ? 'disabled' : ''} style="width: 100%; justify-content: center; padding: 8px 0; background: var(--good-soft); color: var(--good); border: 1px solid var(--good-border); font-weight: 700; border-radius: var(--radius-btn, 10px);">
+        ${alreadySaved ? t('reader.btn_saved_srs', undefined, '✓ Saved to Flashcards!') : t('reader.save_srs_btn', undefined, 'Save to Review List')}
+      </button>` : ''}
     `;
 
     // Speak audio
@@ -361,10 +366,16 @@ export class ExtensiveReaderDossier {
     // Save to SRS Constellation
     popover.querySelector('.btn-popover-save')?.addEventListener('click', (e) => {
       e.stopPropagation();
-      const cardId = `word-ext-${clean}`;
-      const existing = StorageManager.getCardState(cardId);
-      const newState = SRSEngine.rateCard(existing, cardId, 'good');
-      StorageManager.setCardState(cardId, newState);
+      const saved = saveWord({
+        word: headword,
+        definition,
+        vietnamese,
+        ipa,
+        pos,
+        example: entry?.contextSentence,
+        cefrLevel: entry?.cefrLevel
+      });
+      if (!saved) return;
 
       this.savedWordsCount++;
       const savedCountEl = this.container.querySelector('.val-saved-count');

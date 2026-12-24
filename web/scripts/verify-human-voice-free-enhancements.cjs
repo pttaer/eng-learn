@@ -149,7 +149,7 @@ assert.ok(extSrc.includes('export class ExtensiveReaderDossier'), 'Must export E
 assert.ok(extSrc.includes('ExtensiveArticle'), 'Must export ExtensiveArticle interface');
 assert.ok(extSrc.includes('readingData'), 'Must bind to reading database');
 assert.ok(extSrc.includes('lexiconData'), 'Must bind to lexicon dictionary for real definitions & Vietnamese gloss');
-assert.ok(extSrc.includes('AcousticHaptics') && extSrc.includes('SRSEngine'), 'Must integrate with AcousticHaptics and SRSEngine');
+assert.ok(extSrc.includes('AcousticHaptics') && extSrc.includes('saveWord('), 'Must integrate with AcousticHaptics and saved words');
 assert.ok(extSrc.includes('speechSynthesis'), 'Must use offline browser SpeechSynthesis');
 assert.ok(extSrc.includes("t('reader.meaning_label'"), 'Must render Vietnamese gloss in word lookup popover');
 
