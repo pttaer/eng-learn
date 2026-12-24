@@ -198,6 +198,8 @@ async function runGestureQA() {
       // 5. AUTO-EVALUATE (mediate): short ignored, >=12 chars shows bar, 1-tap cancel works, 1.5s auto-triggers
       await page.goto(`${TARGET_URL}#mediate`, { waitUntil: 'networkidle0' });
       await page.waitForSelector('#mediation-textarea', { timeout: 5000 });
+      // Phones open on the source text; writing is the second tab
+      await page.click('.mobile-toggle-btn[data-pane="workbench"]');
       await page.type('#mediation-textarea', 'short');
       const barHiddenShort = await page.$eval('.ui-auto-eval-bar', el => el.hidden);
       assert.strictEqual(barHiddenShort, true, 'Auto-eval bar must stay hidden for < 12 chars');

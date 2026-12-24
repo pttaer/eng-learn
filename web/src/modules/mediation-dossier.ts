@@ -354,6 +354,12 @@ export class MediationDossier {
     return this.container;
   }
 
+  /** A new scenario starts with its source text, not with an empty writing box. */
+  private goToScenario(step: number): void {
+    this.currentScenarioIndex += step;
+    this.activeMobileTab = 'source';
+  }
+
   private getCurrentScenario(): MediationScenario | null {
     if (this.currentScenarios.length === 0) return null;
     return this.currentScenarios[this.currentScenarioIndex] || this.currentScenarios[0];
@@ -423,7 +429,10 @@ export class MediationDossier {
         const pane = btn.getAttribute('data-pane') as 'source' | 'workbench';
         if (pane) {
           this.activeMobileTab = pane;
-          mobileBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-pane') === pane));
+          mobileBtns.forEach(b => {
+            b.classList.toggle('active', b.getAttribute('data-pane') === pane);
+            b.setAttribute('aria-selected', String(b.getAttribute('data-pane') === pane));
+          });
           const grid = this.container.querySelector('.mediation-split-grid');
           if (grid) {
             grid.classList.toggle('show-source-mobile', pane === 'source');
@@ -437,7 +446,7 @@ export class MediationDossier {
     this.container.querySelector('.btn-prev-scenario')?.addEventListener('click', () => {
       if (this.currentScenarioIndex > 0) {
         AudioSynthesizer.play('click');
-        this.currentScenarioIndex--;
+        this.goToScenario(-1);
         this.lastEvaluation = null;
         this.render();
       }
@@ -446,7 +455,7 @@ export class MediationDossier {
     this.container.querySelector('.btn-next-scenario')?.addEventListener('click', () => {
       if (this.currentScenarioIndex < this.currentScenarios.length - 1) {
         AudioSynthesizer.play('click');
-        this.currentScenarioIndex++;
+        this.goToScenario(1);
         this.lastEvaluation = null;
         this.render();
       }
@@ -529,8 +538,8 @@ export class MediationDossier {
           { id: 'DATA_EXPLAIN', label: t('mediation.tab_data_visuals', undefined, 'Data & Visuals'), active: this.currentMode === 'DATA_EXPLAIN', onSelect: () => switchMode('DATA_EXPLAIN') },
           { id: 'PRAGMATIC_REPAIR', label: t('mediation.tab_netiquette', undefined, 'Pragmatic Netiquette'), active: this.currentMode === 'PRAGMATIC_REPAIR', onSelect: () => switchMode('PRAGMATIC_REPAIR') },
           { id: 'SPEED_BLITZ', label: t('mediation.tab_blitz', undefined, 'Rapid Blitz'), active: this.currentMode === 'SPEED_BLITZ', onSelect: () => switchMode('SPEED_BLITZ') },
-          { id: 'prev-scen', label: t('common.prev_scenario', undefined, 'Previous Scenario'), disabled: this.currentScenarioIndex === 0, onSelect: () => { this.currentScenarioIndex--; this.lastEvaluation = null; this.render(); } },
-          { id: 'next-scen', label: t('common.next_scenario', undefined, 'Next Scenario'), disabled: this.currentScenarioIndex >= this.currentScenarios.length - 1, onSelect: () => { this.currentScenarioIndex++; this.lastEvaluation = null; this.render(); } },
+          { id: 'prev-scen', label: t('common.prev_scenario', undefined, 'Previous Scenario'), disabled: this.currentScenarioIndex === 0, onSelect: () => { this.goToScenario(-1); this.lastEvaluation = null; this.render(); } },
+          { id: 'next-scen', label: t('common.next_scenario', undefined, 'Next Scenario'), disabled: this.currentScenarioIndex >= this.currentScenarios.length - 1, onSelect: () => { this.goToScenario(1); this.lastEvaluation = null; this.render(); } },
           { id: 'benchmark', label: t('mediation.model_benchmark', undefined, 'Model Benchmark'), onSelect: () => this.toggleExemplarModal() },
           {
             id: 'clear',
@@ -569,13 +578,13 @@ export class MediationDossier {
 
     if (key === 'ArrowLeft' && this.currentScenarioIndex > 0) {
       AudioSynthesizer.play('click');
-      this.currentScenarioIndex--;
+      this.goToScenario(-1);
       this.render();
       return true;
     }
     if (key === 'ArrowRight' && this.currentScenarioIndex < this.currentScenarios.length - 1) {
       AudioSynthesizer.play('click');
-      this.currentScenarioIndex++;
+      this.goToScenario(1);
       this.render();
       return true;
     }
