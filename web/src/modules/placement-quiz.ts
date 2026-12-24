@@ -90,7 +90,7 @@ export class PlacementQuiz {
         </p>
       </div>
       <div class="action-stack placement-actions-cluster" style="width: 100%; display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-        <button class="hud-btn placement-start btn-start-placement apple-press" style="width: 100%; justify-content: center; min-height: 44px; padding: 12px 0; font-weight: 700; border: none; background: var(--accent-gold, #a5b4fc); color: #080a0f; border-radius: var(--radius-btn, 10px);">${t('placement.start_btn', undefined, 'Start (~2 mins)')}</button>
+        <button class="hud-btn placement-start btn-start-placement apple-press" style="width: 100%; justify-content: center; min-height: 44px; padding: 12px 0; font-weight: 700; border: none; background: var(--accent-gold, #a5b4fc); color: var(--bg-canvas); border-radius: var(--radius-btn, 10px);">${t('placement.start_btn', undefined, 'Start (~2 mins)')}</button>
         <button class="hud-btn placement-skip apple-press" style="width: 100%; justify-content: center; min-height: 44px; padding: 10px 0; border: none; background: var(--bg-surface-sunk, rgba(255, 255, 255, 0.04)); color: var(--ink-secondary); border-radius: var(--radius-btn, 10px);">${t('placement.skip_to_a1', undefined, 'Skip and start at A1')}</button>
       </div>
     `);
@@ -162,7 +162,7 @@ export class PlacementQuiz {
         </p>
       </div>
       <div class="action-stack placement-actions-cluster" style="width: 100%; display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-        <button class="hud-btn placement-accept" style="width: 100%; justify-content: center; min-height: 44px; padding: 12px 0; font-weight: 700; border: none; background: var(--accent-gold, #a5b4fc); color: #080a0f; border-radius: var(--radius-btn, 10px);">${t('placement.start_at', { level }, `Start at ${level}`)}</button>
+        <button class="hud-btn placement-accept" style="width: 100%; justify-content: center; min-height: 44px; padding: 12px 0; font-weight: 700; border: none; background: var(--accent-gold, #a5b4fc); color: var(--bg-canvas); border-radius: var(--radius-btn, 10px);">${t('placement.start_at', { level }, `Start at ${level}`)}</button>
         <div style="display: flex; flex-wrap: wrap; gap: 8px 10px; justify-content: center; margin-top: 6px;">
           ${CEFR_ORDER.filter(l => l !== level).map(l => `<button class="hud-btn placement-pick" data-level="${l}" style="padding: 6px 14px; min-height: 44px; min-width: 44px; border: 1px solid var(--border-hairline); border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center; justify-content: center;">${l}</button>`).join('')}
         </div>

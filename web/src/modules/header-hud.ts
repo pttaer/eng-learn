@@ -511,7 +511,7 @@ export class HeaderHUD {
         </div>
         <div class="apple-modal-footer" style="display: flex; flex-direction: row !important; gap: 10px; width: 100%;">
           <button type="button" class="apple-bottom-close-btn btn-modal-close" style="flex: 1 1 0; min-width: 0; width: auto !important;">${t('common.cancel', undefined, 'Cancel')}</button>
-          <button type="button" class="hud-btn btn-modal-done" style="flex: 1; justify-content: center; min-height: 44px; font-weight: 700; border: none; background: var(--accent-gold, #a5b4fc); color: #080a0f; border-radius: var(--radius-btn, 10px);">${t('common.done', undefined, 'Done')}</button>
+          <button type="button" class="hud-btn btn-modal-done" style="flex: 1; justify-content: center; min-height: 44px; font-weight: 700; border: none; background: var(--accent-gold, #a5b4fc); color: var(--bg-canvas); border-radius: var(--radius-btn, 10px);">${t('common.done', undefined, 'Done')}</button>
         </div>
       </div>
     `;
@@ -767,7 +767,7 @@ export class HeaderHUD {
             <div style="font-size: var(--font-h4); line-height: 1.6; color: var(--ink-primary); margin-bottom: 8px; white-space: pre-line;">${options.message}</div>
           </div>
           <div class="action-stack" style="display: flex; flex-direction: column; gap: 12px; width: 100%; margin-top: 12px;">
-            <button type="button" class="hud-btn btn-confirm-cancel apple-press" style="width: 100%; min-height: 46px; justify-content: center; padding: 12px; font-weight: 700; background: var(--accent-gold, #f59e0b); color: #080a0f; border: 1px solid var(--accent-gold, #f59e0b); border-radius: var(--radius-btn, 10px);">
+            <button type="button" class="hud-btn btn-confirm-cancel apple-press" style="width: 100%; min-height: 46px; justify-content: center; padding: 12px; font-weight: 700; background: var(--accent-gold, #f59e0b); color: var(--bg-canvas); border: 1px solid var(--accent-gold, #f59e0b); border-radius: var(--radius-btn, 10px);">
               ${cancelLabel}
             </button>
             <button type="button" class="hud-btn btn-confirm-proceed apple-press" style="width: 100%; min-height: 46px; justify-content: center; padding: 12px; font-weight: 600; color: var(--urgent, #ef4444); border: none; border-radius: var(--radius-btn, 10px); background: rgba(239, 68, 68, 0.08);">

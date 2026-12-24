@@ -2883,6 +2883,7 @@ body.zen-active,
 }
 
 .vault-timer-badge {
+  flex-shrink: 0;
   font-family: var(--font-mono);
   font-weight: 800;
   font-size: var(--font-h4);

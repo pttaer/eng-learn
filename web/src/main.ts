@@ -616,10 +616,10 @@ class App {
           <h2 style="font-family: var(--font-mono); font-size: var(--font-h2); font-weight: 700; margin-bottom: 16px;">
             ${moduleName}
           </h2>
-          <div style="border-top: 1px solid rgba(255, 255, 255, 0.12); border-bottom: 1px solid rgba(255, 255, 255, 0.12); width: 100%; padding: 16px 0; margin-bottom: 16px; display: flex; justify-content: space-around;">
+          <div style="border-top: 1px solid var(--border-hairline); border-bottom: 1px solid var(--border-hairline); width: 100%; padding: 16px 0; margin-bottom: 16px; display: flex; justify-content: space-around;">
             <div>
               <div class="telemetry-label">${t('nav.daily_streak', undefined, 'STREAK')}</div>
-              <div class="telemetry-value" style="font-size: var(--font-h3);">${ProgressionEngine.getState().streak} ${t('common.days', undefined, 'DAYS')}</div>
+              <div class="telemetry-value" style="font-size: var(--font-h3);">${ProgressionEngine.getState().streak}</div>
             </div>
             <div>
               <div class="telemetry-label">${t('completion.total_reviews', undefined, 'TOTAL REVIEWS')}</div>

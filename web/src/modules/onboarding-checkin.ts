@@ -576,7 +576,7 @@ export class OnboardingCheckin {
         <button type="button" class="hud-btn onboard-back-btn" style="min-height: 44px; padding: 0 16px; border: 1px solid var(--border-hairline); border-radius: var(--radius-btn, 10px); color: var(--ink-secondary);">
           ${t('onboard.back', undefined, 'Back')}
         </button>
-        <button type="button" class="hud-btn onboard-next-btn" style="flex: 1; justify-content: center; min-height: 44px; padding: 12px 16px; font-weight: 700; border: none; background: var(--accent-gold, #a5b4fc); color: #080a0f; border-radius: var(--radius-btn, 10px);">
+        <button type="button" class="hud-btn onboard-next-btn" style="flex: 1; justify-content: center; min-height: 44px; padding: 12px 16px; font-weight: 700; border: none; background: var(--accent-gold, #a5b4fc); color: var(--bg-canvas); border-radius: var(--radius-btn, 10px);">
           ${t('common.next', undefined, 'Next')}
         </button>
       </div>

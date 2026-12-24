@@ -3565,7 +3565,7 @@ html[data-motion="reduce"] .dossier-workspace {
 .lexicon-root-value {
   font-family: var(--font-mono, monospace);
   font-size: var(--text-xs, 12px);
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--bg-surface-sunk);
   padding: 8px 12px;
   border: none;
   border-radius: 3px;
@@ -3627,7 +3627,7 @@ html[data-motion="reduce"] .dossier-workspace {
 .lexicon-drawer-footer {
   padding: var(--space-16, 16px) var(--space-20, 20px);
   border-top: 1px solid var(--border-hairline, #1f1f23);
-  background: rgba(0, 0, 0, 0.35);
+  background: var(--bg-surface-sunk);
   display: flex;
   flex-direction: column;
   gap: var(--space-8, 8px);
@@ -3916,6 +3916,11 @@ html[data-motion="reduce"] .dossier-workspace {
   letter-spacing: -0.02em;
 }
 
+.blitz-summary-card .blitz-summary-title {
+  width: 100%;
+  text-align: center;
+}
+
 .blitz-ready-desc {
   font-family: var(--font-sans, system-ui);
   font-size: var(--font-body);
@@ -3934,7 +3939,7 @@ html[data-motion="reduce"] .dossier-workspace {
 }
 
 .blitz-mechanic-card {
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--bg-surface-sunk);
   border: none;
   border-radius: 6px;
   padding: 16px 12px;
@@ -3987,7 +3992,7 @@ html[data-motion="reduce"] .dossier-workspace {
   width: 100%;
   max-width: 340px;
   background: var(--accent-gold, #ca8a04);
-  color: #080a0f;
+  color: var(--bg-canvas);
   font-family: var(--font-sans);
   font-size: var(--font-body);
   font-weight: 700;
@@ -4042,7 +4047,7 @@ html[data-motion="reduce"] .dossier-workspace {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(0, 0, 0, 0.4);
+  background: var(--bg-surface-sunk);
   border: none;
   border-radius: 8px;
   padding: 10px 24px;
@@ -4091,7 +4096,7 @@ html[data-motion="reduce"] .dossier-workspace {
 }
 
 .metric-accuracy {
-  color: #22c55e;
+  color: var(--good);
 }
 
 /* Circular SVG Timer */
@@ -4304,6 +4309,15 @@ html[data-motion="reduce"] .dossier-workspace {
   user-select: none;
 }
 
+.blitz-choice-btn .choice-text {
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+  text-align: center;
+}
+
 @media (hover: hover){
 
 .blitz-choice-btn:hover {
@@ -4442,7 +4456,7 @@ html[data-motion="reduce"] .dossier-workspace {
 }
 
 .stat-val.highlight-green {
-  color: #22c55e;
+  color: var(--good);
 }
 
 .stat-val.highlight-gold {
@@ -4450,7 +4464,7 @@ html[data-motion="reduce"] .dossier-workspace {
 }
 
 .stat-val.highlight-purple {
-  color: #c084fc;
+  color: var(--accent-gold);
 }
 
 .stat-sub {
@@ -7091,7 +7105,7 @@ html[data-motion="reduce"] .mediation-dossier-shell * {
     padding: 10px 16px;
     border-radius: 28px;
     background: var(--accent-gold, #f59e0b);
-    color: #080a0f;
+    color: var(--bg-canvas);
     font-weight: 800;
     font-size: var(--font-body-compact);
     border: none;

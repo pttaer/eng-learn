@@ -172,7 +172,7 @@ export class MistakeVault {
         <p style="font-size: var(--font-body-compact); color: var(--ink-secondary); margin: 0 0 12px 0; line-height: 1.45;">
           ${t('vault.hero_desc', { count: trapCount }, 'Khắc phục 11 bẫy chuyển di: discuss about, although... but, there have, informations, open light, plays indispensable role...')}
         </p>
-        <button type="button" class="vault-btn-primary btn-start-l1-loop" style="width: 100%; justify-content: center; background: var(--accent-gold, #ca8a04); color: #000; font-weight: 700; border: none; border-radius: var(--radius-btn, 10px); min-height: 44px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; touch-action: manipulation;">
+        <button type="button" class="vault-btn-primary btn-start-l1-loop" style="width: 100%; justify-content: center; background: var(--accent-gold, #ca8a04); color: var(--bg-canvas); font-weight: 700; border: none; border-radius: var(--radius-btn, 10px); min-height: 44px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; touch-action: manipulation;">
           ${icon('zap', 18)} ${t('vault.start_l1_loop', undefined, 'Chém bẫy phản xạ ngay (60s) →')}
         </button>
       </div>
@@ -432,7 +432,7 @@ export class MistakeVault {
           <p style="color: var(--ink-muted); margin-bottom: 24px; font-size: var(--font-body-compact); line-height: 1.45;">
             ${t('vault.remediation_complete_desc', undefined, 'Phản xạ ngôn ngữ của bạn đã được hiệu chỉnh: loại bỏ hoàn toàn các lỗi dịch thô discuss about, although... but, there have.')}
           </p>
-          <button type="button" class="vault-btn-primary btn-back-home" style="border-radius: var(--radius-btn, 10px); min-height: 44px; padding: 10px 24px; font-weight: 700; background: var(--accent-gold); color: #000; border: none; cursor: pointer;">
+          <button type="button" class="vault-btn-primary btn-back-home" style="border-radius: var(--radius-btn, 10px); min-height: 44px; padding: 10px 24px; font-weight: 700; background: var(--accent-gold); color: var(--bg-canvas); border: none; cursor: pointer;">
             ${t('vault.back_to_vault', undefined, '← Về Mistake Vault')}
           </button>
         </div>
@@ -461,11 +461,6 @@ export class MistakeVault {
       <div class="vault-drill-card" style="padding: 16px;">
         <div class="drill-instructions" style="margin-bottom: 12px; font-weight: 600; color: var(--ink-primary);">${drill.prompt}</div>
 
-        <!-- Shown once answered: it names the mistake, so showing it first would give the answer away -->
-        <div class="l1-root-cause" hidden style="padding: 10px 12px; background: var(--bg-surface-sunk, rgba(0,0,0,0.25)); border-radius: var(--radius-squircle-sm, 10px); margin-bottom: 16px; font-size: var(--font-kicker); line-height: 1.5; color: var(--ink-secondary);">
-          <strong style="color: var(--accent-gold);">${t('vault.l1_root_cause', undefined, 'Nguyên nhân nhầm')}:</strong> ${drill.contrastiveAnalysis}
-        </div>
-
         <!-- 1-Thumb One-Touch Choice Options -->
         <div class="drill-options-grid" style="margin-bottom: 14px; display: grid; gap: 8px;">
           <div style="font-size: var(--font-kicker); font-weight: 700; color: var(--accent-gold); letter-spacing: 0.05em; text-transform: uppercase;">
@@ -486,11 +481,16 @@ export class MistakeVault {
           <summary style="font-size: 12px; color: var(--ink-muted); cursor: pointer; padding: 4px 0;">${t('vault.keyboard_mode_summary', undefined, 'Or type correction yourself (Keyboard mode)...')}</summary>
           <div class="drill-input-group" style="display: flex; gap: 8px; margin-top: 8px;">
             <input type="text" class="vault-text-input l1-input" aria-label="${t('vault.input_l1_aria', undefined, 'Type the natural English correction')}" placeholder="${t('vault.input_l1_placeholder', undefined, 'Type the natural English sentence...')}" style="min-height: 44px; flex: 1; padding: 0 12px; border-radius: var(--radius-btn, 10px); background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--ink-primary);" />
-            <button type="button" class="vault-btn-submit btn-verify-l1" style="min-height: 44px; border-radius: var(--radius-btn, 10px); padding: 0 16px; background: var(--accent-gold); color: #000; font-weight: 700; border: none; cursor: pointer;">${icon('check', 16)} ${t('common.verify', undefined, 'Check')}</button>
+            <button type="button" class="vault-btn-submit btn-verify-l1" style="min-height: 44px; border-radius: var(--radius-btn, 10px); padding: 0 16px; background: var(--accent-gold); color: var(--bg-canvas); font-weight: 700; border: none; cursor: pointer;">${icon('check', 16)} ${t('common.verify', undefined, 'Check')}</button>
           </div>
         </details>
 
         <div class="l1-feedback-mount" style="min-height: 24px; margin-top: 14px;"></div>
+
+        <!-- Shown once answered: it names the mistake, so showing it first would give the answer away -->
+        <div class="l1-root-cause" hidden style="padding: 10px 12px; background: var(--bg-surface-sunk, rgba(0,0,0,0.25)); border-radius: var(--radius-squircle-sm, 10px); margin-bottom: 16px; font-size: var(--font-kicker); line-height: 1.5; color: var(--ink-secondary);">
+          <strong style="color: var(--accent-gold);">${t('vault.l1_root_cause', undefined, 'Nguyên nhân nhầm')}:</strong> ${drill.contrastiveAnalysis}
+        </div>
       </div>
 
       <div class="apple-modal-footer" style="margin-top: 14px;">
@@ -511,7 +511,9 @@ export class MistakeVault {
     let missed = false;
     const handleEvaluation = (userAnswer: string) => {
       if (solved) return;
-      container.querySelector('.l1-root-cause')?.removeAttribute('hidden');
+      const rootCause = container.querySelector<HTMLElement>('.l1-root-cause');
+      rootCause?.removeAttribute('hidden');
+      requestAnimationFrame(() => rootCause?.scrollIntoView({ block: 'nearest' }));
       const normalizeInput = (str: string) => str
         .toLowerCase()
         .replace(/[’‘]/g, "'")
@@ -542,7 +544,7 @@ export class MistakeVault {
             <div style="padding: 12px; background: var(--good-soft, rgba(34,197,94,0.12)); border-left: 3px solid var(--good, #22c55e); border-radius: 6px; color: var(--ink-good, #22c55e); font-size: var(--font-body-compact); margin-bottom: 10px; line-height: 1.45;">
               <b>${missed ? t('vault.drill_correct', undefined, '✓ CORRECT!') : t('vault.correct_xp', { xp: 25 }, '✓ CHÍNH XÁC (+25 XP)!')}</b> ${drill.vietnameseExplanation}
             </div>
-            <button type="button" class="vault-btn-primary btn-next-l1" style="width: 100%; justify-content: center; border-radius: var(--radius-btn, 10px); min-height: 44px; font-weight: 700; background: var(--good, #22c55e); color: #000; border: none; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+            <button type="button" class="vault-btn-primary btn-next-l1" style="width: 100%; justify-content: center; border-radius: var(--radius-btn, 10px); min-height: 44px; font-weight: 700; background: var(--good, #22c55e); color: var(--bg-canvas); border: none; cursor: pointer; display: flex; align-items: center; gap: 8px;">
               ${drillIdx + 1 < drills.length ? t('vault.next_drill', { current: drillIdx + 2, total: drills.length }, `Tiếp tục bài ${drillIdx + 2}/${drills.length} →`) : t('vault.finish_drills', undefined, 'Finish')}
             </button>
           `;

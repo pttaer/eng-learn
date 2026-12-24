@@ -222,7 +222,7 @@ export class BlitzDossier {
 
         <div class="blitz-badge-cluster">
           <span class="blitz-glow-badge">${icon('zap', 12)} ${t('blitz.rapid_recall', undefined, 'Rapid Recall Drill')}</span>
-          <span class="blitz-high-score-badge">${t('blitz.best_score', undefined, 'Best Score:')} <strong>${this.highScore.toLocaleString()} pts</strong></span>
+          <span class="blitz-high-score-badge">${t('blitz.best_score', undefined, 'Best Score:')} <strong>${this.highScore.toLocaleString()}</strong></span>
         </div>
 
         <h1 class="blitz-ready-title" id="blitz-ready-title">${t('blitz.subtitle')}</h1>
