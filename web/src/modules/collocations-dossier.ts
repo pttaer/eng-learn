@@ -3,6 +3,8 @@ import { orderForLearner } from '../core/level-filter';
 import { icon } from '../utils/icons';
 import { AtomicCard } from '../core/atomic-card';
 import { SRSEngine } from '../core/srs-engine';
+import { ProgressionEngine } from '../core/progression-engine';
+import { UndoManager } from '../core/undo-manager';
 import { StorageManager } from '../utils/storage';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { MotionEngine } from '../core/motion-engine';
@@ -38,6 +40,8 @@ export class CollocationsDossier {
   private viewMode: CollocationViewMode = 'drill';
   private currentPage: number = 1;
   private pageSize: number = 50;
+  /** Due cards change while the learner is elsewhere, so each visit builds the due list again. */
+  private isStale: boolean = false;
   public onBatchComplete?: () => void;
 
   constructor() {
@@ -69,14 +73,20 @@ export class CollocationsDossier {
       .replace(/'/g, '&#039;');
   }
 
+  /** The due queue only applies while not searching: a search looks through every phrase. */
+  private isDueQueue(): boolean {
+    return this.viewMode === 'drill' && this.activeCategory === 'DUE' && this.searchQuery.trim() === '';
+  }
+
   private filterCards(): void {
+    this.isStale = false;
     // Practice follows the learner's level; the dictionary keeps its fixed order
     const rawDeck = this.viewMode === 'drill'
       ? orderForLearner(collocationsData as CollocationItem[], StorageManager.getSkillLevel('vocab'), item => item.category)
       : collocationsData as CollocationItem[];
     let list: CollocationItem[] = [];
 
-    if (this.viewMode === 'drill' && this.activeCategory === 'DUE') {
+    if (this.isDueQueue()) {
       // Due reviews span every level: raising or lowering the level never hides a scheduled card
       const states = StorageManager.loadState().cardStates;
       list = SRSEngine.getDueCards(rawDeck, states, 20);
@@ -88,7 +98,7 @@ export class CollocationsDossier {
     }
 
     if (this.searchQuery.trim().length > 0) {
-      const q = this.searchQuery.toLowerCase();
+      const q = this.searchQuery.trim().toLowerCase();
       list = list.filter(item =>
         item.phrase.toLowerCase().includes(q) ||
         item.vietnamese.toLowerCase().includes(q)
@@ -101,6 +111,7 @@ export class CollocationsDossier {
   }
 
   public render(): HTMLElement {
+    if (this.isStale && this.isDueQueue()) this.filterCards();
     const total = (collocationsData as CollocationItem[]).length;
     
     const isMobile = typeof window !== 'undefined' && (window.innerWidth <= 768 || (typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 768px)').matches));
@@ -217,7 +228,7 @@ export class CollocationsDossier {
                       <button class="hud-btn btn-speak-colloc" data-phrase="${this.escapeHtml(item.phrase)}" title="${t('colloc.listen_title', { phrase: item.phrase }, `Listen to pronunciation [${item.phrase}]`)}" aria-label="${t('action.pronounce', undefined, 'Listen to pronunciation')}">${icon('volume')}</button>
                     </td>
                     <td class="lexicon-col-status">
-                      <span class="colloc-status-badge status-${statusBadge.toLowerCase()}">${statusBadge}</span>
+                      <span class="colloc-status-badge status-${statusBadge.toLowerCase()}">${t('card.status_' + statusBadge.toLowerCase(), undefined, statusBadge)}</span>
                     </td>
                     <td class="lexicon-col-drill">
                       <button class="hud-btn btn-drill-row" data-id="${item.id}" title="${t('action.practice')}">${t('colloc.drill_btn')}</button>
@@ -230,7 +241,7 @@ export class CollocationsDossier {
         </div>
         <div class="lexicon-pagination-bar">
           <button class="hud-btn page-btn-prev" ${this.currentPage <= 1 ? 'disabled' : ''}>${icon('arrowLeft')} ${t('colloc.prev_50')}</button>
-          <span class="telemetry-value page-indicator">${t('colloc.page_info', { current: this.currentPage, total: totalPages })} (${totalItems > 0 ? startIndex + 1 : 0}–${endIndex} of ${totalItems})</span>
+          <span class="telemetry-value page-indicator">${t('colloc.page_info', { current: this.currentPage, total: totalPages })} (${totalItems > 0 ? startIndex + 1 : 0}–${endIndex} / ${totalItems})</span>
           <button class="hud-btn page-btn-next" ${this.currentPage >= totalPages ? 'disabled' : ''}>${t('colloc.next_50')} ${icon('arrowRight')}</button>
         </div>
       </div>
@@ -446,6 +457,18 @@ export class CollocationsDossier {
     const nextCardState = SRSEngine.rateCard(srsState, cardId, rating);
     StorageManager.setCardState(cardId, nextCardState);
 
+    ProgressionEngine.recordActivity('srs', 1);
+
+    const prevList = this.currentList;
+    const prevIndex = this.currentIndex;
+    UndoManager.register(t('colloc.rated_undo', undefined, 'Collocation rated'), () => {
+      StorageManager.undoReview(cardId, srsState);
+      if (this.isStale || !this.container.isConnected || this.viewMode !== 'drill') return;
+      this.currentList = prevList;
+      this.currentIndex = prevIndex;
+      this.navigateCard(0);
+    });
+
     const item = this.currentList.find(i => i.id === cardId);
     const levelToAdvance = (item?.cefrLevel as Cefr) || (this.activeLevel !== 'ALL' ? this.activeLevel : StorageManager.getSkillLevel('vocab'));
 
@@ -461,9 +484,10 @@ export class CollocationsDossier {
     }
 
     // A due card leaves the queue once remembered; the batch ends when none are left
-    if (this.activeCategory === 'DUE') {
+    if (this.isDueQueue()) {
       this.currentList = this.currentList.filter(i => i.id !== cardId);
       if (this.currentList.length === 0) {
+        UndoManager.dismiss();
         this.filterCards();
         this.navigateCard(0);
         if (this.onBatchComplete) {
@@ -532,6 +556,7 @@ export class CollocationsDossier {
   }
 
   public teardown(): void {
+    this.isStale = true;
     HeaderHUD.setContextualDock(null);
   }
 }
