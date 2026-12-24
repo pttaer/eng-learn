@@ -355,6 +355,8 @@ export class ReadingDossier {
   private currentArticleIndex: number = 0;
   private currentPass: ReadingPass = 1;
   private miningCardIndex: number = 0;
+  /** Word cards of the open article, in play order; a forgotten card is played again. */
+  private miningQueue: { articleId: string; cards: any[] } | null = null;
   private currentCardHandle: any = null;
   private skimTimerInterval: any = null;
   private skimSecondsRemaining: number = 60;
@@ -1251,7 +1253,14 @@ export class ReadingDossier {
     });
   }
 
-  private renderPass3SentenceMining(slot: Element, miningCards: any[]): void {
+  private renderPass3SentenceMining(slot: Element, articleCards: any[]): void {
+    const articleId = this.articles[this.currentArticleIndex].id;
+    if (this.miningQueue?.articleId !== articleId) {
+      this.miningQueue = { articleId, cards: articleCards };
+      this.miningCardIndex = 0;
+    }
+    const miningCards = this.miningQueue!.cards;
+    if (this.miningCardIndex >= miningCards.length) this.miningCardIndex = 0;
     if (miningCards.length === 0) {
       slot.innerHTML = `<div class="empty-state-notice"><div class="telemetry-label">${t('reading.no_mining', undefined, 'NO VOCABULARY CARDS')}</div></div>`;
       return;
@@ -1282,25 +1291,25 @@ export class ReadingDossier {
     this.currentCardHandle = AtomicCard.create({
       id: item.id,
       pillar: 'READ',
-      category: `i+1 MINING · ${item.partOfSpeech.toUpperCase()}`,
+      category: `${t('reading.word_card', undefined, 'WORD')} · ${item.partOfSpeech.toUpperCase()}`,
       indexStr: `${this.miningCardIndex + 1} / ${miningCards.length}`,
       statusBadge,
       front: {
-        promptLabel: `CONTEXTUAL TARGET // ${item.partOfSpeech.toUpperCase()}`,
+        promptLabel: t('reading.word_card_prompt', undefined, 'WHAT DOES IT MEAN HERE?'),
         mainText: item.targetWord,
         subText: `"${item.contextSentence}"`
       },
       back: {
-        promptLabel: 'DEFINITION & ETYMOLOGY',
+        promptLabel: t('reading.word_card_answer', undefined, 'MEANING & ORIGIN'),
         definition: item.definition,
         vietnamese: item.vietnamese,
         example: item.contextSentence,
-        subText: `Collocations: ${item.collocations.join(', ')} • ${item.etymology}`,
+        subText: `${t('vocab.lbl_collocates', undefined, 'Collocates')}: ${item.collocations.join(', ')} • ${item.etymology}`,
         ipa: item.ipa
       },
       audioText: item.targetWord,
       onRate: (rating: 'again' | 'good') => {
-        this.handleRate(item.id, rating, miningCards.length);
+        this.handleRate(item.id, rating);
       }
     });
 
@@ -1313,12 +1322,25 @@ export class ReadingDossier {
     });
   }
 
-  private handleRate(cardId: string, rating: 'again' | 'good', total: number): void {
+  private handleRate(cardId: string, rating: 'again' | 'good'): void {
     const srsState = StorageManager.getCardState(cardId);
     const nextCardState = SRSEngine.rateCard(srsState, cardId, rating);
     StorageManager.setCardState(cardId, nextCardState);
 
-    this.miningCardIndex = (this.miningCardIndex + 1) % total;
+    const queue = this.miningQueue;
+    if (!queue) return;
+    if (rating === 'again' && queue.cards.length > 1) {
+      queue.cards = SRSEngine.requeue(queue.cards, this.miningCardIndex);
+    } else if (rating === 'good') {
+      this.miningCardIndex += 1;
+    }
+    if (this.miningCardIndex >= queue.cards.length) {
+      // Every word is done: go on to the summary
+      this.miningQueue = null;
+      this.miningCardIndex = 0;
+      this.switchPass(4);
+      return;
+    }
     const slot = this.container.querySelector('.reading-content-slot');
     if (slot) {
       const article = this.articles[this.currentArticleIndex];
