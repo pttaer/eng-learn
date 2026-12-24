@@ -54,7 +54,9 @@ const deps = {
   '../core/cefr': cefr,
   './cefr': cefr,
   '../core/skill-tree-data': treeData,
-  './srs-engine': {}
+  './srs-engine': {},
+  './streak': load('utils/streak.ts'),
+  '../utils/backup-keys': load('utils/backup-keys.ts')
 };
 
 // Stage storage module proxy for mutual reference
@@ -71,21 +73,9 @@ const { ProfileSyncEngine } = syncMod;
 const { StorageManager, CURRENT_VERSION } = storageMod;
 StorageManager.registerSyncEngine(ProfileSyncEngine);
 
-console.log('=== TEST 1: IELTS Key Detection & Checksum Invariants ===');
+console.log('=== TEST 1: Checksum Invariants ===');
 
 assert.strictEqual(ProfileSyncEngine.SCHEMA_VERSION, 5, 'Schema version must be 5');
-assert.strictEqual(ProfileSyncEngine.isIeltsKey('ieltsDiagnosticProfile'), true);
-assert.strictEqual(ProfileSyncEngine.isIeltsKey('IELTS_STATE'), true);
-assert.strictEqual(ProfileSyncEngine.isIeltsKey('IELTS_DIAGNOSTIC_PROFILE'), true);
-assert.strictEqual(ProfileSyncEngine.isIeltsKey('cd_ielts_scratchpad_draft'), true);
-assert.strictEqual(ProfileSyncEngine.isIeltsKey('cd_ielts_theme'), true);
-assert.strictEqual(ProfileSyncEngine.isIeltsKey('attempts'), true);
-assert.strictEqual(ProfileSyncEngine.isIeltsKey('readiness'), true);
-assert.strictEqual(ProfileSyncEngine.isIeltsKey('diagnosticResult'), true);
-assert.strictEqual(ProfileSyncEngine.isIeltsKey('writingDrafts'), true);
-assert.strictEqual(ProfileSyncEngine.isIeltsKey('speakingTakes'), true);
-assert.strictEqual(ProfileSyncEngine.isIeltsKey('STARK_ENG_STATE'), false);
-assert.strictEqual(ProfileSyncEngine.isIeltsKey('eng_music_volume'), false);
 
 const hash1 = ProfileSyncEngine.computeChecksum('{"test":123}');
 const hash2 = ProfileSyncEngine.computeChecksum('{"test":123}');
@@ -93,7 +83,7 @@ const hash3 = ProfileSyncEngine.computeChecksum('{"test":124}');
 assert.strictEqual(hash1, hash2, 'Checksum must be deterministic');
 assert.notStrictEqual(hash1, hash3, 'Checksum must change on payload mutation');
 assert.strictEqual(hash1.length, 8, 'Checksum must be 8 hex characters');
-console.log('PASSED: Key detection and checksum invariants verified.\n');
+console.log('PASSED: Checksum invariants verified.\n');
 
 console.log('=== TEST 2: Unified Profile Export (v5 Envelope) ===');
 
@@ -120,22 +110,6 @@ baseState.habitProgress[1] = { completed: true, completedTasks: [0, 1, 2], compl
 baseState.totalCardsReviewed = 42;
 StorageManager.saveState(baseState);
 
-// Seed mock IELTS keys
-localStorage.setItem('IELTS_STATE', JSON.stringify({
-  attempts: [
-    { skill: 'reading', itemId: 'cam18-t1-p1', date: '2026-10-13T10:00:00.000Z', band: 7.5, raw: 34, of: 40, mock: true }
-  ]
-}));
-localStorage.setItem('ieltsDiagnosticProfile', JSON.stringify({
-  timestamp: 1760000000,
-  score: 16,
-  percentage: 80,
-  bandEstimate: 'Band 7.0+'
-}));
-localStorage.setItem('writingDrafts', JSON.stringify({
-  t1Draft: 'Overall, the provided bar chart reveals a substantial upward trajectory...'
-}));
-
 // Export profile
 const exportedJson = StorageManager.exportUnifiedProfile(false);
 const exportedObj = JSON.parse(exportedJson);
@@ -153,12 +127,6 @@ assert.strictEqual(exportedObj.singularity.learnerLevel, 'B2');
 assert.ok(exportedObj.singularity.cardStates['card-colloc-101']);
 assert.strictEqual(exportedObj.singularity.streak.currentStreak, 4);
 
-// Check ielts content
-assert.ok(exportedObj.ielts['IELTS_STATE']);
-assert.strictEqual(exportedObj.ielts['IELTS_STATE'].attempts.length, 1);
-assert.strictEqual(exportedObj.ielts['IELTS_STATE'].attempts[0].band, 7.5);
-assert.ok(exportedObj.ielts['ieltsDiagnosticProfile']);
-assert.ok(exportedObj.ielts['writingDrafts']);
 console.log('PASSED: Unified Profile Export (v5 Envelope) verified.\n');
 
 console.log('=== TEST 3: Unified Profile Import (Overwrite Mode) ===');
@@ -174,7 +142,6 @@ assert.strictEqual(overwriteResult.mode, 'overwrite');
 assert.strictEqual(overwriteResult.detectedVersion, 5);
 assert.strictEqual(overwriteResult.migratedFromLegacy, false);
 assert.strictEqual(overwriteResult.itemsRestored.singularityCards, 1);
-assert.strictEqual(overwriteResult.itemsRestored.ieltsKeys, 3);
 
 // Verify restored Singularity state
 const restoredState = StorageManager.loadState();
@@ -183,15 +150,9 @@ assert.strictEqual(restoredState.streak.currentStreak, 4);
 assert.strictEqual(restoredState.totalCardsReviewed, 42);
 assert.ok(restoredState.cardStates['card-colloc-101']);
 
-// Verify restored IELTS localStorage state
-const restoredIeltsState = JSON.parse(localStorage.getItem('IELTS_STATE'));
-assert.strictEqual(restoredIeltsState.attempts.length, 1);
-assert.strictEqual(restoredIeltsState.attempts[0].itemId, 'cam18-t1-p1');
-
 // Verify dispatched events
 assert.ok(dispatchedEvents.some(e => e.type === 'eng-storage-update'), 'eng-storage-update dispatched');
 assert.ok(dispatchedEvents.some(e => e.type === 'learner-level-change'), 'learner-level-change dispatched');
-assert.ok(dispatchedEvents.some(e => e.type === 'ielts-storage-update'), 'ielts-storage-update dispatched');
 assert.ok(dispatchedEvents.some(e => e.type === 'storage'), 'storage event dispatched');
 console.log('PASSED: Overwrite mode restoration and event dispatch verified.\n');
 
@@ -218,13 +179,7 @@ existingState.habitProgress[1] = { completed: false, completedTasks: [0] };
 existingState.totalCardsReviewed = 10;
 StorageManager.saveState(existingState);
 
-localStorage.setItem('IELTS_STATE', JSON.stringify({
-  attempts: [
-    { skill: 'listening', itemId: 'sec-1', date: '2026-10-12T08:00:00.000Z', band: 6.5 }
-  ]
-}));
-
-// Incoming profile has card A (with higher review count) and card B, plus higher level B2, plus different attempt
+// Incoming profile has card A (with higher review count) and card B, plus higher level B2
 const incomingProfile = {
   version: 5,
   metadata: {
@@ -263,14 +218,6 @@ const incomingProfile = {
       2: { completed: true, completedTasks: [0], completedAt: 1760000000 }
     },
     totalCardsReviewed: 50
-  },
-  ielts: {
-    IELTS_STATE: {
-      attempts: [
-        { skill: 'reading', itemId: 'cam18-t1-p1', date: '2026-10-14T09:00:00.000Z', band: 8.0 }
-      ]
-    },
-    writingDrafts: { t2Essay: 'Technology has irrevocably transformed education.' }
   }
 };
 
@@ -297,15 +244,6 @@ assert.ok(mergedState.habitProgress[2]);
 // 6. Total cards reviewed maxed
 assert.strictEqual(mergedState.totalCardsReviewed, 50);
 
-// 7. IELTS attempts union without duplicates
-const mergedIelts = JSON.parse(localStorage.getItem('IELTS_STATE'));
-assert.strictEqual(mergedIelts.attempts.length, 2, 'Both unique attempts must be present');
-const skills = mergedIelts.attempts.map(a => a.skill);
-assert.ok(skills.includes('listening'));
-assert.ok(skills.includes('reading'));
-
-// 8. Other IELTS keys restored
-assert.ok(localStorage.getItem('writingDrafts'));
 console.log('PASSED: Merge mode state union and deduplication verified.\n');
 
 console.log('=== TEST 5: Backward Compatibility with Legacy Backups (v1 - v4) ===');

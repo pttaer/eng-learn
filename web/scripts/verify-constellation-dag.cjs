@@ -52,10 +52,10 @@ assert.ok(
   "BRANCH_TO_SKILL must map 'mediation' branch to an active skill level"
 );
 
-// Assert 6-column grid in skill-tree-view.ts
+// 6 branches laid out as a 3-column grid in skill-tree-view.ts
 assert.ok(
-  treeViewSrc.includes('repeat(6, 1fr)'),
-  "skill-tree-view.ts must configure .branches-summary-grid to repeat(6, 1fr)"
+  treeViewSrc.includes('repeat(3, 1fr)'),
+  "skill-tree-view.ts must configure .branches-summary-grid to repeat(3, 1fr)"
 );
 
 console.log('✓ Static contracts and 6-branch definitions confirmed.\n');

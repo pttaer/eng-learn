@@ -1,12 +1,11 @@
 /**
- * STARK // Verification Suite: Acoustic Formant Vowel Lab & IELTS Speaking Interlocutor (ENG-106)
+ * STARK // Verification Suite: Acoustic Formant Vowel Lab (ENG-106)
  * Validates:
  * 1. Source Code & Architectural Invariants (Triple-Bus, /ponytail ultra, Non-zero EPSILON)
  * 2. Formant Frequency Estimation (F1/F2) & Sub-Bin Parabolic Peak Interpolation
  * 3. 2D Vowel Space Coordinate Mapping & Vietnamese L1 Drift Biofeedback
  * 4. Minimal Pairs Tri-Factor Acoustic Evaluator (Duration Ratio >= 1.35x, Formant Separation, Coda Burst)
- * 5. Official IELTS 3-Part Examiner State Machine (Part 1, Part 2 60s Prep & 120s Monologue, Part 3, 9-Band Report)
- * 6. Audio Routing, DC-Offset Pop Elimination & Speech Synthesis Hygiene
+ * 5. Audio Routing, DC-Offset Pop Elimination & Speech Synthesis Hygiene
  */
 
 const assert = require('assert');
@@ -28,7 +27,7 @@ function test(name, fn) {
   }
 }
 
-console.log('\n[TEST SUITE] ENG-106: Acoustic Formant Vowel Lab & IELTS Speaking Interlocutor\n');
+console.log('\n[TEST SUITE] ENG-106: Acoustic Formant Vowel Lab\n');
 
 // -----------------------------------------------------------------------------
 // Suite 1: Source Code & Architectural Invariants
@@ -65,22 +64,11 @@ test('MINIMAL_PAIRS_CURRICULUM includes tense-lax vowel and final coda retention
   assert.ok(code.includes('mp-card-cart'), 'contains card/cart coda voicing pair');
 });
 
-test('speaking-dossier.ts supports nation, roleplay, formant, and ielts modes', () => {
+test('speaking-dossier.ts supports nation, roleplay, and formant modes', () => {
   const code = fs.readFileSync(path.join(__dirname, '../src/modules/speaking-dossier.ts'), 'utf8');
-  assert.ok(code.includes("export type SpeakingMode = 'nation' | 'roleplay' | 'formant' | 'ielts';"), 'SpeakingMode includes formant and ielts');
-  assert.ok(code.includes('data-mode="formant"'), 'mode-tab for formant exists');
-  assert.ok(code.includes('data-mode="ielts"'), 'mode-tab for ielts exists');
+  assert.ok(code.includes("export type SpeakingMode = 'nation' | 'roleplay' | 'formant';"), 'SpeakingMode includes formant');
+  assert.ok(code.includes("id: 'formant'"), 'mode sheet offers formant');
   assert.ok(code.includes('renderFormantView'), 'renderFormantView method exists');
-  assert.ok(code.includes('renderIeltsView'), 'renderIeltsView method exists');
-});
-
-test('speaking-dossier.ts implements Part 2 60s prep countdown and 120s monologue timer', () => {
-  const code = fs.readFileSync(path.join(__dirname, '../src/modules/speaking-dossier.ts'), 'utf8');
-  assert.ok(code.includes('ieltsPrepSeconds: number = 60'), '60-second prep countdown defined');
-  assert.ok(code.includes('ieltsMonologueSeconds: number = 120'), '120-second monologue timer defined');
-  assert.ok(code.includes('startIeltsPart2Prep'), 'startIeltsPart2Prep method exists');
-  assert.ok(code.includes('startIeltsPart2Monologue'), 'startIeltsPart2Monologue method exists');
-  assert.ok(code.includes('finishIeltsPart2Monologue'), 'finishIeltsPart2Monologue method exists');
 });
 
 // -----------------------------------------------------------------------------
@@ -420,50 +408,9 @@ test('detects final stop coda release transient (white vs why) with high-frequen
 });
 
 // -----------------------------------------------------------------------------
-// Suite 5: Official IELTS 3-Part Examiner State Machine & Timing
+// Suite 5: Audio Routing, Buffer Hygiene & Reduced Motion Invariants
 // -----------------------------------------------------------------------------
-console.log('\nSuite 5: Official IELTS 3-Part Examiner State Machine & Timing');
-
-test('state machine covers intro -> part1 -> part2_prep -> part2_monologue -> part3 -> completed', () => {
-  const validStages = ['intro', 'part1', 'part2_prep', 'part2_monologue', 'part3', 'completed'];
-  let current = 'intro';
-  assert.strictEqual(current, 'intro');
-  current = 'part1';
-  assert.strictEqual(current, 'part1');
-  current = 'part2_prep';
-  assert.strictEqual(current, 'part2_prep');
-  current = 'part2_monologue';
-  assert.strictEqual(current, 'part2_monologue');
-  current = 'part3';
-  assert.strictEqual(current, 'part3');
-  current = 'completed';
-  assert.strictEqual(current, 'completed');
-  assert.strictEqual(validStages.length, 6);
-});
-
-test('part 2 preparation timer initializes to 60 seconds and monologue to 120 seconds', () => {
-  const prepSeconds = 60;
-  const monologueSeconds = 120;
-  assert.strictEqual(prepSeconds, 60, 'Preparation countdown must be 60 seconds');
-  assert.strictEqual(monologueSeconds, 120, 'Individual monologue budget must be 120 seconds');
-});
-
-test('computes calibrated 4-criterion IELTS Band Score rounded to nearest 0.5', () => {
-  function computeOverallBand(fc, lr, gra, pr) {
-    const raw = (fc + lr + gra + pr) / 4;
-    return Math.round(raw * 2) / 2;
-  }
-
-  assert.strictEqual(computeOverallBand(7.5, 8.0, 7.5, 7.5), 7.5);
-  assert.strictEqual(computeOverallBand(8.0, 8.0, 8.5, 8.0), 8.0);
-  assert.strictEqual(computeOverallBand(6.5, 6.0, 6.5, 7.0), 6.5);
-  assert.strictEqual(computeOverallBand(9.0, 8.5, 8.5, 8.5), 8.5);
-});
-
-// -----------------------------------------------------------------------------
-// Suite 6: Audio Routing, Buffer Hygiene & Reduced Motion Invariants
-// -----------------------------------------------------------------------------
-console.log('\nSuite 6: Audio Routing, Buffer Hygiene & Reduced Motion Invariants');
+console.log('\nSuite 5: Audio Routing, Buffer Hygiene & Reduced Motion Invariants');
 
 test('playFormantReference connects to voiceBus with non-zero EPSILON', () => {
   const code = fs.readFileSync(path.join(__dirname, '../src/core/audio-synthesizer.ts'), 'utf8');
@@ -477,8 +424,6 @@ test('SpeakingDossier cleans up timers and speech on mode switch or disposal', (
   const code = fs.readFileSync(path.join(__dirname, '../src/modules/speaking-dossier.ts'), 'utf8');
   assert.ok(code.includes('AudioSynthesizer.stopSpeech()'), 'stops speech on mode switch/reset');
   assert.ok(code.includes('stopFormantTracking()'), 'stops formant tracking on switch');
-  assert.ok(code.includes('stopIeltsRecording()'), 'stops ielts recording on switch');
-  assert.ok(code.includes('clearInterval(this.ieltsTimerInterval)'), 'clears ielts timer interval');
 });
 
 // -----------------------------------------------------------------------------
@@ -486,7 +431,7 @@ test('SpeakingDossier cleans up timers and speech on mode switch or disposal', (
 // -----------------------------------------------------------------------------
 console.log(`\nResults: ${passedTests}/${totalTests} assertions passed cleanly.`);
 if (passedTests === totalTests) {
-  console.log('✓ ENG-106 ACOUSTIC FORMANT LAB & IELTS SPEAKING INTERLOCUTOR VERIFICATION PASSED 100%!\n');
+  console.log('✓ ENG-106 ACOUSTIC FORMANT LAB VERIFICATION PASSED 100%!\n');
   process.exit(0);
 } else {
   console.error(`✗ ${totalTests - passedTests} tests failed.`);

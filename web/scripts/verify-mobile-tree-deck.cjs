@@ -181,6 +181,7 @@ class MockElement {
 }
 
 global.document = {
+  documentElement: new MockElement('html'),
   createElement: (tag) => new MockElement(tag),
   getElementById: (id) => null,
   body: new MockElement('body'),
@@ -234,6 +235,7 @@ const treeDataMod = load('core/skill-tree-data.ts', {
   './router': {}
 });
 const storageMod = load('utils/storage.ts', {
+  './streak': load('utils/streak.ts'),
   '../core/cefr': cefrMod,
   '../core/skill-tree-data': treeDataMod
 });
@@ -255,6 +257,7 @@ const constellationEngineMod = load('modules/constellation-engine.ts', {
 const { ConstellationEngine } = constellationEngineMod;
 
 const skillTreeViewMod = load('modules/skill-tree-view.ts', {
+  '../core/app-skin': load('core/app-skin.ts'),
   '../utils/icons': iconsMod,
   animejs: () => {},
   '../core/skill-tree-data': treeDataMod,
@@ -282,7 +285,9 @@ const skillTreeViewMod = load('modules/skill-tree-view.ts', {
   '../utils/storage': storageMod,
   '../core/perspective-canvas': { NebulaCanvas: class { destroy() {} } },
   './constellation-engine': constellationEngineMod,
-  '../core/cefr': cefrMod
+  '../core/cefr': cefrMod,
+  '../core/back-stack': { backStack: { push: () => {}, remove: () => {} } },
+  '../core/preserve-scroll': load('core/preserve-scroll.ts')
 });
 const { SkillTreeView } = skillTreeViewMod;
 
@@ -319,10 +324,8 @@ const el = treeView.render();
 const switcher = el.querySelector('.constellation-view-switcher');
 assert.ok(switcher, 'View switcher component must be rendered');
 
-const mapBtn = el.querySelector('.btn-view-star-map');
-const deckBtn = el.querySelector('.btn-view-skill-deck');
-assert.ok(mapBtn, 'Star Map button must be present in view switcher');
-assert.ok(deckBtn, 'Skill Deck button must be present in view switcher');
+const modes = (el.innerHTML.match(/data-view-mode="(\w+)"/g) || []).map(m => m.slice(16, -1));
+assert.deepStrictEqual(modes, ['deck', 'map', '3d'], 'View switcher must offer List, Star Map and 3D');
 
 // In map mode, constellation-container is present
 assert.ok(el.querySelector('.constellation-container'), 'Constellation SVG map container present in map mode');
@@ -336,8 +339,7 @@ const deckEl = treeView.render();
 assert.ok(deckEl.querySelector('.mobile-skill-deck'), 'Mobile skill deck must be rendered in deck mode');
 assert.strictEqual(deckEl.querySelector('.constellation-container'), null, 'Constellation SVG map container hidden in deck mode');
 
-const deckCardMatches = (deckEl.innerHTML.match(/class="[^"]*deck-branch-card[^"]*"/g) || []).length;
-assert.strictEqual(deckCardMatches, 5, 'Rendered deck must contain exactly 5 branch cards');
+assert.ok(deckEl.querySelector('.mobile-skill-deck').querySelector('.btn-enter-dossier'), 'Deck must render the "Practice by skill" row');
 
 // Verify auto-default on mobile <= 600px
 global.window.innerWidth = 412;
@@ -351,41 +353,17 @@ console.log('=== TEST 3: Touch Target Standards (>= 44x44px Touch Targets) ===')
 // Check CSS rules in hud-base.css
 const hudCssPath = path.join(SRC, 'assets/styles/hud-base.css');
 const hudCss = fs.readFileSync(hudCssPath, 'utf8');
+const stylesDir = path.join(SRC, 'assets/styles');
+const allCss = fs.readdirSync(stylesDir).filter(f => f.endsWith('.css')).map(f => fs.readFileSync(path.join(stylesDir, f), 'utf8')).join('\n');
 
 // 1. CTA Button standard
 assert.ok(hudCss.includes('.btn-enter-dossier'), 'hud-base.css must style .btn-enter-dossier');
 assert.ok(hudCss.includes('min-height: 48px'), 'CTA button must specify min-height: 48px');
 
-// 2. Badges standard (>= 44px)
-assert.ok(hudCss.includes('.deck-badge'), 'hud-base.css must style .deck-badge');
-assert.ok(hudCss.includes('min-height: 44px'), 'Deck badges must specify min-height: 44px');
-assert.ok(hudCss.includes('min-width: 44px'), 'Deck badges must specify min-width: 44px');
-
-// 3. Switcher buttons standard (>= 44px)
-assert.ok(hudCss.includes('.view-switch-btn'), 'hud-base.css must style .view-switch-btn');
-assert.ok(hudCss.includes('min-height: 44px'), 'Switcher buttons must specify min-height: 44px');
-
-// 4. Mobile Skill Deck corner CTA override in ux-c.css (>= 44x44px)
-const uxCCssPath = path.join(SRC, 'assets/styles/ux-c.css');
-const uxCCss = fs.readFileSync(uxCCssPath, 'utf8');
-const cornerCtaMatch = uxCCss.match(/\.deck-branch-card\s+\.btn-enter-dossier,\s*\.skill-arrow\s*\{[^}]*\}/);
-assert.ok(cornerCtaMatch, 'ux-c.css must define .deck-branch-card .btn-enter-dossier, .skill-arrow rule');
-assert.ok(
-  cornerCtaMatch[0].includes('44px'),
-  'ux-c.css corner CTA (.deck-branch-card .btn-enter-dossier) must enforce 44x44px touch target'
-);
-assert.ok(
-  !cornerCtaMatch[0].includes('32px'),
-  'ux-c.css corner CTA must not regress to 32px'
-);
-
-// Check rendered DOM cards touch elements
-const deckCards = deckEl.querySelectorAll('.deck-branch-card');
-for (const card of deckCards) {
-  const ctaBtn = card.querySelector('.btn-enter-dossier');
-  assert.ok(ctaBtn, 'Each deck card must contain a prominent .btn-enter-dossier CTA button');
-  const countText = card.querySelector('.deck-perks-count-text');
-  assert.ok(countText, 'Each deck card must list lessons/perks count');
+// 2. The deck row and the view switcher tabs (>= 44px)
+for (const sel of ['.ios-grouped-row', '.ui-segmented-tab']) {
+  const rules = allCss.match(new RegExp('\\' + sel + '\\s*\\{[^}]*\\}', 'g')) || [];
+  assert.ok(rules.some(r => /min-height:\s*(var\(--touch-target-min|4[4-9]px|[5-9]\dpx)/.test(r)), `${sel} must specify min-height >= 44px`);
 }
 
 console.log('PASSED: All touch CTA buttons and badges satisfy >= 44x44px touch targets.\n');
@@ -398,22 +376,10 @@ mobileTreeView.onNavigate = (route) => {
 };
 
 const renderedMobile = mobileTreeView.render();
-const readingCard = renderedMobile.querySelector('[data-branch="reading"]');
-assert.ok(readingCard, 'Reading branch card exists in deck');
-
-const readingCta = readingCard.querySelector('.btn-enter-dossier');
-assert.ok(readingCta, 'Reading card CTA exists');
-
-// Simulate CTA click
-readingCta.dispatchEvent(new MouseEvent('click'));
-assert.strictEqual(navigatedRoute, 'read', 'Clicking Enter Reading Dossier must navigate to "read"');
-
-// Simulate workout badge click
-const speakingCard = renderedMobile.querySelector('[data-branch="speaking"]');
-const speakingWorkoutBadge = speakingCard.querySelector('.deck-workout-badge');
-assert.ok(speakingWorkoutBadge, 'Speaking workout badge exists');
-speakingWorkoutBadge.dispatchEvent(new MouseEvent('click'));
-assert.strictEqual(navigatedRoute, 'speak', 'Clicking Speaking workout badge must navigate to "speak"');
+const skillsRow = renderedMobile.querySelector('.mobile-skill-deck').querySelector('.btn-enter-dossier');
+assert.ok(skillsRow, 'Practice by skill row exists');
+skillsRow.dispatchEvent(new MouseEvent('click'));
+assert.strictEqual(navigatedRoute, 'skills', 'Practice by skill must navigate to the Skills hub');
 
 console.log('PASSED: Launch hooks navigate cleanly to target dossiers.\n');
 

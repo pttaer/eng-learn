@@ -22,7 +22,6 @@
     "test:unit": "node --test test/*.test.cjs",
     "test:e2e": "node e2e/run-e2e.cjs --tier=all",
     "test:boundaries": "node scripts/verify-decoupling-integrity.cjs",
-    "test:workout": "node scripts/verify-daily-workout.cjs",
     "test:mobile": "node scripts/verify-mobile-touch-qa.cjs",
     "test:gesture": "node scripts/verify-gesture-qa.cjs",
     "test:views": "node scripts/verify-all-views-device.cjs",

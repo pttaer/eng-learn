@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const http = require('http');
 
-const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const CHROME_PATH = require('../e2e/routes-manifest.cjs').resolveBrowserExecutable();
 const DIST_DIR = path.join(__dirname, '../dist');
 const OUTPUT_DIR = path.resolve('E:/Eng/screenshots');
 const PORT = 4210;

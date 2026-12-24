@@ -18,24 +18,26 @@ async function runTier4(ctx) {
       run: async (page) => {
         await navigateToRoute(page, baseUrl, 'index.html', '#tree', { readySelector: '.mobile-skill-deck, .skill-tree-view' });
         const ctaSize = await page.evaluate(() => {
-          const btn = document.querySelector('.deck-branch-card .btn-enter-dossier');
+          const btn = document.querySelector('.mobile-skill-deck .btn-enter-dossier');
           if (!btn) return { found: false, w: 0, h: 0 };
           const r = btn.getBoundingClientRect();
           return { found: true, w: r.width, h: r.height };
         });
         await navigateToRoute(page, baseUrl, 'index.html', '#vocab', { readySelector: '.dossier-vocabulary' });
         const cardFlow = await page.evaluate(() => {
-          const flipBtn = document.querySelector('.btn-flip-trigger');
+          const flipBtn = document.querySelector('.card-face-front .card-gesture-note');
           const beforeText = (document.querySelector('.atomic-card')?.innerText || '').trim();
           if (flipBtn) flipBtn.click();
-          const rateGood = document.querySelector('.btn-rate-good');
-          const hasRate = Boolean(rateGood);
-          if (rateGood) rateGood.click();
-          return { hasFlip: Boolean(flipBtn), hasRate, hadCard: beforeText.length > 0 };
+          const flipped = Boolean(document.querySelector('.atomic-card-flipper.is-flipped'));
+          const expanded = flipBtn?.getAttribute('aria-expanded') === 'true';
+          return { flipped, expanded, hadCard: beforeText.length > 0, cardId: document.querySelector('.atomic-card')?.id };
         });
+        await page.keyboard.press('2'); // rate "good"; rating advances to the next card
+        await new Promise((r) => setTimeout(r, 700));
+        cardFlow.rated = await page.evaluate((id) => document.querySelector('.atomic-card')?.id !== id, cardFlow.cardId);
         return [
           { name: 'skill-deck-cta-44px-touch', ok: ctaSize.found && ctaSize.w >= 43.9 && ctaSize.h >= 43.9, detail: `found=${ctaSize.found}, size=${Math.round(ctaSize.w)}x${Math.round(ctaSize.h)}` },
-          { name: 'vocab-card-flip-and-rate', ok: cardFlow.hadCard && cardFlow.hasFlip && cardFlow.hasRate, detail: JSON.stringify(cardFlow) },
+          { name: 'vocab-card-flip-and-rate', ok: cardFlow.hadCard && cardFlow.flipped && cardFlow.expanded && cardFlow.rated, detail: JSON.stringify(cardFlow) },
           { name: 'zero-errors', ok: page.__e2eErrors.pageErrors.length === 0 && page.__e2eErrors.consoleErrors.length === 0, detail: `${page.__e2eErrors.consoleErrors.length} console errors` },
         ];
       },
@@ -123,7 +125,7 @@ async function runTier4(ctx) {
     {
       id: 'S5',
       areaId: 'FA-07/FA-09',
-      name: '12 Tenses Switch & Main Exam Cockpit Mobile Split-Tab Flow',
+      name: '12 Tenses Switch & Archived Cockpit Link',
       vp: mobileVp,
       run: async (page) => {
         await navigateToRoute(page, baseUrl, 'index.html', '#tenses', { readySelector: '.dossier-tenses' });
@@ -131,104 +133,14 @@ async function runTier4(ctx) {
         await new Promise((r) => setTimeout(r, 200));
         const tensesOk = await page.evaluate(() => Boolean(document.querySelector('.dossier-tenses')));
 
-        await navigateToRoute(page, baseUrl, 'index.html', '#cockpit', { readySelector: '.cd-cockpit-shell' });
-        await page.click('#btn-start-selected-exam').catch(() => {});
-        await new Promise((r) => setTimeout(r, 350));
-        const cockpit = await page.evaluate(() => {
-          const tab = document.querySelector('.cd-mobile-tab-btn[data-tab="questions"]');
-          if (tab) tab.click();
-          const active = document.querySelector('#cd-split-arena')?.getAttribute('data-mobile-active') || 'none';
-          const pauseBtn = document.querySelector('.cd-btn-pause-inline');
-          const pr = pauseBtn ? pauseBtn.getBoundingClientRect() : { width: 0, height: 0 };
-          return { active, pauseOk: Boolean(pauseBtn) && pr.width >= 43.9 && pr.height >= 43.9, pauseSize: `${Math.round(pr.width)}x${Math.round(pr.height)}` };
-        });
+        // The exam cockpit is archived: an old link to it must still open a working screen
+        await page.evaluate(() => { window.location.hash = '#cockpit'; });
+        await new Promise((r) => setTimeout(r, 500));
+        const oldLinkOk = await page.evaluate(() => document.querySelector('#workspace-mount').innerText.trim().length > 40
+          && !document.querySelector('.route-load-error'));
         return [
           { name: 'tenses-gauntlet-render', ok: tensesOk, detail: `tensesOk=${tensesOk}` },
-          { name: 'cockpit-arena-mobile-tab-switch', ok: cockpit.active === 'questions', detail: `active=${cockpit.active}` },
-          { name: 'cockpit-pause-btn-44px', ok: cockpit.pauseOk, detail: `pauseBtn=${cockpit.pauseSize}` },
-        ];
-      },
-    },
-    {
-      id: 'S6',
-      areaId: 'FA-12',
-      name: 'IELTS Home -> Diagnostic Evaluation -> Daily Workout Flow',
-      vp: desktopVp,
-      run: async (page) => {
-        await navigateToRoute(page, baseUrl, 'ielts.html', '#home', { readySelector: '.ie-title' });
-        await navigateToRoute(page, baseUrl, 'ielts.html', '#diagnostic', { readySelector: '.ie-diagnostic-view' });
-        const diag = await page.evaluate(() => {
-          const opt = document.querySelector('.ie-diag-opt');
-          if (opt) opt.click();
-          const finish = document.querySelector('#btn-finish-eval, #btn-view-cached');
-          if (finish) finish.click();
-          const txt = document.body.innerText || '';
-          return { hasNaN: /\bNaN%?\b|\bundefined\b/.test(txt), len: txt.length };
-        });
-        await navigateToRoute(page, baseUrl, 'ielts.html', '#workout', { readySelector: '.ie-workout-container' });
-        const workoutOk = await page.evaluate(() => Boolean(document.querySelector('.ie-workout-container')));
-        return [
-          { name: 'ielts-diagnostic-finite-telemetry', ok: !diag.hasNaN && diag.len > 50, detail: `hasNaN=${diag.hasNaN}, len=${diag.len}` },
-          { name: 'ielts-daily-workout-mounts', ok: workoutOk, detail: `workoutOk=${workoutOk}` },
-        ];
-      },
-    },
-    {
-      id: 'S7',
-      areaId: 'FA-15',
-      name: 'IELTS Writing Pre-Flight Check & Writing Studio Model + Diff Flow',
-      vp: desktopVp,
-      run: async (page) => {
-        await navigateToRoute(page, baseUrl, 'ielts.html', '#writing-studio', { readySelector: '.ie-formula-tabs' });
-        await page.click('.ie-load-t2-model').catch(() => {});
-        await new Promise((r) => setTimeout(r, 200));
-        await page.click('.ie-run-diff').catch(() => {});
-        await new Promise((r) => setTimeout(r, 200));
-        const studio = await page.evaluate(() => {
-          const txt = document.body.innerText || '';
-          return {
-            hasRawChartKey: /\bchart\.Task\s*1\b/.test(txt),
-            sw: document.documentElement.scrollWidth,
-            vw: window.innerWidth,
-          };
-        });
-        return [
-          { name: 'writing-studio-no-raw-chart-keys', ok: !studio.hasRawChartKey, detail: `rawKey=${studio.hasRawChartKey}` },
-          { name: 'writing-studio-zero-overflow', ok: studio.sw <= studio.vw + 1, detail: `sw=${studio.sw}/${studio.vw}` },
-        ];
-      },
-    },
-    {
-      id: 'S8',
-      areaId: 'FA-16',
-      name: 'IELTS #mock Launch Exam Cockpit -> Q-Matrix & Style Parity',
-      vp: mobileVp,
-      run: async (page) => {
-        await navigateToRoute(page, baseUrl, 'ielts.html', '#mock', { readySelector: '.btn-launch-cockpit-mock' });
-        await page.click('.btn-launch-cockpit-mock').catch(() => {});
-        await new Promise((r) => setTimeout(r, 350));
-        const mockState = await page.evaluate(() => {
-          const shell = document.querySelector('.cd-cockpit-shell');
-          if (!shell) return { launched: false, styled: false, qBtnSize: '0x0', qBtnOk: false };
-          const startBtn = document.querySelector('#btn-start-selected-exam');
-          if (startBtn) startBtn.click();
-          const tabBar = document.querySelector('.cd-mobile-tab-bar');
-          const tabDisp = tabBar ? getComputedStyle(tabBar).display : 'none';
-          const shellCs = getComputedStyle(shell);
-          const qBtn = document.querySelector('.cd-q-matrix-btn');
-          const qr = qBtn ? qBtn.getBoundingClientRect() : { width: 0, height: 0 };
-          const styled = tabDisp === 'flex' || tabDisp === 'grid' || shellCs.display === 'flex' || shellCs.display === 'grid';
-          return {
-            launched: true,
-            styled,
-            qBtnSize: `${Math.round(qr.width)}x${Math.round(qr.height)}`,
-            qBtnOk: Boolean(qBtn) && qr.width >= 43.9 && qr.height >= 43.9,
-          };
-        });
-        return [
-          { name: 'ielts-mock-launches-cockpit', ok: mockState.launched, detail: `launched=${mockState.launched}` },
-          { name: 'ielts-mock-cockpit-css-loaded', ok: mockState.styled, detail: `styled=${mockState.styled}` },
-          { name: 'ielts-mock-matrix-btn-44px', ok: mockState.qBtnOk, detail: `qBtn=${mockState.qBtnSize}` },
+          { name: 'archived-cockpit-link-opens-app', ok: oldLinkOk, detail: `ok=${oldLinkOk}` },
         ];
       },
     },

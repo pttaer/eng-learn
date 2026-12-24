@@ -3,7 +3,6 @@
 const {
   VIEWPORTS,
   MAIN_ROUTES,
-  IELTS_ROUTES,
   FEATURE_AREAS,
 } = require('./routes-manifest.cjs');
 const {
@@ -32,8 +31,6 @@ async function runTier1(ctx) {
 
   const mobileMainPage = await createConfiguredPage(browser, { viewport: mobileVp, theme: 'dark', locale: 'en' });
   const desktopMainPage = await createConfiguredPage(browser, { viewport: desktopVp, theme: 'dark', locale: 'en' });
-  const mobileIeltsPage = await createConfiguredPage(browser, { viewport: mobileVp, theme: 'dark', locale: 'en' });
-  const desktopIeltsPage = await createConfiguredPage(browser, { viewport: desktopVp, theme: 'dark', locale: 'en' });
 
   try {
     // FA-01: Main Shell, HUD & 4-Tab iOS Bottom/Desktop Nav
@@ -95,47 +92,14 @@ async function runTier1(ctx) {
       ]));
     }
 
-    // FA-11: IELTS Shell, Theme Parity & Mobile Nav
-    if (!filter || 'FA-11'.toLowerCase().includes(filter)) {
-      await navigateToRoute(mobileIeltsPage, baseUrl, 'ielts.html', '#home', { readySelector: '#ie-header' });
-      const ieShell = await mobileIeltsPage.evaluate(() => {
-        const hdr = document.querySelector('#ie-header');
-        const nav = document.querySelector('.ie-nav');
-        const bnav = document.querySelector('.ie-bottom-nav');
-        const bnavVis = Boolean(bnav && getComputedStyle(bnav).display !== 'none');
-        const bnavTabs = document.querySelectorAll('.ie-bottom-nav .ie-bnav-btn').length;
-        const navZ = bnav ? (parseInt(getComputedStyle(bnav).zIndex, 10) || 0) : 0;
-        const langPill = document.querySelector('.ie-lang-pill');
-        const langRect = langPill ? langPill.getBoundingClientRect() : { width: 0, height: 0 };
-        return {
-          hdrVis: Boolean(hdr),
-          navVis: Boolean(nav),
-          bnavVis,
-          bnavTabs,
-          navZ,
-          langSize: `${Math.round(langRect.width)}x${Math.round(langRect.height)}`,
-          langOk: langRect.width >= 43.9 && langRect.height >= 43.9,
-        };
-      });
-      results.push(makeResult('FA-11', 'ielts-shell-chrome', [
-        { name: 'ie-header-and-nav-present', ok: ieShell.hdrVis && ieShell.navVis, detail: `hdr=${ieShell.hdrVis}, nav=${ieShell.navVis}` },
-        { name: 'ie-bottom-nav-5-tabs', ok: ieShell.bnavVis && ieShell.bnavTabs >= 5, detail: `vis=${ieShell.bnavVis}, tabs=${ieShell.bnavTabs}` },
-        { name: 'ie-bottom-nav-z-scale', ok: ieShell.navZ <= 400, detail: `zIndex=${ieShell.navZ} (expected <=400)` },
-        { name: 'ie-lang-pill-touch-44px', ok: ieShell.langOk, detail: `size=${ieShell.langSize}` },
-        { name: 'ie-zero-runtime-errors', ok: mobileIeltsPage.__e2eErrors.consoleErrors.length === 0 && mobileIeltsPage.__e2eErrors.pageErrors.length === 0, detail: `${mobileIeltsPage.__e2eErrors.consoleErrors.length} errors` },
-        { name: 'ie-route-count-15', ok: IELTS_ROUTES.length === 15, detail: `IELTS_ROUTES=${IELTS_ROUTES.length}` },
-      ]));
-    }
-
-    // All 17 Main Routes + All 15 IELTS Routes (6 checks per route on mobile 375x812 + desktop overflow check)
-    const allRoutes = [...MAIN_ROUTES, ...IELTS_ROUTES];
-    for (const route of allRoutes) {
+    // All main routes (6 checks per route on mobile 375x812 + desktop overflow check)
+    for (const route of MAIN_ROUTES) {
       if (filter && !route.id.toLowerCase().includes(filter) && !route.areaId.toLowerCase().includes(filter)) {
         continue;
       }
       if (process.env.E2E_TRACE === '1') console.log(`[T1] ${route.entry}${route.hash}...`);
-      const mPage = route.entry === 'index.html' ? mobileMainPage : mobileIeltsPage;
-      const dPage = route.entry === 'index.html' ? desktopMainPage : desktopIeltsPage;
+      const mPage = mobileMainPage;
+      const dPage = desktopMainPage;
 
       await navigateToRoute(mPage, baseUrl, route.entry, route.hash, { readySelector: route.readySelector });
       const mScan = await runCoreDomScan(mPage, { viewport: mobileVp, theme: 'dark', locale: 'en' });
@@ -164,35 +128,12 @@ async function runTier1(ctx) {
         mChecks.containAndTables,
       ];
 
-      // Extra critical check on IELTS #mock: ExamCockpit CSS parity
-      if (route.entry === 'ielts.html' && route.id === 'mock') {
-        if (process.env.E2E_TRACE === '1') console.log('[T1] #mock clicking launch...');
-        await mPage.evaluate(() => {
-          const btn = document.querySelector('.btn-launch-cockpit-mock');
-          if (btn) btn.click();
-        });
-        await new Promise((r) => setTimeout(r, 350));
-        if (process.env.E2E_TRACE === '1') console.log('[T1] #mock evaluating cockpit...');
-        const cockpitCheck = await mPage.evaluate(() => {
-          const shell = document.querySelector('.cd-cockpit-shell');
-          if (!shell) return { mounted: false, styled: false, detail: '.cd-cockpit-shell missing after launch' };
-          const tabBar = document.querySelector('.cd-mobile-tab-bar');
-          const tabDisp = tabBar ? getComputedStyle(tabBar).display : 'none';
-          const shellCs = getComputedStyle(shell);
-          const styled = tabDisp === 'flex' || tabDisp === 'grid' || shellCs.display === 'flex' || shellCs.display === 'grid';
-          return { mounted: true, styled, detail: `tabBar=${tabDisp}, shellDisp=${shellCs.display}` };
-        });
-        routeChecks.push({ name: 'ielts-mock-cockpit-css-styled', ok: cockpitCheck.mounted && cockpitCheck.styled, detail: cockpitCheck.detail });
-      }
-
       results.push(makeResult(route.areaId, `${route.entry}${route.hash}`, routeChecks));
     }
   } finally {
     await Promise.allSettled([
       mobileMainPage.close(),
       desktopMainPage.close(),
-      mobileIeltsPage.close(),
-      desktopIeltsPage.close(),
     ]);
   }
 
@@ -201,7 +142,7 @@ async function runTier1(ctx) {
   const passedChecks = results.reduce((acc, r) => acc + r.checks.filter((c) => c.ok).length, 0);
   return {
     tier: 1,
-    name: 'Tier 1 — Full Feature & Route Coverage (32 Routes + 3 Shells)',
+    name: 'Tier 1 — Full Feature & Route Coverage (All Main Routes + Shell)',
     areasCovered: FEATURE_AREAS.length,
     totalTargets: results.length,
     passedTargets: passed,

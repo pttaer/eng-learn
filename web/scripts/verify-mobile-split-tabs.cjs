@@ -1,7 +1,6 @@
 /**
  * Verification script for ENG-126: Mobile Tabbed Split-Screen & Sticky Action Switcher
  * Tests:
- * 1. Mobile tab toggle state & DOM reflection in ExamCockpitDossier
  * 2. Mobile tab toggle state & DOM reflection in ReadingDossier
  * 3. Quick-switch pill toggling behavior
  * 4. CSS invariant verification: desktop display: none, mobile display: flex, min 48px FAB, min 44px matrix buttons
@@ -15,48 +14,22 @@ console.log('=== Verifying ENG-126: Mobile Tabbed Split-Screen & Sticky Action S
 
 // 1. Verify CSS rules in dossiers.css & shared exam-cockpit.css
 const dossiersCssPath = path.resolve(__dirname, '../src/assets/styles/dossiers.css');
-const cockpitCssPath = path.resolve(__dirname, '../src/assets/styles/exam-cockpit.css');
 const dossiersCss = fs.readFileSync(dossiersCssPath, 'utf8');
-const cockpitCss = fs.readFileSync(cockpitCssPath, 'utf8');
-const cssContent = `${dossiersCss}\n${cockpitCss}`;
+const cssContent = dossiersCss;
 
 console.log('1. Verifying CSS styling rules...');
 
 // Desktop hiding invariant
-assert(cockpitCss.includes('.cd-mobile-tab-bar') && dossiersCss.includes('.reading-mobile-tab-bar'), 'CSS should define mobile tab bars in exam-cockpit.css and dossiers.css');
-
-// Check desktop hiding
-const desktopHideRegex = /\.cd-mobile-tab-bar[\s\S]*?display:\s*none\s*!important/i;
-assert(desktopHideRegex.test(cockpitCss), 'Desktop styles in exam-cockpit.css must hide mobile tab bar');
+assert(dossiersCss.includes('.reading-mobile-tab-bar'), 'dossiers.css must define the reading tab bar');
 
 // Check media query presence
-assert(cockpitCss.includes('@media (max-width: 768px)') && dossiersCss.includes('@media (max-width: 768px)'), 'Must include @media (max-width: 768px) query');
-
-// Check touch target min dimensions in CSS
-assert(cockpitCss.includes('min-width: 44px') && cockpitCss.includes('min-height: 44px'), 'Question matrix buttons must have min 44x44px target on mobile');
+assert(dossiersCss.includes('@media (max-width: 768px)'), 'Must include @media (max-width: 768px) query');
 
 // Check pane switching data attributes in CSS
-assert(cockpitCss.includes('[data-mobile-active="passage"]'), 'exam-cockpit.css must handle data-mobile-active="passage"');
-assert(cockpitCss.includes('[data-mobile-active="questions"]'), 'exam-cockpit.css must handle data-mobile-active="questions"');
 assert(dossiersCss.includes('[data-mobile-active="text"]'), 'dossiers.css must handle data-mobile-active="text"');
 assert(dossiersCss.includes('[data-mobile-active="analysis"]'), 'dossiers.css must handle data-mobile-active="analysis"');
 
-console.log('  ✓ CSS rules verified: desktop hidden, mobile flex, touch targets >=44px/48px, data-mobile-active selectors present.\n');
-
-// 2. Verify source code structure in exam-cockpit-dossier.ts
-console.log('2. Verifying ExamCockpitDossier source structure...');
-const cockpitPath = path.resolve(__dirname, '../src/modules/exam-cockpit-dossier.ts');
-const cockpitContent = fs.readFileSync(cockpitPath, 'utf8');
-
-assert(cockpitContent.includes('getMobileActiveTab'), 'ExamCockpitDossier must expose getMobileActiveTab()');
-assert(cockpitContent.includes('setMobileActiveTab'), 'ExamCockpitDossier must expose setMobileActiveTab()');
-assert(cockpitContent.includes('toggleMobileActiveTab'), 'ExamCockpitDossier must expose toggleMobileActiveTab()');
-assert(cockpitContent.includes('applyMobileTabState'), 'ExamCockpitDossier must implement applyMobileTabState()');
-assert(cockpitContent.includes('cd-mobile-tab-bar'), 'ExamCockpitDossier template must contain cd-mobile-tab-bar');
-assert(!cockpitContent.includes('cd-mobile-quick-switch'), 'ExamCockpitDossier quick-switch button must be removed (use sticky tab bar instead)');
-assert(cockpitContent.includes('data-mobile-active'), 'ExamCockpitDossier template must set data-mobile-active');
-
-console.log('  ✓ ExamCockpitDossier mobile switcher methods & template verified.\n');
+console.log('  ✓ CSS rules verified: reading tab bar, mobile media query and data-mobile-active selectors present.\n');
 
 // 3. Verify source code structure in reading-dossier.ts
 console.log('3. Verifying ReadingDossier source structure...');
@@ -88,61 +61,6 @@ function createMockClassList(initial = []) {
     contains: (cls) => set.has(cls)
   };
 }
-
-class MockExamCockpit {
-  constructor() {
-    this.mobileActiveTab = 'passage';
-    this.arena = { dataset: { mobileActive: 'passage' } };
-    this.tabPassage = { classList: createMockClassList(['is-active']), attributes: { 'aria-selected': 'true' } };
-    this.tabQuestions = { classList: createMockClassList([]), attributes: { 'aria-selected': 'false' } };
-    this.applyMobileTabState();
-  }
-
-  getMobileActiveTab() { return this.mobileActiveTab; }
-
-  setMobileActiveTab(tab) {
-    if (tab !== 'passage' && tab !== 'questions') return;
-    this.mobileActiveTab = tab;
-    this.applyMobileTabState();
-  }
-
-  toggleMobileActiveTab() {
-    this.setMobileActiveTab(this.mobileActiveTab === 'passage' ? 'questions' : 'passage');
-  }
-
-  applyMobileTabState() {
-    this.arena.dataset.mobileActive = this.mobileActiveTab;
-    if (this.mobileActiveTab === 'passage') {
-      this.tabPassage.classList.add('is-active');
-      this.tabPassage.attributes['aria-selected'] = 'true';
-      this.tabQuestions.classList.remove('is-active');
-      this.tabQuestions.attributes['aria-selected'] = 'false';
-    } else {
-      this.tabQuestions.classList.add('is-active');
-      this.tabQuestions.attributes['aria-selected'] = 'true';
-      this.tabPassage.classList.remove('is-active');
-      this.tabPassage.attributes['aria-selected'] = 'false';
-    }
-  }
-}
-
-const cockpitInstance = new MockExamCockpit();
-assert.strictEqual(cockpitInstance.getMobileActiveTab(), 'passage', 'Default cockpit tab must be passage');
-assert.strictEqual(cockpitInstance.arena.dataset.mobileActive, 'passage');
-assert.strictEqual(cockpitInstance.tabPassage.attributes['aria-selected'], 'true');
-assert.strictEqual(cockpitInstance.tabQuestions.attributes['aria-selected'], 'false');
-
-cockpitInstance.setMobileActiveTab('questions');
-assert.strictEqual(cockpitInstance.getMobileActiveTab(), 'questions');
-assert.strictEqual(cockpitInstance.arena.dataset.mobileActive, 'questions');
-assert.strictEqual(cockpitInstance.tabQuestions.attributes['aria-selected'], 'true');
-assert.strictEqual(cockpitInstance.tabPassage.attributes['aria-selected'], 'false');
-
-cockpitInstance.toggleMobileActiveTab();
-assert.strictEqual(cockpitInstance.getMobileActiveTab(), 'passage');
-assert.strictEqual(cockpitInstance.arena.dataset.mobileActive, 'passage');
-
-console.log('  ✓ Mock Cockpit tab switching simulation passed.');
 
 // Test Reading Dossier logic simulation
 class MockReadingDossier {

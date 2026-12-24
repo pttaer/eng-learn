@@ -82,7 +82,7 @@ console.log('[TEST 4] Verifying Header HUD and Level Picker integration...');
 const hudSrc = fs.readFileSync(HUD_PATH, 'utf8');
 const hubsSrc = fs.readFileSync(path.join(ROOT_DIR, 'src', 'modules', 'ios-hubs.ts'), 'utf8');
 assert.match(hudSrc, /MultiSkillQuizModal/, 'header-hud.ts must import MultiSkillQuizModal');
-assert.match(hubsSrc, /MultiSkillQuizModal\.open\('radar'\)/, 'Me Hub must include Quick Skill Check radar trigger');
+assert.match(hubsSrc, /MultiSkillQuizModal\.open\('quiz'\)/, 'Me Hub must include Quick Skill Check trigger');
 assert.match(hudSrc, /btn-open-skill-radar/, 'Level Picker modal must include btn-open-skill-radar button');
 assert.match(hudSrc, /MultiSkillQuizModal\.open\('radar'\)/, 'Must open radar diagnostic on button click');
 console.log('  ✓ Header HUD and Level Picker triggers correctly wired.');

@@ -60,17 +60,6 @@ assert(perspectiveTs.includes('document.hidden'), 'Canvas loops must check docum
 assert(perspectiveTs.includes('this.bindActivity()'), 'PerspectiveCanvas constructor must bind activity');
 console.log('✓ [TEST 4 PASSED] PerspectiveCanvas and NebulaCanvas suspension verified.\n');
 
-// 5. ListeningTraps Waveform Canvas Audit
-console.log('[TEST 5] Verifying IELTS Listening Traps waveform zero-CPU suspension...');
-const trapsTsPath = path.join(__dirname, '../src/ielts/views/listening-traps.ts');
-assert(fs.existsSync(trapsTsPath), 'listening-traps.ts must exist');
-const trapsTs = fs.readFileSync(trapsTsPath, 'utf8');
-
-assert(trapsTs.includes('!isPlaying || !canvas.isConnected'), 'ListeningTraps must pause when not playing or disconnected');
-assert(trapsTs.includes('document.hidden'), 'ListeningTraps must pause when document is hidden');
-assert(trapsTs.includes("addEventListener('visibilitychange'"), 'ListeningTraps must observe visibilitychange');
-console.log('✓ [TEST 5 PASSED] ListeningTraps waveform suspension verified.\n');
-
 // 6. ParticleCanvas Celebration Audit
 console.log('[TEST 6] Verifying ParticleCanvas background tab suspension...');
 const particleTsPath = path.join(__dirname, '../src/core/particle-canvas.ts');
@@ -98,11 +87,6 @@ const dossiersCssPath = path.join(__dirname, '../src/assets/styles/dossiers.css'
 const dossiersCss = fs.readFileSync(dossiersCssPath, 'utf8');
 assert(!dossiersCss.includes('.node-unlocked .node-circle {\n  animation: pulseGoldRing'), 'Constellation node circle must not animate stroke infinitely on idle');
 assert(dossiersCss.includes('.node-unlocked:hover .node-circle'), 'pulseGoldRing must only run on hover/focus');
-
-const ieltsCssPath = path.join(__dirname, '../src/ielts/ielts.css');
-const ieltsCss = fs.readFileSync(ieltsCssPath, 'utf8');
-assert(!ieltsCss.includes('ie-pulse-evidence 2s ease infinite'), 'ie-pulse-evidence must not loop infinitely');
-assert(ieltsCss.includes('ie-pulse-evidence 2s ease 3 alternate'), 'ie-pulse-evidence must be bounded to 3 iterations');
 
 const scrollCssPath = path.join(__dirname, '../src/core/scroll-affordance.css');
 const scrollCss = fs.readFileSync(scrollCssPath, 'utf8');

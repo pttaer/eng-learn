@@ -8,7 +8,7 @@
  * 4. Liquid tab transitions & folder tab dynamics
  * 5. Modal and text mask-rise keyframes
  * 6. Telemetry and progress bar fill transitions
- * 7. Defensive reduced-motion bypass in both apple-motion.css and ielts.css (valid CSS grammar)
+ * 7. Defensive reduced-motion bypass in apple-motion.css (valid CSS grammar)
  * 8. MotionEngine safeguards (isConnected guard, transform cleanup on complete across all entrance helpers)
  */
 
@@ -45,24 +45,14 @@ assert(!appleMotionCss.includes('@media (prefers-reduced-motion: reduce),\nhtml[
 assert(appleMotionCss.includes('html[data-motion="reduce"] .apple-press'), 'apple-motion.css must separate html[data-motion="reduce"]');
 console.log('✓ [TEST 2 PASSED] apple-motion.css dynamics and valid CSS syntax verified.\n');
 
-// 3. ielts.css Hardware-Accelerated Micro-Interactions & Reduced Motion Audit
-console.log('[TEST 3] Verifying ielts.css hardware-accelerated transitions & reduced motion...');
-const ieltsCss = fs.readFileSync(path.join(__dirname, '../src/ielts/ielts.css'), 'utf8');
-assert(ieltsCss.includes('.ie-btn:active:not(:disabled)'), 'ielts.css must define .ie-btn:active');
-assert(ieltsCss.includes('.ie-card:active'), 'ielts.css must define .ie-card:active');
-assert(!ieltsCss.includes('@media (prefers-reduced-motion: reduce),\nhtml[data-motion="reduce"]'), 'ielts.css must not combine @media with html selector');
-assert(ieltsCss.includes('html[data-motion="reduce"] .ie-btn'), 'ielts.css must separate html[data-motion="reduce"] as a valid selector');
-assert(ieltsCss.includes('@media (prefers-reduced-motion: reduce)'), 'ielts.css must respect prefers-reduced-motion');
-console.log('✓ [TEST 3 PASSED] ielts.css micro-interactions and reduced motion verified.\n');
-
-// 4. MotionEngine Safeguards Audit
-console.log('[TEST 4] Verifying MotionEngine safeguards...');
+// 3. MotionEngine Safeguards Audit
+console.log('[TEST 3] Verifying MotionEngine safeguards...');
 const motionEngineTs = fs.readFileSync(path.join(__dirname, '../src/core/motion-engine.ts'), 'utf8');
 assert(motionEngineTs.includes('if (!targetEl || !targetEl.isConnected) return;'), 'tweenNumber must guard against disconnected or null DOM node');
 assert(motionEngineTs.includes("el.style.removeProperty('transform');"), 'staggerEntrance must clean up inline transform onComplete');
 assert(motionEngineTs.includes("targetEl.style.removeProperty('transform');"), 'fadeSlideIn must clean up inline transform onComplete');
 assert(motionEngineTs.includes('if (!el || this.isReducedMotion()) return;'), 'lift/pop/hoverScale/press must check el null safety');
-console.log('✓ [TEST 4 PASSED] MotionEngine safeguards verified.\n');
+console.log('✓ [TEST 3 PASSED] MotionEngine safeguards verified.\n');
 
 console.log('================================================================');
 console.log('✅ ALL PROMPT-MOTION OPTIMIZATIONS VERIFIED (100% SUCCESS)');

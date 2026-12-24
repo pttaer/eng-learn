@@ -8,7 +8,7 @@ const path = require('path');
 const http = require('http');
 const { spawn } = require('child_process');
 
-const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const CHROME_PATH = require('../e2e/routes-manifest.cjs').resolveBrowserExecutable();
 const PORT = 4179;
 const TARGET_URL = `http://localhost:${PORT}/`;
 const IELTS_URL = `http://localhost:${PORT}/ielts.html`;

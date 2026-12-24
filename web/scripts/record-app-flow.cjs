@@ -38,10 +38,7 @@ const SAVE_SHOTS = args.shots === 'true';
 const SHOW_TIPS = args.tips === 'show';
 const PORT = Number(args.port) || 4215;
 
-const CHROME_PATH = process.env.PUPPETEER_EXECUTABLE_PATH || [
-  'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
-  'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
-].find((p) => fs.existsSync(p)) || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const CHROME_PATH = require('../e2e/routes-manifest.cjs').resolveBrowserExecutable();
 
 const DIST_DIR = path.join(__dirname, '../dist');
 const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);

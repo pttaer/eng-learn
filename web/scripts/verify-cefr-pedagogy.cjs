@@ -141,11 +141,11 @@ assert(drills.speaking.length >= 76, `Speaking drills regression: got ${drills.s
 assert(drills.writing.length >= 76, `Writing drills regression: got ${drills.writing.length}`);
 
 const nonL1Rules = grammar.filter(g => g.mode !== 'L1_CONTRASTIVE_REPAIR');
-assert.strictEqual(nonL1Rules.length, 144, `Non-L1 grammar rules regression: expected 144, got ${nonL1Rules.length}`);
+assert.strictEqual(nonL1Rules.length, 206, `Non-L1 grammar rules regression: expected 206, got ${nonL1Rules.length}`);
 
 const collocations = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'collocations.json'), 'utf8'));
 assert(collocations.length >= 1299, `Collocations count regression: expected >= 1299, got ${collocations.length}`);
 
-console.log(`  [PASS] Zero regression on baseline datasets (144 grammar rules, 76 speaking drills, 76 writing drills, ${collocations.length} collocations).`);
+console.log(`  [PASS] Zero regression on baseline datasets (${nonL1Rules.length} grammar rules, ${drills.speaking.length} speaking drills, ${drills.writing.length} writing drills, ${collocations.length} collocations).`);
 console.log('[TEST] ALL CEFR PEDAGOGICAL INVARIANTS SATISFIED (ENG-97).\n');
 

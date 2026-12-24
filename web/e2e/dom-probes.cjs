@@ -136,6 +136,8 @@ async function runCoreDomScan(page, opts = {}) {
 
     // 5. Button radius (--radius-btn: 10px) & icon flex centering
     const badRadiusBtns = [];
+    // Each skin sets its own button radius
+    const btnRadius = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--radius-btn')) || 10;
     const badIconBtns = [];
     for (const btn of document.querySelectorAll('button, [role="button"]')) {
       if (!isVis(btn)) continue;
@@ -150,7 +152,7 @@ async function runCoreDomScan(page, opts = {}) {
       const tl = parseFloat(cs.borderTopLeftRadius) || 0;
       const isCircle = Math.abs(r.width - r.height) <= 2 && tl >= r.width * 0.45;
       const isFolderTab = tl >= 7.5 && tl <= 8.5 && parseFloat(cs.borderBottomLeftRadius) === 0;
-      if (!isCircle && !isFolderTab && (tl < 9.5 || tl > 11.5)) {
+      if (!isCircle && !isFolderTab && (tl < 9.5 || tl > 11.5) && Math.abs(tl - btnRadius) > 0.5) {
         badRadiusBtns.push(`${btn.tagName.toLowerCase()}.${clsStr.trim().split(/\s+/)[0] || ''} (r=${tl}px)`);
         if (badRadiusBtns.length >= 6) break;
       }
@@ -402,7 +404,7 @@ async function inspectModalLayer(page, opts = {}) {
     if (!modal) return { found: false };
     const cs = getComputedStyle(modal);
     const siblingBackdrop = modal.id === 'lexicon-drawer' ? document.querySelector('.lexicon-drawer-backdrop.open, .lexicon-drawer-backdrop') : null;
-    const backdropEl = siblingBackdrop || (modal.matches('.completion-modal-overlay, .tour-overlay, .lexicon-drawer-backdrop, .mistake-vault-modal-overlay, .commute-player-overlay, #preflight-rules-modal, #ielts-confirm-dialog')
+    const backdropEl = siblingBackdrop || (modal.matches('.completion-modal-overlay, .tour-overlay, .lexicon-drawer-backdrop, .mistake-vault-modal-overlay, .commute-player-overlay, .ui-sheet-backdrop')
       ? modal
       : (modal.closest('.completion-modal-overlay, .lexicon-drawer-backdrop, .mistake-vault-modal-overlay, .commute-player-overlay') || modal));
     const bcs = getComputedStyle(backdropEl);

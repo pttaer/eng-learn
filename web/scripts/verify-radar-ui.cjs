@@ -33,7 +33,7 @@ assert(modalCode.includes('radar-axis-spoke'), 'Spoke axes must be generated for
 
 // 1.4 Me Hub & Level Picker Radar Integration
 const hubsCode = fs.readFileSync(path.join(SRC, 'modules', 'ios-hubs.ts'), 'utf8');
-assert(hubsCode.includes("MultiSkillQuizModal.open('radar')"), 'ios-hubs.ts must bind Quick Skill Check to MultiSkillQuizModal.open');
+assert(hubsCode.includes("MultiSkillQuizModal.open('quiz')"), 'ios-hubs.ts must bind Quick Skill Check to MultiSkillQuizModal.open');
 assert(hudCode.includes("MultiSkillQuizModal.open('radar')"), 'header-hud.ts level picker must bind radar diagnostic');
 
 console.log('PASSED: MultiSkillQuizModal structural contracts verified.');

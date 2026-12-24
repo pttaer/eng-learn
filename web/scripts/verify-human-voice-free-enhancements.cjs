@@ -120,8 +120,8 @@ assert.ok(thSpec.tonguePosition.includes('interdental') || thSpec.tonguePosition
 // Test 2.2: Formant delta to mm physical adjustments
 const deltaDiag = ArticulatoryBiomechanics.diagnoseFormants('iː', 460, 1800);
 assert.ok(deltaDiag, 'Formant diagnosis must not be null');
-assert.ok(deltaDiag.jawAdjustment.includes('jaw is dropped too low'), `Jaw adjustment should recommend closing jaw: ${deltaDiag.jawAdjustment}`);
-assert.ok(deltaDiag.tongueAdjustment.includes('tongue blade forward'), `Tongue adjustment should recommend pushing forward: ${deltaDiag.tongueAdjustment}`);
+assert.ok(deltaDiag.jawAdjustment.includes('jaw is too open'), `Jaw adjustment should recommend closing jaw: ${deltaDiag.jawAdjustment}`);
+assert.ok(deltaDiag.tongueAdjustment.includes('too far back'), `Tongue adjustment should recommend pushing forward: ${deltaDiag.tongueAdjustment}`);
 assert.strictEqual(deltaDiag.deltaF1, 180);
 assert.strictEqual(deltaDiag.deltaF2, -450);
 
@@ -151,7 +151,7 @@ assert.ok(extSrc.includes('readingData'), 'Must bind to reading database');
 assert.ok(extSrc.includes('lexiconData'), 'Must bind to lexicon dictionary for real definitions & Vietnamese gloss');
 assert.ok(extSrc.includes('AcousticHaptics') && extSrc.includes('SRSEngine'), 'Must integrate with AcousticHaptics and SRSEngine');
 assert.ok(extSrc.includes('speechSynthesis'), 'Must use offline browser SpeechSynthesis');
-assert.ok(extSrc.includes('Nghĩa:'), 'Must render Vietnamese gloss in word lookup popover');
+assert.ok(extSrc.includes("t('reader.meaning_label'"), 'Must render Vietnamese gloss in word lookup popover');
 
 console.log('✓ ExtensiveReaderDossier source contracts verified.\n');
 

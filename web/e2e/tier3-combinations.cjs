@@ -91,51 +91,23 @@ async function runTier3(ctx) {
     }
   }
 
-  // C05-C08: IELTS #home across Theme (dark/light) x Locale (en/vi)
-  const ieltsMatrix = [
-    { id: 'C05', theme: 'dark', locale: 'en', vp: desktopVp },
-    { id: 'C06', theme: 'light', locale: 'en', vp: desktopVp },
-    { id: 'C07', theme: 'dark', locale: 'vi', vp: mobileVp },
-    { id: 'C08', theme: 'light', locale: 'vi', vp: mobileVp },
-  ];
-
-  for (const cfg of ieltsMatrix) {
-    if (filter && !cfg.id.toLowerCase().includes(filter) && !'ielts'.includes(filter)) continue;
-    const page = await createConfiguredPage(browser, { viewport: cfg.vp, theme: cfg.theme, locale: cfg.locale });
-    try {
-      await navigateToRoute(page, baseUrl, 'ielts.html', '#home', { readySelector: '.ie-title' });
-      const scan = await runCoreDomScan(page, { viewport: cfg.vp, theme: cfg.theme, locale: cfg.locale });
-      const s = summarizeProbeChecks(scan, { id: 'ielts-home' }, page.__e2eErrors);
-      const themeMatch = scan.actualTheme === cfg.theme;
-      const lumOk = cfg.theme === 'light' ? scan.bgLuminance > 0.6 : scan.bgLuminance < 0.25;
-      const langLeak = cfg.locale === 'en' ? scan.bodyText.match(BANNED_PATTERNS.viLeaksInEn) : scan.bodyText.match(BANNED_PATTERNS.enLeaksInViChrome);
-      const checks = [
-        s.errors,
-        { name: 'ielts-theme-parity-and-luminance', ok: themeMatch && lumOk, detail: `dataset=${scan.actualTheme}/${cfg.theme}, lum=${scan.bgLuminance.toFixed(2)}` },
-        s.contrast,
-        { name: 'ielts-locale-parity', ok: !langLeak, detail: langLeak ? `Leak: ${langLeak[0]}` : `Clean (${cfg.locale})` },
-        s.doubleBorders,
-        s.touchTargets,
-      ];
-      results.push({ areaId: 'FA-11', target: `${cfg.id}: IELTS #home (${cfg.theme}+${cfg.locale})`, passed: checks.every((c) => c.ok), checks });
-    } finally {
-      await page.close();
-    }
-  }
-
   // C09-C20: Pairwise Overlays / Modals / Drawers x Theme x Locale x Keyboard
+  const openLevelSheet = async (p) => {
+    await p.evaluate(() => document.querySelector('.ui-accordion[data-accordion-id="learning"]:not(.is-open) .ui-accordion-trigger')?.click());
+    await p.evaluate(() => document.querySelector('.btn-pick-cefr')?.click());
+  };
   const overlayCases = [
     {
-      id: 'C09', name: 'Level Picker Modal', areaId: 'FA-02', entry: 'index.html', hash: '#tree',
+      id: 'C09', name: 'Level Picker Sheet', areaId: 'FA-10', entry: 'index.html', hash: '#settings',
       theme: 'light', locale: 'en', viewport: desktopVp,
-      triggerFn: (p) => p.click('.btn-level').catch(() => {}),
-      modalSelector: '#level-modal', closeSelector: '.btn-modal-close', testEscape: true,
+      triggerFn: openLevelSheet,
+      modalSelector: '.ui-sheet-backdrop', closeSelector: '.ui-sheet-close', testEscape: true,
     },
     {
-      id: 'C10', name: 'Level Picker Modal', areaId: 'FA-02', entry: 'index.html', hash: '#tree',
+      id: 'C10', name: 'Level Picker Sheet', areaId: 'FA-10', entry: 'index.html', hash: '#settings',
       theme: 'dark', locale: 'vi', viewport: mobileVp,
-      triggerFn: (p) => p.click('.btn-level').catch(() => {}),
-      modalSelector: '#level-modal', closeSelector: '.btn-modal-close', testEscape: true,
+      triggerFn: openLevelSheet,
+      modalSelector: '.ui-sheet-backdrop', closeSelector: '.ui-sheet-close', testEscape: true,
     },
     {
       id: 'C11', name: 'Lexicon Drawer', areaId: 'FA-02', entry: 'index.html', hash: '#vocab',
@@ -170,9 +142,9 @@ async function runTier3(ctx) {
       modalSelector: '.mistake-vault-modal-overlay, .mistake-vault-sheet', closeSelector: '.vault-btn-close', testEscape: true,
     },
     {
-      id: 'C16', name: 'Mistake Vault', areaId: 'FA-02', entry: 'ielts.html', hash: '#home',
+      id: 'C16', name: 'Mistake Vault', areaId: 'FA-02', entry: 'index.html', hash: '#words',
       theme: 'light', locale: 'vi', viewport: desktopVp,
-      triggerFn: (p) => p.click('.ie-btn-vault').catch(() => {}),
+      triggerFn: (p) => p.click('.ios-grouped-row[data-row-id="mistake-vault"]').catch(() => {}),
       modalSelector: '.mistake-vault-modal-overlay, .mistake-vault-sheet', closeSelector: '.vault-btn-close', testEscape: true,
     },
     {
@@ -192,23 +164,9 @@ async function runTier3(ctx) {
       modalSelector: '#tourOverlay.open, #tourCard', closeSelector: '#tourCloseBtn, #tourSkipBtn', testEscape: true,
     },
     {
-      id: 'C19', name: 'IELTS Pre-Flight Modal', areaId: 'FA-15', entry: 'ielts.html', hash: '#writing',
-      theme: 'dark', locale: 'en', viewport: mobileVp,
-      triggerFn: async (p) => {
-        await p.waitForSelector('.ie-prompt-card', { timeout: 3000 }).catch(() => {});
-        await p.click('.ie-prompt-card').catch(() => {});
-        await p.waitForSelector('.btn-pick-rules', { timeout: 3000 }).catch(() => {});
-        await p.evaluate(() => {
-          const btn = document.querySelector('.btn-pick-rules');
-          if (btn) btn.click();
-        });
-      },
-      modalSelector: '#preflight-rules-modal', closeSelector: '.btn-modal-cancel, .btn-modal-save', testEscape: true,
-    },
-    {
-      id: 'C20', name: 'Level Picker / Multi-Skill Radar', areaId: 'FA-02', entry: 'index.html', hash: '#me',
+      id: 'C20', name: 'Quick Skill Check', areaId: 'FA-02', entry: 'index.html', hash: '#me',
       theme: 'light', locale: 'en', viewport: desktopVp,
-      triggerFn: (p) => p.evaluate(() => document.querySelector('.ios-grouped-row[data-row-id="radar-check"]')?.click()),
+      triggerFn: (p) => p.evaluate(() => document.querySelector('.me-primary-cta')?.click()),
       modalSelector: '#multi-skill-quiz-modal, .multi-skill-card', closeSelector: '.multi-skill-card-close-btn', testEscape: true,
     },
   ];

@@ -21,16 +21,17 @@ compiler.compileDiagnostic();
 // 3. Load compiled JSON
 const questions = JSON.parse(fs.readFileSync(DATA_PATH, 'utf8'));
 assert(Array.isArray(questions), 'diagnostic-questions.json must be an array');
-assert.strictEqual(questions.length, 30, `Expected exactly 30 questions, got ${questions.length}`);
+assert.strictEqual(questions.length, 72, `Expected exactly 72 questions, got ${questions.length}`);
 
 // 4. Validate CEFR levels and skills distribution
 const CEFR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
-const EXPECTED_SKILLS = ['vocab', 'collocation', 'grammar', 'reading', 'writing'];
+const EXPECTED_SKILLS = ['vocab', 'collocation', 'grammar', 'reading', 'listening', 'writing'];
 const STAGE_MAP = {
   vocab: 1,
   collocation: 1,
   grammar: 2,
   reading: 3,
+  listening: 4,
   writing: 5
 };
 
@@ -95,31 +96,31 @@ questions.forEach((q, idx) => {
 CEFR_LEVELS.forEach(level => {
   assert.strictEqual(
     levelCounts[level],
-    5,
-    `Expected exactly 5 questions for level ${level}, got ${levelCounts[level]}`
+    12,
+    `Expected exactly 12 questions for level ${level}, got ${levelCounts[level]}`
   );
 });
 
 EXPECTED_SKILLS.forEach(skill => {
   assert.strictEqual(
     skillCounts[skill],
-    6,
-    `Expected exactly 6 questions for skill ${skill}, got ${skillCounts[skill]}`
+    12,
+    `Expected exactly 12 questions for skill ${skill}, got ${skillCounts[skill]}`
   );
 });
 
 // 6. Assert balanced answer distribution across 0, 1, 2, 3 (no answer key bias)
 for (let i = 0; i < 4; i++) {
   assert(
-    answerCounts[i] >= 5,
-    `Answer position ${i} under-represented (count: ${answerCounts[i]} < 5)`
+    answerCounts[i] >= 12,
+    `Answer position ${i} under-represented (count: ${answerCounts[i]} < 12)`
   );
 }
 
 // 7. Verify Markdown source code fence matches data
 // The source is content/diagnostic.json; the compiled items must keep the same ids in the same order.
 const srcData = JSON.parse(fs.readFileSync(CONTENT_PATH, 'utf8'));
-assert.strictEqual(srcData.length, 30, 'diagnostic.json source must contain 30 questions');
+assert.strictEqual(srcData.length, 72, 'diagnostic.json source must contain 72 questions');
 assert.deepStrictEqual(questions.map(q => q.id), srcData.map(q => q.id), 'Compiled ids must match diagnostic.json source order');
 
 console.log('[TEST] PASSED: All 30 multi-skill diagnostic questions pass schema, distractor parity, and distribution checks.');

@@ -9,21 +9,18 @@ console.log('[TEST] Starting Navigation Guard & Active Exam Confirmation Popup V
 const WEB_ROOT = path.join(__dirname, '..');
 const ROUTER_FILE = path.join(WEB_ROOT, 'src', 'core', 'router.ts');
 const HUD_FILE = path.join(WEB_ROOT, 'src', 'modules', 'header-hud.ts');
-const COCKPIT_FILE = path.join(WEB_ROOT, 'src', 'modules', 'exam-cockpit-dossier.ts');
 const BLITZ_FILE = path.join(WEB_ROOT, 'src', 'modules', 'blitz-dossier.ts');
 const MAIN_FILE = path.join(WEB_ROOT, 'src', 'main.ts');
 const STYLES_FILE = path.join(WEB_ROOT, 'src', 'assets', 'styles', 'hud-base.css');
 
 assert.ok(fs.existsSync(ROUTER_FILE), 'router.ts must exist');
 assert.ok(fs.existsSync(HUD_FILE), 'header-hud.ts must exist');
-assert.ok(fs.existsSync(COCKPIT_FILE), 'exam-cockpit-dossier.ts must exist');
 assert.ok(fs.existsSync(BLITZ_FILE), 'blitz-dossier.ts must exist');
 assert.ok(fs.existsSync(MAIN_FILE), 'main.ts must exist');
 assert.ok(fs.existsSync(STYLES_FILE), 'hud-base.css must exist');
 
 const routerSrc = fs.readFileSync(ROUTER_FILE, 'utf8');
 const hudSrc = fs.readFileSync(HUD_FILE, 'utf8');
-const cockpitSrc = fs.readFileSync(COCKPIT_FILE, 'utf8');
 const blitzSrc = fs.readFileSync(BLITZ_FILE, 'utf8');
 const mainSrc = fs.readFileSync(MAIN_FILE, 'utf8');
 const stylesSrc = fs.readFileSync(STYLES_FILE, 'utf8');
@@ -45,15 +42,6 @@ assert.ok(hudSrc.includes('btn-confirm-proceed'), 'showConfirmDialog must render
 assert.ok(hudSrc.includes('Escape'), 'showConfirmDialog must handle Escape key cancellation');
 assert.ok(hudSrc.includes('closeActiveOverlay'), 'HeaderHUD must have closeActiveOverlay');
 console.log('✓ 2. HeaderHUD.showConfirmDialog verified.\n');
-
-// 3. ExamCockpitDossier Active Exam Guard
-console.log('Verifying 3. ExamCockpitDossier Active Exam Guard...');
-assert.ok(cockpitSrc.includes('isExamActive(): boolean'), 'exam-cockpit-dossier.ts must declare isExamActive()');
-assert.ok(cockpitSrc.includes('canDeactivate'), 'exam-cockpit-dossier.ts must declare canDeactivate()');
-assert.ok(cockpitSrc.includes('showConfirmDialog'), 'canDeactivate must invoke HeaderHUD.showConfirmDialog');
-assert.ok(cockpitSrc.includes('beforeunload'), 'exam-cockpit-dossier.ts must attach beforeunload event listener');
-assert.ok(cockpitSrc.includes('removeEventListener(\'beforeunload\''), 'teardown must clean up beforeunload');
-console.log('✓ 3. ExamCockpitDossier Active Exam Guard verified.\n');
 
 // 4. BlitzDossier Active Sprint Guard
 console.log('Verifying 4. BlitzDossier Sprint Guard...');

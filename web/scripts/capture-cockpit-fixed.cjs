@@ -5,7 +5,7 @@ const { spawn, execSync } = require('child_process');
 const puppeteer = require('puppeteer-core');
 
 const TARGET_URL = 'http://localhost:4173/';
-const CHROME_PATH = process.env.PUPPETEER_EXECUTABLE_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const CHROME_PATH = require('../e2e/routes-manifest.cjs').resolveBrowserExecutable();
 
 function isServerListening(urlStr) {
   return new Promise(resolve => {

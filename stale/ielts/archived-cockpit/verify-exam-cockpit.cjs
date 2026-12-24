@@ -99,7 +99,7 @@ console.log('  [PASS] CSS architecture & 100dvh viewport locking verified.');
 
 // 11. Assert Me Hub & Header HUD Integration
 const hubsSrc = fs.readFileSync(path.join(WEB_ROOT, 'src', 'modules', 'ios-hubs.ts'), 'utf8');
-assert.ok(hudSrc.includes("cockpit: 'IELTS COCKPIT'"), 'ROUTE_NAMES must contain cockpit route');
+assert.ok(hudSrc.includes("cockpit: 'EXAM COCKPIT'"), 'ROUTE_NAMES must contain cockpit route');
 assert.ok(hubsSrc.includes("route: 'cockpit'"), 'Me Hub must expose CD-IELTS Exam Station cockpit route');
 assert.ok(hudSrc.includes('onNavigateToCockpit'), 'Header HUD must declare onNavigateToCockpit');
 console.log('  [PASS] Me Hub & Header HUD cockpit integration verified.');

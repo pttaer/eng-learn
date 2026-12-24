@@ -59,26 +59,7 @@ const MAIN_ROUTES = [
   { id: 'sounds', areaId: 'FA-08', entry: 'index.html', hash: '#sounds', readySelector: '.drills-dossier', interactiveSelector: '.drills-sounds-switch .ios-seg-btn, .drills-dossier button' },
   { id: 'email', areaId: 'FA-08', entry: 'index.html', hash: '#email', readySelector: '.drills-dossier .email-builder', interactiveSelector: '.drills-dossier button' },
   { id: 'analytics', areaId: 'FA-09', entry: 'index.html', hash: '#analytics', readySelector: '.analytics-dossier-shell', interactiveSelector: '.analytics-dossier-shell button, canvas, svg' },
-  { id: 'cockpit', areaId: 'FA-09', entry: 'index.html', hash: '#cockpit', readySelector: '.cd-cockpit-shell', interactiveSelector: '#btn-start-selected-exam, .cd-cockpit-shell button' },
   { id: 'settings', areaId: 'FA-10', entry: 'index.html', hash: '#settings', readySelector: '.settings-dossier, .settings-container', interactiveSelector: '.settings-dossier button, .settings-dossier input' },
-];
-
-const IELTS_ROUTES = [
-  { id: 'home', areaId: 'FA-12', entry: 'ielts.html', hash: '#home', readySelector: '.ie-title, .ie-suite-card', interactiveSelector: '.ie-hero-workout-btn, .ie-suite-card' },
-  { id: 'workout', areaId: 'FA-12', entry: 'ielts.html', hash: '#workout', readySelector: '.ie-workout-container, .ie-workout-header-card', interactiveSelector: '.ie-workout-container button' },
-  { id: 'diagnostic', areaId: 'FA-12', entry: 'ielts.html', hash: '#diagnostic', readySelector: '.ie-diagnostic-view', interactiveSelector: '.ie-diagnostic-view button' },
-  { id: 'reading', areaId: 'FA-13', entry: 'ielts.html', hash: '#reading', readySelector: '.ie-tabs, .ie-title', interactiveSelector: '.ie-tab, .ie-btn' },
-  { id: 'reading-drills', areaId: 'FA-13', entry: 'ielts.html', hash: '#reading-drills', readySelector: '.ie-drill-tab, .ie-title', interactiveSelector: '.ie-drill-tab, .ie-btn' },
-  { id: 'listening', areaId: 'FA-14', entry: 'ielts.html', hash: '#listening', readySelector: '.ie-listening-mode-tabs, .ie-tabs', interactiveSelector: '.ie-tab, .ie-btn' },
-  { id: 'listening-traps', areaId: 'FA-14', entry: 'ielts.html', hash: '#listening-traps', readySelector: '.ie-traps-tracker, .ie-traps-stage', interactiveSelector: '.ie-tab, .ie-btn, input' },
-  { id: 'writing', areaId: 'FA-15', entry: 'ielts.html', hash: '#writing', readySelector: '.ie-title, .ie-cards', interactiveSelector: 'button, .ie-btn' },
-  { id: 'writing-studio', areaId: 'FA-15', entry: 'ielts.html', hash: '#writing-studio', readySelector: '.ie-formula-tabs, .ie-tab', interactiveSelector: '.ie-load-t2-model, .ie-run-diff, .ie-tab' },
-  { id: 'speaking', areaId: 'FA-16', entry: 'ielts.html', hash: '#speaking', readySelector: '.ie-title, .ie-cards', interactiveSelector: '.ie-tab, .ie-btn' },
-  { id: 'speaking-simulator', areaId: 'FA-16', entry: 'ielts.html', hash: '#speaking-simulator', readySelector: '.ie-sim-tabs, .ie-tabs', interactiveSelector: '.ie-tab, .ie-btn' },
-  { id: 'vocab', areaId: 'FA-16', entry: 'ielts.html', hash: '#vocab', readySelector: '.ie-vocab-controls, .ie-vstage', interactiveSelector: '.ie-vselect, .ie-vband, .ie-star-topic-btn, .ie-btn-primary' },
-  { id: 'path', areaId: 'FA-12', entry: 'ielts.html', hash: '#path', readySelector: '.ie-path-card, .ie-path-steps', interactiveSelector: '.ie-path-next-btn, .ie-path-step-btn, .ie-path-card' },
-  { id: 'strategy', areaId: 'FA-16', entry: 'ielts.html', hash: '#strategy', readySelector: '.ie-strategy-tabs, .ie-tab', interactiveSelector: '.ie-tab, .ie-table-wrap' },
-  { id: 'mock', areaId: 'FA-16', entry: 'ielts.html', hash: '#mock', readySelector: '.ielts-mock-hero, .btn-launch-cockpit-mock', interactiveSelector: '.btn-launch-cockpit-mock, .ie-btn' },
 ];
 
 const FEATURE_AREAS = [
@@ -90,14 +71,8 @@ const FEATURE_AREAS = [
   { id: 'FA-06', name: 'Listening & Speaking Dossiers', app: 'main', routes: ['listen', 'speak'] },
   { id: 'FA-07', name: 'Vocabulary, Collocations, Grammar & 12 Tenses', app: 'main', routes: ['vocab', 'colloc', 'grammar', 'tenses'] },
   { id: 'FA-08', name: 'Habits, Speed Blitz, Mediation & Drills', app: 'main', routes: ['habits', 'blitz', 'mediate', 'drills'] },
-  { id: 'FA-09', name: 'Analytics & Exam Cockpit Dossier', app: 'main', routes: ['analytics', 'cockpit'] },
+  { id: 'FA-09', name: 'Analytics Dossier', app: 'main', routes: ['analytics'] },
   { id: 'FA-10', name: 'Settings Dossier & Persistence', app: 'main', routes: ['settings'] },
-  { id: 'FA-11', name: 'IELTS Shell, Theme Parity & Mobile Nav', app: 'ielts', routes: ['home', 'reading'] },
-  { id: 'FA-12', name: 'IELTS Home, Workout, Diagnostic & Path', app: 'ielts', routes: ['home', 'workout', 'diagnostic', 'path'] },
-  { id: 'FA-13', name: 'IELTS Reading & Reading Drills', app: 'ielts', routes: ['reading', 'reading-drills'] },
-  { id: 'FA-14', name: 'IELTS Listening & Listening Traps', app: 'ielts', routes: ['listening', 'listening-traps'] },
-  { id: 'FA-15', name: 'IELTS Writing, Pre-Flight Modal & Studio', app: 'ielts', routes: ['writing', 'writing-studio'] },
-  { id: 'FA-16', name: 'IELTS Speaking, Vocab, Strategy & Exam Mock', app: 'ielts', routes: ['speaking', 'speaking-simulator', 'vocab', 'strategy', 'mock'] },
 ];
 
 const OVERLAY_SPECS = {
@@ -150,18 +125,6 @@ const OVERLAY_SPECS = {
     selector: '#tourOverlay.open, #tourCard',
     closeSelector: '#tourCloseBtn, #tourSkipBtn',
   },
-  ieltsPreflightModal: {
-    entry: 'ielts.html',
-    hash: '#writing',
-    selector: '#preflight-rules-modal',
-    closeSelector: '.btn-modal-cancel, .btn-modal-save',
-  },
-  ieltsConfirmDialog: {
-    entry: 'ielts.html',
-    hash: '#mock',
-    selector: '#ielts-confirm-dialog',
-    closeSelector: '.btn-confirm-cancel',
-  },
 };
 
 const BANNED_PATTERNS = {
@@ -199,7 +162,7 @@ function buildSeedState(opts = {}) {
     placementDone: true,
     soundMuted: true,
     cardStates: {
-      serendipity: { reps: 2, interval: 6, ease: 2.5, due: Date.now() + 86400000 },
+      serendipity: { cardId: 'serendipity', repetitions: 2, interval: 6, easeFactor: 2.5, dueDate: Date.now() + 86400000 },
     },
     streak: { current: 5, best: 12, lastStudyDate: new Date().toISOString().slice(0, 10) },
     habitProgress: { day1: true, day2: true },
@@ -210,11 +173,6 @@ function buildSeedState(opts = {}) {
     ],
     catProfiles: {},
   };
-  const ieltsState = {
-    attempts: [
-      { id: 'att-1', module: 'reading', score: 32, total: 40, band: 7.5, date: new Date().toISOString() },
-    ],
-  };
   return {
     eng_theme: theme,
     eng_locale: locale,
@@ -223,10 +181,12 @@ function buildSeedState(opts = {}) {
     singularity_onboarding_completed: 'true',
     singularity_tour_completed: 'true',
     eng_placement_done: 'true',
+    eng_notifications_enabled: 'false',
     eng_floating_note_enabled: floatingNoteEnabled,
+    // First-visit tips overlay the view and swallow the first tap
+    eng_guide_state_v1: JSON.stringify({ seenTips: MAIN_ROUTES.map((r) => r.id) }),
     eng_haptics_enabled: 'false',
     STARK_ENG_STATE: JSON.stringify(starkState),
-    IELTS_STATE: JSON.stringify(ieltsState),
   };
 }
 
@@ -235,7 +195,6 @@ module.exports = {
   resolveBrowserExecutable,
   VIEWPORTS,
   MAIN_ROUTES,
-  IELTS_ROUTES,
   FEATURE_AREAS,
   OVERLAY_SPECS,
   BANNED_PATTERNS,

@@ -140,14 +140,18 @@ async function connectToHeadlessMobile() {
 }
 
 async function dismissInitialOverlays(page) {
-  await page.evaluate(() => {
+  await page.evaluate(seenTips => {
     try {
       localStorage.setItem('eng_placement_done', 'true');
       localStorage.setItem('eng_tour_completed', 'true');
       localStorage.setItem('eng_onboarding_done', 'true');
       localStorage.setItem('singularity_onboarding_done', 'true');
+      // First-visit tips own the first Back press by design; mark them seen so this checks route navigation
+      const guide = JSON.parse(localStorage.getItem('eng_guide_state_v1') || '{}');
+      guide.seenTips = seenTips;
+      localStorage.setItem('eng_guide_state_v1', JSON.stringify(guide));
     } catch {}
-  });
+  }, MAIN_ROUTES.map(r => r.id));
   await page.reload({ waitUntil: 'domcontentloaded', timeout: 25000 });
   await sleep(600);
   // Close any residual modal if shown
@@ -406,6 +410,22 @@ async function verifyBackStateSuite(page, mode, serial) {
     if (reentered.size !== 0 || reentered.scrollY !== 0) {
       throw new Error(`Re-entry not clean: size=${reentered.size}, scrollY=${reentered.scrollY}`);
     }
+  });
+
+  // Case 4: Opening on a non-root route, the first forward navigation must not be read as Back
+  await runCase('cold-start-forward', async () => {
+    await page.evaluate(() => {
+      window.location.hash = '#skills';
+    });
+    await sleep(250);
+    await page.reload({ waitUntil: 'domcontentloaded', timeout: 25000 });
+    await sleep(800);
+    await page.evaluate(() => {
+      window.location.hash = '#read';
+    });
+    await sleep(400);
+    const hash = await page.evaluate(() => window.location.hash);
+    if (hash !== '#read') throw new Error(`Expected #read, got ${hash}`);
   });
 
   return cases;

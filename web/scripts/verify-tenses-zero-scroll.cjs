@@ -14,8 +14,6 @@ const dossierPath = path.join(__dirname, '../src/modules/tenses-dossier.ts');
 assert.ok(fs.existsSync(dossierPath), 'tenses-dossier.ts must exist');
 const dossierSrc = fs.readFileSync(dossierPath, 'utf8');
 
-assert.ok(dossierSrc.includes('toggle-text-full'), 'tenses-dossier.ts must render toggle-text-full');
-assert.ok(dossierSrc.includes('toggle-text-short'), 'tenses-dossier.ts must render toggle-text-short');
 assert.ok(dossierSrc.includes('tenses.drill_short'), 'tenses-dossier.ts must use tenses.drill_short');
 assert.ok(dossierSrc.includes('tenses.gauntlet_short'), 'tenses-dossier.ts must use tenses.gauntlet_short');
 assert.ok(dossierSrc.includes('tenses.codex_short'), 'tenses-dossier.ts must use tenses.codex_short');
@@ -35,8 +33,8 @@ const i18nSrc =
   fs.readFileSync(path.join(__dirname, '../src/core/i18n-vi.ts'), 'utf8');
 assert.ok(i18nSrc.includes("'tenses.drill_short': 'Drill'"), 'i18n EN must define tenses.drill_short');
 assert.ok(i18nSrc.includes("'tenses.drill_short': 'Luyện'"), 'i18n VI must define tenses.drill_short');
-assert.ok(i18nSrc.includes("'tenses.gauntlet_short': 'Gauntlet'"), 'i18n EN must define tenses.gauntlet_short');
-assert.ok(i18nSrc.includes("'tenses.gauntlet_short': 'Thử thách'"), 'i18n VI must define tenses.gauntlet_short');
+assert.ok(i18nSrc.includes("'tenses.gauntlet_short': 'Practice'"), 'i18n EN must define tenses.gauntlet_short');
+assert.ok(i18nSrc.includes("'tenses.gauntlet_short': 'Luyện tập'"), 'i18n VI must define tenses.gauntlet_short');
 assert.ok(i18nSrc.includes("'tenses.codex_short': 'Codex'"), 'i18n EN must define tenses.codex_short');
 assert.ok(i18nSrc.includes("'tenses.codex_short': 'Cẩm nang'"), 'i18n VI must define tenses.codex_short');
 console.log('✓ i18n.ts contains both English and Vietnamese translations for short toggles and HUD');

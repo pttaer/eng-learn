@@ -76,14 +76,14 @@ it('Verifies reading pass stepper markup defines WAI-ARIA tablist & roving tabin
 
   // Stepper container must be role="tablist" with descriptive label
   assert(
-    code.includes('class="reading-pass-stepper" role="tablist" aria-label="Reading passes"'),
-    'reading-pass-stepper must declare role="tablist" and aria-label="Reading passes"'
+    /class="[^"]*\breading-pass-stepper"\s+role="tablist"\s+aria-label="\$\{t\('reading\.reading_passes'/.test(code),
+    'reading-pass-stepper must declare role="tablist" and a localized aria-label'
   );
 
   // Buttons must have role="tab", aria-selected, roving tabindex, id, and aria-controls
   assert(code.includes('role="tab"'), 'Stepper buttons must declare role="tab"');
-  assert(code.includes('aria-selected="${isActive}"'), 'Stepper buttons must bind aria-selected to isActive');
-  assert(code.includes('tabindex="${isActive ? \'0\' : \'-1\'}"'), 'Stepper buttons must enforce roving tabindex ("0" active, "-1" inactive)');
+  assert(code.includes('aria-selected="${cfg.pass === this.currentPass}"'), 'Stepper buttons must bind aria-selected to the active pass');
+  assert(code.includes('tabindex="${cfg.pass === this.currentPass ? \'0\' : \'-1\'}"'), 'Stepper buttons must enforce roving tabindex ("0" active, "-1" inactive)');
   assert(code.includes('id="reading-pass-tab-${cfg.pass}"'), 'Stepper buttons must have predictable ID for aria-labelledby');
   assert(code.includes('aria-controls="reading-pass-panel"'), 'Stepper buttons must control the pass content panel');
 

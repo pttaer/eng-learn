@@ -5,7 +5,6 @@ const assert = require('assert');
 const ts = require('typescript');
 
 const CORE_DIR = path.join(__dirname, '..', 'src', 'core');
-const IELTS_DIR = path.join(__dirname, '..', 'src', 'ielts');
 
 function transpileAndLoad(filePath, deps = {}) {
   const source = fs.readFileSync(filePath, 'utf8');
@@ -216,69 +215,9 @@ cadencePlayback.stop();
 console.log('✅ Suite 1 passed: Ambience synthesis, cadence models, and micro-pauses validated.');
 
 // =========================================================================
-// SUITE 2: IELTS TTS INTEGRATION (LISTENING & SPEAKING CONNECTIVITY)
+// SUITE 2: OFFLINE SPEECH EVALUATOR (WER, LEVENSHTEIN & HIGHLIGHTING)
 // =========================================================================
-console.log('\n[SUITE 2] IELTS TTS Integration & Player Connectivity...');
-
-const ttsMod = transpileAndLoad(path.join(IELTS_DIR, 'tts.ts'), {
-  '../core/audio-synthesizer': audioMod
-});
-
-assert(typeof ttsMod.setPreferredAccent === 'function', 'tts.ts must export setPreferredAccent');
-assert(typeof ttsMod.getPreferredAccent === 'function', 'tts.ts must export getPreferredAccent');
-assert(typeof ttsMod.setExamRoomAmbience === 'function', 'tts.ts must export setExamRoomAmbience');
-assert(typeof ttsMod.isExamRoomAmbienceEnabled === 'function', 'tts.ts must export isExamRoomAmbienceEnabled');
-assert(typeof ttsMod.playSection === 'function', 'tts.ts must export playSection');
-assert(typeof ttsMod.playText === 'function', 'tts.ts must export playText');
-
-// Test global preferences
-ttsMod.setPreferredAccent('scottish');
-assert.strictEqual(ttsMod.getPreferredAccent(), 'scottish');
-ttsMod.setPreferredAccent('uk-rp');
-assert.strictEqual(ttsMod.getPreferredAccent(), 'uk-rp');
-
-ttsMod.setExamRoomAmbience(true);
-assert.strictEqual(ttsMod.isExamRoomAmbienceEnabled(), true);
-ttsMod.setExamRoomAmbience(false);
-assert.strictEqual(ttsMod.isExamRoomAmbienceEnabled(), false);
-
-// Test playSection with accent and roomAmbience
-const dummySection = {
-  id: 'test-sec-1',
-  section: 1,
-  title: 'Cambridge Housing Enquiry',
-  speakers: [
-    { name: 'Clerk', gender: 'm', lang: 'en-GB' },
-    { name: 'Student', gender: 'f', lang: 'en-GB' }
-  ],
-  script: [
-    { speaker: 'Clerk', text: 'Good morning, accommodation office. How may I help you?' },
-    { speaker: 'Student', text: 'Hello, I would like to inquire about flats near the city center.' }
-  ],
-  questions: []
-};
-
-const secPlayback = ttsMod.playSection(dummySection, {
-  accent: 'uk-rp',
-  roomAmbience: true
-});
-assert(secPlayback && typeof secPlayback.stop === 'function', 'playSection must return Playback');
-secPlayback.stop();
-
-// Test playText with cadence punctuation pauses
-const textPlayback = ttsMod.playText('Furthermore, the statistical evidence indicates significant improvement; however, further trials are warranted.', {
-  accent: 'general-american',
-  roomAmbience: false
-});
-assert(textPlayback && typeof textPlayback.stop === 'function', 'playText must return Playback');
-textPlayback.stop();
-
-console.log('✅ Suite 2 passed: IELTS TTS player correctly wired with multi-accent voice and room ambience.');
-
-// =========================================================================
-// SUITE 3: OFFLINE SPEECH EVALUATOR (WER, LEVENSHTEIN & HIGHLIGHTING)
-// =========================================================================
-console.log('\n[SUITE 3] Offline Speech Recognition Evaluator & Accuracy Scorer...');
+console.log('\n[SUITE 2] Offline Speech Recognition Evaluator & Accuracy Scorer...');
 
 const evalMod = transpileAndLoad(path.join(CORE_DIR, 'speech-evaluator.ts'));
 const { SpeechEvaluator } = evalMod;
@@ -354,6 +293,6 @@ assert.strictEqual(werResult.wer, 0.25);
 const simResult = SpeechEvaluator.calculateLevenshteinSimilarity('Cambridge Exam', 'Cambridge Exam');
 assert.strictEqual(simResult, 100);
 
-console.log('✅ Suite 3 passed: Offline WER, Levenshtein, word status classification & HTML highlighting validated.');
+console.log('✅ Suite 2 passed: Offline WER, Levenshtein, word status classification & HTML highlighting validated.');
 
-console.log('\n🎉 ALL 3 SUITES PASSED! ENG-122 implementation is verified 100%!');
+console.log('\n🎉 BOTH SUITES PASSED! ENG-122 implementation is verified 100%!');

@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const http = require('http');
 
-const CHROME_PATH = process.env.PUPPETEER_EXECUTABLE_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const CHROME_PATH = require('../e2e/routes-manifest.cjs').resolveBrowserExecutable();
 const DIST_DIR = path.join(__dirname, '../dist');
 const PORT = 4215;
 const BASE_URL = `http://localhost:${PORT}/`;
@@ -75,28 +75,11 @@ async function audit() {
     '#blitz',
     '#mediate',
     '#analytics',
-    '#cockpit',
     '#drills',
     '#escape',
     '#sounds',
     '#email',
-    '#settings',
-    // IELTS
-    'ielts.html#home',
-    'ielts.html#diagnostic',
-    'ielts.html#reading',
-    'ielts.html#reading-drills',
-    'ielts.html#listening',
-    'ielts.html#listening-traps',
-    'ielts.html#writing',
-    'ielts.html#writing-studio',
-    'ielts.html#speaking',
-    'ielts.html#speaking-simulator',
-    'ielts.html#vocab',
-    'ielts.html#path',
-    'ielts.html#strategy',
-    'ielts.html#mock',
-    'ielts.html#workout'
+    '#settings'
   ];
 
   const results = {};
@@ -240,7 +223,12 @@ async function audit() {
   const outDir = path.join(__dirname, '../screenshots');
   if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, 'overflow_audit_360.json'), JSON.stringify(results, null, 2));
+
+  if (Object.values(results).some(r => r.pageOverflow || r.issuesCount > 0)) process.exitCode = 1;
 }
 
-audit().catch(console.error);
+audit().catch(err => {
+  console.error(err);
+  process.exit(1);
+});
 

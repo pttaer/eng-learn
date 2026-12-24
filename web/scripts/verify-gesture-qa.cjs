@@ -8,7 +8,7 @@ const assert = require('assert');
 const http = require('http');
 const { spawn, execSync } = require('child_process');
 
-const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const CHROME_PATH = require('../e2e/routes-manifest.cjs').resolveBrowserExecutable();
 const TARGET_URL = 'http://localhost:4173/';
 
 const VIEWPORTS = [
@@ -151,11 +151,8 @@ async function runGestureQA() {
       await page.waitForSelector('.reading-content-slot', { timeout: 5000 });
       await dispatchTouchSwipe(page, '.reading-content-slot', 280, 300, 100, 300);
       await new Promise(r => setTimeout(r, 250));
-      const activeDotIdx = await page.evaluate(() => {
-        const dots = Array.from(document.querySelectorAll('.reading-dots-slot .ui-dot'));
-        return dots.findIndex(d => d.classList.contains('is-active'));
-      });
-      assert.strictEqual(activeDotIdx, 1, 'Horizontal swipe on #read must advance to Pass 2 (dot index 1)');
+      const activePass = await page.$eval('.reading-pass-stepper [aria-selected="true"]', el => el.dataset.pass);
+      assert.strictEqual(activePass, '2', 'Horizontal swipe on #read must advance to Pass 2');
 
       await page.goto(`${TARGET_URL}#habits`, { waitUntil: 'networkidle0' });
       await page.waitForSelector('.mission-day-card-slot', { timeout: 5000 });
@@ -164,7 +161,7 @@ async function runGestureQA() {
       await new Promise(r => setTimeout(r, 200));
       const dayAfter = await page.$eval('.active-day-indicator', el => el.textContent);
       assert.notStrictEqual(dayAfter, dayBefore, 'Horizontal swipe on #habits must change day');
-      console.log('  [PASS] Horizontal swipe (read dots + habits day switch)');
+      console.log('  [PASS] Horizontal swipe (read passes + habits day switch)');
 
       // 3. WHEEL SCRUB (settings) + touch-action: none + tap fallback opens sheet
       await page.goto(`${TARGET_URL}#settings`, { waitUntil: 'networkidle0' });

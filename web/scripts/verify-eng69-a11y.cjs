@@ -11,8 +11,8 @@ const speakingTs = fs.readFileSync(path.join(__dirname, '../src/modules/speaking
 
 // 1. Reading Dossier: WAI-ARIA Roving Tabindex & Tab Roles
 assert(readingTs.includes('role="tab"'), 'reading-dossier.ts must define role="tab" on pass buttons');
-assert(readingTs.includes('aria-selected="${isActive}"'), 'reading-dossier.ts must define aria-selected on pass buttons');
-assert(readingTs.includes('tabindex="${isActive ? \'0\' : \'-1\'}"'), 'reading-dossier.ts must implement WAI-ARIA roving tabindex (0 for active, -1 for inactive)');
+assert(readingTs.includes('aria-selected="${cfg.pass === this.currentPass}"'), 'reading-dossier.ts must define aria-selected on pass buttons');
+assert(readingTs.includes('tabindex="${cfg.pass === this.currentPass ? \'0\' : \'-1\'}"'), 'reading-dossier.ts must implement WAI-ARIA roving tabindex (0 for active, -1 for inactive)');
 assert(readingTs.includes('role="tabpanel"'), 'reading-dossier.ts must define role="tabpanel" on the content slot');
 assert(readingTs.includes('switchPass'), 'reading-dossier.ts must define a switchPass helper method');
 console.log('✓ Suite 1: WAI-ARIA roving tabindex & tabpanel roles verified in reading-dossier.ts');

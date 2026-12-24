@@ -3,7 +3,6 @@
 const {
   VIEWPORTS,
   MAIN_ROUTES,
-  IELTS_ROUTES,
 } = require('./routes-manifest.cjs');
 const {
   createConfiguredPage,
@@ -15,7 +14,7 @@ const {
   summarizeProbeChecks,
 } = require('./dom-probes.cjs');
 
-// Representative route per Feature Area (16 areas) for deep multi-viewport boundary matrix
+// Representative route per Feature Area (10 areas) for deep multi-viewport boundary matrix
 const AREA_REPRESENTATIVES = [
   { areaId: 'FA-01', entry: 'index.html', hash: '#tree', readySelector: '.hud-header' },
   { areaId: 'FA-02', entry: 'index.html', hash: '#settings', readySelector: '.settings-dossier' },
@@ -25,14 +24,8 @@ const AREA_REPRESENTATIVES = [
   { areaId: 'FA-06', entry: 'index.html', hash: '#speak', readySelector: '.dossier-speaking' },
   { areaId: 'FA-07', entry: 'index.html', hash: '#tenses', readySelector: '.dossier-tenses' },
   { areaId: 'FA-08', entry: 'index.html', hash: '#drills', readySelector: '.drills-dossier' },
-  { areaId: 'FA-09', entry: 'index.html', hash: '#cockpit', readySelector: '.cd-cockpit-shell' },
+  { areaId: 'FA-09', entry: 'index.html', hash: '#analytics', readySelector: '.analytics-dossier-shell' },
   { areaId: 'FA-10', entry: 'index.html', hash: '#settings', readySelector: '.settings-dossier' },
-  { areaId: 'FA-11', entry: 'ielts.html', hash: '#home', readySelector: '#ie-header' },
-  { areaId: 'FA-12', entry: 'ielts.html', hash: '#path', readySelector: '.ie-path-card, .ie-path-steps' },
-  { areaId: 'FA-13', entry: 'ielts.html', hash: '#reading-drills', readySelector: '.ie-drill-tab, .ie-title' },
-  { areaId: 'FA-14', entry: 'ielts.html', hash: '#listening-traps', readySelector: '.ie-traps-tracker, .ie-traps-stage' },
-  { areaId: 'FA-15', entry: 'ielts.html', hash: '#writing-studio', readySelector: '.ie-formula-tabs, .ie-tab' },
-  { areaId: 'FA-16', entry: 'ielts.html', hash: '#vocab', readySelector: '.ie-vocab-controls, .ie-vstage' },
 ];
 
 async function runTier2(ctx) {
@@ -42,7 +35,7 @@ async function runTier2(ctx) {
   const mobileSweepVps = [VIEWPORTS[0], VIEWPORTS[1], VIEWPORTS[2], VIEWPORTS[3], VIEWPORTS[4]]; // 360, 375x667, 375x812, 393x852, 768
   const desktopSweepVps = [VIEWPORTS[5], VIEWPORTS[6], VIEWPORTS[7]]; // 1280, 1440, 1920
 
-  // 1. All 16 Feature Areas x 11 Boundary Checks on iPhone 6 (375x667) + Reduced Motion + 200% Zoom (640x400 CSS viewport)
+  // 1. All 10 Feature Areas x 11 Boundary Checks on iPhone 6 (375x667) + Reduced Motion + 200% Zoom (640x400 CSS viewport)
   const iphone6Page = await createConfiguredPage(browser, { viewport: VIEWPORTS[1], theme: 'dark', locale: 'en', reducedMotion: true });
   const zoom200Page = await createConfiguredPage(browser, {
     viewport: { width: 640, height: 400, deviceScaleFactor: 2, isMobile: false, hasTouch: false },
@@ -95,9 +88,7 @@ async function runTier2(ctx) {
     const matrixTargets = [
       { areaId: 'FA-03', entry: 'index.html', hash: '#tree', readySelector: '.skill-tree-view, .skill-tree-shell' },
       { areaId: 'FA-07', entry: 'index.html', hash: '#vocab', readySelector: '.dossier-vocabulary' },
-      { areaId: 'FA-09', entry: 'index.html', hash: '#cockpit', readySelector: '.cd-cockpit-shell' },
-      { areaId: 'FA-12', entry: 'ielts.html', hash: '#home', readySelector: '.ie-title' },
-      { areaId: 'FA-15', entry: 'ielts.html', hash: '#writing-studio', readySelector: '.ie-formula-tabs' },
+      { areaId: 'FA-09', entry: 'index.html', hash: '#analytics', readySelector: '.analytics-dossier-shell' },
     ];
 
     for (const vp of [...mobileSweepVps, ...desktopSweepVps]) {
@@ -112,7 +103,7 @@ async function runTier2(ctx) {
           const s = summarizeProbeChecks(scan, t, vpPage.__e2eErrors);
 
           const checks = [s.overflow, s.touchTargets, s.fontFloor, s.errors];
-          if (t.hash !== '#cockpit') {
+          {
             const expectedNavVis = vp.width <= 768;
             checks.push({
               name: '768px-breakpoint-nav-switch',

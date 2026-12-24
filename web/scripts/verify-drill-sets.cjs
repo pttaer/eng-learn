@@ -22,8 +22,10 @@ function textsOf(obj) {
 
 if (drills.version !== 1) fail('drill-sets.json version must be 1');
 const sets = drills.sets;
-if (sets.length !== 36) fail(`expected 36 sets, found ${sets.length}`);
+if (sets.length !== 84) fail(`expected 84 sets, found ${sets.length}`);
 
+const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+const levelCount = Object.fromEntries(LEVELS.map(l => [l, 0]));
 const setIds = new Set();
 const itemIds = new Set();
 const skillCount = Object.fromEntries(SKILLS.map(s => [s, 0]));
@@ -34,7 +36,8 @@ for (const set of sets) {
   setIds.add(set.id);
   if (!SKILLS.includes(set.skill)) fail(`${where}: unknown skill "${set.skill}"`);
   else skillCount[set.skill]++;
-  if (set.cefrLevel !== 'C1' && set.cefrLevel !== 'C2') fail(`${where}: cefrLevel must be C1 or C2`);
+  if (!LEVELS.includes(set.cefrLevel)) fail(`${where}: unknown cefrLevel "${set.cefrLevel}"`);
+  else levelCount[set.cefrLevel]++;
   if (!(set.minutes > 0)) fail(`${where}: minutes must be positive`);
   if (!set.title || !set.objective) fail(`${where}: title and objective required`);
   if (!Array.isArray(set.items) || set.items.length < 4 || set.items.length > 5) {
@@ -88,6 +91,10 @@ for (const skill of SKILLS) {
   if (skillCount[skill] === 0) fail(`no sets for skill ${skill}`);
 }
 
+for (const level of LEVELS) {
+  if (levelCount[level] < 11) fail(`level ${level} needs at least 11 sets, has ${levelCount[level]}`);
+}
+
 if (phonemes.length !== 44) fail(`expected 44 phonemes, found ${phonemes.length}`);
 const kindCount = { monophthong: 0, diphthong: 0, consonant: 0 };
 for (const p of phonemes) {
@@ -110,7 +117,7 @@ for (const cat of CATEGORIES) {
 for (const t of email.tiles) {
   if (!REGISTERS.includes(t.register)) fail(`email tile "${t.phrase}": bad register`);
 }
-if (email.scenarios.length !== 3) fail(`expected 3 email scenarios, found ${email.scenarios.length}`);
+if (email.scenarios.length !== 8) fail(`expected 8 email scenarios, found ${email.scenarios.length}`);
 for (const s of email.scenarios) {
   for (const r of REGISTERS) {
     const words = (s.registers[r] || '').trim().split(/\s+/).length;

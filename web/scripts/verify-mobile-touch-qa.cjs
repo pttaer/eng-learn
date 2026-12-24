@@ -9,7 +9,7 @@ const assert = require('assert');
 const http = require('http');
 const { spawn, execSync } = require('child_process');
 
-const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const CHROME_PATH = require('../e2e/routes-manifest.cjs').resolveBrowserExecutable();
 const TARGET_URL = 'http://localhost:4173/';
 const SCREENSHOTS_DIR = path.join(__dirname, '../screenshots/mobile');
 
@@ -253,26 +253,14 @@ async function runMobileTouchQA() {
       assert.ok(deckModeStats.areasHeight >= 44, `Skill Areas row must meet >= 44px touch target (got ${deckModeStats.areasHeight}px)`);
       console.log(`  [PASS] Mobile Constellation streamlined: Today CTA (${deckModeStats.ctaHeight}px) + Skill Areas (${deckModeStats.areasHeight}px) >= 44px.`);
 
-      // Toggle to Star Map via View Mode bottom sheet
-      await page.click('.btn-view-mode-pill');
-      await page.waitForSelector('.ui-sheet-panel .ui-sheet-item', { timeout: 3000 });
-      await page.evaluate(() => {
-        const items = Array.from(document.querySelectorAll('.ui-sheet-panel .ui-sheet-item'));
-        const mapItem = items[1];
-        if (mapItem) mapItem.click();
-      });
+      // Toggle to Star Map via the segmented switcher
+      await page.click('.constellation-view-switcher [data-view-mode="map"]');
       await page.waitForFunction(() => document.querySelector('.constellation-container'), { timeout: 3000 });
       const mapModeActive = await page.evaluate(() => Boolean(document.querySelector('.constellation-container')));
-      assert.ok(mapModeActive, 'Selecting Star Map in sheet must display SVG map container');
+      assert.ok(mapModeActive, 'Selecting Star Map must display SVG map container');
 
       // Toggle back to Skill Deck
-      await page.click('.btn-view-mode-pill');
-      await page.waitForSelector('.ui-sheet-panel .ui-sheet-item', { timeout: 3000 });
-      await page.evaluate(() => {
-        const items = Array.from(document.querySelectorAll('.ui-sheet-panel .ui-sheet-item'));
-        const deckItem = items[0];
-        if (deckItem) deckItem.click();
-      });
+      await page.click('.constellation-view-switcher [data-view-mode="deck"]');
       await page.waitForFunction(() => document.querySelector('.mobile-skill-deck'), { timeout: 3000 });
 
       const ssTreePath = path.join(SCREENSHOTS_DIR, `${vpIndex === 0 ? '01-iphone-se' : (vpIndex === 1 ? '04-iphone-15pro' : '05-android')}-tree-deck.png`);
@@ -354,103 +342,6 @@ async function runMobileTouchQA() {
         console.log(`  [SCREENSHOT] Saved: ${ssReadPath}`);
       }
 
-      // =========================================================================
-      // DOMAIN 3: EXAM COCKPIT DOSSIER (#cockpit) MOBILE SPLIT-SCREEN & 1-40 MATRIX
-      // =========================================================================
-      await page.goto(`${TARGET_URL}#cockpit`, { waitUntil: 'networkidle0', timeout: 15000 });
-      await page.waitForSelector('.cd-mobile-tab-bar', { timeout: 5000 });
-
-      // Zero Horizontal Overflow in Cockpit
-      const cockpitOverflow = await page.evaluate(() => {
-        return {
-          scrollWidth: document.documentElement.scrollWidth,
-          innerWidth: window.innerWidth,
-          hasOverflow: document.documentElement.scrollWidth > window.innerWidth
-        };
-      });
-      assert.strictEqual(
-        cockpitOverflow.hasOverflow,
-        false,
-        `Zero horizontal overflow violated on #cockpit in ${vp.name}: scrollWidth=${cockpitOverflow.scrollWidth}, innerWidth=${cockpitOverflow.innerWidth}`
-      );
-      console.log(`  [PASS] Zero horizontal overflow verified on #cockpit (${cockpitOverflow.scrollWidth}px <= ${cockpitOverflow.innerWidth}px).`);
-
-      // Tab switcher & Quick-Switch FAB touch target audit in Cockpit
-      const cockpitTabStats = await page.evaluate(() => {
-        const bar = document.querySelector('.cd-mobile-tab-bar');
-        const fab = document.querySelector('#cd-mobile-quick-switch');
-        const arena = document.querySelector('#cd-split-arena');
-        const tabs = Array.from(bar ? bar.querySelectorAll('.cd-mobile-tab-btn') : []);
-        const tabBoxes = tabs.map(t => {
-          const rect = t.getBoundingClientRect();
-          return { tab: t.getAttribute('data-tab'), width: Math.round(rect.width), height: Math.round(rect.height) };
-        });
-        const fabRect = fab ? fab.getBoundingClientRect() : null;
-        return {
-          barVisible: bar ? window.getComputedStyle(bar).display === 'flex' : false,
-          initialActive: arena ? arena.getAttribute('data-mobile-active') : null,
-          tabs: tabBoxes,
-          fab: fabRect ? { width: Math.round(fabRect.width), height: Math.round(fabRect.height) } : null
-        };
-      });
-      assert.ok(cockpitTabStats.barVisible, 'Cockpit mobile tab switcher must be visible on mobile');
-      assert.strictEqual(cockpitTabStats.initialActive, 'passage', 'Cockpit initial active tab must default to "passage"');
-      for (const t of cockpitTabStats.tabs) {
-        assert.ok(t.height >= 44, `Cockpit mobile tab button ${t.tab} must meet height >= 44px (got ${t.height}px)`);
-      }
-      // The floating Cockpit quick-switch FAB was removed on purpose; the sticky tab bar replaces it
-      assert.ok(!cockpitTabStats.fab, 'Cockpit quick-switch FAB must be removed (tab bar covers it)');
-
-      // Test Tab Switch to Questions
-      await page.evaluate(() => {
-        const btn = document.querySelector('.cd-mobile-tab-btn[data-tab="questions"]');
-        if (btn) btn.click();
-      });
-      const cockpitActiveAfterTab = await page.evaluate(() => {
-        const arena = document.querySelector('#cd-split-arena');
-        return arena ? arena.getAttribute('data-mobile-active') : null;
-      });
-      assert.strictEqual(cockpitActiveAfterTab, 'questions', 'Clicking Questions tab must set data-mobile-active="questions"');
-
-      // Test Tab Switch back to Passage via segmented tab bar
-      await page.evaluate(() => {
-        const btn = document.querySelector('.cd-mobile-tab-btn[data-tab="passage"]');
-        if (btn) btn.click();
-      });
-      const cockpitActiveAfterPassage = await page.evaluate(() => {
-        const arena = document.querySelector('#cd-split-arena');
-        return arena ? arena.getAttribute('data-mobile-active') : null;
-      });
-      assert.strictEqual(cockpitActiveAfterPassage, 'passage', 'Clicking Passage tab must flip active pane back to "passage"');
-      console.log('  [PASS] Cockpit mobile segmented tab switcher verified (FAB removed).');
-
-      // 1-40 Question Matrix Button Touch Target Invariant
-      const matrixButtonStats = await page.evaluate(() => {
-        const buttons = Array.from(document.querySelectorAll('.cd-q-matrix-btn')).slice(0, 5);
-        return buttons.map(b => {
-          const rect = b.getBoundingClientRect();
-          return { qidx: b.getAttribute('data-qidx'), width: Math.round(rect.width), height: Math.round(rect.height) };
-        });
-      });
-      for (const mb of matrixButtonStats) {
-        assert.ok(
-          mb.height >= 44 && mb.width >= 44,
-          `Question matrix button Q${mb.qidx} must meet >= 44x44px touch target on mobile (got ${mb.width}x${mb.height}px)`
-        );
-      }
-      console.log(`  [PASS] Cockpit 1-40 question navigator pills verified for >= 44x44px mobile touch ergonomics.`);
-
-      if (vpIndex === 0) {
-        // Dismiss test hub modal to screenshot the split-screen test station with bottom bar
-        await page.evaluate(() => {
-          const btn = document.querySelector('#btn-preview-exam-station') || document.querySelector('#btn-start-selected-exam');
-          if (btn) btn.click();
-        });
-        await new Promise(r => setTimeout(r, 400));
-        const ssCockpitPath = path.join(SCREENSHOTS_DIR, '03-iphone-se-cockpit-split.png');
-        await page.screenshot({ path: ssCockpitPath, fullPage: false });
-        console.log(`  [SCREENSHOT] Saved: ${ssCockpitPath}`);
-      }
     }
 
     console.log('\n================================================================');

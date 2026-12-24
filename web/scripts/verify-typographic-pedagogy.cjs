@@ -174,6 +174,11 @@ for (const mode of requiredModes) {
   assert(items.length >= 18, `Expected at least 18 items in mode ${mode}, found ${items.length}`);
 }
 
+// A level never opens on a one-card group
+const groupSizes = {};
+for (const i of grammarData) groupSizes[`${i.cefrLevel} ${i.mode}`] = (groupSizes[`${i.cefrLevel} ${i.mode}`] || 0) + 1;
+for (const [group, size] of Object.entries(groupSizes)) assert(size >= 2, `Grammar group ${group} has only ${size} card`);
+
 for (const item of grammarData) {
   assert(item.formula && item.formula.trim().length > 0, `Item ${item.id} missing formula`);
   assert(item.vietnamese && item.vietnamese.trim().length > 0, `Item ${item.id} missing vietnamese callout`);

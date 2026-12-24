@@ -78,7 +78,7 @@ habits.days.forEach(d => assert(d.tasks.length >= 3, `Day ${d.day} has ${d.tasks
 // 9. Validate diagnostic-questions.json
 const diagnostic = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'diagnostic-questions.json'), 'utf8'));
 assert(Array.isArray(diagnostic), 'diagnostic must be an array');
-assert.strictEqual(diagnostic.length, 30, `Expected exactly 30 diagnostic questions, got ${diagnostic.length}`);
+assert.strictEqual(diagnostic.length, 72, `Expected exactly 72 diagnostic questions, got ${diagnostic.length}`);
 diagnostic.forEach((q, i) => {
   assert(q.id && q.level && q.skill && q.prompt && q.context && q.options && q.explanation && q.vietnamese, `Item ${i} schema mismatch`);
   assert.strictEqual(q.options.length, 4, `Item ${i} options length must be 4`);
