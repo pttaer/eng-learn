@@ -5,6 +5,7 @@
  * a 12-question diagnostic gauntlet covering every single tense.
  */
 
+import { StorageManager } from '../utils/storage';
 import { icon } from '../utils/icons';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { MotionEngine } from '../core/motion-engine';
@@ -58,6 +59,7 @@ export class TensesDossier {
   private allQuestions: TenseQuestion[] = [];
   private currentPool: TenseQuestion[] = [];
   private currentQuestion: TenseQuestion | null = null;
+  private seen = new Set<TenseQuestion>();
   private currentShuffledOptions: string[] = [];
   private currentCorrectIndex: number = 0;
   
@@ -102,8 +104,15 @@ export class TensesDossier {
 
   private pickNextRandomQuestion(): void {
     if (this.currentPool.length === 0) return;
-    const randomIndex = Math.floor(Math.random() * this.currentPool.length);
-    this.currentQuestion = this.currentPool[randomIndex];
+    // Go through the whole pool before any question comes back
+    let fresh = this.currentPool.filter(q => !this.seen.has(q));
+    if (fresh.length === 0) {
+      const last = this.currentQuestion;
+      this.currentPool.forEach(q => this.seen.delete(q));
+      fresh = this.currentPool.length > 1 ? this.currentPool.filter(q => q !== last) : this.currentPool;
+    }
+    this.currentQuestion = fresh[Math.floor(Math.random() * fresh.length)];
+    this.seen.add(this.currentQuestion);
     this.setupQuestion(this.currentQuestion);
   }
 
@@ -237,6 +246,15 @@ export class TensesDossier {
     return this.container;
   }
 
+  /** Naming the tense gives the answer away, unless the learner chose to practise that one tense. */
+  private showsTense(): boolean {
+    return this.hasAnswered || (this.viewMode === 'drill' && this.selectedTenseId !== 'ALL');
+  }
+
+  private tenseHiddenTag(): string {
+    return `<span class="telemetry-value tense-title-tag">${t('tenses.which_tense', undefined, 'Which tense fits?')}</span>`;
+  }
+
   private renderDrillView(): string {
     const q = this.currentQuestion;
     if (!q) {
@@ -258,8 +276,8 @@ export class TensesDossier {
       <div class="tenses-drill-container">
         <div class="tenses-card-question">
           <div class="tenses-badge-row">
-            <span class="hud-badge tense-family-badge family-${q.family.toLowerCase()}">${q.family}</span>
-            <span class="telemetry-value tense-title-tag" title="${this.escapeHtml(q.tenseName + (vnName ? ' · ' + vnName : ''))}"><span class="tense-en-title">${q.tenseName}</span>${vnName ? ` <span class="tense-vn-title">· ${vnName}</span>` : ''}</span>
+            ${this.showsTense() ? `<span class="hud-badge tense-family-badge family-${q.family.toLowerCase()}">${q.family}</span>` : ''}
+            ${this.showsTense() ? `<span class="telemetry-value tense-title-tag" title="${this.escapeHtml(q.tenseName + (vnName ? ' · ' + vnName : ''))}"><span class="tense-en-title">${q.tenseName}</span>${vnName ? ` <span class="tense-vn-title">· ${vnName}</span>` : ''}</span>` : this.tenseHiddenTag()}
             <button type="button" class="hud-btn btn-speak-prompt" data-text="${this.escapeHtml(spokenText)}" title="${t('tenses.listen_complete_sentence', undefined, 'Listen to complete sentence audio')}" aria-label="${t('tenses.listen_sentence_aria', undefined, 'Listen to sentence')}">
               ${icon('volume', 14)} ${t('action.pronounce')}
             </button>
@@ -308,7 +326,7 @@ export class TensesDossier {
                 <span class="correct-answer-callout">${t('action.show_answer')}: <u>${this.escapeHtml(this.currentShuffledOptions[this.currentCorrectIndex])}</u></span>
               </div>
               <div class="explanation-body">
-                <p class="explanation-en"><strong>Grammar Rule:</strong> ${this.escapeHtml(q.explanation)}</p>
+                <p class="explanation-en"><strong>${t('tenses.rule_label', undefined, 'Rule:')}</strong> ${this.escapeHtml(q.explanation)}</p>
                 ${q.vietnameseExplanation ? `
                   <p class="explanation-vn"><strong>${t('feedback.vietnamese_translation')}:</strong> ${this.escapeHtml(q.vietnameseExplanation)}</p>
                 ` : ''}
@@ -350,8 +368,8 @@ export class TensesDossier {
           <!-- Gauntlet Header & Progress Bar -->
           <div class="gauntlet-progress-cluster">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px;">
-              <span class="telemetry-label" style="font-weight: 700; color: var(--accent-gold); display: flex; align-items: center; gap: 6px;">${icon('target', 14)} Question ${this.gauntletIndex + 1} of 12</span>
-              <span class="telemetry-value" style="white-space: nowrap; font-weight: 600;">${progressPct}% complete</span>
+              <span class="telemetry-label" style="font-weight: 700; color: var(--accent-gold); display: flex; align-items: center; gap: 6px;">${icon('target', 14)} ${t('tenses.question_of', { current: this.gauntletIndex + 1, total: 12 }, `Question ${this.gauntletIndex + 1} of 12`)}</span>
+              <span class="telemetry-value" style="white-space: nowrap; font-weight: 600;">${progressPct}%</span>
             </div>
             <div class="gauntlet-progress-track" style="height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden;">
               <div class="gauntlet-progress-fill" style="width: ${progressPct}%; height: 100%; background: var(--accent-gold); transition: width 0.3s ease;"></div>
@@ -359,8 +377,8 @@ export class TensesDossier {
           </div>
 
           <div class="tenses-badge-row">
-            <span class="hud-badge tense-family-badge family-${q.family.toLowerCase()}">${q.family}</span>
-            <span class="telemetry-value tense-title-tag">${q.tenseName}</span>
+            ${this.showsTense() ? `<span class="hud-badge tense-family-badge family-${q.family.toLowerCase()}">${q.family}</span>` : ''}
+            ${this.showsTense() ? `<span class="telemetry-value tense-title-tag">${q.tenseName}</span>` : this.tenseHiddenTag()}
             <button type="button" class="hud-btn btn-speak-prompt" data-text="${this.escapeHtml(spokenText)}" title="${t('tenses.listen_complete_sentence', undefined, 'Listen to complete sentence audio')}" aria-label="${t('tenses.listen_sentence_aria', undefined, 'Listen to sentence')}">
               ${icon('volume', 14)} ${t('action.pronounce', undefined, 'Pronounce')}
             </button>
@@ -409,7 +427,7 @@ export class TensesDossier {
                 <span class="correct-answer-callout">${t('tenses.correct_ans_label', undefined, 'Đáp án đúng:')} <u>${this.escapeHtml(this.currentShuffledOptions[this.currentCorrectIndex])}</u></span>
               </div>
               <div class="explanation-body">
-                <p class="explanation-en"><strong>Grammar Rule:</strong> ${this.escapeHtml(q.explanation)}</p>
+                <p class="explanation-en"><strong>${t('tenses.rule_label', undefined, 'Rule:')}</strong> ${this.escapeHtml(q.explanation)}</p>
                 ${q.vietnameseExplanation ? `
                   <p class="explanation-vn"><strong>${t('tenses.explanation_vn_label', undefined, 'Contrastive Note:')}</strong> ${this.escapeHtml(q.vietnameseExplanation)}</p>
                 ` : ''}
@@ -587,6 +605,19 @@ export class TensesDossier {
     } else {
       this.streak = 0;
       AudioSynthesizer.play('alarm');
+      const q = this.currentQuestion;
+      if (q) {
+        window.dispatchEvent(new CustomEvent('mistake:logged', { detail: {
+          sourceModule: 'grammar',
+          category: 'SYNTACTIC',
+          cefrLevel: StorageManager.getSkillLevel('grammar'),
+          prompt: q.prompt,
+          learnerInput: this.currentShuffledOptions[idx],
+          expectedOutput: this.currentShuffledOptions[this.currentCorrectIndex],
+          explanation: q.explanation,
+          l1VietnameseTip: q.vietnameseExplanation || ''
+        } }));
+      }
     }
 
     withPreservedScroll(this.container, () => this.render());
