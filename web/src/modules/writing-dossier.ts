@@ -3,6 +3,7 @@ import { defaultLevel, levelRowHtml, bindLevelChips } from '../core/level-filter
 import { icon } from '../utils/icons';
 import { SRSEngine } from '../core/srs-engine';
 import { StorageManager } from '../utils/storage';
+import { ProgressionEngine } from '../core/progression-engine';
 import { Drafts } from '../utils/drafts';
 import { escapeHtml } from '../utils/html';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
@@ -134,6 +135,8 @@ export function calculateWritingMetrics(targetStr: string, typedStr: string, ela
   };
 }
 
+const SESSION_SIZE = 5;
+
 export type CopyworkStep = 'analyze' | 'type' | 'diff';
 
 export class WritingDossier {
@@ -155,7 +158,7 @@ export class WritingDossier {
     this.container.className = 'dossier-workspace dossier-writing interactive';
     this.allItems = (drillsData as any).writing || [];
     this.activeLevel = defaultLevel(this.allItems, StorageManager.getSkillLevel('writing'));
-    this.items = this.allItems.filter(i => i.cefrLevel === this.activeLevel);
+    this.items = this.buildSession();
     window.addEventListener('learner-level-change', () => this.setLevel(defaultLevel(this.allItems, StorageManager.getSkillLevel('writing'))));
     window.addEventListener('eng:locale-changed', () => {
       if (this.container.isConnected) this.render();
@@ -166,12 +169,18 @@ export class WritingDossier {
     return `writing_${this.items[this.currentIndex]?.id ?? ''}`;
   }
 
+  /** Sentences due again first, then new ones. */
+  private buildSession(): WritingItem[] {
+    const atLevel = this.allItems.filter(i => i.cefrLevel === this.activeLevel);
+    return (SRSEngine.studyOrder(atLevel as any[], StorageManager.loadState().cardStates) as WritingItem[]).slice(0, SESSION_SIZE);
+  }
+
   private setLevel(level: Cefr): void {
     // The level event also fires when nothing changed; do not send the learner back to step one
     if (level === this.activeLevel && this.items.length > 0) return;
     this.clearTimer();
     this.activeLevel = level;
-    this.items = this.allItems.filter(i => i.cefrLevel === level);
+    this.items = this.buildSession();
     this.currentIndex = 0;
     this.currentStep = 'analyze';
     this.typedContent = '';
@@ -180,7 +189,7 @@ export class WritingDossier {
 
   public render(): HTMLElement {
     if (this.items.length === 0) {
-      this.container.innerHTML = '<div class="empty-state-notice">No writing drills available.</div>';
+      this.container.innerHTML = `<div class="empty-state-notice">${t('reading.no_passages', undefined, 'No passages available for this level.')}</div>`;
       return this.container;
     }
 
@@ -669,17 +678,21 @@ export class WritingDossier {
         StorageManager.setCardState(item.id, nextState);
 
         // Update Constellation Tree Mastery for Writing Branch
-        SkillTreeEngine.advanceBranchMastery('writing', this.activeLevel, 5);
+        if (rating === 'good') SkillTreeEngine.advanceBranchMastery('writing', this.activeLevel, 5);
+        ProgressionEngine.recordActivity('copywork', 1);
         Drafts.clear(this.draftId());
 
-        if (this.currentIndex < this.items.length - 1) {
-          this.currentIndex++;
-          this.currentStep = 'analyze';
-          this.typedContent = '';
-          this.render();
-        } else if (this.onBatchComplete) {
-          this.onBatchComplete();
+        if (rating === 'again' && this.items.length > 1) this.items = SRSEngine.requeue(this.items, this.currentIndex);
+        else if (rating === 'good') this.currentIndex++;
+        const finished = this.currentIndex >= this.items.length;
+        if (finished) {
+          this.items = this.buildSession();
+          this.currentIndex = 0;
         }
+        this.currentStep = 'analyze';
+        this.typedContent = '';
+        this.render();
+        if (finished) this.onBatchComplete?.();
       });
     });
   }
