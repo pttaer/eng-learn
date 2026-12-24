@@ -551,7 +551,7 @@ export function renderContextualTip(featureId: GuideFeatureId, forceShow = false
   const gotItLabel = t('guide.got_it', undefined, 'Got it');
 
   const overlay = document.createElement('div');
-  overlay.className = 'ios-advisor-popup';
+  overlay.className = 'ios-hub-help-overlay ios-advisor-popup';
   overlay.setAttribute('role', 'dialog');
   // Non-blocking hint card: the screen behind stays usable (see .ios-advisor-popup CSS)
   overlay.setAttribute('aria-modal', 'false');

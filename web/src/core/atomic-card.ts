@@ -32,6 +32,8 @@ export interface AtomicCardConfig {
     customContent?: HTMLElement;
   };
   audioText?: string;
+  /** Replaces the default reading of audioText, e.g. for dialogues with several voices */
+  onSpeak?: () => void;
   hideFrontRating?: boolean;
   onRate?: (rating: 'again' | 'good') => void;
   onFlip?: (isFlipped: boolean) => void;
@@ -74,12 +76,18 @@ export class AtomicCard {
 
     // Flip Action & Focus Management
     const doFlip = () => {
+      const hadFlipFocus = Boolean((document.activeElement as HTMLElement | null)?.closest?.('.card-gesture-note') && container.contains(document.activeElement));
       isFlipped = !isFlipped;
       flipper.classList.toggle('is-flipped', isFlipped);
       faceFront.setAttribute('aria-hidden', String(isFlipped));
       faceBack.setAttribute('aria-hidden', String(!isFlipped));
       faceFront.inert = isFlipped;
       faceBack.inert = !isFlipped;
+      container.querySelectorAll('.card-gesture-note').forEach(btn => btn.setAttribute('aria-expanded', String(isFlipped)));
+      // The face holding focus just became inert; carry focus to the other face's flip button
+      if (hadFlipFocus) {
+        (isFlipped ? faceBack.querySelector<HTMLElement>('.btn-rate-good, .card-gesture-note') : faceFront.querySelector<HTMLElement>('.card-gesture-note'))?.focus({ preventScroll: true });
+      }
 
       AcousticHaptics.flip();
       AudioSynthesizer.play('flip');
@@ -134,7 +142,7 @@ export class AtomicCard {
       const audioBtn = frontHeader.querySelector('.card-audio-btn') as HTMLButtonElement;
       audioBtn?.addEventListener('click', (e) => {
         e.stopPropagation();
-        speakText(config.audioText!);
+        config.onSpeak ? config.onSpeak() : speakText(config.audioText!);
       });
     }
 
@@ -152,16 +160,13 @@ export class AtomicCard {
       `;
     }
 
-    // Bottom Action Dock (tap button or card body to reveal answer)
+    // Bottom Gesture Note (tap anywhere on card to flip)
     const frontDock = document.createElement('div');
     frontDock.className = 'card-bottom-dock card-action-dock card-gesture-dock';
     frontDock.innerHTML = `
-      <button type="button" class="dock-btn dock-btn-flip" aria-label="${t('card.tap_to_flip_note', undefined, 'Reveal Answer')}">
-        ${t('card.reveal_answer', undefined, 'Reveal Answer')}
-      </button>
+      <button type="button" class="card-gesture-note card-reveal-btn" aria-expanded="false">${t('card.reveal', undefined, 'Show answer')}</button>
     `;
-    const flipBtn = frontDock.querySelector('.dock-btn-flip') as HTMLButtonElement | null;
-    flipBtn?.addEventListener('click', (e) => {
+    frontDock.addEventListener('click', (e) => {
       e.stopPropagation();
       doFlip();
     });
@@ -201,7 +206,7 @@ export class AtomicCard {
       const audioBtn = backHeader.querySelector('.card-audio-btn') as HTMLButtonElement;
       audioBtn?.addEventListener('click', (e) => {
         e.stopPropagation();
-        speakText(config.audioText!);
+        config.onSpeak ? config.onSpeak() : speakText(config.audioText!);
       });
     }
 
@@ -272,18 +277,32 @@ export class AtomicCard {
 
     const backDock = document.createElement('div');
     backDock.className = 'card-bottom-dock card-rating-dock card-gesture-dock';
-    backDock.innerHTML = `
-      <button type="button" class="dock-btn dock-btn-again">${t('card.again', undefined, 'Again')}</button>
-      <button type="button" class="dock-btn dock-btn-good">${t('card.good', undefined, 'Good')}</button>
-    `;
-    backDock.querySelector('.dock-btn-again')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      doRate('again');
-    });
-    backDock.querySelector('.dock-btn-good')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      doRate('good');
-    });
+    if (config.onRate) {
+      backDock.classList.remove('card-gesture-dock');
+      backDock.innerHTML = `
+        <button type="button" class="card-rate-btn btn-rate-again" aria-label="${t('card.again_aria', undefined, 'Rate repetition Again: failed recall, reset interval')}">${t('card.again', undefined, 'Again')}</button>
+        <button type="button" class="card-rate-btn btn-rate-good" aria-label="${t('card.good_aria', undefined, 'Rate repetition Good: successful recall, advance interval')}">${t('card.remembered', undefined, 'Got it')}</button>
+      `;
+      // One rating per card: the parent swaps in the next card right after onRate
+      let rated = false;
+      const rateOnce = (rating: 'again' | 'good') => (e: Event) => {
+        e.stopPropagation();
+        if (rated) return;
+        rated = true;
+        doRate(rating);
+        if (wrapper.isConnected) rated = false;
+      };
+      backDock.querySelector('.btn-rate-again')?.addEventListener('click', rateOnce('again'));
+      backDock.querySelector('.btn-rate-good')?.addEventListener('click', rateOnce('good'));
+    } else {
+      backDock.innerHTML = `
+        <button type="button" class="card-gesture-note card-gesture-note--swipe" aria-expanded="false" aria-label="${t('card.flip_return_aria', undefined, 'Flip card back to prompt face')}. ${t('card.swipe_to_rate_note', undefined, '← Swipe left: Study again · Swipe right: Remembered →')}">${t('card.swipe_to_rate_note', undefined, '← Swipe left: Study again · Swipe right: Remembered →')}</button>
+      `;
+      backDock.addEventListener('click', (e) => {
+        e.stopPropagation();
+        doFlip();
+      });
+    }
 
     backBody.addEventListener('click', (e) => {
       const target = e.target as HTMLElement;

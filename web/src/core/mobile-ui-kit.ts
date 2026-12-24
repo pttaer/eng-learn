@@ -270,7 +270,12 @@ export function renderAccordionSection(opts: AccordionSectionOptions): HTMLEleme
     opts.onToggle?.(next);
   });
 
-  section.appendChild(trigger);
+  // Heading wrapper lets screen readers jump between sections
+  const heading = document.createElement('h2');
+  heading.className = 'ui-accordion-heading';
+  heading.appendChild(trigger);
+
+  section.appendChild(heading);
   section.appendChild(body);
   return section;
 }

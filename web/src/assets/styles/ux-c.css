@@ -49,7 +49,7 @@
 
   /* #workspace-mount scrolls edge-to-edge beneath translucent 56px .hud-bottom-nav */
   #workspace-mount:not(.cockpit-mode):not(:has(.cd-cockpit-shell)):not(.tree-mode):not(:has(.skill-tree-view)) {
-    padding: 8px var(--pad-screen-right, 12px) calc(var(--bottom-nav-height, 56px) + env(safe-area-inset-bottom, 0px) + 12px) var(--pad-screen-left, 12px) !important;
+    padding: 8px var(--pad-screen-right, 12px) calc(var(--bottom-nav-height, 56px) + env(safe-area-inset-bottom, 0px) + 16px) var(--pad-screen-left, 12px) !important;
     box-sizing: border-box !important;
     margin-bottom: 0 !important;
     height: 100% !important;
@@ -67,7 +67,7 @@
 
   #workspace-mount.tree-mode,
   #workspace-mount:has(.skill-tree-view) {
-    padding: 4px var(--pad-screen-right, 12px) calc(var(--bottom-nav-height, 56px) + env(safe-area-inset-bottom, 0px) + 12px) var(--pad-screen-left, 12px) !important;
+    padding: 4px var(--pad-screen-right, 12px) calc(var(--bottom-nav-height, 56px) + env(safe-area-inset-bottom, 0px) + 16px) var(--pad-screen-left, 12px) !important;
     margin: 0 !important;
     box-sizing: border-box !important;
     height: 100% !important;
@@ -1307,6 +1307,17 @@
     gap: 8px !important;
     cursor: pointer !important;
     transition: opacity 0.15s ease, transform 0.15s ease !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tree-command-panel .btn-continue-workout,
+    .btn-continue-workout {
+      transition: none !important;
+    }
+  }
+
+  html[data-motion="reduce"] .btn-continue-workout {
+    transition: none !important;
   }
 
   .btn-continue-workout:active {

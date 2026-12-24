@@ -359,6 +359,11 @@
 
 .card-gesture-note {
   width: 100%;
+  min-height: var(--touch-target-min, 44px);
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
   text-align: center;
   font-family: var(--font-sans);
   font-size: var(--font-kicker, 12px);
@@ -658,4 +663,49 @@
   color: #86efac;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+}
+
+/* Primary study actions: one on the prompt face, two on the answer face */
+.card-reveal-btn,
+.card-rate-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-btn, 10px);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.card-reveal-btn,
+.card-rate-btn.btn-rate-good {
+  background: var(--cta-bg);
+  color: var(--cta-fg);
+}
+
+.card-rate-btn.btn-rate-again {
+  background: transparent;
+  border-color: var(--border-solid);
+  color: var(--ink-primary);
+}
+
+.card-reveal-btn:focus-visible,
+.card-rate-btn:focus-visible {
+  outline: 2px solid var(--focus-ring-inner);
+  outline-offset: 2px;
+}
+
+/* Long answers scroll under the rating pair, so grading never needs a scroll to the end */
+@media (max-width: 768px) {
+  .card-face-back .card-rating-dock:not(.card-gesture-dock) {
+    position: sticky !important; /* ux-c.css pins docks to relative !important */
+    bottom: -16px !important; /* the scroller already pads for the nav plus 16px */
+    z-index: 1;
+    padding: 12px 0;
+    background: var(--bg-card);
+  }
 }

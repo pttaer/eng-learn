@@ -1,0 +1,25 @@
+// Visual style of the app. Each skin supports the dark and the light theme.
+export type AppSkin = 'halo' | 'metro';
+
+const STORAGE_KEY = 'eng_skin';
+
+export function getAppSkin(): AppSkin {
+  try {
+    return localStorage.getItem(STORAGE_KEY) === 'metro' ? 'metro' : 'halo';
+  } catch {
+    return 'halo';
+  }
+}
+
+export function applyAppSkin(skin: AppSkin = getAppSkin()): void {
+  document.documentElement.setAttribute('data-skin', skin);
+}
+
+export function setAppSkin(skin: AppSkin): void {
+  try {
+    localStorage.setItem(STORAGE_KEY, skin);
+  } catch {
+    // Storage full or blocked: the style still applies for this session
+  }
+  applyAppSkin(skin);
+}

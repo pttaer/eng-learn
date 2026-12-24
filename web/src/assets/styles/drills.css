@@ -1567,3 +1567,30 @@
     padding-bottom: 0;
   }
 }
+
+.sound-tip {
+  margin: 8px 0 0;
+  line-height: 1.6;
+}
+
+.sound-pairs,
+.sound-practice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+  min-width: 0;
+}
+
+.sound-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sound-practice .sound-word-chip {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+}

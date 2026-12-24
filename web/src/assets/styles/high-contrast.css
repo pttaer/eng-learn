@@ -1,0 +1,30 @@
+/* Settings > High Contrast. Strengthens text, borders and focus on top of either theme. */
+html[data-contrast="high"][data-theme="dark"],
+html[data-contrast="high"]:not([data-theme="light"]) {
+  --page: #000000;
+  --bg-canvas: #000000;
+  --ink-primary: #ffffff;
+  --ink-secondary: #f1f5f9;
+  --ink-muted: #e2e8f0;
+  --border-hairline: rgba(255, 255, 255, 0.62);
+  --border-subtle: rgba(255, 255, 255, 0.62);
+  --accent-gold: #c7d2fe;
+  --accent-cyan: #c7d2fe;
+}
+
+html[data-contrast="high"][data-theme="light"] {
+  --page: #ffffff;
+  --bg-canvas: #ffffff;
+  --ink-primary: #000000;
+  --ink-secondary: #111827;
+  --ink-muted: #1f2937;
+  --border-hairline: rgba(0, 0, 0, 0.62);
+  --border-subtle: rgba(0, 0, 0, 0.62);
+  --accent-gold: #3730a3;
+  --accent-cyan: #3730a3;
+}
+
+html[data-contrast="high"] :focus-visible {
+  outline: 3px solid var(--ink-primary);
+  outline-offset: 2px;
+}

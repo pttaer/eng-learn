@@ -9,6 +9,7 @@ const NODE_BRANCH_META: Record<string, { name: string; icon: string }> = {
   mediation: { name: 'Mediation', icon: 'globe' },
 };
 
+import { getAppSkin } from '../core/app-skin';
 import { icon } from '../utils/icons';
 import { SKILL_BRANCHES } from '../core/skill-tree-data';
 import { SkillTreeEngine } from '../core/skill-tree-engine';
@@ -263,53 +264,27 @@ export class SkillTreeView {
       };
     }
 
-    let tasks: Array<{ route: RouteId; ok: boolean; label: string }>;
+    const count = (route: 'vocab' | 'colloc', target: number) => ({
+      route: route as RouteId,
+      ok: done[route] >= target,
+      label: `${Math.min(done[route], target)}/${target} ${t(route === 'vocab' ? 'tree.task_vocab_cards' : 'tree.task_colloc_reviewed')}`,
+    });
+    const listen = { route: 'listen' as RouteId, ok: done.listen >= 1, label: t('tree.task_listen_one') };
+    const speak = { route: 'speak' as RouteId, ok: done.speaking >= 1, label: t('tree.task_speak_one') };
+    const grammar = { route: 'grammar' as RouteId, ok: done.grammar >= 1, label: t('tree.task_grammar_one') };
+    const read = { route: 'read' as RouteId, ok: done.reading >= 1, label: t('tree.task_read_one') };
+    const write = { route: 'write' as RouteId, ok: done.writing >= 1, label: t('tree.task_write_one') };
 
-    switch (level) {
-      case 'A1':
-        tasks = [
-          { route: 'vocab' as RouteId, ok: done.vocab >= 5, label: `${Math.min(done.vocab, 5)}/5 ${t('tree.task_vocab_cards', undefined, 'Vocabulary Cards')}` },
-          { route: 'colloc' as RouteId, ok: done.colloc >= 1, label: t('tree.task_a1_colloc', undefined, '1 A1 Collocation Drill') },
-          { route: 'listen' as RouteId, ok: done.listen >= 1, label: t('tree.task_phonetic_listen', undefined, '1 Phonetic Listen') }
-        ];
-        break;
-      case 'A2':
-        tasks = [
-          { route: 'vocab' as RouteId, ok: done.vocab >= 5, label: `${Math.min(done.vocab, 5)}/5 ${t('tree.task_vocab_cards', undefined, 'Vocabulary Cards')}` },
-          { route: 'grammar' as RouteId, ok: done.grammar >= 1, label: t('tree.task_a2_grammar', undefined, '1 A2 Grammar Rule') },
-          { route: 'read' as RouteId, ok: done.reading >= 1, label: t('tree.task_short_reading', undefined, '1 Short Reading Pass') }
-        ];
-        break;
-      case 'B1':
-        tasks = [
-          { route: 'colloc' as RouteId, ok: done.colloc >= 8, label: `${Math.min(done.colloc, 8)}/8 ${t('tree.task_colloc_reviewed', undefined, 'Collocations Reviewed')}` },
-          { route: 'grammar' as RouteId, ok: done.grammar >= 1, label: t('tree.task_b1_grammar', undefined, '1 B1 Grammar Rule') },
-          { route: 'write' as RouteId, ok: done.writing >= 1, label: t('tree.task_para_copywork', undefined, '1 Paragraph Copywork') }
-        ];
-        break;
-      case 'B2':
-        tasks = [
-          { route: 'colloc' as RouteId, ok: done.colloc >= 10, label: `${Math.min(done.colloc, 10)}/10 ${t('tree.task_colloc_reviewed', undefined, 'Collocations Reviewed')}` },
-          { route: 'grammar' as RouteId, ok: done.grammar >= 1, label: t('tree.task_b2_inversion', undefined, '1 B2 Inversion Rule') },
-          { route: 'speak' as RouteId, ok: done.speaking >= 1, label: t('tree.task_speech_take', undefined, '1 Speech (4-3-2 Take)') }
-        ];
-        break;
-      case 'C1':
-        tasks = [
-          { route: 'colloc' as RouteId, ok: done.colloc >= 15, label: `${Math.min(done.colloc, 15)}/15 ${t('tree.task_colloc_reviewed', undefined, 'Collocations Reviewed')}` },
-          { route: 'write' as RouteId, ok: done.writing >= 1, label: t('tree.task_rhetorical_copywork', undefined, '1 Rhetorical Copywork') },
-          { route: 'speak' as RouteId, ok: done.speaking >= 1, label: t('tree.task_nation_take', undefined, '1 Nation 4-3-2 Take') }
-        ];
-        break;
-      case 'C2':
-      default:
-        tasks = [
-          { route: 'colloc' as RouteId, ok: done.colloc >= 20, label: `${Math.min(done.colloc, 20)}/20 ${t('tree.task_colloc_reviewed', undefined, 'Collocations Reviewed')}` },
-          { route: 'write' as RouteId, ok: done.writing >= 1, label: t('tree.task_master_copywork', undefined, '1 Master Copywork') },
-          { route: 'read' as RouteId, ok: done.reading >= 1, label: t('tree.task_intensive_reading', undefined, '1 Intensive Reading Pass') }
-        ];
-        break;
-    }
+    // Listening and speaking stay in every day; reading and writing grow with the level
+    const plans: Record<string, Array<{ route: RouteId; ok: boolean; label: string }>> = {
+      A1: [count('vocab', 8), listen, speak],
+      A2: [count('vocab', 8), count('colloc', 5), listen, speak],
+      B1: [count('vocab', 8), count('colloc', 8), grammar, listen, speak],
+      B2: [count('colloc', 10), listen, speak, read],
+      C1: [count('colloc', 12), read, speak, write],
+      C2: [count('colloc', 12), listen, speak, write],
+    };
+    const tasks = plans[level] ?? plans.C2;
 
     return { level, personalized: false, tasks, left: tasks.filter(t => !t.ok).length, next: tasks.find(t => !t.ok)?.route ?? ('tree' as RouteId) };
   }
@@ -328,62 +303,60 @@ export class SkillTreeView {
   }
 
   private renderWorkoutBanner(): string {
-    const progress = SkillTreeEngine.calculateSummitProgress();
-    const workout = this.getWorkout();
-    const appState = StorageManager.loadState();
-    const completedToday = workout.tasks.filter(task => task.ok).length;
-    const totalToday = Math.max(1, workout.tasks.length);
-    const hasRealActivity = (appState.totalCardsReviewed || 0) > 0
-      || (appState.streak?.currentStreak || 0) > 0
-      || completedToday > 0;
-    const displayPct = hasRealActivity
-      ? progress.progressPct
-      : Math.round((completedToday / totalToday) * 100);
-    const progressLabel = hasRealActivity
-      ? t('tree.summit', undefined, 'TARGET:')
-      : t('tree.today_progress', undefined, 'TODAY:');
-    const countLabel = hasRealActivity
-      ? `(${progress.masteredCount}/${progress.totalNodes} ${t('tree.nodes', undefined, 'lessons')})`
-      : `(${completedToday}/${totalToday} ${t('tree.tasks_done', undefined, 'tasks done')})`;
-    return `
-      <div class="workout-banner tree-command-panel">
-        <div class="workout-banner-header">
-          <div class="workout-banner-stats">
-            <span class="telemetry-label">${t('tree.roadmap', undefined, 'Roadmap')}</span>
-            <span class="workout-rank-metric">
-              ${t('tree.rank', undefined, 'Level:')} <strong>${hasRealActivity ? t('rank.' + progress.currentRank.toLowerCase().replace(/\s+/g, '_'), undefined, progress.currentRank) : workout.level}</strong>
-            </span>
-          </div>
-          <div class="workout-summit-row">
-            <span class="workout-summit-pct">
-              ${progressLabel} <strong class="val-progress-pct">${displayPct}%</strong>
-            </span>
-            <span class="workout-banner-count">${countLabel}</span>
-          </div>
-          <div class="workout-summit-bar-track">
-            <div class="workout-summit-bar-fill" style="width: ${displayPct}%;"></div>
-          </div>
-        </div>
+    const { tasks, left, level } = this.getWorkout();
+    const total = Math.max(1, tasks.length);
+    const done = tasks.length - left;
+    const current = tasks.findIndex(task => !task.ok);
+    const streak = StorageManager.loadState().streak?.currentStreak || 0;
+    const streakText = t('tree.streak_days', { n: streak }, `${streak}-day streak`);
+    const cta = `
+      <button type="button" class="ui-primary-cta btn-continue-workout">
+        <span>${t('tree.today_cta', undefined, "Start today's workout")}</span> ${icon('arrowRight')}
+      </button>`;
 
-        <div class="workout-panel">
-          <div class="workout-panel-info">
-            <div class="workout-panel-header">
-              <span class="telemetry-label">${workout.personalized ? (StorageManager.getUserName() ? t('tree.workout_personalized_named', { name: StorageManager.getUserName().toUpperCase() }, `FOR YOU TODAY, ${StorageManager.getUserName().toUpperCase()}`) : t('tree.workout_personalized', undefined, 'FOR YOU TODAY')) : t('tree.workout', undefined, 'DAILY WORKOUT')} • ${workout.level}</span>
-              <span class="telemetry-label workout-remaining-label">${workout.left === 0 ? t('tree.all_done', undefined, 'ALL DONE ✓') : workout.left + ' ' + t('tree.left', undefined, 'LEFT')}</span>
-            </div>
-            <div class="workout-tasks">
-              ${workout.tasks.map(tTask => `
-              <button type="button" class="workout-task-chip workout-item-row" data-route="${tTask.route}">
-                <span${tTask.ok ? ' style="color: var(--accent-gold); font-weight: 700;"' : ''}>${tTask.ok ? '✓' : '○'}</span> <span>${tTask.label}</span>
-              </button>`).join('')}
-            </div>
-          </div>
-          <button type="button" class="ui-primary-cta btn-continue-workout">
-            <span>${t('tree.today_cta', undefined, 'Today')}</span> ${icon('arrowRight')}
-          </button>
+    if (getAppSkin() === 'metro') {
+      return `
+      <section class="workout-banner today-metro">
+        <div class="today-sign">
+          <h1>${t('nav.today', undefined, 'Today')}</h1><span class="today-level">${level}</span>
+          ${streak > 0 ? `<p>${streakText}</p>` : ''}
         </div>
-      </div>
-    `;
+        <ol class="today-line">
+          ${tasks.map((task, i) => `
+          <li class="today-stop ${task.ok ? 'is-done' : ''} ${i === current ? 'is-current' : ''}" data-line="${task.route}">
+            <button type="button" class="today-stop-btn" data-route="${task.route}">
+              ${i === current ? `<span class="today-here">${t('tree.you_are_here', undefined, 'You are here')}</span>` : ''}
+              <span class="today-stop-name">${task.label}</span>
+            </button>
+          </li>`).join('')}
+          <li class="today-end">${left === 0 ? t('tree.all_done', undefined, 'ALL DONE') : t('tree.line_end', undefined, 'Done for today')}</li>
+        </ol>
+        ${cta}
+      </section>`;
+    }
+
+    // Partial credit: "4/10 cards" counts as 0.4 of a task
+    const share = tasks.reduce((sum, task) => {
+      const m = /^(\d+)\/(\d+)/.exec(task.label);
+      return sum + (task.ok ? 1 : m ? Math.min(1, Number(m[1]) / Math.max(1, Number(m[2]))) : 0);
+    }, 0) / total;
+    const ring = 2 * Math.PI * 128;
+    const rest = tasks.filter((task, i) => !task.ok && i !== current).map(task => task.label);
+    return `
+      <section class="workout-banner today-halo">
+        <div class="today-halo-head"><h1>${t('nav.today', undefined, 'Today')}</h1><span>${level}${streak > 0 ? ` · ${streakText}` : ''}</span></div>
+        <div class="today-ring">
+          <svg viewBox="0 0 300 300" aria-hidden="true">
+            <circle class="ring-track" cx="150" cy="150" r="128"/>
+            ${share > 0 ? `<circle class="ring-arc" cx="150" cy="150" r="128" transform="rotate(-90 150 150)" stroke-dasharray="${(ring * share).toFixed(1)} ${ring.toFixed(1)}"/>` : ''}
+            <circle class="ring-core" cx="150" cy="150" r="113"/>
+          </svg>
+          <div class="today-ring-text"><strong>${done}</strong><span>${t('tree.of_tasks', { n: total }, `of ${total} tasks`)}</span></div>
+        </div>
+        <p class="today-next">${current >= 0 ? tasks[current].label : t('tree.all_done', undefined, 'ALL DONE')}</p>
+        ${rest.length ? `<p class="today-rest">${t('tree.then', { list: rest.join(', ') }, `Then: ${rest.join(', ')}`)}</p>` : ''}
+        ${cta}
+      </section>`;
   }
 
   private formatNodeLabel(title: string): [string, string] {
@@ -681,8 +654,8 @@ export class SkillTreeView {
       }
     });
 
-    // Workout task chips click
-    this.container.querySelectorAll('.workout-task-chip').forEach(chip => {
+    // Today's stops open their own drill
+    this.container.querySelectorAll('.today-stop-btn').forEach(chip => {
       chip.addEventListener('click', (e) => {
         e.stopPropagation();
         const route = (chip as HTMLElement).dataset.route as RouteId;

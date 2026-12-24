@@ -1,7 +1,7 @@
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { backStack } from '../core/back-stack';
 import { t } from '../core/i18n';
-import { ProgressionEngine } from '../core/progression-engine';
+import { ProgressionEngine, getDailyGoalXp } from '../core/progression-engine';
 import {
   GuideFeatureId,
   acknowledgeFeature,
@@ -59,6 +59,7 @@ export function renderIosBackBar(
   const parentLabel = t(parentSpec.key, undefined, parentSpec.fallback);
 
   bar.innerHTML = `
+    <h1 class="ios-back-heading">${currentTitle}</h1>
     <button type="button" class="ios-back-btn" aria-label="${t('hub.back_to', { name: parentLabel }, `Back to ${parentLabel}`)}">
       ${icon('chevronLeft', 18)}
       <span class="ios-back-label">${currentTitle}</span>
@@ -616,6 +617,7 @@ export class MeHubView extends BaseHubView {
         <div class="ios-profile-meta">
           <div class="ios-profile-rank">${t('nav.level', undefined, 'Level')} ${levelInfo.level} · ${levelInfo.xp} XP</div>
           <div class="ios-profile-sub">${t('hub.streak_summary', { days: state.streak }, `${state.streak}-day streak`)}</div>
+          <div class="ios-profile-sub">${t('hub.daily_goal_progress', { xp: state.xpToday || 0, goal: getDailyGoalXp() }, `Today: ${state.xpToday || 0} / ${getDailyGoalXp()} XP`)}</div>
         </div>
         <span class="ios-row-chev" aria-hidden="true">${icon('chevronRight', 16)}</span>
       </button>

@@ -96,6 +96,8 @@ export class Router {
       () => this.handleRouteBack(),
       () => this.routeStack.length > 1 || this.currentRoute !== 'tree'
     );
+    // Cold start on a non-root route: arm now, or the first forward hash change is read as Back.
+    backStack.syncSentinel();
   }
 
   private matchHash(raw: string): RouteId {
