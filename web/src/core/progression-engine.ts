@@ -441,7 +441,7 @@ export class ProgressionEngine {
       srs: ['colloc', 'vocab', 'srs', 'flashcard', 'srs_review'],
       srs_review: ['colloc', 'vocab', 'srs', 'flashcard', 'srs_review'],
       mistake_blitz: ['mistake', 'mistake_blitz', 'serl', 'rehab'],
-      listening_traps: ['listening', 'listening_traps', 'speech', 'sounds'],
+      listening_traps: ['listening', 'listening_traps', 'speech'],
       weakness_drill: ['drill', 'drills', 'weakness_drill'],
       franklin_studio: ['writing', 'copywork', 'franklin_studio'],
       studio: ['speech', 'speaking', 'listening', 'grammar', 'mediation', 'studio'],

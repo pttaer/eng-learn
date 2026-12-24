@@ -3251,4 +3251,6 @@ export const VI_DICTIONARY: TranslationDictionary = {
   'blitz.exit_message': "Lượt 60 giây vẫn đang chạy. Nếu thoát bây giờ, kết quả lượt này sẽ không được tính.",
   'blitz.exit_confirm': "Thoát",
   'blitz.exit_cancel': "Chơi tiếp",
+  'sounds.progress': "Số từ đã nghe: {n}/{total}",
+  'sounds.progress_done': "✓ Đã tính vào bài hôm nay",
 };

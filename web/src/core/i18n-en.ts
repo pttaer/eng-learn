@@ -3251,4 +3251,6 @@ export const EN_DICTIONARY: TranslationDictionary = {
   'blitz.exit_message': "The 60-second sprint is still running. If you leave now, this run will not count.",
   'blitz.exit_confirm': "Leave",
   'blitz.exit_cancel': "Keep going",
+  'sounds.progress': "Words heard: {n}/{total}",
+  'sounds.progress_done': "✓ Counted for today",
 };

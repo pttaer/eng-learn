@@ -8,6 +8,7 @@ import { t } from '../core/i18n';
 import { icon } from '../utils/icons';
 import { AcousticHaptics } from '../core/acoustic-haptics';
 import { openBottomSheet } from '../core/mobile-ui-kit';
+import { UndoManager } from '../core/undo-manager';
 
 type Register = 'informal' | 'neutral' | 'formal';
 
@@ -182,9 +183,15 @@ export function renderEmailBuilder(): HTMLElement {
     }
     if (target.dataset.clear !== undefined) {
       AcousticHaptics.tap();
-      draft = '';
-      const area = root.querySelector('#email-draft') as HTMLTextAreaElement;
-      if (area) area.value = '';
+      if (!draft.trim()) return;
+      const cleared = draft;
+      const setDraft = (text: string) => {
+        draft = text;
+        const area = document.querySelector<HTMLTextAreaElement>('#email-draft');
+        if (area) area.value = text;
+      };
+      setDraft('');
+      UndoManager.register(t('mediation.draft_cleared', undefined, 'Draft cleared'), () => setDraft(cleared));
       return;
     }
   });

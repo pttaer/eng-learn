@@ -6,8 +6,12 @@
 
 import { speakText } from '../core/exercise-engine';
 import { t } from '../core/i18n';
+import { ProgressionEngine } from '../core/progression-engine';
 import phonemeData from '../assets/data/phonemes.json';
 import { ArticulatoryBiomechanics } from '../core/articulatory-biomechanics';
+
+/** Hearing this many different words in a visit counts as one practice. */
+const WORDS_PER_PRACTICE = 5;
 
 interface Phoneme {
   symbol: string;
@@ -43,11 +47,13 @@ export function renderSoundsPanel(): HTMLElement {
 
   root.innerHTML = `
     <p class="drill-note">${t('sounds.intro_note', undefined, 'Tap a symbol to see mouth position tips (jaw, tongue, lips) and hear example words.')}</p>
+    <p class="drill-note sounds-progress" role="status">${t('sounds.progress', { n: 0, total: WORDS_PER_PRACTICE })}</p>
     <div class="sound-detail" aria-live="polite"></div>
     ${groups}`;
 
   const detail = root.querySelector('.sound-detail') as HTMLElement;
   let playingTimer: number | null = null;
+  const heard = new Set<string>();
 
   const clearPlaying = () => {
     if (playingTimer !== null) {
@@ -59,6 +65,14 @@ export function renderSoundsPanel(): HTMLElement {
 
   const playWordChip = (word: string) => {
     clearPlaying();
+    if (!heard.has(word)) {
+      heard.add(word);
+      if (heard.size === WORDS_PER_PRACTICE) ProgressionEngine.recordActivity('sounds', 1);
+    }
+    const progress = root.querySelector('.sounds-progress') as HTMLElement;
+    progress.textContent = heard.size < WORDS_PER_PRACTICE
+      ? t('sounds.progress', { n: heard.size, total: WORDS_PER_PRACTICE })
+      : t('sounds.progress_done');
     const chip = Array.from(root.querySelectorAll<HTMLElement>('.sound-word-chip')).find(el => el.dataset.word === word);
     if (chip) chip.classList.add('is-playing');
     playingTimer = window.setTimeout(clearPlaying, 3000);

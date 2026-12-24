@@ -12,6 +12,7 @@
 
 import { AccentCadenceType } from './audio-synthesizer';
 import { t } from './i18n';
+import { ProgressionEngine } from './progression-engine';
 
 export interface ContrastiveToken {
   text: string;
@@ -649,6 +650,9 @@ export class EscapePathEngine {
       } catch (err) {
         console.warn('[ESCAPE PATH] Storage error:', err);
       }
+      // First time only, so repeating a solved item earns nothing
+      ProgressionEngine.recordActivity(category === 'ghost' ? 'sounds' : 'drill', 1);
+      ProgressionEngine.addXP(points);
     }
   }
 
