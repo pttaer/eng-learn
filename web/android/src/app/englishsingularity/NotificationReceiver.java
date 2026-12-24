@@ -27,8 +27,10 @@ public class NotificationReceiver extends BroadcastReceiver {
                 body = "Time for your daily spaced repetition recall session!";
             }
 
-            // 1. Post the notification
-            NotificationHelper.showNotification(context, title, body, route);
+            // 1. Post the notification, unless it is switched off or no longer needed
+            if (NotificationHelper.shouldShow(context, intent.getStringExtra("kind"))) {
+                NotificationHelper.showNotification(context, title, body, route);
+            }
 
             // 2. Continuous Habit Loop: Auto-chain the next circadian schedule
             // Ensures the learner is not forgotten if they dismiss or miss this single alert

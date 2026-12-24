@@ -10,7 +10,9 @@
  * 6. System & About (version, offline PWA status, onboarding tour replay, quests)
  */
 
-import { StorageManager } from '../utils/storage';
+import { StorageManager, setPref } from '../utils/storage';
+import { ProfileSyncEngine } from '../core/profile-sync-engine';
+import { SerlGauntletEngine } from '../core/serl-gauntlet-engine';
 import { AudioSynthesizer, AccentCadenceType } from '../core/audio-synthesizer';
 import { ambientMusicEngine, AmbientMusicMode } from '../core/ambient-music-engine';
 import { HapticEngine } from '../core/haptic-engine';
@@ -21,12 +23,13 @@ import { PlacementQuiz } from './placement-quiz';
 import { OnboardingCheckin } from './onboarding-checkin';
 import { MultiSkillQuizModal } from './multi-skill-quiz-modal';
 import { ProgressionModal } from './progression-modal';
-import { ProgressionEngine } from '../core/progression-engine';
+import { ProgressionEngine, getDailyGoalXp } from '../core/progression-engine';
 import { HeaderHUD } from './header-hud';
 import { withPreservedScroll } from '../core/preserve-scroll';
 import { icon } from '../utils/icons';
 import { Cefr, CEFR_ORDER, CEFR_LABELS } from '../core/cefr';
 import { I18n, t } from '../core/i18n';
+import { getAppSkin, setAppSkin } from '../core/app-skin';
 import { AccentThemeManager, ACCENT_THEMES, AccentThemeId } from '../core/accent-theme';
 import { FontManager, FONT_PRESETS, FontPresetId } from '../core/font-preset';
 import { isUnlockAllToolsEnabled, setUnlockAllTools } from '../core/progressive-guide';
@@ -102,15 +105,11 @@ export class SettingsDossier {
 
     const state = StorageManager.loadState();
     const srsCount = state.cardStates ? Object.keys(state.cardStates).length : 0;
-    const streak = state.streak?.currentStreak || 0;
+    const streak = ProgressionEngine.getState().streak;
 
     let mistakes = 0;
     try {
-      const rawMistakes = localStorage.getItem('eng_mistakes_v1');
-      if (rawMistakes) {
-        const parsed = JSON.parse(rawMistakes);
-        mistakes = Array.isArray(parsed) ? parsed.length : 0;
-      }
+      mistakes = SerlGauntletEngine.getActiveRecords().length;
     } catch {
       mistakes = 0;
     }
@@ -139,19 +138,20 @@ export class SettingsDossier {
     const sfxVol = Math.round(AudioSynthesizer.getVolume() * 100);
     const musicVol = Math.round(ambientMusicEngine.getMusicVolume() * 100);
     const musicMode = ambientMusicEngine.getMode();
-    const ttsRate = localStorage.getItem('eng_tts_rate') || '1.0';
+    const savedRate = localStorage.getItem('eng_tts_rate') || '';
+    const ttsRate = /^\d(\.\d+)?$/.test(savedRate) ? savedRate : '1.0';
     const ttsAccent = AudioSynthesizer.getCadence();
     const cadenceModels = AudioSynthesizer.getAvailableCadences();
     const isAndroidTts = AudioSynthesizer.isNativeAndroidTts();
     const androidTtsInfo = isAndroidTts ? AudioSynthesizer.getNativeTtsInfo() : null;
     const hapticsEnabled = localStorage.getItem('eng_haptics_enabled') !== 'false';
 
-    const notifEnabled = NotificationEngine.isEnabled();
-    const reminderTime = localStorage.getItem('eng_reminder_time') || '20:00';
+    const notifEnabled = NotificationEngine.isActive();
+    const reminderTime = NotificationEngine.getReminderTime();
     const notifPerm = NotificationEngine.getPermission();
     const isQuietHours = NotificationEngine.isQuietHoursActive();
     const notifLogs = NotificationEngine.getNotificationLogs();
-    const dailyGoalXp = localStorage.getItem('eng_daily_goal_xp') || '100';
+    const dailyGoalXp = String(getDailyGoalXp());
 
     const dailyTimeBudget = StorageManager.getDailyTimeBudget();
     const weaknessFirst = StorageManager.isWeaknessFirstEnabled();
@@ -269,6 +269,12 @@ export class SettingsDossier {
             <button type="button" class="hud-btn btn-toggle-theme" style="min-height: var(--touch-target-min, 44px); padding: 10px 14px; justify-content: flex-start; font-weight: 600; gap: 10px;">
               ${currentTheme === 'dark' ? icon('sun', 16) : icon('moon', 16)}
               <span>${t('settings.theme_label', { mode: currentTheme === 'dark' ? t('settings.theme_dark_mode', undefined, 'Dark Mode') : t('settings.theme_light_mode', undefined, 'Light Mode') }, `Theme: ${currentTheme === 'dark' ? 'Dark Mode' : 'Light Mode'}`)}</span>
+            </button>
+
+            <!-- Visual Style Toggle -->
+            <button type="button" class="hud-btn btn-toggle-skin" style="min-height: var(--touch-target-min, 44px); padding: 10px 14px; justify-content: flex-start; font-weight: 600; gap: 10px;">
+              ${icon('layers', 16)}
+              <span>${t('settings.skin_label', { name: getAppSkin() === 'metro' ? t('settings.skin_metro', undefined, 'Metro line') : t('settings.skin_halo', undefined, 'Halo') }, 'Style')}</span>
             </button>
 
             <!-- Motion Toggle -->
@@ -573,6 +579,10 @@ export class SettingsDossier {
             <button type="button" class="hud-btn btn-import-profile" style="flex: 1; min-width: 200px; min-height: var(--touch-target-min, 44px); justify-content: center; font-weight: 700; color: var(--accent-cyan, #38bdf8); border-color: var(--accent-cyan, #38bdf8);">
               ${icon('upload', 16)}<span>${t('settings.btn_import_profile_json', undefined, 'IMPORT PROFILE BACKUP (JSON)')}</span>
             </button>
+            ${ProfileSyncEngine.canUndoImport() ? `
+            <button type="button" class="hud-btn btn-undo-import" style="flex: 1 1 100%; min-height: var(--touch-target-min, 44px); justify-content: center; font-weight: 700; white-space: normal;">
+              ${icon('rotateCcw', 16)}<span>${t('settings.btn_undo_import', undefined, 'Undo the last import')}</span>
+            </button>` : ''}
             <input type="file" class="settings-file-input" accept=".json,application/json" style="display: none;" />
           </div>
 
@@ -725,6 +735,9 @@ export class SettingsDossier {
       themeBtn.innerHTML = `${currentTheme === 'dark' ? icon('sun', 16) : icon('moon', 16)}<span>${t('settings.theme_label', { mode: currentTheme === 'dark' ? t('settings.theme_dark_mode', undefined, 'Dark Mode') : t('settings.theme_light_mode', undefined, 'Light Mode') }, `Theme: ${currentTheme === 'dark' ? 'Dark Mode' : 'Light Mode'}`)}</span>`;
     }
 
+    const skinLabel = this.root.querySelector('.btn-toggle-skin span');
+    if (skinLabel) skinLabel.textContent = t('settings.skin_label', { name: getAppSkin() === 'metro' ? t('settings.skin_metro', undefined, 'Metro line') : t('settings.skin_halo', undefined, 'Halo') }, 'Style');
+
     const motionBtn = this.root.querySelector('.btn-toggle-motion');
     if (motionBtn) {
       motionBtn.classList.toggle('active', isReducedMotion);
@@ -788,9 +801,9 @@ export class SettingsDossier {
       openBottomSheet({
         title: t('settings.daily_xp_goal_label', undefined, 'Daily XP Goal'),
         items: [
-          { id: '50', label: `50 XP · ${t('settings.xp_maintain_short', undefined, 'Maintain')}`, active: cur === '50', onSelect: () => { localStorage.setItem('eng_daily_goal_xp', '50'); this.draw(); } },
-          { id: '100', label: `100 XP · ${t('settings.xp_standard_short', undefined, 'Standard')}`, active: cur === '100', onSelect: () => { localStorage.setItem('eng_daily_goal_xp', '100'); this.draw(); } },
-          { id: '200', label: `200 XP · ${t('settings.xp_intensive_short', undefined, 'Intensive')}`, active: cur === '200', onSelect: () => { localStorage.setItem('eng_daily_goal_xp', '200'); this.draw(); } },
+          { id: '50', label: `50 XP · ${t('settings.xp_maintain_short', undefined, 'Maintain')}`, active: cur === '50', onSelect: () => { setPref('eng_daily_goal_xp', '50'); this.draw(); } },
+          { id: '100', label: `100 XP · ${t('settings.xp_standard_short', undefined, 'Standard')}`, active: cur === '100', onSelect: () => { setPref('eng_daily_goal_xp', '100'); this.draw(); } },
+          { id: '200', label: `200 XP · ${t('settings.xp_intensive_short', undefined, 'Intensive')}`, active: cur === '200', onSelect: () => { setPref('eng_daily_goal_xp', '200'); this.draw(); } },
         ],
       });
       return;
@@ -868,9 +881,9 @@ export class SettingsDossier {
       openBottomSheet({
         title: t('settings.tts_speed_label', undefined, 'TTS Model Voice Speed'),
         items: [
-          { id: '0.85', label: '0.85x', active: cur === '0.85', onSelect: () => { localStorage.setItem('eng_tts_rate', '0.85'); this.draw(); } },
-          { id: '1.0', label: t('settings.tts_rate_normal', undefined, '1.0x (Standard)'), active: cur === '1.0', onSelect: () => { localStorage.setItem('eng_tts_rate', '1.0'); this.draw(); } },
-          { id: '1.2', label: '1.2x', active: cur === '1.2', onSelect: () => { localStorage.setItem('eng_tts_rate', '1.2'); this.draw(); } },
+          { id: '0.85', label: '0.85x', active: cur === '0.85', onSelect: () => { setPref('eng_tts_rate', '0.85'); this.draw(); } },
+          { id: '1.0', label: t('settings.tts_rate_normal', undefined, '1.0x (Standard)'), active: cur === '1.0', onSelect: () => { setPref('eng_tts_rate', '1.0'); this.draw(); } },
+          { id: '1.2', label: '1.2x', active: cur === '1.2', onSelect: () => { setPref('eng_tts_rate', '1.2'); this.draw(); } },
         ],
       });
       return;
@@ -892,7 +905,7 @@ export class SettingsDossier {
     if (goalBtn && goalBtn.dataset.goal) {
       AudioSynthesizer.play('click');
       HapticEngine.trigger('selection');
-      localStorage.setItem('eng_daily_goal_xp', goalBtn.dataset.goal);
+      setPref('eng_daily_goal_xp', goalBtn.dataset.goal);
       this.draw();
       return;
     }
@@ -976,7 +989,16 @@ export class SettingsDossier {
       const cur = document.documentElement.getAttribute('data-theme') || 'dark';
       const next = cur === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('eng_theme', next);
+      setPref('eng_theme', next);
+      AudioSynthesizer.play('click');
+      HapticEngine.trigger('selection');
+      this.patchAppearanceState();
+      return;
+    }
+
+    // Visual Style Toggle
+    if (target.closest('.btn-toggle-skin')) {
+      setAppSkin(getAppSkin() === 'metro' ? 'halo' : 'metro');
       AudioSynthesizer.play('click');
       HapticEngine.trigger('selection');
       this.patchAppearanceState();
@@ -988,7 +1010,7 @@ export class SettingsDossier {
       const root = document.documentElement;
       const reduce = root.dataset.motion !== 'reduce';
       if (reduce) root.dataset.motion = 'reduce'; else delete root.dataset.motion;
-      localStorage.setItem('eng_motion', reduce ? 'reduce' : 'full');
+      setPref('eng_motion', reduce ? 'reduce' : 'full');
       AudioSynthesizer.play('click');
       HapticEngine.trigger('selection');
       this.patchAppearanceState();
@@ -1016,7 +1038,9 @@ export class SettingsDossier {
     // High Contrast Toggle
     if (target.closest('.btn-toggle-contrast')) {
       const cur = localStorage.getItem('eng_high_contrast') === 'true';
-      localStorage.setItem('eng_high_contrast', (!cur).toString());
+      setPref('eng_high_contrast', (!cur).toString());
+      if (cur) delete document.documentElement.dataset.contrast;
+      else document.documentElement.dataset.contrast = 'high';
       AudioSynthesizer.play('click');
       HapticEngine.trigger('selection');
       this.patchAppearanceState();
@@ -1047,7 +1071,7 @@ export class SettingsDossier {
     if (rateBtn && rateBtn.dataset.rate) {
       AudioSynthesizer.play('click');
       HapticEngine.trigger('selection');
-      localStorage.setItem('eng_tts_rate', rateBtn.dataset.rate);
+      setPref('eng_tts_rate', rateBtn.dataset.rate);
       this.draw();
       return;
     }
@@ -1070,7 +1094,8 @@ export class SettingsDossier {
     // Haptics Toggle
     if (target.closest('.btn-toggle-haptics')) {
       const cur = localStorage.getItem('eng_haptics_enabled') !== 'false';
-      localStorage.setItem('eng_haptics_enabled', (!cur).toString());
+      setPref('eng_haptics_enabled', (!cur).toString());
+      HapticEngine.setEnabled(!cur);
       AudioSynthesizer.play('click');
       if (!cur) HapticEngine.trigger('heavy');
       this.draw();
@@ -1132,6 +1157,25 @@ export class SettingsDossier {
     if (target.closest('.btn-export-profile')) {
       AudioSynthesizer.play('click');
       HeaderHUD.exportUnifiedProfile();
+      return;
+    }
+
+    // Bring back the progress an import replaced
+    if (target.closest('.btn-undo-import')) {
+      AudioSynthesizer.play('click');
+      void HeaderHUD.showConfirmDialog({
+        title: t('settings.undo_import_title', undefined, 'Undo the last import?'),
+        message: t('settings.undo_import_msg', undefined, 'Your progress from before the import comes back. Anything studied since then is replaced.'),
+        type: 'warning'
+      }).then((ok) => {
+        if (!ok) return;
+        if (ProfileSyncEngine.undoImport()) window.location.reload();
+        else HeaderHUD.showStatusDialog({
+          title: t('hud.profile_import_failed_title', undefined, 'IMPORT FAILED'),
+          message: t('settings.undo_import_failed', undefined, 'The earlier progress could not be restored.'),
+          type: 'error'
+        });
+      });
       return;
     }
 
@@ -1246,7 +1290,7 @@ export class SettingsDossier {
     // Reminder Time Slot Selector
     if (target.id === 'settings-reminder-select') {
       const time = (target as HTMLSelectElement).value;
-      localStorage.setItem('eng_reminder_time', time);
+      NotificationEngine.setReminderTime(time);
       AudioSynthesizer.play('click');
       return;
     }
@@ -1267,8 +1311,16 @@ export class SettingsDossier {
     }
   }
 
+  private showNotificationsBlocked(): void {
+    HeaderHUD.showStatusDialog({
+      title: t('settings.notif_blocked_title', undefined, 'Notifications are off'),
+      message: t('settings.notif_blocked_msg', undefined, "Your phone is blocking reminders from this app.\nOpen your phone's Settings, find this app and allow notifications."),
+      type: 'error'
+    });
+  }
+
   private async toggleNotifications(): Promise<void> {
-    const currentlyEnabled = NotificationEngine.isEnabled();
+    const currentlyEnabled = NotificationEngine.isActive();
 
     if (!currentlyEnabled) {
       if (NotificationEngine.isSupported()) {
@@ -1277,11 +1329,7 @@ export class SettingsDossier {
           NotificationEngine.setEnabled(true);
           AudioSynthesizer.play('absorb');
         } else if (perm === 'denied') {
-          HeaderHUD.showStatusDialog({
-            title: t('settings.notif_blocked_title', undefined, 'NOTIFICATIONS BLOCKED'),
-            message: t('settings.notif_blocked_msg', undefined, "Notification permission is blocked in your browser.\nPlease enable notifications in your browser's address bar site settings."),
-            type: 'error'
-          });
+          this.showNotificationsBlocked();
           NotificationEngine.setEnabled(false);
         } else {
           try {
@@ -1291,6 +1339,7 @@ export class SettingsDossier {
               AudioSynthesizer.play('absorb');
             } else {
               NotificationEngine.setEnabled(false);
+              this.showNotificationsBlocked();
             }
           } catch {
             NotificationEngine.setEnabled(false);

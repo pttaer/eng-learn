@@ -458,7 +458,7 @@ export class WidgetBridge {
 
     try {
       const isVi = I18n.getLocale() === 'vi';
-      let streak = 1;
+      let streak = 0;
       let level = 1;
       let completedQuests = 0;
       let questsLeft = 3;
@@ -466,7 +466,7 @@ export class WidgetBridge {
 
       try {
         const prog = ProgressionEngine.getInstance().getState();
-        streak = prog.streak > 0 ? prog.streak : 1;
+        streak = prog.streak;
         level = prog.level || 1;
         completedQuests = prog.quests.filter(q => q.completed).length;
         questsLeft = prog.quests.filter(q => !q.completed).length;
@@ -487,8 +487,7 @@ export class WidgetBridge {
           });
         }
       } catch {
-        const state = StorageManager.loadState();
-        streak = state.streak?.currentStreak || 1;
+        streak = StorageManager.getStreak();
       }
 
       let dueCount = 0;

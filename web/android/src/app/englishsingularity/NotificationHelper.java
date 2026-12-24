@@ -10,7 +10,9 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
 import android.util.Log;
+import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Locale;
 
 /**
  * 100% Offline Native Notification & Circadian Habit Retention Engine.
@@ -34,6 +36,59 @@ public class NotificationHelper {
     public static final int ALARM_REQ_CIRCADIAN_MIDNIGHT = 9005;
     public static final int ALARM_REQ_DAY0_TRIAGE = 9006;
     public static final int ALARM_REQ_DAY0_EVENING = 9007;
+
+    // Written by the web app through MainActivity.WidgetBridge.setReminderPrefs
+    public static final String PREF_REMINDERS_ENABLED = "reminders_enabled";
+    public static final String PREF_REMINDER_TIME = "reminder_time";
+    public static final String PREF_LAST_STUDY_DAY = "last_study_day";
+    private static final String PREF_DAY0_SENT = "day0_reminder_armed";
+
+    public static final String KIND_DAILY = "daily";
+    public static final String KIND_STREAK = "streak";
+    public static final String KIND_EXIT = "exit";
+    public static final String KIND_SNOOZE = "snooze";
+
+    private static SharedPreferences prefs(Context context) {
+        return context.getSharedPreferences(SingularityWidgetProvider.PREFS_NAME, Context.MODE_PRIVATE);
+    }
+
+    private static String dayKey(int daysAgo) {
+        Calendar c = Calendar.getInstance();
+        c.add(Calendar.DAY_OF_YEAR, -daysAgo);
+        return new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(c.getTime());
+    }
+
+    private static boolean isQuietHour(int hour) {
+        return hour >= 22 || hour < 8;
+    }
+
+    /** Decides at the moment an alarm fires whether the learner still wants it. */
+    public static boolean shouldShow(Context context, String kind) {
+        SharedPreferences prefs = prefs(context);
+        if (!prefs.getBoolean(PREF_REMINDERS_ENABLED, true)) return false;
+        if (KIND_SNOOZE.equals(kind)) return true; // asked for by the learner
+
+        String lastStudy = prefs.getString(PREF_LAST_STUDY_DAY, "");
+        boolean studiedToday = dayKey(0).equals(lastStudy);
+        if (KIND_DAILY.equals(kind)) return !studiedToday; // the learner chose this time, quiet or not
+        if (isQuietHour(Calendar.getInstance().get(Calendar.HOUR_OF_DAY))) return false;
+        if (KIND_STREAK.equals(kind)) {
+            // One missed day is forgiven, so the streak is still alive two days on
+            boolean alive = dayKey(1).equals(lastStudy) || dayKey(2).equals(lastStudy);
+            return alive && prefs.getInt(SingularityWidgetProvider.PREF_STREAK, 0) > 0;
+        }
+        return !studiedToday;
+    }
+
+    private static long nextTime(int hour, int minute) {
+        Calendar c = Calendar.getInstance();
+        c.set(Calendar.HOUR_OF_DAY, hour);
+        c.set(Calendar.MINUTE, minute);
+        c.set(Calendar.SECOND, 0);
+        c.set(Calendar.MILLISECOND, 0);
+        if (c.getTimeInMillis() <= System.currentTimeMillis()) c.add(Calendar.DAY_OF_YEAR, 1);
+        return c.getTimeInMillis();
+    }
 
     public static void createChannel(Context context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -84,9 +139,7 @@ public class NotificationHelper {
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
             if (route != null && !route.isEmpty()) {
                 intent.putExtra("route", route);
-                if (route.contains("ielts")) {
-                    intent.setAction(SingularityWidgetProvider.ACTION_OPEN_IELTS);
-                } else if (route.contains("writing")) {
+                if (route.contains("writing")) {
                     intent.setAction(SingularityWidgetProvider.ACTION_OPEN_WRITING);
                 } else if (route.contains("reading")) {
                     intent.setAction(SingularityWidgetProvider.ACTION_OPEN_READING);
@@ -182,6 +235,19 @@ public class NotificationHelper {
         String route,
         long triggerAtMillis
     ) {
+        scheduleNotificationWithCode(context, requestCode, title, body, route, triggerAtMillis, KIND_EXIT);
+    }
+
+    /** Each alarm carries its kind, because whether it is still wanted is decided when it fires. */
+    public static void scheduleNotificationWithCode(
+        Context context,
+        int requestCode,
+        String title,
+        String body,
+        String route,
+        long triggerAtMillis,
+        String kind
+    ) {
         try {
             AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
             if (am == null) return;
@@ -190,6 +256,7 @@ public class NotificationHelper {
             intent.putExtra("title", title);
             intent.putExtra("body", body);
             intent.putExtra("route", route);
+            intent.putExtra("kind", kind);
 
             PendingIntent pi = PendingIntent.getBroadcast(
                 context,
@@ -264,93 +331,91 @@ public class NotificationHelper {
     }
 
     /**
-     * Schedules the intelligent multi-stage circadian habit retention schedule:
-     * - Day 0 Onboarding: +2h (Activation triage) and +6h (Evening leisure reset)
-     * - Morning Priming: 07:30 (Espresso Vocabulary / Day Intent)
-     * - Midday Reset: 12:30 (60s speed drill / Lunch brain booster)
-     * - Evening Streak Rescue: 20:30 (Loss Aversion - "Save your streak")
-     * - Midnight Emergency: 22:30 (T-90m final call before reset)
+     * Arms the reminders the learner asked for in Settings:
+     * - one daily reminder at the chosen time;
+     * - one evening alert when a streak is about to end;
+     * - on install day only, a single nudge two hours after the first launch.
+     * All of them are checked again in shouldShow() when they fire.
      */
     public static void scheduleCircadianCadence(Context context) {
         try {
-            SharedPreferences prefs = context.getSharedPreferences(SingularityWidgetProvider.PREFS_NAME, Context.MODE_PRIVATE);
-            String locale = prefs.getString("app_locale", "en");
-            boolean isVi = "vi".equalsIgnoreCase(locale);
-            int streak = prefs.getInt(SingularityWidgetProvider.PREF_STREAK, 1);
+            SharedPreferences prefs = prefs(context);
+            if (!prefs.getBoolean(PREF_REMINDERS_ENABLED, true)) {
+                cancelPendingReminders(context);
+                return;
+            }
+            boolean isVi = "vi".equalsIgnoreCase(prefs.getString("app_locale", "en"));
+            int streak = prefs.getInt(SingularityWidgetProvider.PREF_STREAK, 0);
             long now = System.currentTimeMillis();
 
-            long firstLaunchTime = prefs.getLong("first_launch_time", 0);
-            if (firstLaunchTime == 0) {
-                firstLaunchTime = now;
-                prefs.edit().putLong("first_launch_time", firstLaunchTime).apply();
+            // Alarms armed by older versions at fixed hours
+            cancelAlarm(context, ALARM_REQ_CIRCADIAN_AFTERNOON);
+            cancelAlarm(context, ALARM_REQ_CIRCADIAN_MIDNIGHT);
+            cancelAlarm(context, ALARM_REQ_DAY0_EVENING);
+
+            if (prefs.getLong("first_launch_time", 0) == 0) {
+                prefs.edit().putLong("first_launch_time", now).apply();
+            }
+            if (!prefs.getBoolean(PREF_DAY0_SENT, false)) {
+                prefs.edit().putBoolean(PREF_DAY0_SENT, true).apply();
+                long firstLaunch = prefs.getLong("first_launch_time", now);
+                if (now - firstLaunch < 2 * 60 * 60 * 1000L) {
+                    scheduleNotificationWithCode(context, ALARM_REQ_DAY0_TRIAGE,
+                        isVi ? "⚡ 2 phút kích hoạt phản xạ!" : "⚡ 2-Minute Habit Kickstarter!",
+                        isVi ? "Chỉ cần 60 giây ôn nhanh 1 cụm từ để khởi động hành trình học tập."
+                             : "Just 60 seconds to learn 1 useful collocation today. Tap to try!",
+                        "#collocations", firstLaunch + 2 * 60 * 60 * 1000L, KIND_EXIT);
+                }
             }
 
-            boolean isDayZero = (now - firstLaunchTime) < (24 * 60 * 60 * 1000L);
-
-            // Day 0 Onboarding Triage (+2 hours after initial download/first exit)
-            if (isDayZero) {
-                long day0TriageTime = now + (2 * 60 * 60 * 1000L);
-                String d0Title = isVi ? "⚡ 2 phút kích hoạt phản xạ!" : "⚡ 2-Minute Habit Kickstarter!";
-                String d0Body = isVi ? "Chỉ cần 60 giây ôn nhanh 1 cụm từ C2 để khởi động hành trình học tập."
-                                     : "Just 60 seconds to master 1 sharp C2 collocation today. Tap to try!";
-                scheduleNotificationWithCode(context, ALARM_REQ_DAY0_TRIAGE, d0Title, d0Body, "#collocations", day0TriageTime);
+            int hour = 20;
+            int minute = 0;
+            String time = prefs.getString(PREF_REMINDER_TIME, "20:00");
+            if (time != null && time.matches("([01]\\d|2[0-3]):[0-5]\\d")) {
+                hour = Integer.parseInt(time.substring(0, 2));
+                minute = Integer.parseInt(time.substring(3));
             }
-
-            // Circadian Milestone 1: Morning Espresso Vocabulary (07:30 AM)
-            Calendar morningCal = Calendar.getInstance();
-            morningCal.set(Calendar.HOUR_OF_DAY, 7);
-            morningCal.set(Calendar.MINUTE, 30);
-            morningCal.set(Calendar.SECOND, 0);
-            if (morningCal.getTimeInMillis() <= now) {
-                morningCal.add(Calendar.DAY_OF_YEAR, 1);
+            String title;
+            String body;
+            if (hour < 11) {
+                title = isVi ? "☀️ Cà phê sáng cùng 5 từ vựng" : "☀️ Morning Espresso Vocabulary";
+                body = isVi ? "Khởi động trước khi bận rộn: 5 từ trong 2 phút."
+                            : "Prime your brain before the rush. 5 high-yield words in 2 minutes.";
+            } else if (hour < 17) {
+                title = isVi ? "🍱 Đổi gió giờ trưa với 3 từ mới" : "🍱 Quick Lunchtime Brain Reset";
+                body = isVi ? "Lướt nhẹ 3 cụm từ hay trong giờ nghỉ."
+                            : "Give your screen time a purposeful twist. 3 rapid-fire collocations.";
+            } else {
+                title = isVi ? "Đến giờ học tiếng Anh rồi" : "Time for today's English";
+                body = isVi ? "Vài phút ôn tập là đủ cho hôm nay." : "A few minutes of review is enough for today.";
             }
-            String mornTitle = isVi ? "☀️ Cà phê sáng cùng 5 từ vựng C2" : "☀️ Morning Espresso Vocabulary";
-            String mornBody = isVi ? "Kích hoạt não bộ trước khi bận rộn. 5 từ vựng đắt giá trong 2 phút."
-                                   : "Prime your brain before the rush. 5 high-yield words in 2 minutes.";
-            scheduleNotificationWithCode(context, ALARM_REQ_CIRCADIAN_MORNING, mornTitle, mornBody, "#collocations", morningCal.getTimeInMillis());
+            scheduleNotificationWithCode(context, ALARM_REQ_CIRCADIAN_MORNING, title, body, "#collocations",
+                nextTime(hour, minute), KIND_DAILY);
 
-            // Circadian Milestone 2: Midday Lunch Reset (12:30 PM)
-            Calendar lunchCal = Calendar.getInstance();
-            lunchCal.set(Calendar.HOUR_OF_DAY, 12);
-            lunchCal.set(Calendar.MINUTE, 30);
-            lunchCal.set(Calendar.SECOND, 0);
-            if (lunchCal.getTimeInMillis() <= now) {
-                lunchCal.add(Calendar.DAY_OF_YEAR, 1);
+            if (streak > 0) {
+                // Before quiet hours, and at least an hour away from an evening reminder
+                boolean eveningReminder = hour >= 19 && hour < 21;
+                scheduleNotificationWithCode(context, ALARM_REQ_CIRCADIAN_EVENING,
+                    isVi ? ("🔥 Đừng để mất chuỗi " + streak + " ngày!") : ("🔥 Don’t lose your " + streak + "-day streak!"),
+                    isVi ? "Chỉ 1 phút ôn nhanh để giữ vững chuỗi học của bạn."
+                         : "1 quick quiz keeps your streak going.",
+                    "#habits", eveningReminder ? nextTime(21, 45) : nextTime(20, 30), KIND_STREAK);
+            } else {
+                cancelAlarm(context, ALARM_REQ_CIRCADIAN_EVENING);
             }
-            String lunchTitle = isVi ? "🍱 Đổi gió giờ trưa với 3 từ mới" : "🍱 Quick Lunchtime Brain Reset";
-            String lunchBody = isVi ? "Vừa ăn trưa vừa lướt nhẹ 3 cụm từ hay. Biến thời gian rảnh thành tiến bộ!"
-                                    : "Give your screen time a purposeful twist. 3 rapid-fire collocations while you eat.";
-            scheduleNotificationWithCode(context, ALARM_REQ_CIRCADIAN_AFTERNOON, lunchTitle, lunchBody, "#collocations", lunchCal.getTimeInMillis());
-
-            // Circadian Milestone 3: Evening Streak Rescue (20:30 PM / 8:30 PM)
-            Calendar eveningCal = Calendar.getInstance();
-            eveningCal.set(Calendar.HOUR_OF_DAY, 20);
-            eveningCal.set(Calendar.MINUTE, 30);
-            eveningCal.set(Calendar.SECOND, 0);
-            if (eveningCal.getTimeInMillis() <= now) {
-                eveningCal.add(Calendar.DAY_OF_YEAR, 1);
-            }
-            String eveTitle = isVi ? ("🔥 Đừng để mất chuỗi " + streak + " ngày!") : ("🔥 Don’t lose your " + streak + "-day streak!");
-            String eveBody = isVi ? "Sắp qua ngày mới! Chỉ 1 phút ôn nhanh để giữ vững chuỗi học của bạn."
-                                  : "Midnight is coming. 1 quick quiz saves your progress and keeps your flame alive.";
-            scheduleNotificationWithCode(context, ALARM_REQ_CIRCADIAN_EVENING, eveTitle, eveBody, "#habits", eveningCal.getTimeInMillis());
-
-            // Circadian Milestone 4: Midnight Emergency T-90m (22:30 PM / 10:30 PM)
-            Calendar midnightCal = Calendar.getInstance();
-            midnightCal.set(Calendar.HOUR_OF_DAY, 22);
-            midnightCal.set(Calendar.MINUTE, 30);
-            midnightCal.set(Calendar.SECOND, 0);
-            if (midnightCal.getTimeInMillis() <= now) {
-                midnightCal.add(Calendar.DAY_OF_YEAR, 1);
-            }
-            String midTitle = isVi ? ("⏳ Còn 90 phút: Cứu chuỗi " + streak + " ngày!") : ("⏳ 90 mins left: Save your " + streak + "-day streak!");
-            String midBody = isVi ? "Đồng hồ đang đếm ngược! Hoàn thành 1 bài ngắn trước nửa đêm để giữ kỷ lục."
-                                  : "Your streak resets at midnight. Tap now for a 60s drill to keep it safe!";
-            scheduleNotificationWithCode(context, ALARM_REQ_CIRCADIAN_MIDNIGHT, midTitle, midBody, "#habits", midnightCal.getTimeInMillis());
-
-            Log.d(TAG, "Successfully armed circadian cadence (Morning, Lunch, Evening, Midnight, Day0)");
+            Log.d(TAG, "Armed daily reminder for " + hour + ":" + minute);
         } catch (Exception e) {
-            Log.e(TAG, "Failed to schedule circadian cadence", e);
+            Log.e(TAG, "Failed to schedule reminders", e);
+        }
+    }
+
+    private static void cancelAlarm(Context context, int code) {
+        AlarmManager am = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+        PendingIntent pi = PendingIntent.getBroadcast(context, code, new Intent(context, NotificationReceiver.class),
+            PendingIntent.FLAG_NO_CREATE | PendingIntent.FLAG_IMMUTABLE);
+        if (am != null && pi != null) {
+            am.cancel(pi);
+            pi.cancel();
         }
     }
 
@@ -363,6 +428,7 @@ public class NotificationHelper {
             scheduleCircadianCadence(context);
 
             SharedPreferences prefs = context.getSharedPreferences(SingularityWidgetProvider.PREFS_NAME, Context.MODE_PRIVATE);
+            if (!prefs.getBoolean(PREF_REMINDERS_ENABLED, true)) return;
             long lastJs = prefs.getLong("last_js_scheduled_reminder", 0);
             if (System.currentTimeMillis() - lastJs < 10000) {
                 Log.d(TAG, "Inactivity reminder already scheduled by JS exit hook, skipping fallback override.");
@@ -371,7 +437,7 @@ public class NotificationHelper {
 
             String locale = prefs.getString("app_locale", "en");
             boolean isVi = "vi".equalsIgnoreCase(locale);
-            int streak = prefs.getInt(SingularityWidgetProvider.PREF_STREAK, 1);
+            int streak = prefs.getInt(SingularityWidgetProvider.PREF_STREAK, 0);
 
             String title;
             String body;
@@ -409,14 +475,14 @@ public class NotificationHelper {
                             body = "Nạp 1 cụm từ C2 mỗi ngày để phản xạ tự nhiên như người bản xứ!";
                             break;
                         case 2:
-                            title = "Luyện viết Franklin: ✍️ Nâng band Task 2";
-                            body = "Chép và phân tích 1 câu mẫu tu từ Band 8.0 để nâng tầm bài viết!";
-                            route = "ielts.html#writing";
+                            title = "Luyện viết Franklin: ✍️ Viết hay hơn";
+                            body = "Chép và phân tích 1 câu mẫu để bài viết trôi chảy hơn!";
+                            route = "#write";
                             break;
                         default:
                             title = "Luyện nói 4-3-2: 🎙️ Tự tin Speaking";
-                            body = "Giám khảo AI đã sẵn sàng. 4 phút luyện nói để xóa tan ngập ngừng hôm nay!";
-                            route = "ielts.html#speaking";
+                            body = "4 phút luyện nói để bớt ngập ngừng hôm nay!";
+                            route = "#speak";
                             break;
                     }
                 }

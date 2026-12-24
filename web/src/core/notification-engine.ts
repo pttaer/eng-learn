@@ -16,6 +16,8 @@ import collocationsData from '../assets/data/collocations.json';
 import { I18n, t, type Locale } from './i18n';
 import { NotificationCatalog, type NotificationPayload } from './notification-catalog';
 import { SerlGauntletEngine } from './serl-gauntlet-engine';
+import { escapeHtml } from '../utils/html';
+import { setPref } from '../utils/storage';
 
 export type NotificationPermissionState = 'granted' | 'denied' | 'default' | 'unsupported';
 
@@ -31,8 +33,9 @@ const NOTIFICATIONS_ENABLED_KEY = 'eng_notifications_enabled';
 const LAST_NOTIFIED_KEY = 'eng_last_notification_timestamp';
 const DEFAULT_ICON = '/icon-192.png';
 const DEFAULT_TAG = 'srs-review-due';
-// Daily reminder: after this local hour, at most once per local day, and only if the learner has not studied yet
-const REMINDER_HOUR = 18;
+// Daily reminder: from the time chosen in Settings, at most once per local day, and only if the learner has not studied yet
+const REMINDER_TIME_KEY = 'eng_reminder_time';
+const DEFAULT_REMINDER_TIME = '20:00';
 const REMINDER_DAY_KEY = 'eng_reminder_day';
 const STREAK_ALERT_DAY_KEY = 'eng_streak_alert_day';
 
@@ -111,7 +114,8 @@ export class NotificationEngine {
       const bridge = (window as any).AndroidWidgetBridge || (window as any).AndroidNotificationBridge;
       if (bridge && typeof bridge.requestNotificationPermission === 'function') {
         bridge.requestNotificationPermission();
-        return 'granted';
+        if (typeof bridge.hasNotificationPermission !== 'function') return 'granted';
+        return this.waitForAndroidPermission(() => bridge.hasNotificationPermission());
       }
     }
     if (!this.isSupported()) return 'unsupported';
@@ -122,6 +126,34 @@ export class NotificationEngine {
       console.warn('[NOTIFICATIONS] Permission request failed:', err);
       return 'denied';
     }
+  }
+
+  /**
+   * The Android bridge does not report the learner's answer, so watch for it.
+   * The system dialog takes focus from the page: focus coming back without the permission means "no",
+   * and a dialog that never opens means Android has stopped asking.
+   */
+  private static async waitForAndroidPermission(isGranted: () => boolean): Promise<NotificationPermissionState> {
+    const STEP_MS = 250;
+    const OPEN_LIMIT_MS = 2000;
+    const ANSWER_LIMIT_MS = 60000;
+    let dialogSeen = false;
+    for (let waited = 0; waited < ANSWER_LIMIT_MS; waited += STEP_MS) {
+      if (isGranted()) return 'granted';
+      const focused = document.hasFocus();
+      if (!focused) dialogSeen = true;
+      else if (dialogSeen || waited >= OPEN_LIMIT_MS) break;
+      await new Promise(resolve => setTimeout(resolve, STEP_MS));
+    }
+    // The grant can land just after focus returns
+    await new Promise(resolve => setTimeout(resolve, STEP_MS));
+    return isGranted() ? 'granted' : 'denied';
+  }
+
+  /** True when reminders are switched on and the system lets them through. */
+  public static isActive(): boolean {
+    const permission = this.getPermission();
+    return this.isEnabled() && permission !== 'default' && permission !== 'denied';
   }
 
   /**
@@ -141,7 +173,34 @@ export class NotificationEngine {
       StorageManager.setNotificationsEnabled(enabled);
     } catch { }
     if (typeof localStorage === 'undefined') return;
-    localStorage.setItem(NOTIFICATIONS_ENABLED_KEY, enabled ? 'true' : 'false');
+    setPref(NOTIFICATIONS_ENABLED_KEY, enabled ? 'true' : 'false');
+    this.syncNativePrefs();
+  }
+
+  /** Reminder time from Settings, as 'HH:MM'. */
+  public static getReminderTime(): string {
+    try {
+      const v = localStorage.getItem(REMINDER_TIME_KEY) || '';
+      if (/^([01]\d|2[0-3]):[0-5]\d$/.test(v)) return v;
+    } catch { /* storage blocked */ }
+    return DEFAULT_REMINDER_TIME;
+  }
+
+  public static setReminderTime(time: string): void {
+    setPref(REMINDER_TIME_KEY, time);
+    this.syncNativePrefs();
+  }
+
+  /** Tells the Android alarms about the switch, the time and whether today's study is done. */
+  public static syncNativePrefs(): void {
+    if (typeof window === 'undefined') return;
+    const bridge = (window as any).AndroidWidgetBridge;
+    if (typeof bridge?.setReminderPrefs !== 'function') return;
+    try {
+      bridge.setReminderPrefs(this.isEnabled(), this.getReminderTime(), ProgressionEngine.getState().lastActiveDate || '');
+    } catch (err) {
+      console.warn('[NOTIFICATIONS] Could not sync reminder settings:', err);
+    }
   }
 
   /**
@@ -209,6 +268,15 @@ export class NotificationEngine {
   public static async checkAndNotify(cardStatesOverride?: Record<string, SRSCardState>): Promise<CheckNotifyResult> {
     if (!this.isEnabled()) {
       return { notified: false, dueCount: 0, streak: 0, mode: 'none' };
+    }
+
+    // Quiet hours: nothing in the background except the reminder the learner placed there
+    if (this.isQuietHoursActive() && typeof document !== 'undefined' && document.visibilityState === 'hidden') {
+      const own = this.buildDailyReminder();
+      if (!own) return { notified: false, dueCount: 0, streak: 0, mode: 'none' };
+      setPref(REMINDER_DAY_KEY, localDayKey());
+      const native = await this.dispatch(own.title, { body: own.body, data: { route: own.route, type: 'daily_reminder' } });
+      return { notified: true, reason: 'daily_reminder', dueCount: 0, streak: 0, mode: native ? 'native' : 'toast' };
     }
 
     // 1. Calculate due items
@@ -321,7 +389,9 @@ export class NotificationEngine {
       };
     }
 
-    const reminder = this.buildDailyReminder();
+    // "Time to study" is pointless, and covers the screen, while the learner is already in the app
+    const inApp = typeof document !== 'undefined' && document.visibilityState === 'visible';
+    const reminder = inApp ? null : this.buildDailyReminder();
     if (reminder) {
       try {
         localStorage.setItem(REMINDER_DAY_KEY, localDayKey());
@@ -357,15 +427,14 @@ export class NotificationEngine {
   }
 
   /**
-   * Reminder built from the learner's progress. Null when not due: before REMINDER_HOUR,
+   * Reminder built from the learner's progress. Null when not due: before the chosen time,
    * already sent today, or already studied today.
    */
   private static buildDailyReminder(): { title: string; body: string; route: string } | null {
     try {
-      const savedTime = typeof localStorage !== 'undefined' ? localStorage.getItem('eng_reminder_time') : null;
-      const parsedHour = savedTime ? parseInt(savedTime.split(':')[0], 10) : NaN;
-      const targetHour = Number.isFinite(parsedHour) && parsedHour >= 0 && parsedHour <= 23 ? parsedHour : REMINDER_HOUR;
-      if (new Date().getHours() < targetHour) return null;
+      const [h, m] = this.getReminderTime().split(':').map(Number);
+      const now = new Date();
+      if (now.getHours() * 60 + now.getMinutes() < h * 60 + m) return null;
       if (localStorage.getItem(REMINDER_DAY_KEY) === localDayKey()) return null;
       if (UsageTracker.summary().todayMinutes > 0) return null;
       const currentLocale: Locale = (typeof localStorage !== 'undefined' && (localStorage.getItem('eng_locale') as Locale)) || I18n.getLocale() || 'en';
@@ -400,6 +469,7 @@ export class NotificationEngine {
    * matching the user's latest locale setting.
    */
   public static scheduleExitReminder(): void {
+    this.syncNativePrefs();
     if (!this.isEnabled()) return;
     try {
       const currentLocale: Locale = (typeof localStorage !== 'undefined' && (localStorage.getItem('eng_locale') as Locale)) || I18n.getLocale() || 'en';
@@ -493,7 +563,8 @@ export class NotificationEngine {
         }
         if (this.isSupported() && Notification.permission === 'granted') {
           this.exitTimerId = setTimeout(() => {
-            if (typeof document !== 'undefined' && document.visibilityState === 'hidden') {
+            if (typeof document !== 'undefined' && document.visibilityState === 'hidden'
+              && this.isEnabled() && !this.isQuietHoursActive()) {
               this.dispatch(payload.title, {
                 body: payload.body,
                 icon: DEFAULT_ICON,
@@ -579,8 +650,8 @@ export class NotificationEngine {
     toast.innerHTML = `
       <img src="${DEFAULT_ICON}" alt="Notification Icon" style="width: 28px; height: 28px; border-radius: 4px; flex-shrink: 0;" />
       <div style="flex: 1; min-width: 0;">
-        <div class="toast-title" style="font-weight: 700; font-size: var(--font-body-compact); line-height: 1.3; color: var(--accent-gold, #ca8a04); margin-bottom: 2px;">${title}</div>
-        <div class="toast-body" style="font-size: var(--font-body-compact); line-height: 1.4; color: var(--text-secondary, #94a3b8);">${body}</div>
+        <div class="toast-title" style="font-weight: 700; font-size: var(--font-body-compact); line-height: 1.3; color: var(--accent-gold, #ca8a04); margin-bottom: 2px;">${escapeHtml(title)}</div>
+        <div class="toast-body" style="font-size: var(--font-body-compact); line-height: 1.4; color: var(--text-secondary, #94a3b8);">${escapeHtml(body)}</div>
         ${actionLabel ? `<div style="font-size: var(--font-kicker); font-weight: 700; color: var(--accent-cyan, #38bdf8); margin-top: 6px; letter-spacing: 0.05em;">${actionLabel}</div>` : ''}
       </div>
       <button class="btn-toast-close" aria-label="${t('common.dismiss', undefined, 'Dismiss')}" style="background: none; border: none; color: var(--text-muted, #64748b); font-size: var(--font-body); cursor: pointer; min-width: var(--touch-target-min, 44px); min-height: var(--touch-target-min, 44px); display: inline-flex; align-items: center; justify-content: center; margin: -8px -8px -8px 0; touch-action: manipulation;">&times;</button>
@@ -620,6 +691,7 @@ export class NotificationEngine {
     if (this.periodicTimerId) {
       clearInterval(this.periodicTimerId);
     }
+    this.syncNativePrefs();
     // Check initially on startup
     this.checkAndNotify().catch(() => {});
 
@@ -681,10 +753,11 @@ export class NotificationEngine {
   private static recordNotificationTimestamp(title: string = '', body: string = '', route: string = '', mode: string = 'native'): void {
     if (typeof localStorage !== 'undefined') {
       const now = Date.now();
-      localStorage.setItem(LAST_NOTIFIED_KEY, String(now));
+      setPref(LAST_NOTIFIED_KEY, String(now));
       try {
         const raw = localStorage.getItem('eng_notification_logs') || '[]';
-        const logs = JSON.parse(raw);
+        const parsed = JSON.parse(raw);
+        const logs = Array.isArray(parsed) ? parsed : [];
         logs.unshift({ timestamp: now, title, body, route, mode });
         if (logs.length > 20) logs.pop();
         localStorage.setItem('eng_notification_logs', JSON.stringify(logs));
@@ -696,7 +769,8 @@ export class NotificationEngine {
     if (typeof localStorage === 'undefined') return [];
     try {
       const raw = localStorage.getItem('eng_notification_logs') || '[]';
-      return JSON.parse(raw);
+      const logs = JSON.parse(raw);
+      return Array.isArray(logs) ? logs.filter((l: any) => l && typeof l === 'object') : [];
     } catch {
       return [];
     }

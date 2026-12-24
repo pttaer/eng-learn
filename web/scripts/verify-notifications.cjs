@@ -188,20 +188,13 @@ it('Verifies Service Worker push listener in sw.js', () => {
 });
 
 // -----------------------------------------------------------------------------
-// 6. Header HUD Streak Pill & Navigation Binding (web/src/modules/header-hud.ts)
+// 6. Hub Streak Pill (web/src/modules/ios-hubs.ts)
 // -----------------------------------------------------------------------------
-it('Verifies Header HUD streak pill markup and click handler in header-hud.ts', () => {
-  const file = path.join(__dirname, '../src/modules/header-hud.ts');
-  const code = fs.readFileSync(file, 'utf8');
-
-  // Streak pill markup
-  assert(code.includes('btn-streak-pill'), 'header-hud.ts must render button with class btn-streak-pill');
-  assert(code.includes('${currentStreak}d') && (code.includes("icon('flame'") || code.includes('🔥')), 'streak pill must display flame + ${currentStreak}d format');
-  assert(code.includes('aria-label="Daily Streak: ${currentStreak} days"'), 'streak pill must have descriptive aria-label');
-
-  // Streak pill click handler
-  assert(code.includes("querySelector('.btn-streak-pill')"), 'header-hud.ts must query .btn-streak-pill');
-  assert(code.includes("navigateTo('tree')"), 'streak pill click must navigate to tree/workout');
+it('Verifies hub streak pill markup in ios-hubs.ts', () => {
+  const code = fs.readFileSync(path.join(__dirname, '../src/modules/ios-hubs.ts'), 'utf8');
+  assert(code.includes('ios-hub-streak-pill'), 'ios-hubs.ts must render the streak pill');
+  assert(code.includes("icon('flame'") && code.includes('${streak}d'), 'streak pill must display flame + ${streak}d format');
+  assert(code.includes("t('nav.daily_streak'"), 'streak pill must have a localized title');
 });
 
 // -----------------------------------------------------------------------------
@@ -216,8 +209,8 @@ it('Verifies Settings Dossier contains interactive notification toggle', () => {
   assert(code.includes('settings.notif_toggle_label'), 'Toggle button must use localized notification toggle label');
 
   // Request permission invocation
-  assert(code.includes('Notification.requestPermission()'), 'Toggle handler must call Notification.requestPermission()');
-  assert(code.includes('StorageManager.setNotificationsEnabled'), 'Toggle handler must persist status via StorageManager');
+  assert(code.includes('NotificationEngine.requestPermission()'), 'Toggle handler must ask for permission');
+  assert(code.includes('NotificationEngine.setEnabled(true)'), 'Toggle handler must save the choice');
 });
 
 // -----------------------------------------------------------------------------

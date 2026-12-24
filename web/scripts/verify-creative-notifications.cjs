@@ -69,10 +69,6 @@ it('Verifies rich variety of creative notifications for both English and Vietnam
   assert(code.includes('Khiên bảo vệ chuỗi') || code.includes('Khiên Chuỗi'), 'Must include Vietnamese streak shield hook');
   assert(code.includes('Streak Shield'), 'Must include English streak shield hook');
 
-  // Verify IELTS skill focus hooks
-  assert(code.includes('Tiêu điểm IELTS:'), 'Must include Vietnamese IELTS skill focus');
-  assert(code.includes('IELTS focus:') || code.includes('IELTS Focus:'), 'Must include English IELTS skill focus');
-
   // Verify curiosity & coffee-break micro-learning hooks
   assert(code.includes('3 phút cà phê cùng tiếng Anh'), 'Must include Vietnamese coffee break hook');
   assert(code.includes('3-Minute Coffee Break English'), 'Must include English coffee break hook');
@@ -174,16 +170,6 @@ it('Verifies NotificationCatalog declares getWidgetCuriosityTip and handles Mist
   assert(catCode.includes('Mistake Vault:'), 'Must include English Mistake Vault hook');
   assert(catCode.includes('inflict damage'), 'Must include native collocation secret hook in both EN and VI');
   assert(catCode.includes('insurmountable obstacle'), 'Must include C2 upgrade hook in both EN and VI');
-});
-
-// -----------------------------------------------------------------------------
-// 9. IELTS Academic Entry Point Lifecycle Integration
-// -----------------------------------------------------------------------------
-it('Verifies IELTS entry point (web/src/ielts/main.ts) initializes NotificationEngine for exit reminders', () => {
-  const ieltsMainFile = path.join(__dirname, '../src/ielts/main.ts');
-  const ieltsCode = fs.readFileSync(ieltsMainFile, 'utf8');
-
-  assert(ieltsCode.includes('NotificationEngine.schedulePeriodicCheck()'), 'IELTS main must initialize NotificationEngine.schedulePeriodicCheck()');
 });
 
 // -----------------------------------------------------------------------------

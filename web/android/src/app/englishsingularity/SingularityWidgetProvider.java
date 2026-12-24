@@ -399,7 +399,7 @@ public class SingularityWidgetProvider extends AppWidgetProvider {
 
     public static void updateWidget(Context context, AppWidgetManager appWidgetManager, int widgetId, Bundle options) {
         SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        int streak = prefs.getInt(PREF_STREAK, 12);
+        int streak = prefs.getInt(PREF_STREAK, 0);
         String progress = prefs.getString(PREF_PROGRESS, "Lv.4 • 2/3 Quests");
         int index = prefs.getInt(PREF_WORD_INDEX, 0);
 
@@ -923,7 +923,8 @@ public class SingularityWidgetProvider extends AppWidgetProvider {
             views.setTextViewText(R.id.widget_btn_vocab, ctaLabel);
             views.setOnClickPendingIntent(R.id.widget_kicker, createActivityPendingIntent(context, ACTION_OPEN_TREE, 250));
             views.setOnClickPendingIntent(R.id.widget_btn_vocab, createActivityPendingIntent(context, ctaAction, 300));
-            views.setOnClickPendingIntent(R.id.widget_btn_ielts, createActivityPendingIntent(context, ACTION_OPEN_IELTS, 400));
+            views.setTextViewText(R.id.widget_btn_ielts, isVietnamese ? "Đố nhanh" : "Quiz");
+            views.setOnClickPendingIntent(R.id.widget_btn_ielts, createActivityPendingIntent(context, ACTION_OPEN_QUIZ, 400));
 
         } else {
             // ==========================================
@@ -964,7 +965,8 @@ public class SingularityWidgetProvider extends AppWidgetProvider {
 
                 views.setTextViewText(R.id.widget_btn_vocab, isFirstRunStarter ? (isVietnamese ? "Bắt đầu" : "Starter") : (isVietnamese ? "Học tiếp" : "Study"));
                 views.setOnClickPendingIntent(R.id.widget_btn_vocab, createActivityPendingIntent(context, compactAction, 300));
-                views.setOnClickPendingIntent(R.id.widget_btn_ielts, createActivityPendingIntent(context, ACTION_OPEN_TREE, 400));
+                views.setTextViewText(R.id.widget_btn_ielts, isVietnamese ? "Đố nhanh" : "Quiz");
+            views.setOnClickPendingIntent(R.id.widget_btn_ielts, createActivityPendingIntent(context, ACTION_OPEN_QUIZ, 400));
             }
         }
 

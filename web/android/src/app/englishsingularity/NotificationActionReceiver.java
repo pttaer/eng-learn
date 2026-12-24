@@ -50,7 +50,8 @@ public class NotificationActionReceiver extends BroadcastReceiver {
 
             // Schedule for exactly 1 hour in the future
             long delayMs = 60 * 60 * 1000L;
-            NotificationHelper.scheduleNotification(context, title, body, route, delayMs);
+            NotificationHelper.scheduleNotificationWithCode(context, NotificationHelper.ALARM_REQUEST_CODE,
+                title, body, route, System.currentTimeMillis() + delayMs, NotificationHelper.KIND_SNOOZE);
             Log.d(TAG, "Snoozed notification for 1 hour");
         } catch (Exception e) {
             Log.e(TAG, "Error handling snooze action", e);

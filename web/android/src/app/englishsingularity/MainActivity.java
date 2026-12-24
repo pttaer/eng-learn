@@ -16,21 +16,28 @@ import android.util.Log;
 import android.webkit.ConsoleMessage;
 import android.webkit.JavascriptInterface;
 import android.webkit.PermissionRequest;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.util.Locale;
 import org.json.JSONObject;
 
 /**
- * Hosts the offline phone build (index.html, ielts.html) bundled in assets/.
+ * Hosts the offline phone build (index.html) bundled in assets/.
  * Everything runs locally: no network permission, storage stays in this app's WebView data.
  */
 public class MainActivity extends Activity {
     private static final String TAG = "ES-WEB";
     private static final int FILE_REQUEST = 1001;
+    private static final int SAVE_REQUEST = 1002;
     private static final int PERMISSION_REQUEST_NOTIFICATIONS = 102;
     private static final int PERMISSION_REQUEST_AUDIO = 103;
 
@@ -63,7 +70,7 @@ public class MainActivity extends Activity {
                 SharedPreferences.Editor editor = prefs.edit();
 
                 if (obj.has("streak")) {
-                    editor.putInt(SingularityWidgetProvider.PREF_STREAK, obj.optInt("streak", 1));
+                    editor.putInt(SingularityWidgetProvider.PREF_STREAK, obj.optInt("streak", 0));
                 }
                 if (obj.has("progress")) {
                     editor.putString(SingularityWidgetProvider.PREF_PROGRESS, obj.optString("progress"));
@@ -145,6 +152,51 @@ public class MainActivity extends Activity {
                     .apply();
             } catch (Exception ignored) {}
             NotificationHelper.scheduleNotification(MainActivity.this, title, body, route, delayMs);
+        }
+
+        /** Settings > notifications: the switch, the daily time (HH:MM) and the last day studied. */
+        @JavascriptInterface
+        public void setReminderPrefs(boolean enabled, String time, String lastStudyDay) {
+            getSharedPreferences(SingularityWidgetProvider.PREFS_NAME, Context.MODE_PRIVATE)
+                .edit()
+                .putBoolean(NotificationHelper.PREF_REMINDERS_ENABLED, enabled)
+                .putString(NotificationHelper.PREF_REMINDER_TIME, time)
+                .putString(NotificationHelper.PREF_LAST_STUDY_DAY, lastStudyDay)
+                .apply();
+            NotificationHelper.scheduleCircadianCadence(MainActivity.this);
+        }
+
+        /** Lets the learner choose where to keep a backup. Answers through window.__onBackupSaved(ok). */
+        @JavascriptInterface
+        public void saveTextFile(final String name, String text) {
+            try {
+                // On disk, so it survives if Android closes the app while the picker is open
+                FileOutputStream out = new FileOutputStream(pendingBackupFile());
+                try {
+                    out.write(text.getBytes("UTF-8"));
+                } finally {
+                    out.close();
+                }
+            } catch (Exception e) {
+                Log.e(TAG, "Could not prepare backup", e);
+                notifyBackupSaved(false);
+                return;
+            }
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                        intent.addCategory(Intent.CATEGORY_OPENABLE);
+                        intent.setType("application/json");
+                        intent.putExtra(Intent.EXTRA_TITLE, name);
+                        startActivityForResult(intent, SAVE_REQUEST);
+                    } catch (Exception e) {
+                        Log.e(TAG, "No app can save files", e);
+                        notifyBackupSaved(false);
+                    }
+                }
+            });
         }
 
         @JavascriptInterface
@@ -243,6 +295,49 @@ public class MainActivity extends Activity {
                 return false;
             }
         }
+    }
+
+    private File pendingBackupFile() {
+        return new File(getCacheDir(), "pending-backup.json");
+    }
+
+    private void finishBackup(Uri target) {
+        File source = pendingBackupFile();
+        boolean ok = false;
+        if (target != null && source.exists()) {
+            try {
+                InputStream in = new FileInputStream(source);
+                OutputStream out = getContentResolver().openOutputStream(target);
+                if (out != null) {
+                    try {
+                        byte[] buf = new byte[8192];
+                        int n;
+                        while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                        out.flush();
+                        ok = true;
+                    } finally {
+                        out.close();
+                    }
+                }
+                in.close();
+            } catch (Exception e) {
+                ok = false;
+                Log.e(TAG, "Backup could not be written", e);
+            }
+        }
+        source.delete();
+        notifyBackupSaved(ok);
+    }
+
+    private void notifyBackupSaved(final boolean ok) {
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                if (webView != null) {
+                    webView.evaluateJavascript("try{window.__onBackupSaved&&window.__onBackupSaved(" + ok + ");}catch(e){}", null);
+                }
+            }
+        });
     }
 
     private String getPreferredTtsVoice() {
@@ -463,7 +558,19 @@ public class MainActivity extends Activity {
         webView.addJavascriptInterface(new WidgetBridge(), "AndroidWidgetBridge");
 
         // Keep every navigation inside the WebView (asset pages link to each other)
-        webView.setWebViewClient(new WebViewClient());
+        webView.setWebViewClient(new WebViewClient() {
+            // Android can kill the page to free memory; reopen it instead of crashing with it
+            @Override
+            public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+                Log.e(TAG, "WebView process ended; restarting the page");
+                if (view == webView) {
+                    webView = null;
+                    view.destroy();
+                    recreate();
+                }
+                return true;
+            }
+        });
 
         webView.setWebChromeClient(new WebChromeClient() {
             @Override
@@ -485,7 +592,11 @@ public class MainActivity extends Activity {
                 }
                 filePathCallback = callback;
                 try {
-                    startActivityForResult(params.createIntent(), FILE_REQUEST);
+                    // createIntent() would use the page's ".json" as a MIME type, which no picker matches
+                    Intent pick = new Intent(Intent.ACTION_GET_CONTENT);
+                    pick.addCategory(Intent.CATEGORY_OPENABLE);
+                    pick.setType("*/*");
+                    startActivityForResult(pick, FILE_REQUEST);
                 } catch (Exception e) {
                     filePathCallback = null;
                     return false;
@@ -530,23 +641,18 @@ public class MainActivity extends Activity {
     }
 
     private String resolveInitialUrl(Intent intent) {
-        boolean isIeltsPackage = getPackageName().contains("ielts");
-        String defaultPage = isIeltsPackage ? "ielts.html" : "index.html";
+        String defaultPage = "index.html";
         if (intent == null) return "file:///android_asset/" + defaultPage;
         String routeExtra = intent.getStringExtra("route");
         if (routeExtra != null && !routeExtra.isEmpty()) {
-            if (routeExtra.contains("ielts.html")) {
-                return "file:///android_asset/ielts.html" + (routeExtra.contains("#") ? routeExtra.substring(routeExtra.indexOf("#")) : "");
-            } else {
-                return "file:///android_asset/index.html" + (routeExtra.startsWith("#") ? routeExtra : ("#" + routeExtra));
-            }
+            return "file:///android_asset/index.html" + routeHash(routeExtra);
         }
         String action = intent.getAction();
         if (action != null) {
             if (SingularityWidgetProvider.ACTION_OPEN_VOCAB.equals(action)) {
                 return "file:///android_asset/index.html#vocab";
             } else if (SingularityWidgetProvider.ACTION_OPEN_IELTS.equals(action)) {
-                return "file:///android_asset/ielts.html";
+                return "file:///android_asset/index.html"; // widgets placed before the update
             } else if (SingularityWidgetProvider.ACTION_OPEN_HABITS.equals(action)) {
                 return "file:///android_asset/index.html#habits";
             } else if (SingularityWidgetProvider.ACTION_OPEN_QUIZ.equals(action)) {
@@ -572,6 +678,13 @@ public class MainActivity extends Activity {
         return "file:///android_asset/" + defaultPage;
     }
 
+    /** '#route' from '#route', 'route' or an old 'page.html#route'. */
+    private static String routeHash(String route) {
+        int at = route.indexOf('#');
+        if (at >= 0) return route.substring(at);
+        return route.contains(".html") ? "" : "#" + route;
+    }
+
     private void navigateToTarget(String targetPage, String targetHash) {
         if (webView == null) return;
         String currentUrl = webView.getUrl();
@@ -590,7 +703,7 @@ public class MainActivity extends Activity {
                 }
             });
         } else {
-            // Different HTML file (e.g. index.html <-> ielts.html); perform full load
+            // Not on the app page yet; perform full load
             webView.loadUrl("file:///android_asset/" + targetPage + safeHash);
         }
     }
@@ -599,13 +712,7 @@ public class MainActivity extends Activity {
         if (intent == null || webView == null) return;
         String routeExtra = intent.getStringExtra("route");
         if (routeExtra != null && !routeExtra.isEmpty()) {
-            if (routeExtra.contains("ielts.html")) {
-                String hash = routeExtra.contains("#") ? routeExtra.substring(routeExtra.indexOf("#")) : "";
-                navigateToTarget("ielts.html", hash);
-            } else {
-                String hash = routeExtra.startsWith("#") ? routeExtra : ("#" + routeExtra);
-                navigateToTarget("index.html", hash);
-            }
+            navigateToTarget("index.html", routeHash(routeExtra));
             return;
         }
 
@@ -614,7 +721,7 @@ public class MainActivity extends Activity {
             if (SingularityWidgetProvider.ACTION_OPEN_VOCAB.equals(action)) {
                 navigateToTarget("index.html", "#vocab");
             } else if (SingularityWidgetProvider.ACTION_OPEN_IELTS.equals(action)) {
-                navigateToTarget("ielts.html", "");
+                navigateToTarget("index.html", "#tree");
             } else if (SingularityWidgetProvider.ACTION_OPEN_HABITS.equals(action)) {
                 navigateToTarget("index.html", "#habits");
             } else if (SingularityWidgetProvider.ACTION_OPEN_QUIZ.equals(action)) {
@@ -648,6 +755,9 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == SAVE_REQUEST) {
+            finishBackup(resultCode == RESULT_OK && data != null ? data.getData() : null);
+        }
         if (requestCode == FILE_REQUEST && filePathCallback != null) {
             Uri[] result = null;
             if (resultCode == RESULT_OK && data != null && data.getDataString() != null) {
@@ -721,14 +831,14 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
-        webView.onPause();
+        if (webView != null) webView.onPause();
         NotificationHelper.scheduleInactivityReminder(this);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        webView.onResume();
+        if (webView != null) webView.onResume();
         NotificationHelper.cancelPendingReminders(this);
         NotificationHelper.scheduleCircadianCadence(this);
         if (webView != null) {
