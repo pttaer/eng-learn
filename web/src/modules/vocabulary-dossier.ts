@@ -1,5 +1,8 @@
 import { AtomicCard } from '../core/atomic-card';
 import { SRSEngine } from '../core/srs-engine';
+import { ProgressionEngine } from '../core/progression-engine';
+import { SkillTreeEngine } from '../core/skill-tree-engine';
+import { savedVocabItems } from '../core/saved-words';
 import { StorageManager } from '../utils/storage';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { HeaderHUD } from './header-hud';
@@ -11,6 +14,8 @@ import { AcousticHaptics } from '../core/acoustic-haptics';
 import { t } from '../core/i18n';
 
 export type VocabMode = string;
+
+const SESSION_SIZE = 20;
 
 const MODE_TABS: Record<string, string> = {
   ROOT_FORGE: 'Root Forge',
@@ -55,6 +60,10 @@ export class VocabularyDossier {
   private currentList: VocabItem[] = [];
   private currentIndex: number = 0;
   private reviewCountInRun: number = 0;
+  /** Cards remembered in this session; they leave the list, the forgotten ones come back. */
+  private sessionDone: number = 0;
+  /** Due cards change while the learner is elsewhere, so each visit builds a new session. */
+  private isStale: boolean = false;
   private activeRemindCard: VocabItem | null = null;
   private currentCardHandle: any = null;
   public onBatchComplete?: () => void;
@@ -82,17 +91,38 @@ export class VocabularyDossier {
   private filterDeck(): void {
     const modes = this.modesAtLevel();
     if (modes.length > 0 && !modes.includes(this.activeMode)) this.activeMode = modes[0];
-    this.currentList = this.allDeck.filter(
-      item => item.mode === this.activeMode && item.cefrLevel === this.activeLevel
+    const states = StorageManager.loadState().cardStates;
+    const now = Date.now();
+    // Due cards come back whatever their level. Topics without a tab at this level join the first tab.
+    const showsHere = (item: VocabItem) =>
+      item.mode === this.activeMode || (!modes.includes(item.mode) && this.activeMode === modes[0]);
+    const saved = savedVocabItems(this.activeLevel) as VocabItem[];
+    const pool = [...saved, ...this.allDeck].filter(item =>
+      showsHere(item) && (
+        states[item.id]
+          ? states[item.id].dueDate <= now || (item.mode === this.activeMode && item.cefrLevel === this.activeLevel)
+          : item.mode === this.activeMode && item.cefrLevel === this.activeLevel
+      )
     );
+    this.currentList = SRSEngine.studyOrder(pool, states).slice(0, SESSION_SIZE);
     this.currentIndex = 0;
+    this.sessionDone = 0;
+    this.reviewCountInRun = 0;
+    this.isStale = false;
     this.activeRemindCard = null;
   }
 
+  /** Position within the whole session, counting the cards already remembered. */
+  private progress(): { current: number; total: number; pct: number } {
+    const total = Math.max(1, this.sessionDone + this.currentList.length);
+    const current = Math.min(total, this.sessionDone + this.currentIndex + 1);
+    return { current, total, pct: Math.round((this.sessionDone / total) * 100) };
+  }
+
   public render(): HTMLElement {
+    if (this.isStale) this.filterDeck();
     const modes = this.modesAtLevel();
-    const totalCount = Math.max(1, this.currentList.length);
-    const progressPct = Math.min(100, Math.round(((this.currentIndex + 1) / totalCount) * 100));
+    const { current, total: totalCount, pct: progressPct } = this.progress();
 
     this.container.innerHTML = `
       <div class="vocab-apple-header">
@@ -110,7 +140,7 @@ export class VocabularyDossier {
         <!-- Progress Strip -->
         <div class="vocab-meta-bar">
           <div class="vocab-progress-badge">
-            <span class="vocab-count-indicator"><strong class="card-counter">${t('vocab.card_counter', { current: this.currentIndex + 1, total: totalCount })}</strong></span><span class="vocab-counter-divider" style="opacity: 0.4; margin: 0 6px;">·</span><span class="streak-counter">${t('vocab.reviewed_count', { count: this.reviewCountInRun })}</span>
+            <span class="vocab-count-indicator"><strong class="card-counter">${t('vocab.card_counter', { current, total: totalCount })}</strong></span><span class="vocab-counter-divider" style="opacity: 0.4; margin: 0 6px;">·</span><span class="streak-counter">${t('vocab.reviewed_count', { count: this.reviewCountInRun })}</span>
           </div>
         </div>
 
@@ -152,10 +182,10 @@ export class VocabularyDossier {
   }
 
   private updateProgressCounters(): void {
-    const totalCount = Math.max(1, this.currentList.length);
+    const { current, total, pct } = this.progress();
     const counter = this.container.querySelector('.card-counter');
     if (counter) {
-      counter.textContent = t('vocab.card_counter', { current: this.currentIndex + 1, total: totalCount });
+      counter.textContent = t('vocab.card_counter', { current, total });
     }
     const streakEl = this.container.querySelector('.streak-counter');
     if (streakEl) {
@@ -163,8 +193,8 @@ export class VocabularyDossier {
     }
     const fill = this.container.querySelector('.vocab-progress-fill') as HTMLElement | null;
     if (fill) {
-      const pct = Math.min(100, Math.round(((this.currentIndex + 1) / totalCount) * 100));
       fill.style.width = `${pct}%`;
+      fill.parentElement?.setAttribute('aria-valuenow', String(pct));
     }
   }
 
@@ -249,7 +279,7 @@ export class VocabularyDossier {
       id: item.id,
       pillar: 'VOCAB',
       category: categoryLabel,
-      indexStr: `${this.currentIndex + 1} / ${this.currentList.length}`,
+      indexStr: `${this.progress().current} / ${this.progress().total}`,
       statusBadge,
       hideFrontRating: true,
       front: {
@@ -283,22 +313,28 @@ export class VocabularyDossier {
 
     const prevIndex = this.currentIndex;
     const prevList = this.currentList;
+    const prevDone = this.sessionDone;
+    const prevRemind = this.activeRemindCard;
+    const prevMode = this.activeMode;
     UndoManager.register(t('vocab.rated_undo'), () => {
-      const state = StorageManager.loadState();
-      if (srsState) {
-        state.cardStates[cardId] = srsState;
-      } else {
-        delete state.cardStates[cardId];
-      }
-      StorageManager.saveState(state);
+      StorageManager.undoReview(cardId, srsState);
+      // The session was rebuilt since (other topic, other visit): only the rating is taken back
+      if (this.isStale || this.activeMode !== prevMode || !this.container.isConnected) return;
       this.reviewCountInRun = Math.max(0, this.reviewCountInRun - 1);
       this.currentIndex = prevIndex;
       this.currentList = prevList;
+      this.sessionDone = prevDone;
+      this.activeRemindCard = prevRemind;
       this.renderCurrentCard();
       this.updateProgressCounters();
     });
 
     this.reviewCountInRun += 1;
+    ProgressionEngine.recordActivity('srs', 1);
+    if (rating === 'good') {
+      const item = this.activeRemindCard ?? this.currentList[this.currentIndex];
+      SkillTreeEngine.advanceBranchMastery('collocations', item?.cefrLevel ?? this.activeLevel, 1);
+    }
 
     // Forgotten cards come back a few cards later
     if (rating === 'again' && !this.activeRemindCard) {
@@ -308,35 +344,44 @@ export class VocabularyDossier {
       return;
     }
 
-    // Roguelike surprise encounter logic:
-    // Approximately every 7-10 reviews, roll chance to drop a Remind Card if not currently in one
-    const rollForRemind = !this.activeRemindCard && (this.reviewCountInRun % 7 === 0 || Math.random() < 0.12);
-    if (rollForRemind) {
-      const state = StorageManager.loadState();
-      const remindCandidate = SRSEngine.getRemindCard<VocabItem>(
-        this.allDeck,
-        state.cardStates,
-        srsTier(this.activeLevel)
-      );
+    // A remembered card leaves the session; a surprise card was never part of the list
+    if (this.activeRemindCard) {
+      this.activeRemindCard = null;
+    } else {
+      this.currentList = this.currentList.filter((_, i) => i !== this.currentIndex);
+      this.sessionDone += 1;
+      if (this.currentIndex >= this.currentList.length) this.currentIndex = 0;
 
-      if (remindCandidate) {
-        this.activeRemindCard = remindCandidate;
-        AudioSynthesizer.play('remind-drop');
-        this.renderCurrentCard();
+      if (this.currentList.length === 0) {
+        AudioSynthesizer.play('level-up');
+        UndoManager.dismiss();
+        this.filterDeck();
+        if (this.onBatchComplete) {
+          this.onBatchComplete();
+          return;
+        }
+        this.render();
         return;
       }
-    }
 
-    // Standard progression
-    this.activeRemindCard = null;
-    this.currentIndex = (this.currentIndex + 1) % this.currentList.length;
+      // Roguelike surprise encounter logic:
+      // Approximately every 7-10 reviews, roll chance to drop a Remind Card if not currently in one
+      const rollForRemind = this.reviewCountInRun % 7 === 0 || Math.random() < 0.12;
+      if (rollForRemind) {
+        const state = StorageManager.loadState();
+        const remindCandidate = SRSEngine.getRemindCard<VocabItem>(
+          this.allDeck.filter(i => state.cardStates[i.id] && !this.currentList.some(c => c.id === i.id)),
+          state.cardStates,
+          srsTier(this.activeLevel)
+        );
 
-    // Check tier completion (e.g. reviewed full list)
-    if (this.currentIndex === 0 && this.reviewCountInRun >= this.currentList.length) {
-      AudioSynthesizer.play('level-up');
-      if (this.onBatchComplete) {
-        this.onBatchComplete();
-        return;
+        if (remindCandidate) {
+          this.activeRemindCard = remindCandidate;
+          AudioSynthesizer.play('remind-drop');
+          this.renderCurrentCard();
+          this.updateProgressCounters();
+          return;
+        }
       }
     }
 
@@ -371,6 +416,7 @@ export class VocabularyDossier {
   }
 
   public teardown(): void {
+    this.isStale = true;
     HeaderHUD.setContextualDock(null);
   }
 }
