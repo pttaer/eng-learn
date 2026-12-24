@@ -169,6 +169,7 @@ export class OnboardingCheckin {
   private overlay: HTMLElement;
   private cardEl: HTMLElement;
   private step: 1 | 2 | 3 | 4 | 5 | 'skip-level' = 1;
+  private stepBeforeSkip: 1 | 2 | 3 | 4 | 5 = 1;
   private learnerName: string;
   private journey: LearnerJourney;
   private pace: LearnerPace;
@@ -270,12 +271,23 @@ export class OnboardingCheckin {
 
   private card(inner: string, animateStep = false): void {
     this.overlay.setAttribute('aria-label', t('onboard.aria_label', undefined, 'Personalize your learning'));
-    this.cardEl.innerHTML = animateStep ? `<div class="motion-rise">${inner}</div>` : inner;
+    // Choosing an option redraws the same step: keep the place and the focus
+    const scrollTop = animateStep ? 0 : this.cardEl.querySelector('.modal-scroll-body')?.scrollTop ?? 0;
+    const active = document.activeElement as HTMLElement | null;
+    const focusKey = !animateStep && active && this.cardEl.contains(active)
+      ? ['locale', 'journey', 'level', 'goal'].filter(k => active.dataset[k]).map(k => `[data-${k}="${active.dataset[k]}"]`)[0]
+      : undefined;
+    // The scroll area must stay a direct child of the card: a wrapper stops it scrolling and hides the buttons below
+    this.cardEl.innerHTML = inner;
+    if (animateStep) this.cardEl.querySelector('.modal-scroll-body')?.classList.add('motion-rise');
     this.cardEl.querySelector('.onboard-lang-toggle-btn')?.addEventListener('click', () => {
       AudioSynthesizer.play('click');
       I18n.toggleLocale();
       this.render(false);
     });
+    const scroller = this.cardEl.querySelector('.modal-scroll-body');
+    if (scroller) scroller.scrollTop = scrollTop;
+    if (focusKey) this.cardEl.querySelector<HTMLElement>(focusKey)?.focus({ preventScroll: true });
     if (!this.overlay.contains(document.activeElement)) {
       const firstFocusable = this.overlay.querySelector<HTMLElement>('button:not([disabled]), [tabindex]:not([tabindex="-1"])');
       firstFocusable?.focus();
@@ -506,7 +518,7 @@ export class OnboardingCheckin {
             const active = this.journey === opt.id;
             return `
               <button type="button" class="hud-btn onboard-journey-opt" data-journey="${opt.id}" data-pace="${opt.pace}" aria-pressed="${active ? 'true' : 'false'}" style="width: 100%; box-sizing: border-box; flex-direction: column; align-items: flex-start; text-align: left; gap: 4px; padding: 12px 14px; min-height: 44px; white-space: normal; text-transform: none; border-radius: var(--radius-btn, 10px); border: 1px solid ${active ? 'var(--accent-gold)' : 'var(--border-hairline)'}; background: ${active ? 'color-mix(in srgb, var(--accent-gold) 12%, transparent)' : 'var(--bg-surface-sunk, rgba(255, 255, 255, 0.04))'};">
-                <span style="font-weight: 700; font-size: var(--font-body-compact); color: var(--ink-primary);">${active ? '✓ ' : ''}${t(opt.titleKey, undefined, opt.titleFallback)}</span>
+                <span style="width: 100%; text-align: left; font-weight: 700; font-size: var(--font-body-compact); color: var(--ink-primary);">${active ? '✓ ' : ''}${t(opt.titleKey, undefined, opt.titleFallback)}</span>
                 <span style="font-size: 13px; line-height: 1.4; color: var(--ink-secondary); font-weight: 400;">${t(opt.descKey, undefined, opt.descFallback)}</span>
               </button>
             `;
@@ -565,7 +577,7 @@ export class OnboardingCheckin {
             const active = this.level === opt.level;
             return `
               <button type="button" class="hud-btn onboard-level-opt" data-level="${opt.level}" data-goal="${opt.suggestedGoal}" aria-pressed="${active ? 'true' : 'false'}" style="width: 100%; box-sizing: border-box; flex-direction: column; align-items: flex-start; text-align: left; gap: 4px; padding: 12px 14px; min-height: 44px; white-space: normal; text-transform: none; border-radius: var(--radius-btn, 10px); border: 1px solid ${active ? 'var(--accent-gold)' : 'var(--border-hairline)'}; background: ${active ? 'color-mix(in srgb, var(--accent-gold) 12%, transparent)' : 'var(--bg-surface-sunk, rgba(255, 255, 255, 0.04))'};">
-                <span style="font-weight: 700; font-size: var(--font-body-compact); color: var(--ink-primary);">${active ? '✓ ' : ''}${t(opt.titleKey, undefined, opt.titleFallback)}</span>
+                <span style="width: 100%; text-align: left; font-weight: 700; font-size: var(--font-body-compact); color: var(--ink-primary);">${active ? '✓ ' : ''}${t(opt.titleKey, undefined, opt.titleFallback)}</span>
                 <span style="font-size: 13px; line-height: 1.4; color: var(--ink-secondary); font-weight: 400;">${t(opt.descKey, undefined, opt.descFallback)}</span>
               </button>
             `;
@@ -627,7 +639,7 @@ export class OnboardingCheckin {
             const active = this.goals.includes(opt.id);
             return `
               <button type="button" class="hud-btn onboard-goal-opt" data-goal="${opt.id}" aria-pressed="${active ? 'true' : 'false'}" style="width: 100%; box-sizing: border-box; flex-direction: column; align-items: flex-start; text-align: left; gap: 4px; padding: 12px 14px; min-height: 44px; white-space: normal; text-transform: none; border-radius: var(--radius-btn, 10px); border: 1px solid ${active ? 'var(--accent-gold)' : 'var(--border-hairline)'}; background: ${active ? 'color-mix(in srgb, var(--accent-gold) 12%, transparent)' : 'var(--bg-surface-sunk, rgba(255, 255, 255, 0.04))'};">
-                <span style="font-weight: 700; font-size: var(--font-body-compact); color: var(--ink-primary);">${active ? '✓ ' : ''}${t(opt.titleKey, undefined, opt.titleFallback)}</span>
+                <span style="width: 100%; text-align: left; font-weight: 700; font-size: var(--font-body-compact); color: var(--ink-primary);">${active ? '✓ ' : ''}${t(opt.titleKey, undefined, opt.titleFallback)}</span>
                 <span style="font-size: 13px; line-height: 1.4; color: var(--ink-secondary); font-weight: 400;">${t(opt.descKey, undefined, opt.descFallback)}</span>
               </button>
             `;
@@ -688,6 +700,7 @@ export class OnboardingCheckin {
   }
 
   private openSkipLevelPicker(): void {
+    if (this.step !== 'skip-level') this.stepBeforeSkip = this.step;
     this.step = 'skip-level';
     this.renderSkipLevelPicker(true);
   }
@@ -737,7 +750,7 @@ export class OnboardingCheckin {
 
     this.overlay.querySelector('.onboard-skip-back-btn')?.addEventListener('click', () => {
       AudioSynthesizer.play('click');
-      this.step = 1;
+      this.step = this.stepBeforeSkip;
       this.render(true);
     });
 
