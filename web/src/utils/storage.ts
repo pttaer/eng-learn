@@ -880,6 +880,14 @@ export class StorageManager {
     return records.filter(r => r.status === 'active' || r.status === 'in_remediation');
   }
 
+  /** Marks a mistake as fixed once the learner has cleared it in the Mistake Vault. */
+  public static resolveErrorsFor(userFault: string, correction: string): void {
+    const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+    for (const rec of Object.values(this.loadState().errorLedger?.records ?? {})) {
+      if (same(rec.userFault, userFault) && same(rec.correction, correction)) this.resolveErrorRecord(rec.id);
+    }
+  }
+
   public static resolveErrorRecord(errorId: string): void {
     const state = this.loadState();
     if (!state.errorLedger || !state.errorLedger.records[errorId]) return;

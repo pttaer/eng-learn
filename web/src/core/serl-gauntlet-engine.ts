@@ -26,6 +26,7 @@ export type ErrorCategory =
   | 'EXAM_STRATEGY';
 
 import { t } from './i18n';
+import { normaliseAnswer } from './exercise-engine';
 
 export type RehabStage = 'spot' | 'repair' | 'transfer';
 
@@ -279,10 +280,12 @@ export class SerlGauntletEngine {
     const flawed = record.learnerInput.trim();
     const correct = record.expectedOutput.trim();
     let cloze = record.prompt;
-    if (cloze.includes(flawed)) {
-      cloze = cloze.replace(flawed, '[ ______ ]');
-    } else {
-      cloze = `${cloze} [ ______: ${correct.slice(0, 2)}... ]`;
+    if (!cloze.includes('___')) {
+      // Whole words only: a wrong "a" must not blank the first letter "a" in the sentence
+      const at = ` ${cloze} `.search(new RegExp(`(?<![\\p{L}\\p{N}])${flawed.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'u')) - 1;
+      cloze = flawed && at >= 0
+        ? `${cloze.slice(0, at)}[ ______ ]${cloze.slice(at + flawed.length)}`
+        : `${cloze} [ ______: ${correct.slice(0, 2)}... ]`;
     }
 
     return {
@@ -296,7 +299,7 @@ export class SerlGauntletEngine {
       targetToken: correct,
       expectedAnswer: correct,
       l1Tip: record.l1VietnameseTip || record.explanation,
-      timeLimitSec: 20
+      timeLimitSec: this.typingTime(20, correct)
     };
   }
 
@@ -312,7 +315,7 @@ export class SerlGauntletEngine {
       prompt: t('serl.stage3_prompt', { explanation: record.explanation, prompt: record.prompt }, `Apply the rule: "${record.explanation}".\nWrite the correct phrase for: "${record.prompt}"`),
       expectedAnswer: record.expectedOutput,
       l1Tip: record.l1VietnameseTip,
-      timeLimitSec: 30
+      timeLimitSec: this.typingTime(30, record.expectedOutput)
     };
   }
 
@@ -335,12 +338,15 @@ export class SerlGauntletEngine {
     }
 
     const currentDrill = this.generateMicroDrill(record);
-    const normalizedInput = answer.trim().toLowerCase();
-    const normalizedExpected = currentDrill.expectedAnswer.trim().toLowerCase();
+    const normalizedInput = normaliseAnswer(answer);
+    const normalizedExpected = normaliseAnswer(currentDrill.expectedAnswer);
 
-    // Check match or high-similarity match
-    const isCorrect = normalizedInput === normalizedExpected ||
-      (currentDrill.stage === 'transfer' && this.stringSimilarity(normalizedInput, normalizedExpected) >= 0.85);
+    // A typo is fine when writing a whole sentence, unless it brings the learner's own mistake back
+    const typos = this.editDistance(normalizedInput, normalizedExpected);
+    const isCorrect = typos === 0 ||
+      (currentDrill.stage === 'transfer' &&
+        typos / Math.max(normalizedInput.length, normalizedExpected.length) <= 0.1 &&
+        typos < this.editDistance(normalizedInput, normaliseAnswer(record.learnerInput)));
 
     const now = Date.now();
     const prevStreak = record.rehabStreak;
@@ -355,6 +361,9 @@ export class SerlGauntletEngine {
         record.intervalHours = 720; // 30 days
         record.nextDueTimestamp = now + 720 * 3600 * 1000;
         this.saveRecords();
+        try {
+          StorageManager.resolveErrorsFor(record.learnerInput, record.expectedOutput);
+        } catch { /* storage unavailable */ }
 
         this.notifyCompletion(record, true, true);
         return {
@@ -512,15 +521,21 @@ export class SerlGauntletEngine {
     return 'vocab';
   }
 
-  private static stringSimilarity(s1: string, s2: string): number {
-    if (s1 === s2) return 1.0;
-    if (s1.length === 0 || s2.length === 0) return 0.0;
-    const longer = s1.length > s2.length ? s1 : s2;
-    const shorter = s1.length > s2.length ? s2 : s1;
-    let matches = 0;
-    for (let i = 0; i < shorter.length; i++) {
-      if (longer.includes(shorter[i])) matches++;
+  /** Typing a full sentence on a phone needs longer than typing one word. */
+  private static typingTime(baseSec: number, answer: string): number {
+    return Math.max(baseSec, 12 + Math.ceil(answer.length * 0.6));
+  }
+
+  /** Number of single-letter changes between two texts. */
+  private static editDistance(a: string, b: string): number {
+    let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const next = [i];
+      for (let j = 1; j <= b.length; j++) {
+        next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      }
+      row = next;
     }
-    return matches / longer.length;
+    return row[b.length];
   }
 }

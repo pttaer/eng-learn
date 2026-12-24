@@ -3,7 +3,8 @@ import { HapticEngine } from './haptic-engine';
 import { AudioSynthesizer } from './audio-synthesizer';
 import { icon } from '../utils/icons';
 import { Cefr } from './cefr';
-import { t } from './i18n';
+import { getLocale, t } from './i18n';
+import { escapeHtml } from '../utils/html';
 import { L1VietnameseDiagnosticEngine } from './l1-vietnamese-diagnostic';
 import { SemanticParaphraseEvaluator } from './semantic-paraphrase-evaluator';
 import { AdversaryRegistry } from './adversary/adversary-registry';
@@ -15,13 +16,15 @@ export class MistakeVault {
   private static isInitialized = false;
   private static modalEl: HTMLElement | null = null;
   private static activeRecord: SerlErrorRecord | null = null;
+  /** Mistakes still to answer in this round; each one comes up once. */
+  private static queue: string[] = [];
   private static timerInterval: number | null = null;
   private static remainingSeconds: number = 0;
   private static feedbackTimeout: number | null = null;
   private static escHandler: ((e: KeyboardEvent) => void) | null = null;
 
   public static getPendingCount(): number {
-    return SerlGauntletEngine.getActiveRecords().length;
+    return SerlGauntletEngine.getDueRecords().length;
   }
 
   public static init(): void {
@@ -67,7 +70,7 @@ export class MistakeVault {
   }
 
   public static updateVaultBadges(): void {
-    const dueCount = SerlGauntletEngine.getActiveRecords().length;
+    const dueCount = this.getPendingCount();
     document.querySelectorAll('.mistake-vault-counter').forEach(el => {
       el.textContent = String(dueCount);
       (el as HTMLElement).style.display = dueCount > 0 ? 'inline-flex' : 'none';
@@ -84,7 +87,7 @@ export class MistakeVault {
     overlay.className = 'mistake-vault-modal-overlay';
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-label', 'Smart Mistake Vault & Recovery Gauntlet');
+    overlay.setAttribute('aria-label', t('vault.title', undefined, 'Mistake Vault'));
 
     const sheet = document.createElement('div');
     sheet.className = 'mistake-vault-sheet';
@@ -143,6 +146,9 @@ export class MistakeVault {
   private static renderHome(container: HTMLElement): void {
     const stats = SerlGauntletEngine.getStats();
     const activeRecords = SerlGauntletEngine.getActiveRecords();
+    const dueRecords = SerlGauntletEngine.getDueRecords();
+    const nextDueMinutes = Math.max(1, Math.ceil((Math.min(...activeRecords.map(r => r.nextDueTimestamp)) - Date.now()) / 60000));
+    const trapCount = L1VietnameseDiagnosticEngine.getRemediationDrills().length;
     const allRecords = SerlGauntletEngine.getAllRecords();
 
     container.innerHTML = `
@@ -158,13 +164,13 @@ export class MistakeVault {
       <div class="vault-hero-l1-card" style="margin-bottom: 16px; padding: 16px; background: var(--bg-surface-sunk); border: none; border-radius: var(--radius-squircle-md, 16px);">
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
           <span style="font-size: var(--font-kicker); font-weight: 700; color: var(--accent-gold); letter-spacing: 0.08em; text-transform: uppercase;">${t('vault.hero_kicker', undefined, 'VIETNAMESE L1 TRAP BREAKER')}</span>
-          <span style="font-size: 11px; font-weight: 700; background: rgba(202, 138, 4, 0.2); color: var(--accent-gold); padding: 2px 8px; border-radius: var(--radius-pill, 9999px); white-space: nowrap; flex-shrink: 0;">${t('vault.classic_traps_count', { count: 11 }, '11 BẪY KINH ĐIỂN')}</span>
+          <span style="font-size: 11px; font-weight: 700; background: rgba(202, 138, 4, 0.2); color: var(--accent-gold); padding: 2px 8px; border-radius: var(--radius-pill, 9999px); white-space: nowrap; flex-shrink: 0;">${t('vault.classic_traps_count', { count: trapCount }, `${trapCount} BẪY KINH ĐIỂN`)}</span>
         </div>
         <h3 style="margin: 0 0 6px 0; font-size: 15px; font-weight: 700; color: var(--ink-primary); line-height: 1.3;">
           ${t('vault.hero_title', undefined, 'Tiêu diệt thói quen dịch thô tiếng Việt (The Escape Path)')}
         </h3>
         <p style="font-size: var(--font-body-compact); color: var(--ink-secondary); margin: 0 0 12px 0; line-height: 1.45;">
-          ${t('vault.hero_desc', undefined, 'Khắc phục 11 bẫy chuyển di: discuss about, although... but, there have, informations, open light, plays indispensable role...')}
+          ${t('vault.hero_desc', { count: trapCount }, 'Khắc phục 11 bẫy chuyển di: discuss about, although... but, there have, informations, open light, plays indispensable role...')}
         </p>
         <button type="button" class="vault-btn-primary btn-start-l1-loop" style="width: 100%; justify-content: center; background: var(--accent-gold, #ca8a04); color: #000; font-weight: 700; border: none; border-radius: var(--radius-btn, 10px); min-height: 44px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; touch-action: manipulation;">
           ${icon('zap', 18)} ${t('vault.start_l1_loop', undefined, 'Chém bẫy phản xạ ngay (60s) →')}
@@ -187,10 +193,14 @@ export class MistakeVault {
       </div>
 
       <div class="vault-main-action" style="margin-top: 14px;">
-        ${activeRecords.length > 0 ? `
+        ${dueRecords.length > 0 ? `
           <button type="button" class="vault-btn-primary btn-start-blitz" style="width: 100%; justify-content: center; min-height: 44px; border-radius: var(--radius-btn, 10px); font-weight: 700; display: inline-flex; align-items: center; gap: 8px;">
-            ${icon('zap', 18)} ${t('vault.start_blitz', { count: activeRecords.length }, `Phục thù lỗi sai (${activeRecords.length} câu)`)}
+            ${icon('zap', 18)} ${t('vault.start_blitz', { count: dueRecords.length }, `Phục thù lỗi sai (${dueRecords.length} câu)`)}
           </button>
+        ` : activeRecords.length > 0 ? `
+          <p class="vault-next-due" style="margin: 0; padding: 14px; text-align: center; background: var(--bg-surface-sunk); border-radius: var(--radius-squircle-sm, 10px); color: var(--ink-secondary); font-size: var(--font-body-compact); line-height: 1.45;">
+            ${nextDueMinutes < 60 ? t('vault.next_due_minutes', { n: nextDueMinutes }) : t('vault.next_due_hours', { n: Math.round(nextDueMinutes / 60) })}
+          </p>
         ` : `
           <div class="vault-empty-state" style="padding: 18px 14px; text-align: center; background: var(--bg-surface-sunk, rgba(0,0,0,0.2)); border-radius: var(--radius-squircle-sm, 10px);">
             <div class="app-illustration-wrap" style="margin-bottom: var(--space-8, 8px);">
@@ -206,15 +216,15 @@ export class MistakeVault {
         <div class="vault-history-section" style="margin-top: 18px;">
           <h3 class="vault-section-title">${t('vault.active_registry', undefined, 'Active Error Registry')}</h3>
           <div class="vault-records-list">
-            ${allRecords.slice(0, 15).map(r => `
+            ${[...allRecords].sort((a, b) => (b.lastReviewedAt ?? b.createdAt) - (a.lastReviewedAt ?? a.createdAt)).slice(0, 15).map(r => `
               <div class="vault-record-item ${r.status === 'graduated' ? 'is-graduated' : ''}">
                 <div class="record-meta">
-                  <span class="record-source">[${r.sourceModule.toUpperCase()}]</span>
+                  <span class="record-source">${escapeHtml(this.sourceLabel(r.sourceModule))}</span>
                   <span class="record-streak">${t('vault.streak_label', { streak: r.rehabStreak }, `Streak: ${r.rehabStreak}/3`)}</span>
                 </div>
-                <div class="record-prompt">${r.prompt}</div>
-                <div class="record-expected">${t('vault.target_label', undefined, 'Target:')} <b>${r.expectedOutput}</b></div>
-                ${r.l1VietnameseTip ? `<div class="record-tip">${r.l1VietnameseTip}</div>` : ''}
+                <div class="record-prompt">${escapeHtml(r.prompt)}</div>
+                <div class="record-expected">${t('vault.target_label', undefined, 'Target:')} <b>${escapeHtml(r.expectedOutput)}</b></div>
+                <div class="record-tip">${escapeHtml(this.explain(r))}</div>
               </div>
             `).join('')}
           </div>
@@ -234,6 +244,9 @@ export class MistakeVault {
     container.querySelector('.btn-start-blitz')?.addEventListener('click', () => {
       AudioSynthesizer.play('click');
       HapticEngine.trigger('selection');
+      this.queue = SerlGauntletEngine.getDueRecords()
+        .sort((a, b) => a.nextDueTimestamp - b.nextDueTimestamp)
+        .map(r => r.id);
       this.startBlitzDrill(container);
     });
     container.querySelector('.btn-start-l1-loop')?.addEventListener('click', () => {
@@ -244,13 +257,14 @@ export class MistakeVault {
   }
 
   private static startBlitzDrill(container: HTMLElement): void {
-    const dueRecords = SerlGauntletEngine.getActiveRecords();
-    if (dueRecords.length === 0) {
-      this.renderHome(container);
+    const nextId = this.queue.shift();
+    const record = SerlGauntletEngine.getDueRecords().find(r => r.id === nextId);
+    if (!record) {
+      if (this.queue.length > 0) this.startBlitzDrill(container);
+      else this.renderHome(container);
       return;
     }
 
-    const record = dueRecords[0];
     this.activeRecord = record;
     const drill = SerlGauntletEngine.generateMicroDrill(record);
     this.remainingSeconds = drill.timeLimitSec;
@@ -260,7 +274,7 @@ export class MistakeVault {
     container.innerHTML = `
       <div class="vault-header">
         <div class="vault-title-group">
-          <span class="vault-kicker">${t('vault.recovery_blitz_kicker', { stage: drill.stage.toUpperCase() }, `RECOVERY BLITZ // STAGE: ${drill.stage.toUpperCase()}`)}</span>
+          <span class="vault-kicker">${t('vault.recovery_blitz_kicker', { stage: t(`vault.stage_${drill.stage}`, undefined, drill.stage).toUpperCase() }, `RECOVERY BLITZ // STAGE: ${drill.stage.toUpperCase()}`)}</span>
           <h2 class="vault-title">${t('vault.rehab_drill_title', undefined, 'Rehabilitation Drill')}</h2>
         </div>
         <div class="vault-timer-badge"><span class="timer-count">${this.remainingSeconds}</span>s</div>
@@ -269,19 +283,18 @@ export class MistakeVault {
       <div class="vault-drill-card">
         <div class="drill-instructions">${drill.instructions}</div>
         <div class="drill-prompt-box">
-          <div class="drill-prompt-text">${drill.prompt}</div>
-          ${drill.l1Tip ? `<div class="drill-hint-box">${t('common.hint', undefined, 'Hint')}: ${drill.l1Tip}</div>` : ''}
+          <div class="drill-prompt-text" style="white-space: pre-line;">${escapeHtml(drill.prompt)}</div>
         </div>
 
         ${drill.options && drill.options.length > 0 ? `
           <div class="drill-options-grid">
             ${drill.options.map(opt => `
-              <button type="button" class="vault-option-btn" data-val="${opt}">${opt}</button>
+              <button type="button" class="vault-option-btn" data-val="${escapeHtml(opt)}">${escapeHtml(opt)}</button>
             `).join('')}
           </div>
         ` : `
           <div class="drill-input-group">
-            <input type="text" class="vault-text-input" aria-label="${t('vault.input_aria', undefined, 'Type the canonical target correction')}" placeholder="${t('vault.input_placeholder', undefined, 'Type the canonical target formulation...')}" autofocus />
+            <input type="text" class="vault-text-input" aria-label="${t('vault.input_aria', undefined, 'Type the canonical target correction')}" placeholder="${t('vault.input_placeholder', undefined, 'Type the correct version...')}" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus />
             <button type="button" class="vault-btn-submit">${icon('check', 16)} ${t('common.verify', undefined, 'Verify')}</button>
           </div>
         `}
@@ -328,22 +341,28 @@ export class MistakeVault {
       this.timerInterval = null;
     }
 
-    if (!this.activeRecord) return;
+    // One answer per question: taps during the feedback must not count against the next stage
+    const record = this.activeRecord;
+    if (!record) return;
+    this.activeRecord = null;
+    container.querySelectorAll<HTMLButtonElement | HTMLInputElement>('.vault-option-btn, .vault-text-input, .vault-btn-submit').forEach(el => { el.disabled = true; });
 
-    const result = SerlGauntletEngine.evaluateDrillAnswer(this.activeRecord.id, answer);
+    const result = SerlGauntletEngine.evaluateDrillAnswer(record.id, answer);
+    ProgressionEngine.recordActivity('mistake', 1);
+    this.updateVaultBadges();
 
     try {
       AdversaryRegistry.recordEncounter({
         sourceModule: 'serl_gauntlet',
-        category: this.activeRecord.category,
-        academicTitle: `${this.activeRecord.category} Bottleneck`,
-        cefrLevel: this.activeRecord.cefrLevel,
-        prompt: this.activeRecord.prompt,
+        category: record.category,
+        academicTitle: `${record.category} Bottleneck`,
+        cefrLevel: record.cefrLevel,
+        prompt: record.prompt,
         userResponse: answer,
-        expectedAnswer: this.activeRecord.expectedOutput,
+        expectedAnswer: record.expectedOutput,
         passed: result.success,
-        linguisticExplanation: this.activeRecord.explanation,
-        l1VietnameseTip: this.activeRecord.l1VietnameseTip
+        linguisticExplanation: record.explanation,
+        l1VietnameseTip: record.l1VietnameseTip
       });
     } catch (e) {
       // Degrade gracefully
@@ -358,7 +377,7 @@ export class MistakeVault {
       if (feedbackMount) {
         feedbackMount.innerHTML = `
           <div class="drill-result-banner is-success">
-            <b>${t('vault.correct_xp', { xp: 20 }, '✓ CORRECT (+20 XP)!')}</b> ${result.feedback}
+            <b>${t('vault.correct_xp', { xp: 20 }, '✓ CORRECT (+20 XP)!')}</b> ${escapeHtml(result.feedback)}
           </div>
         `;
       }
@@ -368,7 +387,8 @@ export class MistakeVault {
       if (feedbackMount) {
         feedbackMount.innerHTML = `
           <div class="drill-result-banner is-failure">
-            <b>${t('vault.revision_needed', undefined, '✗ REVISION NEEDED:')}</b> Correct: "${this.activeRecord.expectedOutput}". Interval reset.
+            <b>${t('vault.revision_needed', undefined, '✗ REVISION NEEDED:')}</b> ${t('vault.standard_answer', undefined, 'Correct answer:')} "${escapeHtml(record.expectedOutput)}"
+            <div style="margin-top: 4px;">${escapeHtml(this.explain(record))}</div>
           </div>
         `;
       }
@@ -378,13 +398,20 @@ export class MistakeVault {
     this.feedbackTimeout = window.setTimeout(() => {
       this.feedbackTimeout = null;
       if (!this.modalEl) return; // sheet closed during feedback
-      const remaining = SerlGauntletEngine.getActiveRecords();
-      if (remaining.length > 0) {
+      if (this.queue.length > 0) {
         this.startBlitzDrill(container);
       } else {
         this.renderHome(container);
       }
-    }, 1800);
+    }, result.success ? 1800 : 4000);
+  }
+
+  private static explain(record: SerlErrorRecord): string {
+    return (getLocale() === 'vi' && record.l1VietnameseTip) || record.explanation;
+  }
+
+  private static sourceLabel(source: string): string {
+    return t(`vault.source_${source}`, undefined, source.replace(/_/g, ' '));
   }
 
   public static startL1Remediation(container: HTMLElement, drillIdx: number = 0): void {
@@ -401,7 +428,7 @@ export class MistakeVault {
         </div>
         <div style="padding: 24px; text-align: center;">
           <div style="font-size: 48px; color: var(--good, #22c55e); margin-bottom: 12px;">✓</div>
-          <h3 style="color: var(--ink-primary); margin-bottom: 8px;">${t('vault.mastered_l1_traps', undefined, 'Đã làm chủ 6 bẫy tư duy người Việt (L1)')}</h3>
+          <h3 style="color: var(--ink-primary); margin-bottom: 8px;">${t('vault.mastered_l1_traps', { count: drills.length }, `Đã làm chủ ${drills.length} bẫy tư duy người Việt (L1)`)}</h3>
           <p style="color: var(--ink-muted); margin-bottom: 24px; font-size: var(--font-body-compact); line-height: 1.45;">
             ${t('vault.remediation_complete_desc', undefined, 'Phản xạ ngôn ngữ của bạn đã được hiệu chỉnh: loại bỏ hoàn toàn các lỗi dịch thô discuss about, although... but, there have.')}
           </p>
@@ -425,7 +452,7 @@ export class MistakeVault {
     container.innerHTML = `
       <div class="vault-header" style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
         <div class="vault-title-group" style="min-width: 0; flex: 1;">
-          <span class="vault-kicker" style="color: var(--accent-gold);">L1 TRAP BREAKER ${drillIdx + 1} / ${drills.length}</span>
+          <span class="vault-kicker" style="color: var(--accent-gold);">${t('vault.hero_kicker', undefined, 'VIETNAMESE L1 TRAP BREAKER')} ${drillIdx + 1} / ${drills.length}</span>
           <h2 class="vault-title" style="font-size: 15px; margin: 4px 0 0 0;">${drill.title}</h2>
         </div>
         <span class="vault-timer-badge" style="font-size: 12px; font-weight: 700; color: var(--accent-cyan); background: rgba(56,189,248,0.1); padding: 4px 8px; border-radius: 6px;">+25 XP</span>
@@ -434,13 +461,8 @@ export class MistakeVault {
       <div class="vault-drill-card" style="padding: 16px;">
         <div class="drill-instructions" style="margin-bottom: 12px; font-weight: 600; color: var(--ink-primary);">${drill.prompt}</div>
 
-        <!-- Faulty sentence card -->
-        <div style="padding: 12px; background: rgba(248, 113, 113, 0.12); border-left: 3px solid var(--critical, #ef4444); border-radius: var(--radius-squircle-sm, 10px); margin-bottom: 12px; font-size: var(--font-body); color: var(--ink-primary);">
-          <strong style="color: var(--critical, #ef4444);">${t('vault.interlanguage_fault', undefined, 'Bẫy tiếng Việt (L1 Fault)')}:</strong> "${drill.faultySentence}"
-        </div>
-
-        <!-- Vietnamese contrastive root cause explanation -->
-        <div style="padding: 10px 12px; background: var(--bg-surface-sunk, rgba(0,0,0,0.25)); border-radius: var(--radius-squircle-sm, 10px); margin-bottom: 16px; font-size: var(--font-kicker); line-height: 1.5; color: var(--ink-secondary);">
+        <!-- Shown once answered: it names the mistake, so showing it first would give the answer away -->
+        <div class="l1-root-cause" hidden style="padding: 10px 12px; background: var(--bg-surface-sunk, rgba(0,0,0,0.25)); border-radius: var(--radius-squircle-sm, 10px); margin-bottom: 16px; font-size: var(--font-kicker); line-height: 1.5; color: var(--ink-secondary);">
           <strong style="color: var(--accent-gold);">${t('vault.l1_root_cause', undefined, 'Nguyên nhân nhầm')}:</strong> ${drill.contrastiveAnalysis}
         </div>
 
@@ -450,11 +472,11 @@ export class MistakeVault {
             ${t('vault.select_native_one_touch', undefined, 'CHOOSE THE NATURAL NATIVE SENTENCE (ONE-TOUCH):')}
           </div>
           ${choiceOptions.map((opt, optIdx) => `
-            <button type="button" class="vault-option-btn l1-option-btn" data-val="${opt}" style="min-height: 48px; border-radius: var(--radius-btn, 10px); padding: 10px 14px; font-size: var(--font-body-compact); text-align: left; display: flex; align-items: center; gap: 10px; line-height: 1.4; border: 1px solid var(--border-subtle); background: var(--bg-card); color: var(--ink-primary); cursor: pointer; touch-action: manipulation;">
+            <button type="button" class="vault-option-btn l1-option-btn" data-val="${escapeHtml(opt)}" style="min-height: 48px; border-radius: var(--radius-btn, 10px); padding: 10px 14px; font-size: var(--font-body-compact); text-align: left; display: flex; align-items: center; gap: 10px; line-height: 1.4; border: 1px solid var(--border-subtle); background: var(--bg-card); color: var(--ink-primary); cursor: pointer; touch-action: manipulation;">
               <span style="display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 6px; background: rgba(255,255,255,0.06); font-weight: 700; font-size: 11px; flex-shrink: 0; color: var(--ink-secondary);">
                 ${String.fromCharCode(65 + optIdx)}
               </span>
-              <span style="flex: 1;">${opt}</span>
+              <span style="flex: 1;">${escapeHtml(opt)}</span>
             </button>
           `).join('')}
         </div>
@@ -485,7 +507,11 @@ export class MistakeVault {
 
     exitBtn?.addEventListener('click', () => this.renderHome(container));
 
+    let solved = false;
+    let missed = false;
     const handleEvaluation = (userAnswer: string) => {
+      if (solved) return;
+      container.querySelector('.l1-root-cause')?.removeAttribute('hidden');
       const normalizeInput = (str: string) => str
         .toLowerCase()
         .replace(/[’‘]/g, "'")
@@ -506,14 +532,18 @@ export class MistakeVault {
       if (isExact || isParaphrase) {
         AudioSynthesizer.play('chime');
         HapticEngine.trigger('success');
-        ProgressionEngine.addXP(25);
+        solved = true;
+        ProgressionEngine.recordActivity('mistake', 1);
+        // The answer has been shown after a miss, so only a first try earns XP
+        if (!missed) ProgressionEngine.addXP(25);
+        container.querySelectorAll<HTMLButtonElement | HTMLInputElement>('.l1-option-btn, .l1-input, .btn-verify-l1').forEach(el => { el.disabled = true; });
         if (feedbackMount) {
           feedbackMount.innerHTML = `
             <div style="padding: 12px; background: var(--good-soft, rgba(34,197,94,0.12)); border-left: 3px solid var(--good, #22c55e); border-radius: 6px; color: var(--ink-good, #22c55e); font-size: var(--font-body-compact); margin-bottom: 10px; line-height: 1.45;">
-              <b>${t('vault.correct_xp', { xp: 25 }, '✓ CHÍNH XÁC (+25 XP)!')}</b> ${drill.vietnameseExplanation}
+              <b>${missed ? t('vault.drill_correct', undefined, '✓ CORRECT!') : t('vault.correct_xp', { xp: 25 }, '✓ CHÍNH XÁC (+25 XP)!')}</b> ${drill.vietnameseExplanation}
             </div>
             <button type="button" class="vault-btn-primary btn-next-l1" style="width: 100%; justify-content: center; border-radius: var(--radius-btn, 10px); min-height: 44px; font-weight: 700; background: var(--good, #22c55e); color: #000; border: none; cursor: pointer; display: flex; align-items: center; gap: 8px;">
-              ${t('vault.next_drill', { current: drillIdx + 2, total: drills.length }, `Tiếp tục bài ${drillIdx + 2}/${drills.length} →`)}
+              ${drillIdx + 1 < drills.length ? t('vault.next_drill', { current: drillIdx + 2, total: drills.length }, `Tiếp tục bài ${drillIdx + 2}/${drills.length} →`) : t('vault.finish_drills', undefined, 'Finish')}
             </button>
           `;
           container.querySelector('.btn-next-l1')?.addEventListener('click', () => {
@@ -521,6 +551,7 @@ export class MistakeVault {
           });
         }
       } else {
+        missed = true;
         AudioSynthesizer.play('alarm');
         HapticEngine.trigger('warning');
         if (feedbackMount) {

@@ -14,6 +14,7 @@ import { SkillId } from '../utils/storage';
 import { SkillTreeEngine } from '../core/skill-tree-engine';
 import { SerlGauntletEngine, SerlErrorRecord, RehabMicroDrill } from '../core/serl-gauntlet-engine';
 import { icon } from '../utils/icons';
+import { escapeHtml } from '../utils/html';
 import { t } from '../core/i18n';
 
 export interface AxisDefinition {
@@ -232,11 +233,7 @@ export class AnalyticsDossier {
   }
 
   private renderActiveDrill(drill: RehabMicroDrill, _record: SerlErrorRecord): string {
-    const stageBadge = drill.stage === 'spot'
-      ? 'STAGE 1: SPOT THE FLAW'
-      : drill.stage === 'repair'
-        ? 'STAGE 2: CONTRASTIVE REPAIR'
-        : 'STAGE 3: GENERATIVE PRODUCTION';
+    const stageBadge = escapeHtml(drill.instructions);
 
     return `
       <div class="serl-drill-arena" style="background: var(--accent-gold-soft); border: 1px solid var(--accent-gold); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 12px;">
@@ -247,21 +244,13 @@ export class AnalyticsDossier {
           </span>
         </div>
 
-        <div style="font-size: var(--font-body-compact); font-weight: 600; color: var(--ink-primary, #fff); line-height: 1.4;">
-          ${drill.prompt}
-        </div>
-
-        ${drill.l1Tip ? `
-          <div style="font-size: var(--font-kicker); color: var(--accent-gold); background: var(--accent-gold-soft); padding: 6px 10px; border-radius: 6px; display: flex; align-items: center; gap: 6px;">
-            ${icon('lightbulb', 13)} Contrastive Guide: ${drill.l1Tip}
-          </div>
-        ` : ''}
+        <div style="font-size: var(--font-body-compact); font-weight: 600; color: var(--ink-primary, #fff); line-height: 1.4; white-space: pre-line;">${escapeHtml(drill.prompt)}        </div>
 
         ${drill.stage === 'spot' && drill.options ? `
           <div class="drill-options-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
             ${drill.options.map(opt => `
-              <button class="btn-drill-option" data-opt="${opt}" style="min-height: var(--touch-target-min, 44px); background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--ink-primary); padding: 10px; border-radius: var(--radius-btn, 10px); font-size: var(--font-body-compact); font-weight: 600; cursor: pointer; text-align: left;">
-                ${opt}
+              <button class="btn-drill-option" data-opt="${escapeHtml(opt)}" style="min-height: var(--touch-target-min, 44px); background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--ink-primary); padding: 10px; border-radius: var(--radius-btn, 10px); font-size: var(--font-body-compact); font-weight: 600; cursor: pointer; text-align: left;">
+                ${escapeHtml(opt)}
               </button>
             `).join('')}
           </div>
