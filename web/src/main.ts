@@ -673,6 +673,7 @@ class App {
     const cleanup = () => {
       backStack.remove('completion-receipt-modal');
       window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('hashchange', cleanup);
       modal.remove();
     };
 
@@ -690,6 +691,8 @@ class App {
       }
     };
     window.addEventListener('keydown', onKeyDown);
+    // A link or notification can change the screen underneath
+    window.addEventListener('hashchange', cleanup);
     backStack.push('completion-receipt-modal', () => {
       closeModal();
       return true;

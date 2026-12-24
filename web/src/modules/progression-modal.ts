@@ -55,7 +55,7 @@ export class ProgressionModal {
     this.overlay.className = 'progression-modal-overlay completion-modal-overlay interactive';
     this.overlay.setAttribute('role', 'dialog');
     this.overlay.setAttribute('aria-modal', 'true');
-    this.overlay.setAttribute('aria-label', 'RPG Progression & Daily Quests');
+    this.overlay.setAttribute('aria-label', t('hud.quests_aria', undefined, 'Daily quests and XP'));
 
     this.updateCardContent(state, info);
 

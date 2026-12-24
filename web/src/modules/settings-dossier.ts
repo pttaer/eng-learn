@@ -50,7 +50,7 @@ export class SettingsDossier {
     this.root = document.createElement('div');
     this.root.className = 'dossier-workspace settings-dossier';
     this.root.setAttribute('role', 'region');
-    this.root.setAttribute('aria-label', 'System Settings & Preferences');
+    this.root.setAttribute('aria-label', t('settings.aria', undefined, 'Settings'));
 
     // Delegated event listener on root
     this.root.addEventListener('click', (e) => this.handleClick(e));

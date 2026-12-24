@@ -1,3 +1,4 @@
+import { t } from './i18n';
 import './scroll-affordance.css';
 import { icon } from '../utils/icons';
 
@@ -34,7 +35,7 @@ export class ScrollAffordance {
     const leftBtn = document.createElement('button');
     leftBtn.type = 'button';
     leftBtn.className = 'hud-scroll-arrow hud-scroll-arrow-left';
-    leftBtn.setAttribute('aria-label', 'Scroll left');
+    leftBtn.setAttribute('aria-label', t('common.scroll_left', undefined, 'Scroll left'));
     leftBtn.setAttribute('tabindex', '-1');
     leftBtn.innerHTML = icon('chevronLeft', 16);
 
@@ -42,7 +43,7 @@ export class ScrollAffordance {
     const rightBtn = document.createElement('button');
     rightBtn.type = 'button';
     rightBtn.className = 'hud-scroll-arrow hud-scroll-arrow-right';
-    rightBtn.setAttribute('aria-label', 'Scroll right');
+    rightBtn.setAttribute('aria-label', t('common.scroll_right', undefined, 'Scroll right'));
     rightBtn.setAttribute('tabindex', '-1');
     rightBtn.innerHTML = icon('chevronRight', 16);
 

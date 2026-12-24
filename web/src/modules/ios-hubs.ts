@@ -440,7 +440,7 @@ export class WordsHubView extends BaseHubView {
         tone: 'sky',
         route: 'colloc',
         title: t('hub.words_colloc_title', undefined, 'Collocations'),
-        subtitle: t('hub.words_colloc_desc', undefined, '1,315 high-frequency natural word pairs'),
+        subtitle: t('hub.words_colloc_desc', undefined, '1,992 high-frequency natural word pairs'),
         valueText: collocDue > 0 ? t('hub.due_count', { count: collocDue }, `${collocDue} due`) : undefined,
       },
       {
