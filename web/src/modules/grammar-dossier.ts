@@ -115,7 +115,13 @@ export class GrammarDossier {
     const inTopic = this.allDeck.filter(
       item => item.mode === this.activeMode && item.cefrLevel === this.activeLevel
     );
-    this.currentList = SRSEngine.studyOrder(inTopic, StorageManager.loadState().cardStates).slice(0, SESSION_SIZE);
+    const states = StorageManager.loadState().cardStates;
+    // Some topics hold only two cards at a level: fill the session with other topics
+    const others = this.allDeck.filter(item => item.mode !== this.activeMode && item.cefrLevel === this.activeLevel);
+    this.currentList = [
+      ...SRSEngine.studyOrder(inTopic, states),
+      ...SRSEngine.studyOrder(others, states)
+    ].slice(0, SESSION_SIZE);
     this.currentIndex = 0;
     this.reviewCountInRun = 0;
     this.isStale = false;
