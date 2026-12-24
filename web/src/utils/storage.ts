@@ -1,6 +1,7 @@
 import { Cefr, isCefr } from '../core/cefr';
 import { SKILL_BRANCHES } from '../core/skill-tree-data';
 import { SRSCardState } from '../core/srs-engine';
+import { advanceStreak, liveStreak } from './streak';
 import type { ImportMode, ImportResult, UnifiedProfile } from '../core/profile-sync-engine';
 
 export type { ImportMode, ImportResult, UnifiedProfile };
@@ -110,6 +111,11 @@ export interface OnboardingProfile {
 }
 
 const STORAGE_KEY = 'STARK_ENG_STATE';
+// Last state that loaded cleanly (refreshed once a day), used when the main copy is unreadable
+const LAST_GOOD_KEY = 'STARK_ENG_STATE_LAST_GOOD';
+const LAST_GOOD_DAY_KEY = 'eng_last_good_day';
+// The unreadable copy itself, kept so nothing is destroyed
+const DAMAGED_KEY = 'STARK_ENG_STATE_DAMAGED';
 
 // Marker written by the retired "every flashcard Again is an error" path. Used only to purge that data.
 export const SYNTHETIC_AGAIN_FAULT = 'Again (SRS Reset)';
@@ -162,6 +168,19 @@ const DEFAULT_STATE: AppStorageState = {
   catProfiles: {}
 };
 
+const isObj = (v: unknown): v is Record<string, any> => !!v && typeof v === 'object' && !Array.isArray(v);
+const num = (v: unknown, fallback: number): number => (typeof v === 'number' && Number.isFinite(v) ? v : fallback);
+const objectsOnly = (v: unknown): Record<string, any> =>
+  isObj(v) ? Object.fromEntries(Object.entries(v).filter(([, r]) => isObj(r))) : {};
+
+export function setPref(key: string, value: string): void {
+  try {
+    localStorage.setItem(key, value);
+  } catch (err) {
+    console.warn('[STORAGE] Could not save preference', key, err);
+  }
+}
+
 export class StorageManager {
   public static readonly CURRENT_VERSION = CURRENT_VERSION;
   private static cachedState: AppStorageState | null = null;
@@ -178,38 +197,96 @@ export class StorageManager {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
-        this.cachedState = { ...DEFAULT_STATE };
+        this.cachedState = this.freshState();
         this.saveState(this.cachedState);
         return this.cachedState;
       }
 
       const parsed = JSON.parse(raw) as Partial<AppStorageState>;
+      if (!isObj(parsed)) throw new Error('saved state is not an object');
       if (!isCefr(parsed.learnerLevel)) this.seedLegacyTreeProgress(parsed);
       const migratedLevel = this.migratedLevel(parsed);
-      this.cachedState = {
-        ...DEFAULT_STATE,
-        ...parsed,
-        version: CURRENT_VERSION,
-        learnerLevel: migratedLevel,
-        skillLevels: this.migratedSkillLevels(parsed, migratedLevel),
-        skillProfileHistory: Array.isArray(parsed.skillProfileHistory) ? parsed.skillProfileHistory : [],
-        placementDone: parsed.placementDone ?? !isCefr(parsed.learnerLevel),
-        streak: { ...DEFAULT_STATE.streak, ...(parsed.streak || {}) },
-        habitProgress: parsed.habitProgress || {},
-        cardStates: parsed.cardStates || {},
-        errorLedger: this.migratedErrorLedger(parsed),
-        catProfiles: parsed.catProfiles || {}
-      };
+      this.cachedState = this.sanitizeState(parsed, migratedLevel);
       const purged = this.purgeSyntheticAgainErrors(this.cachedState);
       if (purged || parsed.version !== CURRENT_VERSION || !parsed.skillLevels || !parsed.errorLedger) {
         this.saveState(this.cachedState);
       }
+      this.rememberLastGood(raw);
       return this.cachedState;
     } catch (err) {
-      console.error('[STORAGE] Failed to parse localStorage state, resetting to default.', err);
-      this.cachedState = { ...DEFAULT_STATE };
+      console.error('[STORAGE] Saved state is unreadable, recovering.', err);
+      this.cachedState = this.recoverState();
       return this.cachedState;
     }
+  }
+
+  /** A new default state. Never share DEFAULT_STATE itself: its nested objects would be mutated. */
+  private static freshState(): AppStorageState {
+    return { ...structuredClone(DEFAULT_STATE), lastSyncTimestamp: Date.now() };
+  }
+
+  /** Repairs each field on its own, so one bad record never costs the learner everything else. */
+  public static sanitizeState(parsed: any, level: Cefr = this.migratedLevel(parsed)): AppStorageState {
+    const base = this.freshState();
+    const s = isObj(parsed.streak) ? parsed.streak : {};
+    const cardStates = objectsOnly(parsed.cardStates);
+    for (const card of Object.values(cardStates)) card.dueDate = num(card.dueDate, Date.now());
+    const habitProgress = objectsOnly(parsed.habitProgress);
+    for (const day of Object.values(habitProgress)) {
+      if (!Array.isArray(day.completedTasks)) day.completedTasks = [];
+    }
+    const state: any = {
+      ...base,
+      ...parsed,
+      version: CURRENT_VERSION,
+      learnerLevel: level,
+      skillLevels: this.migratedSkillLevels(parsed, level),
+      skillProfileHistory: Array.isArray(parsed.skillProfileHistory) ? parsed.skillProfileHistory.filter(isObj) : [],
+      placementDone: parsed.placementDone ?? !isCefr(parsed.learnerLevel),
+      streak: {
+        currentStreak: Math.max(0, num(s.currentStreak, 0)),
+        longestStreak: Math.max(0, num(s.longestStreak, 0)),
+        lastActiveDate: typeof s.lastActiveDate === 'string' ? s.lastActiveDate : ''
+      },
+      habitProgress,
+      cardStates,
+      totalCardsReviewed: Math.max(0, num(parsed.totalCardsReviewed, 0)),
+      errorLedger: this.migratedErrorLedger(parsed),
+      catProfiles: objectsOnly(parsed.catProfiles)
+    };
+    if (parsed.treeProgress !== undefined) {
+      state.treeProgress = isObj(parsed.treeProgress)
+        ? Object.fromEntries(Object.entries(parsed.treeProgress).filter(([, v]) => typeof v === 'number' && Number.isFinite(v)))
+        : {};
+    }
+    const o = parsed.onboardingProfile;
+    if (isObj(o)) state.onboardingProfile = { ...o, goals: Array.isArray(o.goals) ? o.goals : [] };
+    else delete state.onboardingProfile;
+    return state;
+  }
+
+  private static rememberLastGood(raw: string): void {
+    try {
+      const today = getTodayString();
+      if (localStorage.getItem(LAST_GOOD_DAY_KEY) === today) return;
+      localStorage.setItem(LAST_GOOD_KEY, raw);
+      localStorage.setItem(LAST_GOOD_DAY_KEY, today);
+    } catch { /* storage full or blocked: the spare copy is optional */ }
+  }
+
+  /** The main copy is unreadable: set it aside and restore the last good one. */
+  private static recoverState(): AppStorageState {
+    let state = this.freshState();
+    try {
+      const damaged = localStorage.getItem(STORAGE_KEY);
+      const good = localStorage.getItem(LAST_GOOD_KEY);
+      if (good) {
+        const parsed = JSON.parse(good);
+        if (isObj(parsed)) state = this.sanitizeState(parsed);
+      }
+      if (damaged) localStorage.setItem(DAMAGED_KEY, damaged);
+    } catch { /* keep whatever was recovered so far */ }
+    return state;
   }
 
   // v1 users saw the five B2-C2 tiers with default progress (tier 1 = 85, tier 2 = 60); freeze that so the new
@@ -285,10 +362,18 @@ export class StorageManager {
   } {
     const existing = parsed.errorLedger;
     if (existing && typeof existing === 'object' && existing.records) {
+      const records = objectsOnly(existing.records) as Record<string, ErrorTaxonomyRecord>;
+      for (const rec of Object.values(records)) {
+        rec.userFault = String(rec.userFault ?? '');
+        rec.correction = String(rec.correction ?? '');
+        rec.contextPhrase = String(rec.contextPhrase ?? '');
+        rec.recurrenceCount = num(rec.recurrenceCount, 1);
+        rec.timestamp = num(rec.timestamp, 0);
+      }
       return {
-        records: existing.records || {},
-        checklist: Array.isArray(existing.checklist) ? existing.checklist : [],
-        totalLogged: typeof existing.totalLogged === 'number' ? existing.totalLogged : Object.keys(existing.records || {}).length,
+        records,
+        checklist: Array.isArray(existing.checklist) ? existing.checklist.filter(isObj) as PreFlightChecklistRule[] : [],
+        totalLogged: typeof existing.totalLogged === 'number' ? existing.totalLogged : Object.keys(records).length,
         totalResolved: typeof existing.totalResolved === 'number' ? existing.totalResolved : 0
       };
     }
@@ -345,7 +430,7 @@ export class StorageManager {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed.placementDone === true) return true;
+        if (parsed?.placementDone === true) return true;
       }
     } catch (e) { }
     return this.loadState().placementDone;
@@ -387,9 +472,19 @@ export class StorageManager {
     this.cachedState = state;
     state.lastSyncTimestamp = Date.now();
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const json = JSON.stringify(state);
+      try {
+        localStorage.setItem(STORAGE_KEY, json);
+      } catch {
+        // Storage full: live progress matters more than the spare copies
+        localStorage.removeItem(DAMAGED_KEY);
+        localStorage.removeItem(LAST_GOOD_KEY);
+        localStorage.removeItem(LAST_GOOD_DAY_KEY);
+        localStorage.setItem(STORAGE_KEY, json);
+      }
     } catch (err) {
       console.error('[STORAGE] Failed to persist state to localStorage:', err);
+      if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('eng:save-failed'));
     }
   }
 
@@ -427,10 +522,16 @@ export class StorageManager {
   }
 
   public static isNotificationsEnabled(): boolean {
-    return Boolean(this.loadState().notificationsEnabled);
+    // One switch for the whole app: the same key the notification engine obeys. On unless turned off.
+    try {
+      return localStorage.getItem('eng_notifications_enabled') !== 'false';
+    } catch {
+      return true;
+    }
   }
 
   public static setNotificationsEnabled(enabled: boolean): void {
+    setPref('eng_notifications_enabled', enabled ? 'true' : 'false');
     const state = this.loadState();
     state.notificationsEnabled = enabled;
     this.saveState(state);
@@ -518,43 +619,25 @@ export class StorageManager {
 
   private static touchStreak(state: AppStorageState): void {
     const today = getTodayString();
-    if (state.streak.lastActiveDate === today) {
-      return; // Already registered today
-    }
-
-    if (!state.streak.lastActiveDate) {
-      state.streak.currentStreak = 1;
-    } else {
-      const diffDays = Math.round((Date.parse(today) - Date.parse(state.streak.lastActiveDate)) / 864e5);
-
-      if (diffDays === 1) {
-        state.streak.currentStreak += 1;
-      } else if (diffDays === 2) {
-        // Rest Day Shield: missed exactly 1 day, preserve streak!
-        state.streak.currentStreak += 1;
-      } else if (diffDays > 2) {
-        state.streak.currentStreak = 1;
-      }
-    }
-
-    state.streak.lastActiveDate = today;
+    const next = advanceStreak(state.streak.currentStreak, state.streak.lastActiveDate, today);
+    state.streak.currentStreak = next.streak;
+    state.streak.lastActiveDate = next.last;
     if (state.streak.currentStreak > state.streak.longestStreak) {
       state.streak.longestStreak = state.streak.currentStreak;
     }
   }
 
   public static getStreak(): number {
-    return this.loadState().streak.currentStreak || 0;
+    const { currentStreak, lastActiveDate } = this.loadState().streak;
+    return liveStreak(currentStreak, lastActiveDate, getTodayString());
   }
 
   public static isNotificationEnabled(): boolean {
-    return this.loadState().notificationsEnabled ?? false;
+    return this.isNotificationsEnabled();
   }
 
   public static setNotificationEnabled(enabled: boolean): void {
-    const state = this.loadState();
-    state.notificationsEnabled = enabled;
-    this.saveState(state);
+    this.setNotificationsEnabled(enabled);
   }
 
   // =========================================================================
@@ -842,17 +925,7 @@ export class StorageManager {
         if (parsed.cardStates || parsed.learnerLevel) {
           if (!isCefr(parsed.learnerLevel)) this.seedLegacyTreeProgress(parsed);
           const migratedLevel = this.migratedLevel(parsed);
-          this.saveState({
-            ...DEFAULT_STATE,
-            ...parsed,
-            version: CURRENT_VERSION,
-            learnerLevel: migratedLevel,
-            skillLevels: this.migratedSkillLevels(parsed, migratedLevel),
-            skillProfileHistory: Array.isArray(parsed.skillProfileHistory) ? parsed.skillProfileHistory : [],
-            placementDone: parsed.placementDone ?? !isCefr(parsed.learnerLevel),
-            errorLedger: this.migratedErrorLedger(parsed),
-            catProfiles: parsed.catProfiles || {}
-          });
+          this.saveState(this.sanitizeState(parsed, migratedLevel));
           return true;
         }
       }
@@ -864,7 +937,7 @@ export class StorageManager {
   }
 
   public static resetAll(): void {
-    this.cachedState = { ...DEFAULT_STATE };
+    this.cachedState = this.freshState();
     this.saveState(this.cachedState);
   }
 
@@ -880,7 +953,7 @@ export class StorageManager {
 
   public static setDailyTimeBudget(minutes: number): void {
     if (typeof localStorage !== 'undefined') {
-      localStorage.setItem('eng_daily_time_budget', String(minutes));
+      setPref('eng_daily_time_budget', String(minutes));
       window.dispatchEvent(new CustomEvent('time-budget-change', { detail: { minutes } }));
     }
   }
@@ -899,7 +972,7 @@ export class StorageManager {
 
   public static setWeaknessFirstEnabled(enabled: boolean): void {
     if (typeof localStorage !== 'undefined') {
-      localStorage.setItem('eng_weakness_first', enabled ? 'true' : 'false');
+      setPref('eng_weakness_first', enabled ? 'true' : 'false');
       window.dispatchEvent(new CustomEvent('weakness-first-change', { detail: { enabled } }));
     }
   }
@@ -912,7 +985,7 @@ export class StorageManager {
 
   public static setStudyMode(mode: 'deep-study' | 'exam-sprint'): void {
     if (typeof localStorage !== 'undefined') {
-      localStorage.setItem('eng_study_mode', mode);
+      setPref('eng_study_mode', mode);
       window.dispatchEvent(new CustomEvent('study-mode-change', { detail: { mode } }));
     }
   }
@@ -931,7 +1004,7 @@ export class StorageManager {
 
   public static setActiveGoldenRules(rules: PreFlightChecklistRule[]): void {
     if (typeof localStorage !== 'undefined') {
-      localStorage.setItem('eng_active_golden_rules', JSON.stringify(rules.slice(0, 3)));
+      setPref('eng_active_golden_rules', JSON.stringify(rules.slice(0, 3)));
       window.dispatchEvent(new CustomEvent('golden-rules-change', { detail: { rules } }));
     }
   }
@@ -953,7 +1026,7 @@ export class StorageManager {
     const isStarred = !current.includes(topic);
     const updated = isStarred ? [...current, topic] : current.filter(t => t !== topic);
     if (typeof localStorage !== 'undefined') {
-      localStorage.setItem('eng_vocab_starred_topics', JSON.stringify(updated));
+      setPref('eng_vocab_starred_topics', JSON.stringify(updated));
       window.dispatchEvent(new CustomEvent('vocab-starred-topics-change', { detail: { topics: updated } }));
     }
     return isStarred;
@@ -972,7 +1045,7 @@ export class StorageManager {
     const clean = name.trim().slice(0, 30);
     if (typeof localStorage !== 'undefined') {
       if (clean) {
-        localStorage.setItem('eng_user_name', clean);
+        setPref('eng_user_name', clean);
       } else {
         localStorage.removeItem('eng_user_name');
       }

@@ -9,6 +9,7 @@
 import { AudioSynthesizer } from './audio-synthesizer';
 import { AcousticHaptics } from './acoustic-haptics';
 import { StorageManager } from '../utils/storage';
+import { advanceStreak, daysSince, liveStreak } from '../utils/streak';
 import { WorldStateEngine } from './goap/world-state';
 import { GoalArbiter } from './goap/goal-arbiter';
 import { GoapPlanner } from './goap/planner';
@@ -31,6 +32,7 @@ export interface ProgressionState {
   streak: number;
   lastActiveDate: string; // ISO format 'YYYY-MM-DD'
   lastQuestDate?: string; // ISO format 'YYYY-MM-DD'
+  xpToday?: number; // earned since lastQuestDate rolled over; compared with the daily XP goal
   quests: DailyQuest[];
 }
 
@@ -80,10 +82,23 @@ export const DEFAULT_DAILY_QUESTS: DailyQuest[] = [
   }
 ];
 
+const isQuest = (q: any): q is DailyQuest =>
+  !!q && typeof q === 'object' && typeof q.id === 'string' && typeof q.category === 'string'
+  && Number.isFinite(q.current) && Number.isFinite(q.target) && Number.isFinite(q.xpReward);
+
+/** Daily XP target chosen in Settings. */
+export function getDailyGoalXp(): number {
+  try {
+    const v = parseInt(localStorage.getItem('eng_daily_goal_xp') || '', 10);
+    if (v > 0) return v;
+  } catch { /* storage blocked */ }
+  return 100;
+}
+
 export function generateDynamicQuests(): DailyQuest[] {
   try {
-    const ws = WorldStateEngine.getCurrentState(20);
-    const goal = GoalArbiter.selectGoal(ws);
+    const ws = WorldStateEngine.getCurrentState(StorageManager.getDailyTimeBudget());
+    const goal = GoalArbiter.selectGoal(ws, StorageManager.isWeaknessFirstEnabled());
     const plan = GoapPlanner.plan(ws, goal, DEFAULT_GOAP_ACTIONS);
 
     if (plan && plan.actions.length > 0) {
@@ -123,7 +138,7 @@ export function getYesterdayString(): string {
 }
 
 export const getDaysBetween = (d1: string, d2: string): number =>
-  (!d1 || !d2) ? 999 : Math.round(Math.abs(Date.parse(d2) - Date.parse(d1)) / 864e5);
+  (!d1 || !d2) ? 999 : Math.abs(daysSince(d1, d2));
 
 export function calculateLevelFromXP(xp: number): number {
   const validXp = Math.max(0, xp || 0);
@@ -146,6 +161,32 @@ export class ProgressionEngine {
 
   private constructor() {
     this.state = this.loadInitialState();
+    if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+      // The app is often left open overnight: roll the quests over when it comes back
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && this.rollDay()) this.notifyListeners();
+      });
+    }
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      const replan = () => {
+        this.rollDay();
+        // Apply new study settings today, unless today's quests are already under way
+        if (this.state.quests.every(q => !q.completed && q.current === 0)) this.resetDailyQuests();
+      };
+      window.addEventListener('time-budget-change', replan);
+      window.addEventListener('weakness-first-change', replan);
+    }
+  }
+
+  /** New local day: fresh quests and a fresh XP count. True when the day changed. */
+  private rollDay(): boolean {
+    const today = getTodayString();
+    if (this.state.lastQuestDate === today) return false;
+    this.state.quests = generateDynamicQuests();
+    this.state.lastQuestDate = today;
+    this.state.xpToday = 0;
+    this.persist(this.state);
+    return true;
   }
 
   public static getInstance(): ProgressionEngine {
@@ -190,16 +231,18 @@ export class ProgressionEngine {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw) as Partial<ProgressionState>;
-          if (parsed && typeof parsed.xp === 'number') {
-            const xp = Math.max(0, parsed.xp);
+          if (parsed && typeof parsed === 'object') {
+            const xp = Math.max(0, Number.isFinite(parsed.xp) ? parsed.xp as number : 0);
             const level = calculateLevelFromXP(xp);
             const loadedState: ProgressionState = {
               xp,
               level,
-              streak: Math.max(0, parsed.streak || 0),
-              lastActiveDate: parsed.lastActiveDate || '',
-              lastQuestDate: parsed.lastQuestDate || getTodayString(),
-              quests: Array.isArray(parsed.quests) && parsed.quests.length === 3
+              streak: Math.max(0, Number.isFinite(parsed.streak) ? parsed.streak as number : 0),
+              lastActiveDate: typeof parsed.lastActiveDate === 'string' ? parsed.lastActiveDate : '',
+              lastQuestDate: typeof parsed.lastQuestDate === 'string' ? parsed.lastQuestDate : getTodayString(),
+              xpToday: Number.isFinite(parsed.xpToday) ? parsed.xpToday : 0,
+              // The planner may set fewer than three quests, so any non-empty valid list counts
+              quests: Array.isArray(parsed.quests) && parsed.quests.length > 0 && parsed.quests.every(isQuest)
                 ? parsed.quests
                 : generateDynamicQuests()
             };
@@ -209,6 +252,7 @@ export class ProgressionEngine {
             if (loadedState.lastQuestDate && loadedState.lastQuestDate !== today) {
               loadedState.quests = generateDynamicQuests();
               loadedState.lastQuestDate = today;
+              loadedState.xpToday = 0;
             }
 
             return loadedState;
@@ -256,8 +300,10 @@ export class ProgressionEngine {
   }
 
   public getState(): ProgressionState {
+    this.rollDay();
     return {
       ...this.state,
+      streak: liveStreak(this.state.streak, this.state.lastActiveDate, getTodayString()),
       quests: this.state.quests.map(q => ({ ...q }))
     };
   }
@@ -290,29 +336,21 @@ export class ProgressionEngine {
       return;
     }
 
-    const yesterday = getYesterdayString();
-    if (this.state.lastActiveDate === yesterday) {
-      this.state.streak += 1;
-    } else if (!this.state.lastActiveDate) {
-      this.state.streak = 1;
-    } else {
-      const daysDiff = getDaysBetween(this.state.lastActiveDate, today);
-      if (daysDiff === 2) {
-        // Rest Day Shield: Missed exactly 1 day. Preserve streak continuity!
-        this.state.streak += 1;
-        try {
-          AcousticHaptics.chime();
-        } catch { }
-      } else {
-        this.state.streak = 1;
-      }
+    // Rest Day Shield: exactly one missed day preserves streak continuity
+    const shielded = !!this.state.lastActiveDate && daysSince(this.state.lastActiveDate, today) === 2;
+    const next = advanceStreak(this.state.streak, this.state.lastActiveDate, today);
+    this.state.streak = next.streak;
+    this.state.lastActiveDate = next.last;
+    if (shielded) {
+      try {
+        AcousticHaptics.chime();
+      } catch { }
     }
-
-    this.state.lastActiveDate = today;
   }
 
   public addXP(amount: number, touch: boolean = true): void {
-    if (amount <= 0) return;
+    if (!(amount > 0)) return;
+    this.rollDay();
 
     if (touch) {
       this.touchStreak();
@@ -320,6 +358,10 @@ export class ProgressionEngine {
 
     const oldLevel = this.state.level;
     this.state.xp += amount;
+    const goal = getDailyGoalXp();
+    const before = this.state.xpToday || 0;
+    this.state.xpToday = before + amount;
+    const goalReached = before < goal && this.state.xpToday >= goal;
     this.state.level = calculateLevelFromXP(this.state.xp);
 
     const leveledUp = this.state.level > oldLevel;
@@ -342,13 +384,19 @@ export class ProgressionEngine {
 
     this.persist(this.state);
     this.notifyListeners();
+    if (goalReached && typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+      window.dispatchEvent(new CustomEvent('eng:daily-goal-reached', { detail: { goal } }));
+    }
   }
 
   public recordActivity(category: string, amount: number = 1): void {
-    if (amount <= 0) return;
+    if (!(amount > 0)) return;
+    this.rollDay();
+    const activeBefore = this.state.lastActiveDate;
     this.touchStreak();
 
-    let updatedAny = false;
+    // Studying counts for the streak even when no quest matches
+    let updatedAny = this.state.lastActiveDate !== activeBefore;
     let completedAny = false;
 
     // Normalize category
@@ -418,6 +466,7 @@ export class ProgressionEngine {
       streak: 0,
       lastActiveDate: '',
       lastQuestDate: getTodayString(),
+      xpToday: 0,
       quests: generateDynamicQuests()
     };
     this.persist(this.state);

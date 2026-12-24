@@ -466,7 +466,13 @@ export class BlitzDossier {
 
     AudioSynthesizer.play('chime');
 
+    this.runTimer();
+  }
+
+  private runTimer(): void {
+    this.teardownTimer();
     this.timerInterval = setInterval(() => {
+      if (document.hidden) return; // app in the background: hold the clock
       this.timeRemaining -= 1;
 
       if (this.timeRemaining <= 10 && this.timeRemaining > 0) {
@@ -837,7 +843,8 @@ export class BlitzDossier {
   public async canDeactivate(): Promise<boolean> {
     if (this.state !== 'RUNNING') return true;
     const isVi = I18n.getLocale() === 'vi';
-    return HeaderHUD.showConfirmDialog({
+    this.teardownTimer();
+    const leave = await HeaderHUD.showConfirmDialog({
       title: isVi ? 'XÁC NHẬN THOÁT BLITZ' : 'EXIT SPEED BLITZ',
       message: isVi
         ? 'Bạn đang trong lượt chạy Speed Blitz 60 giây. Nếu thoát lúc này, kết quả của vòng chơi sẽ bị huỷ.\nBạn có chắc chắn muốn thoát không?'
@@ -846,6 +853,8 @@ export class BlitzDossier {
       cancelText: isVi ? 'Tiếp tục' : 'Continue',
       type: 'warning'
     });
+    if (!leave && this.state === 'RUNNING') this.runTimer();
+    return leave;
   }
 
   public teardown(): void {

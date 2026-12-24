@@ -16,7 +16,9 @@ export class AdversaryRegistry {
     }
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      this.cachedBottlenecks = raw ? JSON.parse(raw) : {};
+      this.cachedBottlenecks = Object.fromEntries(
+        Object.entries((raw && JSON.parse(raw)) || {}).filter(([, b]) => b && typeof b === 'object')
+      ) as Record<string, CognitiveBottleneck>;
     } catch {
       this.cachedBottlenecks = {};
     }

@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <!-- Apply saved theme and motion before first paint, so light-theme users never see a dark flash -->
-  <script>try { var d = document.documentElement, t = localStorage.getItem('eng_theme'); if (t === 'light' || t === 'dark') d.dataset.theme = t; if (localStorage.getItem('eng_motion') === 'reduce') d.dataset.motion = 'reduce'; var l = localStorage.getItem('eng_locale'); if (l === 'vi' || l === 'en') document.documentElement.lang = l; var f = localStorage.getItem('eng_font'); if (f === 'inter' || f === 'jakarta' || f === 'vietnam') d.dataset.font = f; } catch (e) { }</script>
+  <script>try { var d = document.documentElement, t = localStorage.getItem('eng_theme'); if (t === 'light' || t === 'dark') d.dataset.theme = t; d.dataset.skin = localStorage.getItem('eng_skin') === 'metro' ? 'metro' : 'halo'; if (localStorage.getItem('eng_motion') === 'reduce') d.dataset.motion = 'reduce'; if (localStorage.getItem('eng_high_contrast') === 'true') d.dataset.contrast = 'high'; var l = localStorage.getItem('eng_locale'); if (l === 'vi' || l === 'en') document.documentElement.lang = l; var f = localStorage.getItem('eng_font'); if (f === 'inter' || f === 'jakarta' || f === 'vietnam') d.dataset.font = f; } catch (e) { }</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>English Singularity</title>
 
@@ -32,6 +32,8 @@
   <link rel="stylesheet" href="./src/assets/styles/tour-spotlight.css" />
   <link rel="stylesheet" href="./src/assets/styles/drills.css" />
   <link rel="stylesheet" href="./src/assets/styles/floating-note.css" />
+  <link rel="stylesheet" href="./src/assets/styles/skins.css" />
+  <link rel="stylesheet" href="./src/assets/styles/high-contrast.css" />
   <style>
     #boot {
       position: fixed;
@@ -132,9 +134,23 @@
       var isVi = document.documentElement.lang === 'vi';
       var mEl = document.getElementById('boot-msg');
       if (isVi && mEl) mEl.textContent = 'Đang tải English Singularity';
-      function f(m) { var b = document.getElementById('boot'); if (!b) return; b.dataset.state = 'error'; document.getElementById('boot-msg').textContent = m; if (!b.querySelector('button')) { var r = document.createElement('button'); r.type = 'button'; r.textContent = isVi ? 'Tải lại' : 'Reload'; r.onclick = function () { location.reload() }; b.appendChild(r) } }
+      function f(m, canRepair) { var b = document.getElementById('boot'); if (!b) return; b.dataset.state = 'error'; document.getElementById('boot-msg').textContent = m; if (!b.querySelector('button')) { var r = document.createElement('button'); r.type = 'button'; r.textContent = isVi ? 'Tải lại' : 'Reload'; r.onclick = function () { location.reload() }; b.appendChild(r) } if (canRepair && !b.querySelector('.boot-repair')) { var p = document.createElement('button'); p.type = 'button'; p.className = 'boot-repair'; p.textContent = isVi ? 'Sửa và mở lại' : 'Repair and reopen'; p.onclick = repair; b.appendChild(p) } }
+      // Sets aside optional saved data (notes, layout, settings) under 'rescued:' names. Lessons, XP and mistakes stay.
+      function repair() {
+        var keep = /^(STARK_ENG_STATE|eng_progression_v1|eng_locale|eng_theme|eng_user_name|eng_serl_|eng_cognitive_|eng_guide_|eng_usage_|eng_escape_|eng_draft_|eng_notifications_enabled|rescued:)/;
+        try {
+          // A second repair in the same session means the kept data is the cause
+          var again = sessionStorage.getItem('boot_repaired'); sessionStorage.setItem('boot_repaired', '1');
+          Object.keys(localStorage).forEach(function (k) {
+            if (k.indexOf('rescued:') === 0 || (!again && keep.test(k))) return;
+            var v = localStorage.getItem(k); localStorage.removeItem(k);
+            try { localStorage.setItem('rescued:' + k, v) } catch (e) { localStorage.setItem(k, v); }
+          });
+        } catch (e) { }
+        location.reload();
+      }
       setTimeout(function () { f(isVi ? 'Tải hơi lâu. Kiểm tra kết nối hoặc tải lại trang.' : 'Still loading. Check your connection or reload.') }, 15000);
-      addEventListener('error', function (e) { var t = e.target; if (t && t !== window && t.tagName !== 'SCRIPT') return; f(isVi ? 'Không thể khởi động ứng dụng. Nhấn Tải lại để thử lại.' : 'The app could not start. Reload to try again.') }, true)
+      addEventListener('error', function (e) { var t = e.target; if (t && t !== window && t.tagName !== 'SCRIPT') return; f(isVi ? 'Không thể khởi động ứng dụng. Nhấn Tải lại để thử lại.' : 'The app could not start. Reload to try again.', true) }, true)
     })();</script>
   <div id="app">
     <!-- Global Deep-Space Starfield Nebula Background -->

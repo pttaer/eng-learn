@@ -16,6 +16,9 @@ import { SRSEngine } from '../core/srs-engine';
 import { StorageManager } from '../utils/storage';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { AcousticHaptics } from '../core/acoustic-haptics';
+import { ProgressionEngine } from '../core/progression-engine';
+import { setPref } from '../utils/storage';
+import { localDayKey } from '../core/usage-tracker';
 import { t } from '../core/i18n';
 import readingData from '../assets/data/reading.json';
 import lexiconData from '../assets/data/lexicon-dictionary.json';
@@ -68,7 +71,27 @@ export class ExtensiveReaderDossier {
       this.articles = [this.allArticles[0]];
     }
 
-    this.startSessionTimer();
+    // Dismiss popover on background tap
+    document.addEventListener('click', (e) => {
+      if (this.activePopover && !this.activePopover.contains(e.target as Node)) {
+        this.dismissPopover();
+      }
+    });
+  }
+
+  /** Counts a passage once a day, so re-reading is fine but tapping repeatedly earns nothing. */
+  private recordFinished(article: ExtensiveArticle): void {
+    const today = localDayKey();
+    let done: Record<string, string> = {};
+    try {
+      const saved = JSON.parse(localStorage.getItem('eng_reader_finished') || '{}');
+      if (saved && typeof saved === 'object' && !Array.isArray(saved)) done = saved;
+    } catch { /* unreadable: start again */ }
+    if (done[article.id] === today) return;
+    done[article.id] = today;
+    setPref('eng_reader_finished', JSON.stringify(done));
+    ProgressionEngine.recordActivity('reading', 1);
+    ProgressionEngine.addXP(20);
   }
 
   private startSessionTimer(): void {
@@ -94,6 +117,7 @@ export class ExtensiveReaderDossier {
   }
 
   public render(): HTMLElement {
+    if (!this.timerInterval) this.startSessionTimer();
     if (this.articles.length === 0) {
       this.container.innerHTML = `<div class="empty-state-notice">${t('reader.empty_passages', undefined, 'No extensive reading passages available.')}</div>`;
       return this.container;
@@ -229,18 +253,12 @@ export class ExtensiveReaderDossier {
       });
     });
 
-    // Dismiss popover on background tap
-    document.addEventListener('click', (e) => {
-      if (this.activePopover && !this.activePopover.contains(e.target as Node)) {
-        this.dismissPopover();
-      }
-    });
-
     // Finish reading button
     const finishBtn = this.container.querySelector('.btn-finish-passage');
     if (finishBtn) {
       finishBtn.addEventListener('click', () => {
         this.wordsReadCount += article.wordCount;
+        this.recordFinished(article);
         AcousticHaptics.chime();
         finishBtn.textContent = t('reader.btn_logged', undefined, '✓ Saved to Progress!');
         (finishBtn as HTMLButtonElement).disabled = true;

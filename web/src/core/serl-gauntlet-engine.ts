@@ -99,7 +99,9 @@ export class SerlGauntletEngine {
     try {
       const raw = localStorage.getItem(STORAGE_SERL_KEY);
       if (raw) {
-        const parsed = JSON.parse(raw) as Record<string, SerlErrorRecord>;
+        const parsed = Object.fromEntries(
+          Object.entries((JSON.parse(raw) || {}) as Record<string, SerlErrorRecord>).filter(([, r]) => r && typeof r === 'object')
+        ) as Record<string, SerlErrorRecord>;
         // Retired path: flashcard "Again" used to be logged here. Drop those records once.
         // Remove together with StorageManager.purgeSyntheticAgainErrors.
         const stale = Object.keys(parsed).filter(id => parsed[id].learnerInput === SYNTHETIC_AGAIN_FAULT);

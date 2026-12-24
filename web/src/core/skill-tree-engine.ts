@@ -71,6 +71,11 @@ export class SkillTreeEngine {
     return node.cefrLevel === learner ? 40 : 0;
   }
 
+  /** Without recorded progress the percentages only mirror the level the learner chose. */
+  public static hasRecordedProgress(): boolean {
+    return Object.keys((StorageManager.loadState() as any).treeProgress || {}).length > 0;
+  }
+
   public static setNodeMasteryPct(nodeId: string, pct: number): void {
     const state = StorageManager.loadState();
     if (!(state as any).treeProgress) {

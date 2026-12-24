@@ -3,6 +3,8 @@ import { defaultLevel, levelRowHtml, bindLevelChips } from '../core/level-filter
 import { icon } from '../utils/icons';
 import { SRSEngine } from '../core/srs-engine';
 import { StorageManager } from '../utils/storage';
+import { Drafts } from '../utils/drafts';
+import { escapeHtml } from '../utils/html';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { SkillTreeEngine } from '../core/skill-tree-engine';
 import { MotionEngine } from '../core/motion-engine';
@@ -141,6 +143,7 @@ export class WritingDossier {
   private activeLevel: Cefr;
   private currentIndex: number = 0;
   private currentStep: CopyworkStep = 'analyze';
+  private ownAnswers: Map<string, string> = new Map();
   private typedContent: string = '';
   private timerInterval: any = null;
   private elapsedSeconds: number = 0;
@@ -159,7 +162,13 @@ export class WritingDossier {
     });
   }
 
+  private draftId(): string {
+    return `writing_${this.items[this.currentIndex]?.id ?? ''}`;
+  }
+
   private setLevel(level: Cefr): void {
+    // The level event also fires when nothing changed; do not send the learner back to step one
+    if (level === this.activeLevel && this.items.length > 0) return;
     this.clearTimer();
     this.activeLevel = level;
     this.items = this.allItems.filter(i => i.cefrLevel === level);
@@ -243,6 +252,11 @@ export class WritingDossier {
               <button class="hud-btn btn-speak-model" style="padding: 8px 14px; min-height: 44px; display: inline-flex; align-items: center; font-size: var(--font-kicker); border-radius: var(--radius-btn, 10px);" title="${t('writing.listen_model_title', undefined, 'Listen to Native Pronunciation')}">${icon('volume')} ${t('writing.play_model')}</button>
             </div>
 
+            <div class="writing-question">
+              <span class="telemetry-label">${t('writing.question_label')}</span>
+              <p>${item.question}</p>
+            </div>
+
             <div class="model-sentence-display" style="font-size: var(--font-h2); line-height: 1.6; font-weight: 500; color: var(--ink-primary); max-width: 68ch; margin: 16px 0 20px 0; border-left: 3px solid var(--accent-gold); padding-left: 16px;">
               "${item.masterSentence}"
             </div>
@@ -281,7 +295,7 @@ export class WritingDossier {
             </div>
 
             <div style="font-size: var(--font-h4); margin-bottom: 12px; color: var(--ink-secondary);">
-              ${t('writing.topic_label', undefined, 'Topic:')} <strong>${item.title}</strong> (${item.register})
+              ${t('writing.topic_label', undefined, 'Topic:')} <strong>${item.title}</strong>
             </div>
 
             <textarea
@@ -290,7 +304,7 @@ export class WritingDossier {
               rows="6"
               placeholder="${t('writing.reconstruct_placeholder', undefined, 'Reconstruct the complete master sentence from memory...')}"
               style="width: 100%; font-family: var(--font-sans); font-size: max(16px, var(--font-h3)); line-height: 1.65; padding: 16px; border: 1px solid transparent; border-radius: var(--radius-squircle-sm, 10px); box-sizing: border-box; resize: vertical; background: var(--bg-surface-sunk); color: var(--ink-primary);"
-            >${this.typedContent}</textarea>
+            >${escapeHtml(this.typedContent)}</textarea>
 
             <div class="typing-telemetry-bar" style="display: flex; justify-content: space-between; align-items: center; margin: 12px 0 20px 0; font-family: var(--font-mono); font-size: var(--font-body-compact); color: var(--ink-muted);">
               <span id="char-word-counter">${t('writing.counter_init', undefined, '0 CHARS | 0 WORDS')}</span>
@@ -407,6 +421,18 @@ export class WritingDossier {
               </div>
             </div>
 
+            <!-- The learner's own answer, checked against the full model -->
+            <div class="writing-own">
+              <span class="telemetry-label">${t('writing.own_title')}</span>
+              <p>${item.question}</p>
+              <textarea class="writing-own-input" rows="6" aria-label="${t('writing.own_title')}" placeholder="${t('writing.own_placeholder')}"></textarea>
+              <button type="button" class="hud-btn btn-own-compare" aria-expanded="false">${t('writing.own_compare')}</button>
+              <div class="writing-own-model" hidden>
+                <p>${[item.meal.m, item.meal.e, item.meal.a, item.meal.l].join(' ')}</p>
+                <p>${t('writing.own_checklist')}</p>
+              </div>
+            </div>
+
             <!-- Self-Assessment SRS Rating Bar -->
             <div style="border-top: 1px solid var(--border-hairline); padding-top: 16px;">
               <div class="telemetry-label" style="text-align: center; margin-bottom: 12px;">${t('writing.log_retention_rating', undefined, 'LOG RETENTION RATING · UPDATE CONSTELLATION MASTERY')}</div>
@@ -518,6 +544,7 @@ export class WritingDossier {
         AudioSynthesizer.play('click');
         this.currentStep = nextStep;
         if (nextStep === 'type') {
+          this.typedContent ||= Drafts.get(this.draftId());
           this.elapsedSeconds = 0;
           this.render();
           this.startTypingTimer();
@@ -543,10 +570,21 @@ export class WritingDossier {
       });
     }
 
+    const ownInput = this.container.querySelector('.writing-own-input') as HTMLTextAreaElement | null;
+    if (ownInput) {
+      ownInput.value = this.ownAnswers.get(item.id) ?? '';
+      ownInput.addEventListener('input', () => this.ownAnswers.set(item.id, ownInput.value));
+    }
+    this.container.querySelector('.btn-own-compare')?.addEventListener('click', e => {
+      const model = this.container.querySelector('.writing-own-model') as HTMLElement;
+      model.hidden = !model.hidden;
+      (e.currentTarget as HTMLElement).setAttribute('aria-expanded', String(!model.hidden));
+    });
+
     this.container.querySelector('.btn-proceed-type')?.addEventListener('click', () => {
       AudioSynthesizer.play('click');
       this.currentStep = 'type';
-      this.typedContent = '';
+      this.typedContent = Drafts.get(this.draftId());
       this.elapsedSeconds = 0;
       this.render();
       this.startTypingTimer();
@@ -558,6 +596,7 @@ export class WritingDossier {
     const textarea = this.container.querySelector('.copywork-input') as HTMLTextAreaElement | null;
     textarea?.addEventListener('input', () => {
       this.typedContent = textarea.value;
+      Drafts.save(this.draftId(), this.typedContent);
       const errEl = this.container.querySelector('.copywork-empty-error') as HTMLElement | null;
       if (errEl && errEl.style.display !== 'none') errEl.style.display = 'none';
       const chars = this.typedContent.length;
@@ -631,6 +670,7 @@ export class WritingDossier {
 
         // Update Constellation Tree Mastery for Writing Branch
         SkillTreeEngine.advanceBranchMastery('writing', this.activeLevel, 5);
+        Drafts.clear(this.draftId());
 
         if (this.currentIndex < this.items.length - 1) {
           this.currentIndex++;
@@ -644,9 +684,9 @@ export class WritingDossier {
     });
   }
 
-  private startTypingTimer(): void {
+  private startTypingTimer(reset = true): void {
     this.clearTimer();
-    this.elapsedSeconds = 0;
+    if (reset) this.elapsedSeconds = 0;
     this.timerInterval = setInterval(() => {
       this.elapsedSeconds++;
       const timerEl = this.container.querySelector('#elapsed-timer');
@@ -667,6 +707,8 @@ export class WritingDossier {
 
   public teardown(): void {
     this.clearTimer();
+    // Come back to an unfinished sentence where it was left
+    if (this.currentStep === 'type' && this.typedContent.trim()) return;
     this.currentStep = 'analyze';
     this.typedContent = '';
   }

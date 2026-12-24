@@ -98,7 +98,7 @@ export class AnalyticsDossier {
                 <h2 style="margin: 2px 0 0; font-size: var(--font-h3); font-weight: 700;">${t('analytics.competency_radar')}</h2>
               </div>
               <div class="band-pill" style="background: var(--accent-gold-soft); border: none; padding: 4px 12px; border-radius: var(--radius-pill, 9999px); font-size: var(--font-body-compact); font-weight: 700; color: var(--accent-gold); white-space: nowrap; flex-shrink: 0;">
-                ${t('analytics.measured_label', undefined, 'Measured')} ${this.pctToCefr(Math.round(Object.values(masteries).reduce((a, b) => a + b, 0) / Math.max(1, Object.values(masteries).length)))}
+                ${SkillTreeEngine.hasRecordedProgress() ? t('analytics.measured_label', undefined, 'Measured') : t('analytics.estimated_label', undefined, 'Estimated')} ${this.pctToCefr(Math.round(Object.values(masteries).reduce((a, b) => a + b, 0) / Math.max(1, Object.values(masteries).length)))}
               </div>
             </div>
 
@@ -471,7 +471,7 @@ export class AnalyticsDossier {
     for (let i = 0; i < totalAxes; i++) {
       const theta = (2 * Math.PI * i) / totalAxes - Math.PI / 2;
       const axis = axes[i];
-      const val = Math.max(10, Math.min(100, masteries[axis.id] || 40));
+      const val = Math.max(10, Math.min(100, masteries[axis.id] ?? 0));
       const r = R * (val / 100);
       const px = cx + r * Math.cos(theta);
       const py = cy + r * Math.sin(theta);

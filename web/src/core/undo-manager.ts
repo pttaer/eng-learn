@@ -1,5 +1,6 @@
 import { AcousticHaptics } from './acoustic-haptics';
 import { t } from './i18n';
+import { escapeHtml } from '../utils/html';
 
 export interface UndoAction {
   id: string;
@@ -75,7 +76,7 @@ class UndoManagerSingleton {
 
     this.containerEl.innerHTML = `
       <div class="apple-toast-content">
-        <span class="apple-toast-text">${message}</span>
+        <span class="apple-toast-text">${escapeHtml(message)}</span>
         <button type="button" class="apple-toast-btn" aria-label="${t('common.undo_action', undefined, 'Undo action')}">
           <span>${t('common.undo', undefined, 'Undo')}</span>
           <kbd>Z</kbd>

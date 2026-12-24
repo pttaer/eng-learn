@@ -1,4 +1,4 @@
-import { Cefr, cefrIndex, isCefr } from './cefr';
+import { cefrIndex } from './cefr';
 import {
   ALL_SKILLS,
   AppStorageState,
@@ -7,6 +7,7 @@ import {
   SkillProfile,
   StorageManager
 } from '../utils/storage';
+import { PRE_IMPORT_KEY, readBackupEntries, writeBackupEntries } from '../utils/backup-keys';
 
 export interface ProfileMetadata {
   appVersion: string;
@@ -22,6 +23,8 @@ export interface UnifiedProfile {
   version: 5;
   metadata: ProfileMetadata;
   singularity: AppStorageState;
+  /** Everything else the app saves: XP, quests, notes, mistakes, guide unlocks, drafts, settings. */
+  extras?: Record<string, string>;
 }
 
 export type ImportMode = 'merge' | 'overwrite';
@@ -74,8 +77,41 @@ export class ProfileSyncEngine {
         totalCards: Object.keys(singularity.cardStates || {}).length,
         totalReviews: singularity.totalCardsReviewed || 0
       },
-      singularity
+      singularity,
+      extras: readBackupEntries()
     };
+  }
+
+  /** How the last export left the app: 'native' finishes later through window.__onBackupSaved. */
+  public static lastExport: 'download' | 'native' | 'failed' = 'download';
+
+  private static backupFileName(): string {
+    return `english-singularity-profile-${new Date().toISOString().replace(/[:.]/g, '-')}.json`;
+  }
+
+  /** True when the progress replaced by the last import can still be brought back. */
+  public static canUndoImport(): boolean {
+    try {
+      return localStorage.getItem(PRE_IMPORT_KEY) !== null;
+    } catch {
+      return false;
+    }
+  }
+
+  public static undoImport(): boolean {
+    try {
+      const raw = localStorage.getItem(PRE_IMPORT_KEY);
+      if (!raw) return false;
+      const snapshot = JSON.parse(raw);
+      writeBackupEntries(snapshot.extras);
+      StorageManager.saveState(this.migrateSingularityState(snapshot.singularity));
+      StorageManager.clearCache();
+      localStorage.removeItem(PRE_IMPORT_KEY);
+      return true;
+    } catch (err) {
+      console.error('[PROFILE-SYNC] Undo import failed:', err);
+      return false;
+    }
   }
 
   /**
@@ -85,19 +121,26 @@ export class ProfileSyncEngine {
     const profile = this.createUnifiedProfile();
     const jsonStr = JSON.stringify(profile, null, 2);
 
-    if (triggerDownload && typeof window !== 'undefined' && typeof document !== 'undefined') {
+    this.lastExport = 'download';
+    const bridge = typeof window !== 'undefined' ? (window as any).AndroidWidgetBridge : undefined;
+    if (triggerDownload && typeof bridge?.saveTextFile === 'function') {
+      // The Android shell has no download manager: the system file picker saves it and reports back
+      this.lastExport = 'native';
+      bridge.saveTextFile(this.backupFileName(), jsonStr);
+    } else if (triggerDownload && typeof window !== 'undefined' && typeof document !== 'undefined') {
       try {
         const blob = new Blob([jsonStr], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        const iso = new Date().toISOString().replace(/[:.]/g, '-');
-        a.download = `english-singularity-profile-${iso}.json`;
+        a.download = this.backupFileName();
         document.body.appendChild(a);
         a.click();
         a.remove();
-        URL.revokeObjectURL(url);
+        // Safari reads the blob after click() returns, so give it time
+        setTimeout(() => URL.revokeObjectURL(url), 60_000);
       } catch (err) {
+        this.lastExport = 'failed';
         console.error('[PROFILE-SYNC] Failed to trigger browser profile download:', err);
       }
     }
@@ -172,7 +215,27 @@ export class ProfileSyncEngine {
     const migratedSingularity = this.migrateSingularityState(rawSingularity);
 
     if (mode === 'overwrite') {
-      StorageManager.saveState(migratedSingularity);
+      const snapshot = JSON.stringify(this.createUnifiedProfile());
+      try {
+        if (parsed.extras) writeBackupEntries(parsed.extras);
+        StorageManager.saveState(migratedSingularity);
+      } catch (err) {
+        // Ran out of space half way: put everything back
+        const before = JSON.parse(snapshot);
+        try { writeBackupEntries(before.extras); } catch { /* nothing more can be done */ }
+        StorageManager.saveState(before.singularity);
+        return {
+          success: false,
+          mode,
+          detectedVersion,
+          migratedFromLegacy,
+          itemsRestored: { singularityCards: 0, errorRecords: 0 },
+          errors: ['Not enough storage space']
+        };
+      }
+      try {
+        localStorage.setItem(PRE_IMPORT_KEY, snapshot);
+      } catch { /* no room for the undo copy */ }
     } else {
       // Merge mode
       this.mergeSingularity(migratedSingularity);
@@ -200,54 +263,14 @@ export class ProfileSyncEngine {
    * Validates and backfills legacy fields (v1-v4) to guarantee zero corruption and invariant compliance.
    */
   private static migrateSingularityState(raw: any): AppStorageState {
-    const learnerLevel: Cefr = isCefr(raw.learnerLevel) ? raw.learnerLevel : 'B2';
-
-    const defaultSkills: Record<SkillId, Cefr> = {
-      vocab: learnerLevel,
-      grammar: learnerLevel,
-      reading: learnerLevel,
-      listening: learnerLevel,
-      writing: learnerLevel,
-      speaking: learnerLevel
-    };
-
-    const rawSkills = raw.skillLevels || {};
-    const skillLevels: Record<SkillId, Cefr> = { ...defaultSkills };
-    for (const s of ALL_SKILLS) {
-      if (isCefr(rawSkills[s])) {
-        skillLevels[s] = rawSkills[s];
-      }
-    }
-
-    const rawError = raw.errorLedger || {};
-    const errorLedger = {
-      records: (rawError.records && typeof rawError.records === 'object') ? rawError.records : {},
-      checklist: Array.isArray(rawError.checklist) ? rawError.checklist : [],
-      totalLogged: typeof rawError.totalLogged === 'number' ? rawError.totalLogged : Object.keys(rawError.records || {}).length,
-      totalResolved: typeof rawError.totalResolved === 'number' ? rawError.totalResolved : 0
-    };
-
     return {
-      version: StorageManager.CURRENT_VERSION,
-      learnerLevel,
-      skillLevels,
-      skillProfileHistory: Array.isArray(raw.skillProfileHistory) ? raw.skillProfileHistory : [],
+      // Keeps every field, including skill-tree progress and the onboarding answers
+      ...StorageManager.sanitizeState(raw),
       placementDone: raw.placementDone ?? (raw.version >= 2),
       soundMuted: Boolean(raw.soundMuted),
-      cardStates: (raw.cardStates && typeof raw.cardStates === 'object') ? raw.cardStates : {},
-      streak: {
-        currentStreak: typeof raw.streak?.currentStreak === 'number' ? raw.streak.currentStreak : 0,
-        longestStreak: typeof raw.streak?.longestStreak === 'number' ? raw.streak.longestStreak : 0,
-        lastActiveDate: typeof raw.streak?.lastActiveDate === 'string' ? raw.streak.lastActiveDate : ''
-      },
-      habitProgress: (raw.habitProgress && typeof raw.habitProgress === 'object') ? raw.habitProgress : {},
-      totalCardsReviewed: typeof raw.totalCardsReviewed === 'number' ? raw.totalCardsReviewed : 0,
-      lastSyncTimestamp: Date.now(),
       notificationsEnabled: Boolean(raw.notificationsEnabled),
       musicVolume: typeof raw.musicVolume === 'number' ? raw.musicVolume : 0.35,
-      musicMode: typeof raw.musicMode === 'string' ? raw.musicMode : 'off',
-      errorLedger,
-      catProfiles: (raw.catProfiles && typeof raw.catProfiles === 'object') ? raw.catProfiles : {}
+      musicMode: typeof raw.musicMode === 'string' ? raw.musicMode : 'off'
     };
   }
 
@@ -357,6 +380,13 @@ export class ProfileSyncEngine {
       current.errorLedger.totalLogged = Object.keys(current.errorLedger.records).length;
       current.errorLedger.totalResolved = Object.values(current.errorLedger.records).filter(r => r.status === 'resolved').length;
     }
+
+    // Merge skill-tree progress (keep the higher score) and onboarding answers
+    const curTree = ((current as any).treeProgress ||= {}) as Record<string, number>;
+    for (const [id, pct] of Object.entries(((incoming as any).treeProgress || {}) as Record<string, number>)) {
+      curTree[id] = Math.max(curTree[id] ?? 0, pct);
+    }
+    current.onboardingProfile ??= incoming.onboardingProfile;
 
     // 9. Merge CAT Profiles
     if (!current.catProfiles) current.catProfiles = {};

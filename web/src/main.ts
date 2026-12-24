@@ -7,6 +7,8 @@ import { AudioSynthesizer } from './core/audio-synthesizer';
 import { AcousticHaptics } from './core/acoustic-haptics';
 import { CursorTracker } from './core/cursor-tracker';
 import { PerspectiveCanvas } from './core/perspective-canvas';
+import { applyAppSkin } from './core/app-skin';
+import { AccentThemeManager } from './core/accent-theme';
 import { Router, RouteId, HubTabId, getParentHub, isHubUnlocked } from './core/router';
 import { backStack } from './core/back-stack';
 import { MotionEngine } from './core/motion-engine';
@@ -25,6 +27,7 @@ import {
 } from './core/progressive-guide';
 import { SkillTreeView } from './modules/skill-tree-view';
 import { StorageManager } from './utils/storage';
+import { escapeHtml } from './utils/html';
 import { registerServiceWorker } from './core/pwa';
 import { ParticleCanvas } from './core/particle-canvas';
 import { SpotlightTour } from './core/spotlight-tour';
@@ -143,6 +146,8 @@ class App {
     // 0. Initialize theme & font preset
     const savedTheme = localStorage.getItem('eng_theme') || 'dark';
     document.documentElement.setAttribute('data-theme', savedTheme);
+    applyAppSkin();
+    AccentThemeManager.init();
     FontManager.init();
     (window as any).FontManager = FontManager;
     if (localStorage.getItem('eng_motion') === 'reduce') document.documentElement.dataset.motion = 'reduce';
@@ -154,7 +159,12 @@ class App {
     CursorTracker.init();
     ZenMode.init();
     LexiconDrawer.init();
-    FloatingNote.init();
+    // An optional extra: it must never stop the app from opening
+    try {
+      FloatingNote.init();
+    } catch (err) {
+      console.error('[BOOT] Notes unavailable:', err);
+    }
     CardTiltController.init();
 
     // Global Micro-Interactions: Tactile audio & haptic feedback on button clicks
@@ -384,7 +394,7 @@ class App {
 
     // Clean up any stray modals or floating toasts attached to document.body
     document.querySelectorAll(
-      '.completion-modal-overlay, .hud-modal-overlay, #skill-node-modal, #tour-welcome-toast, #hud-confirm-dialog, #hud-status-dialog, .ios-hub-help-overlay, .progression-modal-overlay, .mediation-exemplar-modal, .guide-tip-modal'
+      '.completion-modal-overlay, .hud-modal-overlay, #skill-node-modal, #tour-welcome-toast, #hud-confirm-dialog, #hud-status-dialog, .ios-hub-help-overlay, .progression-modal-overlay, .mediation-exemplar-modal, .guide-tip-modal, .ui-sheet-backdrop, .cd-test-hub-overlay'
     ).forEach(el => el.remove());
 
     if (this.activeDossierHandle && typeof this.activeDossierHandle.teardown === 'function') {
@@ -600,14 +610,14 @@ class App {
           <div class="app-illustration-wrap" style="margin-bottom: var(--space-12, 12px);">
             ${illustration('completed', { size: 'card', ariaLabel: t('completion.directive_complete', undefined, 'SESSION COMPLETE') })}
           </div>
-          <div class="telemetry-label" style="margin-bottom: 8px;">${StorageManager.getUserName() ? t('completion.directive_complete_named', { name: StorageManager.getUserName().toUpperCase() }, `GREAT JOB, ${StorageManager.getUserName().toUpperCase()}!`) : t('completion.directive_complete', undefined, 'SESSION COMPLETE')}</div>
+          <div class="telemetry-label" style="margin-bottom: 8px;">${StorageManager.getUserName() ? t('completion.directive_complete_named', { name: escapeHtml(StorageManager.getUserName().toUpperCase()) }, `GREAT JOB, ${escapeHtml(StorageManager.getUserName().toUpperCase())}!`) : t('completion.directive_complete', undefined, 'SESSION COMPLETE')}</div>
           <h2 style="font-family: var(--font-mono); font-size: var(--font-h2); font-weight: 700; margin-bottom: 16px;">
             ${moduleName}
           </h2>
           <div style="border-top: 1px solid rgba(255, 255, 255, 0.12); border-bottom: 1px solid rgba(255, 255, 255, 0.12); width: 100%; padding: 16px 0; margin-bottom: 16px; display: flex; justify-content: space-around;">
             <div>
               <div class="telemetry-label">${t('nav.daily_streak', undefined, 'STREAK')}</div>
-              <div class="telemetry-value" style="font-size: var(--font-h3);">${state.streak.currentStreak} ${t('common.days', undefined, 'DAYS')}</div>
+              <div class="telemetry-value" style="font-size: var(--font-h3);">${ProgressionEngine.getState().streak} ${t('common.days', undefined, 'DAYS')}</div>
             </div>
             <div>
               <div class="telemetry-label">${t('completion.total_reviews', undefined, 'TOTAL REVIEWS')}</div>
@@ -736,13 +746,40 @@ document.addEventListener('DOMContentLoaded', () => {
   UsageTracker.start();
   syncAndroidWidget();
 
-  // Cognitive Adversarial Flash Audit Interception Check
-  setTimeout(() => {
+  window.addEventListener('eng:daily-goal-reached', (e) => {
+    const goal = (e as CustomEvent).detail?.goal;
+    NotificationEngine.showToast(
+      t('goal.reached_title', undefined, 'Daily goal reached'),
+      t('goal.reached_body', { goal }, `You earned ${goal} XP today.`),
+      null
+    );
+  });
+  let warnedSaveFailed = false;
+  window.addEventListener('eng:save-failed', () => {
+    if (warnedSaveFailed) return;
+    warnedSaveFailed = true;
+    NotificationEngine.showToast(
+      t('storage.full_title', undefined, 'Progress is not being saved'),
+      t('storage.full_body', undefined, 'This phone is out of storage for the app. Export a backup in Settings, then free some space.'),
+      '#settings'
+    );
+  });
+
+  // Quick reflex check: only on a main tab with nothing else open, never over onboarding or a drill
+  let interceptTries = 0;
+  const tryIntercept = (): void => {
     try {
       const candidate = AmbushController.getCandidate();
-      if (candidate) {
-        InterceptionModal.launch(candidate);
-      }
+      if (!candidate) return;
+      const route = window.location.hash.replace('#', '') || 'tree';
+      const busy = !StorageManager.isPlacementDone()
+        || document.hidden
+        || !['tree', 'skills', 'words', 'me'].includes(route)
+        || !!document.querySelector('.completion-modal-overlay, .mistake-vault-modal-overlay, .ui-sheet-backdrop, .tour-overlay, .ios-hub-help-overlay, .commute-player-overlay, .fb-menu-drawer-overlay, .lexicon-drawer.open, .lexicon-drawer.is-open')
+        || FloatingNote.isOpen();
+      if (!busy) InterceptionModal.launch(candidate);
+      else if (++interceptTries < 10) setTimeout(tryIntercept, 15_000);
     } catch { }
-  }, 3500);
+  };
+  setTimeout(tryIntercept, 3500);
 });

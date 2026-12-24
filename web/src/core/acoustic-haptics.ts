@@ -14,7 +14,7 @@ class AcousticHapticsEngine {
         if (stored !== null) {
           this.muted = stored === 'true';
         } else {
-          const raw = localStorage.getItem('eng_state');
+          const raw = localStorage.getItem('STARK_ENG_STATE');
           if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && typeof parsed.soundMuted === 'boolean') {

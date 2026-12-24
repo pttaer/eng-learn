@@ -603,7 +603,17 @@ export class EscapePathEngine {
   } {
     try {
       const raw = localStorage.getItem(this.STORAGE_KEY);
-      if (raw) return JSON.parse(raw);
+      const p = raw ? JSON.parse(raw) : null;
+      if (p && typeof p === 'object') {
+        const list = (v: unknown): string[] => Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
+        return {
+          spottingCompleted: list(p.spottingCompleted),
+          jigsawCompleted: list(p.jigsawCompleted),
+          paraphraseCompleted: list(p.paraphraseCompleted),
+          ghostDemasked: list(p.ghostDemasked),
+          totalScore: Number.isFinite(p.totalScore) ? p.totalScore : 0
+        };
+      }
     } catch {
       // fallback
     }

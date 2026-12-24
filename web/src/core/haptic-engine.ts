@@ -15,7 +15,15 @@ export type HapticPattern =
 export class HapticEngine {
   private static isAvailable: boolean =
     typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
-  private static enabled: boolean = true;
+  private static enabled: boolean = HapticEngine.savedPreference();
+
+  private static savedPreference(): boolean {
+    try {
+      return localStorage.getItem('eng_haptics_enabled') !== 'false';
+    } catch {
+      return true;
+    }
+  }
 
   /**
    * Triggers a designated haptic cadence.

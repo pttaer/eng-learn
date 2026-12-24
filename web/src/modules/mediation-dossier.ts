@@ -18,6 +18,8 @@ import { Cefr } from '../core/cefr';
 import { icon } from '../utils/icons';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { StorageManager } from '../utils/storage';
+import { Drafts } from '../utils/drafts';
+import { UndoManager } from '../core/undo-manager';
 import { ProgressionEngine } from '../core/progression-engine';
 import { ScrollAffordance } from '../core/scroll-affordance';
 import { t } from '../core/i18n';
@@ -454,8 +456,10 @@ export class MediationDossier {
     const wordBadge = this.container.querySelector('#live-word-count-badge');
     let lastKeystrokeTime = 0;
 
+    const draftId = `mediation_${this.getCurrentScenario()?.id ?? ''}`;
     textarea?.addEventListener('input', () => {
       const text = textarea.value;
+      Drafts.save(draftId, text);
       const count = this.countWords(text);
       const scenario = this.getCurrentScenario();
       if (wordBadge && scenario) {
@@ -477,6 +481,13 @@ export class MediationDossier {
         AudioSynthesizer.play('keystroke');
       }
     });
+
+    // Restore an unfinished draft before auto-evaluate attaches, so it does not start grading by itself
+    const savedDraft = Drafts.get(draftId);
+    if (textarea && savedDraft) {
+      textarea.value = savedDraft;
+      textarea.dispatchEvent(new Event('input'));
+    }
 
     // Keyboard shortcut inside textarea: Ctrl+Enter / Cmd+Enter evaluates
     textarea?.addEventListener('keydown', (e: KeyboardEvent) => {
@@ -526,7 +537,18 @@ export class MediationDossier {
             danger: true,
             onSelect: () => {
               if (textarea) {
+                const removed = textarea.value;
                 textarea.value = '';
+                Drafts.clear(draftId);
+                if (removed.trim()) {
+                  UndoManager.register(t('mediation.draft_cleared', undefined, 'Draft cleared'), () => {
+                    Drafts.save(draftId, removed);
+                    if (textarea.isConnected) {
+                      textarea.value = removed;
+                      textarea.dispatchEvent(new Event('input'));
+                    }
+                  });
+                }
                 if (wordBadge) wordBadge.textContent = t('mediation.words_zero_counter', { max: this.getCurrentScenario()?.targetWordRange[1] || 0 }, `0 / ${this.getCurrentScenario()?.targetWordRange[1] || 0} WORDS`);
                 const feedbackEl = this.container.querySelector('#mediation-feedback-console');
                 if (feedbackEl) feedbackEl.innerHTML = this.renderInitialFeedbackPlaceholder();

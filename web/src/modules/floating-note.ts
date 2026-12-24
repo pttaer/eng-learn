@@ -61,6 +61,13 @@ Sample checklist:
   };
 }
 
+/** Throws on anything but a real position, so the caller falls back to its default. */
+function parsePos(raw: string): { x: number; y: number } {
+  const p = JSON.parse(raw);
+  if (!Number.isFinite(p?.x) || !Number.isFinite(p?.y)) throw new Error('bad saved position');
+  return { x: p.x, y: p.y };
+}
+
 export class FloatingNote {
   private static instance: FloatingNote | null = null;
 
@@ -217,7 +224,17 @@ export class FloatingNote {
     try {
       const raw = localStorage.getItem(STORAGE_NOTES_KEY);
       if (raw) {
-        this.notes = JSON.parse(raw);
+        const parsed = JSON.parse(raw);
+        // Keep every readable note; one damaged entry must not lose the rest or stop the app starting
+        this.notes = Array.isArray(parsed)
+          ? parsed.filter((n: any) => n && typeof n === 'object').map((n: any) => ({
+              ...createDefaultNote(),
+              ...n,
+              id: String(n.id ?? createDefaultNote().id),
+              title: String(n.title ?? ''),
+              content: String(n.content ?? '')
+            }))
+          : [];
       }
     } catch (e) {
       console.warn('[FloatingNote] Failed to load notes from storage:', e);
@@ -244,7 +261,7 @@ export class FloatingNote {
     try {
       const rawBubble = localStorage.getItem(STORAGE_BUBBLE_POS_KEY);
       if (rawBubble) {
-        this.bubblePos = JSON.parse(rawBubble);
+        this.bubblePos = parsePos(rawBubble);
       } else {
         // Phone: tuck the disc into the right gutter, where card text rarely reaches
         const defaultX = Math.max(16, window.innerWidth - (window.innerWidth <= 768 ? 56 : 170));
@@ -262,7 +279,7 @@ export class FloatingNote {
     try {
       const rawWin = localStorage.getItem(STORAGE_WINDOW_POS_KEY);
       if (rawWin) {
-        this.windowPos = JSON.parse(rawWin);
+        this.windowPos = parsePos(rawWin);
       } else {
         const defaultX = Math.max(16, window.innerWidth - 440);
         const defaultY = Math.max(40, window.innerHeight - 560);

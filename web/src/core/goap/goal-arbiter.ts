@@ -43,8 +43,9 @@ export class GoalArbiter {
     GOAL_BALANCED_PRACTICE
   ];
 
-  public static selectGoal(ws: LearnerWorldState): GoapGoal {
-    return this.ALL_GOALS.reduce((best, g) =>
+  public static selectGoal(ws: LearnerWorldState, weaknessFirst = true): GoapGoal {
+    const goals = weaknessFirst ? this.ALL_GOALS : this.ALL_GOALS.filter(g => g !== GOAL_ATTACK_WEAKNESS);
+    return goals.reduce((best, g) =>
       g.calculateUtility(ws) > best.calculateUtility(ws) ? g : best
     );
   }

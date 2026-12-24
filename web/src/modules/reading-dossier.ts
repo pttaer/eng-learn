@@ -468,6 +468,8 @@ export class ReadingDossier {
             data-pass="${cfg.pass}"
             role="tab"
             aria-selected="${cfg.pass === this.currentPass}"
+            aria-controls="reading-pass-panel"
+            tabindex="${cfg.pass === this.currentPass ? '0' : '-1'}"
           >
             ${getReadingPassBadge(cfg.pass)}
           </button>
@@ -566,7 +568,7 @@ export class ReadingDossier {
     this.container.querySelector('.btn-mode-intensive')?.addEventListener('click', () => {
       if (this.readingMode !== 'intensive') {
         this.readingMode = 'intensive';
-        this.extensiveReader.stopAudio();
+        this.extensiveReader.destroy();
         this.render();
       }
     });
@@ -1414,6 +1416,7 @@ export class ReadingDossier {
 
   public teardown(): void {
     this.clearSkimTimer();
+    this.extensiveReader.destroy();
     this.closeVocabDrawer();
     this.currentCardHandle = null;
   }
