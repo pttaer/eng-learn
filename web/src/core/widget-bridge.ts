@@ -12,6 +12,7 @@ import { NotificationCatalog } from './notification-catalog';
 import { getDiscoveryTier } from './progressive-guide';
 import collocationsData from '../assets/data/collocations.json';
 import lexiconData from '../assets/data/lexicon-dictionary.json';
+import { wordForCard } from './saved-words';
 
 declare global {
   interface Window {
@@ -342,6 +343,7 @@ export class WidgetBridge {
 
     try {
       const states = StorageManager.loadState().cardStates || {};
+      const saved: Record<string, any> = StorageManager.loadState().savedWords || {};
       const now = Date.now();
       // Sort by urgency: overdue first, then lowest repetitions (least mastered)
       const sortedCards = Object.entries(states)
@@ -375,9 +377,10 @@ export class WidgetBridge {
               tags: `CEFR: ${c.cefrLevel || 'B2'}  •  ${c.category || 'Academic'}`
             });
           }
-        } else if (cardId.startsWith('lex-')) {
-          const rawWord = cardId.slice(4).replace(/-/g, ' ').trim().toLowerCase();
-          const lexEntry = LEX_DICT[rawWord];
+        } else {
+          // Vocabulary cards and saved words; other cards (grammar, listening) have no word
+          const rawWord = (cardId.startsWith('lex-') ? cardId.slice(4).replace(/-/g, ' ') : wordForCard(cardId) ?? '').trim().toLowerCase();
+          const lexEntry = rawWord ? LEX_DICT[rawWord] ?? saved[cardId] : undefined;
           if (lexEntry) {
             const w = lexEntry.word || rawWord;
             const def = (lexEntry.definition || '').trim();

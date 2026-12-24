@@ -65,6 +65,7 @@ test('WidgetBridge syncs cefr_level, guide_tier, reviews_count and serves starte
         loadState: () => mockState,
       },
     },
+    './saved-words': { wordForCard: () => null },
     './srs-engine': {
       SRSEngine: { getDueCount: () => 0 },
     },
