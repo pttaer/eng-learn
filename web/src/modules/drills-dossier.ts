@@ -1,6 +1,7 @@
 import { getLocale, t } from '../core/i18n';
 import { orderForLearner } from '../core/level-filter';
 import { SkillId, StorageManager } from '../utils/storage';
+import { ProgressionEngine } from '../core/progression-engine';
 import { AcousticHaptics } from '../core/acoustic-haptics';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { attachSwipeCard } from '../core/gesture-kit';
@@ -51,6 +52,8 @@ const SKILL_LEVEL_SOURCE: Record<DrillSkill, SkillId> = {
 const localised = (english: string, vietnamese?: string): string =>
   getLocale() === 'vi' && vietnamese ? vietnamese : english;
 
+const minutesLabel = (n: number): string => t('drills.minutes', { n }, `${n} min`);
+
 const skillLabel = (skill: DrillSkill): string =>
   t(('drills.skill_' + skill) as any, undefined, SKILLS.find(s => s.id === skill)?.label ?? skill);
 
@@ -70,7 +73,7 @@ function answerText(item: DrillItem): string {
     case 'choice': return item.options[item.answer];
     case 'stress': return item.options[item.answer];
     case 'gap': return item.answers[0];
-    case 'truefalse': return item.answer ? 'True' : 'False';
+    case 'truefalse': return item.answer ? t('drills.true_btn', undefined, 'True') : t('drills.false_btn', undefined, 'False');
     case 'match': return item.pairs.map(p => `${p.left} → ${p.right}`).join('; ');
   }
 }
@@ -213,7 +216,7 @@ export class DrillsDossier {
         <article class="drill-card swipeable-drill-card">
           <div class="drill-card-meta">
             <span class="drill-kicker">${esc(skillLabel(featured.skill))}</span>
-            <span class="drill-meta-pill">${featured.cefrLevel} · ${featured.minutes} min</span>
+            <span class="drill-meta-pill">${featured.cefrLevel} · ${minutesLabel(featured.minutes)}</span>
           </div>
           <h3 class="drill-card-title">${esc(featured.title)}</h3>
           <p class="drill-card-objective">${esc(localised(featured.objective, featured.objectiveVi))}</p>
@@ -258,11 +261,11 @@ export class DrillsDossier {
           ...list.map((s, idx) => ({
             id: s.id,
             label: s.title,
-            subtitle: `${skillLabel(s.skill)} · ${s.cefrLevel} · ${s.minutes} min`,
+            subtitle: `${skillLabel(s.skill)} · ${s.cefrLevel} · ${minutesLabel(s.minutes)}`,
             active: idx === this.selectedSetIdx,
             onSelect: () => {
               this.selectedSetIdx = idx;
-              this.active = s;
+              this.openSet(s);
               this.renderDrills(panel);
             },
           })),
@@ -310,7 +313,7 @@ export class DrillsDossier {
     return `
       <div class="drill-runner-head">
         <button type="button" class="drill-btn drill-btn-ghost drill-back-btn" data-action="back">‹ ${t('drills.all_sets', undefined, 'All sets')}</button>
-        <span class="drill-meta-pill">${set.cefrLevel} · ${set.minutes} min · ${answeredCount}/${set.items.length}</span>
+        <span class="drill-meta-pill">${set.cefrLevel} · ${minutesLabel(set.minutes)} · ${answeredCount}/${set.items.length}</span>
       </div>
       <div class="drill-runner-intro">
         <h3 class="drill-card-title">${esc(set.title)}</h3>
@@ -331,7 +334,7 @@ export class DrillsDossier {
     const playing = this.playingId === item.id ? 'is-playing' : '';
     const disabled = this.checked ? 'disabled' : '';
     const play = item.speak
-      ? `<button type="button" class="drill-btn drill-btn-ghost drill-play-btn" data-action="play" data-item="${item.id}" aria-label="Play item ${n + 1}">${t('drills.play_btn', undefined, 'Play ▶')}</button>`
+      ? `<button type="button" class="drill-btn drill-btn-ghost drill-play-btn" data-action="play" data-item="${item.id}" aria-label="${t('drills.play_item_aria', { n: n + 1 })}">${t('drills.play_btn', undefined, 'Play ▶')}</button>`
       : '';
     let body = '';
     switch (item.type) {
@@ -343,7 +346,7 @@ export class DrillsDossier {
         break;
       case 'gap': {
         const value = typeof resp === 'string' ? esc(resp) : '';
-        const field = `<input type="text" class="drill-gap" data-gap="${item.id}" value="${value}" aria-label="Answer for item ${n + 1}" autocomplete="off" autocapitalize="off" spellcheck="false" ${disabled}>`;
+        const field = `<input type="text" class="drill-gap" data-gap="${item.id}" value="${value}" aria-label="${t('drills.answer_item_aria', { n: n + 1 })}" autocomplete="off" autocapitalize="off" spellcheck="false" ${disabled}>`;
         body = `<p class="drill-prompt">${esc(item.prompt).replace('___', field)}</p>`;
         break;
       }
@@ -359,7 +362,7 @@ export class DrillsDossier {
         body = `<p class="drill-prompt">${t('drills.match_partner', undefined, 'Match each item to its partner')}</p><div class="drill-pairs">` + item.pairs.map((p, i) => `
           <div class="drill-pair">
             <span class="drill-pair-left">${esc(p.left)}</span>
-            <select class="drill-select" data-match="${item.id}" data-pair="${i}" aria-label="Match for ${esc(p.left)}" ${disabled}>
+            <select class="drill-select" data-match="${item.id}" data-pair="${i}" aria-label="${esc(t('drills.match_item_aria', { item: p.left }))}" ${disabled}>
               <option value="">${t('drills.choose_option', undefined, 'Choose…')}</option>
               ${shown.map(r => `<option value="${esc(r)}" ${chosen[i] === r ? 'selected' : ''}>${esc(r)}</option>`).join('')}
             </select>
@@ -409,10 +412,7 @@ export class DrillsDossier {
         break;
       case 'open':
         AcousticHaptics.tap();
-        this.active = this.sets.find(s => s.id === value) ?? null;
-        this.responses = {};
-        this.checked = false;
-        this.stopPlayback();
+        this.openSet(this.sets.find(s => s.id === value) ?? null);
         break;
       case 'back':
         AcousticHaptics.tap();
@@ -426,8 +426,10 @@ export class DrillsDossier {
         if (!this.checked) this.responses[itemId] = value === 'true';
         break;
       case 'check':
+        if (this.checked) return;
         this.checked = true;
         this.stopPlayback();
+        this.recordResult();
         break;
       case 'reset':
         this.responses = {};
@@ -449,6 +451,50 @@ export class DrillsDossier {
         return;
     }
     withPreservedScroll(this.root, () => this.draw());
+  }
+
+  private openSet(set: DrillSet | null): void {
+    this.active = set;
+    this.responses = {};
+    this.checked = false;
+    this.stopPlayback();
+  }
+
+  /** A checked set counts as practice, pays for each right answer the first time that day, and files the misses. */
+  private recordResult(): void {
+    const set = this.active;
+    if (!set) return;
+    const isAnswered = (item: DrillItem) => {
+      const r = this.responses[item.id];
+      return r !== undefined && r !== null && r !== '' && !(Array.isArray(r) && r.every(v => !v));
+    };
+    if (!set.items.some(isAnswered)) return;
+
+    const paidKey = `drill:${set.id}`;
+    const firstTimeToday = ProgressionEngine.activityToday(paidKey) === 0;
+    ProgressionEngine.recordActivity('drill', 1);
+    if (firstTimeToday) {
+      ProgressionEngine.recordActivity(paidKey, 1);
+      const { correct } = scoreSet(set, this.responses);
+      if (correct > 0) ProgressionEngine.addXP(correct * 5);
+    }
+
+    // Only questions that make sense on their own go to the Mistake Vault, with what the learner really answered
+    if (set.passage || set.skill === 'listening' || set.skill === 'pronunciation' || set.skill === 'reading') return;
+    for (const item of set.items) {
+      if (item.speak || !isAnswered(item) || isItemCorrect(item, this.responses[item.id])) continue;
+      if (item.type !== 'choice' && item.type !== 'gap') continue;
+      window.dispatchEvent(new CustomEvent('mistake:logged', { detail: {
+        sourceModule: set.skill,
+        category: set.skill === 'vocabulary' ? 'LEXICAL_COLLOCATION' : 'SYNTACTIC',
+        cefrLevel: set.cefrLevel,
+        prompt: item.prompt,
+        learnerInput: item.type === 'choice' ? item.options[this.responses[item.id] as number] : String(this.responses[item.id]).trim(),
+        expectedOutput: answerText(item),
+        explanation: item.why,
+        l1VietnameseTip: item.whyVi,
+      } }));
+    }
   }
 
   private onChange(e: Event): void {
