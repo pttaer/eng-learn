@@ -15,6 +15,10 @@ export type DossierKey =
   | 'read' | 'write' | 'listen' | 'speak' | 'vocab' | 'colloc' | 'grammar'
   | 'habits' | 'blitz' | 'mediate' | 'drills' | 'analytics' | 'settings';
 
+/**
+ * Paid once, when a whole batch is finished. Quests, today's workout and the streak count each answer instead:
+ * the dossier calls ProgressionEngine.recordActivity() as the learner goes.
+ */
 export interface RewardSpec {
   /** Instance callback property to bind (default 'onBatchComplete'). */
   hook?: string;
@@ -39,40 +43,40 @@ export const DOSSIERS: Record<DossierKey, DossierEntry> = {
   },
   write: {
     load: () => import('../modules/writing-dossier').then(m => m.WritingDossier),
-    reward: { activity: ['copywork', 1], xp: 75, labelKey: 'completion.module_write', fallback: 'FRANKLIN COPYWORK COMPLETE' },
+    reward: { xp: 75, labelKey: 'completion.module_write', fallback: 'FRANKLIN COPYWORK COMPLETE' },
   },
   listen: {
     load: () => import('../modules/listening-dossier').then(m => m.ListeningDossier),
-    reward: { activity: ['studio', 1], xp: 50, labelKey: 'completion.module_listen', fallback: 'ACTIVE LISTENING COMPLETE' },
+    reward: { xp: 50, labelKey: 'completion.module_listen', fallback: 'ACTIVE LISTENING COMPLETE' },
   },
   speak: {
     load: () => import('../modules/speaking-dossier').then(m => m.SpeakingDossier),
-    reward: { activity: ['studio', 1], xp: 75, labelKey: 'completion.module_speak', fallback: '4-3-2 SPEAKING DRILL COMPLETE' },
+    reward: { xp: 75, labelKey: 'completion.module_speak', fallback: '4-3-2 SPEAKING DRILL COMPLETE' },
   },
   vocab: {
     load: () => import('../modules/vocabulary-dossier').then(m => m.VocabularyDossier),
-    reward: { activity: ['srs', 5], xp: 50, labelKey: 'completion.module_vocab', fallback: 'VOCABULARY RUN COMPLETE' },
+    reward: { xp: 50, labelKey: 'completion.module_vocab', fallback: 'VOCABULARY RUN COMPLETE' },
   },
   colloc: {
     load: () => import('../modules/collocations-dossier').then(m => m.CollocationsDossier),
-    reward: { activity: ['srs', 10], xp: 50, labelKey: 'completion.module_colloc', fallback: 'COLLOCATIONS BATCH COMPLETE' },
+    reward: { xp: 50, labelKey: 'completion.module_colloc', fallback: 'COLLOCATIONS BATCH COMPLETE' },
   },
   grammar: {
     load: () => import('../modules/grammar-dossier').then(m => m.GrammarDossier),
-    reward: { activity: ['studio', 1], xp: 50, labelKey: 'completion.module_grammar', fallback: 'GRAMMAR PRACTICE COMPLETE' },
+    reward: { xp: 50, labelKey: 'completion.module_grammar', fallback: 'GRAMMAR PRACTICE COMPLETE' },
   },
   habits: {
     load: () => import('../modules/mission-log').then(m => m.MissionLog),
   },
   blitz: {
     load: () => import('../modules/blitz-dossier').then(m => m.BlitzDossier),
+    // No receipt: the sprint has its own summary screen and pays its own XP
     windowName: 'BlitzDossier',
-    reward: { labelKey: 'completion.module_blitz', fallback: '60-SECOND BLITZ COMPLETE' },
   },
   mediate: {
     load: () => import('../modules/mediation-dossier').then(m => m.MediationDossier),
     windowName: 'MediationDossier',
-    reward: { activity: ['studio', 1], xp: 65, labelKey: 'completion.module_mediate', fallback: 'CEFR MEDIATION COMPLETE' },
+    reward: { xp: 65, labelKey: 'completion.module_mediate', fallback: 'CEFR MEDIATION COMPLETE' },
   },
   drills: {
     load: () => import('../modules/drills-dossier').then(m => m.DrillsDossier),

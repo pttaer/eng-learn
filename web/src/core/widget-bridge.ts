@@ -4,7 +4,7 @@
  * Communicates via window.AndroidWidgetBridge injected by MainActivity.java.
  */
 
-import { ProgressionEngine } from './progression-engine';
+import { ProgressionEngine, questKey } from './progression-engine';
 import { StorageManager } from '../utils/storage';
 import { SRSEngine } from './srs-engine';
 import { I18n, LOCALE_EVENT } from './i18n';
@@ -474,7 +474,7 @@ export class WidgetBridge {
           questItems = prog.quests.map(q => {
             let localizedTitle = q.title;
             try {
-              localizedTitle = I18n.t(`quest.${q.id}_title`, undefined, q.title);
+              localizedTitle = I18n.t(`${questKey(q.id)}_title`, undefined, q.title);
             } catch {
               localizedTitle = q.title;
             }

@@ -283,6 +283,7 @@ const skillTreeViewMod = load('modules/skill-tree-view.ts', {
     }
   },
   '../utils/storage': storageMod,
+  '../core/progression-engine': { ProgressionEngine: { getState: () => ({ streak: 0 }), activityToday: () => 0 } },
   '../core/perspective-canvas': { NebulaCanvas: class { destroy() {} } },
   './constellation-engine': constellationEngineMod,
   '../core/cefr': cefrMod,

@@ -7,17 +7,11 @@
 
 import { icon } from '../utils/icons';
 import { illustration } from '../utils/illustrations';
-import { ProgressionEngine, ProgressionState, LevelInfo } from '../core/progression-engine';
+import { ProgressionEngine, ProgressionState, LevelInfo, questKey } from '../core/progression-engine';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { achievementsHtml } from '../core/achievements-card';
 import { t } from '../core/i18n';
 import { backStack } from '../core/back-stack';
-
-// Planner quests are 'quest_goap_<actionId>_<index>': translate them by action, not by index
-function questKey(id: string): string {
-  const m = id.match(/^quest_goap_(act_[a-z_]+?)_\d+$/);
-  return 'quest.' + (m ? m[1] : id);
-}
 
 export class ProgressionModal {
   private static activeInstance: ProgressionModal | null = null;

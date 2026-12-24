@@ -32,6 +32,8 @@ export interface ProgressionState {
   streak: number;
   lastActiveDate: string; // ISO format 'YYYY-MM-DD'
   lastQuestDate?: string; // ISO format 'YYYY-MM-DD'
+  /** Practice counted since lastQuestDate rolled over, by category ('srs', 'listening', 'sounds'...). */
+  activityToday?: Record<string, number>;
   xpToday?: number; // earned since lastQuestDate rolled over; compared with the daily XP goal
   quests: DailyQuest[];
 }
@@ -145,6 +147,12 @@ export function calculateLevelFromXP(xp: number): number {
   return Math.floor(Math.sqrt(validXp / 100)) + 1;
 }
 
+/** i18n key stem for a quest. Planner quests are 'quest_goap_<actionId>_<index>': translate them by action. */
+export function questKey(id: string): string {
+  const m = id.match(/^quest_goap_(act_[a-z_]+?)_\d+$/);
+  return 'quest.' + (m ? m[1] : id);
+}
+
 export function getRankTitle(level: number): string {
   if (level <= 1) return 'NOVICE INITIATE';
   if (level <= 2) return 'APPRENTICE SCHOLAR';
@@ -185,6 +193,7 @@ export class ProgressionEngine {
     this.state.quests = generateDynamicQuests();
     this.state.lastQuestDate = today;
     this.state.xpToday = 0;
+    this.state.activityToday = {};
     this.persist(this.state);
     return true;
   }
@@ -211,6 +220,11 @@ export class ProgressionEngine {
 
   public static recordActivity(category: string, amount: number = 1): void {
     this.getInstance().recordActivity(category, amount);
+  }
+
+  /** How many times something was practised today. */
+  public static activityToday(category: string): number {
+    return this.getInstance().getState().activityToday?.[category] ?? 0;
   }
 
   public static onProgressUpdate(callback: (state: ProgressionState) => void): () => void {
@@ -241,6 +255,7 @@ export class ProgressionEngine {
               lastActiveDate: typeof parsed.lastActiveDate === 'string' ? parsed.lastActiveDate : '',
               lastQuestDate: typeof parsed.lastQuestDate === 'string' ? parsed.lastQuestDate : getTodayString(),
               xpToday: Number.isFinite(parsed.xpToday) ? parsed.xpToday : 0,
+              activityToday: parsed.activityToday && typeof parsed.activityToday === 'object' ? parsed.activityToday : {},
               // The planner may set fewer than three quests, so any non-empty valid list counts
               quests: Array.isArray(parsed.quests) && parsed.quests.length > 0 && parsed.quests.every(isQuest)
                 ? parsed.quests
@@ -253,6 +268,7 @@ export class ProgressionEngine {
               loadedState.quests = generateDynamicQuests();
               loadedState.lastQuestDate = today;
               loadedState.xpToday = 0;
+              loadedState.activityToday = {};
             }
 
             return loadedState;
@@ -299,8 +315,25 @@ export class ProgressionEngine {
     }
   }
 
+  /**
+   * The saved cards keep a streak of their own. When it is ahead (a review in the 3D view, a restored backup),
+   * follow it, so every screen shows the same number.
+   */
+  private followStorageStreak(): void {
+    try {
+      const saved = StorageManager.loadState().streak;
+      if (!saved?.lastActiveDate || saved.lastActiveDate < this.state.lastActiveDate) return;
+      const streak = Math.max(saved.currentStreak, liveStreak(this.state.streak, this.state.lastActiveDate, saved.lastActiveDate));
+      if (streak === this.state.streak && saved.lastActiveDate === this.state.lastActiveDate) return;
+      this.state.streak = streak;
+      this.state.lastActiveDate = saved.lastActiveDate;
+      this.persist(this.state);
+    } catch { /* storage unavailable */ }
+  }
+
   public getState(): ProgressionState {
     this.rollDay();
+    this.followStorageStreak();
     return {
       ...this.state,
       streak: liveStreak(this.state.streak, this.state.lastActiveDate, getTodayString()),
@@ -331,6 +364,7 @@ export class ProgressionEngine {
   }
 
   public touchStreak(): void {
+    this.followStorageStreak();
     const today = getTodayString();
     if (this.state.lastActiveDate === today) {
       return;
@@ -341,6 +375,9 @@ export class ProgressionEngine {
     const next = advanceStreak(this.state.streak, this.state.lastActiveDate, today);
     this.state.streak = next.streak;
     this.state.lastActiveDate = next.last;
+    try {
+      StorageManager.touchDailyStreak(next.streak);
+    } catch { /* storage unavailable */ }
     if (shielded) {
       try {
         AcousticHaptics.chime();
@@ -392,23 +429,22 @@ export class ProgressionEngine {
   public recordActivity(category: string, amount: number = 1): void {
     if (!(amount > 0)) return;
     this.rollDay();
-    const activeBefore = this.state.lastActiveDate;
+    // Studying counts for the streak even when no quest matches
     this.touchStreak();
 
-    // Studying counts for the streak even when no quest matches
-    let updatedAny = this.state.lastActiveDate !== activeBefore;
     let completedAny = false;
 
     // Normalize category
     const cat = category.toLowerCase().trim();
+    this.state.activityToday = { ...this.state.activityToday, [cat]: (this.state.activityToday?.[cat] ?? 0) + amount };
     const ALIASES: Record<string, string[]> = {
       srs: ['colloc', 'vocab', 'srs', 'flashcard', 'srs_review'],
       srs_review: ['colloc', 'vocab', 'srs', 'flashcard', 'srs_review'],
       mistake_blitz: ['mistake', 'mistake_blitz', 'serl', 'rehab'],
-      listening_traps: ['listening', 'listening_traps', 'speech'],
+      listening_traps: ['listening', 'listening_traps', 'speech', 'sounds'],
       weakness_drill: ['drill', 'drills', 'weakness_drill'],
       franklin_studio: ['writing', 'copywork', 'franklin_studio'],
-      studio: ['speech', 'speaking', 'listening', 'grammar', 'studio'],
+      studio: ['speech', 'speaking', 'listening', 'grammar', 'mediation', 'studio'],
       copywork: ['writing', 'copywork']
     };
 
@@ -419,7 +455,6 @@ export class ProgressionEngine {
 
       if (matches) {
         quest.current = Math.min(quest.target, quest.current + amount);
-        updatedAny = true;
 
         if (quest.current >= quest.target && !quest.completed) {
           quest.completed = true;
@@ -446,10 +481,8 @@ export class ProgressionEngine {
       }
     }
 
-    if (updatedAny) {
-      this.persist(this.state);
-      this.notifyListeners();
-    }
+    this.persist(this.state);
+    this.notifyListeners();
   }
 
   public resetDailyQuests(): void {
@@ -467,6 +500,7 @@ export class ProgressionEngine {
       lastActiveDate: '',
       lastQuestDate: getTodayString(),
       xpToday: 0,
+      activityToday: {},
       quests: generateDynamicQuests()
     };
     this.persist(this.state);

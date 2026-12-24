@@ -18,6 +18,7 @@ import { backStack } from '../core/back-stack';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { MotionEngine } from '../core/motion-engine';
 import { StorageManager } from '../utils/storage';
+import { ProgressionEngine } from '../core/progression-engine';
 import { NebulaCanvas } from '../core/perspective-canvas';
 import { ConstellationEngine } from './constellation-engine';
 import type { Cefr } from '../core/cefr';
@@ -209,7 +210,7 @@ export class SkillTreeView {
       if (id.startsWith('colloc-')) done.colloc++;
       else if (id.startsWith('writing-') || id.startsWith('write-')) done.writing++;
       else if (id.startsWith('speaking-') || id.startsWith('speak-')) done.speaking++;
-      else if (id.startsWith('vocab-') || id.startsWith('awl-')) done.vocab++;
+      else if (id.startsWith('vocab-') || id.startsWith('saved-')) done.vocab++;
       else if (id.startsWith('gram-')) done.grammar++;
       else if (id.startsWith('read-') || id.startsWith('reading-') || id.startsWith('mine-')) done.reading++;
       else if (id.startsWith('listen-') || id.startsWith('passage-')) done.listen++;
@@ -222,11 +223,11 @@ export class SkillTreeView {
       const goalTaskMap: Record<string, Array<{ route: RouteId; ok: boolean; label: string }>> = {
         speaking: [
           { route: 'speak' as RouteId, ok: done.speaking >= 1, label: t('tree.goal_task_speak', undefined, '1 Guided Speaking Take') },
-          { route: 'sounds' as RouteId, ok: done.listen >= 1, label: t('tree.goal_task_sounds', undefined, '1 Sound & Pronunciation Drill') },
+          { route: 'sounds' as RouteId, ok: ProgressionEngine.activityToday('sounds') >= 1, label: t('tree.goal_task_sounds', undefined, '1 Sound & Pronunciation Drill') },
         ],
         listening: [
           { route: 'listen' as RouteId, ok: done.listen >= 1, label: t('tree.goal_task_listen', undefined, '1 Natural Listening Pass') },
-          { route: 'mediate' as RouteId, ok: done.reading >= 1, label: t('tree.goal_task_mediate', undefined, '1 Active Comprehension') },
+          { route: 'mediate' as RouteId, ok: ProgressionEngine.activityToday('mediation') >= 1, label: t('tree.goal_task_mediate', undefined, '1 Active Comprehension') },
         ],
         vocab: [
           { route: 'vocab' as RouteId, ok: done.vocab >= cardTarget, label: `${Math.min(done.vocab, cardTarget)}/${cardTarget} ${t('tree.task_vocab_cards', undefined, 'Vocabulary Cards')}` },
@@ -272,6 +273,7 @@ export class SkillTreeView {
     const listen = { route: 'listen' as RouteId, ok: done.listen >= 1, label: t('tree.task_listen_one') };
     const speak = { route: 'speak' as RouteId, ok: done.speaking >= 1, label: t('tree.task_speak_one') };
     const grammar = { route: 'grammar' as RouteId, ok: done.grammar >= 1, label: t('tree.task_grammar_one') };
+    done.reading += ProgressionEngine.activityToday('reading');
     const read = { route: 'read' as RouteId, ok: done.reading >= 1, label: t('tree.task_read_one') };
     const write = { route: 'write' as RouteId, ok: done.writing >= 1, label: t('tree.task_write_one') };
 
@@ -307,7 +309,7 @@ export class SkillTreeView {
     const total = Math.max(1, tasks.length);
     const done = tasks.length - left;
     const current = tasks.findIndex(task => !task.ok);
-    const streak = StorageManager.getStreak();
+    const streak = ProgressionEngine.getState().streak;
     const streakText = t('tree.streak_days', { n: streak }, `${streak}-day streak`);
     // Nothing left to open once every task is done; both skins already show the "all done" line
     const cta = left === 0 ? '' : `
