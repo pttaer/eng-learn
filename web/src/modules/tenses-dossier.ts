@@ -567,6 +567,7 @@ export class TensesDossier {
     this.selectedChoiceIndex = idx;
     this.isCorrect = (idx === this.currentCorrectIndex);
     this.totalAttempted++;
+    ProgressionEngine.recordActivity('grammar', 1);
 
     if (this.viewMode === 'gauntlet') {
       if (this.currentQuestion) {

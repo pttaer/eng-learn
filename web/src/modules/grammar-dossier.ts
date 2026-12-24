@@ -2,6 +2,8 @@ import { AtomicCard } from '../core/atomic-card';
 import { icon } from '../utils/icons';
 import { SRSEngine } from '../core/srs-engine';
 import { StorageManager } from '../utils/storage';
+import { ProgressionEngine } from '../core/progression-engine';
+import { UndoManager } from '../core/undo-manager';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { computeDiffTokens, ProofreadDiffToken } from './writing-dossier';
 import grammarData from '../assets/data/grammar.json';
@@ -15,6 +17,8 @@ import { illustration } from '../utils/illustrations';
 import { TensesDossier } from './tenses-dossier';
 
 export type GrammarMode = string;
+
+const SESSION_SIZE = 10;
 
 const prettyMode = (m: string): string => t(`grammar.mode_${m.toLowerCase()}`, undefined,
   m.split('_').map(w => w.charAt(0) + w.slice(1).toLowerCase()).join(' '));
@@ -59,6 +63,8 @@ export class GrammarDossier {
   private currentIndex: number = 0;
   private reviewCountInRun: number = 0;
   private currentCardHandle: any = null;
+  /** Each visit builds a new session, so cards due again come first. */
+  private isStale: boolean = false;
   private activeSection: 'syntax' | 'tenses' = 'syntax';
   private tensesDossier: TensesDossier;
   public onBatchComplete?: () => void;
@@ -95,6 +101,7 @@ export class GrammarDossier {
   }
 
   public teardown(): void {
+    this.isStale = true;
     this.tensesDossier.teardown();
   }
 
@@ -105,10 +112,13 @@ export class GrammarDossier {
   private filterDeck(): void {
     const modes = this.modesAtLevel();
     if (modes.length > 0 && !modes.includes(this.activeMode)) this.activeMode = modes[0];
-    this.currentList = this.allDeck.filter(
+    const inTopic = this.allDeck.filter(
       item => item.mode === this.activeMode && item.cefrLevel === this.activeLevel
     );
+    this.currentList = SRSEngine.studyOrder(inTopic, StorageManager.loadState().cardStates).slice(0, SESSION_SIZE);
     this.currentIndex = 0;
+    this.reviewCountInRun = 0;
+    this.isStale = false;
   }
 
   private sectionSwitcherHtml(): string {
@@ -127,6 +137,7 @@ export class GrammarDossier {
   }
 
   public render(): HTMLElement {
+    if (this.isStale) this.filterDeck();
     if (this.activeSection === 'tenses') {
       this.container.innerHTML = `
         ${this.sectionSwitcherHtml()}
@@ -484,6 +495,19 @@ export class GrammarDossier {
     const srsState = StorageManager.getCardState(cardId);
     const nextCardState = SRSEngine.rateCard(srsState, cardId, rating, cardLevel);
     StorageManager.setCardState(cardId, nextCardState);
+    ProgressionEngine.recordActivity('grammar', 1);
+
+    const prevList = this.currentList;
+    const prevIndex = this.currentIndex;
+    const prevMode = this.activeMode;
+    UndoManager.register(t('grammar.rated_undo'), () => {
+      StorageManager.undoReview(cardId, srsState);
+      if (this.isStale || this.activeMode !== prevMode || !this.container.isConnected || this.activeSection !== 'syntax') return;
+      this.reviewCountInRun = Math.max(0, this.reviewCountInRun - 1);
+      this.currentList = prevList;
+      this.currentIndex = prevIndex;
+      this.navigateCard(0);
+    });
 
     if (rating === 'good') {
       SkillTreeEngine.advanceBranchMastery('grammar', this.activeLevel, 5);
@@ -507,7 +531,10 @@ export class GrammarDossier {
 
     // Check tier completion (e.g. reviewed full list)
     if (this.currentIndex === 0 && this.reviewCountInRun >= this.currentList.length) {
-      feedback.emit({ type: 'milestone', label: 'Set complete' });
+      feedback.emit({ type: 'milestone', label: t('grammar.set_complete') });
+      UndoManager.dismiss();
+      this.filterDeck();
+      this.renderCurrentCard();
       if (this.onBatchComplete) {
         this.onBatchComplete();
         return;
