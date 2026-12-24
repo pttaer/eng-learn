@@ -4,6 +4,7 @@ import { AtomicCard } from '../core/atomic-card';
 import { icon } from '../utils/icons';
 import { SRSEngine } from '../core/srs-engine';
 import { StorageManager } from '../utils/storage';
+import { ProgressionEngine } from '../core/progression-engine';
 import {
   AudioSynthesizer,
   VOWEL_BENCHMARKS,
@@ -42,6 +43,9 @@ export interface SpeakingItem {
   phonetic: string;
   modelAnswer?: string;
 }
+
+/** One prompt is three spoken rounds, so a session stays short. */
+const SESSION_SIZE = 3;
 
 /** Three rounds, each shorter than the last. Beginners get times they can fill. */
 const ROUND_SECONDS: Record<Cefr, [number, number, number]> = {
@@ -117,7 +121,7 @@ export class SpeakingDossier {
     this.container.className = 'dossier-workspace dossier-speaking interactive';
     this.allItems = (drillsData as any).speaking || [];
     this.activeLevel = defaultLevel(this.allItems as any[], StorageManager.getSkillLevel('speaking'));
-    this.items = this.allItems.filter((i: any) => i.cefrLevel === this.activeLevel);
+    this.items = this.buildSession();
     this.secondsRemaining = this.rounds[0];
     window.addEventListener('learner-level-change', () => {
       this.activeLevel = defaultLevel(this.allItems as any[], StorageManager.getSkillLevel('speaking'));
@@ -135,10 +139,16 @@ export class SpeakingDossier {
     return orderForLearner(BUILTIN_SCENARIOS, StorageManager.getSkillLevel('speaking'));
   }
 
+  /** Prompts due again first, then new ones. */
+  private buildSession(): SpeakingItem[] {
+    const atLevel = this.allItems.filter((i: any) => i.cefrLevel === this.activeLevel);
+    return (SRSEngine.studyOrder(atLevel as any[], StorageManager.loadState().cardStates) as SpeakingItem[]).slice(0, SESSION_SIZE);
+  }
+
   private setLevel(level: Cefr): void {
     this.activeLevel = level;
     this.resetPromptState();
-    this.items = this.allItems.filter((i: any) => i.cefrLevel === level);
+    this.items = this.buildSession();
     this.currentIndex = 0;
     if (this.container.isConnected) this.render();
   }
@@ -668,14 +678,17 @@ export class SpeakingDossier {
       onRate: (rating) => {
         const nextState = SRSEngine.rateCard(srsState, item.id, rating);
         StorageManager.setCardState(item.id, nextState);
+        ProgressionEngine.recordActivity('speaking', 1);
         this.resetPromptState();
 
-        if (this.currentIndex < this.items.length - 1) {
-          this.currentIndex += 1;
-          this.renderCurrentCard();
-        } else if (this.onBatchComplete) {
-          this.onBatchComplete();
+        this.currentIndex += 1;
+        const finished = this.currentIndex >= this.items.length;
+        if (finished) {
+          this.items = this.buildSession();
+          this.currentIndex = 0;
         }
+        this.renderCurrentCard();
+        if (finished) this.onBatchComplete?.();
       }
     });
 
