@@ -72,6 +72,7 @@ export class CommuteAudioPlayer {
   private static currentIndex = 0;
   private static playlist: CommuteAudioItem[] = [];
   private static playlistLoad: Promise<void> | null = null;
+  private static playlistKey = '';
   private static silentAudioEl: HTMLAudioElement | null = null;
   private static delayMs = 3000;
   private static speechRate = 1.0;
@@ -110,6 +111,13 @@ export class CommuteAudioPlayer {
   }
 
   private static ensurePlaylist(): Promise<void> {
+    // A new day or a new level gets its own hundred phrases
+    const key = `${Math.floor(Date.now() / 86_400_000)}:${StorageManager.getSkillLevel('vocab')}`;
+    if (key !== this.playlistKey) {
+      this.playlistKey = key;
+      this.playlist = [];
+      this.playlistLoad = null;
+    }
     if (this.playlist.length > 0) return Promise.resolve();
     if (!this.playlistLoad) {
       // Dynamic import: the collocation data loads on first open, not with every bundle
@@ -295,15 +303,13 @@ export class CommuteAudioPlayer {
 
   public static open(): void {
     this.init();
-    if (this.modalEl) {
-      this.modalEl.remove();
-    }
+    if (this.modalEl) this.close();
 
     const overlay = document.createElement('div');
     overlay.className = 'commute-player-overlay';
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-label', 'Hands-Free Commute Audio Loop');
+    overlay.setAttribute('aria-label', t('commute.title', undefined, 'Autonomous Audio Loop'));
 
     const sheet = document.createElement('div');
     sheet.className = 'commute-player-sheet';
@@ -331,8 +337,8 @@ export class CommuteAudioPlayer {
       return true;
     });
 
-    this.renderPlayer(sheet);
     void this.ensurePlaylist();
+    this.renderPlayer(sheet);
   }
 
   // Closing the sheet always stops playback, so the loop never runs unseen
@@ -381,7 +387,7 @@ export class CommuteAudioPlayer {
   }
 
   private static renderPlayer(container: HTMLElement): void {
-    const item = this.playlist[this.currentIndex] || { prompt: 'Loading...', answer: '', meaning: '', category: 'Collocations' };
+    const item = this.playlist[this.currentIndex] || { prompt: t('common.loading', undefined, 'Loading...'), answer: '', meaning: '', category: '' };
 
     container.innerHTML = `
       <div class="commute-player-header">
@@ -395,7 +401,7 @@ export class CommuteAudioPlayer {
       <div class="commute-display-card">
         <div class="commute-badge-row">
           <span class="commute-item-category">${item.category}</span>
-          <span class="commute-item-index">${this.currentIndex + 1} / ${this.playlist.length}</span>
+          <span class="commute-item-index">${this.playlist.length ? `${this.currentIndex + 1} / ${this.playlist.length}` : ''}</span>
         </div>
 
         <div class="commute-prompt-wrapper">
