@@ -4355,6 +4355,33 @@ html[data-motion="reduce"] .dossier-workspace {
   background: var(--good-soft, rgba(52, 211, 153, 0.12)) !important;
 }
 
+.blitz-misses {
+  width: 100%;
+  text-align: left;
+}
+
+.blitz-misses-title {
+  margin: 0 0 var(--space-8);
+  font-size: var(--font-h4);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.blitz-misses ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.blitz-misses li {
+  padding: var(--space-8) 0;
+  border-top: 1px solid var(--border-hairline);
+  font-size: var(--font-body-compact);
+  line-height: 1.45;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+}
+
 /* 3. Summary Scoreboard Card */
 .summary-score-hero {
   display: flex;

@@ -23,6 +23,7 @@ import { pickDecoys, meaningsOverlap } from '../core/decoys';
 import { I18n, t } from '../core/i18n';
 import { Cefr, cefrIndex, isCefr } from '../core/cefr';
 import { StorageManager } from '../utils/storage';
+import { recordCompletedSession } from '../core/progressive-guide';
 import { HeaderHUD } from './header-hud';
 import { illustration } from '../utils/illustrations';
 
@@ -104,6 +105,13 @@ function definitionLeaksWord(definition: string, word: string): boolean {
   return word.toLowerCase().split(/\s+/).some(t => t.length >= 4 && def.includes(t.slice(0, Math.max(4, t.length - 3))));
 }
 
+/** Items within one CEFR level of the learner. */
+function nearLearner<T extends { cefrLevel?: string }>(items: T[]): T[] {
+  const learner = cefrIndex(StorageManager.getLearnerLevel() || 'B2');
+  const near = items.filter(i => isCefr(i.cefrLevel) && Math.abs(cefrIndex(i.cefrLevel as Cefr) - learner) <= 1);
+  return near.length >= 10 ? near : items;
+}
+
 export interface BlitzPrompt {
   id: string;
   category: 'collocation-stem' | 'collocation-vn' | 'vocab-definition';
@@ -125,6 +133,11 @@ export interface BlitzStats {
   isNewHighScore: boolean;
 }
 
+/** Right answers move on at once; a miss stays long enough to read the correct one. */
+const NEXT_AFTER_RIGHT_MS = 140;
+const NEXT_AFTER_MISS_MS = 1000;
+const MAX_MISSES_SHOWN = 6;
+
 const BLITZ_DURATION_SECONDS = 60;
 const CIRCUMFERENCE = 2 * Math.PI * 52; // r = 52px -> ~326.72px
 const HIGH_SCORE_STORAGE_KEY = 'eng_blitz_highscore';
@@ -142,19 +155,20 @@ export class BlitzDossier {
   private correctCount: number = 0;
   private totalAnswered: number = 0;
   private highScore: number = 0;
+  private isNewHighScore: boolean = false;
+  private misses: string[] = [];
 
   private currentPrompt: BlitzPrompt | null = null;
   private isProcessingAnswer: boolean = false;
 
   private keyListener: ((e: KeyboardEvent) => void) | null = null;
-  public onBatchComplete?: () => void;
 
   constructor() {
     this.container = document.createElement('div');
     this.container.className = 'blitz-dossier-shell';
     this.container.setAttribute('role', 'region');
     this.container.setAttribute('aria-roledescription', 'blitz-arena');
-    this.container.setAttribute('aria-label', '60-Second Speed Blitz Arena');
+    this.container.setAttribute('aria-label', t('blitz.arena_aria', undefined, 'Speed Blitz'));
 
     this.loadHighScore();
   }
@@ -281,7 +295,7 @@ export class BlitzDossier {
                 stroke-dashoffset="${progressOffset}"
               ></circle>
             </svg>
-            <div class="timer-number-overlay" id="blitz-timer-number" aria-label="${this.timeRemaining} seconds remaining">
+            <div class="timer-number-overlay" id="blitz-timer-number" aria-label="${t('blitz.seconds_left', { n: this.timeRemaining })}">
               ${this.timeRemaining}s
             </div>
           </div>
@@ -324,7 +338,7 @@ export class BlitzDossier {
             type="button"
             class="hud-btn blitz-choice-btn btn-choice-0"
             data-choice="0"
-            aria-label="Option 1: ${this.escapeHtml(p.optionA)}"
+            aria-label="${this.escapeHtml(p.optionA)}"
           >
             <span class="choice-key-tag">[1] ←</span>
             <span class="choice-text">${this.escapeHtml(p.optionA)}</span>
@@ -334,7 +348,7 @@ export class BlitzDossier {
             type="button"
             class="hud-btn blitz-choice-btn btn-choice-1"
             data-choice="1"
-            aria-label="Option 2: ${this.escapeHtml(p.optionB)}"
+            aria-label="${this.escapeHtml(p.optionB)}"
           >
             <span class="choice-key-tag">[2] →</span>
             <span class="choice-text">${this.escapeHtml(p.optionB)}</span>
@@ -401,6 +415,13 @@ export class BlitzDossier {
           </div>
         </div>
 
+        ${this.misses.length > 0 ? `
+          <div class="blitz-misses">
+            <h2 class="blitz-misses-title">${t('blitz.misses_title')}</h2>
+            <ul>${this.misses.slice(0, MAX_MISSES_SHOWN).map(m => `<li>${this.escapeHtml(m)}</li>`).join('')}</ul>
+          </div>
+        ` : ''}
+
         <div class="summary-action-cluster">
           <button type="button" class="hud-btn blitz-action-btn btn-restart-blitz" id="btn-restart-blitz" aria-label="${t('blitz.play_again_aria', undefined, 'Play Another Blitz Run')}">
             ${icon('zap')} ${t('blitz.play_again', undefined, 'PLAY AGAIN')}
@@ -437,6 +458,8 @@ export class BlitzDossier {
     this.maxStreak = 0;
     this.correctCount = 0;
     this.totalAnswered = 0;
+    this.isNewHighScore = false;
+    this.misses = [];
     this.isProcessingAnswer = false;
 
     this.currentPrompt = this.generatePrompt();
@@ -517,6 +540,8 @@ export class BlitzDossier {
     this.teardownTimer();
     this.state = 'FINISHED';
 
+    // Decided once, before the new score is saved, so the summary can still show the record
+    this.isNewHighScore = this.score > this.highScore;
     const stats = this.calculateFinalStats();
 
     if (stats.isNewHighScore) {
@@ -525,8 +550,11 @@ export class BlitzDossier {
 
     // Award XP and log activity to RPG progression engine
     try {
-      ProgressionEngine.addXP(stats.xpEarned);
-      ProgressionEngine.recordActivity('srs', stats.correctCount);
+      if (stats.totalAnswered > 0) {
+        ProgressionEngine.addXP(stats.xpEarned);
+        ProgressionEngine.recordActivity('srs', stats.correctCount);
+        recordCompletedSession();
+      }
     } catch {
       // Progression engine integration guard
     }
@@ -535,17 +563,12 @@ export class BlitzDossier {
     ParticleCanvas.burst(window.innerWidth / 2, window.innerHeight / 2, 90);
     AudioSynthesizer.play('tour-fanfare');
 
-    if (this.onBatchComplete) {
-      this.onBatchComplete();
-    }
-
     this.render();
   }
 
   private calculateFinalStats(): BlitzStats {
     const accuracy = this.totalAnswered > 0 ? Math.round((this.correctCount / this.totalAnswered) * 100) : 0;
-    const xpEarned = Math.max(10, Math.floor(this.score / 50) + this.correctCount * 5);
-    const isNewHighScore = this.score > this.highScore && this.score > 0;
+    const xpEarned = Math.floor(this.score / 50) + this.correctCount * 5;
 
     return {
       score: this.score,
@@ -554,7 +577,7 @@ export class BlitzDossier {
       accuracy,
       maxStreak: this.maxStreak,
       xpEarned,
-      isNewHighScore
+      isNewHighScore: this.isNewHighScore
     };
   }
 
@@ -597,6 +620,7 @@ export class BlitzDossier {
       }
     } else {
       this.streak = 0;
+      this.misses.push(why);
       if (chosenBtn) {
         chosenBtn.classList.add('flash-wrong');
       }
@@ -609,8 +633,9 @@ export class BlitzDossier {
     this.updateHUDValues();
 
     // Advance to next prompt with brief visual settle delay
+    const answered = this.currentPrompt;
     setTimeout(() => {
-      if (this.state === 'RUNNING') {
+      if (this.state === 'RUNNING' && this.currentPrompt === answered) {
         this.currentPrompt = this.generatePrompt();
         const cardMount = this.container.querySelector('#blitz-card-mount');
         if (cardMount) {
@@ -619,7 +644,7 @@ export class BlitzDossier {
         }
       }
       this.isProcessingAnswer = false;
-    }, 140);
+    }, isCorrect ? NEXT_AFTER_RIGHT_MS : NEXT_AFTER_MISS_MS);
   }
 
   private updateHUDValues(): void {
@@ -677,8 +702,8 @@ export class BlitzDossier {
       return {
         id: 'blitz-fallback',
         category: 'collocation-stem',
-        promptTitle: 'RAPID FLASH COLLOCATION',
-        stem: 'Complete the phrase meaning <em>"phạm sai lầm"</em>: <br/><strong class="stem-highlight">_____ a mistake</strong>',
+        promptTitle: t('blitz.kind_pair'),
+        stem: `${t('blitz.ask_pair', { meaning: '<em>"phạm sai lầm"</em>' })}<br/><strong class="stem-highlight">_____ a mistake</strong>`,
         optionA: 'make',
         optionB: 'do',
         correctIndex: 0,
@@ -688,7 +713,7 @@ export class BlitzDossier {
     return {
       id: 'blitz-fallback-en',
       category: 'collocation-stem',
-      promptTitle: 'Collocation · Complete the pair',
+      promptTitle: t('blitz.kind_pair'),
       stem: 'Choose the natural verb for: <br/><strong class="stem-highlight">_____ a mistake</strong>',
       optionA: 'make',
       optionB: 'do',
@@ -713,7 +738,8 @@ export class BlitzDossier {
 
   /** 1. Collocation completion: blank the verb; the decoy is another common collocation verb that is wrong here. */
   private collocationStemPrompt(): BlitzPrompt | null {
-    const item = collocationsData[Math.floor(Math.random() * collocationsData.length)];
+    const pool = nearLearner(collocationsData);
+    const item = pool[Math.floor(Math.random() * pool.length)];
     const words = item.phrase.trim().split(/\s+/);
     const verb = words[0].toLowerCase();
     if (words.length < 2 || !BLANKABLE_VERBS.has(verb)) return null;
@@ -731,17 +757,18 @@ export class BlitzDossier {
 
     return this.twoChoice(
       'collocation-stem',
-      'Collocation · Complete the pair',
-      `Complete the phrase meaning <em>"${this.escapeHtml(item.vietnamese)}"</em>: <br/><strong class="stem-highlight">_____ ${this.escapeHtml(rest)}</strong>`,
+      t('blitz.kind_pair'),
+      `${t('blitz.ask_pair', { meaning: `<em>"${this.escapeHtml(item.vietnamese)}"</em>` })}<br/><strong class="stem-highlight">_____ ${this.escapeHtml(rest)}</strong>`,
       words[0],
       decoy,
-      `Accurate collocation: "${item.phrase}" (${item.vietnamese}).`
+      `${item.phrase}: ${item.vietnamese}`
     );
   }
 
   /** 2. Meaning identification: the decoy is a related collocation (shared word, same category/level) with a different meaning. */
   private collocationMeaningPrompt(): BlitzPrompt | null {
-    const target = collocationsData[Math.floor(Math.random() * collocationsData.length)];
+    const near = nearLearner(collocationsData);
+    const target = near[Math.floor(Math.random() * near.length)];
     const [decoy] = pickDecoys(target, collocationsData, 1, {
       answer: c => c.vietnamese,
       text: c => c.phrase,
@@ -751,19 +778,17 @@ export class BlitzDossier {
 
     return this.twoChoice(
       'collocation-vn',
-      'Collocation · Pick the meaning',
-      `Select the idiomatic Vietnamese meaning for: <br/><strong class="stem-highlight">${this.escapeHtml(target.phrase)}</strong>`,
+      t('blitz.kind_meaning'),
+      `${t('blitz.ask_meaning')}<br/><strong class="stem-highlight">${this.escapeHtml(target.phrase)}</strong>`,
       target.vietnamese,
       decoy.vietnamese,
-      `"${target.phrase}" translates naturally to "${target.vietnamese}". "${decoy.phrase}" means "${decoy.vietnamese}".`
+      `${target.phrase}: ${target.vietnamese}`
     );
   }
 
   /** 3. Definition match: filter near learner CEFR (±1), skip definitions that contain the word; decoy matches type, length, and root. */
   private vocabDefinitionPrompt(): BlitzPrompt | null {
-    const learnerIdx = cefrIndex(StorageManager.getLearnerLevel() || 'B2');
-    const nearPool = vocabularyData.filter(v => isCefr(v.cefrLevel) && Math.abs(cefrIndex(v.cefrLevel as Cefr) - learnerIdx) <= 1);
-    const pool = nearPool.length >= 10 ? nearPool : vocabularyData;
+    const pool = nearLearner(vocabularyData);
     const target = pool[Math.floor(Math.random() * pool.length)];
     if (!target.definition || definitionLeaksWord(target.definition, target.wordOrChunk)) return null;
     const wordCount = (v: { wordOrChunk: string }) => v.wordOrChunk.trim().split(/\s+/).length;
@@ -780,11 +805,11 @@ export class BlitzDossier {
 
     return this.twoChoice(
       'vocab-definition',
-      `${target.cefrLevel || 'LEXICON'} · DEFINITION MATCH`,
-      `Which term fits: <em class="stem-definition">"${this.escapeHtml(target.definition)}"</em>&#8288;?`,
+      `${target.cefrLevel} · ${t('blitz.kind_definition')}`,
+      `${t('blitz.ask_definition')} <em class="stem-definition">"${this.escapeHtml(target.definition)}"</em>`,
       target.wordOrChunk,
       decoy.wordOrChunk,
-      `"${target.wordOrChunk}" — ${target.definition} (${target.vietnamese}).`
+      `${target.wordOrChunk}: ${I18n.getLocale() === 'vi' ? target.vietnamese : target.definition}`
     );
   }
 
@@ -842,15 +867,12 @@ export class BlitzDossier {
 
   public async canDeactivate(): Promise<boolean> {
     if (this.state !== 'RUNNING') return true;
-    const isVi = I18n.getLocale() === 'vi';
     this.teardownTimer();
     const leave = await HeaderHUD.showConfirmDialog({
-      title: isVi ? 'XÁC NHẬN THOÁT BLITZ' : 'EXIT SPEED BLITZ',
-      message: isVi
-        ? 'Bạn đang trong lượt chạy Speed Blitz 60 giây. Nếu thoát lúc này, kết quả của vòng chơi sẽ bị huỷ.\nBạn có chắc chắn muốn thoát không?'
-        : 'A 60-second Speed Blitz sprint is in progress. Exiting now will cancel this run.\nAre you sure you want to exit?',
-      confirmText: isVi ? 'Thoát' : 'Exit',
-      cancelText: isVi ? 'Tiếp tục' : 'Continue',
+      title: t('blitz.exit_title'),
+      message: t('blitz.exit_message'),
+      confirmText: t('blitz.exit_confirm'),
+      cancelText: t('blitz.exit_cancel'),
       type: 'warning'
     });
     if (!leave && this.state === 'RUNNING') this.runTimer();
