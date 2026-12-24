@@ -10,6 +10,7 @@ import { StorageManager } from '../utils/storage';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { UndoManager } from '../core/undo-manager';
 import { AcousticHaptics } from '../core/acoustic-haptics';
+import { HapticEngine } from '../core/haptic-engine';
 import vocabularyData from '../assets/data/vocabulary.json';
 import collocationsData from '../assets/data/collocations.json';
 import { t } from '../core/i18n';
@@ -151,7 +152,7 @@ export class LexiconDrawer {
           id: item.id,
           word: item.wordOrChunk,
           ipa: item.ipa || '',
-          pos: item.mode === 'PARTICLE_LAB' ? 'phrasal verb' : (item.breakdown?.suffix?.includes('adjective') ? 'adj.' : (item.breakdown?.suffix?.includes('noun') ? 'noun' : (item.partOfSpeech || 'adj.'))),
+          pos: item.partOfSpeech || (item.mode === 'PARTICLE_LAB' ? 'phrasal verb' : ''),
           root: item.breakdown?.root || item.breakdown?.morphologyAnalysis || '',
           definition: item.definition || '',
           vietnamese: item.vietnamese || '',
@@ -658,9 +659,6 @@ export class LexiconDrawer {
 
     // Part of speech formatting (clean, lowercase, e.g. "adj.")
     let posStr = (entry.pos && entry.pos !== 'word') ? entry.pos : (entry.partOfSpeech && entry.partOfSpeech !== 'word' ? entry.partOfSpeech : '');
-    if (!posStr || posStr === 'word') {
-      posStr = entry.word.endsWith('al') || entry.word.endsWith('ic') || entry.word.endsWith('ous') ? 'adj.' : 'adj.';
-    }
     this.posEl.textContent = posStr.toLowerCase();
 
     // CEFR Level Chip
@@ -785,7 +783,7 @@ export class LexiconDrawer {
       this.srsBtn.disabled = true;
 
       const dueDate = new Date(existing.dueDate);
-      const isDue = existing.dueDate <= Date.now();
+      const isDue = existing.dueDate <= Date.now() || existing.interval < 1;
       const statusText = isDue
         ? t('lexicon.status_due_today', { reps: existing.repetitions }, `Status: Due for review today (Reps: ${existing.repetitions})`)
         : t('lexicon.status_next_review', { days: existing.interval, date: dueDate.toLocaleDateString() }, `Status: Next review in ${existing.interval}d (${dueDate.toLocaleDateString()})`);
@@ -843,7 +841,7 @@ export class LexiconDrawer {
 
     // Haptic pulse if supported
     if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
-      try { navigator.vibrate(30); } catch { /* noop */ }
+      HapticEngine.trigger('medium');
     }
   }
 

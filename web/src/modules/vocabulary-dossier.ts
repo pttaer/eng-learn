@@ -27,6 +27,11 @@ const getModeLabel = (m: string): string => {
   return (MODE_TABS[m] || prettyMode(m)).replace(/^Mode [A-C]: /, '');
 };
 
+/** "noun, verb" -> "danh từ, động từ" in the Vietnamese interface. */
+const wordClassLabel = (pos: string | undefined): string =>
+  (pos || '').split(',').map(p => p.trim()).filter(Boolean)
+    .map(p => t(`pos.${p.replace(/ /g, '_')}`, undefined, p)).join(', ');
+
 export interface VocabItem {
   id: string;
   mode: VocabMode;
@@ -37,6 +42,7 @@ export interface VocabItem {
   ipa: string;
   vietnamese: string;
   contextSentence: string;
+  partOfSpeech?: string;
   breakdown: any;
   isRemindCandidate?: boolean;
 }
@@ -44,7 +50,7 @@ export interface VocabItem {
 export class VocabularyDossier {
   private container: HTMLElement;
   private allDeck: VocabItem[];
-  private activeMode: VocabMode = 'ROOT_FORGE';
+  private activeMode: VocabMode = 'CEFR_ASCENT';
   private activeLevel: Cefr;
   private currentList: VocabItem[] = [];
   private currentIndex: number = 0;
@@ -180,7 +186,6 @@ export class VocabularyDossier {
     if (this.currentList.length === 0) {
       slot.innerHTML = `
         <div class="empty-state-notice">
-          <div class="telemetry-label">[TIER DEPLETED]</div>
           <p>${t('vocab.empty_tier')}</p>
         </div>
       `;
@@ -196,87 +201,49 @@ export class VocabularyDossier {
       statusBadge = srsState.repetitions >= 3 ? 'MASTERED' : 'REVIEW';
     }
 
-    let categoryLabel = `${item.mode.replace('_', ' ')} · ${item.cefrLevel}`;
+    let categoryLabel = `${getModeLabel(item.mode)} · ${item.cefrLevel}`;
     if (isRemind) {
       categoryLabel = t('vocab.surprise_remind');
     }
 
-    let backSubText = '';
+    const b = item.breakdown || {};
+    const asList = (value: unknown): string[] =>
+      (Array.isArray(value) ? value : String(value ?? '').split(',')).map(v => String(v).trim()).filter(v => v && v !== '-');
+    const chips = (value: unknown): string =>
+      asList(value).map(v => `<span class="morph-chip">${this.escapeHtml(v)}</span>`).join(' ');
+    const row = (label: string, html: string, itemClass = '', valueClass = ''): string => html ? `
+          <div class="morph-item ${itemClass}">
+            <span class="morph-label">${label}</span>
+            <span class="morph-val ${valueClass}">${html}</span>
+          </div>` : '';
+
+    const wordClass = [wordClassLabel(item.partOfSpeech), item.cefrLevel, b.register].filter(Boolean).join(' · ');
+    const rows = [
+      row(t('vocab.lbl_class', undefined, 'Word class'), this.escapeHtml(wordClass)),
+      row(t('vocab.lbl_collocates', undefined, 'Collocations'), this.escapeHtml(asList(b.collocates).join(', '))),
+      row(t('vocab.lbl_synonyms', undefined, 'Synonyms'), chips(b.synonyms), 'morph-family', 'morph-chips')
+    ];
     if (item.mode === 'ROOT_FORGE') {
-      const b = item.breakdown || {};
-      const familyChips = Array.isArray(b.derivationalFamily)
-        ? b.derivationalFamily.map((fam: string) => `<span class="morph-chip">${this.escapeHtml(fam)}</span>`).join(' ')
-        : this.escapeHtml(b.derivationalFamily || '—');
-
-      backSubText = `
-        <div class="morph-breakdown-box">
-          <div class="morph-item morph-prefix">
-            <span class="morph-label">${t('vocab.lbl_prefix', undefined, 'Prefix')}</span>
-            <span class="morph-val">${this.escapeHtml(b.prefix || t('vocab.lbl_none', undefined, 'None'))}</span>
-          </div>
-          <div class="morph-item morph-root">
-            <span class="morph-label">${t('vocab.lbl_root', undefined, 'Root')}</span>
-            <span class="morph-val highlight-root">${this.escapeHtml(b.root || '—')}</span>
-          </div>
-          <div class="morph-item morph-suffix">
-            <span class="morph-label">${t('vocab.lbl_suffix', undefined, 'Suffix')}</span>
-            <span class="morph-val">${this.escapeHtml(b.suffix || t('vocab.lbl_none', undefined, 'None'))}</span>
-          </div>
-          <div class="morph-item morph-family">
-            <span class="morph-label">${t('vocab.lbl_family', undefined, 'Family')}</span>
-            <span class="morph-val morph-chips">${familyChips}</span>
-          </div>
-          <div class="morph-item morph-analysis">
-            <span class="morph-label">${t('vocab.lbl_analysis', undefined, 'Analysis')}</span>
-            <span class="morph-val">${this.escapeHtml(b.morphologyAnalysis || '—')}</span>
-          </div>
-        </div>
-      `;
-    } else if (item.mode === 'CEFR_ASCENT') {
-      const b = item.breakdown || {};
-      const synonymsChips = Array.isArray(b.synonyms)
-        ? b.synonyms.map((syn: string) => `<span class="morph-chip">${this.escapeHtml(syn)}</span>`).join(' ')
-        : this.escapeHtml(b.synonyms || '—');
-
-      backSubText = `
-        <div class="morph-breakdown-box">
-          <div class="morph-item">
-            <span class="morph-label">CEFR</span>
-            <span class="morph-val">${this.escapeHtml(b.cefrRank || '')} · ${this.escapeHtml(b.register || '')}</span>
-          </div>
-          <div class="morph-item">
-            <span class="morph-label">${t('vocab.lbl_collocates', undefined, 'Collocations')}</span>
-            <span class="morph-val">${this.escapeHtml(Array.isArray(b.collocates) ? b.collocates.join(', ') : (b.collocates || '—'))}</span>
-          </div>
-          <div class="morph-item morph-family">
-            <span class="morph-label">${t('vocab.lbl_synonyms', undefined, 'Synonyms')}</span>
-            <span class="morph-val morph-chips">${synonymsChips}</span>
-          </div>
-        </div>
-      `;
+      const affix = (value: unknown): string => /^none\b/i.test(String(value ?? '')) ? '' : this.escapeHtml(value);
+      rows.push(
+        row(t('vocab.lbl_prefix', undefined, 'Prefix'), affix(b.prefix), 'morph-prefix'),
+        row(t('vocab.lbl_root', undefined, 'Root'), this.escapeHtml(b.root), 'morph-root', 'highlight-root'),
+        row(t('vocab.lbl_suffix', undefined, 'Suffix'), affix(b.suffix), 'morph-suffix'),
+        row(t('vocab.lbl_family', undefined, 'Family'), chips(b.derivationalFamily), 'morph-family', 'morph-chips'),
+        b.morphologyAnalysis === b.root ? '' : row(t('vocab.lbl_analysis', undefined, 'Analysis'), this.escapeHtml(b.morphologyAnalysis), 'morph-analysis')
+      );
     } else if (item.mode === 'PARTICLE_LAB') {
-      const b = item.breakdown || {};
-      backSubText = `
-        <div class="morph-breakdown-box">
-          <div class="morph-item">
-            <span class="morph-label">${t('vocab.lbl_verb', undefined, 'Verb')}</span>
-            <span class="morph-val">${this.escapeHtml(b.verb || '—')}</span>
-          </div>
-          <div class="morph-item morph-root">
-            <span class="morph-label">${t('vocab.lbl_particle', undefined, 'Particle')}</span>
-            <span class="morph-val highlight-root">[ ${this.escapeHtml(b.particle || '—')} ]</span>
-          </div>
-          <div class="morph-item">
-            <span class="morph-label">${t('vocab.lbl_archetype', undefined, 'Meaning')}</span>
-            <span class="morph-val">${this.escapeHtml(b.semanticArchetype || '—')}</span>
-          </div>
-          <div class="morph-item morph-analysis">
-            <span class="morph-label">${t('vocab.lbl_logic', undefined, 'Usage')}</span>
-            <span class="morph-val">${this.escapeHtml(b.particleLogic || '—')}</span>
-          </div>
+      rows.push(
+        row(t('vocab.lbl_verb', undefined, 'Verb'), this.escapeHtml(b.verb)),
+        row(t('vocab.lbl_particle', undefined, 'Particle'), this.escapeHtml(b.particle), 'morph-root', 'highlight-root'),
+        row(t('vocab.lbl_archetype', undefined, 'Meaning'), this.escapeHtml(b.semanticArchetype)),
+        row(t('vocab.lbl_logic', undefined, 'Usage'), this.escapeHtml(b.particleLogic), 'morph-analysis')
+      );
+    }
+    const backSubText = `
+        <div class="morph-breakdown-box">${rows.join('')}
         </div>
       `;
-    }
 
     this.currentCardHandle = AtomicCard.create({
       id: item.id,
@@ -315,6 +282,7 @@ export class VocabularyDossier {
     StorageManager.setCardState(cardId, nextCardState);
 
     const prevIndex = this.currentIndex;
+    const prevList = this.currentList;
     UndoManager.register(t('vocab.rated_undo'), () => {
       const state = StorageManager.loadState();
       if (srsState) {
@@ -325,11 +293,20 @@ export class VocabularyDossier {
       StorageManager.saveState(state);
       this.reviewCountInRun = Math.max(0, this.reviewCountInRun - 1);
       this.currentIndex = prevIndex;
+      this.currentList = prevList;
       this.renderCurrentCard();
       this.updateProgressCounters();
     });
 
     this.reviewCountInRun += 1;
+
+    // Forgotten cards come back a few cards later
+    if (rating === 'again' && !this.activeRemindCard) {
+      this.currentList = SRSEngine.requeue(this.currentList, this.currentIndex);
+      this.renderCurrentCard();
+      this.updateProgressCounters();
+      return;
+    }
 
     // Roguelike surprise encounter logic:
     // Approximately every 7-10 reviews, roll chance to drop a Remind Card if not currently in one

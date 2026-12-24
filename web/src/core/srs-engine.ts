@@ -27,6 +27,8 @@ export interface SRSDeckItem {
 }
 
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+const RELEARN_MS = 10 * 60 * 1000;
+const REQUEUE_GAP = 4;
 const TWO_HOURS_MS = 2 * 60 * 60 * 1000;
 const MIN_EASE_FACTOR = 1.3;
 const DEFAULT_EASE_FACTOR = 2.5;
@@ -106,7 +108,7 @@ export class SRSEngine {
 
   /**
    * Calculates next SM-2 interval and updates card state based on user rating.
-   * Rating 'again': Resets repetitions to 0, interval to 1 day, decreases EF.
+   * Rating 'again': Resets repetitions to 0, due again in 10 minutes, decreases EF.
    * Rating 'good': Increments repetitions, calculates exponential interval, increases EF.
    */
   public static rateCard(
@@ -126,11 +128,11 @@ export class SRSEngine {
     if (rating === 'again') {
       // Lapse occurred: Reset streak
       state.repetitions = 0;
-      state.interval = 1;
+      state.interval = 0;
       state.totalLapses += 1;
       // Decrease ease factor, bounded at minimum 1.3
       state.easeFactor = Math.max(MIN_EASE_FACTOR, Number((state.easeFactor - 0.2).toFixed(2)));
-      state.dueDate = now + (1 * ONE_DAY_MS);
+      state.dueDate = now + RELEARN_MS;
     } else {
       // Successful recall ('good')
       if (state.repetitions === 0) {
@@ -146,6 +148,17 @@ export class SRSEngine {
     }
 
     return state;
+  }
+
+  /**
+   * Moves a forgotten card a few places later so it returns in the same session.
+   * The next card slides into `index`; the last card stays where it is.
+   */
+  public static requeue<T>(list: T[], index: number): T[] {
+    const next = [...list];
+    const [card] = next.splice(index, 1);
+    next.splice(Math.min(index + REQUEUE_GAP, next.length), 0, card);
+    return next;
   }
 
   /**
@@ -202,7 +215,7 @@ export class SRSEngine {
         itemLevel = item.level;
       } else if (item.category) {
         const cat = String(item.category).toUpperCase();
-        if (cat === 'EVERYDAY') itemLevel = 1;
+        if (cat === 'EVERYDAY' || cat === 'CONVERSATION') itemLevel = 1;
         else if (cat === 'BUSINESS') itemLevel = 2;
         else if (cat === 'ACADEMIC') itemLevel = 3;
         else if (cat === 'IDIOMS') itemLevel = 4;

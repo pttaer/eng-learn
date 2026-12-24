@@ -16,14 +16,24 @@ import { TensesDossier } from './tenses-dossier';
 
 export type GrammarMode = string;
 
-const MODE_TABS: Record<string, string> = {
-  INVERSION_EMPHASIS: 'Inversion',
-  SUBJUNCTIVE_UNREAL: 'Subjunctive',
-  CLAUSAL_CONDENSATION: 'Condensation',
-  SYNTACTIC_PRECISION: 'Mode D: Precision'
-};
+const prettyMode = (m: string): string => t(`grammar.mode_${m.toLowerCase()}`, undefined,
+  m.split('_').map(w => w.charAt(0) + w.slice(1).toLowerCase()).join(' '));
 
-const prettyMode = (m: string) => m.split('_').map(w => w.charAt(0) + w.slice(1).toLowerCase()).join(' ');
+/** Same sentence once case, punctuation and common short forms are set aside. */
+function sameSentence(a: string, b: string): boolean {
+  const plain = (text: string) => text
+    .toLowerCase()
+    .replace(/[’‘]/g, "'")
+    .replace(/\bcan't\b/g, 'can not').replace(/\bcannot\b/g, 'can not').replace(/\bwon't\b/g, 'will not')
+    .replace(/n't\b/g, ' not').replace(/'ll\b/g, ' will').replace(/'re\b/g, ' are').replace(/'ve\b/g, ' have').replace(/\bi'm\b/g, 'i am')
+    .replace(/\b(it|he|she|that|there|what|where|who)'s\b/g, '$1 is')
+    .replace(/[^a-z0-9' ]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  // "I'd" is "I would" or "I had", so either full form counts
+  const readings = (text: string) => [plain(text).replace(/'d\b/g, ' would'), plain(text).replace(/'d\b/g, ' had')];
+  return readings(a).some(form => readings(b).includes(form));
+}
 
 export interface GrammarItem {
   id: string;
@@ -136,7 +146,7 @@ export class GrammarDossier {
       <div class="dossier-control-bar">
         <div class="grammar-mode-tabs">
           <button type="button" class="ui-filter-pill btn-grammar-topic-pill">
-            <span>${MODE_TABS[this.activeMode] || prettyMode(this.activeMode)} ▾</span>
+            <span>${prettyMode(this.activeMode)} ▾</span>
           </button>
         </div>
       </div>
@@ -177,7 +187,7 @@ export class GrammarDossier {
           }] : []),
           ...modes.map(m => ({
             id: m,
-            label: MODE_TABS[m] || prettyMode(m),
+            label: prettyMode(m),
             active: this.activeMode === m,
             onSelect: () => {
               this.activeMode = m;
@@ -376,7 +386,8 @@ export class GrammarDossier {
       const accuracyPct = maxLen === 0 ? 100 : Math.round((matchCount / maxLen) * 100);
       const isCaseInsensitiveExact = cleanUser.toLowerCase() === cleanTarget.toLowerCase() ||
         cleanUser.toLowerCase().replace(/[.,!?;:]$/, '') === cleanTarget.toLowerCase().replace(/[.,!?;:]$/, '');
-      const isSuccess = isCaseInsensitiveExact || accuracyPct >= 90;
+      // One missing "-s" is the point of many cards, so close is not enough
+      const isSuccess = isCaseInsensitiveExact || sameSentence(cleanUser, cleanTarget);
 
       const diffHtml = this.formatInlineDiffHtml(diffTokens);
 
@@ -384,7 +395,7 @@ export class GrammarDossier {
         diffFeedback.className = 'grammar-diff-feedback grammar-diff-preview match-success';
         diffFeedback.innerHTML = `
           <div class="diff-result-header" style="color: var(--good); font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
-            ${icon('zap', 14)} SYNTACTIC RESOLUTION VERIFIED (${isCaseInsensitiveExact ? 100 : accuracyPct}% MATCH)
+            ${icon('zap', 14)} ${t('grammar.answer_right')}
           </div>
           <div class="diff-tokens-stream">${diffHtml}</div>
         `;
@@ -398,7 +409,7 @@ export class GrammarDossier {
         diffFeedback.className = 'grammar-diff-feedback grammar-diff-preview match-mismatch';
         diffFeedback.innerHTML = `
           <div class="diff-result-header" style="color: var(--warning); font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
-            SYNTACTIC MISMATCH (${accuracyPct}% MATCH) — REVIEW REPAIR TOKENS:
+            ${t('grammar.answer_close', { pct: accuracyPct })}
           </div>
           <div class="diff-tokens-stream">${diffHtml}</div>
         `;
@@ -482,6 +493,13 @@ export class GrammarDossier {
     const streakEl = this.container.querySelector('.streak-counter');
     if (streakEl) {
       streakEl.textContent = t('grammar.transformations_count', { count: this.reviewCountInRun }, `${this.reviewCountInRun} REWRITES`);
+    }
+
+    // Forgotten cards come back a few cards later
+    if (rating === 'again') {
+      this.currentList = SRSEngine.requeue(this.currentList, this.currentIndex);
+      this.renderCurrentCard();
+      return;
     }
 
     // Standard progression

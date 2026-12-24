@@ -1,4 +1,5 @@
 import { Cefr } from '../core/cefr';
+import { orderForLearner } from '../core/level-filter';
 import { icon } from '../utils/icons';
 import { AtomicCard } from '../core/atomic-card';
 import { SRSEngine } from '../core/srs-engine';
@@ -19,7 +20,7 @@ export interface CollocationItem {
   index: number;
   phrase: string;
   vietnamese: string;
-  category: 'EVERYDAY' | 'BUSINESS' | 'ACADEMIC' | 'IDIOMS';
+  category: 'CONVERSATION' | 'EVERYDAY' | 'BUSINESS' | 'ACADEMIC' | 'IDIOMS';
   example?: string;
   cefrLevel: Cefr;
 }
@@ -69,7 +70,10 @@ export class CollocationsDossier {
   }
 
   private filterCards(): void {
-    const rawDeck = collocationsData as CollocationItem[];
+    // Practice follows the learner's level; the dictionary keeps its fixed order
+    const rawDeck = this.viewMode === 'drill'
+      ? orderForLearner(collocationsData as CollocationItem[], StorageManager.getSkillLevel('vocab'), item => item.category)
+      : collocationsData as CollocationItem[];
     let list: CollocationItem[] = [];
 
     if (this.viewMode === 'drill' && this.activeCategory === 'DUE') {
@@ -124,7 +128,7 @@ export class CollocationsDossier {
       <div class="dossier-control-bar">
         <div class="collocations-category-tabs">
           <button type="button" class="ui-filter-pill btn-colloc-filter-pill">
-            <span>${t('common.filter', undefined, 'Filter')}: ${this.activeCategory === 'DUE' ? t('colloc.srs_due') : this.activeCategory === 'ALL' ? t('category.all_categories') : this.activeCategory === 'EVERYDAY' ? t('category.everyday') : this.activeCategory === 'BUSINESS' ? t('category.business') : this.activeCategory === 'ACADEMIC' ? t('category.academic') : t('category.idioms')} ▾</span>
+            <span>${t('common.filter', undefined, 'Filter')}: ${this.activeCategory === 'DUE' ? t('colloc.srs_due') : this.activeCategory === 'ALL' ? t('category.all_categories') : t(`category.${this.activeCategory.toLowerCase()}`)} ▾</span>
           </button>
         </div>
         <div class="control-row">
@@ -207,7 +211,7 @@ export class CollocationsDossier {
                   <tr class="lexicon-row" data-id="${item.id}">
                     <td class="lexicon-col-index">${String(item.index).padStart(4, '0')}</td>
                     <td class="lexicon-col-phrase"><strong>${this.escapeHtml(item.phrase)}</strong></td>
-                    <td class="lexicon-col-cat"><span class="colloc-cat-badge cat-${item.category.toLowerCase()}">${item.category}</span></td>
+                    <td class="lexicon-col-cat"><span class="colloc-cat-badge cat-${item.category.toLowerCase()}">${t(`category.${item.category.toLowerCase()}`)}</span></td>
                     <td class="lexicon-col-vn">${this.escapeHtml(item.vietnamese)}${item.example ? `<div class="colloc-example">${this.escapeHtml(item.example)}</div>` : ''}</td>
                     <td class="lexicon-col-audio">
                       <button class="hud-btn btn-speak-colloc" data-phrase="${this.escapeHtml(item.phrase)}" title="${t('colloc.listen_title', { phrase: item.phrase }, `Listen to pronunciation [${item.phrase}]`)}" aria-label="${t('action.pronounce', undefined, 'Listen to pronunciation')}">${icon('volume')}</button>
@@ -256,6 +260,7 @@ export class CollocationsDossier {
       const cats = [
         ...(this.viewMode === 'drill' ? [{ id: 'DUE', label: t('colloc.srs_due') }] : []),
         { id: 'ALL', label: t('category.all_categories') },
+        { id: 'CONVERSATION', label: t('category.conversation') },
         { id: 'EVERYDAY', label: t('category.everyday') },
         { id: 'BUSINESS', label: t('category.business') },
         { id: 'ACADEMIC', label: t('category.academic') },
@@ -370,7 +375,10 @@ export class CollocationsDossier {
   }
 
   private navigateCard(delta: number): void {
-    if (this.currentList.length === 0) return;
+    if (this.currentList.length === 0) {
+      this.renderCurrentCard();
+      return;
+    }
     this.currentIndex = (this.currentIndex + delta + this.currentList.length) % this.currentList.length;
     this.renderCurrentCard();
     const counter = this.container.querySelector('.card-counter');
@@ -407,7 +415,7 @@ export class CollocationsDossier {
     this.currentCardHandle = AtomicCard.create({
       id: item.id,
       pillar: 'COLLOC',
-      category: item.category,
+      category: `${t(`category.${item.category.toLowerCase()}`)} · ${item.cefrLevel}`,
       indexStr: `${this.currentIndex + 1} / ${this.currentList.length}`,
       statusBadge,
       hideFrontRating: true,
@@ -419,7 +427,7 @@ export class CollocationsDossier {
         promptLabel: t('colloc.meaning_label', undefined, 'TARGET MEANING & USAGE'),
         vietnamese: item.vietnamese,
         example: item.example ? `“${this.escapeHtml(item.example)}”` : undefined,
-        subText: `Core Category: ${item.category}`
+        subText: t(`category.${item.category.toLowerCase()}`)
       },
       audioText: item.phrase,
       onRate: (rating: 'again' | 'good') => {
@@ -445,14 +453,27 @@ export class CollocationsDossier {
       SkillTreeEngine.advanceBranchMastery('collocations', levelToAdvance, 5);
     }
 
-    // If reviewing in DUE queue and completed all
+    const position = this.currentList.findIndex(i => i.id === cardId);
+    if (rating === 'again' && position >= 0) {
+      this.currentList = SRSEngine.requeue(this.currentList, position);
+      this.navigateCard(0);
+      return;
+    }
+
+    // A due card leaves the queue once remembered; the batch ends when none are left
     if (this.activeCategory === 'DUE') {
-      this.filterCards();
-      if (this.currentList.length === 0 && this.onBatchComplete) {
-        SkillTreeEngine.advanceBranchMastery('collocations', levelToAdvance, 5);
-        this.onBatchComplete();
+      this.currentList = this.currentList.filter(i => i.id !== cardId);
+      if (this.currentList.length === 0) {
+        this.filterCards();
+        this.navigateCard(0);
+        if (this.onBatchComplete) {
+          SkillTreeEngine.advanceBranchMastery('collocations', levelToAdvance, 5);
+          this.onBatchComplete();
+        }
         return;
       }
+      this.navigateCard(0);
+      return;
     }
 
     // Auto advance to next card

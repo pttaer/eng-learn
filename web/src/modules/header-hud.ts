@@ -3,6 +3,7 @@ import { AcousticHaptics } from '../core/acoustic-haptics';
 import { Cefr, CEFR_ORDER, CEFR_LABELS } from '../core/cefr';
 import { icon } from '../utils/icons';
 import { getParentHub, HubTabId, isHubUnlocked, RouteId } from '../core/router';
+import { ProfileSyncEngine } from '../core/profile-sync-engine';
 import { StorageManager } from '../utils/storage';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { ProgressionEngine } from '../core/progression-engine';
@@ -571,14 +572,22 @@ export class HeaderHUD {
 
   public static exportUnifiedProfile(silent = false): string {
     AudioSynthesizer.play('click');
-    const jsonStr = StorageManager.exportUnifiedProfile(true);
-    if (!silent) {
-      HeaderHUD.showStatusDialog({
+    const report = (ok: boolean): void => {
+      if (silent) return;
+      HeaderHUD.showStatusDialog(ok ? {
         title: t('hud.profile_exported_title', undefined, 'PROFILE EXPORTED'),
-        message: t('hud.profile_exported_msg', undefined, 'Unified Student Profile (v5) successfully exported to your downloads folder.'),
+        message: t('hud.profile_exported_msg', undefined, 'Backup saved. It holds your progress, notes and settings.'),
         type: 'success'
+      } : {
+        title: t('hud.profile_export_failed_title', undefined, 'BACKUP NOT SAVED'),
+        message: t('hud.profile_export_failed_msg', undefined, 'No file was saved. Please try again.'),
+        type: 'error'
       });
-    }
+    };
+    // Android answers after the learner picks a place to save, or cancels
+    (window as any).__onBackupSaved = report;
+    const jsonStr = StorageManager.exportUnifiedProfile(true);
+    if (ProfileSyncEngine.lastExport !== 'native') report(ProfileSyncEngine.lastExport === 'download');
     return jsonStr;
   }
 
@@ -686,7 +695,7 @@ export class HeaderHUD {
         <div class="modal-scroll-body">
           <div style="font-size: var(--font-h4); line-height: 1.6; color: var(--ink-primary); margin-bottom: 8px; white-space: pre-line;">${options.message}</div>
         </div>
-        <button class="hud-btn btn-status-confirm" style="width: 100%; justify-content: center; padding: 10px 0; margin-top: 12px; font-weight: 700; color: ${typeColor}; border-color: ${typeColor}; border-radius: var(--radius-btn, 10px);">
+        <button class="hud-btn btn-status-confirm" style="width: 100%; justify-content: center; padding: 10px 0; margin-top: 12px; font-weight: 700; color: ${typeColor}; border: none; border-radius: var(--radius-btn, 10px);">
           ${t('common.ok', undefined, 'OK')}
         </button>
       </div>
@@ -761,7 +770,7 @@ export class HeaderHUD {
             <button type="button" class="hud-btn btn-confirm-cancel apple-press" style="width: 100%; min-height: 46px; justify-content: center; padding: 12px; font-weight: 700; background: var(--accent-gold, #f59e0b); color: #080a0f; border: 1px solid var(--accent-gold, #f59e0b); border-radius: var(--radius-btn, 10px);">
               ${cancelLabel}
             </button>
-            <button type="button" class="hud-btn btn-confirm-proceed apple-press" style="width: 100%; min-height: 46px; justify-content: center; padding: 12px; font-weight: 600; color: var(--urgent, #ef4444); border: 1px solid rgba(239, 68, 68, 0.4); border-radius: var(--radius-btn, 10px); background: rgba(239, 68, 68, 0.08);">
+            <button type="button" class="hud-btn btn-confirm-proceed apple-press" style="width: 100%; min-height: 46px; justify-content: center; padding: 12px; font-weight: 600; color: var(--urgent, #ef4444); border: none; border-radius: var(--radius-btn, 10px); background: rgba(239, 68, 68, 0.08);">
               ${confirmLabel}
             </button>
           </div>
