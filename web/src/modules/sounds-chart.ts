@@ -14,6 +14,9 @@ interface Phoneme {
   kind: 'monophthong' | 'diphthong' | 'consonant';
   examples: string[];
   voicing?: 'voiced' | 'voiceless';
+  tipVi?: string;
+  pairs?: [string, string][];
+  practice?: string;
 }
 
 const esc = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
@@ -84,7 +87,7 @@ export function renderSoundsPanel(): HTMLElement {
                 <span>${t('sounds.target_f2', { hz: bioProfile.targetFormants.f2 }, `TARGET F2: ${bioProfile.targetFormants.f2}Hz`)}</span>
               </div>
             ` : ''}
-            ${bioProfile.vietnameseL1Contrast ? `
+            ${bioProfile.vietnameseL1Contrast && !p.tipVi ? `
               <div class="biomechanic-tip">
                 <strong>${t('sounds.vi_tip', undefined, 'Vietnamese Tip:')}</strong> ${esc(bioProfile.vietnameseL1Contrast)}
               </div>
@@ -106,6 +109,17 @@ export function renderSoundsPanel(): HTMLElement {
       <div class="sound-words">${p.examples.map(w => `
         <button type="button" class="sound-word-chip" data-word="${esc(w)}" aria-label="${esc(t('sounds.play_word_aria', { word: w }, `Play ${w}`))}">${esc(w)} <span aria-hidden="true">▶</span></button>`).join('')}
       </div>
+      ${p.tipVi ? `<p class="sound-tip"><strong>${t('sounds.vi_tip', undefined, 'Vietnamese Tip:')}</strong> ${esc(p.tipVi)}</p>` : ''}
+      ${p.pairs?.length ? `
+        <div class="sound-pairs">
+          <strong>${t('sounds.pairs_title')}</strong>
+          ${p.pairs.map(pair => `<div class="sound-pair">${pair.map(w => `<button type="button" class="sound-word-chip" data-word="${esc(w)}" aria-label="${esc(t('sounds.play_word_aria', { word: w }))}">${esc(w)} <span aria-hidden="true">▶</span></button>`).join('')}</div>`).join('')}
+        </div>` : ''}
+      ${p.practice ? `
+        <div class="sound-practice">
+          <strong>${t('sounds.practice_title')}</strong>
+          <button type="button" class="sound-word-chip" data-word="${esc(p.practice)}">${esc(p.practice)} <span aria-hidden="true">▶</span></button>
+        </div>` : ''}
       ${biomechanicHtml}`;
 
     if (scrollDetail) {

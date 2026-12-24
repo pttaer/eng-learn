@@ -1,12 +1,14 @@
-import { t } from '../core/i18n';
+import { getLocale, t } from '../core/i18n';
+import { orderForLearner } from '../core/level-filter';
+import { SkillId, StorageManager } from '../utils/storage';
 import { AcousticHaptics } from '../core/acoustic-haptics';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { attachSwipeCard } from '../core/gesture-kit';
 import { openBottomSheet, renderOverflowButton } from '../core/mobile-ui-kit';
 import { withPreservedScroll } from '../core/preserve-scroll';
 /**
- * Drills route: 36 Cambridge-style practice sets, a phonemic chart (Sounds) and a
- * business email builder (Email). Sets run in-place: answer, check, read the why.
+ * Drills route: short practice sets from A1 to C2, a phonemic chart (Sounds) and an
+ * email builder (Email). Sets run in-place: answer, check, read the why.
  */
 
 import { DrillItem, DrillResponse, DrillSet, DrillSetFile, DrillSkill, isItemCorrect, scoreSet, speakText } from '../core/exercise-engine';
@@ -36,7 +38,31 @@ const SKILLS: { id: DrillSkill | 'all'; label: string }[] = [
   { id: 'writing', label: 'Writing' },
 ];
 
+const SKILL_LEVEL_SOURCE: Record<DrillSkill, SkillId> = {
+  grammar: 'grammar',
+  vocabulary: 'vocab',
+  listening: 'listening',
+  pronunciation: 'speaking',
+  reading: 'reading',
+  writing: 'writing',
+};
+
+/** Explanations have a Vietnamese version; the English one is the fallback. */
+const localised = (english: string, vietnamese?: string): string =>
+  getLocale() === 'vi' && vietnamese ? vietnamese : english;
+
+const skillLabel = (skill: DrillSkill): string =>
+  t(('drills.skill_' + skill) as any, undefined, SKILLS.find(s => s.id === skill)?.label ?? skill);
+
 const esc = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
+
+/** Fixed pseudo-random rank: options look shuffled but do not move when the view redraws. */
+function mixRank(text: string): number {
+  let hash = 2166136261;
+  for (const ch of text) hash = Math.imul(hash ^ ch.charCodeAt(0), 16777619);
+  hash ^= hash >>> 15;
+  return Math.imul(hash, 2246822507) >>> 0;
+}
 
 /** Answer text shown after checking. */
 function answerText(item: DrillItem): string {
@@ -156,6 +182,12 @@ export class DrillsDossier {
     return 'all';
   }
 
+  /** Sets at the learner's level first, then easier, then harder ones; skills take turns. */
+  private setsForLearner(): DrillSet[] {
+    const level = this.skill === 'all' ? StorageManager.getLearnerLevel() : StorageManager.getSkillLevel(SKILL_LEVEL_SOURCE[this.skill]);
+    return orderForLearner(this.sets.filter(s => this.skill === 'all' || s.skill === this.skill), level, s => s.skill);
+  }
+
   private renderDrills(panel: HTMLElement): void {
     if (this.active) {
       panel.innerHTML = this.runnerHtml(this.active);
@@ -166,7 +198,7 @@ export class DrillsDossier {
       if (saved !== 'all') this.skill = saved;
     }
     const curSkill = SKILLS.find(s => s.id === this.skill) || SKILLS[0];
-    const list = this.sets.filter(s => this.skill === 'all' || s.skill === this.skill);
+    const list = this.setsForLearner();
     if (this.selectedSetIdx >= list.length) this.selectedSetIdx = 0;
     const featured = list[this.selectedSetIdx];
 
@@ -180,11 +212,11 @@ export class DrillsDossier {
       ${featured ? `
         <article class="drill-card swipeable-drill-card">
           <div class="drill-card-meta">
-            <span class="drill-kicker">${esc(featured.skill)}</span>
+            <span class="drill-kicker">${esc(skillLabel(featured.skill))}</span>
             <span class="drill-meta-pill">${featured.cefrLevel} · ${featured.minutes} min</span>
           </div>
           <h3 class="drill-card-title">${esc(featured.title)}</h3>
-          <p class="drill-card-objective">${esc(featured.objective)}</p>
+          <p class="drill-card-objective">${esc(localised(featured.objective, featured.objectiveVi))}</p>
           <button type="button" class="ui-primary-cta" data-action="open" data-value="${featured.id}">
             <span>${t('drills.start_btn', undefined, 'Start Drill')}</span>
           </button>
@@ -226,7 +258,7 @@ export class DrillsDossier {
           ...list.map((s, idx) => ({
             id: s.id,
             label: s.title,
-            subtitle: `${s.skill.toUpperCase()} · ${s.cefrLevel} · ${s.minutes} min`,
+            subtitle: `${skillLabel(s.skill)} · ${s.cefrLevel} · ${s.minutes} min`,
             active: idx === this.selectedSetIdx,
             onSelect: () => {
               this.selectedSetIdx = idx;
@@ -282,7 +314,7 @@ export class DrillsDossier {
       </div>
       <div class="drill-runner-intro">
         <h3 class="drill-card-title">${esc(set.title)}</h3>
-        <p class="drill-card-objective">${esc(set.objective)}</p>
+        <p class="drill-card-objective">${esc(localised(set.objective, set.objectiveVi))}</p>
       </div>
       ${passage}
       <div class="drill-items">${set.items.map((item, n) => this.itemHtml(item, n)).join('')}</div>
@@ -322,8 +354,7 @@ export class DrillsDossier {
           </div>`;
         break;
       case 'match': {
-        const rights = item.pairs.map(p => p.right);
-        const shown = [...rights.slice(1), rights[0]];
+        const shown = [...item.pairs.map(p => p.right)].sort((a, b) => mixRank(item.id + a) - mixRank(item.id + b));
         const chosen = Array.isArray(resp) ? resp : [];
         body = `<p class="drill-prompt">${t('drills.match_partner', undefined, 'Match each item to its partner')}</p><div class="drill-pairs">` + item.pairs.map((p, i) => `
           <div class="drill-pair">
@@ -339,7 +370,7 @@ export class DrillsDossier {
     const feedback = this.checked
       ? `<div class="drill-feedback">
            <p class="drill-answer"><strong>${t('drills.answer_prefix', undefined, 'Answer:')}</strong> ${esc(answerText(item))}</p>
-           <p class="drill-why">${esc(item.why)}</p>
+           <p class="drill-why">${esc(localised(item.why, item.whyVi))}</p>
          </div>`
       : '';
     return `

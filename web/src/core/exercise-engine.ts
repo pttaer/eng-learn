@@ -4,12 +4,14 @@
  */
 
 import { AudioSynthesizer } from './audio-synthesizer';
+import { Cefr } from './cefr';
 
 export type DrillSkill = 'grammar' | 'vocabulary' | 'listening' | 'pronunciation' | 'reading' | 'writing';
 
 interface ItemBase {
   id: string;
   why: string;
+  whyVi?: string;
   /** Text read aloud by the browser TTS (listening and accent items). */
   speak?: string;
   /** Voice accent for speak; defaults to the app's active accent. */
@@ -53,9 +55,10 @@ export interface DrillSet {
   id: string;
   title: string;
   skill: DrillSkill;
-  cefrLevel: 'C1' | 'C2';
+  cefrLevel: Cefr;
   minutes: number;
   objective: string;
+  objectiveVi?: string;
   passage?: string;
   items: DrillItem[];
 }

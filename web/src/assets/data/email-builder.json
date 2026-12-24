@@ -1,1 +1,219 @@
-{"tiles":[{"category":"Opening","phrase":"Dear Ms Osei,","register":"formal"},{"category":"Opening","phrase":"Hi Jane,","register":"informal"},{"category":"Opening","phrase":"Hello David,","register":"neutral"},{"category":"Opening","phrase":"To whom it may concern,","register":"formal"},{"category":"Opening","phrase":"Hey there!","register":"informal"},{"category":"Context","phrase":"I hope you're doing well.","register":"neutral"},{"category":"Context","phrase":"I'm writing to follow up on...","register":"formal"},{"category":"Context","phrase":"Just wanted to touch base about...","register":"informal"},{"category":"Context","phrase":"I'm reaching out regarding...","register":"formal"},{"category":"Context","phrase":"Quick question about...","register":"neutral"},{"category":"The ask","phrase":"Could you please send me...","register":"formal"},{"category":"The ask","phrase":"Can you help with...","register":"neutral"},{"category":"The ask","phrase":"Do you have...","register":"informal"},{"category":"The ask","phrase":"I would appreciate it if you could...","register":"formal"},{"category":"The ask","phrase":"Would it be possible to get...","register":"neutral"},{"category":"Softening","phrase":"I understand this might be inconvenient, but...","register":"formal"},{"category":"Softening","phrase":"No rush, but...","register":"informal"},{"category":"Softening","phrase":"If you have a moment...","register":"neutral"},{"category":"Softening","phrase":"I realise you're busy, however...","register":"formal"},{"category":"Softening","phrase":"Just checking in...","register":"informal"},{"category":"Sign-off","phrase":"Best regards,","register":"formal"},{"category":"Sign-off","phrase":"All the best,","register":"neutral"},{"category":"Sign-off","phrase":"Cheers!","register":"informal"},{"category":"Sign-off","phrase":"Kind regards,","register":"formal"},{"category":"Sign-off","phrase":"Thanks so much!","register":"informal"}],"scenarios":[{"id":"email-forward-report","title":"Asking a colleague for a report","recipient":"a colleague you work with every day","goal":"get the report by Friday","registers":{"informal":"Hey, just wanted to see if you had that sales report from last week? Need it by Friday for the team meeting. Thanks!","neutral":"Hi Tom, I wanted to check whether you had the quarterly sales report. I need it by Friday for our team meeting. Could you forward it to me?","formal":"Dear Mr Kumar, I am writing to enquire whether the quarterly sales report is available. I would require it by Friday, 29th August, for the weekly team briefing. Would you be able to send it through at your earliest convenience?"}},{"id":"email-decline-invite","title":"Declining a meeting invitation politely","recipient":"someone organising a meeting","goal":"politely decline an invitation","registers":{"informal":"Thanks so much for the invite! Unfortunately, I can't make it on Tuesday, but I hope it goes well. Is there a recording?","neutral":"Thank you for the invitation. Unfortunately, I won't be able to attend on Tuesday due to a prior commitment. Would a recording be available for me to review?","formal":"Dear Dr Patel, Thank you for your invitation to the research seminar on 17th September. Unfortunately, I have a conflicting engagement and must respectfully decline. Should the proceedings be recorded, I would be most grateful to review them at a later date."}},{"id":"email-chase-invoice","title":"Following up an unpaid invoice","recipient":"a supplier or client","goal":"follow up an unpaid invoice","registers":{"informal":"Hey, just checking in on that invoice #5847 from 15th July. Still waiting on it—can you let me know what's happening?","neutral":"Good morning, I am following up regarding invoice #5847 from 15th July, which remains outstanding. Could you please confirm receipt and provide an expected payment date?","formal":"Dear Ms Zhang, We respectfully write to follow up on invoice reference #5847, issued 15th July 2026, which regrettably remains unsettled. We would appreciate your urgent attention to this matter and respectfully request payment within the next five working days."}}]}
+{
+  "tiles": [
+    {
+      "category": "Opening",
+      "phrase": "Dear Ms Osei,",
+      "register": "formal"
+    },
+    {
+      "category": "Opening",
+      "phrase": "Hi Jane,",
+      "register": "informal"
+    },
+    {
+      "category": "Opening",
+      "phrase": "Hello David,",
+      "register": "neutral"
+    },
+    {
+      "category": "Opening",
+      "phrase": "To whom it may concern,",
+      "register": "formal"
+    },
+    {
+      "category": "Opening",
+      "phrase": "Hey there!",
+      "register": "informal"
+    },
+    {
+      "category": "Context",
+      "phrase": "I hope you're doing well.",
+      "register": "neutral"
+    },
+    {
+      "category": "Context",
+      "phrase": "I'm writing to follow up on...",
+      "register": "formal"
+    },
+    {
+      "category": "Context",
+      "phrase": "Just wanted to touch base about...",
+      "register": "informal"
+    },
+    {
+      "category": "Context",
+      "phrase": "I'm reaching out regarding...",
+      "register": "formal"
+    },
+    {
+      "category": "Context",
+      "phrase": "Quick question about...",
+      "register": "neutral"
+    },
+    {
+      "category": "The ask",
+      "phrase": "Could you please send me...",
+      "register": "formal"
+    },
+    {
+      "category": "The ask",
+      "phrase": "Can you help with...",
+      "register": "neutral"
+    },
+    {
+      "category": "The ask",
+      "phrase": "Do you have...",
+      "register": "informal"
+    },
+    {
+      "category": "The ask",
+      "phrase": "I would appreciate it if you could...",
+      "register": "formal"
+    },
+    {
+      "category": "The ask",
+      "phrase": "Would it be possible to get...",
+      "register": "neutral"
+    },
+    {
+      "category": "Softening",
+      "phrase": "I understand this might be inconvenient, but...",
+      "register": "formal"
+    },
+    {
+      "category": "Softening",
+      "phrase": "No rush, but...",
+      "register": "informal"
+    },
+    {
+      "category": "Softening",
+      "phrase": "If you have a moment...",
+      "register": "neutral"
+    },
+    {
+      "category": "Softening",
+      "phrase": "I realise you're busy, however...",
+      "register": "formal"
+    },
+    {
+      "category": "Softening",
+      "phrase": "Just checking in...",
+      "register": "informal"
+    },
+    {
+      "category": "Sign-off",
+      "phrase": "Best regards,",
+      "register": "formal"
+    },
+    {
+      "category": "Sign-off",
+      "phrase": "All the best,",
+      "register": "neutral"
+    },
+    {
+      "category": "Sign-off",
+      "phrase": "Cheers!",
+      "register": "informal"
+    },
+    {
+      "category": "Sign-off",
+      "phrase": "Kind regards,",
+      "register": "formal"
+    },
+    {
+      "category": "Sign-off",
+      "phrase": "Thanks so much!",
+      "register": "informal"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "email-forward-report",
+      "title": "Asking a colleague for a report",
+      "recipient": "a colleague you work with every day",
+      "goal": "get the report by Friday",
+      "registers": {
+        "informal": "Hey, just wanted to see if you had that sales report from last week? Need it by Friday for the team meeting. Thanks!",
+        "neutral": "Hi Tom, I wanted to check whether you had the quarterly sales report. I need it by Friday for our team meeting. Could you forward it to me?",
+        "formal": "Dear Mr Kumar, I am writing to enquire whether the quarterly sales report is available. I would require it by Friday, 29th August, for the weekly team briefing. Would you be able to send it through at your earliest convenience?"
+      }
+    },
+    {
+      "id": "email-decline-invite",
+      "title": "Declining a meeting invitation politely",
+      "recipient": "someone organising a meeting",
+      "goal": "politely decline an invitation",
+      "registers": {
+        "informal": "Thanks so much for the invite! Unfortunately, I can't make it on Tuesday, but I hope it goes well. Is there a recording?",
+        "neutral": "Thank you for the invitation. Unfortunately, I won't be able to attend on Tuesday due to a prior commitment. Would a recording be available for me to review?",
+        "formal": "Dear Dr Patel, Thank you for your invitation to the research seminar on 17th September. Unfortunately, I have a conflicting engagement and must respectfully decline. Should the proceedings be recorded, I would be most grateful to review them at a later date."
+      }
+    },
+    {
+      "id": "email-chase-invoice",
+      "title": "Following up an unpaid invoice",
+      "recipient": "a supplier or client",
+      "goal": "follow up an unpaid invoice",
+      "registers": {
+        "informal": "Hey, just checking in on that invoice #5847 from 15th July. Still waiting on it—can you let me know what's happening?",
+        "neutral": "Good morning, I am following up regarding invoice #5847 from 15th July, which remains outstanding. Could you please confirm receipt and provide an expected payment date?",
+        "formal": "Dear Ms Zhang, We respectfully write to follow up on invoice reference #5847, issued 15th July 2026, which regrettably remains unsettled. We would appreciate your urgent attention to this matter and respectfully request payment within the next five working days."
+      }
+    },
+    {
+      "id": "email-extension",
+      "title": "Asking for more time",
+      "recipient": "the person who set your deadline",
+      "goal": "get two more days to finish a report",
+      "registers": {
+        "informal": "Hi Sofia,\n\nQuick one about the report. The last sales figures only came in this morning, so I'm a bit behind. Could I have until Thursday? I'd rather send you something I've checked twice. If that messes up your plans, just say, and you'll get what I have tonight.\n\nThanks,\nMinh",
+        "neutral": "Hi Sofia,\n\nI'm writing about the report that's due tomorrow. Some of the figures only reached me this morning, so I need a little more time to check them. Would it be possible to send it on Thursday instead? The first two sections are finished, and I can share those today if that helps.\n\nBest wishes,\nMinh",
+        "formal": "Dear Ms Rossi,\n\nI am writing to ask whether the deadline for my report could be extended by two days. Some of the figures reached me only this morning, and I would like to check them carefully. If you agree, I will send the complete report by 5 p.m. on Thursday. The first two sections are attached.\n\nYours sincerely,\nMinh Tran"
+      }
+    },
+    {
+      "id": "email-reschedule",
+      "title": "Moving a meeting",
+      "recipient": "someone you are meeting tomorrow",
+      "goal": "apologise and agree on a new time",
+      "registers": {
+        "informal": "Hi Tom,\n\nAny chance we could move tomorrow's catch-up? My daughter's school has a half day, and I'd completely forgotten. I'm free on Thursday from ten, or any time on Friday. Sorry for the short notice! I'll send you the slides today anyway, so you can have a look first.\n\nCheers,\nOmar",
+        "neutral": "Hi Tom,\n\nI'm sorry, but I need to move our meeting tomorrow, as something has come up at home. Would Thursday at ten or Friday afternoon suit you? If neither works, please send me a couple of times that do. I'll still send you the slides today, as planned.\n\nBest wishes,\nOmar",
+        "formal": "Dear Mr Evans,\n\nI am afraid I have to postpone our meeting tomorrow at 3 p.m. for family reasons, and I apologise for the short notice. Would you be available on Thursday at 10 a.m. or on Friday afternoon? If neither is convenient, please suggest a time that suits you. I will send you the documents today, as planned.\n\nYours sincerely,\nOmar Hassan"
+      }
+    },
+    {
+      "id": "email-thanks",
+      "title": "Thanking someone who helped",
+      "recipient": "someone who helped you prepare for an interview",
+      "goal": "say thank you and show what their help changed",
+      "registers": {
+        "informal": "Hi Linh,\n\nI got the job! I honestly don't think I'd have managed it without you. They asked the exact question we'd practised, and for once I didn't panic. Thank you for giving up your Sunday for me. Lunch is on me next week, so choose somewhere nice.\n\nSpeak soon,\nYuki",
+        "neutral": "Hi Linh,\n\nI wanted to let you know that I got the job, and to thank you for your help. The practice interview made a real difference. They asked almost the same questions, and I felt much calmer than I'd expected. If I can ever return the favour, please ask.\n\nBest wishes,\nYuki",
+        "formal": "Dear Dr Nguyen,\n\nI am writing to thank you for helping me to prepare for my interview. I am delighted to say that I have been offered the position. Your advice to give short, specific examples was particularly useful. I am very grateful for your time and encouragement.\n\nYours sincerely,\nYuki Tanaka"
+      }
+    },
+    {
+      "id": "email-refund",
+      "title": "Asking for a refund",
+      "recipient": "a company that cancelled your trip",
+      "goal": "get your money back without an argument",
+      "registers": {
+        "informal": "Hi there,\n\nI was booked on your boat trip on 6 June, the one you had to cancel because of the storm. No problem at all, it was the right decision! I can't make another date, though, so could you send me my $45 back? The booking number is 4471.\n\nThanks a lot,\nGrace",
+        "neutral": "Hello,\n\nI'm writing about the boat trip on 6 June (booking 4471), which was cancelled because of the weather. I understand the reason, but I can't come on another date, so I'd like a refund of the $45 I paid. Could you tell me how long that usually takes?\n\nMany thanks,\nGrace Lee",
+        "formal": "Dear Sir or Madam,\n\nI am writing to request a refund for the boat trip on 6 June, which was cancelled because of bad weather (booking number 4471). As I am unable to travel on another date, I would be grateful if you could return the full amount of $45 to my card. Please let me know when I can expect the payment.\n\nYours faithfully,\nGrace Lee"
+      }
+    },
+    {
+      "id": "email-introduce",
+      "title": "Introducing yourself to a new team",
+      "recipient": "the team you are about to join",
+      "goal": "say who you are, what you will do and how you can help",
+      "registers": {
+        "informal": "Hi everyone,\n\nI'm Trang, and I'm joining the design team on Monday. I've spent the last three years making signs for hospitals, so I know a lot about arrows. I'll be looking after the website, so tell me if anything on it drives you mad. And if you know where to find good coffee, please tell me that first!\n\nSee you soon,\nTrang",
+        "neutral": "Hello everyone,\n\nMy name's Trang, and I'll be joining the design team on Monday. Before this, I worked for a company that makes signs for hospitals. I'll mainly be looking after the website, so please get in touch if something isn't clear or doesn't work. I'm looking forward to meeting you all.\n\nBest wishes,\nTrang Le",
+        "formal": "Dear colleagues,\n\nI am pleased to say that I will be joining the design team on Monday. For the past three years I have designed signs for hospitals, where clear information matters a great deal. I will be responsible for the company website and would welcome your suggestions for improving it. I look forward to working with you.\n\nKind regards,\nTrang Le"
+      }
+    }
+  ]
+}

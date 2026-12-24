@@ -1,1 +1,1136 @@
-{"phonemes":[{"symbol":"i:","kind":"monophthong","examples":["fleece","meet","see"]},{"symbol":"ɪ","kind":"monophthong","examples":["kit","ship","bid"]},{"symbol":"e","kind":"monophthong","examples":["dress","bed","led"]},{"symbol":"ə","kind":"monophthong","examples":["about","sofa","comma"]},{"symbol":"ɜ:","kind":"monophthong","examples":["bird","turn","nurse"]},{"symbol":"ɒ","kind":"monophthong","examples":["lot","dog","hot"]},{"symbol":"ɔ:","kind":"monophthong","examples":["thought","door","law"]},{"symbol":"ʊ","kind":"monophthong","examples":["foot","book","put"]},{"symbol":"u:","kind":"monophthong","examples":["goose","food","move"]},{"symbol":"æ","kind":"monophthong","examples":["trap","cat","bad"]},{"symbol":"ʌ","kind":"monophthong","examples":["strut","cup","love"]},{"symbol":"ɑ:","kind":"monophthong","examples":["palm","start","car"]},{"symbol":"eɪ","kind":"diphthong","examples":["face","say","make"]},{"symbol":"əʊ","kind":"diphthong","examples":["goat","go","home"]},{"symbol":"aɪ","kind":"diphthong","examples":["price","my","like"]},{"symbol":"aʊ","kind":"diphthong","examples":["mouth","now","how"]},{"symbol":"ɔɪ","kind":"diphthong","examples":["choice","boy","toy"]},{"symbol":"ɪə","kind":"diphthong","examples":["near","ear","fear"]},{"symbol":"eə","kind":"diphthong","examples":["square","fair","there"]},{"symbol":"ʊə","kind":"diphthong","examples":["cure","poor","sure"]},{"symbol":"p","kind":"consonant","voicing":"voiceless","pair":"b","examples":["pen","speak","cup"]},{"symbol":"b","kind":"consonant","voicing":"voiced","pair":"p","examples":["bed","bag","job"]},{"symbol":"t","kind":"consonant","voicing":"voiceless","pair":"d","examples":["tea","top","sit"]},{"symbol":"d","kind":"consonant","voicing":"voiced","pair":"t","examples":["dog","day","bad"]},{"symbol":"k","kind":"consonant","voicing":"voiceless","pair":"g","examples":["king","cake","kick"]},{"symbol":"g","kind":"consonant","voicing":"voiced","pair":"k","examples":["go","dog","bag"]},{"symbol":"tʃ","kind":"consonant","voicing":"voiceless","pair":"dʒ","examples":["choose","church","catch"]},{"symbol":"dʒ","kind":"consonant","voicing":"voiced","pair":"tʃ","examples":["judge","just","job"]},{"symbol":"f","kind":"consonant","voicing":"voiceless","pair":"v","examples":["fun","foot","life"]},{"symbol":"v","kind":"consonant","voicing":"voiced","pair":"f","examples":["van","have","love"]},{"symbol":"θ","kind":"consonant","voicing":"voiceless","pair":"ð","examples":["think","thing","path"]},{"symbol":"ð","kind":"consonant","voicing":"voiced","pair":"θ","examples":["this","that","the"]},{"symbol":"s","kind":"consonant","voicing":"voiceless","pair":"z","examples":["say","see","pass"]},{"symbol":"z","kind":"consonant","voicing":"voiced","pair":"s","examples":["zoo","zero","is"]},{"symbol":"ʃ","kind":"consonant","voicing":"voiceless","pair":"ʒ","examples":["shop","wish","she"]},{"symbol":"ʒ","kind":"consonant","voicing":"voiced","pair":"ʃ","examples":["measure","vision","garage"]},{"symbol":"h","kind":"consonant","voicing":"voiceless","pair":null,"examples":["house","happy","hello"]},{"symbol":"m","kind":"consonant","voicing":"voiced","pair":null,"examples":["map","mother","game"]},{"symbol":"n","kind":"consonant","voicing":"voiced","pair":null,"examples":["name","nice","ten"]},{"symbol":"ŋ","kind":"consonant","voicing":"voiced","pair":null,"examples":["ring","sing","long"]},{"symbol":"l","kind":"consonant","voicing":"voiced","pair":null,"examples":["like","long","lemon"]},{"symbol":"r","kind":"consonant","voicing":"voiced","pair":null,"examples":["red","ring","try"]},{"symbol":"w","kind":"consonant","voicing":"voiced","pair":null,"examples":["way","water","win"]},{"symbol":"j","kind":"consonant","voicing":"voiced","pair":null,"examples":["yes","you","year"]}]}
+{
+  "phonemes": [
+    {
+      "symbol": "i:",
+      "kind": "monophthong",
+      "examples": [
+        "fleece",
+        "meet",
+        "see"
+      ],
+      "tipVi": "Kéo nhẹ hai khóe môi sang hai bên, nâng lưỡi cao ra phía trước và giữ hơi dài. Âm này giống 'i' trong 'đi' nhưng dài và căng hơn. Nhiều bạn đọc quá ngắn nên sheep nghe thành ship, hãy ngân lâu hơn một chút.",
+      "pairs": [
+        [
+          "sheep",
+          "ship"
+        ],
+        [
+          "seat",
+          "sit"
+        ],
+        [
+          "feel",
+          "fill"
+        ]
+      ],
+      "practice": "We need three seats near the screen."
+    },
+    {
+      "symbol": "ɪ",
+      "kind": "monophthong",
+      "examples": [
+        "kit",
+        "ship",
+        "bid"
+      ],
+      "tipVi": "Thả lỏng môi, lưỡi thấp hơn âm 'i' tiếng Việt một chút, phát âm ngắn và nhẹ. Người Việt hay đọc thành 'i' căng nên ship nghe như sheep. Đừng chỉ đọc ngắn lại, hãy đưa miệng hơi về phía 'ê'.",
+      "pairs": [
+        [
+          "chip",
+          "cheap"
+        ],
+        [
+          "hit",
+          "heat"
+        ],
+        [
+          "rich",
+          "reach"
+        ]
+      ],
+      "practice": "My little sister lives in this building."
+    },
+    {
+      "symbol": "e",
+      "kind": "monophthong",
+      "examples": [
+        "dress",
+        "bed",
+        "led"
+      ],
+      "tipVi": "Mở miệng vừa phải, môi thả lỏng, âm ngắn. Vị trí nằm giữa 'ê' và 'e' tiếng Việt. Nếu mở miệng quá rộng, bed sẽ nghe thành bad, nên hãy khép hàm lại một chút.",
+      "pairs": [
+        [
+          "bed",
+          "bad"
+        ],
+        [
+          "men",
+          "man"
+        ],
+        [
+          "pen",
+          "pan"
+        ]
+      ],
+      "practice": "Ben left his red pen on the desk."
+    },
+    {
+      "symbol": "ə",
+      "kind": "monophthong",
+      "examples": [
+        "about",
+        "sofa",
+        "comma"
+      ],
+      "tipVi": "Thả lỏng cả môi, lưỡi và hàm, phát ra âm rất ngắn và nhẹ, gần giống 'â' hoặc 'ơ' đọc lướt. Âm này chỉ có ở âm tiết không nhấn. Người Việt hay đọc rõ mọi âm tiết, hãy đọc lướt chữ a trong about.",
+      "pairs": [
+        [
+          "away",
+          "way"
+        ],
+        [
+          "along",
+          "long"
+        ],
+        [
+          "ago",
+          "go"
+        ]
+      ],
+      "practice": "My sister arrived about an hour ago."
+    },
+    {
+      "symbol": "ɜ:",
+      "kind": "monophthong",
+      "examples": [
+        "bird",
+        "turn",
+        "nurse"
+      ],
+      "tipVi": "Môi thả lỏng, không tròn, lưỡi ở giữa miệng, giữ hơi dài. Gần giống 'ơ' trong 'mơ' nhưng dài hơn. Nhiều bạn đọc theo mặt chữ nên work thành walk, hãy giữ môi phẳng và không tròn môi.",
+      "pairs": [
+        [
+          "work",
+          "walk"
+        ],
+        [
+          "shirt",
+          "short"
+        ],
+        [
+          "turn",
+          "ten"
+        ]
+      ],
+      "practice": "The nurse starts work early on Thursday."
+    },
+    {
+      "symbol": "ɒ",
+      "kind": "monophthong",
+      "examples": [
+        "lot",
+        "dog",
+        "hot"
+      ],
+      "tipVi": "Mở miệng, hơi tròn môi, lưỡi hạ thấp về phía sau, đọc ngắn. Gần giống 'o' trong 'cò' nhưng ngắn hơn và mở hơn. Đừng kéo dài, nếu không pot sẽ nghe thành port.",
+      "pairs": [
+        [
+          "pot",
+          "port"
+        ],
+        [
+          "spot",
+          "sport"
+        ],
+        [
+          "not",
+          "note"
+        ]
+      ],
+      "practice": "The coffee in that shop is not hot."
+    },
+    {
+      "symbol": "ɔ:",
+      "kind": "monophthong",
+      "examples": [
+        "thought",
+        "door",
+        "law"
+      ],
+      "tipVi": "Tròn môi rõ, lưỡi lùi về sau, giữ hơi dài. Âm nằm giữa 'o' và 'ô' tiếng Việt, gần 'ô' hơn. Giữ môi yên từ đầu đến cuối, nếu môi khép dần thì law sẽ nghe thành low.",
+      "pairs": [
+        [
+          "short",
+          "shot"
+        ],
+        [
+          "law",
+          "low"
+        ],
+        [
+          "bought",
+          "boat"
+        ]
+      ],
+      "practice": "I saw four small horses by the door."
+    },
+    {
+      "symbol": "ʊ",
+      "kind": "monophthong",
+      "examples": [
+        "foot",
+        "book",
+        "put"
+      ],
+      "tipVi": "Môi hơi tròn và thả lỏng, lưỡi lùi nhẹ về sau, đọc ngắn. Người Việt hay dùng 'u' căng nên full nghe như fool. Hãy bớt chu môi và mở miệng hơn 'u' một chút.",
+      "pairs": [
+        [
+          "full",
+          "fool"
+        ],
+        [
+          "pull",
+          "pool"
+        ]
+      ],
+      "practice": "Could you put the cookbook over there?"
+    },
+    {
+      "symbol": "u:",
+      "kind": "monophthong",
+      "examples": [
+        "goose",
+        "food",
+        "move"
+      ],
+      "tipVi": "Tròn môi, nâng phía sau lưỡi lên cao và giữ hơi dài. Gần giống 'u' trong 'thu' nhưng dài hơn. Nhiều bạn đọc ngắn nên pool nghe thành pull, hãy ngân dài và đừng bỏ âm cuối.",
+      "pairs": [
+        [
+          "pool",
+          "pull"
+        ],
+        [
+          "fool",
+          "full"
+        ]
+      ],
+      "practice": "Two new students moved into my room."
+    },
+    {
+      "symbol": "æ",
+      "kind": "monophthong",
+      "examples": [
+        "trap",
+        "cat",
+        "bad"
+      ],
+      "tipVi": "Hạ hàm xuống rộng, lưỡi thấp và đưa ra trước, khóe môi hơi kéo sang bên. Âm này mở hơn 'e' trong 'mẹ', gần về phía 'a'. Người Việt hay đọc thành 'e' nên bad nghe như bed, hãy mở miệng to hơn.",
+      "pairs": [
+        [
+          "bad",
+          "bed"
+        ],
+        [
+          "man",
+          "men"
+        ],
+        [
+          "sat",
+          "set"
+        ]
+      ],
+      "practice": "That man has a black cat."
+    },
+    {
+      "symbol": "ʌ",
+      "kind": "monophthong",
+      "examples": [
+        "strut",
+        "cup",
+        "love"
+      ],
+      "tipVi": "Miệng mở vừa, môi thả lỏng, lưỡi ở giữa, đọc ngắn. Âm nằm giữa 'ă' và 'â' tiếng Việt. Đừng đọc theo mặt chữ thành 'u' hoặc 'o', và đừng kéo khóe môi, nếu không cup sẽ thành cap.",
+      "pairs": [
+        [
+          "cup",
+          "cap"
+        ],
+        [
+          "much",
+          "match"
+        ],
+        [
+          "luck",
+          "lock"
+        ]
+      ],
+      "practice": "My brother comes for lunch every Monday."
+    },
+    {
+      "symbol": "ɑ:",
+      "kind": "monophthong",
+      "examples": [
+        "palm",
+        "start",
+        "car"
+      ],
+      "tipVi": "Mở miệng rộng, môi không tròn, lưỡi hạ thấp và lùi về sau, giữ hơi dài. Âm này sâu trong họng hơn 'a' tiếng Việt. Giọng Anh không đọc r trong park, nên bạn chỉ cần kéo dài nguyên âm.",
+      "pairs": [
+        [
+          "heart",
+          "hut"
+        ],
+        [
+          "cart",
+          "cut"
+        ],
+        [
+          "park",
+          "pack"
+        ]
+      ],
+      "practice": "My father parked the car in the dark."
+    },
+    {
+      "symbol": "eɪ",
+      "kind": "diphthong",
+      "examples": [
+        "face",
+        "say",
+        "make"
+      ],
+      "tipVi": "Bắt đầu gần 'ê' rồi trượt lên 'i', khóe môi kéo nhẹ. Gần giống 'ây', nhưng phần đầu rõ và dài hơn. Người Việt hay đọc thành một âm 'ê' ngắn, nên late dễ nghe như let. Nhớ trượt đủ rồi mới đọc âm cuối.",
+      "pairs": [
+        [
+          "late",
+          "let"
+        ],
+        [
+          "wait",
+          "wet"
+        ],
+        [
+          "pain",
+          "pen"
+        ]
+      ],
+      "practice": "They came late and waited for the train."
+    },
+    {
+      "symbol": "əʊ",
+      "kind": "diphthong",
+      "examples": [
+        "goat",
+        "go",
+        "home"
+      ],
+      "tipVi": "Bắt đầu bằng 'ơ' với môi thả lỏng, rồi tròn môi dần về 'u'. Gần giống 'âu' nhưng phần đầu dài hơn. Người Việt hay đọc thành 'ô', nên low nghe như law. Hãy để môi chuyển động.",
+      "pairs": [
+        [
+          "low",
+          "law"
+        ],
+        [
+          "cold",
+          "called"
+        ],
+        [
+          "note",
+          "not"
+        ]
+      ],
+      "practice": "Don't go home alone in the snow."
+    },
+    {
+      "symbol": "aɪ",
+      "kind": "diphthong",
+      "examples": [
+        "price",
+        "my",
+        "like"
+      ],
+      "tipVi": "Mở miệng ở 'a' rồi trượt nhẹ lên 'i', giống 'ai' tiếng Việt nhưng phần 'a' dài hơn. Lỗi hay gặp là bỏ âm cuối, like chỉ còn 'lai'. Đọc xong nguyên âm, hãy bật nhẹ âm cuối.",
+      "pairs": [
+        [
+          "like",
+          "lake"
+        ],
+        [
+          "buy",
+          "bay"
+        ],
+        [
+          "while",
+          "whale"
+        ]
+      ],
+      "practice": "I might drive there on Friday night."
+    },
+    {
+      "symbol": "aʊ",
+      "kind": "diphthong",
+      "examples": [
+        "mouth",
+        "now",
+        "how"
+      ],
+      "tipVi": "Mở miệng ở 'a' rồi tròn môi dần về 'u', gần giống 'ao' tiếng Việt. Lỗi hay gặp là bỏ âm cuối, house và how nghe như nhau. Hãy trượt đủ rồi đọc rõ âm cuối.",
+      "pairs": [
+        [
+          "now",
+          "know"
+        ],
+        [
+          "town",
+          "tone"
+        ],
+        [
+          "loud",
+          "load"
+        ]
+      ],
+      "practice": "Our house is just outside the town."
+    },
+    {
+      "symbol": "ɔɪ",
+      "kind": "diphthong",
+      "examples": [
+        "choice",
+        "boy",
+        "toy"
+      ],
+      "tipVi": "Bắt đầu với môi tròn như 'o', rồi trượt lên 'i' và thả môi ra. Gần giống 'oi' tiếng Việt. Người Việt hay bỏ âm cuối, point chỉ còn 'poi', nên hãy giữ thêm âm cuối thật rõ.",
+      "pairs": [
+        [
+          "boy",
+          "buy"
+        ],
+        [
+          "toy",
+          "tie"
+        ],
+        [
+          "boil",
+          "ball"
+        ]
+      ],
+      "practice": "The noisy boys enjoyed their new toys."
+    },
+    {
+      "symbol": "ɪə",
+      "kind": "diphthong",
+      "examples": [
+        "near",
+        "ear",
+        "fear"
+      ],
+      "tipVi": "Bắt đầu ở /ɪ/ ngắn rồi thả lỏng miệng về 'ơ'. Gần giống 'ia' trong 'bia' nhưng nhẹ hơn. Đừng mở miệng quá rộng lúc đầu, nếu không ear sẽ nghe thành air. Giọng Anh không đọc r ở cuối.",
+      "pairs": [
+        [
+          "ear",
+          "air"
+        ],
+        [
+          "fear",
+          "fair"
+        ],
+        [
+          "here",
+          "hair"
+        ]
+      ],
+      "practice": "I can hear you clearly from here."
+    },
+    {
+      "symbol": "eə",
+      "kind": "diphthong",
+      "examples": [
+        "square",
+        "fair",
+        "there"
+      ],
+      "tipVi": "Mở miệng như 'e', rồi thả lỏng về 'ơ' rất nhẹ. Ngày nay nhiều người Anh chỉ kéo dài thành 'e' dài. Đừng bắt đầu bằng 'i', nếu không chair sẽ thành cheer, và đừng đọc r ở cuối.",
+      "pairs": [
+        [
+          "chair",
+          "cheer"
+        ],
+        [
+          "hair",
+          "her"
+        ],
+        [
+          "fair",
+          "fear"
+        ]
+      ],
+      "practice": "Take care on the stairs over there."
+    },
+    {
+      "symbol": "ʊə",
+      "kind": "diphthong",
+      "examples": [
+        "cure",
+        "poor",
+        "sure"
+      ],
+      "tipVi": "Bắt đầu với môi hơi tròn ở /ʊ/, rồi thả lỏng về 'ơ', gần giống 'ua' trong 'mua'. Đừng dừng ở 'u', nếu không tour sẽ thành two. Ngày nay nhiều người Anh đọc sure và poor với /ɔ:/ dài, cả hai cách đều đúng.",
+      "pairs": [
+        [
+          "tour",
+          "two"
+        ],
+        [
+          "sure",
+          "shoe"
+        ]
+      ],
+      "practice": "I'm sure the tourists enjoyed the tour."
+    },
+    {
+      "symbol": "p",
+      "kind": "consonant",
+      "voicing": "voiceless",
+      "pair": "b",
+      "examples": [
+        "pen",
+        "speak",
+        "cup"
+      ],
+      "tipVi": "Mím hai môi rồi bật hơi ra, cổ họng không rung. Người Việt hay đọc thành 'b' ở đầu từ, nên pear nghe như bear. Đặt tay trước miệng, bạn phải cảm thấy luồng hơi. Ở cuối từ, nhớ khép môi đủ rồi mở nhẹ.",
+      "pairs": [
+        [
+          "pack",
+          "back"
+        ],
+        [
+          "pear",
+          "bear"
+        ],
+        [
+          "cap",
+          "cab"
+        ]
+      ],
+      "practice": "Please put the paper cups on top."
+    },
+    {
+      "symbol": "b",
+      "kind": "consonant",
+      "voicing": "voiced",
+      "pair": "p",
+      "examples": [
+        "bed",
+        "bag",
+        "job"
+      ],
+      "tipVi": "Mím hai môi rồi mở ra, cổ họng rung. Đầu từ gần giống 'b' tiếng Việt. Ở cuối từ, nhiều bạn đọc thành 'p' nên robe nghe như rope. Hãy kéo dài nguyên âm trước nó và khép môi thật nhẹ.",
+      "pairs": [
+        [
+          "buy",
+          "pie"
+        ],
+        [
+          "robe",
+          "rope"
+        ],
+        [
+          "cub",
+          "cup"
+        ]
+      ],
+      "practice": "Bob left his bag on the bus."
+    },
+    {
+      "symbol": "t",
+      "kind": "consonant",
+      "voicing": "voiceless",
+      "pair": "d",
+      "examples": [
+        "tea",
+        "top",
+        "sit"
+      ],
+      "tipVi": "Đầu lưỡi chạm phần lợi sau răng trên rồi bật hơi, cổ họng không rung. Chữ 't' tiếng Việt không bật hơi nên tie dễ nghe thành die. Ở cuối từ, đừng nuốt mất âm này, hãy chạm lưỡi cho rõ.",
+      "pairs": [
+        [
+          "tie",
+          "die"
+        ],
+        [
+          "town",
+          "down"
+        ],
+        [
+          "seat",
+          "seed"
+        ]
+      ],
+      "practice": "Tom sat and waited for ten minutes."
+    },
+    {
+      "symbol": "d",
+      "kind": "consonant",
+      "voicing": "voiced",
+      "pair": "t",
+      "examples": [
+        "dog",
+        "day",
+        "bad"
+      ],
+      "tipVi": "Đầu lưỡi chạm phần lợi sau răng trên rồi thả ra, cổ họng rung. Đầu từ gần giống 'đ'. Ở cuối từ, người Việt hay bỏ hoặc đọc thành 't', nên bed nghe như bet. Hãy kéo dài nguyên âm rồi kết thúc nhẹ.",
+      "pairs": [
+        [
+          "bed",
+          "bet"
+        ],
+        [
+          "ride",
+          "right"
+        ],
+        [
+          "road",
+          "wrote"
+        ]
+      ],
+      "practice": "Dad made some good bread today."
+    },
+    {
+      "symbol": "k",
+      "kind": "consonant",
+      "voicing": "voiceless",
+      "pair": "g",
+      "examples": [
+        "king",
+        "cake",
+        "kick"
+      ],
+      "tipVi": "Cuống lưỡi chạm phía sau vòm miệng rồi bật hơi mạnh, cổ họng không rung. Khác 'c' tiếng Việt vì có luồng hơi, và khác 'kh' vì lưỡi phải chặn hẳn hơi lại. Ở cuối từ, đừng bỏ âm này.",
+      "pairs": [
+        [
+          "coat",
+          "goat"
+        ],
+        [
+          "cold",
+          "gold"
+        ],
+        [
+          "back",
+          "bag"
+        ]
+      ],
+      "practice": "Can you keep my black coat?"
+    },
+    {
+      "symbol": "g",
+      "kind": "consonant",
+      "voicing": "voiced",
+      "pair": "k",
+      "examples": [
+        "go",
+        "dog",
+        "bag"
+      ],
+      "tipVi": "Cuống lưỡi chặn hơi ở phía sau vòm miệng rồi thả ra, cổ họng rung. Chữ 'g' tiếng Việt để hơi lọt qua, còn âm này phải chặn hẳn. Ở cuối từ, đừng đổi thành 'c': bag phải dài và nhẹ hơn back.",
+      "pairs": [
+        [
+          "bag",
+          "back"
+        ],
+        [
+          "pig",
+          "pick"
+        ],
+        [
+          "gold",
+          "cold"
+        ]
+      ],
+      "practice": "The big dog is digging in the garden."
+    },
+    {
+      "symbol": "tʃ",
+      "kind": "consonant",
+      "voicing": "voiceless",
+      "pair": "dʒ",
+      "examples": [
+        "choose",
+        "church",
+        "catch"
+      ],
+      "tipVi": "Tròn môi, đầu lưỡi chặn hơi sau lợi trên rồi bật thành tiếng gió mạnh, cổ họng không rung. Mạnh hơi hơn 'ch' tiếng Việt. Ở cuối từ, nhiều bạn đọc watch thành wash hoặc bỏ hẳn, hãy chặn hơi trước khi bật.",
+      "pairs": [
+        [
+          "chair",
+          "share"
+        ],
+        [
+          "watch",
+          "wash"
+        ],
+        [
+          "rich",
+          "ridge"
+        ]
+      ],
+      "practice": "Which chair did the teacher choose?"
+    },
+    {
+      "symbol": "dʒ",
+      "kind": "consonant",
+      "voicing": "voiced",
+      "pair": "tʃ",
+      "examples": [
+        "judge",
+        "just",
+        "job"
+      ],
+      "tipVi": "Đặt miệng như /tʃ/, môi hơi tròn, lưỡi chặn hơi rồi thả ra, nhưng cổ họng rung. Người Việt hay đọc thành 'ch' hoặc 'gi'. Hãy chạm lưỡi trước rồi mới thả, và giữ âm này ở cuối các từ như page.",
+      "pairs": [
+        [
+          "jeep",
+          "cheap"
+        ],
+        [
+          "badge",
+          "batch"
+        ],
+        [
+          "jet",
+          "yet"
+        ]
+      ],
+      "practice": "Jane enjoys her job at the college."
+    },
+    {
+      "symbol": "f",
+      "kind": "consonant",
+      "voicing": "voiceless",
+      "pair": "v",
+      "examples": [
+        "fun",
+        "foot",
+        "life"
+      ],
+      "tipVi": "Răng trên chạm nhẹ môi dưới rồi thổi hơi ra, cổ họng không rung. Đầu từ giống 'ph' tiếng Việt. Ở cuối từ, nhiều bạn khép môi thành 'p' hoặc bỏ luôn, hãy giữ răng trên môi và thổi thêm một chút.",
+      "pairs": [
+        [
+          "fan",
+          "van"
+        ],
+        [
+          "safe",
+          "save"
+        ],
+        [
+          "cliff",
+          "clip"
+        ]
+      ],
+      "practice": "My wife found a fork on the floor."
+    },
+    {
+      "symbol": "v",
+      "kind": "consonant",
+      "voicing": "voiced",
+      "pair": "f",
+      "examples": [
+        "van",
+        "have",
+        "love"
+      ],
+      "tipVi": "Răng trên chạm nhẹ môi dưới, đẩy hơi ra và rung cổ họng. Người miền Nam hay đọc 'v' thành âm 'y', hãy nhớ đưa răng chạm môi. Ở cuối từ, đừng đổi thành 'p' hay 'f', hãy giữ độ rung.",
+      "pairs": [
+        [
+          "very",
+          "berry"
+        ],
+        [
+          "vest",
+          "west"
+        ],
+        [
+          "leave",
+          "leaf"
+        ]
+      ],
+      "practice": "I love driving through the village every evening."
+    },
+    {
+      "symbol": "θ",
+      "kind": "consonant",
+      "voicing": "voiceless",
+      "pair": "ð",
+      "examples": [
+        "think",
+        "thing",
+        "path"
+      ],
+      "tipVi": "Đặt đầu lưỡi giữa hai hàm răng rồi thổi hơi nhẹ, cổ họng không rung. Đây không phải 'th' tiếng Việt, vì âm đó chặn hơi rồi bật ra. Hãy để hơi chảy liên tục. Ở cuối từ, cũng đừng thay bằng 't' hay 's'.",
+      "pairs": [
+        [
+          "thank",
+          "tank"
+        ],
+        [
+          "three",
+          "tree"
+        ],
+        [
+          "path",
+          "pass"
+        ]
+      ],
+      "practice": "I think Thursday is his fourth birthday."
+    },
+    {
+      "symbol": "ð",
+      "kind": "consonant",
+      "voicing": "voiced",
+      "pair": "θ",
+      "examples": [
+        "this",
+        "that",
+        "the"
+      ],
+      "tipVi": "Đặt đầu lưỡi chạm nhẹ răng trên hoặc giữa hai hàm răng, cho hơi đi qua và rung cổ họng. Người Việt hay đọc thành 'đ' hoặc 'd' (z), nên they nghe như day. Đừng chặn hơi, hãy giữ lưỡi ở răng.",
+      "pairs": [
+        [
+          "they",
+          "day"
+        ],
+        [
+          "those",
+          "doze"
+        ],
+        [
+          "breathe",
+          "breeze"
+        ]
+      ],
+      "practice": "My mother and father live there together."
+    },
+    {
+      "symbol": "s",
+      "kind": "consonant",
+      "voicing": "voiceless",
+      "pair": "z",
+      "examples": [
+        "say",
+        "see",
+        "pass"
+      ],
+      "tipVi": "Lưỡi gần lợi trên, răng gần khép, thổi hơi qua khe hẹp, cổ họng không rung, môi không tròn. Giống 'x' tiếng Việt. Người Việt hay bỏ âm này ở cuối từ, nên rice chỉ còn 'rai'. Hãy xì hơi rõ ở cuối.",
+      "pairs": [
+        [
+          "sea",
+          "she"
+        ],
+        [
+          "rice",
+          "rise"
+        ],
+        [
+          "price",
+          "prize"
+        ]
+      ],
+      "practice": "Sam sits next to us in class."
+    },
+    {
+      "symbol": "z",
+      "kind": "consonant",
+      "voicing": "voiced",
+      "pair": "s",
+      "examples": [
+        "zoo",
+        "zero",
+        "is"
+      ],
+      "tipVi": "Đặt miệng như /s/ nhưng rung cổ họng, giống 'd' hoặc 'gi' giọng Bắc. Ở cuối từ, người Việt hay đọc thành /s/ hoặc bỏ mất. Hãy kéo dài nguyên âm trước nó và giữ độ rung: eyes dài hơn ice.",
+      "pairs": [
+        [
+          "zip",
+          "sip"
+        ],
+        [
+          "eyes",
+          "ice"
+        ],
+        [
+          "buzz",
+          "bus"
+        ]
+      ],
+      "practice": "His cousins always bring us roses."
+    },
+    {
+      "symbol": "ʃ",
+      "kind": "consonant",
+      "voicing": "voiceless",
+      "pair": "ʒ",
+      "examples": [
+        "shop",
+        "wish",
+        "she"
+      ],
+      "tipVi": "Tròn môi và đưa ra trước, lưỡi lùi sau một chút so với /s/, thổi hơi, cổ họng không rung. Giống tiếng 'suỵt'. Người miền Bắc hay đọc 's' và 'x' như nhau, nên she dễ thành sea. Hãy nhớ chu môi.",
+      "pairs": [
+        [
+          "she",
+          "sea"
+        ],
+        [
+          "shave",
+          "save"
+        ],
+        [
+          "wash",
+          "watch"
+        ]
+      ],
+      "practice": "She washed her shoes and shirt."
+    },
+    {
+      "symbol": "ʒ",
+      "kind": "consonant",
+      "voicing": "voiced",
+      "pair": "ʃ",
+      "examples": [
+        "measure",
+        "vision",
+        "garage"
+      ],
+      "tipVi": "Đặt miệng như /ʃ/, môi hơi tròn, thổi hơi liên tục và rung cổ họng. Người Việt hay thay bằng 'd', 'gi' hoặc /dʒ/. Đừng để lưỡi chạm vòm miệng: leisure không có tiếng chặn hơi như ledger.",
+      "pairs": [
+        [
+          "leisure",
+          "ledger"
+        ],
+        [
+          "beige",
+          "bays"
+        ]
+      ],
+      "practice": "She usually watches television for pleasure."
+    },
+    {
+      "symbol": "h",
+      "kind": "consonant",
+      "voicing": "voiceless",
+      "pair": null,
+      "examples": [
+        "house",
+        "happy",
+        "hello"
+      ],
+      "tipVi": "Mở miệng và thở nhẹ ra từ họng, cổ họng không rung, giống 'h' tiếng Việt. Âm này dễ, nhưng nhiều bạn đọc cả chữ h câm. Trong hour và honest, chữ h không được phát âm.",
+      "pairs": [
+        [
+          "heat",
+          "eat"
+        ],
+        [
+          "hair",
+          "air"
+        ],
+        [
+          "hold",
+          "old"
+        ]
+      ],
+      "practice": "He had to hurry home for his hat."
+    },
+    {
+      "symbol": "m",
+      "kind": "consonant",
+      "voicing": "voiced",
+      "pair": null,
+      "examples": [
+        "map",
+        "mother",
+        "game"
+      ],
+      "tipVi": "Khép hai môi, cho hơi ra mũi và rung cổ họng, giống 'm' tiếng Việt. Người Việt hay bỏ âm này sau nguyên âm đôi, nên time chỉ còn 'tai'. Hãy khép môi hẳn ở cuối từ và ngân nhẹ.",
+      "pairs": [
+        [
+          "time",
+          "tie"
+        ],
+        [
+          "seem",
+          "see"
+        ],
+        [
+          "some",
+          "sun"
+        ]
+      ],
+      "practice": "Mum came home at the same time."
+    },
+    {
+      "symbol": "n",
+      "kind": "consonant",
+      "voicing": "voiced",
+      "pair": null,
+      "examples": [
+        "name",
+        "nice",
+        "ten"
+      ],
+      "tipVi": "Đầu lưỡi chạm lợi trên, hơi ra mũi, cổ họng rung. Ở một số vùng miền Bắc, n và l hay bị lẫn. Thử bịt mũi: nếu là /n/ thì âm sẽ tắc lại. Ở cuối các từ như line, nhớ đưa lưỡi lên chạm lợi.",
+      "pairs": [
+        [
+          "night",
+          "light"
+        ],
+        [
+          "snow",
+          "slow"
+        ],
+        [
+          "line",
+          "lie"
+        ]
+      ],
+      "practice": "Nam never phones his aunt at night."
+    },
+    {
+      "symbol": "ŋ",
+      "kind": "consonant",
+      "voicing": "voiced",
+      "pair": null,
+      "examples": [
+        "ring",
+        "sing",
+        "long"
+      ],
+      "tipVi": "Cuống lưỡi chạm phía sau vòm miệng, hơi ra mũi, giống 'ng' tiếng Việt. Khi đọc long hay song, đừng ngậm môi lại như 'lông', 'xông'. Giữ miệng mở và đừng bật thêm tiếng g ở cuối.",
+      "pairs": [
+        [
+          "sing",
+          "sin"
+        ],
+        [
+          "thing",
+          "thin"
+        ],
+        [
+          "wing",
+          "win"
+        ]
+      ],
+      "practice": "She was singing a long song this morning."
+    },
+    {
+      "symbol": "l",
+      "kind": "consonant",
+      "voicing": "voiced",
+      "pair": null,
+      "examples": [
+        "like",
+        "long",
+        "lemon"
+      ],
+      "tipVi": "Đầu lưỡi chạm lợi trên, hơi thoát ra hai bên lưỡi, cổ họng rung. Ở một số vùng, l và n hay bị lẫn, hãy chắc chắn hơi không ra mũi. Ở cuối từ, đừng bỏ hoặc đổi thành 'n', hãy nâng đầu lưỡi lên.",
+      "pairs": [
+        [
+          "light",
+          "night"
+        ],
+        [
+          "slow",
+          "snow"
+        ],
+        [
+          "tell",
+          "ten"
+        ]
+      ],
+      "practice": "Lily will call you a little later."
+    },
+    {
+      "symbol": "r",
+      "kind": "consonant",
+      "voicing": "voiced",
+      "pair": null,
+      "examples": [
+        "red",
+        "ring",
+        "try"
+      ],
+      "tipVi": "Môi hơi tròn, đầu lưỡi cong lên nhưng không chạm vào đâu, cổ họng rung. Người miền Bắc hay đọc thành /z/, nơi khác hay rung lưỡi. Hãy giữ lưỡi yên. Giọng Anh chỉ đọc r khi có nguyên âm theo sau.",
+      "pairs": [
+        [
+          "right",
+          "light"
+        ],
+        [
+          "road",
+          "load"
+        ],
+        [
+          "rip",
+          "zip"
+        ]
+      ],
+      "practice": "Rosa ran across the road in the rain."
+    },
+    {
+      "symbol": "w",
+      "kind": "consonant",
+      "voicing": "voiced",
+      "pair": null,
+      "examples": [
+        "way",
+        "water",
+        "win"
+      ],
+      "tipVi": "Tròn môi thật nhỏ như sắp nói 'u', rồi mở nhanh sang nguyên âm sau, cổ họng rung. Gần giống phần đầu của 'oa'. Đừng để răng chạm môi, nếu không west sẽ thành vest.",
+      "pairs": [
+        [
+          "west",
+          "vest"
+        ],
+        [
+          "wet",
+          "vet"
+        ],
+        [
+          "wall",
+          "all"
+        ]
+      ],
+      "practice": "We went for a walk last week."
+    },
+    {
+      "symbol": "j",
+      "kind": "consonant",
+      "voicing": "voiced",
+      "pair": null,
+      "examples": [
+        "yes",
+        "you",
+        "year"
+      ],
+      "tipVi": "Nâng lưỡi cao gần vòm miệng như nói 'i', rồi trượt nhanh sang nguyên âm sau, cổ họng rung. Người miền Nam có âm này trong 'da'. Người miền Bắc hay đọc thành /z/. Đừng chạm lưỡi, nếu không yet sẽ thành jet.",
+      "pairs": [
+        [
+          "yet",
+          "jet"
+        ],
+        [
+          "year",
+          "ear"
+        ],
+        [
+          "yolk",
+          "joke"
+        ]
+      ],
+      "practice": "Did you use your yellow bag yesterday?"
+    }
+  ]
+}

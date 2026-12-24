@@ -5,8 +5,9 @@
  * Aligned strictly with Council of Europe CEFR Companion Volume 2020 and Lingua Franca Core.
  */
 
-import { Cefr } from './cefr';
+import { Cefr, CEFR_ORDER } from './cefr';
 import { IntonationContour } from './audio-synthesizer';
+import { EXTRA_ROLEPLAY_SCENARIOS } from './conversation-scenarios-extra';
 
 export interface DialogueBranch {
   condition: 'affirmative' | 'negative' | 'inquiry' | 'elaboration' | string[];
@@ -74,9 +75,13 @@ export interface RoleplaySummary {
   keyErrors: Array<{ original: string; better: string; reason: string }>;
   usefulPhrases: string[];
   canDoAchieved: boolean;
+  /** Turns in which the learner's reply actually fitted the conversation. */
+  onTopicTurns: number;
+  /** Phrases from the phrase box the learner used. */
+  phrasesUsed: string[];
 }
 
-export const BUILTIN_SCENARIOS: RoleplayScenario[] = [
+const CORE_SCENARIOS: RoleplayScenario[] = [
   {
     id: 'a1-cafe',
     cefrLevel: 'A1',
@@ -1065,9 +1070,30 @@ export const BUILTIN_SCENARIOS: RoleplayScenario[] = [
   }
 ];
 
-const AFFIRMATIVE_KEYWORDS = ['yes', 'yeah', 'sure', 'certainly', 'definitely', 'agree', 'please', 'card', 'fine', 'ok', 'okay'];
-const NEGATIVE_KEYWORDS = ['no', 'nah', 'not', 'disagree', 'neither', 'cash', 'never', "don't", 'cannot'];
-const INQUIRY_KEYWORDS = ['why', 'how', 'what', 'when', 'where', 'could', 'would', 'is it', 'can you'];
+const AFFIRMATIVE_KEYWORDS = ['yes', 'yeah', 'yep', 'sure', 'certainly', 'definitely', 'absolutely', 'of course', 'agree', 'please', 'fine', 'ok', 'okay', 'sounds good', 'why not'];
+const NEGATIVE_KEYWORDS = ['no', 'nope', 'nah', 'not', 'disagree', 'neither', 'never', 'cannot', "can't", "don't", "doesn't", "didn't", "isn't", "aren't", "won't", "wouldn't", "haven't", "hasn't"];
+/** Contain a negative word but mean yes. */
+const FRIENDLY_NEGATIVES = /\b(no problem|no worries|not bad|not at all|why not)\b/g;
+const QUESTION_START = /(?:^|[.!?,;]\s*|\b(?:and|but|so)\s+)(?:who|what|when|where|why|how|which|whose|can|could|would|will|do|does|did|is|are|may|should|have you|has)\b/;
+
+/** Every roleplay, easiest level first. */
+export const BUILTIN_SCENARIOS: RoleplayScenario[] = [...CORE_SCENARIOS, ...EXTRA_ROLEPLAY_SCENARIOS]
+  .sort((a, b) => CEFR_ORDER.indexOf(a.cefrLevel) - CEFR_ORDER.indexOf(b.cefrLevel));
+
+const normaliseSpeech = (text: string): string =>
+  text.toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
+
+/**
+ * True when the reply uses the keyword as a word, so "ok" is not found in "book" or "no" in "know".
+ * Keywords of 4+ letters also match longer forms ("cancel" matches "cancelled").
+ */
+export function mentions(reply: string, keyword: string): boolean {
+  const key = normaliseSpeech(keyword);
+  if (!key) return false;
+  const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const end = key.length >= 4 ? '' : "(?![a-z0-9'])";
+  return new RegExp(`(?:^|[^a-z0-9'])${escaped}${end}`).test(normaliseSpeech(reply));
+}
 
 export class ConversationPartnerEngine {
   private activeScenario: RoleplayScenario;
@@ -1078,6 +1104,8 @@ export class ConversationPartnerEngine {
   private surpriseTurnTriggered: boolean = false;
   private recastsLogged: Array<{ original: string; better: string; reason: string }> = [];
   private npviSamples: number[] = [];
+  private onTopicTurns: number = 0;
+  private phrasesUsed: Set<string> = new Set();
 
   constructor(scenarioId: string = 'a1-cafe') {
     const found = BUILTIN_SCENARIOS.find(s => s.id === scenarioId);
@@ -1102,6 +1130,8 @@ export class ConversationPartnerEngine {
     this.recastsLogged = [];
     this.npviSamples = [];
     this.surpriseTurnTriggered = false;
+    this.onTopicTurns = 0;
+    this.phrasesUsed = new Set();
 
     const openingMsg: RoleplayMessage = {
       id: `partner-open-${Date.now()}`,
@@ -1141,19 +1171,20 @@ export class ConversationPartnerEngine {
     if (!step.branches || step.branches.length === 0) return null;
 
     for (const b of step.branches) {
-      if (b.condition === 'affirmative' && AFFIRMATIVE_KEYWORDS.some(k => lowerInput.includes(k))) {
+      const refuses = NEGATIVE_KEYWORDS.some(k => mentions(lowerInput.replace(FRIENDLY_NEGATIVES, ' '), k));
+      if (b.condition === 'affirmative' && !refuses && AFFIRMATIVE_KEYWORDS.some(k => mentions(lowerInput, k))) {
         return b;
       }
-      if (b.condition === 'negative' && NEGATIVE_KEYWORDS.some(k => lowerInput.includes(k))) {
+      if (b.condition === 'negative' && refuses) {
         return b;
       }
-      if (b.condition === 'inquiry' && INQUIRY_KEYWORDS.some(k => lowerInput.includes(k))) {
+      if (b.condition === 'inquiry' && (lowerInput.includes('?') || QUESTION_START.test(lowerInput))) {
         return b;
       }
       if (b.condition === 'elaboration' && lowerInput.split(/\s+/).length >= 8) {
         return b;
       }
-      if (Array.isArray(b.condition) && b.condition.some(k => lowerInput.includes(k.toLowerCase()))) {
+      if (Array.isArray(b.condition) && b.condition.some(k => mentions(lowerInput, k))) {
         return b;
       }
     }
@@ -1179,7 +1210,7 @@ export class ConversationPartnerEngine {
     summary?: RoleplaySummary;
   } {
     const cleanInput = transcript.trim();
-    const lowerInput = cleanInput.toLowerCase();
+    const lowerInput = normaliseSpeech(cleanInput);
 
     if (prosody && typeof prosody.npvi === 'number') {
       this.npviSamples.push(prosody.npvi);
@@ -1187,6 +1218,13 @@ export class ConversationPartnerEngine {
 
     const currentStep = this.activeScenario.dialogueScript[this.currentTurnIndex] ||
       this.activeScenario.dialogueScript[this.activeScenario.dialogueScript.length - 1];
+
+    this.activeScenario.phraseBox.forEach(phrase => {
+      // Speech transcripts carry no punctuation, so it is ignored on both sides
+      const words = (text: string) => normaliseSpeech(text).replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+      const opening = words(phrase.split(/\.\.\.|…/)[0]);
+      if (opening && words(lowerInput).includes(opening)) this.phrasesUsed.add(phrase);
+    });
 
     // Check for detectable recasting opportunities
     let matchedRecast: { original: string; recast: string } | undefined = undefined;
@@ -1197,7 +1235,7 @@ export class ConversationPartnerEngine {
           this.recastsLogged.push({
             original: cleanInput,
             better: corrected,
-            reason: `In ${this.activeScenario.cefrLevel} discourse, "${corrected}" conveys more natural and precise nuance.`
+            reason: ''
           });
           break;
         }
@@ -1206,6 +1244,11 @@ export class ConversationPartnerEngine {
 
     // Dynamic branch resolution
     const matchedBranch = this.resolveBranch(currentStep, lowerInput);
+
+    // Length alone says nothing about fit: the reply has to touch what the partner asked about
+    if (Array.isArray(matchedBranch?.condition) || currentStep.expectedKeywords.some(k => mentions(lowerInput, k))) {
+      this.onTopicTurns += 1;
+    }
 
     const learnerMsg: RoleplayMessage = {
       id: `learner-${this.currentTurnIndex}-${Date.now()}`,
@@ -1221,7 +1264,7 @@ export class ConversationPartnerEngine {
     // Partner spoken response (branched or default)
     let partnerText = matchedBranch ? matchedBranch.reply : currentStep.partnerReply;
     if (matchedRecast) {
-      partnerText = `(${matchedRecast.recast}?) ${partnerText}`;
+      partnerText = `${matchedRecast.recast.replace(/[.?!]*$/, '')}? ${partnerText}`;
     }
 
     let isSurprise = false;
@@ -1236,8 +1279,8 @@ export class ConversationPartnerEngine {
       this.activeScenario.surpriseFollowUps.length > 0
     ) {
       const surprise = this.activeScenario.surpriseFollowUps[0];
-      partnerText = `${partnerText} [Examiner Follow-up: ${surprise.question}]`;
-      coachTip = `Unexpected Spontaneous Challenge: ${surprise.coachTip}`;
+      partnerText = `${partnerText} ${surprise.question}`;
+      coachTip = surprise.coachTip;
       this.surpriseTurnTriggered = true;
       isSurprise = true;
     }
@@ -1257,7 +1300,7 @@ export class ConversationPartnerEngine {
       coachMsg = {
         id: `coach-${this.currentTurnIndex}-${Date.now()}`,
         sender: 'coach',
-        text: `Coach: ${coachTip}`,
+        text: coachTip,
         timestamp: Date.now()
       };
       this.messages.push(coachMsg);
@@ -1297,13 +1340,14 @@ export class ConversationPartnerEngine {
       prosodyScore,
       averageNpvi: avgNpvi,
       whatWentWell: [
-        `Maintained active communicative turn-taking across all ${this.currentTurnIndex} exchanges.`,
-        `Successfully met primary scenario objective: "${this.activeScenario.learnerGoal}".`,
-        `Demonstrated stress-timed prosodic rhythm with average nPVI of ${avgNpvi}.`
+        `Replies that fitted the conversation: ${this.onTopicTurns} of ${this.currentTurnIndex}.`,
+        ...[...this.phrasesUsed].map(p => `Used the phrase "${p}"`)
       ],
+      onTopicTurns: this.onTopicTurns,
+      phrasesUsed: [...this.phrasesUsed],
       keyErrors: this.recastsLogged.slice(0, 3),
       usefulPhrases: [...this.activeScenario.phraseBox],
-      canDoAchieved: true
+      canDoAchieved: this.onTopicTurns >= Math.ceil(this.activeScenario.maxTurns * 0.6)
     };
   }
 }

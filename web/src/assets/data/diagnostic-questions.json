@@ -508,5 +508,755 @@
     "answer": 1,
     "explanation": "'We shape our architectural dwellings, and afterwards our dwellings shape our civic lives.' is chiasmus: the order 'shape (A) ... dwellings (B)' is reversed in the second clause as 'dwellings (B) ... shape (A)'. The sentence with 'through sacrifice ... through vigilance' is parallelism; the 'While our buildings are erected' sentence is a simple antithetical comparison; the 'Because architects design' sentence is a causal complex sentence.",
     "vietnamese": "Câu 'We shape our architectural dwellings, and afterwards our dwellings shape our civic lives' vận dụng phép đối xứng chéo (chiasmus, kết cấu ABBA): vế đầu là 'nhào nặn công trình' (shape ... dwellings), vế sau đảo ngược lại thành 'công trình nhào nặn' (dwellings shape ... lives)."
+  },
+  {
+    "id": "diag-a1-vocab-2",
+    "level": "A1",
+    "skill": "vocab",
+    "stage": 1,
+    "prompt": "Choose the word that best completes the sentence:",
+    "context": "It's raining. Take your ______ with you!",
+    "options": [
+      "pillow",
+      "sunglasses",
+      "umbrella",
+      "newspaper"
+    ],
+    "answer": 2,
+    "explanation": "An umbrella keeps you dry in the rain. Sunglasses are for sunny days, so they don't fit here.",
+    "vietnamese": "Trời đang mưa. Mang theo ô (dù) nhé!"
+  },
+  {
+    "id": "diag-a1-colloc-2",
+    "level": "A1",
+    "skill": "collocation",
+    "stage": 1,
+    "prompt": "Choose the verb that goes with the noun:",
+    "context": "I ______ a shower every morning before breakfast.",
+    "options": [
+      "take",
+      "make",
+      "do",
+      "go"
+    ],
+    "answer": 0,
+    "explanation": "In English we take a shower or have a shower. We don't say 'make a shower' or 'do a shower'.",
+    "vietnamese": "Sáng nào tôi cũng tắm trước khi ăn sáng. Với 'shower', bạn dùng 'take' hoặc 'have'."
+  },
+  {
+    "id": "diag-a1-gram-2",
+    "level": "A1",
+    "skill": "grammar",
+    "stage": 2,
+    "prompt": "Choose the correct verb form:",
+    "context": "A: Where's Nam? B: He ______ with the dog in the garden now.",
+    "options": [
+      "play",
+      "plays",
+      "playing",
+      "is playing"
+    ],
+    "answer": 3,
+    "explanation": "The word 'now' shows the action is happening at this moment, so we need 'is' + 'playing'. 'Plays' is for things he does often.",
+    "vietnamese": "A: Nam đâu rồi? B: Bây giờ bạn ấy đang chơi với con chó ngoài vườn."
+  },
+  {
+    "id": "diag-a1-read-2",
+    "level": "A1",
+    "skill": "reading",
+    "stage": 3,
+    "prompt": "Read the note and answer the question:",
+    "context": "Hi Minh, I'm at work this afternoon. Your lunch is in the fridge. Please feed the cat and close the windows. See you at six! Mum. Question: What does Mum want Minh to do?",
+    "options": [
+      "Make some lunch",
+      "Give food to the cat",
+      "Open the windows",
+      "Clean the fridge"
+    ],
+    "answer": 1,
+    "explanation": "'Feed the cat' means give food to the cat. Lunch is ready in the fridge, and Mum wants the windows closed, not open.",
+    "vietnamese": "Mẹ nhờ Minh cho mèo ăn và đóng cửa sổ. Bữa trưa đã có sẵn trong tủ lạnh."
+  },
+  {
+    "id": "diag-a1-write-2",
+    "level": "A1",
+    "skill": "writing",
+    "stage": 5,
+    "prompt": "Choose the correct question:",
+    "context": "You want to know the country or city of a new classmate. Which question is correct?",
+    "options": [
+      "Where you are from?",
+      "Where do you from?",
+      "Where from you are?",
+      "Where are you from?"
+    ],
+    "answer": 3,
+    "explanation": "With 'be', the verb comes before the person in a question: 'Where are you from?' 'Do' is not used with 'be'.",
+    "vietnamese": "Bạn đến từ đâu? Khi hỏi với động từ 'be', bạn đặt 'are' trước 'you'."
+  },
+  {
+    "id": "diag-a1-listen-1",
+    "level": "A1",
+    "skill": "listening",
+    "stage": 4,
+    "prompt": "Listen. What time do the friends meet?",
+    "context": "You hear a message from a friend.",
+    "options": [
+      "6:30",
+      "7:00",
+      "7:30",
+      "8:00"
+    ],
+    "answer": 1,
+    "explanation": "Linh says 'Let's meet at seven'. Seven thirty is the time the film starts.",
+    "vietnamese": "Chào bạn, Linh đây. Phim bắt đầu lúc bảy rưỡi. Mình gặp nhau lúc bảy giờ trước rạp nhé.",
+    "audioText": "Hi, it's Linh. The film starts at seven thirty. Let's meet at seven, in front of the cinema.",
+    "phonetics": "'Front of' sounds like one word because the t joins the next word.",
+    "gapTarget": "in front of"
+  },
+  {
+    "id": "diag-a1-listen-2",
+    "level": "A1",
+    "skill": "listening",
+    "stage": 4,
+    "prompt": "Listen. How much is the blue T-shirt?",
+    "context": "You are in a clothes shop. The shop assistant speaks to you.",
+    "options": [
+      "£13",
+      "£15",
+      "£30",
+      "£50"
+    ],
+    "answer": 1,
+    "explanation": "The blue T-shirt is fifteen pounds. Thirty pounds is the price of the white one.",
+    "vietnamese": "Áo thun xanh giá mười lăm bảng. Áo trắng giá ba mươi bảng, nhưng nó rất đẹp.",
+    "audioText": "The blue T-shirt is fifteen pounds. The white one is thirty pounds, but it's very nice.",
+    "phonetics": "'Fifteen' ends with a long 'ee' and a clear n. 'Fifty' ends with a short, weak sound.",
+    "gapTarget": "it's very nice"
+  },
+  {
+    "id": "diag-a2-vocab-2",
+    "level": "A2",
+    "skill": "vocab",
+    "stage": 1,
+    "prompt": "Choose the word that best completes the sentence:",
+    "context": "Can I ______ your pen for a minute? I'll give it back after class.",
+    "options": [
+      "borrow",
+      "lend",
+      "give",
+      "spend"
+    ],
+    "answer": 0,
+    "explanation": "You borrow something from another person and then give it back. The owner lends it to you, so 'Can I lend your pen?' is wrong.",
+    "vietnamese": "Cho mình mượn bút một lát được không? Hết giờ học mình trả lại. 'Borrow' là mượn, 'lend' là cho mượn."
+  },
+  {
+    "id": "diag-a2-colloc-2",
+    "level": "A2",
+    "skill": "collocation",
+    "stage": 1,
+    "prompt": "Choose the verb that goes with the words after it:",
+    "context": "Please ______ me the truth. Did you eat my cake?",
+    "options": [
+      "say",
+      "speak",
+      "talk",
+      "tell"
+    ],
+    "answer": 3,
+    "explanation": "We 'tell the truth' and 'tell someone something'. 'Say' cannot be followed directly by 'me'.",
+    "vietnamese": "Nói thật cho mình biết đi. Bạn đã ăn bánh của mình phải không? 'Nói thật' là 'tell the truth'."
+  },
+  {
+    "id": "diag-a2-gram-2",
+    "level": "A2",
+    "skill": "grammar",
+    "stage": 2,
+    "prompt": "Choose the correct form:",
+    "context": "Our new flat is ______ than the old one, but the rent is the same.",
+    "options": [
+      "more big",
+      "bigger",
+      "biggest",
+      "as big"
+    ],
+    "answer": 1,
+    "explanation": "To compare two things, short adjectives take -er: 'bigger than'. We don't use 'more' with 'big'.",
+    "vietnamese": "Căn hộ mới của chúng tôi rộng hơn căn cũ, nhưng tiền thuê vẫn vậy."
+  },
+  {
+    "id": "diag-a2-read-2",
+    "level": "A2",
+    "skill": "reading",
+    "stage": 3,
+    "prompt": "Read the story and answer the question:",
+    "context": "Omar wanted a second-hand bike. The first one he saw was cheap, but it didn't stop well. The second was almost new, but he didn't have enough money for it. In the end, his cousin gave him an old one. Question: Why didn't Omar buy the second bike?",
+    "options": [
+      "It was too old",
+      "It was hard to stop",
+      "It cost too much",
+      "His cousin wanted it"
+    ],
+    "answer": 2,
+    "explanation": "He didn't have enough money for the second bike, so it cost too much. The bike that didn't stop well was the first one.",
+    "vietnamese": "Omar không đủ tiền mua chiếc xe thứ hai. Chiếc có phanh không tốt là chiếc đầu tiên."
+  },
+  {
+    "id": "diag-a2-write-2",
+    "level": "A2",
+    "skill": "writing",
+    "stage": 5,
+    "prompt": "Choose the message with correct English:",
+    "context": "You can't go to Anna's party on Saturday. Which message is correct?",
+    "options": [
+      "Sorry, I can't come on Saturday because I have to work.",
+      "Sorry, I can't to come on Saturday because I have to work.",
+      "Sorry, I don't can come on Saturday because I have to work.",
+      "Sorry, I can't come on Saturday because of I have to work."
+    ],
+    "answer": 0,
+    "explanation": "After 'can't' we use the verb without 'to'. 'Because' comes before a subject and verb; 'because of' comes before a noun.",
+    "vietnamese": "Xin lỗi, thứ Bảy mình không đến được vì phải đi làm. Sau 'can't' là động từ nguyên mẫu không 'to'."
+  },
+  {
+    "id": "diag-a2-listen-1",
+    "level": "A2",
+    "skill": "listening",
+    "stage": 4,
+    "prompt": "Listen. What should passengers for Oxford do?",
+    "context": "You are at a train station. You hear an announcement.",
+    "options": [
+      "Buy a different ticket",
+      "Take a bus to Oxford",
+      "Go to a different platform",
+      "Wait at platform two"
+    ],
+    "answer": 2,
+    "explanation": "The train leaves from platform four today, not platform two. It is late, but passengers still travel by train.",
+    "vietnamese": "Chuyến tàu 10 giờ 15 đi Oxford trễ hai mươi phút. Hôm nay tàu khởi hành từ sân ga số bốn, không phải số hai.",
+    "audioText": "The ten fifteen train to Oxford is running twenty minutes late. Today it will leave from platform four, not platform two.",
+    "phonetics": "'Minutes late' is said quickly, so the ts at the end of 'minutes' is easy to miss.",
+    "gapTarget": "twenty minutes late"
+  },
+  {
+    "id": "diag-a2-listen-2",
+    "level": "A2",
+    "skill": "listening",
+    "stage": 4,
+    "prompt": "Listen. What does Grace want Tom to do?",
+    "context": "You hear a voice message from Grace to her friend Tom.",
+    "options": [
+      "Help her find her phone",
+      "Bring her charger to work",
+      "Cook dinner in her kitchen",
+      "Give her a lift to work"
+    ],
+    "answer": 1,
+    "explanation": "Grace left her charger in Tom's kitchen and asks him to bring it to work. She has lost the charger, not the phone.",
+    "vietnamese": "Chào Tom, Grace đây. Mình không thấy cục sạc điện thoại đâu. Chắc tối qua mình để quên trong bếp nhà bạn. Mai bạn mang đến chỗ làm giúp mình nhé? Cảm ơn!",
+    "audioText": "Hi Tom, it's Grace. I can't find my phone charger. I think I left it in your kitchen last night. Could you bring it to work tomorrow? Thanks!",
+    "phonetics": "'Left it in' sounds like one long word because each t joins the next word.",
+    "gapTarget": "left it in"
+  },
+  {
+    "id": "diag-b1-vocab-2",
+    "level": "B1",
+    "skill": "vocab",
+    "stage": 1,
+    "prompt": "Choose the word that best completes the sentence:",
+    "context": "The headphones stopped working after two days, so the shop gave me a full ______.",
+    "options": [
+      "receipt",
+      "discount",
+      "bill",
+      "refund"
+    ],
+    "answer": 3,
+    "explanation": "A refund is money you get back when you return something. A discount only makes the price lower when you buy.",
+    "vietnamese": "Tai nghe mới dùng hai ngày đã hỏng nên cửa hàng hoàn lại toàn bộ tiền cho tôi."
+  },
+  {
+    "id": "diag-b1-colloc-2",
+    "level": "B1",
+    "skill": "collocation",
+    "stage": 1,
+    "prompt": "Choose the verb that best completes the sentence:",
+    "context": "I've ______ touch with most of my old school friends. I don't even have their numbers now.",
+    "options": [
+      "missed",
+      "lost",
+      "dropped",
+      "left"
+    ],
+    "answer": 1,
+    "explanation": "To lose touch with someone means you stop contacting each other over time. 'Miss' describes a feeling and does not go with 'touch'.",
+    "vietnamese": "Tôi mất liên lạc với hầu hết bạn học cũ. Giờ tôi còn chẳng có số của họ."
+  },
+  {
+    "id": "diag-b1-gram-2",
+    "level": "B1",
+    "skill": "grammar",
+    "stage": 2,
+    "prompt": "Choose the correct verb form:",
+    "context": "Hoa and I ______ each other since we were six, and we still talk every day.",
+    "options": [
+      "know",
+      "are knowing",
+      "have known",
+      "knew"
+    ],
+    "answer": 2,
+    "explanation": "'Since' links a past starting point to now, so we use the present perfect. The present simple 'know' cannot be used with 'since we were six'.",
+    "vietnamese": "Tôi và Hoa quen nhau từ hồi sáu tuổi, đến giờ ngày nào cũng nói chuyện."
+  },
+  {
+    "id": "diag-b1-read-2",
+    "level": "B1",
+    "skill": "reading",
+    "stage": 3,
+    "prompt": "Read the text and answer the question:",
+    "context": "When the lift in our building broke down, people complained for days. But with everyone on the stairs, neighbours who had never spoken started to chat, and a boy on the fourth floor began carrying shopping for older residents. The lift works again now, and I'm almost sorry. Question: Why is the writer almost sorry?",
+    "options": [
+      "People were friendlier without the lift",
+      "The lift has already broken down again",
+      "Climbing the stairs was good exercise",
+      "Nobody carries the shopping upstairs now"
+    ],
+    "answer": 0,
+    "explanation": "While the lift was broken, neighbours talked and helped each other. The writer misses that, and never mentions exercise.",
+    "vietnamese": "Khi thang máy hỏng, hàng xóm bắt đầu trò chuyện và giúp đỡ nhau. Người viết hơi tiếc vì điều đó."
+  },
+  {
+    "id": "diag-b1-write-2",
+    "level": "B1",
+    "skill": "writing",
+    "stage": 5,
+    "prompt": "Choose the sentence with correct English:",
+    "context": "You are writing a polite email to a hotel. Which sentence is correct?",
+    "options": [
+      "Could you tell me what time is breakfast served?",
+      "Could you tell me what time breakfast is served?",
+      "Could you tell me what time does breakfast start?",
+      "Could you say me what time breakfast is served?"
+    ],
+    "answer": 1,
+    "explanation": "After 'Could you tell me', use normal word order: 'what time breakfast is served'. We say 'tell me', not 'say me'.",
+    "vietnamese": "Anh/chị cho tôi hỏi bữa sáng phục vụ lúc mấy giờ? Sau 'Could you tell me', bạn giữ trật tự như câu thường."
+  },
+  {
+    "id": "diag-b1-listen-1",
+    "level": "B1",
+    "skill": "listening",
+    "stage": 4,
+    "prompt": "Listen. What is the speaker going to do?",
+    "context": "You hear someone talking to a friend about work.",
+    "options": [
+      "Start a job in Da Nang",
+      "Ask for more money",
+      "Take a beach holiday",
+      "Stay in the same job"
+    ],
+    "answer": 3,
+    "explanation": "The speaker planned to move, but the manager offered more money, so the decision now is to stay. 'Was going to' shows a plan that changed.",
+    "vietnamese": "Mình đã định nhận việc ở Đà Nẵng, nhưng rồi sếp đề nghị tăng lương nên mình quyết định ở lại chỗ cũ. Hơi tiếc bãi biển một chút.",
+    "audioText": "I was going to take the job in Da Nang, but then my manager offered me more money, so I've decided to stay where I am. I'm a bit sad about the beach, though.",
+    "phonetics": "'Going to' is often said quickly and sounds like 'gonna'.",
+    "gapTarget": "was going to"
+  },
+  {
+    "id": "diag-b1-listen-2",
+    "level": "B1",
+    "skill": "listening",
+    "stage": 4,
+    "prompt": "Listen. How can you change your appointment?",
+    "context": "You call a health clinic and hear a recorded message.",
+    "options": [
+      "By calling after 1:30",
+      "By leaving a message",
+      "On the website",
+      "By going to the clinic"
+    ],
+    "answer": 2,
+    "explanation": "The message says to change an appointment on the website. Calling after half past one is only for other questions.",
+    "vietnamese": "Cảm ơn bạn đã gọi đến phòng khám. Hiện chúng tôi đang nghỉ trưa. Nếu cần đổi lịch hẹn, vui lòng vào trang web. Nếu hỏi việc khác, vui lòng gọi lại sau một giờ rưỡi.",
+    "audioText": "Thank you for calling the clinic. We're closed for lunch at the moment. If you need to change an appointment, please use our website. For anything else, please call back after half past one.",
+    "phonetics": "'At the moment' has only one strong part, MO; 'at' and 'the' are very weak.",
+    "gapTarget": "at the moment"
+  },
+  {
+    "id": "diag-b2-vocab-2",
+    "level": "B2",
+    "skill": "vocab",
+    "stage": 1,
+    "prompt": "Choose the word that best completes the sentence:",
+    "context": "The company was ______ to admit its mistake, and only apologised after customers posted photos of the damage.",
+    "options": [
+      "eager",
+      "reluctant",
+      "entitled",
+      "relieved"
+    ],
+    "answer": 1,
+    "explanation": "'Reluctant' means not wanting to do something. The word 'only' shows the apology came late and under pressure, so 'eager' does not fit.",
+    "vietnamese": "Công ty miễn cưỡng nhận lỗi, mãi đến khi khách đăng ảnh hư hỏng lên mới chịu xin lỗi."
+  },
+  {
+    "id": "diag-b2-colloc-2",
+    "level": "B2",
+    "skill": "collocation",
+    "stage": 1,
+    "prompt": "Choose the verb that best completes the sentence:",
+    "context": "Please ______ in mind that the museum closes early on public holidays.",
+    "options": [
+      "carry",
+      "put",
+      "bear",
+      "stay"
+    ],
+    "answer": 2,
+    "explanation": "The fixed phrase is 'bear in mind' or 'keep in mind', meaning remember this when you plan. 'Carry' has a similar basic meaning but is not used here.",
+    "vietnamese": "Xin lưu ý là bảo tàng đóng cửa sớm vào các ngày lễ. 'Bear in mind' nghĩa là nhớ, lưu ý."
+  },
+  {
+    "id": "diag-b2-gram-2",
+    "level": "B2",
+    "skill": "grammar",
+    "stage": 2,
+    "prompt": "Choose the correct verb form:",
+    "context": "The lights are off and their car has gone. They ______ already.",
+    "options": [
+      "must have left",
+      "must leave",
+      "should leave",
+      "would leave"
+    ],
+    "answer": 0,
+    "explanation": "'Must have' + past participle gives a confident guess about the past based on evidence. 'Must leave' would be about a duty now or later.",
+    "vietnamese": "Đèn đã tắt và xe của họ không còn đó. Chắc hẳn họ đã đi rồi."
+  },
+  {
+    "id": "diag-b2-read-2",
+    "level": "B2",
+    "skill": "reading",
+    "stage": 3,
+    "prompt": "Read the book review and answer the question:",
+    "context": "I'd been told this book was life-changing, and for a hundred pages I waited for my life to change. The advice is sensible enough: sleep more, say no more often, leave your phone in another room. But my grandmother has been telling me all this for years, and she never charged me a penny. Question: What does the reviewer think of the advice?",
+    "options": [
+      "It is good, but too hard to follow every day",
+      "It is helpful once you get past the beginning",
+      "It is old-fashioned and no longer makes sense",
+      "It is sound, but there is nothing new in it"
+    ],
+    "answer": 3,
+    "explanation": "'Sensible enough' accepts that the advice is good, and the joke about the grandmother shows it is already familiar.",
+    "vietnamese": "Người viết thấy lời khuyên hợp lý nhưng chẳng có gì mới: bà của họ đã nói những điều đó từ lâu, lại còn miễn phí."
+  },
+  {
+    "id": "diag-b2-write-2",
+    "level": "B2",
+    "skill": "writing",
+    "stage": 5,
+    "prompt": "Choose the best message for the situation:",
+    "context": "You work for an online shop and a customer's order is late. Which message apologises, gives clear information and sounds professional?",
+    "options": [
+      "Your order is late, as you know. We are very busy at the moment, so please wait until Friday before writing again.",
+      "So sorry your stuff's late! It should be on its way Friday-ish, and you can have the delivery money back.",
+      "We are sorry for the delay. Your order will be sent on Friday, and we have refunded the delivery charge.",
+      "We regret the delay, which is due to a number of factors. These are being looked into and will be dealt with."
+    ],
+    "answer": 2,
+    "explanation": "It says sorry, gives a date and mentions the refund. The others are rude, too casual, or polite but empty of useful information.",
+    "vietnamese": "Câu đúng vừa xin lỗi, vừa nêu rõ ngày gửi hàng và việc hoàn phí. Các câu kia cộc lốc, quá suồng sã hoặc không có thông tin cụ thể."
+  },
+  {
+    "id": "diag-b2-listen-1",
+    "level": "B2",
+    "skill": "listening",
+    "stage": 4,
+    "prompt": "Listen. What was wrong with the course?",
+    "context": "You hear someone talking about a training course.",
+    "options": [
+      "Many people already knew the content",
+      "The teacher didn't know the subject",
+      "The classes finished too late in the day",
+      "It had nothing to do with their work"
+    ],
+    "answer": 0,
+    "explanation": "Half the group had already done most of it at work, so they were bored. The speaker says the teacher clearly knew her subject.",
+    "vietnamese": "Mình không nói khóa học phí thời gian. Cô giáo rõ ràng rất vững chuyên môn. Nhưng một nửa lớp đã làm gần hết những thứ đó ở chỗ làm, nên nhiều buổi chiều chúng mình chỉ ngồi nhìn đồng hồ.",
+    "audioText": "I'm not saying the course was a waste of time. The teacher clearly knew her subject. But half of us had already done most of it at work, so we spent a lot of afternoons looking at the clock.",
+    "phonetics": "In 'half of us' the words join up, and 'of' is very short and weak.",
+    "gapTarget": "looking at the clock"
+  },
+  {
+    "id": "diag-b2-listen-2",
+    "level": "B2",
+    "skill": "listening",
+    "stage": 4,
+    "prompt": "Listen. What should people do if it is raining when they get up?",
+    "context": "You hear a voice message from the leader of a walking group.",
+    "options": [
+      "Set off at nine instead of seven",
+      "Contact the leader about the plan",
+      "Walk a shorter route than planned",
+      "Stay at home and wait for a message"
+    ],
+    "answer": 3,
+    "explanation": "'Don't bother setting off' means there is no need to leave home, and the leader will message everyone about another day.",
+    "vietnamese": "Dự báo lại thay đổi nên kế hoạch thế này. Mình vẫn đi bộ, nhưng xuất phát lúc bảy giờ thay vì chín giờ để xuống núi trước khi có bão. Nếu lúc dậy trời đã mưa thì khỏi đi nhé, tôi sẽ nhắn mọi người để hẹn ngày khác.",
+    "audioText": "The forecast's changed again, so here's the plan. We'll still do the walk, but we're starting at seven rather than nine, to be down before the storm. If it's already raining when you get up, don't bother setting off. I'll message everyone about another day.",
+    "phonetics": "'Than' is weak and quick here, so 'rather than nine' can sound like 'rather the nine'.",
+    "gapTarget": "rather than nine"
+  },
+  {
+    "id": "diag-c1-vocab-2",
+    "level": "C1",
+    "skill": "vocab",
+    "stage": 1,
+    "prompt": "Choose the word that best completes the sentence:",
+    "context": "Residents dismissed the changes as purely ______: the station had been repainted, but the lifts still did not work.",
+    "options": [
+      "cosmetic",
+      "contentious",
+      "coherent",
+      "conclusive"
+    ],
+    "answer": 0,
+    "explanation": "'Cosmetic' changes improve only how something looks. 'Contentious' means likely to cause argument, which is not what the repainting example shows.",
+    "vietnamese": "Cư dân cho rằng những thay đổi chỉ là bề ngoài: nhà ga được sơn lại nhưng thang máy vẫn không chạy."
+  },
+  {
+    "id": "diag-c1-colloc-2",
+    "level": "C1",
+    "skill": "collocation",
+    "stage": 1,
+    "prompt": "Choose the verb that best completes the sentence:",
+    "context": "Two teams used the same method and got opposite results, which ______ into question the method itself.",
+    "options": [
+      "raises",
+      "asks",
+      "sets",
+      "calls"
+    ],
+    "answer": 3,
+    "explanation": "The fixed phrase is 'call something into question', meaning make people doubt it. You can 'raise a question', but not 'raise something into question'.",
+    "vietnamese": "Hai nhóm dùng cùng một phương pháp nhưng ra kết quả trái ngược, khiến người ta nghi ngờ chính phương pháp đó."
+  },
+  {
+    "id": "diag-c1-gram-2",
+    "level": "C1",
+    "skill": "grammar",
+    "stage": 2,
+    "prompt": "Choose the correct form:",
+    "context": "Not until the last guest had left ______ how exhausted she was.",
+    "options": [
+      "Sofia realised",
+      "did Sofia realise",
+      "Sofia did realise",
+      "that Sofia realised"
+    ],
+    "answer": 1,
+    "explanation": "When a sentence opens with 'Not until...', the main clause takes question word order: 'did Sofia realise'. Normal order is wrong after this opening.",
+    "vietnamese": "Mãi đến khi vị khách cuối cùng ra về, Sofia mới nhận ra mình mệt đến mức nào. Sau 'Not until...' bạn đảo trợ động từ lên trước chủ ngữ."
+  },
+  {
+    "id": "diag-c1-read-2",
+    "level": "C1",
+    "skill": "reading",
+    "stage": 3,
+    "prompt": "Read the text and answer the question:",
+    "context": "Supporters of the new cycle lanes point out that cycling in the city has doubled since they opened. So it has. But the same years brought a steep rise in fuel prices and a new university campus, and cycling grew almost as fast in nearby towns that built no lanes at all. The lanes may well deserve some of the credit; so far they have been given all of it. Question: What is the writer's main point?",
+    "options": [
+      "The lanes have had no effect on cycling",
+      "The figures for cycling are not reliable",
+      "The effect of the lanes has been overstated",
+      "Nearby towns ought to build lanes as well"
+    ],
+    "answer": 2,
+    "explanation": "The writer accepts the figures and gives the lanes 'some of the credit', but objects to their getting 'all of it' when other causes were at work.",
+    "vietnamese": "Người viết không phủ nhận tác dụng của làn xe đạp, chỉ cho rằng nó bị thổi phồng vì còn nhiều nguyên nhân khác."
+  },
+  {
+    "id": "diag-c1-write-2",
+    "level": "C1",
+    "skill": "writing",
+    "stage": 5,
+    "prompt": "Choose the sentence that reports the result most accurately:",
+    "context": "In a survey of forty students at one university, those who slept longer said they felt less stressed. Which sentence claims no more than the survey can support?",
+    "options": [
+      "The survey demonstrates that sleeping for longer brings down stress in students.",
+      "Students who feel less stressed will sleep for longer, according to the survey.",
+      "As the survey confirms, lack of sleep is a leading cause of stress at university.",
+      "Among the students surveyed, longer sleep was associated with lower reported stress."
+    ],
+    "answer": 3,
+    "explanation": "It keeps to the group studied and reports a link, not a cause. The other versions claim a cause or a rule for all students.",
+    "vietnamese": "Trong nhóm sinh viên được khảo sát, ngủ nhiều hơn đi kèm với mức căng thẳng thấp hơn. Câu này chỉ nêu mối liên hệ, không khẳng định nguyên nhân."
+  },
+  {
+    "id": "diag-c1-listen-1",
+    "level": "C1",
+    "skill": "listening",
+    "stage": 4,
+    "prompt": "Listen. How does the speaker feel about the shared office?",
+    "context": "You hear someone talking about a change at work.",
+    "options": [
+      "Resigned to it, but still unhappy",
+      "Convinced, after opposing it at first",
+      "Unsure if it is worth the noise",
+      "Pleased, just as they had expected"
+    ],
+    "answer": 1,
+    "explanation": "'I wouldn't go back now' shows real approval, and signing the petition shows earlier opposition. The noise is admitted but does not change the verdict.",
+    "vietnamese": "Thú thật, khi nghe cả nhóm chuyển vào một văn phòng chung, tôi rất ngán. Và đúng là ồn hơn thật. Nhưng tôi quên mất bao nhiêu vấn đề được giải quyết chỉ nhờ tình cờ nghe thấy. Giờ tôi không muốn quay lại như cũ nữa, mà tôi là người từng ký đơn phản đối đấy.",
+    "audioText": "I'll be honest, when they said we were all moving into one shared office, I was dreading it. And yes, it's noisier. But I'd forgotten how many problems get solved just by overhearing them. I wouldn't go back now, and I say that as someone who signed the petition against it.",
+    "phonetics": "'Just by' loses its t in fast speech and sounds like 'jus by'.",
+    "gapTarget": "just by overhearing them"
+  },
+  {
+    "id": "diag-c1-listen-2",
+    "level": "C1",
+    "skill": "listening",
+    "stage": 4,
+    "prompt": "Listen. What does the speaker want the writer to do?",
+    "context": "You hear someone giving feedback on a colleague's report.",
+    "options": [
+      "Get to the main argument sooner",
+      "Make the opening more striking",
+      "Give readers more background",
+      "Support the claims with evidence"
+    ],
+    "answer": 0,
+    "explanation": "'I just wondered whether' is a gentle criticism: there is too much background, and the claim only becomes clear on page six. The opening is praised.",
+    "vietnamese": "Bài viết hay lắm, thật đấy, phần mở đầu rất tốt. Tôi chỉ băn khoăn liệu người đọc có cần nhiều thông tin nền đến vậy trước khi đến lập luận chính không. Đến trang sáu tôi mới biết bạn muốn khẳng định điều gì.",
+    "audioText": "It's a lovely piece of writing, it really is, and the opening's very strong. I suppose I just wondered whether the reader needs quite so much background before we reach your actual argument. I was on page six before I knew what you were claiming.",
+    "phonetics": "The main message is hidden in soft words, and 'I suppose I' is said very fast, like 'I s'pose I'.",
+    "gapTarget": "quite so much background"
+  },
+  {
+    "id": "diag-c2-vocab-2",
+    "level": "C2",
+    "skill": "vocab",
+    "stage": 1,
+    "prompt": "Choose the word that best completes the sentence:",
+    "context": "His apology was ______ at best: a mumbled sorry over his shoulder, with one hand already on the door.",
+    "options": [
+      "effusive",
+      "contrite",
+      "perfunctory",
+      "protracted"
+    ],
+    "answer": 2,
+    "explanation": "'Perfunctory' means done quickly, as a duty, without real feeling. 'Contrite' would mean he was truly sorry, which the scene contradicts.",
+    "vietnamese": "Lời xin lỗi của anh ta cùng lắm chỉ là chiếu lệ: lầm bầm một tiếng xin lỗi qua vai khi tay đã đặt lên cửa."
+  },
+  {
+    "id": "diag-c2-colloc-2",
+    "level": "C2",
+    "skill": "collocation",
+    "stage": 1,
+    "prompt": "Choose the noun that best completes the sentence:",
+    "context": "Her suggestion was given short ______: the chair glanced at it, shook his head and moved on to the next item.",
+    "options": [
+      "measure",
+      "shrift",
+      "notice",
+      "order"
+    ],
+    "answer": 1,
+    "explanation": "To give something short shrift is to dismiss it with little attention. 'Short notice' is about too little warning, and 'in short order' means quickly.",
+    "vietnamese": "Đề xuất của cô bị gạt đi chóng vánh: chủ tọa liếc qua, lắc đầu rồi chuyển sang mục tiếp theo."
+  },
+  {
+    "id": "diag-c2-gram-2",
+    "level": "C2",
+    "skill": "grammar",
+    "stage": 2,
+    "prompt": "Choose the correct words to complete the sentence:",
+    "context": "Our evidence, such ______, comes from two faded letters and a photograph with no date.",
+    "options": [
+      "that it is",
+      "as is it",
+      "it is",
+      "as it is"
+    ],
+    "answer": 3,
+    "explanation": "'Such as it is' is a set phrase admitting that something is limited or of poor quality. 'Such that' introduces a result, so it does not fit here.",
+    "vietnamese": "Bằng chứng của chúng tôi, dù chẳng có gì nhiều, là hai lá thư đã phai mực và một bức ảnh không đề ngày."
+  },
+  {
+    "id": "diag-c2-read-2",
+    "level": "C2",
+    "skill": "reading",
+    "stage": 3,
+    "prompt": "Read the text and answer the question:",
+    "context": "My predecessor was much admired for his openness to criticism. He invited it at every meeting, wrote it down with care and thanked each speaker by name. In eleven years he filled four notebooks, and the timetable, the budget and the leaking roof remained exactly as he had found them. It would be ungenerous to call this a performance. It was more a form of hospitality: the guests were made welcome, and nobody imagined they would be moving in. Question: What does the writer suggest with the image of the guests?",
+    "options": [
+      "Criticism was graciously received and then ignored",
+      "Critics were flattered into dropping their complaints",
+      "Visitors were listened to more closely than the staff",
+      "Comfort at work was valued above careful budgeting"
+    ],
+    "answer": 0,
+    "explanation": "The guests stand for criticisms: politely welcomed, but never expected to stay and change anything. The untouched roof and budget confirm it.",
+    "vietnamese": "Hình ảnh 'khách' ám chỉ những lời góp ý: được đón tiếp lịch sự nhưng không ai định để chúng ở lại và làm thay đổi điều gì."
+  },
+  {
+    "id": "diag-c2-write-2",
+    "level": "C2",
+    "skill": "writing",
+    "stage": 5,
+    "prompt": "Choose the best reply for the situation:",
+    "context": "A former employee whose work was poor asks you for a reference. Which reply clearly refuses, without criticising the person or giving a false impression?",
+    "options": [
+      "I'd be delighted to help, though you may well find that someone who has seen your recent work could say a good deal more.",
+      "I don't think I'm the right person to write this, so I'd rather leave it to someone who has worked with you more recently.",
+      "I'm afraid I must say no, as I would struggle to describe your time with us in terms that you would find at all helpful.",
+      "I'd have loved to sing your praises, but I'm so snowed under this month that I'm having to turn down every such request."
+    ],
+    "answer": 1,
+    "explanation": "It refuses plainly and gives a neutral reason. The others agree to help, hint that the work was poor, or pretend to a high opinion the writer does not hold.",
+    "vietnamese": "Câu đúng từ chối rõ ràng mà không chê bai. Các câu kia thì nhận lời, bóng gió chê, hoặc giả vờ đánh giá cao người đó."
+  },
+  {
+    "id": "diag-c2-listen-1",
+    "level": "C2",
+    "skill": "listening",
+    "stage": 4,
+    "prompt": "Listen. What does the speaker think of the merger?",
+    "context": "You hear an employee talking about two firms that joined together.",
+    "options": [
+      "It achieved more than people realise",
+      "It cut the number of pointless meetings",
+      "It changed little apart from appearances",
+      "It ruined two firms that were doing well"
+    ],
+    "answer": 2,
+    "explanation": "The firm still has too many meetings ('no shortage of them'), and the only thing praised is the logo. The praise is ironic.",
+    "vietnamese": "Việc sáp nhập có hiệu quả không ư? Thì tờ giới thiệu bảo là có. Tôi chỉ nói thế này: trước đây chúng tôi là hai công ty nhỏ họp hành quá nhiều, giờ là một công ty lớn, nói sao nhỉ, chẳng hề thiếu họp. Được cái logo thì đẹp lắm.",
+    "audioText": "Did the merger work? Well, the brochure says it did. What I'd say is that we were two small firms with too many meetings, and we're now one large firm with, shall we say, no shortage of them. The logo's very handsome, mind you.",
+    "phonetics": "The pause around 'shall we say' and the flat tone signal that the speaker means more than the words say.",
+    "gapTarget": "no shortage of them"
+  },
+  {
+    "id": "diag-c2-listen-2",
+    "level": "C2",
+    "skill": "listening",
+    "stage": 4,
+    "prompt": "Listen. What is the speaker objecting to?",
+    "context": "You hear a local resident talking about a new museum building.",
+    "options": [
+      "Being treated rudely during the consultation",
+      "The building being far too bold in its design",
+      "The work taking so much longer than promised",
+      "Being consulted once it was too late to matter"
+    ],
+    "answer": 3,
+    "explanation": "The foundations were already in place, so the long, polite consultation was pointless. The speaker likes the project and would even 'have gone further'.",
+    "vietnamese": "Tôi không có gì phản đối tòa nhà mới. Thậm chí tôi còn muốn làm táo bạo hơn. Điều tôi không nuốt trôi được là người ta hỏi ý kiến chúng tôi kỹ đến thế, lịch sự đến thế, về một tòa nhà mà giờ mới lộ ra là móng đã đổ từ mùa xuân năm trước.",
+    "audioText": "I've nothing against the new building as such. If anything, I'd have gone further. What sticks in my throat is that we were consulted at such length, and with such courtesy, about a building whose foundations, it now emerges, had been poured the previous spring.",
+    "phonetics": "In 'I'd have gone', 'have' shrinks to a weak 'uv' and is easy to miss.",
+    "gapTarget": "I'd have gone further"
   }
 ]

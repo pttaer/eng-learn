@@ -3,6 +3,9 @@ import { AudioSynthesizer } from './audio-synthesizer';
 import { icon } from '../utils/icons';
 import { t } from './i18n';
 import { backStack } from './back-stack';
+import { orderForLearner } from './level-filter';
+import { Cefr } from './cefr';
+import { StorageManager } from '../utils/storage';
 
 export interface CommuteAudioItem {
   id: string;
@@ -18,7 +21,20 @@ interface CollocationRow {
   phrase: string;
   vietnamese: string;
   example?: string;
-  category?: string;
+  category: string;
+  cefrLevel: Cefr;
+}
+
+const PLAYLIST_SIZE = 100;
+
+/** A hundred phrases at the learner's level; the next day continues with the next hundred. */
+function todaysRows(rows: CollocationRow[]): CollocationRow[] {
+  const level = StorageManager.getSkillLevel('vocab');
+  const ordered = orderForLearner(rows, level, row => row.category);
+  const atLevel = Math.max(1, ordered.filter(row => row.cefrLevel === level).length);
+  const day = Math.floor(Date.now() / 86_400_000);
+  const start = (day * PLAYLIST_SIZE) % atLevel;
+  return ordered.slice(start, start + PLAYLIST_SIZE);
 }
 
 const FALLBACK_ITEMS: CommuteAudioItem[] = [
@@ -100,8 +116,7 @@ export class CommuteAudioPlayer {
       this.playlistLoad = import('../assets/data/collocations.json')
         .then((mod) => {
           const rows = (mod as unknown as { default: CollocationRow[] }).default;
-          this.playlist = rows
-            .slice(0, 100)
+          this.playlist = todaysRows(rows)
             .map(toItem)
             .filter((item): item is CommuteAudioItem => item !== null);
         })

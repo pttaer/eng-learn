@@ -1,5 +1,5 @@
 import { Cefr } from '../core/cefr';
-import { defaultLevel, levelRowHtml, bindLevelChips } from '../core/level-filter';
+import { defaultLevel, levelRowHtml, bindLevelChips, orderForLearner } from '../core/level-filter';
 import { AtomicCard } from '../core/atomic-card';
 import { icon } from '../utils/icons';
 import { SRSEngine } from '../core/srs-engine';
@@ -19,7 +19,8 @@ import { SkillTreeEngine } from '../core/skill-tree-engine';
 import {
   ConversationPartnerEngine,
   BUILTIN_SCENARIOS,
-  RoleplayMessage
+  RoleplayMessage,
+  RoleplayScenario
 } from '../core/conversation-partner-engine';
 import drillsData from '../assets/data/drills.json';
 import { ArticulatoryBiomechanics } from '../core/articulatory-biomechanics';
@@ -39,11 +40,22 @@ export interface SpeakingItem {
   anchor: string;
   collocations: string;
   phonetic: string;
+  modelAnswer?: string;
 }
 
+/** Three rounds, each shorter than the last. Beginners get times they can fill. */
+const ROUND_SECONDS: Record<Cefr, [number, number, number]> = {
+  A1: [60, 45, 30],
+  A2: [90, 60, 45],
+  B1: [120, 90, 60],
+  B2: [180, 120, 90],
+  C1: [240, 180, 120],
+  C2: [240, 180, 120],
+};
+
 export interface RoundPerformance {
-  roundIdx: number;            // 0 = 4 min, 1 = 3 min, 2 = 2 min
-  allocatedSeconds: number;    // 240, 180, 120
+  roundIdx: number;            // 0, 1 or 2
+  allocatedSeconds: number;    // From ROUND_SECONDS
   actualSeconds: number;       // Elapsed speaking duration
   silenceRatio: number;        // Proportion of pauses
   spottedCollocations: number; // Count of target collocations successfully voiced
@@ -67,8 +79,10 @@ export class SpeakingDossier {
   private partnerSpeechRecognition: any = null;
   private liveTranscriptBuffer: string = '';
 
-  // Nation 4-3-2 State Machine (4 min -> 3 min -> 2 min)
-  private readonly rounds: number[] = [240, 180, 120];
+  // Same talk three times, faster each time
+  private get rounds(): number[] {
+    return ROUND_SECONDS[this.activeLevel];
+  }
   private currentRoundIdx: number = 0;
   private secondsRemaining: number = 240;
   private isTimerRunning: boolean = false;
@@ -104,6 +118,7 @@ export class SpeakingDossier {
     this.allItems = (drillsData as any).speaking || [];
     this.activeLevel = defaultLevel(this.allItems as any[], StorageManager.getSkillLevel('speaking'));
     this.items = this.allItems.filter((i: any) => i.cefrLevel === this.activeLevel);
+    this.secondsRemaining = this.rounds[0];
     window.addEventListener('learner-level-change', () => {
       this.activeLevel = defaultLevel(this.allItems as any[], StorageManager.getSkillLevel('speaking'));
       this.setLevel(this.activeLevel);
@@ -111,8 +126,13 @@ export class SpeakingDossier {
 
     this.acousticEngine = new AcousticEngine();
     this.collocationSpotter = new CollocationSpotter();
-    this.partnerEngine = new ConversationPartnerEngine();
+    this.partnerEngine = new ConversationPartnerEngine(this.scenarios[0].id);
     this.setupMotionObserver();
+  }
+
+  /** Scenarios at the learner's level come first. */
+  private get scenarios(): RoleplayScenario[] {
+    return orderForLearner(BUILTIN_SCENARIOS, StorageManager.getSkillLevel('speaking'));
   }
 
   private setLevel(level: Cefr): void {
@@ -239,13 +259,10 @@ export class SpeakingDossier {
     mount.innerHTML = `
       <div class="roleplay-scenario-bar">
         <span class="telemetry-label">${t('speaking.scenario_select_label', undefined, 'CHOOSE A SCENARIO · A1–C2')}</span>
-        <div class="roleplay-scenario-pills">
-          ${BUILTIN_SCENARIOS.map(sc => `
-            <button class="hud-btn scenario-pill ${sc.id === scenario.id ? 'active-pill' : ''}" data-scenario-id="${sc.id}">
-              <span class="pill-cefr">[${sc.cefrLevel}]</span> ${sc.title}
-            </button>
-          `).join('')}
-        </div>
+        <button type="button" class="hud-btn scenario-pill active-pill btn-pick-scenario" aria-haspopup="dialog">
+          <span class="scenario-pill-title"><span class="pill-cefr">${scenario.cefrLevel}</span> ${scenario.title}</span>
+          ${icon('chevron-right', 16)}
+        </button>
       </div>
 
       <div class="roleplay-briefing-card">
@@ -309,13 +326,14 @@ export class SpeakingDossier {
         <div class="roleplay-completion-card">
           <div class="completion-header">
             <h4>${icon('trophy', 14)} ${t('speaking.scenario_done', { title: scenario.title, level: scenario.cefrLevel }, `Scenario Completed: ${scenario.title} [${scenario.cefrLevel}]`)}</h4>
-            <span class="badge-success">${t('speaking.cando_badge', undefined, 'GOAL MET')}</span>
+            ${summary?.canDoAchieved ? `<span class="badge-success">${t('speaking.cando_badge', undefined, 'GOAL MET')}</span>` : ''}
           </div>
           <div class="completion-grid">
             <div class="completion-col">
               <h5>${icon('check', 13)} ${t('speaking.what_went_well', undefined, 'What Went Well')}</h5>
               <ul>
-                ${summary?.whatWentWell.map(w => `<li>${w}</li>`).join('') || ''}
+                <li>${t('speaking.on_topic_turns', { count: summary?.onTopicTurns ?? 0, total: summary?.completedTurns ?? 0 })}</li>
+                ${summary?.phrasesUsed.length ? `<li>${t('speaking.phrases_used', { phrases: summary.phrasesUsed.join(' · ') })}</li>` : ''}
               </ul>
             </div>
             <div class="completion-col">
@@ -323,7 +341,7 @@ export class SpeakingDossier {
               ${summary?.keyErrors.length ? `
                 <ul class="error-recasts-list">
                   ${summary.keyErrors.map(e => `
-                    <li><strong>${t('speaking.you_said', undefined, 'You said:')}</strong> "${e.original}"<br><strong>${t('speaking.better_said', undefined, 'Better:')}</strong> "${e.better}" <em>(${e.reason})</em></li>
+                    <li><strong>${t('speaking.you_said', undefined, 'You said:')}</strong> "${e.original}"<br><strong>${t('speaking.better_said', undefined, 'Better:')}</strong> "${e.better}"</li>
                   `).join('')}
                 </ul>
               ` : `<p class="clean-run">${t('speaking.clean_run', undefined, 'Great conversation with no major errors!')}</p>`}
@@ -363,12 +381,9 @@ export class SpeakingDossier {
           ${msg.isSurpriseChallenge ? `
             <span class="hud-status-badge" style="background: rgba(251, 191, 36, 0.2); color: var(--warning); border: none; font-weight: 700;">${t('speaking.surprise_followup', undefined, 'FOLLOW-UP QUESTION')}</span>
           ` : ''}
-          ${msg.branchTaken ? `
-            <span class="hud-status-badge" style="background: rgba(165, 180, 252, 0.15); color: var(--accent-gold); border: none;">${t('speaking.branch_label', { branch: msg.branchTaken }, `Branch: ${msg.branchTaken}`)}</span>
-          ` : ''}
           ${isPartner ? `
             <button class="hud-btn btn-speak-bubble" data-text="${msg.text.replace(/"/g, '&quot;')}" title="${t('speaking.listen_spoken_title', undefined, 'Listen to spoken audio')}">
-              ${t('common.speak', undefined, 'Speak')}
+              ${t('common.listen')}
             </button>
           ` : ''}
           ${msg.prosody ? `
@@ -412,14 +427,21 @@ export class SpeakingDossier {
 
   private bindRoleplayEvents(mount: HTMLElement): void {
     // Scenario selection
-    mount.querySelectorAll('.scenario-pill').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const id = (e.currentTarget as HTMLElement).getAttribute('data-scenario-id');
-        if (id) {
-          AudioSynthesizer.play('click');
-          this.partnerEngine.setScenario(id);
-          this.renderRoleplayView();
-        }
+    mount.querySelector('.btn-pick-scenario')?.addEventListener('click', () => {
+      AudioSynthesizer.play('click');
+      const currentId = this.partnerEngine.getScenario().id;
+      openBottomSheet({
+        title: t('speaking.scenario_select_label'),
+        items: this.scenarios.map(sc => ({
+          id: sc.id,
+          label: `${sc.cefrLevel} · ${sc.title}`,
+          subtitle: sc.learnerGoal,
+          active: sc.id === currentId,
+          onSelect: () => {
+            this.partnerEngine.setScenario(sc.id);
+            this.renderRoleplayView();
+          },
+        })),
       });
     });
 
@@ -500,9 +522,9 @@ export class SpeakingDossier {
     mount.querySelector('.btn-next-scenario')?.addEventListener('click', () => {
       AudioSynthesizer.play('level-up');
       const curId = this.partnerEngine.getScenario().id;
-      const idx = BUILTIN_SCENARIOS.findIndex(s => s.id === curId);
-      const nextIdx = (idx + 1) % BUILTIN_SCENARIOS.length;
-      this.partnerEngine.setScenario(BUILTIN_SCENARIOS[nextIdx].id);
+      const scenarios = this.scenarios;
+      const next = scenarios[(scenarios.findIndex(s => s.id === curId) + 1) % scenarios.length];
+      this.partnerEngine.setScenario(next.id);
       this.renderRoleplayView();
     });
   }
@@ -667,13 +689,13 @@ export class SpeakingDossier {
   }
 
   private updateFrontContent(frontEl: HTMLElement, item: SpeakingItem): void {
-    const allocatedMins = this.rounds[this.currentRoundIdx] / 60;
+    const allocated = this.formatTime(this.rounds[this.currentRoundIdx]);
     const targetStatus = this.collocationSpotter.getStatus();
     const perf = this.roundsPerformance[this.currentRoundIdx];
 
     frontEl.innerHTML = `
       <div class="card-prompt-label">
-        ${t('speaking.drill_round', { round: this.currentRoundIdx + 1, mins: allocatedMins }, `4-3-2 DRILL // ROUND ${this.currentRoundIdx + 1}/3 (${allocatedMins}M)`)}
+        ${t('speaking.drill_round', { round: this.currentRoundIdx + 1, time: allocated })}
       </div>
 
       <div class="card-main-text" style="font-size: var(--font-body); font-weight: 600; line-height: 1.4; margin-bottom: 8px;">
@@ -742,7 +764,7 @@ export class SpeakingDossier {
             <button type="button" class="hud-btn btn-stop-audio" style="font-size: var(--font-kicker); padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center;">${t('speaking.stop_btn', undefined, '⏹ Stop')}</button>
             ${this.currentRoundIdx < 2 ? `
               <button type="button" class="hud-btn btn-advance-round" style="font-size: var(--font-kicker); padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center; background: var(--accent-gold); color: var(--bg-canvas); font-weight: 700; border: none;">
-                ${t('speaking.advance_round', { round: this.currentRoundIdx + 2, mins: this.rounds[this.currentRoundIdx + 1] / 60 }, `Advance to Round ${this.currentRoundIdx + 2} (${this.rounds[this.currentRoundIdx + 1] / 60} min)`)} ${icon('arrowRight')}
+                ${t('speaking.advance_round', { round: this.currentRoundIdx + 2, time: this.formatTime(this.rounds[this.currentRoundIdx + 1]) })} ${icon('arrowRight')}
               </button>
             ` : `
               <button type="button" class="hud-btn btn-view-matrix" style="font-size: var(--font-kicker); padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center; background: var(--accent-gold); color: var(--bg-canvas); font-weight: 700; border: none;">
@@ -869,15 +891,15 @@ export class SpeakingDossier {
           <tbody>
             ${[0, 1, 2].map((rIdx) => {
       const perf = this.roundsPerformance[rIdx];
-      const allocatedMins = this.rounds[rIdx] / 60;
+      const allocated = this.formatTime(this.rounds[rIdx]);
       const isRound3 = rIdx === 2;
       if (perf) {
         const silencePct = Math.round(perf.silenceRatio * 100);
         const tag = isRound3 ? ` <span style="font-size: var(--font-kicker); opacity: 0.8;">${t('speaking.peak_fluency_tag', undefined, '(Fastest)')}</span>` : '';
         return `
                   <tr class="${isRound3 ? 'highlight-fluency' : ''}">
-                    <td><strong>${t('speaking.round_min_label', { round: rIdx + 1, mins: allocatedMins }, `ROUND ${rIdx + 1} (${allocatedMins} MIN)`)}</strong></td>
-                    <td>${allocatedMins}:00</td>
+                    <td><strong>${t('speaking.round_min_label', { round: rIdx + 1, time: allocated })}</strong></td>
+                    <td>${allocated}</td>
                     <td>${this.formatTime(Math.round(perf.actualSeconds))}</td>
                     <td>${silencePct}%</td>
                     <td>${perf.spottedCollocations} / ${perf.totalCollocations}${tag}</td>
@@ -886,8 +908,8 @@ export class SpeakingDossier {
       } else {
         return `
                   <tr>
-                    <td>${t('speaking.round_min_label', { round: rIdx + 1, mins: allocatedMins }, `ROUND ${rIdx + 1} (${allocatedMins} MIN)`)}</td>
-                    <td>${allocatedMins}:00</td>
+                    <td>${t('speaking.round_min_label', { round: rIdx + 1, time: allocated })}</td>
+                    <td>${allocated}</td>
                     <td style="color: var(--ink-muted);">--:--</td>
                     <td style="color: var(--ink-muted);">--%</td>
                     <td style="color: var(--ink-muted);">--</td>
@@ -907,6 +929,16 @@ export class SpeakingDossier {
         </div>
       </div>
 
+      ${item.modelAnswer ? `
+        <div class="speaking-model-answer">
+          <div class="speaking-model-head">
+            <strong>${t('speaking.model_answer')}</strong>
+            <button type="button" class="hud-btn btn-model-listen">${t('speaking.model_listen')}</button>
+          </div>
+          <p>${item.modelAnswer}</p>
+        </div>
+      ` : ''}
+
       <!-- Phonetics & Prosody Guidance -->
       <div style="font-family: var(--font-sans); font-size: var(--font-body-compact); border-top: 1px solid var(--border-hairline); padding-top: 8px; margin-top: 8px;">
         <strong>${t('speaking.phonetics_check_label', undefined, 'Pronunciation & Rhythm Notes:')}</strong>
@@ -915,6 +947,10 @@ export class SpeakingDossier {
         </p>
       </div>
     `;
+    backEl.querySelector('.btn-model-listen')?.addEventListener('click', e => {
+      e.stopPropagation();
+      AudioSynthesizer.speak(item.modelAnswer as string, StorageManager.getSkillLevel('speaking').startsWith('A') ? 0.85 : 1.0);
+    });
   }
 
   private toggleTimer(frontEl: HTMLElement, item: SpeakingItem): void {

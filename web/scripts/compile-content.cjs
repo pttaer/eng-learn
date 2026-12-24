@@ -159,6 +159,7 @@ function compileVocabulary() {
           else if (key === 'Mode') item.mode = val;
           else if (key === 'Level') item.level = parseInt(val, 10);
           else if (key === 'CEFR') item.cefrLevel = val;
+          else if (key === 'POS') item.partOfSpeech = val;
           else if (key === 'IPA') item.ipa = val;
           else if (key === 'Definition') item.definition = val;
           else if (key === 'Vietnamese') item.vietnamese = val;
@@ -170,7 +171,7 @@ function compileVocabulary() {
           else if (key === 'Morphology') item.breakdown.morphologyAnalysis = val;
           else if (key === 'CEFR Rank') item.breakdown.cefrRank = val;
           else if (key === 'Collocates') item.breakdown.collocates = val;
-          else if (key === 'Synonyms') item.breakdown.synonyms = val.split(',').map(s => s.trim());
+          else if (key === 'Synonyms') { if (val !== '-') item.breakdown.synonyms = val.split(',').map(s => s.trim()); }
           else if (key === 'Register') item.breakdown.register = val;
           else if (key === 'Verb') item.breakdown.verb = val;
           else if (key === 'Particle') item.breakdown.particle = val;
@@ -196,43 +197,29 @@ function compileVocabulary() {
   }
   if (awlRaw) {
     awlRaw.split(/\r?\n/).forEach(line => {
-      const trimmed = line.trim();
-      if (!trimmed.startsWith('|') || trimmed.includes('Index') || trimmed.includes(':---')) return;
-      const parts = splitRow(trimmed);
-      if (parts.length >= 8) {
-        const index = parseInt(parts[0], 10);
-        const word = parts[1].trim();
-        const key = word.toLowerCase();
-        if (!word || seenWords.has(key)) return;
-        const pos = parts[2].trim();
-        const ipa = parts[3].trim();
-        const root = parts[4].trim();
-        const definition = parts[5].trim();
-        const vietnamese = parts[6].trim();
-        const collocations = parts[7].split(',').map(s => s.trim()).filter(Boolean);
-        const level = index <= 150 ? 1 : (index <= 350 ? 2 : 3);
-        const cefrLevel = index <= 150 ? 'B2' : (index <= 350 ? 'C1' : 'C2');
-        seenWords.add(key);
-        allItems.push({
-          wordOrChunk: word,
-          breakdown: {
-            root,
-            collocates: parts[7].trim(),
-            cefrRank: cefrLevel,
-            register: 'Academic',
-            morphologyAnalysis: `${pos} · ${root}`
-          },
-          id: `vocab-awl-${index}`,
-          mode: 'ROOT_FORGE',
-          level,
-          cefrLevel,
-          ipa,
-          definition,
-          vietnamese,
-          contextSentence: collocations.length > 0 ? `Exemplar collocation: ${collocations[0]}.` : '',
-          isRemindCandidate: false
-        });
-      }
+      const row = parseAwlRow(line);
+      if (!row || seenWords.has(row.word.toLowerCase())) return;
+      seenWords.add(row.word.toLowerCase());
+      allItems.push({
+        wordOrChunk: row.word,
+        breakdown: {
+          root: row.root,
+          collocates: row.collocations.join(', '),
+          cefrRank: row.cefrLevel,
+          register: 'Neutral / Academic',
+          morphologyAnalysis: row.root
+        },
+        id: `vocab-awl-${row.index}`,
+        mode: 'ROOT_FORGE',
+        level: row.level,
+        cefrLevel: row.cefrLevel,
+        partOfSpeech: row.partOfSpeech,
+        ipa: row.ipa,
+        definition: row.definition,
+        vietnamese: row.vietnamese,
+        contextSentence: row.example,
+        isRemindCandidate: false
+      });
     });
   }
 
@@ -246,6 +233,33 @@ function compileVocabulary() {
 
 // 3b. Lexicon Dictionary Compiler (AWL 500 Corpus & O(1) Index)
 const splitRow = trimmed => trimmed.split('|').map(p => p.trim()).filter(Boolean);
+
+const LEVEL_BY_CEFR = { A1: 1, A2: 1, B1: 1, B2: 1, C1: 2, C2: 3 };
+const WORD_CLASS = { n: 'noun', v: 'verb', adj: 'adjective', adv: 'adverb', prep: 'preposition', conj: 'conjunction' };
+const wordClass = pos => pos.split('/').map(p => WORD_CLASS[p.trim().replace(/\.$/, '')] || p.trim()).join(', ');
+
+// | Index | Word | POS | IPA | Root Family | Definition | Vietnamese Meaning | Collocations | CEFR | Example |
+function parseAwlRow(line) {
+  const trimmed = line.trim();
+  if (!/^\|\s*\d+\s*\|/.test(trimmed)) return null;
+  const parts = splitRow(trimmed);
+  if (parts.length !== 10) throw new Error(`Academic word row needs 10 columns, has ${parts.length}: ${trimmed.slice(0, 80)}`);
+  const cefrLevel = parts[8];
+  if (!LEVEL_BY_CEFR[cefrLevel]) throw new Error(`Academic word row has no CEFR level: ${trimmed.slice(0, 80)}`);
+  return {
+    index: parseInt(parts[0], 10),
+    word: parts[1],
+    partOfSpeech: wordClass(parts[2]),
+    ipa: parts[3],
+    root: parts[4],
+    definition: parts[5],
+    vietnamese: parts[6],
+    collocations: parts[7].split(',').map(s => s.trim()).filter(Boolean),
+    cefrLevel,
+    level: LEVEL_BY_CEFR[cefrLevel],
+    example: parts[9]
+  };
+}
 
 function compileLexicon() {
   const singleFile = path.join(CONTENT_DIR, 'vocabulary.md');
@@ -269,35 +283,22 @@ function compileLexicon() {
   if (awlContent) {
     const lines = awlContent.split(/\r?\n/);
     lines.forEach(line => {
-      const trimmed = line.trim();
-      if (!trimmed.startsWith('|') || trimmed.includes('Index') || trimmed.includes(':---')) return;
-      const parts = splitRow(trimmed);
-      if (parts.length >= 8) {
-        const index = parseInt(parts[0], 10);
-        const word = parts[1].trim();
-        const pos = parts[2].trim();
-        const ipa = parts[3].trim();
-        const root = parts[4].trim();
-        const definition = parts[5].trim();
-        const vietnamese = parts[6].trim();
-        const collocations = parts[7].split(',').map(s => s.trim()).filter(Boolean);
-        const level = index <= 150 ? 1 : (index <= 350 ? 2 : 3);
-        const key = word.toLowerCase();
-
-        lexiconDict[key] = {
-          id: `awl-${index}`,
-          word: word,
-          ipa: ipa,
-          pos: pos,
-          partOfSpeech: pos,
-          root: root,
-          definition: definition,
-          vietnamese: vietnamese,
-          collocations: collocations,
-          level: level,
-          contextSentence: collocations.length > 0 ? `Exemplar collocation: ${collocations[0]}.` : ''
-        };
-      }
+      const row = parseAwlRow(line);
+      if (!row) return;
+      lexiconDict[row.word.toLowerCase()] = {
+        id: `awl-${row.index}`,
+        word: row.word,
+        ipa: row.ipa,
+        pos: row.partOfSpeech,
+        partOfSpeech: row.partOfSpeech,
+        root: row.root,
+        definition: row.definition,
+        vietnamese: row.vietnamese,
+        collocations: row.collocations,
+        level: row.level,
+        cefrLevel: row.cefrLevel,
+        contextSentence: row.example
+      };
     });
   }
 
@@ -319,13 +320,14 @@ function compileLexicon() {
               id: item.id,
               word: item.wordOrChunk,
               ipa: item.ipa || '',
-              pos: item.mode === 'PARTICLE_LAB' ? 'phrasal verb' : (item.breakdown?.suffix?.includes('adjective') ? 'adj' : (item.breakdown?.suffix?.includes('noun') ? 'noun' : 'word')),
-              partOfSpeech: item.mode === 'PARTICLE_LAB' ? 'phrasal verb' : 'word',
+              pos: item.partOfSpeech || (item.mode === 'PARTICLE_LAB' ? 'phrasal verb' : ''),
+              partOfSpeech: item.partOfSpeech || (item.mode === 'PARTICLE_LAB' ? 'phrasal verb' : ''),
               root: item.breakdown?.root || item.breakdown?.morphologyAnalysis || '',
               definition: item.definition || '',
               vietnamese: item.vietnamese || '',
               collocations: collocs,
               level: item.level || 2,
+              cefrLevel: item.cefrLevel,
               contextSentence: item.contextSentence || ''
             };
           } else {
@@ -484,6 +486,7 @@ function compileDrills() {
         if (rawMap['Anchor']) item.anchor = rawMap['Anchor'];
         if (rawMap['Collocations']) item.collocations = rawMap['Collocations'];
         if (rawMap['Phonetic']) item.phonetic = rawMap['Phonetic'];
+        if (rawMap['Model Answer']) item.modelAnswer = rawMap['Model Answer'];
         if (item.id && item.prompt) drills.speaking.push(item);
       }
     });

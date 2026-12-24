@@ -1317,3 +1317,680 @@
 | 1369 | keep an open mind | giữ tư tưởng cởi mở | IDIOMS | Try to keep an open mind when you hear a new idea. | B1 |
 | 1370 | make up your mind | quyết định | IDIOMS | I cannot make up my mind about which phone to buy. | B1 |
 | 1371 | give it a try | thử xem | IDIOMS | I have never played chess, but I will give it a try. | B1 |
+| 1372 | How are you doing? | dạo này bạn thế nào? (hỏi thăm khi chào) | CONVERSATION | A: Hi, Omar! How are you doing? B: Good, thanks. And you? | A1 |
+| 1373 | I'm good, thanks | mình khỏe, cảm ơn (đáp lại How are you) | CONVERSATION | A: How are you today? B: I'm good, thanks. You? | A1 |
+| 1374 | Nice to meet you | rất vui được làm quen với bạn (chỉ nói khi gặp lần đầu) | CONVERSATION | I'm Grace, Tom's sister. Nice to meet you. | A1 |
+| 1375 | This is my friend ... | đây là ... bạn mình (khi giới thiệu người khác) | CONVERSATION | Mum, this is my friend Sofia. | A1 |
+| 1376 | I love your ... | ... của bạn đẹp quá (khen để bắt chuyện) | CONVERSATION | I love your bag! Where did you get it? | A1 |
+| 1377 | Are you new here? | bạn mới đến đây hả? (ở lớp học hoặc chỗ làm) | CONVERSATION | Hi, I'm Priya. Are you new here? | A1 |
+| 1378 | Good to see you | gặp lại bạn vui quá (với người đã quen) | CONVERSATION | Hi, Hoa! Good to see you. Come in and sit down. | A2 |
+| 1379 | How's it going? | dạo này thế nào? (câu chào thân mật) | CONVERSATION | Hey, Nam! How's it going? Nice bike! | A2 |
+| 1380 | Not too bad, thanks | cũng bình thường, cảm ơn (đừng dịch từ bình thường thành normal) | CONVERSATION | A: How are things? B: Not too bad, thanks. How about you? | A2 |
+| 1381 | What's up? | có gì mới không? (chào bạn bè - thường đáp là Not much) | CONVERSATION | A: Hey, Minh, what's up? B: Not much. You? | A2 |
+| 1382 | Is anyone sitting here? | chỗ này có ai ngồi chưa? (hỏi trước khi ngồi xuống) | CONVERSATION | A: Excuse me, is anyone sitting here? B: No, go ahead. | A2 |
+| 1383 | What's your name again? | bạn tên gì ấy nhỉ? (khi lỡ quên tên) | CONVERSATION | I'm so sorry, what's your name again? | A2 |
+| 1384 | Long time no see | lâu quá không gặp (thân mật) | CONVERSATION | Long time no see! When did you get back from Japan? | A2 |
+| 1385 | How have you been? | dạo này bạn thế nào? (khi lâu rồi không gặp) | CONVERSATION | I haven't seen you since the wedding. How have you been? | B1 |
+| 1386 | How do you know ... | sao bạn quen ... vậy? (bắt chuyện ở bữa tiệc) | CONVERSATION | So, how do you know Daniel? Did you go to school together? | B1 |
+| 1387 | You must be ... | chắc bạn là ... phải không? (khi gặp người từng nghe kể) | CONVERSATION | You must be Anna's brother. She talks about you a lot. | B1 |
+| 1388 | I don't think we've met | hình như chúng ta chưa gặp nhau (trước khi tự giới thiệu) | CONVERSATION | I don't think we've met. I'm Yuki, from the sales team. | B1 |
+| 1389 | Do you mind if I join you? | mình ngồi cùng được không? (lịch sự, khi muốn ngồi chung bàn) | CONVERSATION | A: Hi, Sofia. Do you mind if I join you? B: Not at all, have a seat. | B1 |
+| 1390 | Where are you from? | bạn là người ở đâu? | CONVERSATION | A: Where are you from? B: Vietnam, but I live in London. | A1 |
+| 1391 | What do you do? | bạn làm nghề gì? (tự nhiên hơn What's your job) | CONVERSATION | A: What do you do? B: I'm a nurse. | A1 |
+| 1392 | Do you live near here? | bạn sống gần đây không? | CONVERSATION | Do you live near here, or do you come by bus? | A1 |
+| 1393 | It's so hot today | hôm nay nóng quá | CONVERSATION | It's so hot today. Do you want some water? | A1 |
+| 1394 | How was your weekend? | cuối tuần vừa rồi của bạn thế nào? | CONVERSATION | A: How was your weekend? B: Really nice! We went to the beach. | A2 |
+| 1395 | Nothing special | chẳng có gì đặc biệt | CONVERSATION | A: What did you do on Sunday? B: Nothing special. I just slept a lot. | A2 |
+| 1396 | Any plans for the weekend? | cuối tuần này có kế hoạch gì chưa? (thân mật) | CONVERSATION | It's Friday at last! Any plans for the weekend? | A2 |
+| 1397 | What do you do for fun? | lúc rảnh bạn thích làm gì? (tự nhiên hơn What's your hobby) | CONVERSATION | A: What do you do for fun? B: I play badminton, and I love cooking. | A2 |
+| 1398 | What kind of food do you like? | bạn thích ăn món gì? | CONVERSATION | What kind of food do you like? I can cook Thai or Italian. | A2 |
+| 1399 | What are you studying? | bạn học ngành gì? | CONVERSATION | You're at university, right? What are you studying? | A2 |
+| 1400 | How's work going? | công việc dạo này thế nào? | CONVERSATION | How's work going? Do you like your new boss? | A2 |
+| 1401 | Beautiful day, isn't it? | hôm nay trời đẹp nhỉ? (bắt chuyện với người lạ) | CONVERSATION | A: Beautiful day, isn't it? B: Yes! So much better than yesterday. | A2 |
+| 1402 | It's freezing in here | trong này lạnh quá, lạnh cóng luôn | CONVERSATION | It's freezing in here. Can I close the window? | A2 |
+| 1403 | The traffic was terrible | kẹt xe kinh khủng, tắc đường kinh khủng | CONVERSATION | I left home at seven, but the traffic was terrible. | A2 |
+| 1404 | What's it like there? | ở đó thế nào? (hỏi về nơi mình chưa đến) | CONVERSATION | You lived in Canada? What's it like there in winter? | B1 |
+| 1405 | I'm originally from ... | quê gốc của mình ở ... | CONVERSATION | I'm originally from Hue, but I've lived in Saigon for years. | B1 |
+| 1406 | How long have you lived here? | bạn sống ở đây bao lâu rồi? (hỏi How long do you live here là sai) | CONVERSATION | What a quiet street! How long have you lived here? | B1 |
+| 1407 | I've been so busy lately | dạo này mình bận quá | CONVERSATION | I've been so busy lately that I forgot my own birthday. | B1 |
+| 1408 | Have you ever tried ... | bạn thử ... bao giờ chưa? | CONVERSATION | Have you ever tried egg coffee? It tastes like dessert. | B1 |
+| 1409 | What brings you here? | sao bạn lại đến đây vậy? (hỏi với giọng thân thiện) | CONVERSATION | A: So, what brings you here? B: My cousin's getting married on Saturday. | B1 |
+| 1410 | I'm between jobs | mình đang tìm việc mới (nói khéo khi vừa nghỉ việc) | CONVERSATION | I'm between jobs at the moment, so I have lots of free time. | B2 |
+| 1411 | How about you? | còn bạn thì sao? (hỏi lại người kia) | CONVERSATION | I usually walk to work. How about you? | A1 |
+| 1412 | Oh, really? | ồ, thật à? | CONVERSATION | A: I have five brothers. B: Oh, really? That's a big family! | A1 |
+| 1413 | What happened? | có chuyện gì vậy? | CONVERSATION | Your shirt is all wet! What happened? | A2 |
+| 1414 | Oh, I see | à, ra là vậy (khi vừa hiểu ra - còn I know nghĩa là mình biết rồi mà) | CONVERSATION | A: The shop is closed on Mondays. B: Oh, I see. Thanks. | A2 |
+| 1415 | Who did you go with? | bạn đi với ai? | CONVERSATION | You went to Bali? Who did you go with? | A2 |
+| 1416 | Like what? | ví dụ như gì? | CONVERSATION | A: I need some things for my new room. B: Like what? | A2 |
+| 1417 | And then what? | rồi sao nữa? | CONVERSATION | So you lost your ticket. And then what? | A2 |
+| 1418 | Tell me more | kể thêm đi, kể nghe đi (thân mật) | CONVERSATION | You're moving to Australia? Wow, tell me more! | A2 |
+| 1419 | What's it about? | nó nói về gì vậy? (hỏi về phim hoặc sách) | CONVERSATION | A: I'm reading a great book. B: Oh, what's it about? | A2 |
+| 1420 | How did it go? | sao rồi, có suôn sẻ không? (hỏi sau kỳ thi hay phỏng vấn) | CONVERSATION | You had your interview today, right? How did it go? | A2 |
+| 1421 | Guess what? | đoán xem có chuyện gì nào? (khi sắp kể tin mới) | CONVERSATION | Guess what? I passed my driving test! | A2 |
+| 1422 | By the way | à mà này, nhân tiện (khi chuyển sang chuyện khác) | CONVERSATION | By the way, did Linh call you last night? | A2 |
+| 1423 | Why's that? | sao vậy? (hỏi lý do để nói chuyện tiếp) | CONVERSATION | A: I never take the lift. B: Really? Why's that? | A2 |
+| 1424 | How come? | sao vậy? (thân mật - nhẹ hơn Why) | CONVERSATION | A: I'm not going to the party. B: Oh, how come? | B1 |
+| 1425 | What was it like? | cảm giác thế nào? (hỏi về một trải nghiệm) | CONVERSATION | You stayed on a farm? What was it like? | B1 |
+| 1426 | What do you like about it? | bạn thích nó ở điểm nào? | CONVERSATION | A: I love my new job. B: What do you like about it? | B1 |
+| 1427 | How do you like ... | bạn thấy ... thế nào? (hỏi cảm nhận về thứ mới) | CONVERSATION | How do you like your new flat? Are the neighbours nice? | B1 |
+| 1428 | Is it any good? | có ngon không, có hay không? (hỏi về quán ăn hoặc phim) | CONVERSATION | You've been to that new noodle place. Is it any good? | B1 |
+| 1429 | What have you been up to? | dạo này bạn làm gì, có gì mới không? | CONVERSATION | It's been ages! What have you been up to? | B1 |
+| 1430 | That reminds me | nhắc mới nhớ | CONVERSATION | A: It's Mum's birthday on Friday. B: That reminds me, I need to order a cake. | B1 |
+| 1431 | Did I tell you about ... | mình kể bạn nghe chuyện ... chưa nhỉ? (mở đầu một câu chuyện) | CONVERSATION | Did I tell you about the cat that lives in our office? | B1 |
+| 1432 | Oh, did you? | ồ, vậy hả? (hỏi lại bằng trợ động từ để tỏ ra quan tâm) | CONVERSATION | A: I ran ten kilometres this morning. B: Oh, did you? That's amazing! | B1 |
+| 1433 | How did you get into ... | sao bạn lại đến với ... vậy? (hỏi về sở thích hoặc nghề) | CONVERSATION | How did you get into photography? Your pictures are beautiful. | B2 |
+| 1434 | Oh no | ôi không, thôi chết | CONVERSATION | Oh no! My keys are in the taxi. | A1 |
+| 1435 | Are you OK? | bạn có sao không? | CONVERSATION | You look tired. Are you OK? | A1 |
+| 1436 | Don't worry | đừng lo | CONVERSATION | Don't worry, we have a lot of time. | A1 |
+| 1437 | Well done | giỏi lắm, làm tốt lắm | CONVERSATION | You finished the race! Well done! | A2 |
+| 1438 | That's great news | tin vui quá | CONVERSATION | A: I got my visa today! B: That's great news! | A2 |
+| 1439 | Congratulations on ... | chúc mừng bạn ... nhé (luôn có s và đi với on) | CONVERSATION | Congratulations on your new job! When do you start? | A2 |
+| 1440 | I'm so happy for you | mình mừng cho bạn lắm | CONVERSATION | You're going to be a dad? I'm so happy for you! | A2 |
+| 1441 | Good luck with ... | chúc bạn ... suôn sẻ (trước kỳ thi hay việc khó) | CONVERSATION | Good luck with your exam tomorrow. You'll be fine! | A2 |
+| 1442 | I can't wait | mong quá đi, háo hức quá (rất mong chờ) | CONVERSATION | We're going to Da Nang on Friday. I can't wait! | A2 |
+| 1443 | You can do it | bạn làm được mà, cố lên (cổ vũ - người bản xứ không hô Fighting) | CONVERSATION | Only five more minutes. Come on, you can do it! | A2 |
+| 1444 | I can't believe it | không thể tin được | CONVERSATION | I can't believe it! We really won! | A2 |
+| 1445 | No way | không thể nào, thật luôn hả? (rất ngạc nhiên) | CONVERSATION | A: Tom and Anna are getting married. B: No way! When? | A2 |
+| 1446 | I'm sorry to hear that | nghe vậy mình buồn quá, mình rất tiếc (thông cảm - không phải xin lỗi) | CONVERSATION | A: My grandfather is in hospital. B: I'm sorry to hear that. | A2 |
+| 1447 | That's terrible | tệ quá, thật kinh khủng | CONVERSATION | A: Someone took my bike last night. B: That's terrible! Did you call the police? | A2 |
+| 1448 | I hope you feel better soon | mong bạn mau khỏe | CONVERSATION | Stay in bed and get some rest. I hope you feel better soon. | A2 |
+| 1449 | Lucky you | sướng thế, thích nhỉ (ghen tị vui vẻ) | CONVERSATION | A: I don't have any classes this week. B: Lucky you! | A2 |
+| 1450 | That sounds fun | nghe vui đó, nghe thích nhỉ | CONVERSATION | A: We're going camping this weekend. B: Oh, that sounds fun! | A2 |
+| 1451 | You're kidding | bạn đùa hả? (khi nghe chuyện khó tin) | CONVERSATION | A: The flight is twelve hours late. B: You're kidding! | B1 |
+| 1452 | That's a shame | tiếc quá (tiếc nuối - không phải xấu hổ) | CONVERSATION | A: The concert was cancelled. B: Oh, that's a shame. | B1 |
+| 1453 | I had no idea | mình không hề biết | CONVERSATION | You two are cousins? I had no idea! | B1 |
+| 1454 | What a relief | nhẹ cả người, may quá | CONVERSATION | They've found my passport. What a relief! | B1 |
+| 1455 | That's so annoying | bực mình thật | CONVERSATION | The lift is broken again? That's so annoying. | B1 |
+| 1456 | No wonder ... | thảo nào ..., hèn gì ... | CONVERSATION | You only slept three hours? No wonder you're tired. | B1 |
+| 1457 | That must be ... | chắc là ... lắm nhỉ (tỏ ra đồng cảm) | CONVERSATION | You work nights and study during the day? That must be hard. | B1 |
+| 1458 | Hang in there | ráng lên nhé, cố thêm chút nữa (động viên khi đang khó khăn) | CONVERSATION | The first month is always hard, but hang in there. | B2 |
+| 1459 | Sorry, I don't understand | xin lỗi, mình không hiểu | CONVERSATION | Sorry, I don't understand. Can you help me? | A1 |
+| 1460 | Can you say that again? | bạn nói lại được không? (tự nhiên hơn Repeat please) | CONVERSATION | Wait, can you say that again? I need a pen. | A1 |
+| 1461 | What does that mean? | cái đó nghĩa là gì? (hỏi What is mean là sai) | CONVERSATION | A: He's a vet. B: Sorry, what does that mean? | A1 |
+| 1462 | How do you spell that? | cái đó đánh vần thế nào? | CONVERSATION | A: My name is Thuy. B: How do you spell that? | A1 |
+| 1463 | I'm still learning English | mình vẫn đang học tiếng Anh (hay hơn My English is bad) | CONVERSATION | Please speak slowly. I'm still learning English. | A1 |
+| 1464 | Sorry, what was that? | xin lỗi, bạn vừa nói gì? (lịch sự hơn What) | CONVERSATION | Sorry, what was that? The music is so loud. | A2 |
+| 1465 | Can you speak more slowly, please? | bạn nói chậm lại chút được không? | CONVERSATION | Can you speak more slowly, please? I want to write this down. | A2 |
+| 1466 | What do you mean? | ý bạn là sao? | CONVERSATION | A: It's not that simple. B: What do you mean? | A2 |
+| 1467 | Do you mean ... | ý bạn là ... phải không? | CONVERSATION | Do you mean this Friday or next Friday? | A2 |
+| 1468 | Did you say ... | bạn vừa nói ... phải không? | CONVERSATION | Sorry, did you say fifteen or fifty? | A2 |
+| 1469 | Is that right? | vậy đúng không? (kiểm tra lại cho chắc) | CONVERSATION | We turn left at the bank. Is that right? | A2 |
+| 1470 | Could you write it down? | bạn viết ra giúp mình được không? | CONVERSATION | I don't know that street. Could you write it down? | A2 |
+| 1471 | Got it, thanks | hiểu rồi, cảm ơn (thân mật) | CONVERSATION | A: Push the green button twice. B: Got it, thanks. | A2 |
+| 1472 | Can you give me an example? | cho mình một ví dụ được không? | CONVERSATION | I don't really understand this rule. Can you give me an example? | A2 |
+| 1473 | No, I said ... | không, mình nói là ... (khi người kia nghe nhầm) | CONVERSATION | A: Did you say Tuesday? B: No, I said Thursday. | A2 |
+| 1474 | Could you explain that again? | bạn giải thích lại được không? | CONVERSATION | Could you explain that again? I got lost after step two. | B1 |
+| 1475 | Sorry, I didn't catch that | xin lỗi, mình nghe không kịp (lịch sự) | CONVERSATION | Sorry, I didn't catch that. Which platform is it? | B1 |
+| 1476 | How do you pronounce this? | từ này phát âm thế nào? | CONVERSATION | How do you pronounce this? I've only ever seen it in books. | B1 |
+| 1477 | I'm a bit confused | mình hơi rối, mình chưa hiểu lắm | CONVERSATION | I'm a bit confused. Is the party today or tomorrow? | B1 |
+| 1478 | What do you mean by ... | bạn nói ... là sao? (hỏi rõ một từ vừa nghe) | CONVERSATION | What do you mean by soon? Today or next month? | B1 |
+| 1479 | So you're saying ... | vậy ý bạn là ... (nhắc lại để kiểm tra) | CONVERSATION | So you're saying we have to buy new tickets? | B1 |
+| 1480 | Let me make sure I understand | để mình xem mình hiểu đúng chưa | CONVERSATION | Let me make sure I understand. We pay half now and half later? | B1 |
+| 1481 | Does that make sense? | mình nói vậy có dễ hiểu không? (lịch sự hơn Do you understand) | CONVERSATION | Take the lift to the sixth floor, then turn right. Does that make sense? | B1 |
+| 1482 | You know what I mean? | bạn hiểu ý mình không? (thân mật) | CONVERSATION | It's a nice flat, but it feels cold. You know what I mean? | B1 |
+| 1483 | Sorry, I thought you meant ... | xin lỗi, mình tưởng ý bạn là ... (khi đã hiểu nhầm) | CONVERSATION | Sorry, I thought you meant the café on Green Street. I'll be there in five minutes. | B1 |
+| 1484 | You've lost me | mình không theo kịp rồi (khi nghe mà không hiểu nữa) | CONVERSATION | Sorry, you've lost me. Who's Daniel, and why is he angry? | B2 |
+| 1485 | Let me think | để mình nghĩ đã (khi cần thêm thời gian) | CONVERSATION | A: What do you want for lunch? B: Let me think. | A1 |
+| 1486 | Just a moment, please | xin đợi một chút (lịch sự) | CONVERSATION | Just a moment, please. I'm looking for my ticket. | A1 |
+| 1487 | What's this called? | cái này gọi là gì? (hỏi How to call this là sai) | CONVERSATION | I love this fruit. What's this called in English? | A1 |
+| 1488 | Let me see | để xem nào | CONVERSATION | A: Are you free on Tuesday? B: Let me see. Yes, after four. | A2 |
+| 1489 | I'm not sure | mình không chắc (mềm hơn I don't know) | CONVERSATION | A: What time does it close? B: I'm not sure. Nine, maybe? | A2 |
+| 1490 | That's a good question | câu hỏi hay đó (để có thêm thời gian nghĩ) | CONVERSATION | A: Why do cats sleep so much? B: That's a good question! | A2 |
+| 1491 | Give me a second | đợi chút (thân mật - nói Wait me là sai) | CONVERSATION | Give me a second. I'm almost ready. | A2 |
+| 1492 | How do you say that in English? | cái đó tiếng Anh nói thế nào? (mở đầu câu hỏi bằng How to say là sai) | CONVERSATION | We call this rau muong. How do you say that in English? | A2 |
+| 1493 | I can't remember the word | mình quên mất từ đó rồi | CONVERSATION | I need a thing for the rain. Sorry, I can't remember the word. | A2 |
+| 1494 | It's a kind of ... | nó là một loại ... | CONVERSATION | Pho? It's a kind of soup with noodles and beef. | A2 |
+| 1495 | What's the word? | từ đó là gì nhỉ? (khi chưa nghĩ ra từ) | CONVERSATION | My new boss is so ... what's the word? Strict. | B1 |
+| 1496 | It's something you use to ... | nó là thứ mình dùng để ... | CONVERSATION | It's something you use to open bottles. What's it called? | B1 |
+| 1497 | It's the opposite of ... | nó trái nghĩa với ... | CONVERSATION | It means very quiet. It's the opposite of noisy. | B1 |
+| 1498 | Hang on a second | khoan đã, đợi chút (thân mật) | CONVERSATION | Hang on a second, someone's at the door. | B1 |
+| 1499 | It's hard to explain | khó giải thích lắm | CONVERSATION | It's hard to explain, but this town just feels like home. | B1 |
+| 1500 | I mean | ý mình là, à không (khi sửa lời vừa nói) | CONVERSATION | See you on Tuesday. I mean, Thursday! | B1 |
+| 1501 | It's kind of ... | nó hơi ... (không có a - khác It's a kind of) | CONVERSATION | It's kind of spicy, but I like it. | B1 |
+| 1502 | Let me start again | để mình nói lại từ đầu | CONVERSATION | Sorry, that wasn't very clear. Let me start again. | B1 |
+| 1503 | Where was I? | mình đang nói tới đâu rồi nhỉ? (sau khi bị ngắt lời) | CONVERSATION | That was my mum on the phone. Now, where was I? | B1 |
+| 1504 | How can I put this? | nói sao cho khéo đây nhỉ? | CONVERSATION | How can I put this? The haircut is, well, interesting. | B2 |
+| 1505 | It's on the tip of my tongue | sắp nhớ ra rồi, từ đó ngay đầu lưỡi | CONVERSATION | What's that actor's name? It's on the tip of my tongue. | B2 |
+| 1506 | Me too | mình cũng vậy | CONVERSATION | A: I love this song. B: Me too! | A1 |
+| 1507 | You're right | bạn nói đúng | CONVERSATION | You're right. It's too late to call now. | A1 |
+| 1508 | I think so too | mình cũng nghĩ vậy | CONVERSATION | A: The first house was better. B: I think so too. | A2 |
+| 1509 | That's true | đúng vậy, đúng thật | CONVERSATION | A: It's cheaper by bus. B: That's true, but it takes two hours. | A2 |
+| 1510 | I agree with you | mình đồng ý với bạn (agree là động từ nên nói I'm agree là sai) | CONVERSATION | I agree with you. We should tell them the truth. | A2 |
+| 1511 | Me neither | mình cũng không (đáp lại câu phủ định - dùng Me too ở đây là sai) | CONVERSATION | A: I don't like cold soup. B: Me neither. | A2 |
+| 1512 | Not really | không hẳn, không lắm (nhẹ hơn No) | CONVERSATION | A: Are you hungry? B: Not really. I had a big lunch. | A2 |
+| 1513 | I don't think so | mình không nghĩ vậy | CONVERSATION | A: Is the bank open on Sundays? B: I don't think so. | A2 |
+| 1514 | Of course not | tất nhiên là không | CONVERSATION | A: Are you angry with me? B: Of course not! | A2 |
+| 1515 | Maybe you're right | có lẽ bạn đúng | CONVERSATION | Maybe you're right. I should talk to her first. | A2 |
+| 1516 | Same here | mình cũng vậy, mình cũng thế (thân mật) | CONVERSATION | A: I'm so tired today. B: Same here. I went to bed at two. | A2 |
+| 1517 | Good point | có lý đó, ý hay đó | CONVERSATION | A: We'll need umbrellas. B: Good point. I'll get mine. | B1 |
+| 1518 | That makes sense | nghe hợp lý đó (khi đã hiểu lý do) | CONVERSATION | A: I moved here to be near my parents. B: That makes sense. | B1 |
+| 1519 | I know what you mean | mình hiểu ý bạn, mình hiểu cảm giác đó | CONVERSATION | I know what you mean. I get nervous on planes too. | B1 |
+| 1520 | I know, right? | công nhận, chuẩn luôn (đồng tình rất thân mật) | CONVERSATION | A: This cake is amazing. B: I know, right? | B1 |
+| 1521 | I guess so | chắc vậy (đồng ý nhưng không chắc lắm) | CONVERSATION | A: Is the match over? B: I guess so. Everyone's leaving. | B1 |
+| 1522 | It's not that bad | đâu đến nỗi tệ vậy | CONVERSATION | Come on, it's not that bad. We only have to wait an hour. | B1 |
+| 1523 | I totally agree | mình hoàn toàn đồng ý | CONVERSATION | A: We should book early this year. B: I totally agree. Last year was a mess. | B1 |
+| 1524 | Tell me about it | còn phải nói, mình hiểu quá mà (đồng cảm - không phải bảo kể thêm) | CONVERSATION | A: My neighbours are so loud. B: Tell me about it. I can't sleep either. | B2 |
+| 1525 | I really like ... | mình rất thích ... (nói I very like là sai) | CONVERSATION | I really like this café. It's so quiet. | A1 |
+| 1526 | My favourite is ... | mình thích nhất là ... | CONVERSATION | I love all fruit, but my favourite is mango. | A1 |
+| 1527 | What do you think? | bạn thấy sao? (hỏi ý kiến mà nói How do you think là sai) | CONVERSATION | This is my new room. What do you think? | A1 |
+| 1528 | What do you think of ... | bạn thấy ... thế nào? (hỏi ý kiến) | CONVERSATION | What do you think of my haircut? Be honest! | A2 |
+| 1529 | I don't mind | sao cũng được, mình không ngại | CONVERSATION | A: Shall we sit inside or outside? B: I don't mind. | A2 |
+| 1530 | It's up to you | tùy bạn (lịch sự hơn Whatever) | CONVERSATION | We can walk or take the bus. It's up to you. | A2 |
+| 1531 | I like this one better | mình thích cái này hơn | CONVERSATION | That phone is cheaper, but I like this one better. | A2 |
+| 1532 | I can't decide | mình không biết chọn cái nào | CONVERSATION | The red one or the blue one? I can't decide. | A2 |
+| 1533 | It's not bad | cũng được, khá ổn (là lời khen nhẹ) | CONVERSATION | A: How's the new café? B: It's not bad. The cakes are great. | A2 |
+| 1534 | I don't think it's ... | mình nghĩ nó không ... (tự nhiên hơn I think it's not) | CONVERSATION | I don't think it's a good idea to swim here. | A2 |
+| 1535 | To be honest | nói thật là | CONVERSATION | To be honest, I didn't really enjoy the film. | B1 |
+| 1536 | I'd rather ... | mình thích ... hơn (chọn giữa hai điều) | CONVERSATION | I'd rather stay in tonight. I'm really tired. | B1 |
+| 1537 | I don't feel like ... | mình không có hứng ... (sau like dùng V-ing) | CONVERSATION | I don't feel like cooking. Shall we order something? | B1 |
+| 1538 | It depends on ... | còn tùy vào ... (luôn có s và đi với on) | CONVERSATION | It depends on the weather. If it rains, we'll stay home. | B1 |
+| 1539 | I can't stand ... | mình không chịu nổi ... | CONVERSATION | I can't stand people who talk in the cinema. | B1 |
+| 1540 | Either is fine | cái nào cũng được | CONVERSATION | A: Rice or noodles? B: Either is fine with me. | B1 |
+| 1541 | I'm really into ... | mình đang mê ... lắm (thân mật) | CONVERSATION | I'm really into cycling these days. I go out every Sunday. | B1 |
+| 1542 | It's worth it | đáng lắm, bõ công lắm | CONVERSATION | The climb takes four hours, but it's worth it. | B1 |
+| 1543 | Do you want to ... | bạn có muốn ... không? (rủ thân mật) | CONVERSATION | Do you want to play football after school? | A1 |
+| 1544 | Good idea | ý hay đó | CONVERSATION | A: Let's go to the beach! B: Good idea! | A1 |
+| 1545 | No, thanks | không, cảm ơn (tự nhiên hơn No need) | CONVERSATION | A: More rice? B: No, thanks. I'm full. | A1 |
+| 1546 | Let's meet at ... | mình gặp nhau ở ... nhé (cũng dùng được với giờ) | CONVERSATION | Let's meet at the station at six. | A1 |
+| 1547 | See you there | gặp bạn ở đó nhé | CONVERSATION | The film starts at seven. See you there! | A1 |
+| 1548 | Are you free on ... | ... bạn có rảnh không? (on đi với ngày) | CONVERSATION | Are you free on Saturday? We're having a picnic. | A2 |
+| 1549 | How about ... | hay là ... nhé? (gợi ý) | CONVERSATION | How about pizza tonight? I don't want to cook. | A2 |
+| 1550 | Shall we ... | mình ... nhé? | CONVERSATION | It's getting cold. Shall we go inside? | A2 |
+| 1551 | Why don't we ... | hay là mình ... đi (rủ rê - không phải hỏi lý do) | CONVERSATION | Why don't we take the train? It's much quicker. | A2 |
+| 1552 | Would you like to ... | bạn có muốn ... không? (mời lịch sự) | CONVERSATION | Would you like to have dinner with us on Sunday? | A2 |
+| 1553 | Sounds good | nghe được đó, ổn đó (thân mật) | CONVERSATION | A: Let's have lunch at one. B: Sounds good! | A2 |
+| 1554 | I'd love to | mình rất muốn, thích quá (vui vẻ nhận lời) | CONVERSATION | A: Do you want to come to my birthday dinner? B: I'd love to! | A2 |
+| 1555 | Sure, why not? | được chứ, sao lại không? | CONVERSATION | A: One more game? B: Sure, why not? | A2 |
+| 1556 | What time works for you? | mấy giờ thì tiện cho bạn? (hỏi Are you convenient là sai) | CONVERSATION | I'm free all day. What time works for you? | A2 |
+| 1557 | I already have plans | mình có hẹn rồi (từ chối khéo) | CONVERSATION | Sorry, I already have plans on Friday night. | A2 |
+| 1558 | I'll let you know | mình sẽ báo bạn sau | CONVERSATION | I need to ask my parents. I'll let you know tonight. | A2 |
+| 1559 | Maybe another time | để khi khác nhé (từ chối nhẹ nhàng) | CONVERSATION | I'm really tired today. Maybe another time? | A2 |
+| 1560 | I'd love to, but ... | mình muốn lắm, nhưng ... (từ chối khéo) | CONVERSATION | I'd love to, but I have an exam on Monday. | A2 |
+| 1561 | Does that work for you? | vậy có tiện cho bạn không? | CONVERSATION | We could meet at half past ten. Does that work for you? | B1 |
+| 1562 | That works for me | vậy tiện cho mình, vậy được đó | CONVERSATION | A: Is Thursday morning OK? B: Yes, that works for me. | B1 |
+| 1563 | Can we make it ... | mình dời sang ... được không? (đổi giờ hoặc ngày hẹn) | CONVERSATION | Can we make it eight o'clock? I finish work at seven. | B1 |
+| 1564 | Let's grab a coffee | đi cà phê đi (rủ thân mật) | CONVERSATION | Let's grab a coffee before the next class. | B1 |
+| 1565 | We should hang out sometime | hôm nào đi chơi nhé (thân mật) | CONVERSATION | You live near me! We should hang out sometime. | B1 |
+| 1566 | I can't make it | mình không đến được | CONVERSATION | I'm so sorry, I can't make it tonight. My son is ill. | B1 |
+| 1567 | Something's come up | mình có việc đột xuất | CONVERSATION | Something's come up at work. Can we meet tomorrow instead? | B1 |
+| 1568 | It's on me | để mình mời, mình bao (dịch thẳng thành I invite you nghe không tự nhiên) | CONVERSATION | Put your wallet away. It's on me today. | B1 |
+| 1569 | Can you help me with ... | bạn giúp mình ... được không? | CONVERSATION | Can you help me with this bag, please? | A1 |
+| 1570 | Can I use your ... | cho mình dùng nhờ ... được không? | CONVERSATION | Can I use your phone? I need to call my mum. | A1 |
+| 1571 | Here you go | của bạn đây (khi đưa đồ cho ai) | CONVERSATION | A: Can I have some water? B: Sure, here you go. | A1 |
+| 1572 | Can I borrow ... | cho mình mượn ... được không? (mượn của người khác - khác với lend) | CONVERSATION | Can I borrow your umbrella? I'll bring it back tomorrow. | A2 |
+| 1573 | Is it OK if I ... | mình ... được không? (xin phép) | CONVERSATION | Is it OK if I leave a bit early today? | A2 |
+| 1574 | Go ahead | cứ tự nhiên, bạn làm đi (khi cho phép) | CONVERSATION | A: Can I try one of these? B: Sure, go ahead. | A2 |
+| 1575 | Can you show me how to ... | bạn chỉ mình cách ... được không? | CONVERSATION | Can you show me how to use the washing machine? | A2 |
+| 1576 | I'll get it | để mình nghe máy, để mình ra mở cửa | CONVERSATION | A: Someone's at the door. B: I'll get it. | A2 |
+| 1577 | Take your time | cứ từ từ, không vội đâu | CONVERSATION | Take your time. The bus doesn't leave until ten. | A2 |
+| 1578 | Can I ask you a favour? | mình nhờ bạn một việc được không? | CONVERSATION | Can I ask you a favour? Could you feed my cat this weekend? | B1 |
+| 1579 | Do you want me to ... | có cần mình ... không? (nói Do you want I là sai) | CONVERSATION | Do you want me to call a taxi for you? | B1 |
+| 1580 | Do you need a hand? | có cần mình giúp một tay không? | CONVERSATION | You're moving house on Sunday? Do you need a hand? | B1 |
+| 1581 | Do you mind if I ... | mình ... bạn có phiền không? (xin phép lịch sự) | CONVERSATION | Do you mind if I open the window? | B1 |
+| 1582 | Would you mind ... | phiền bạn ... được không? (lịch sự - sau mind dùng V-ing) | CONVERSATION | Would you mind moving your bag? I'd like to sit down. | B1 |
+| 1583 | Not at all | không phiền gì đâu (đồng ý khi nghe Would you mind) | CONVERSATION | A: Would you mind waiting here? B: Not at all. | B1 |
+| 1584 | Help yourself | cứ tự nhiên lấy nhé (mời ăn uống) | CONVERSATION | There's more cake in the kitchen. Help yourself! | B1 |
+| 1585 | Make yourself at home | cứ tự nhiên như ở nhà nhé | CONVERSATION | Come in, sit down and make yourself at home. | B1 |
+| 1586 | Let me know if ... | nếu ... thì báo mình nhé | CONVERSATION | Let me know if you need anything from the shop. | B1 |
+| 1587 | Sorry to bother you, but ... | xin lỗi làm phiền bạn, nhưng ... (lịch sự) | CONVERSATION | Sorry to bother you, but is this your car? | B1 |
+| 1588 | I can manage, thanks | mình tự làm được, cảm ơn (từ chối khi được giúp) | CONVERSATION | A: Shall I carry that for you? B: I can manage, thanks. | B1 |
+| 1589 | I was wondering if ... | không biết ... có được không (nhờ vả rất lịch sự) | CONVERSATION | I was wondering if you could check this email for me. | B2 |
+| 1590 | Thank you so much | cảm ơn bạn nhiều lắm | CONVERSATION | Thank you so much! These flowers are beautiful. | A1 |
+| 1591 | You're welcome | không có gì (đáp lại lời cảm ơn) | CONVERSATION | A: Thanks for dinner. B: You're welcome! | A1 |
+| 1592 | No problem | không có gì đâu (thân mật - đáp lại lời cảm ơn) | CONVERSATION | A: Thanks for the coffee. B: No problem! | A1 |
+| 1593 | I'm really sorry | mình thật sự xin lỗi | CONVERSATION | I'm really sorry, I don't have your book today. | A1 |
+| 1594 | Sorry I'm late | xin lỗi mình đến muộn | CONVERSATION | Sorry I'm late. The bus was very slow. | A1 |
+| 1595 | That's OK | không sao đâu (đáp lại lời xin lỗi) | CONVERSATION | A: Sorry, your coffee is cold. B: That's OK. | A1 |
+| 1596 | Thanks for ... | cảm ơn bạn đã ... (sau for dùng danh từ hoặc V-ing) | CONVERSATION | Thanks for waiting. I'm ready now. | A2 |
+| 1597 | Sorry about that | xin lỗi chuyện đó nhé (lỗi nhỏ) | CONVERSATION | Oh, is this your seat? Sorry about that. | A2 |
+| 1598 | Thanks anyway | dù sao cũng cảm ơn bạn (khi họ không giúp được) | CONVERSATION | A: Sorry, I'm not from around here. B: OK, thanks anyway. | A2 |
+| 1599 | Don't worry about it | không sao đâu, đừng lo | CONVERSATION | A: I'm so sorry, I broke your cup. B: Don't worry about it. | A2 |
+| 1600 | No worries | không sao đâu, có gì đâu (thân mật) | CONVERSATION | A: Sorry, I forgot your book. B: No worries, bring it tomorrow. | A2 |
+| 1601 | Never mind | thôi bỏ qua đi, không sao đâu (không dùng để đáp lại lời cảm ơn) | CONVERSATION | A: Sorry, what did you say? B: Never mind, it's not important. | A2 |
+| 1602 | That's very kind of you | bạn tốt quá, bạn chu đáo quá (lịch sự) | CONVERSATION | You made this for me? That's very kind of you. | A2 |
+| 1603 | I'm glad you like it | bạn thích là mình vui rồi (đáp lại lời khen) | CONVERSATION | A: This soup is delicious! B: Thanks, I'm glad you like it. | A2 |
+| 1604 | It's my fault | lỗi của mình, tại mình | CONVERSATION | It's my fault. I gave you the wrong address. | B1 |
+| 1605 | I didn't mean to ... | mình không cố ý ... | CONVERSATION | Sorry, I didn't mean to wake you up. | B1 |
+| 1606 | I really appreciate it | mình biết ơn bạn lắm, mình rất cảm kích | CONVERSATION | Thanks for driving me home. I really appreciate it. | B1 |
+| 1607 | Sorry to keep you waiting | xin lỗi để bạn đợi lâu (lịch sự) | CONVERSATION | Sorry to keep you waiting. The doctor can see you now. | B1 |
+| 1608 | You shouldn't have | bày vẽ quá, khách sáo quá (khi được tặng quà) | CONVERSATION | Flowers for me? Oh, you shouldn't have! | B2 |
+| 1609 | Can you hear me? | bạn có nghe mình nói không? | CONVERSATION | Hello? Can you hear me now? | A1 |
+| 1610 | Hi, it's ... | mình là ... đây (xưng tên trên điện thoại) | CONVERSATION | Hi, it's Nam. Are you at home? | A1 |
+| 1611 | Can I speak to ... | cho mình gặp ... được không? (qua điện thoại) | CONVERSATION | Hello. Can I speak to the manager, please? | A2 |
+| 1612 | Who's calling, please? | xin hỏi ai đang gọi đó ạ? (lịch sự) | CONVERSATION | She's not here at the moment. Who's calling, please? | A2 |
+| 1613 | Can I call you back? | mình gọi lại cho bạn được không? | CONVERSATION | I'm on the bus. Can I call you back? | A2 |
+| 1614 | Did you get my message? | bạn nhận được tin nhắn của mình chưa? | CONVERSATION | Did you get my message? I sent it last night. | A2 |
+| 1615 | I'll text you | mình sẽ nhắn tin cho bạn | CONVERSATION | I'll text you the address when I get home. | A2 |
+| 1616 | I'm on my way | mình đang trên đường tới | CONVERSATION | I'm on my way. I'll be there in ten minutes. | A2 |
+| 1617 | Can you see my screen? | bạn thấy màn hình của mình chưa? (khi chia sẻ màn hình) | CONVERSATION | OK, everyone, can you see my screen? | A2 |
+| 1618 | Is this a good time? | giờ nói chuyện có tiện không? (hỏi khi vừa gọi) | CONVERSATION | Hi, Grace. Is this a good time to talk? | A2 |
+| 1619 | You're on mute | bạn đang tắt mic kìa | CONVERSATION | Priya, you're on mute. We can't hear you. | B1 |
+| 1620 | You're breaking up | tiếng bạn cứ bị ngắt quãng (do sóng yếu - không phải chia tay) | CONVERSATION | You're breaking up. Can you move closer to the window? | B1 |
+| 1621 | Could you speak up a bit? | bạn nói to hơn chút được không? | CONVERSATION | Could you speak up a bit? I'm in a noisy café. | B1 |
+| 1622 | I'm running late | mình sẽ đến trễ một chút | CONVERSATION | I'm running late, so please order some food for me. | B1 |
+| 1623 | Sorry for the late reply | xin lỗi mình trả lời trễ | CONVERSATION | Sorry for the late reply. My phone was at home all day. | B1 |
+| 1624 | I'll get back to you | mình sẽ trả lời bạn sau, mình sẽ báo bạn sau | CONVERSATION | Let me ask my manager and I'll get back to you tomorrow. | B1 |
+| 1625 | No rush | không gấp đâu, cứ từ từ | CONVERSATION | Send me the photos when you have time. No rush! | B1 |
+| 1626 | Just checking in | mình hỏi thăm chút thôi (mở đầu tin nhắn) | CONVERSATION | Hi, just checking in. How's your back today? | B2 |
+| 1627 | Excuse me | xin lỗi cho mình hỏi, cho mình qua với (trước khi làm phiền ai) | CONVERSATION | Excuse me, is this your bag? | A1 |
+| 1628 | How much is this? | cái này bao nhiêu tiền? | CONVERSATION | How much is this? There's no price on it. | A1 |
+| 1629 | Can I get a ... | cho mình một ... (gọi món - lịch sự hơn I want) | CONVERSATION | Hi, can I get a black coffee, please? | A1 |
+| 1630 | Where's the toilet, please? | nhà vệ sinh ở đâu ạ? (ở Mỹ hay nói restroom) | CONVERSATION | Where's the toilet, please? Is it on this floor? | A1 |
+| 1631 | Is it far from here? | chỗ đó có xa đây không? | CONVERSATION | Where is the market? Is it far from here? | A1 |
+| 1632 | Does this bus go to ... | xe buýt này có đi ... không? | CONVERSATION | Does this bus go to the beach? | A1 |
+| 1633 | I'm just looking, thanks | mình chỉ xem thôi, cảm ơn | CONVERSATION | A: Can I help you? B: I'm just looking, thanks. | A2 |
+| 1634 | Do you have this in ... | cái này có ... không? (hỏi cỡ hoặc màu) | CONVERSATION | Do you have this in a bigger size? | A2 |
+| 1635 | Can I try this on? | mình thử cái này được không? (quần áo hoặc giày) | CONVERSATION | Excuse me, can I try this on, please? | A2 |
+| 1636 | I'll take it | mình lấy cái này (khi quyết định mua) | CONVERSATION | It fits perfectly. I'll take it! | A2 |
+| 1637 | I'll have the ... | cho mình món ... (khi gọi món) | CONVERSATION | I'll have the tomato soup and some bread, please. | A2 |
+| 1638 | That's all, thanks | vậy thôi, cảm ơn | CONVERSATION | A: Anything else? B: No, that's all, thanks. | A2 |
+| 1639 | Could we have the bill, please? | cho mình tính tiền với (ở Mỹ nói check) | CONVERSATION | That was delicious. Could we have the bill, please? | A2 |
+| 1640 | Can I get this to take away? | cho mình mang về được không? (ở Mỹ nói to go) | CONVERSATION | Can I get this to take away? I'm late for work. | A2 |
+| 1641 | Could you take a photo of us? | bạn chụp giúp bọn mình một tấm được không? | CONVERSATION | Excuse me, could you take a photo of us by the bridge? | A2 |
+| 1642 | How do I get to ... | đi đến ... đường nào? (mở đầu câu hỏi bằng How to go to là sai) | CONVERSATION | How do I get to the museum from here? | A2 |
+| 1643 | How long does it take? | mất bao lâu? | CONVERSATION | How long does it take to walk there? | A2 |
+| 1644 | I think I'm lost | hình như mình bị lạc rồi | CONVERSATION | Can you help me? I think I'm lost. | A2 |
+| 1645 | It's not working | nó không dùng được, nó bị hỏng rồi | CONVERSATION | Can someone look at the shower? It's not working. | A2 |
+| 1646 | What's the Wi-Fi password? | mật khẩu Wi-Fi là gì? | CONVERSATION | What's the Wi-Fi password? I need to send an email. | A2 |
+| 1647 | What do you recommend? | bạn gợi ý món nào? (hỏi người phục vụ) | CONVERSATION | Everything looks delicious. What do you recommend? | B1 |
+| 1648 | I'm allergic to ... | mình bị dị ứng với ... | CONVERSATION | I'm allergic to nuts. Is this dish safe for me? | B1 |
+| 1649 | This isn't what I ordered | đây không phải món mình gọi | CONVERSATION | Sorry, this isn't what I ordered. I asked for the fish. | B1 |
+| 1650 | I have a reservation under ... | mình đặt chỗ trước rồi, tên là ... | CONVERSATION | Good evening. I have a reservation under the name Tran. | B1 |
+| 1651 | You can drop me here | cho mình xuống đây được rồi (nói với tài xế) | CONVERSATION | You can drop me here, thanks. I'll walk the rest of the way. | B1 |
+| 1652 | See you later | gặp lại sau nhé (thân mật) | CONVERSATION | I'm going to class now. See you later! | A1 |
+| 1653 | I have to go now | mình phải đi đây | CONVERSATION | Sorry, I have to go now. My bus is here. | A1 |
+| 1654 | Good night | chúc ngủ ngon (chỉ để tạm biệt - khi gặp thì nói Good evening) | CONVERSATION | I'm going to bed. Good night, everyone! | A1 |
+| 1655 | Have a good weekend | cuối tuần vui vẻ nhé | CONVERSATION | Bye, Trang! Have a good weekend! | A1 |
+| 1656 | You too | bạn cũng vậy nhé (đáp lại lời chúc - nói Me too ở đây là sai) | CONVERSATION | A: Have a nice day! B: Thanks, you too! | A1 |
+| 1657 | See you tomorrow | mai gặp nhé | CONVERSATION | Bye, everyone! See you tomorrow! | A1 |
+| 1658 | Take care | giữ gìn sức khỏe nhé (khi tạm biệt) | CONVERSATION | Thanks for coming. Take care, and see you soon! | A2 |
+| 1659 | It was nice meeting you | rất vui được gặp bạn (nói lúc chia tay) | CONVERSATION | It was nice meeting you. Enjoy your stay in Hanoi! | A2 |
+| 1660 | Have a safe trip | đi đường bình an nhé | CONVERSATION | Have a safe trip! Send me a message when you arrive. | A2 |
+| 1661 | Say hi to ... | cho mình gửi lời hỏi thăm ... nhé | CONVERSATION | Say hi to your parents for me. | A2 |
+| 1662 | Talk to you soon | hôm nào nói chuyện tiếp nhé (cuối cuộc gọi hoặc tin nhắn) | CONVERSATION | My lunch break is over. Talk to you soon! | A2 |
+| 1663 | I should get going | chắc mình phải về đây | CONVERSATION | Anyway, it's late. I should get going. | B1 |
+| 1664 | It was great talking to you | nói chuyện với bạn vui lắm | CONVERSATION | It was great talking to you. Let's do this again soon. | B1 |
+| 1665 | Let's catch up soon | hôm nào gặp nhau nói chuyện nhé | CONVERSATION | I've got a class now, but let's catch up soon. | B1 |
+| 1666 | Get home safe | về cẩn thận nhé | CONVERSATION | It's raining hard, so drive slowly and get home safe. | B1 |
+| 1667 | I'd better go | thôi mình phải đi đây (khi không ở lại lâu hơn được) | CONVERSATION | Is that the time? I'd better go or I'll miss the last bus. | B1 |
+| 1668 | Let's keep in touch | giữ liên lạc nhé | CONVERSATION | I'm going to miss working with you. Let's keep in touch! | B1 |
+| 1669 | I'll let you go | thôi không làm phiền bạn nữa (khéo léo kết thúc cuộc nói chuyện) | CONVERSATION | I know you're busy, so I'll let you go. | B2 |
+| 1670 | when you get a chance | khi nào rảnh, lúc nào tiện (nhờ việc không gấp) | CONVERSATION | Could you send me those photos when you get a chance? | B1 |
+| 1671 | Feel free to say no | không tiện thì cứ từ chối nhé (nhờ mà không muốn ép) | CONVERSATION | Feel free to say no, but could you feed our cat this weekend? | B1 |
+| 1672 | I'd rather not say | cái này mình không tiện nói (từ chối trả lời mà vẫn lịch sự) | CONVERSATION | A: How much did it cost? B: I'd rather not say. It was a lot! | B1 |
+| 1673 | It's not really my thing | mấy cái này không hợp với mình lắm (chê hoặc từ chối nhẹ nhàng) | CONVERSATION | A: Do you want to come to karaoke with us? B: Thanks, but it's not really my thing. | B1 |
+| 1674 | I'm not a big fan of ... | mình không thích ... lắm (nghe nhẹ hơn I don't like) | CONVERSATION | I'm not a big fan of horror films. Could we watch a comedy instead? | B1 |
+| 1675 | It might be better to ... | có lẽ nên ... thì hơn (góp ý nhẹ nhàng) | CONVERSATION | A: Let's drive into town. B: It might be better to take the bus. There's nowhere to park. | B1 |
+| 1676 | I was hoping you could ... | không biết bạn có thể ... giúp mình không (nhờ vả lịch sự) | CONVERSATION | Hi Priya, I was hoping you could look over my application before I send it. | B2 |
+| 1677 | Is there any chance you could ... | liệu bạn có thể ... được không? (nhờ khi biết là hơi phiền) | CONVERSATION | Is there any chance you could pick me up? I've missed the last bus. | B2 |
+| 1678 | I hate to ask, but ... | ngại quá, nhưng cho mình nhờ ... (khi phải nhờ chuyện khó mở lời) | CONVERSATION | I hate to ask, but could you lend me some money until Friday? | B2 |
+| 1679 | if you don't mind me asking | nếu bạn không ngại thì cho mình hỏi (khi hỏi chuyện riêng tư) | CONVERSATION | How much do you pay in rent, if you don't mind me asking? | B2 |
+| 1680 | It's just that ... | chỉ là ... thôi (giải thích cho người nghe khỏi buồn) | CONVERSATION | A: Don't you like the scarf? B: I love it. It's just that I've already got one. | B2 |
+| 1681 | You might want to ... | có lẽ nên ..., bạn thử ... xem (nhắc khéo chứ không ra lệnh) | CONVERSATION | You might want to check your bag. I think something's leaking. | B2 |
+| 1682 | a bit on the small side | hơi nhỏ một chút (chê khéo và có thể thay small bằng noisy hay expensive) | CONVERSATION | A: What was the flat like? B: Lovely, but a bit on the small side. | B2 |
+| 1683 | I think I'll pass | thôi mình xin kiếu (từ chối nhẹ nhàng và thân mật) | CONVERSATION | A: We're going for a swim. Coming? B: I think I'll pass. It's freezing out there. | B2 |
+| 1684 | That's not quite what I had in mind | cái này chưa đúng ý mình lắm (chê khéo) | CONVERSATION | A: How about a camping trip? B: Hmm, that's not quite what I had in mind. I was thinking of a hotel. | B2 |
+| 1685 | There's room for improvement | vẫn có thể làm tốt hơn nữa (góp ý khéo khi chưa đạt) | CONVERSATION | A: How was my speech? B: Really clear, but there's room for improvement at the end. | B2 |
+| 1686 | Don't take this the wrong way, but ... | nói bạn đừng giận, nhưng ... (rào trước khi góp ý) | CONVERSATION | Don't take this the wrong way, but I preferred your hair longer. | B2 |
+| 1687 | Let's just say ... | chỉ biết nói là ... (nói tránh để người nghe tự hiểu) | CONVERSATION | A: How's his cooking? B: Let's just say we ordered pizza. | C1 |
+| 1688 | I don't mean to pry, but ... | mình không có ý tò mò đâu, nhưng ... (trước khi hỏi chuyện riêng) | CONVERSATION | I don't mean to pry, but is everything all right at home? | C1 |
+| 1689 | to put it mildly | nói vậy còn là nhẹ đó (sự thật còn tệ hơn) | CONVERSATION | She was annoyed, to put it mildly. She didn't speak to me for a week. | C1 |
+| 1690 | I'd be inclined to ... | mình thì nghiêng về việc ... (khuyên dè dặt) | CONVERSATION | A: Should I reply to him tonight? B: I'd be inclined to wait until you've calmed down. | C1 |
+| 1691 | At the risk of sounding ... | nói ra sợ nghe hơi ..., nhưng ... (rào trước một ý dễ mất lòng) | CONVERSATION | At the risk of sounding boring, shouldn't we check the price first? | C1 |
+| 1692 | Fair enough | ừ, vậy cũng đúng (chấp nhận lý do của người kia) | CONVERSATION | A: I can't come tonight. I've been up since five. B: Fair enough. Get some sleep. | B1 |
+| 1693 | Not necessarily | chưa chắc đâu, không hẳn là vậy | CONVERSATION | A: If it's expensive, it must be good. B: Not necessarily. My cheap headphones are great. | B1 |
+| 1694 | I see your point, but ... | mình hiểu ý bạn, nhưng ... (phản đối nhẹ nhàng) | CONVERSATION | A: We should leave now to avoid the traffic. B: I see your point, but Grace isn't ready. | B1 |
+| 1695 | I'm not so sure about that | cái đó mình không chắc đâu (không đồng ý một cách nhẹ nhàng) | CONVERSATION | A: Cats are easier than dogs. B: I'm not so sure about that. Ours wakes us up at four. | B1 |
+| 1696 | It's not as simple as that | chuyện không đơn giản vậy đâu | CONVERSATION | A: Why don't you just quit? B: It's not as simple as that. I've got rent to pay. | B1 |
+| 1697 | I suppose you're right | chắc là bạn nói đúng (đồng ý hơi miễn cưỡng) | CONVERSATION | A: You should say sorry first. B: I suppose you're right. I was a bit unfair. | B1 |
+| 1698 | You've got a point there | bạn nói cũng có lý | CONVERSATION | A: Why buy a car if you hardly ever drive? B: Hmm, you've got a point there. | B2 |
+| 1699 | I see it a bit differently | mình lại nghĩ hơi khác (không đồng ý một cách lịch sự) | CONVERSATION | A: It was her own fault. B: I see it a bit differently. Nobody told her about the change. | B2 |
+| 1700 | I can see why you'd think that | mình hiểu vì sao bạn nghĩ vậy (trước khi nêu ý khác) | CONVERSATION | A: Priya's ignoring me. B: I can see why you'd think that, but she's just shy. | B2 |
+| 1701 | Don't get me wrong | đừng hiểu lầm ý mình nhé (để người nghe không nghĩ là mình chê) | CONVERSATION | Don't get me wrong, I love my job. I just need a holiday. | B2 |
+| 1702 | I hadn't thought of it like that | mình chưa từng nghĩ theo hướng đó (khi thấy người kia có lý) | CONVERSATION | A: Maybe he was nervous, not rude. B: You know, I hadn't thought of it like that. | B2 |
+| 1703 | I agree up to a point | mình đồng ý một phần thôi | CONVERSATION | A: Children shouldn't have phones at all. B: I agree up to a point, but they do need to call home. | B2 |
+| 1704 | Let's not jump to conclusions | khoan vội kết luận đã | CONVERSATION | A: They haven't replied, so they must be angry. B: Let's not jump to conclusions. Maybe they're asleep. | B2 |
+| 1705 | when you put it like that | nghe bạn nói vậy thì ... (khi bị thuyết phục) | CONVERSATION | A: It's free, it's close and there's cake. B: Well, when you put it like that, I'm in. | B2 |
+| 1706 | Let's agree to disagree | thôi thì mỗi người một ý vậy (dừng tranh luận trong vui vẻ) | CONVERSATION | A: Pineapple does not belong on pizza! B: Well, I love it. Let's agree to disagree. | B2 |
+| 1707 | I'll give you that | cái đó thì mình công nhận (chịu thua ở một điểm) | CONVERSATION | A: He's bossy, but at least he's never late. B: OK, I'll give you that. | C1 |
+| 1708 | I wouldn't go that far | cũng chưa đến mức đó đâu (khi người kia nói hơi quá) | CONVERSATION | A: So she's a genius? B: I wouldn't go that far, but she's very good at chess. | C1 |
+| 1709 | having said that | nói vậy chứ, dù vậy (chuyển sang ý ngược lại) | CONVERSATION | The hotel was noisy and miles from the beach. Having said that, breakfast was amazing. | C1 |
+| 1710 | I'm all for ... | mình hoàn toàn ủng hộ ... (thường có but theo sau) | CONVERSATION | I'm all for saving money, but we can't eat instant noodles every night. | C1 |
+| 1711 | Point taken | bạn nói đúng, mình ghi nhận (khi được góp ý) | CONVERSATION | A: You can't just turn up without calling. B: Point taken. I'll text you next time. | C1 |
+| 1712 | I stand corrected | mình nhầm rồi, bạn đúng (nhận sai một cách nhã nhặn) | CONVERSATION | A: Actually, the capital of Australia is Canberra, not Sydney. B: Oh, I stand corrected. | C2 |
+| 1713 | Be that as it may | cho dù là vậy thì ... (trang trọng khi vẫn giữ ý mình) | CONVERSATION | A: I was only five minutes late. B: Be that as it may, the doors close at seven. | C2 |
+| 1714 | What I mean is ... | ý mình là ... | CONVERSATION | The flat's nice, but it's not for us. What I mean is, we need two bedrooms. | B1 |
+| 1715 | or something like that | hay gì đó đại loại vậy | CONVERSATION | A: What does his sister do? B: She works in a bank or something like that. | B1 |
+| 1716 | That's not what I meant | ý mình không phải vậy | CONVERSATION | A: So you think I'm lazy? B: No, that's not what I meant. You just look tired. | B1 |
+| 1717 | Let me give you an example | để mình lấy ví dụ nhé | CONVERSATION | A: What do you mean, she's careless? B: Let me give you an example. Yesterday she left the gas on. | B1 |
+| 1718 | It's a bit like ... | nó hơi giống ... (tả thứ người nghe chưa biết) | CONVERSATION | A: What's banh xeo? B: It's a bit like a crispy pancake, filled with prawns and bean sprouts. | B1 |
+| 1719 | The thing is ... | chuyện là ... (trước khi nói ra điều khó xử) | CONVERSATION | A: Are you coming on Saturday? B: I'd love to. The thing is, I've got an exam on Monday. | B1 |
+| 1720 | a nice way of saying ... | cách nói khéo của ... (khi hiểu ra ý thật) | CONVERSATION | A: She said she'd think about it. B: That's just a nice way of saying no. | B2 |
+| 1721 | The point is ... | vấn đề là ..., quan trọng là ... | CONVERSATION | A: It was only a small lie. B: The point is, I trusted you. | B2 |
+| 1722 | What I'm trying to say is ... | điều mình muốn nói là ... (khi nói mãi chưa rõ ý) | CONVERSATION | Sorry, I'm not very good at this. What I'm trying to say is, thank you. | B2 |
+| 1723 | Let me put it another way | để mình nói cách khác cho dễ hiểu | CONVERSATION | A: I'm lost. What do you mean? B: Let me put it another way. We're spending more than we earn. | B2 |
+| 1724 | if that makes sense | không biết mình nói vậy có rõ không (thường để ở cuối câu) | CONVERSATION | I like him as a friend but not as a flatmate, if that makes sense. | B2 |
+| 1725 | By that I mean ... | nói vậy nghĩa là ... (giải thích từ vừa dùng) | CONVERSATION | It's a family restaurant. By that I mean it's cheap, noisy and full of children. | B2 |
+| 1726 | Sorry, that came out wrong | xin lỗi, mình lỡ lời (khi câu vừa nói dễ gây hiểu lầm) | CONVERSATION | You look much better today. Sorry, that came out wrong. You always look nice! | B2 |
+| 1727 | That's about it | chỉ có vậy thôi (khi đã nói hết ý) | CONVERSATION | A: Anything else I should know? B: The wifi password's on the fridge, and that's about it. | B2 |
+| 1728 | or rather | hay đúng hơn là (tự sửa lời mình) | CONVERSATION | I finished the report last night, or rather, early this morning. | B2 |
+| 1729 | I think there's been a misunderstanding | hình như có hiểu lầm gì đó rồi (lịch sự, không đổ lỗi cho ai) | CONVERSATION | I think there's been a misunderstanding. We booked a table for tonight, not tomorrow. | B2 |
+| 1730 | scratch that | à thôi, bỏ ý đó đi (thân mật khi đổi ý giữa chừng) | CONVERSATION | Let's meet at six. Actually, scratch that, I've got a class until seven. | C1 |
+| 1731 | as in ... | nghĩa là ..., kiểu như ... (làm rõ một từ dễ hiểu nhầm) | CONVERSATION | A: There's a mouse on my desk! B: As in a real one, or for a computer? | C1 |
+| 1732 | Put it this way | nói thế này cho dễ hình dung nhé | CONVERSATION | A: Was the film really that bad? B: Put it this way, half the audience left early. | C1 |
+| 1733 | It all comes down to ... | rốt cuộc chỉ tùy vào ... | CONVERSATION | A: Will you take the job? B: It all comes down to the salary. | C1 |
+| 1734 | Let me get this straight | khoan, để mình hiểu cho đúng đã (hỏi lại vì thấy khó tin) | CONVERSATION | Let me get this straight. You cooked, you cleaned, and he never said thank you? | C1 |
+| 1735 | That's the gist of it | đại ý là vậy | CONVERSATION | A: So Linh's moving out and you need a new flatmate? B: Yes, that's the gist of it. | C1 |
+| 1736 | for lack of a better word | tạm gọi là vậy (khi chưa tìm được từ hay hơn) | CONVERSATION | The old flat had, for lack of a better word, character. Nothing in it was straight. | C1 |
+| 1737 | The upshot is ... | tóm lại kết quả là ... | CONVERSATION | We talked for hours, and the upshot is that we're moving in March. | C2 |
+| 1738 | Sorry to interrupt, but ... | xin lỗi vì cắt ngang, nhưng ... | CONVERSATION | Sorry to interrupt, but your taxi's outside. | B1 |
+| 1739 | Sorry, you go first | xin lỗi, bạn nói trước đi (khi hai người cùng nói một lúc) | CONVERSATION | Ha, we're both talking at once. Sorry, you go first. | B1 |
+| 1740 | Can I ask a quick question? | cho mình hỏi nhanh một câu nhé? | CONVERSATION | Can I ask a quick question before we move on? | B1 |
+| 1741 | What were you going to say? | nãy bạn định nói gì vậy? | CONVERSATION | Sorry, I interrupted you. What were you going to say? | B1 |
+| 1742 | before I forget | nói luôn kẻo mình quên | CONVERSATION | Before I forget, your mum called this morning. | B1 |
+| 1743 | Just one more thing | còn một chuyện nữa thôi | CONVERSATION | A: Right, see you tomorrow. B: Just one more thing. Who's got the key? | B1 |
+| 1744 | before you go on | khoan, trước khi bạn nói tiếp | CONVERSATION | Before you go on, who's Daniel? Is he your cousin? | B2 |
+| 1745 | Can I jump in here? | cho mình chen vào một chút nhé? | CONVERSATION | Can I jump in here? I used to live in Da Nang, so I know the area. | B2 |
+| 1746 | Let me just finish this point | để mình nói nốt ý này đã nhé (giữ lượt nói mà vẫn lịch sự) | CONVERSATION | A: But that's too expensive! B: Let me just finish this point. There's a student discount. | B2 |
+| 1747 | I'm getting to that | từ từ, mình sắp nói tới rồi (khi người nghe sốt ruột) | CONVERSATION | A: But did you get the job? B: Wait, I'm getting to that! | B2 |
+| 1748 | Bear with me | chờ mình chút nhé (khi đang loay hoay làm gì đó) | CONVERSATION | Bear with me a second. I know I saved that photo somewhere. | B2 |
+| 1749 | Feel free to jump in | cứ thoải mái góp lời nhé | CONVERSATION | I'll explain the plan quickly. Feel free to jump in if anything isn't clear. | B2 |
+| 1750 | You look like you want to say something | hình như bạn muốn nói gì đó (mời người đang im lặng) | CONVERSATION | Trang, you look like you want to say something. What do you think? | B2 |
+| 1751 | What's your take on ... | bạn nghĩ sao về ... (hỏi ý kiến) | CONVERSATION | What's your take on this, Omar? You've been here the longest. | B2 |
+| 1752 | Let's hear from ... | mình nghe ... nói thử nhé (đưa người khác vào câu chuyện) | CONVERSATION | Let's hear from Nam. He's the one who'll be doing the work. | B2 |
+| 1753 | Hold that thought | khoan, nhớ ý đó nhé (khi phải ngắt chuyện giữa chừng) | CONVERSATION | Hold that thought. Someone's at the door, I'll be right back. | B2 |
+| 1754 | if I may | tôi xin phép ... (trang trọng và khiêm tốn) | CONVERSATION | Before we vote, I'd like to add something, if I may. | C1 |
+| 1755 | Where do you stand on ... | quan điểm của bạn về ... thế nào? | CONVERSATION | Where do you stand on pets in the office, Sofia? We haven't heard from you yet. | C1 |
+| 1756 | Can we change the subject? | mình nói chuyện khác được không? | CONVERSATION | Can we change the subject? I don't want to think about exams tonight. | B1 |
+| 1757 | enough about me | thôi không nói chuyện của mình nữa (để hỏi sang người kia) | CONVERSATION | Anyway, enough about me. How's your new job going? | B1 |
+| 1758 | as I was saying | như mình đang nói dở (quay lại chuyện bị cắt ngang) | CONVERSATION | Sorry, the dog needed to go out. Anyway, as I was saying, we've decided to move. | B2 |
+| 1759 | just out of curiosity | mình hỏi cho biết thôi | CONVERSATION | Just out of curiosity, how much did you pay for that bike? | B2 |
+| 1760 | speaking of which | nhân tiện nhắc đến chuyện đó | CONVERSATION | A: Tet is only three weeks away. B: Speaking of which, have you booked your train? | B2 |
+| 1761 | This is a bit random, but ... | tự nhiên hỏi chuyện không liên quan, nhưng ... (thân mật) | CONVERSATION | This is a bit random, but do you still have my blue umbrella? | B2 |
+| 1762 | Now that you mention it | giờ bạn nói mình mới để ý | CONVERSATION | A: Is Tom avoiding us? B: Now that you mention it, he did leave early yesterday. | B2 |
+| 1763 | We're getting off topic | mình đang lạc đề rồi | CONVERSATION | We're getting off topic. Can we decide on the food first? | B2 |
+| 1764 | Let's not go there | thôi đừng nhắc chuyện đó (né đề tài khó chịu) | CONVERSATION | A: How did the driving test go? B: Let's not go there. | B2 |
+| 1765 | Funny you should mention that | trùng hợp ghê, bạn nhắc đúng lúc thật | CONVERSATION | A: I'd love to learn to surf. B: Funny you should mention that. I've just booked a lesson. | C1 |
+| 1766 | on a completely different note | chuyển sang chuyện khác hẳn nhé | CONVERSATION | So that's dinner decided. On a completely different note, has anyone seen my keys? | C1 |
+| 1767 | That's beside the point | đó không phải là chuyện chính | CONVERSATION | A: But the tickets were really cheap! B: That's beside the point. You should have asked me. | C1 |
+| 1768 | But I digress | mà thôi, mình nói lan man quá rồi (hơi trang trọng hoặc nói đùa) | CONVERSATION | And that's why I never buy blue cheese. But I digress. What did you want to ask? | C2 |
+| 1769 | the other day | hôm nọ, mấy hôm trước | CONVERSATION | The other day I found an old photo of us on the beach. | B1 |
+| 1770 | You'll never guess what happened | đố bạn đoán được chuyện gì vừa xảy ra (mở đầu chuyện bất ngờ) | CONVERSATION | A: You look excited! B: You'll never guess what happened. I won two tickets to Singapore! | B1 |
+| 1771 | So what did you do? | rồi sau đó bạn làm sao? (giục người kể kể tiếp) | CONVERSATION | A: I got home and realised I had no keys. B: Oh no! So what did you do? | B1 |
+| 1772 | What a nightmare | đúng là ác mộng (thông cảm khi nghe chuyện xui) | CONVERSATION | A: Our flight was cancelled and they lost our bags. B: What a nightmare! | B1 |
+| 1773 | It all started when ... | mọi chuyện bắt đầu khi ... | CONVERSATION | A: How did you two meet? B: It all started when I sat in her seat on the train. | B1 |
+| 1774 | Remember the time we ... | còn nhớ cái lần mình ... không? | CONVERSATION | Remember the time we got lost in Hoi An and ended up at a wedding? | B1 |
+| 1775 | all of a sudden | tự nhiên, đột nhiên | CONVERSATION | We were eating dinner when all of a sudden the lights went out. | B1 |
+| 1776 | What happened in the end? | cuối cùng thì sao? (hỏi kết thúc câu chuyện) | CONVERSATION | A: We looked for the dog all night. B: Oh no. What happened in the end? | B1 |
+| 1777 | so anyway | thế rồi thì (quay lại mạch chuyện đang kể) | CONVERSATION | He's a friend of my brother's. So anyway, he calls me at midnight and says he's locked out. | B1 |
+| 1778 | That must have been ... | chắc lúc đó ... lắm (tỏ ra đồng cảm) | CONVERSATION | A: I had to sing in front of the whole school. B: That must have been terrifying! | B2 |
+| 1779 | to make matters worse | đã vậy còn, tệ hơn nữa là | CONVERSATION | My phone died, and to make matters worse, I didn't know the address. | B2 |
+| 1780 | it turns out ... | hóa ra là ... | CONVERSATION | I spent an hour looking for my glasses. It turns out they were on my head. | B2 |
+| 1781 | I was like ... | mình kiểu ... (thân mật khi kể lại phản ứng hay lời nói) | CONVERSATION | He asked me to pay for everyone, and I was like, are you serious? | B2 |
+| 1782 | It was one of those days | hôm đó làm gì cũng hỏng | CONVERSATION | First the alarm, then the bus, then the printer. It was one of those days. | B2 |
+| 1783 | What are the chances? | sao mà trùng hợp vậy! (khi nghe chuyện khó tin) | CONVERSATION | A: She was born on the same day as me. B: Really? What are the chances? | B2 |
+| 1784 | long story short | nói ngắn gọn là (kể nhanh tới đoạn kết) | CONVERSATION | Long story short, we missed the ferry and slept in the car. | B2 |
+| 1785 | so there I was | thế là lúc đó mình ... (dựng cảnh cho sinh động) | CONVERSATION | So there I was, standing in the rain in my pyjamas, with no key. | C1 |
+| 1786 | next thing I knew | chưa kịp hiểu gì thì đã ... | CONVERSATION | I closed my eyes for a second, and next thing I knew, the bus was empty. | C1 |
+| 1787 | sure enough | y như rằng | CONVERSATION | My dad said it would rain, and sure enough, it did. | C1 |
+| 1788 | and get this | mà nghe này, chưa hết đâu (ngay trước chi tiết bất ngờ) | CONVERSATION | She came two hours late, and get this, she'd brought six friends. | C1 |
+| 1789 | Don't leave me hanging | kể tiếp đi, đừng bỏ lửng vậy chứ (thân mật) | CONVERSATION | A: Then the door opened. Anyway, I should go. B: Don't leave me hanging! Who was it? | C1 |
+| 1790 | You had to be there | chắc phải có mặt ở đó mới thấy buồn cười (khi kể mà không ai cười) | CONVERSATION | A: I don't get it. Why's that funny? B: Never mind. You had to be there. | C1 |
+| 1791 | and the rest is history | chuyện sau đó thì ai cũng biết rồi (kết chuyện) | CONVERSATION | We shared an umbrella at a bus stop, and the rest is history. | C1 |
+| 1792 | as luck would have it | may sao (đôi khi cũng dùng cho chuyện xui) | CONVERSATION | We had nowhere to stay, but as luck would have it, my cousin lived nearby. | C2 |
+| 1793 | I'm pretty sure ... | mình khá chắc là ... | CONVERSATION | A: Is the museum open on Mondays? B: I'm pretty sure it's closed. | B1 |
+| 1794 | I doubt it | mình nghĩ là không đâu | CONVERSATION | A: Will the shop give us our money back? B: I doubt it. We've lost the receipt. | B1 |
+| 1795 | as far as I know | theo mình biết thì | CONVERSATION | A: Is Yuki still living in Osaka? B: As far as I know, yes. | B1 |
+| 1796 | It's hard to say | khó nói chắc lắm | CONVERSATION | A: How long will the repair take? B: It's hard to say. Maybe a week, maybe two. | B1 |
+| 1797 | I could be wrong, but ... | có thể mình nhầm, nhưng ... | CONVERSATION | I could be wrong, but I think this bus goes the other way. | B1 |
+| 1798 | I'd say ... | chắc khoảng ... (ước chừng) | CONVERSATION | A: How old do you think he is? B: I'd say about fifty. | B1 |
+| 1799 | There's a good chance ... | nhiều khả năng là ... | CONVERSATION | There's a good chance the flight will be delayed, so bring a book. | B2 |
+| 1800 | Not that I know of | theo mình biết thì không có | CONVERSATION | A: Is anyone allergic to nuts? B: Not that I know of, but I'll check. | B2 |
+| 1801 | It's bound to ... | thế nào cũng ... (gần như chắc chắn) | CONVERSATION | Take a jacket. It's bound to get cold in the mountains. | B2 |
+| 1802 | I wouldn't be surprised if ... | có khi ... cũng nên | CONVERSATION | She's been looking at flats all week. I wouldn't be surprised if she moved out. | B2 |
+| 1803 | Correct me if I'm wrong, but ... | mình nói sai thì chỉnh giúp nhé, nhưng ... | CONVERSATION | Correct me if I'm wrong, but didn't we pay for this already? | B2 |
+| 1804 | I'll believe it when I see it | bao giờ thấy tận mắt mình mới tin (nửa đùa) | CONVERSATION | A: Nam says he'll wash the dishes tonight. B: I'll believe it when I see it. | B2 |
+| 1805 | I'm on the fence about ... | mình còn lưỡng lự chuyện ... | CONVERSATION | I'm on the fence about the gym. It's close, but it's not cheap. | C1 |
+| 1806 | give or take | hơn kém một chút | CONVERSATION | It's a two-hour drive, give or take, depending on the traffic. | C1 |
+| 1807 | Let's play it by ear | đến đâu hay đến đó, tùy tình hình rồi tính | CONVERSATION | A: Where shall we have lunch? B: Let's play it by ear and see what looks good. | C1 |
+| 1808 | Don't quote me on that | nhưng mình không dám chắc đâu nhé (tin chưa được kiểm chứng) | CONVERSATION | A: When does the new metro line open? B: In March, but don't quote me on that. | C1 |
+| 1809 | It's a long shot, but ... | hơi khó, nhưng cứ thử xem sao | CONVERSATION | It's a long shot, but has anyone found a small silver ring? | C1 |
+| 1810 | for all I know | biết đâu chừng (mình hoàn toàn không rõ) | CONVERSATION | I haven't seen Minh for years. For all I know, he's moved to Canada. | C1 |
+| 1811 | Your guess is as good as mine | mình cũng chịu, có biết gì hơn bạn đâu | CONVERSATION | A: Why did they paint it orange? B: Your guess is as good as mine. | C1 |
+| 1812 | If I were you, I'd ... | nếu là bạn thì mình sẽ ... | CONVERSATION | A: My tooth hurts again. B: If I were you, I'd call the dentist today. | B1 |
+| 1813 | Have you tried ... | bạn thử ... chưa? (gợi ý cách giải quyết) | CONVERSATION | A: My laptop won't connect. B: Have you tried turning it off and on again? | B1 |
+| 1814 | You'd better ... | tốt nhất là bạn nên ... (khuyên gấp vì không làm sẽ có chuyện) | CONVERSATION | You'd better hurry. The bank closes in ten minutes. | B1 |
+| 1815 | These things happen | chuyện đó bình thường mà (an ủi khi ai đó lỡ làm sai) | CONVERSATION | A: I sent the email to the wrong Anna! B: Don't worry, these things happen. | B1 |
+| 1816 | You've got this | bạn làm được mà (động viên trước việc khó) | CONVERSATION | A: I'm so nervous about the interview. B: You've got this. Just be yourself. | B1 |
+| 1817 | Whatever you do, don't ... | làm gì thì làm, đừng có ... (dặn rất kỹ) | CONVERSATION | Whatever you do, don't mention the cake. It's a surprise. | B2 |
+| 1818 | You can't go wrong with ... | chọn ... thì kiểu gì cũng ổn | CONVERSATION | A: What should I take to the dinner? B: You can't go wrong with fruit. | B2 |
+| 1819 | Better safe than sorry | cẩn thận vẫn hơn | CONVERSATION | A: Why have you packed two chargers? B: Better safe than sorry. | B2 |
+| 1820 | It's not the end of the world | có phải tận thế đâu mà lo (an ủi) | CONVERSATION | A: I've spilt coffee on the new sofa! B: It's not the end of the world. It'll wash out. | B2 |
+| 1821 | You're better off ... | bạn ... thì hơn | CONVERSATION | Don't drive at that time. You're better off taking the train. | B2 |
+| 1822 | Sleep on it | cứ ngủ một giấc rồi hãy quyết định | CONVERSATION | You don't have to decide now. Sleep on it and call me tomorrow. | B2 |
+| 1823 | Just a heads-up | mình báo trước nhé (thân mật) | CONVERSATION | Just a heads-up, the water will be off tomorrow morning. | B2 |
+| 1824 | You're getting there | bạn tiến bộ rồi đó, sắp được rồi (động viên) | CONVERSATION | A: My guitar playing is still terrible. B: You're getting there. I recognised that song! | B2 |
+| 1825 | Don't be so hard on yourself | đừng tự trách mình quá | CONVERSATION | You made one mistake. Don't be so hard on yourself. | B2 |
+| 1826 | That's easier said than done | nói thì dễ, làm mới khó | CONVERSATION | A: Just ignore him. B: That's easier said than done. He sits right next to me. | B2 |
+| 1827 | What have you got to lose? | thử đi, có mất gì đâu | CONVERSATION | A: They'll never say yes. B: Just ask them. What have you got to lose? | B2 |
+| 1828 | I'd think twice about ... | mình thì sẽ cân nhắc kỹ chuyện ... (can ngăn nhẹ nhàng) | CONVERSATION | I'd think twice about lending him money. He still owes me for lunch. | B2 |
+| 1829 | Hear me out | nghe mình nói hết đã (khi người kia vội gạt đi) | CONVERSATION | A: A night bus? No way. B: Hear me out. It's half the price, and we can sleep. | C1 |
+| 1830 | Don't let it get to you | đừng để chuyện đó làm bạn buồn | CONVERSATION | A: He said my cooking was boring. B: Don't let it get to you. He can't even boil an egg. | C1 |
+| 1831 | It happens to the best of us | ai mà chẳng có lúc vậy (an ủi vui vẻ) | CONVERSATION | A: I called my teacher Mum in front of everyone. B: Ha! It happens to the best of us. | C1 |
+| 1832 | Don't say I didn't warn you | đừng trách mình không báo trước nhé (nửa đùa) | CONVERSATION | That chilli sauce is seriously hot. Don't say I didn't warn you. | C1 |
+| 1833 | What if we ... | hay là mình ... (đưa ra đề nghị) | CONVERSATION | A: I can't do Friday and you can't do Saturday. B: What if we meet on Sunday? | B1 |
+| 1834 | That's fine, as long as ... | được thôi, miễn là ... | CONVERSATION | A: Can I borrow the car tonight? B: That's fine, as long as you're back by ten. | B1 |
+| 1835 | I'm fed up with ... | mình chán ngấy ... rồi | CONVERSATION | I'm fed up with doing all the cleaning. Can we share it? | B1 |
+| 1836 | I was told ... | tôi được báo là ... (khiếu nại lịch sự) | CONVERSATION | I was told my order would be ready by noon, but it isn't. | B1 |
+| 1837 | There seems to be a problem with ... | hình như ... có vấn đề (báo lỗi một cách lịch sự) | CONVERSATION | Excuse me, there seems to be a problem with our bill. We didn't order any dessert. | B1 |
+| 1838 | Is there anything you can do? | anh chị có cách nào giúp tôi không? (nói với nhân viên) | CONVERSATION | My flight leaves in an hour and this queue isn't moving. Is there anything you can do? | B1 |
+| 1839 | I can live with that | vậy thì mình chấp nhận được | CONVERSATION | A: We can't lower the price, but delivery's free. B: OK, I can live with that. | B2 |
+| 1840 | What's the catch? | có điều kiện gì kèm theo không đó? (khi thấy lời mời quá hời) | CONVERSATION | A: The first three months are completely free. B: Really? What's the catch? | B2 |
+| 1841 | Would you be willing to ... | bạn có sẵn lòng ... không? | CONVERSATION | Would you be willing to swap shifts with me on Thursday? | B2 |
+| 1842 | All I'm asking is ... | mình chỉ mong ... thôi | CONVERSATION | All I'm asking is that you tell me if you're going to be late. | B2 |
+| 1843 | Can we meet in the middle? | mỗi bên nhường một chút được không? | CONVERSATION | You want the air con at 20 and I want it at 28. Can we meet in the middle? | B2 |
+| 1844 | I don't want to make a fuss, but ... | mình không muốn làm lớn chuyện đâu, nhưng ... | CONVERSATION | I don't want to make a fuss, but this soup is completely cold. | B2 |
+| 1845 | Let's call it even | vậy coi như không ai nợ ai nhé | CONVERSATION | You paid for the taxi and I paid for lunch. Let's call it even. | C1 |
+| 1846 | I'll let it slide | lần này mình bỏ qua cho | CONVERSATION | You're twenty minutes late, but I'll let it slide because you brought snacks. | C1 |
+| 1847 | That's a bit steep | giá hơi chát đó (thân mật) | CONVERSATION | A: It'll be two hundred pounds to fix. B: That's a bit steep. Can you do it for less? | C1 |
+| 1848 | Let's split the difference | phần chênh lệch mình chia đôi nhé | CONVERSATION | A: I'll pay fifty. B: I was hoping for sixty. Let's split the difference. | C1 |
+| 1849 | Is there any wiggle room ... | còn linh động thêm được chút nào không? (thương lượng giá hoặc thời hạn) | CONVERSATION | Is there any wiggle room on the price if we buy two? | C1 |
+| 1850 | if push comes to shove | cùng lắm thì, bí quá thì | CONVERSATION | We'd like to keep the car, but if push comes to shove, we'll sell it. | C2 |
+| 1851 | I'm not in the mood | mình không có tâm trạng | CONVERSATION | A: Shall we go out tonight? B: Sorry, I'm not in the mood. I've had a terrible day. | B1 |
+| 1852 | That means a lot to me | mình quý điều đó lắm (cảm ơn chân thành) | CONVERSATION | A: I came as soon as I heard. B: Thank you. That means a lot to me. | B1 |
+| 1853 | I'm terrible with names | mình nhớ tên kém lắm (khi quên tên người khác) | CONVERSATION | Sorry, I'm terrible with names. Is it Anna or Hannah? | B1 |
+| 1854 | I've got a lot on my mind | mình đang có nhiều chuyện phải nghĩ | CONVERSATION | A: You're very quiet today. B: Sorry, I've got a lot on my mind. | B2 |
+| 1855 | I've been there | mình cũng từng như vậy rồi (đồng cảm) | CONVERSATION | A: I'm so homesick I can't sleep. B: I've been there. It does get easier. | B2 |
+| 1856 | This is a bit awkward, but ... | chuyện này hơi khó nói, nhưng ... | CONVERSATION | This is a bit awkward, but I think you're in my seat. | B2 |
+| 1857 | I owe you an apology | mình phải xin lỗi bạn một tiếng | CONVERSATION | I owe you an apology. I shouldn't have shouted like that. | B2 |
+| 1858 | It completely slipped my mind | mình quên béng mất | CONVERSATION | A: Did you call the landlord? B: Oh no, it completely slipped my mind. | B2 |
+| 1859 | You don't seem yourself | trông bạn không như mọi khi (hỏi thăm quan tâm) | CONVERSATION | You don't seem yourself today. Do you want to talk about it? | B2 |
+| 1860 | Don't take it personally | đừng để bụng nhé (người ta không nhắm vào bạn) | CONVERSATION | Don't take it personally. He's like that with everyone before breakfast. | B2 |
+| 1861 | No hard feelings | mình không giận đâu, đừng ai giận ai nhé | CONVERSATION | A: Sorry, we've given the room to someone else. B: No hard feelings. Thanks for telling me. | B2 |
+| 1862 | We really hit it off | vừa gặp đã thấy hợp nhau | CONVERSATION | I met Grace on a cooking course, and we really hit it off. | C1 |
+| 1863 | We go back a long way | quen nhau lâu lắm rồi | CONVERSATION | A: How do you know Omar? B: Oh, we go back a long way. We were neighbours as kids. | C1 |
+| 1864 | It's a touchy subject | chuyện này hơi nhạy cảm | CONVERSATION | Don't ask her about her exam results. It's a touchy subject. | C1 |
+| 1865 | I need to get something off my chest | mình có chuyện phải nói ra mới nhẹ lòng | CONVERSATION | Can we talk? I need to get something off my chest. | C1 |
+| 1866 | Let's put it behind us | chuyện cũ bỏ qua nhé | CONVERSATION | A: I'm still sorry about last week. B: It's fine. Let's put it behind us. | C1 |
+| 1867 | I wanted the ground to swallow me up | lúc đó mình chỉ muốn độn thổ (quá xấu hổ) | CONVERSATION | I waved at a complete stranger. I wanted the ground to swallow me up! | C2 |
+| 1868 | sort of | cũng hơi hơi (câu trả lời nửa có nửa không) | CONVERSATION | A: Are you ready for the test? B: Sort of. I've read half the book. | B1 |
+| 1869 | believe it or not | nói ra chắc bạn không tin | CONVERSATION | Believe it or not, I've never seen snow. | B1 |
+| 1870 | I have to say | phải công nhận là | CONVERSATION | I have to say, this is the best banh mi I've ever had. | B2 |
+| 1871 | if you ask me | theo mình thì | CONVERSATION | That jacket is far too expensive, if you ask me. | B2 |
+| 1872 | between you and me | chỉ mình với bạn biết thôi nhé | CONVERSATION | Between you and me, I don't think he'll get the job. | B2 |
+| 1873 | to be fair | nói cho công bằng thì | CONVERSATION | A: He's always late! B: To be fair, he lives an hour away. | B2 |
+| 1874 | in a way | ở một mặt nào đó thì | CONVERSATION | A: Are you sad to leave? B: In a way, yes, but I'm ready for a change. | B2 |
+| 1875 | on the plus side | được cái là, bù lại thì | CONVERSATION | The flat is tiny, but on the plus side, it's easy to clean. | B2 |
+| 1876 | as you can imagine | chắc bạn cũng hình dung được | CONVERSATION | Three kids and one bathroom. As you can imagine, mornings are chaos. | B2 |
+| 1877 | at the end of the day | nói gì thì nói, suy cho cùng | CONVERSATION | At the end of the day, it's your money, so it's your choice. | B2 |
+| 1878 | let's face it | thôi cứ thừa nhận đi | CONVERSATION | Let's face it, we're never going to use this exercise bike. | B2 |
+| 1879 | funnily enough | trùng hợp là, lạ cái là | CONVERSATION | A: Do you know anyone in Toronto? B: Funnily enough, my uncle just moved there. | C1 |
+| 1880 | for what it's worth | không biết có giúp được gì không, nhưng ... (khiêm tốn góp ý hoặc động viên) | CONVERSATION | For what it's worth, I think you made the right decision. | C1 |
+| 1881 | come to think of it | giờ nghĩ lại mới thấy | CONVERSATION | A: When did you last see your passport? B: Come to think of it, not since the airport. | C1 |
+| 1882 | not that I mind | mà mình cũng không phiền gì đâu | CONVERSATION | My flatmate's always cooking for me. Not that I mind! | C1 |
+| 1883 | knowing my luck | xui như mình thì | CONVERSATION | Knowing my luck, it'll rain the minute I hang the washing out. | C1 |
+| 1884 | strictly speaking | nói đúng ra thì | CONVERSATION | Strictly speaking, visitors can't park here, but five minutes is fine. | C1 |
+| 1885 | if anything | có khi còn ngược lại | CONVERSATION | A: Has the new road helped? B: No. If anything, the traffic's worse. | C1 |
+| 1886 | of all people | không ngờ lại là người đó | CONVERSATION | Tom, of all people, has become a maths teacher. He hated school! | C1 |
+| 1887 | so to speak | nói ví von là vậy | CONVERSATION | My grandmother is the captain of our family, so to speak. | C2 |
+| 1888 | Thank you all for coming | cảm ơn mọi người đã đến dự (thuyết trình, câu chào đầu) | ACADEMIC | Good morning, and thank you all for coming. I'm Linh, and this is Omar. | B1 |
+| 1889 | Today I'm going to talk about ... | hôm nay mình sẽ trình bày về ... (thuyết trình, nêu chủ đề) | ACADEMIC | Today I'm going to talk about how bees find their way home. | B1 |
+| 1890 | I'll start by ... | mình sẽ bắt đầu bằng việc ... (thuyết trình, nêu trình tự) | ACADEMIC | I'll start by showing you some old photos of the river, and then Nam will explain what changed. | B1 |
+| 1891 | My talk is in three parts | bài trình bày của mình gồm ba phần (thuyết trình, giới thiệu dàn ý) | ACADEMIC | My talk is in three parts: the problem, our idea and what it will cost. | B1 |
+| 1892 | Let me start with a quick question | mình xin mở đầu bằng một câu hỏi nhỏ (thuyết trình, thu hút người nghe) | ACADEMIC | Let me start with a quick question: who here slept well last night? | B1 |
+| 1893 | Feel free to stop me if ... | cứ ngắt lời mình nếu ... (thuyết trình, mời người nghe hỏi) | ACADEMIC | Feel free to stop me if something isn't clear. We've got plenty of time. | B2 |
+| 1894 | I won't go into too much detail | mình sẽ không đi quá sâu vào chi tiết (thuyết trình, khi muốn nói gọn) | ACADEMIC | I won't go into too much detail about the maths, but it's all on the handout. | B2 |
+| 1895 | By the end of this talk, ... | sau bài trình bày này, ... (thuyết trình, nói người nghe sẽ biết thêm gì) | ACADEMIC | By the end of this talk, you should be able to read a simple weather map. | B2 |
+| 1896 | To give you some background, ... | để mọi người nắm được bối cảnh, ... (thuyết trình, trước khi vào ý chính) | ACADEMIC | To give you some background, this factory closed in 1995 and has been empty ever since. | B2 |
+| 1897 | Let's move on to ... | chúng ta chuyển sang ... nhé (thuyết trình, sang phần mới) | ACADEMIC | OK, let's move on to the second question: who paid for the bridge? | B1 |
+| 1898 | I'll come back to this later | lát nữa mình sẽ quay lại ý này (thuyết trình, tạm gác một ý) | ACADEMIC | Cost is still a problem, but I'll come back to this later. | B1 |
+| 1899 | As I mentioned earlier, ... | như mình đã nói lúc nãy, ... (thuyết trình, nhắc lại ý cũ) | ACADEMIC | As I mentioned earlier, we only had two weeks, so the design is quite simple. | B2 |
+| 1900 | That brings me to my next point | từ đây mình xin sang ý tiếp theo (thuyết trình, nối hai ý liền mạch) | ACADEMIC | Price isn't the only thing customers care about, and that brings me to my next point: trust. | B2 |
+| 1901 | So what does this mean for ... | vậy điều này có ý nghĩa gì với ... (thuyết trình, từ kết quả sang tác động thực tế) | ACADEMIC | So what does this mean for local farmers? In short, less water and higher costs. | B2 |
+| 1902 | Turning now to ... | tiếp theo, xin chuyển sang ... (thuyết trình, trang trọng) | ACADEMIC | Turning now to costs, the new system is cheaper to run but harder to repair. | C1 |
+| 1903 | As you can see, ... | như các bạn thấy, ... (thuyết trình, chỉ vào hình hoặc biểu đồ) | ACADEMIC | As you can see, most of our students come to school by bike. | B1 |
+| 1904 | This slide shows ... | slide này cho thấy ... (thuyết trình, giới thiệu hình trên màn hình) | ACADEMIC | This slide shows the same street in 1950 and today. | B1 |
+| 1905 | If you look at ... | nếu các bạn nhìn vào ... (thuyết trình, chỉ chỗ cần xem) | ACADEMIC | If you look at the left side of the map, you'll see where the old wall stood. | B1 |
+| 1906 | The blue line represents ... | đường màu xanh dương thể hiện ... (thuyết trình, giải thích biểu đồ) | ACADEMIC | The blue line represents online sales, and the red one is our shop in town. | B2 |
+| 1907 | Along the bottom you can see ... | trục ngang bên dưới là ... (thuyết trình, giải thích trục biểu đồ) | ACADEMIC | Along the bottom you can see the months, and up the side is the rainfall in millimetres. | B2 |
+| 1908 | There's a lot on this slide, but ... | slide này hơi nhiều thông tin, nhưng ... (thuyết trình, giúp người nghe tập trung) | ACADEMIC | There's a lot on this slide, but the only number you need is the one in red. | B2 |
+| 1909 | What stands out here is ... | điểm nổi bật ở đây là ... (thuyết trình, nhận xét biểu đồ) | ACADEMIC | What stands out here is how little both schools spend on music. | B2 |
+| 1910 | I'd like to draw your attention to ... | xin mọi người chú ý đến ... (thuyết trình, trang trọng) | ACADEMIC | I'd like to draw your attention to the last column, where the numbers suddenly drop. | C1 |
+| 1911 | To put that in perspective, ... | để dễ hình dung, ... (thuyết trình, so một con số lớn với thứ quen thuộc) | ACADEMIC | The tank holds two and a half million litres. To put that in perspective, it would fill an Olympic swimming pool. | C1 |
+| 1912 | Any questions so far? | đến đây có ai muốn hỏi gì không? (thuyết trình, dừng giữa bài) | ACADEMIC | Any questions so far? If not, I'll show you how we built the model. | B1 |
+| 1913 | Does that answer your question? | như vậy đã trả lời được câu hỏi của bạn chưa? (thuyết trình, sau khi trả lời) | ACADEMIC | We only tested it on new phones. Does that answer your question? | B1 |
+| 1914 | Let me just repeat the question | để mình nhắc lại câu hỏi (thuyết trình, cho cả phòng cùng nghe) | ACADEMIC | Let me just repeat the question so everyone can hear: why did we choose this village? | B1 |
+| 1915 | I don't have the exact figures | mình không có số liệu chính xác ở đây (thuyết trình, khi chưa trả lời được ngay) | ACADEMIC | I don't have the exact figures with me, but I can email them to you tonight. | B2 |
+| 1916 | We haven't looked into that yet | phần đó bọn mình chưa tìm hiểu (thuyết trình, khi câu hỏi nằm ngoài bài) | ACADEMIC | We haven't looked into that yet, but it would make a great next project. | B2 |
+| 1917 | If I've understood your question correctly, ... | nếu mình hiểu đúng câu hỏi của bạn thì ... (thuyết trình, xác nhận trước khi trả lời) | ACADEMIC | If I've understood your question correctly, you want to know who can see the data. | B2 |
+| 1918 | That's a fair criticism | góp ý đó rất xác đáng (thuyết trình, bình tĩnh nhận phản biện) | ACADEMIC | A: You only asked twelve people. B: That's a fair criticism. Next time we'd ask a lot more. | C1 |
+| 1919 | That's all from me | phần trình bày của mình đến đây là hết (thuyết trình, câu kết) | ACADEMIC | That's all from me for today. Thanks for listening, and enjoy your lunch. | B1 |
+| 1920 | To sum up, ... | tóm lại, ... (thuyết trình, nhắc lại ý chính) | ACADEMIC | To sum up, the new route is shorter, safer and better for cyclists. | B1 |
+| 1921 | I'm happy to take any questions | mình sẵn sàng trả lời câu hỏi của mọi người (thuyết trình, mời hỏi ở cuối bài) | ACADEMIC | That's the end of my talk, and I'm happy to take any questions. | B2 |
+| 1922 | If you remember one thing from today, ... | nếu chỉ nhớ một điều sau buổi hôm nay, ... (thuyết trình, nhấn mạnh ý chính) | ACADEMIC | If you remember one thing from today, make it this: always back up your work. | B2 |
+| 1923 | What does everyone else think? | mọi người nghĩ sao? (thảo luận, mời cả nhóm góp ý) | ACADEMIC | I think the ending is quite hopeful. What does everyone else think? | B1 |
+| 1924 | I found it interesting that ... | mình thấy thú vị ở chỗ ... (thảo luận, nói về bài đọc) | ACADEMIC | I found it interesting that the writer never tells us the girl's name. | B1 |
+| 1925 | I think the writer is trying to say ... | mình nghĩ ý tác giả muốn nói là ... (thảo luận, giải thích bài đọc) | ACADEMIC | I think the writer is trying to say that money changed the whole family. | B1 |
+| 1926 | The way I see it, ... | theo cách nhìn của mình thì ... (thảo luận, nêu quan điểm) | ACADEMIC | The way I see it, the city needs more trees, not more car parks. | B2 |
+| 1927 | It seems to me that ... | mình thấy hình như ... (thảo luận, nêu ý kiến một cách nhẹ nhàng) | ACADEMIC | It seems to me that both sides wanted the same thing but never sat down to talk. | B2 |
+| 1928 | What did you make of ... | bạn thấy ... thế nào? (thảo luận, hỏi cảm nhận về bài đọc) | ACADEMIC | What did you make of the second article? I found it hard to follow. | B2 |
+| 1929 | Can I add something? | mình bổ sung một ý được không? (thảo luận, xin nói thêm) | ACADEMIC | Can I add something? The same thing happened in my town after the new road opened. | B1 |
+| 1930 | I was going to say the same thing | mình cũng định nói y như vậy (thảo luận, đồng tình) | ACADEMIC | I was going to say the same thing. The article never talks about the workers. | B1 |
+| 1931 | I agree with what you said about ... | mình đồng ý với điều bạn vừa nói về ... (thảo luận, đồng tình với một ý cụ thể) | ACADEMIC | I agree with what you said about buses, Omar. They would help more people than a new road. | B1 |
+| 1932 | Just to add to that, ... | mình xin nói thêm về ý đó, ... (thảo luận, bổ sung cho người vừa nói) | ACADEMIC | Just to add to that, the diary was written years later, so it may not be accurate. | B2 |
+| 1933 | Going back to what you said about ... | quay lại ý bạn nói lúc nãy về ... (thảo luận, nối với ý đã nêu) | ACADEMIC | Priya, going back to what you said about cost, isn't the cheaper material harder to recycle? | B2 |
+| 1934 | That ties in with ... | ý đó rất khớp với ... (thảo luận, nối với bài đọc hoặc ý khác) | ACADEMIC | That ties in with what Grace said about sleep and memory. | C1 |
+| 1935 | I'd go even further and say ... | thậm chí mình còn cho rằng ... (thảo luận, đồng ý và nói mạnh hơn) | ACADEMIC | I'd go even further and say the whole test was unfair from the start. | C1 |
+| 1936 | Where does it say that? | chỗ nào trong bài nói vậy? (thảo luận, hỏi dẫn chứng) | ACADEMIC | A: The writer clearly hates the city. B: Really? Where does it say that? | B1 |
+| 1937 | How do we know that ... | làm sao chúng ta biết chắc là ... (thảo luận, hỏi bằng chứng) | ACADEMIC | How do we know that the king really wrote this letter? | B1 |
+| 1938 | Is there any evidence for that? | có bằng chứng nào cho điều đó không? (thảo luận, hỏi cơ sở của một ý) | ACADEMIC | People often say plants like music, but is there any evidence for that? | B2 |
+| 1939 | Where does that figure come from? | con số đó lấy từ đâu vậy? (thảo luận, hỏi nguồn số liệu) | ACADEMIC | A: Nearly half the city moved away. B: Where does that figure come from? | B2 |
+| 1940 | I didn't quite follow the part about ... | mình chưa hiểu lắm đoạn nói về ... (thảo luận, nhờ giải thích lại) | ACADEMIC | Sorry, I didn't quite follow the part about interest rates. Could you go over it again? | B2 |
+| 1941 | What are you basing that on? | bạn dựa vào đâu mà nói vậy? (thảo luận; câu khá thẳng, nên hỏi nhẹ nhàng) | ACADEMIC | A: Most customers won't notice the change. B: What are you basing that on? | C1 |
+| 1942 | Could you unpack that a little? | bạn nói rõ hơn ý đó một chút được không? (thảo luận, khi ý còn quá cô đọng) | ACADEMIC | Daniel, could you unpack that a little? I can't see how trust is linked to price. | C1 |
+| 1943 | But is that always true? | nhưng có phải lúc nào cũng vậy không? (thảo luận, hỏi lại một nhận định chung) | ACADEMIC | People say practice makes perfect, but is that always true? | B1 |
+| 1944 | Doesn't that depend on ... | chẳng phải còn tùy vào ... sao? (thảo luận, phản biện nhẹ) | ACADEMIC | A: Two hours of homework is too much. B: Doesn't that depend on how old the children are? | B1 |
+| 1945 | I'm not sure I agree with that | mình không chắc là mình đồng ý với ý đó (thảo luận, phản đối nhẹ nhàng) | ACADEMIC | I'm not sure I agree with that. Older people use the internet every day too. | B1 |
+| 1946 | Isn't it possible that ... | có khi nào ... không? (thảo luận, gợi một khả năng khác) | ACADEMIC | Isn't it possible that people said yes just to be polite? | B2 |
+| 1947 | That doesn't necessarily mean ... | điều đó chưa chắc có nghĩa là ... (thảo luận, tránh kết luận vội) | ACADEMIC | Sales went up in December, but that doesn't necessarily mean the advert worked. | B2 |
+| 1948 | Are we assuming that ... | có phải chúng ta đang mặc định rằng ... không? (thảo luận, chỉ ra một giả định) | ACADEMIC | Are we assuming that everyone has a smartphone? My grandparents don't. | B2 |
+| 1949 | What if it's the other way round? | nếu thực ra là ngược lại thì sao? (thảo luận, khi nguyên nhân và kết quả có thể bị đảo) | ACADEMIC | A: Exercise makes people happier. B: What if it's the other way round? Maybe happy people exercise more. | B2 |
+| 1950 | Can I push back on that? | cho mình phản biện ý đó một chút được không? (thảo luận, phản đối lịch sự) | ACADEMIC | Can I push back on that? The survey only included people who work in offices. | C1 |
+| 1951 | I'd question whether ... | mình hơi nghi ngờ chuyện ... (thảo luận, lịch sự tỏ ý chưa tin) | ACADEMIC | I'd question whether one exam can really measure intelligence. | C1 |
+| 1952 | It rests on the assumption that ... | điều đó dựa trên giả định rằng ... (thảo luận, viết luận) | ACADEMIC | It's a clever plan, but it rests on the assumption that fuel will stay cheap. | C1 |
+| 1953 | So we all agree that ... | vậy là cả nhóm đều đồng ý rằng ... (thảo luận, chốt ý chung) | ACADEMIC | So we all agree that the first design is too heavy. What shall we change? | B1 |
+| 1954 | Let's come back to the question | chúng ta quay lại câu hỏi chính nhé (thảo luận, khi cả nhóm lạc đề) | ACADEMIC | This is interesting, but let's come back to the question: did the new law help? | B1 |
+| 1955 | Let's leave that for now | tạm gác ý đó lại nhé (thảo luận, khi chưa thống nhất được) | ACADEMIC | Let's leave that for now and see what Yuki's group found. | B1 |
+| 1956 | Have we covered everything? | chúng ta bàn hết các ý chưa nhỉ? (thảo luận, trước khi kết thúc) | ACADEMIC | Have we covered everything? We've still got five minutes. | B2 |
+| 1957 | So where have we got to? | vậy là chúng ta bàn đến đâu rồi nhỉ? (thảo luận, nhìn lại tiến độ) | ACADEMIC | So where have we got to? We've chosen a topic, but nobody has found any sources. | B2 |
+| 1958 | What we haven't talked about yet is ... | điều chúng ta chưa bàn tới là ... (thảo luận, chỉ ra ý còn thiếu) | ACADEMIC | What we haven't talked about yet is who will water the trees once they're planted. | B2 |
+| 1959 | We seem to be going round in circles | có vẻ chúng ta cứ bàn loanh quanh mãi (thảo luận, khi không tiến triển) | ACADEMIC | We seem to be going round in circles, so shall we vote and move on? | C1 |
+| 1960 | The main sticking point seems to be ... | chỗ vướng nhất có vẻ là ... (thảo luận, chỉ ra điểm chưa thống nhất) | ACADEMIC | The main sticking point seems to be the budget, not the idea itself. | C1 |
+| 1961 | This essay looks at ... | bài viết này tìm hiểu ... (viết luận, câu mở đầu) | ACADEMIC | This essay looks at how the railway changed daily life in small towns. | B1 |
+| 1962 | The aim of this report is to ... | mục đích của báo cáo này là ... (viết báo cáo, câu mở đầu) | ACADEMIC | The aim of this report is to compare three ways of cutting food waste in the canteen. | B1 |
+| 1963 | The focus here is on ... | trọng tâm ở đây là ... (viết luận, thu hẹp chủ đề) | ACADEMIC | The focus here is on small family farms rather than large companies. | B2 |
+| 1964 | This essay will argue that ... | bài viết này sẽ lập luận rằng ... (viết luận, nêu luận điểm) | ACADEMIC | This essay will argue that museums should be free for everyone under eighteen. | B2 |
+| 1965 | This raises the question of ... | điều này đặt ra câu hỏi về ... (viết luận, dẫn vào vấn đề) | ACADEMIC | Computers can now write songs. This raises the question of who owns the music. | B2 |
+| 1966 | For the purposes of this essay, ... | trong khuôn khổ bài viết này, ... (viết luận, khi định nghĩa một khái niệm) | ACADEMIC | For the purposes of this essay, a small business is one with fewer than ten staff. | C1 |
+| 1967 | beyond the scope of this essay | nằm ngoài phạm vi bài viết này (viết luận, giới hạn đề tài) | ACADEMIC | A full history of the war is beyond the scope of this essay. | C1 |
+| 1968 | The results show that ... | kết quả cho thấy ... (viết báo cáo, nêu kết quả) | ACADEMIC | The results show that the plants near the window grew faster than the others. | B1 |
+| 1969 | According to the report, ... | theo báo cáo, ... (viết luận, dẫn nguồn; muốn nói theo tôi thì dùng in my opinion) | ACADEMIC | According to the report, the bridge will need repairs within five years. | B1 |
+| 1970 | Research suggests that ... | các nghiên cứu cho thấy ... (viết luận; suggests nhẹ hơn proves) | ACADEMIC | Research suggests that a good night's sleep helps us remember what we study. | B2 |
+| 1971 | There is some evidence that ... | có một số bằng chứng cho thấy ... (viết luận, khi chưa thật chắc chắn) | ACADEMIC | There is some evidence that spending time outdoors improves people's mood. | B2 |
+| 1972 | As the author points out, ... | như tác giả đã chỉ ra, ... (viết luận, dẫn ý từ bài đọc) | ACADEMIC | As the author points out, most of these letters were never meant to be published. | B2 |
+| 1973 | We found no clear link between ... | chúng tôi không thấy mối liên hệ rõ ràng giữa ... (viết báo cáo, nêu kết quả) | ACADEMIC | We found no clear link between class size and test scores in these ten schools. | B2 |
+| 1974 | The results seem to suggest that ... | kết quả dường như cho thấy ... (viết báo cáo, nói thận trọng) | ACADEMIC | The results seem to suggest that shorter lessons suit younger children better. | B2 |
+| 1975 | It is widely accepted that ... | đa số đều thừa nhận rằng ... (viết luận, nêu điều ít ai phản đối) | ACADEMIC | It is widely accepted that regular exercise is good for the heart. | C1 |
+| 1976 | This is consistent with ... | điều này phù hợp với ... (viết báo cáo, so với dự đoán hoặc kết quả khác) | ACADEMIC | Volunteers forgot the words but remembered the pictures. This is consistent with what we expected. | C1 |
+| 1977 | What remains unclear is ... | điều vẫn chưa rõ là ... (viết luận, chỉ ra chỗ còn thiếu) | ACADEMIC | What remains unclear is why the birds return to the same tree each year. | C1 |
+| 1978 | This calls into question ... | điều này khiến ta phải xem lại ... (viết luận, nghi ngờ một nhận định cũ) | ACADEMIC | Parts of the map were drawn in modern ink. This calls into question the date given by the museum. | C2 |
+| 1979 | Not everyone agrees that ... | không phải ai cũng đồng ý rằng ... (viết luận, nêu ý kiến trái chiều) | ACADEMIC | Not everyone agrees that space travel is worth the money. | B1 |
+| 1980 | Despite this, ... | dù vậy, ... (viết luận, nối hai ý trái ngược) | ACADEMIC | The company lost money for three years. Despite this, it did not cut a single job. | B2 |
+| 1981 | In contrast, ... | trái lại, ... (viết luận, so sánh hai đối tượng) | ACADEMIC | The north of the island is wet and green. In contrast, the south gets very little rain. | B2 |
+| 1982 | While it is true that ... | đúng là ..., nhưng ... (viết luận; vế sau không thêm but) | ACADEMIC | While it is true that robots replace some jobs, they also create new ones. | B2 |
+| 1983 | It could be argued that ... | cũng có thể cho rằng ... (viết luận, nêu ý kiến một cách thận trọng) | ACADEMIC | It could be argued that the lift changed our cities more than the car did. | C1 |
+| 1984 | Critics of this view argue that ... | những người phản đối quan điểm này cho rằng ... (viết luận, nêu phía đối lập) | ACADEMIC | Critics of this view argue that talent matters less than practice. | C1 |
+| 1985 | This view overlooks the fact that ... | quan điểm này bỏ qua thực tế là ... (viết luận, phản biện) | ACADEMIC | This view overlooks the fact that many students also have part-time jobs. | C1 |
+| 1986 | The same cannot be said of ... | nhưng với ... thì không thể nói như vậy (viết luận, hai đối tượng khác hẳn nhau) | ACADEMIC | The first two chapters are clear and well argued. The same cannot be said of the third. | C2 |
+| 1987 | This is because ... | đó là vì ... (viết luận, giải thích điều vừa nêu) | ACADEMIC | Many beach cafes close in winter. This is because most visitors come in summer. | B1 |
+| 1988 | One reason for this is that ... | một lý do cho việc này là ... (viết luận, nêu một trong nhiều lý do) | ACADEMIC | Not many people visit the castle. One reason for this is that it is hard to find. | B1 |
+| 1989 | This can lead to ... | điều này có thể dẫn đến ... (viết luận, nêu hậu quả) | ACADEMIC | Some teenagers go to bed after midnight, and this can lead to problems at school. | B1 |
+| 1990 | This may be because ... | điều này có thể là vì ... (viết luận, giải thích thận trọng) | ACADEMIC | Few students chose the early class. This may be because the first bus does not arrive until eight. | B2 |
+| 1991 | This is partly due to ... | điều này một phần là do ... (viết báo cáo, nêu một trong nhiều nguyên nhân) | ACADEMIC | The program runs slowly on older phones. This is partly due to the size of the images. | B2 |
+| 1992 | which in turn ... | và điều đó lại ... (viết luận, nối chuỗi nguyên nhân - kết quả) | ACADEMIC | Warm water holds less oxygen, which in turn makes it harder for fish to survive. | C1 |
+| 1993 | may have contributed to ... | có thể đã góp phần gây ra ... (viết báo cáo, nguyên nhân chưa chắc chắn) | ACADEMIC | Poor lighting may have contributed to the number of mistakes on the night shift. | C1 |
+| 1994 | A good example of this is ... | một ví dụ tiêu biểu là ... (viết luận, nêu ví dụ) | ACADEMIC | Some animals change colour with the seasons. A good example of this is the Arctic fox. | B1 |
+| 1995 | In other words, ... | nói cách khác, ... (viết luận, diễn đạt lại cho rõ) | ACADEMIC | Both groups got almost the same score. In other words, the extra week made no difference. | B1 |
+| 1996 | This is clear from ... | điều này thể hiện rõ qua ... (viết luận, dẫn chứng từ tài liệu) | ACADEMIC | Many of the soldiers were homesick. This is clear from the songs they wrote. | B2 |
+| 1997 | Take the case of ... | hãy xét trường hợp của ... (viết luận, phân tích một ví dụ cụ thể) | ACADEMIC | Take the case of a student who works at night and studies during the day. | C1 |
+| 1998 | A case in point is ... | một minh chứng cụ thể là ... (viết luận, trang trọng) | ACADEMIC | Some designs hardly need improving. A case in point is the paper clip. | C2 |
+| 1999 | in most cases | trong hầu hết trường hợp (viết luận, tránh nói tuyệt đối) | ACADEMIC | In most cases, the problem disappears when the computer is restarted. | B1 |
+| 2000 | to some extent | ở một mức độ nào đó (viết luận, đồng ý một phần) | ACADEMIC | We are all influenced by advertising to some extent, even when we think we are not. | B2 |
+| 2001 | This may not apply to ... | điều này có thể không đúng với ... (viết luận, nêu trường hợp ngoại lệ) | ACADEMIC | This may not apply to smaller companies, where one person often does several jobs. | B2 |
+| 2002 | It is too early to say whether ... | còn quá sớm để nói liệu ... (viết báo cáo, khi chưa đủ dữ liệu) | ACADEMIC | It is too early to say whether the new timetable is helping students. | B2 |
+| 2003 | One limitation of this study is ... | một hạn chế của nghiên cứu này là ... (viết báo cáo, nêu điểm yếu) | ACADEMIC | One limitation of this study is that all the volunteers came from the same college. | C1 |
+| 2004 | should be treated with caution | cần được xem xét một cách thận trọng (viết báo cáo, nói về số liệu chưa chắc chắn) | ACADEMIC | These figures should be treated with caution, as only one class was tested. | C1 |
+| 2005 | This is not to say that ... | nói vậy không có nghĩa là ... (viết luận, tránh bị hiểu sai ý) | ACADEMIC | This is not to say that exams are useless, only that they cannot measure everything. | C1 |
+| 2006 | with the possible exception of ... | có lẽ chỉ trừ ... (viết luận, nêu một ngoại lệ) | ACADEMIC | With the possible exception of the last chapter, the book is easy to follow. | C2 |
+| 2007 | In conclusion, ... | kết luận lại, ... (viết luận, mở đầu đoạn kết) | ACADEMIC | In conclusion, the town needs better buses more than it needs another road. | B1 |
+| 2008 | For these reasons, ... | vì những lý do trên, ... (viết luận, dẫn đến đề xuất) | ACADEMIC | For these reasons, the school day should start thirty minutes later. | B1 |
+| 2009 | The most likely explanation is that ... | cách giải thích hợp lý nhất là ... (viết báo cáo, kết luận thận trọng) | ACADEMIC | The most likely explanation is that two files were saved under the same name. | B2 |
+| 2010 | Further research is needed to ... | cần có thêm nghiên cứu để ... (viết báo cáo, câu kết) | ACADEMIC | Further research is needed to find out how long the effect lasts. | B2 |
+| 2011 | On balance, ... | cân nhắc cả hai mặt thì ... (viết luận, kết luận sau khi so sánh) | ACADEMIC | On balance, closing the old port did more good than harm. | C1 |
+| 2012 | Taken together, ... | xét một cách tổng thể, ... (viết luận, gộp nhiều bằng chứng lại) | ACADEMIC | Taken together, the maps and tax records suggest that the town was larger than we thought. | C1 |
+| 2013 | went up by ... | đã tăng thêm ... (thuyết trình; khi viết thường dùng rose by) | ACADEMIC | Our electricity bill went up by ten per cent last winter. | B1 |
+| 2014 | stayed the same | giữ nguyên, không thay đổi (thuyết trình, viết báo cáo) | ACADEMIC | Rice prices stayed the same all year, while eggs became more expensive. | B1 |
+| 2015 | more than half of ... | hơn một nửa ... (thuyết trình, viết báo cáo) | ACADEMIC | More than half of the tickets were sold on the first day. | B1 |
+| 2016 | twice as many ... | nhiều gấp đôi ... (thuyết trình, viết báo cáo, so sánh số lượng) | ACADEMIC | The new library has twice as many seats as the old one. | B1 |
+| 2017 | compared with ... | so với ... (viết báo cáo, so sánh) | ACADEMIC | Compared with last summer, this July was cool and very wet. | B1 |
+| 2018 | one in five ... | cứ năm ... thì có một (thuyết trình, viết báo cáo, nêu tỷ lệ) | ACADEMIC | In our survey, one in five students said they had nowhere quiet to study. | B2 |
+| 2019 | a slight increase in ... | mức tăng nhẹ về ... (viết báo cáo, nêu xu hướng) | ACADEMIC | We saw a slight increase in attendance when the class moved to ten o'clock. | B2 |
+| 2020 | fell steadily | giảm đều đặn (viết báo cáo, nêu xu hướng) | ACADEMIC | Use of phone boxes fell steadily as mobile phones became cheaper. | B2 |
+| 2021 | reached a peak of ... | đạt đỉnh ở mức ... (viết báo cáo, mô tả biểu đồ) | ACADEMIC | Calls to the help desk reached a peak of ninety an hour just after the storm. | B2 |
+| 2022 | accounts for ... | chiếm ... (viết báo cáo, nêu tỷ lệ) | ACADEMIC | Packaging accounts for almost a third of our school's rubbish. | B2 |
+| 2023 | the vast majority of ... | đại đa số ... (viết báo cáo, nêu tỷ lệ) | ACADEMIC | The vast majority of patients went home the same day. | B2 |
+| 2024 | only a small proportion of ... | chỉ một tỷ lệ nhỏ ... (viết báo cáo, trang trọng) | ACADEMIC | Only a small proportion of the seeds survived the first winter. | C1 |
+| 2025 | levelled off | đi ngang, chững lại (viết báo cáo, sau khi tăng hoặc giảm) | ACADEMIC | New users poured in during the first month, but the numbers soon levelled off. | C1 |
+| 2026 | fluctuated between ... | dao động trong khoảng ... (viết báo cáo, số liệu lên xuống) | ACADEMIC | All week, the temperature in the lab fluctuated between eighteen and twenty-five degrees. | C1 |
+| 2027 | the gap has narrowed | khoảng cách đã thu hẹp (viết báo cáo, so sánh hai nhóm) | ACADEMIC | Rents in the centre are still higher than in the suburbs, but the gap has narrowed. | C1 |
+| 2028 | bucked the trend | đi ngược xu hướng chung (thuyết trình, báo chí) | ACADEMIC | Most shops in the street lost customers last year, but the bakery bucked the trend. | C2 |
+| 2029 | I'm having trouble with ... | em đang gặp khó khăn với ... (nói với giảng viên) | ACADEMIC | I'm having trouble with question four. Could you explain it again? | B1 |
+| 2030 | When are your office hours? | giờ tiếp sinh viên của thầy/cô là khi nào ạ? (nói với giảng viên, email) | ACADEMIC | When are your office hours? I'd like to ask you about my essay plan. | B1 |
+| 2031 | Would you mind looking at ... | thầy/cô xem giúp em ... được không ạ? (nói với giảng viên, lịch sự) | ACADEMIC | Would you mind looking at my survey questions before I send them out? | B2 |
+| 2032 | Am I on the right track? | em làm vậy đã đúng hướng chưa ạ? (gặp người hướng dẫn, hỏi ý kiến) | ACADEMIC | A: Here's my plan. Am I on the right track? B: Yes, but part two needs more detail. | B2 |
+| 2033 | I'd appreciate any advice on ... | em rất mong được thầy/cô góp ý về ... (email, trang trọng) | ACADEMIC | I'd appreciate any advice on how to make my argument clearer. | C1 |
+| 2034 | I'm struggling to narrow down ... | em đang loay hoay chưa thu hẹp được ... (gặp người hướng dẫn, email) | ACADEMIC | I'm struggling to narrow down my topic. Could we talk about it this week? | C1 |
+| 2035 | I'm writing to ask about ... | em viết email này để hỏi về ... (email, câu mở đầu) | ACADEMIC | Dear Dr Brown, I'm writing to ask about the deadline for the biology report. | B1 |
+| 2036 | Would it be possible to have an extension? | em xin gia hạn nộp bài được không ạ? (email, lịch sự) | ACADEMIC | I've had a fever since Wednesday. Would it be possible to have an extension? | B2 |
+| 2037 | I completely understand if that's not possible | nếu không được thì em cũng hoàn toàn hiểu ạ (email, sau khi nhờ một việc) | ACADEMIC | Could I submit it on Friday instead? I completely understand if that's not possible. | B2 |
+| 2038 | Could you give me some feedback on ... | thầy/cô góp ý cho em về ... được không ạ? (nói với giảng viên) | ACADEMIC | Could you give me some feedback on my talk? I'd like to improve the ending. | B1 |
+| 2039 | What should I focus on first? | em nên tập trung vào phần nào trước ạ? (gặp người hướng dẫn, sau khi nhận góp ý) | ACADEMIC | There are a lot of comments on my report. What should I focus on first? | B1 |
+| 2040 | Thank you for your comments on ... | em cảm ơn thầy/cô đã góp ý cho ... (email, trả lời góp ý) | ACADEMIC | Thank you for your comments on my draft. I've rewritten the introduction, as you suggested. | B2 |
+| 2041 | I've taken your comments on board | em đã tiếp thu góp ý của thầy/cô (gặp người hướng dẫn, email) | ACADEMIC | I've taken your comments on board and cut the second section completely. | C1 |
+| 2042 | Who wants to do ... | ai muốn làm phần ...? (học nhóm, chia việc) | ACADEMIC | Who wants to do the introduction? Sofia and I are happy to make the slides. | B1 |
+| 2043 | Shall we divide up the work? | mình chia việc ra làm nhé? (học nhóm, bắt đầu dự án) | ACADEMIC | There's a lot to do before Friday. Shall we divide up the work? | B1 |
+| 2044 | I'll take care of ... | phần ... để mình lo (học nhóm, nhận việc) | ACADEMIC | I'll take care of the photos, and Anna can write the text. | B1 |
+| 2045 | Shall we go through it together? | mình cùng xem lại từng bước nhé? (học nhóm, khi bài khó) | ACADEMIC | I still don't get this maths problem. Shall we go through it together? | B1 |
+| 2046 | Do you want to compare notes? | bạn có muốn đối chiếu vở ghi không? (học nhóm, sau giờ học) | ACADEMIC | Do you want to compare notes? I missed the last ten minutes of the lecture. | B2 |
+| 2047 | How's your part coming along? | phần của bạn làm đến đâu rồi? (học nhóm, hỏi tiến độ) | ACADEMIC | Trang, how's your part coming along? Mine's nearly finished. | B2 |
+| 2048 | I'm falling behind with ... | mình đang bị chậm phần ... (học nhóm, báo sớm cho bạn cùng nhóm) | ACADEMIC | I'm falling behind with the reading. Could we meet next week instead? | B2 |

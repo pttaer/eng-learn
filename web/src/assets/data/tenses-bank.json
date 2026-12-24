@@ -34,9 +34,9 @@
         "on Mondays",
         "once a week"
       ],
-      "coreUsage": "Diễn tả thói quen lặp đi lặp lại, sự thật hiển nhiên, chân lý khoa học, hoặc lịch trình cố định của tàu xe.",
-      "commonPitfall": "Quên thêm s/es ở ngôi thứ ba số ít (he, she, it) hoặc dùng nhầm động từ to be kèm động từ thường (*He is work*).",
-      "example": "Water boils at 100 degrees Celsius."
+      "coreUsage": "Diễn tả thói quen lặp đi lặp lại, điều luôn đúng, sở thích, tình trạng lâu dài, hoặc lịch trình cố định của tàu xe, lớp học, phim chiếu.",
+      "commonPitfall": "Quên thêm s/es với he, she, it: 'She work here' → 'She works here'. Thêm be thừa trước động từ thường: 'He is work' → 'He works'.",
+      "example": "My sister works in a cafe near the station."
     },
     {
       "id": "present-continuous",
@@ -53,13 +53,13 @@
         "right now",
         "at the moment",
         "currently",
+        "this week",
         "Look!",
-        "Listen!",
-        "at present"
+        "Listen!"
       ],
-      "coreUsage": "Hành động đang diễn ra ngay lúc nói, tình trạng tạm thời, hoặc phàn nàn thói xấu lặp lại gây khó chịu (với always).",
-      "commonPitfall": "Dùng thì này với các động từ chỉ tri giác / trạng thái (stative verbs: like, know, understand, believe, want).",
-      "example": "She is preparing the quarterly financial report at the moment."
+      "coreUsage": "Diễn tả việc đang diễn ra ngay lúc nói, việc tạm thời trong thời gian này, hoặc lịch hẹn đã sắp xếp trong tương lai gần. Dùng với always để than phiền về thói quen gây khó chịu.",
+      "commonPitfall": "Bỏ quên am/is/are: 'She cooking' → 'She is cooking'. Dùng -ing với động từ chỉ trạng thái như know, want, like: 'I am knowing' → 'I know'.",
+      "example": "I'm making dinner right now. Can I call you back?"
     },
     {
       "id": "present-perfect",
@@ -80,12 +80,11 @@
         "since",
         "for",
         "recently",
-        "so far",
-        "up to now"
+        "so far"
       ],
-      "coreUsage": "Hành động xảy ra trong quá khứ không rõ thời điểm nhưng kết quả còn thấy ở hiện tại; trải nghiệm cuộc đời; bắt đầu ở quá khứ kéo dài đến nay.",
-      "commonPitfall": "Dùng mốc thời gian quá khứ xác định (yesterday, in 2020) với thì hoàn thành (phải dùng Past Simple thay thế).",
-      "example": "Our research team has published three empirical studies this year."
+      "coreUsage": "Diễn tả việc đã xảy ra nhưng không nói rõ lúc nào và còn liên quan đến hiện tại, trải nghiệm từ trước đến giờ, hoặc tình trạng bắt đầu trong quá khứ và vẫn kéo dài đến nay.",
+      "commonPitfall": "Dùng cùng mốc thời gian đã qua: 'I have seen her yesterday' → 'I saw her yesterday'. Dùng hiện tại đơn với for/since: 'I live here for five years' → 'I have lived here for five years'.",
+      "example": "I've lost my keys, so I can't get into the flat."
     },
     {
       "id": "present-perfect-continuous",
@@ -100,13 +99,13 @@
       "signals": [
         "all day",
         "all morning",
-        "for 5 hours",
-        "how long",
-        "since 7 AM"
+        "for two hours",
+        "since 7 a.m.",
+        "How long...?"
       ],
-      "coreUsage": "Nhấn mạnh tính liên tục không đứt đoạn của hành động bắt đầu trong quá khứ và vẫn đang tiếp diễn ở hiện tại.",
-      "commonPitfall": "Nhầm lẫn với Present Perfect: Present Perfect nhấn mạnh 'kết quả / số lượng', còn Present Perfect Continuous nhấn mạnh 'quá trình / thời gian'.",
-      "example": "He has been debugging that distributed server algorithm for five hours straight."
+      "coreUsage": "Nhấn mạnh một việc kéo dài từ quá khứ đến bây giờ, hoặc vừa mới dừng và còn để lại dấu vết (áo ướt, mắt đỏ, người mệt).",
+      "commonPitfall": "Dùng hiện tại tiếp diễn với for/since: 'I am waiting for an hour' → 'I have been waiting for an hour'. Nói số lượng đã xong thì dùng Present Perfect: 'I have written three emails'.",
+      "example": "I've been waiting for this bus for forty minutes!"
     },
     {
       "id": "past-simple",
@@ -120,15 +119,15 @@
       },
       "signals": [
         "yesterday",
-        "ago",
+        "two days ago",
         "last night",
         "last week",
         "in 1995",
         "when I was young"
       ],
-      "coreUsage": "Hành động đã bắt đầu và kết thúc hoàn toàn tại một thời điểm xác định trong quá khứ.",
-      "commonPitfall": "Quên đưa động từ về nguyên thể khi đã mượn trợ động từ *did not* hoặc trong câu hỏi *Did you...?*",
-      "example": "The committee approved the revised environmental directive yesterday."
+      "coreUsage": "Diễn tả việc đã xảy ra và kết thúc tại một thời điểm trong quá khứ, hoặc kể lại các việc nối tiếp nhau trong một câu chuyện.",
+      "commonPitfall": "Quên đổi động từ: 'Yesterday I go to school' → 'Yesterday I went to school'. Vẫn để quá khứ sau did: 'I didn't went' → 'I didn't go'.",
+      "example": "We went to the beach two days ago."
     },
     {
       "id": "past-continuous",
@@ -141,15 +140,14 @@
         "interrogative": "Was/Were + S + V-ing?"
       },
       "signals": [
-        "at 8 PM yesterday",
+        "at 8 p.m. yesterday",
         "at that moment",
         "while",
-        "when",
-        "as"
+        "when"
       ],
-      "coreUsage": "Hành động đang diễn ra tại một thời điểm cụ thể trong quá khứ, hoặc đang diễn ra thì hành động khác chen ngang.",
-      "commonPitfall": "Nhầm lẫn giữa *when* và *while*: *While* thường đi với hành động kéo dài (Past Continuous), *When* đi với hành động cắt ngang (Past Simple).",
-      "example": "While the lead engineer was explaining the architecture, the power went out."
+      "coreUsage": "Diễn tả việc đang diễn ra tại một thời điểm trong quá khứ, hoặc đang diễn ra thì có việc khác xen vào.",
+      "commonPitfall": "Quên was/were: 'I cooking when you called' → 'I was cooking when you called'. Việc đang kéo dài dùng was/were + V-ing, việc ngắn xen vào dùng quá khứ đơn.",
+      "example": "I was having a shower when the phone rang."
     },
     {
       "id": "past-perfect",
@@ -165,13 +163,13 @@
         "by the time",
         "before",
         "after",
-        "by 2018",
-        "as soon as",
-        "until then"
+        "already",
+        "when",
+        "because"
       ],
-      "coreUsage": "Hành động xảy ra và hoàn tất trước một hành động khác trong quá khứ (hành động trước dùng Past Perfect, hành động sau dùng Past Simple).",
-      "commonPitfall": "Lạm dụng Past Perfect khi hai hành động diễn ra nối tiếp nhau đơn thuần (chỉ dùng Past Simple theo thứ tự thời gian).",
-      "example": "By the time the paramedics arrived, the patient had already regained consciousness."
+      "coreUsage": "Diễn tả việc đã xảy ra trước một việc khác hoặc một thời điểm khác trong quá khứ. Việc trước dùng Past Perfect, việc sau dùng Past Simple.",
+      "commonPitfall": "Dùng have/has khi đang kể chuyện quá khứ: 'When I arrived, the train has left' → 'When I arrived, the train had left'. Nếu chỉ kể việc theo thứ tự thì Past Simple là đủ, không cần had.",
+      "example": "When we got to the cinema, the film had already started."
     },
     {
       "id": "past-perfect-continuous",
@@ -184,13 +182,15 @@
         "interrogative": "Had + S + been + V-ing?"
       },
       "signals": [
-        "for two hours before",
-        "until that day",
-        "how long had you been"
+        "for two hours when",
+        "for years before",
+        "all day",
+        "since the night before",
+        "How long had you been...?"
       ],
-      "coreUsage": "Nhấn mạnh quá trình liên tục của một hành động xảy ra trước và kéo dài đến một thời điểm khác trong quá khứ.",
-      "commonPitfall": "Nhầm lẫn với Past Continuous: Past Perfect Continuous nêu rõ khoảng thời gian kéo dài (for/since) trước mốc quá khứ.",
-      "example": "They had been negotiating the treaty for six months before reaching a breakthrough."
+      "coreUsage": "Nhấn mạnh một việc kéo dài liên tục cho đến một thời điểm trong quá khứ, thường để giải thích vì sao lúc đó lại như vậy.",
+      "commonPitfall": "Dùng have been khi mốc thời gian là quá khứ: 'I have been waiting for an hour when he came' → 'I had been waiting for an hour when he came'.",
+      "example": "We had been waiting for two hours when the bus finally came."
     },
     {
       "id": "future-simple",
@@ -206,14 +206,13 @@
         "tomorrow",
         "next week",
         "soon",
-        "in the future",
         "I think",
         "probably",
-        "perhaps"
+        "I promise"
       ],
-      "coreUsage": "Quyết định bột phát nảy ra ngay lúc nói, lời hứa hẹn, đề nghị giúp đỡ, hoặc dự đoán chủ quan không có căn cứ.",
-      "commonPitfall": "Dùng *will* cho những kế hoạch đã có lịch trình, bàn bạc sẵn từ trước (phải dùng *be going to* hoặc Present Continuous).",
-      "example": "I will send you the finalized spreadsheet as soon as I finish the review."
+      "coreUsage": "Diễn tả quyết định ngay lúc nói, lời hứa, lời đề nghị giúp đỡ, lời nhờ vả, hoặc điều mình đoán sẽ xảy ra.",
+      "commonPitfall": "Quên will khi quyết định ngay lúc nói: 'Wait, I open the door' → 'Wait, I'll open the door'. Kế hoạch đã có sẵn thì thường dùng be going to hoặc Present Continuous.",
+      "example": "Those bags look heavy. I'll help you."
     },
     {
       "id": "future-continuous",
@@ -226,13 +225,14 @@
         "interrogative": "Will + S + be + V-ing?"
       },
       "signals": [
-        "at this time tomorrow",
-        "at 9 AM next Monday",
-        "this time next week"
+        "this time tomorrow",
+        "at 9 a.m. next Monday",
+        "this time next week",
+        "when you arrive"
       ],
-      "coreUsage": "Hành động sẽ đang diễn ra tại một thời điểm hoặc khoảng thời gian xác định cụ thể trong tương lai.",
-      "commonPitfall": "Quên động từ nguyên thể 'be' sau *will*, viết sai thành *will V-ing*.",
-      "example": "At this time tomorrow, the delegation will be flying over the Atlantic."
+      "coreUsage": "Diễn tả việc sẽ đang diễn ra tại một thời điểm trong tương lai, hoặc hỏi lịch sự về dự định của người khác.",
+      "commonPitfall": "Bỏ quên be: 'I will waiting for you' → 'I will be waiting for you'.",
+      "example": "This time tomorrow, we'll be lying on the beach."
     },
     {
       "id": "future-perfect",
@@ -247,12 +247,12 @@
       "signals": [
         "by tomorrow",
         "by the end of this month",
-        "by 2030",
+        "by then",
         "by the time + Present Simple"
       ],
-      "coreUsage": "Hành động sẽ được hoàn tất trước một mốc thời gian hoặc trước một hành động khác trong tương lai.",
-      "commonPitfall": "Dùng thì tương lai sau liên từ thời gian *by the time* (phải dùng Present Simple: *by the time you arrive*, không dùng *by the time you will arrive*).",
-      "example": "By the end of this decade, artificial intelligence will have transformed medical diagnostics."
+      "coreUsage": "Diễn tả việc sẽ hoàn tất trước một thời điểm hoặc trước một việc khác trong tương lai.",
+      "commonPitfall": "Dùng will sau by the time: 'by the time you will arrive' → 'by the time you arrive'. Đổi have thành has: 'she will has left' → 'she will have left'.",
+      "example": "By the time you get home, I'll have cooked dinner."
     },
     {
       "id": "future-perfect-continuous",
@@ -265,13 +265,13 @@
         "interrogative": "Will + S + have + been + V-ing?"
       },
       "signals": [
-        "by next year... for 10 years",
+        "by next year... for ten years",
         "by the time... for",
-        "by November"
+        "next month... for"
       ],
-      "coreUsage": "Nhấn mạnh khoảng thời gian kéo dài liên tục của một hành động tính đến một mốc thời gian trong tương lai.",
-      "commonPitfall": "Đây là thì ít gặp nhất trong giao tiếp nhưng xuất hiện trong các bài thi học thuật để kiểm tra độ chính xác thời gian.",
-      "example": "By next month, Dr. Nguyen will have been teaching at Oxford University for 25 years."
+      "coreUsage": "Nhấn mạnh một việc sẽ kéo dài được bao lâu, tính đến một thời điểm trong tương lai.",
+      "commonPitfall": "Dùng have been khi mốc thời gian là tương lai: 'Next month, I have been working here for a year' → 'Next month, I will have been working here for a year'. Thì này ít gặp khi nói chuyện hằng ngày.",
+      "example": "Next month, I'll have been working here for a year."
     }
   ],
   "questions": [
@@ -280,1134 +280,1134 @@
       "tenseId": "present-simple",
       "tenseName": "Present Simple",
       "family": "PRESENT",
-      "prompt": "Dr. Sarah always _____ her clinic at precisely 7:30 every morning.",
-      "blankTarget": "opens",
+      "prompt": "My mum always _____ breakfast at six before she goes to work.",
+      "blankTarget": "makes",
       "options": [
-        "opens",
-        "is opening",
-        "has opened",
-        "opened"
+        "make",
+        "is making",
+        "makes",
+        "made"
       ],
-      "answer": 0,
-      "signal": "always, every morning",
-      "explanation": "'always' and 'every morning' denote a habitual routine, demanding Present Simple with third-person singular suffix '-s'.",
-      "vietnameseExplanation": "Trạng từ 'always' và 'every morning' chỉ thói quen lặp đi lặp lại hằng ngày, chủ ngữ ngôi thứ ba số ít (Dr. Sarah) đi với động từ thêm 's' (opens)."
+      "answer": 2,
+      "signal": "always, before she goes",
+      "explanation": "This is a habit, so we use the present simple. After 'my mum' (= she), the verb takes -s.",
+      "vietnameseExplanation": "Thói quen hằng ngày thì dùng hiện tại đơn. 'My mum' là một người (she) nên nhớ thêm s: make → makes."
     },
     {
       "id": "q-pres-sim-2",
       "tenseId": "present-simple",
       "tenseName": "Present Simple",
       "family": "PRESENT",
-      "prompt": "The flight to Tokyo _____ at 10:15 tomorrow morning according to the airport schedule.",
-      "blankTarget": "departs",
+      "prompt": "Hurry up! Our train _____ at 7:15, and it's already seven o'clock.",
+      "blankTarget": "leaves",
       "options": [
-        "will depart",
-        "departs",
-        "is departing",
-        "has departed"
+        "leaves",
+        "leave",
+        "left",
+        "has left"
       ],
-      "answer": 1,
-      "signal": "at 10:15 tomorrow, according to the airport schedule",
-      "explanation": "Fixed official timetables and public schedules (planes, trains) use Present Simple even when referring to future events.",
-      "vietnameseExplanation": "Lịch trình tàu xe, máy bay cố định (timetables) sử dụng thì Hiện Tại Đơn để diễn đạt sự việc trong tương lai."
+      "answer": 0,
+      "signal": "at 7:15 (timetable)",
+      "explanation": "We use the present simple for timetables, even when the time is in the future. 'Our train' is singular, so we need -s.",
+      "vietnameseExplanation": "Giờ tàu, giờ xe, lịch chiếu phim đã có sẵn thì dùng hiện tại đơn dù chuyện chưa xảy ra. 'Our train' là số ít nên dùng leaves, không phải leave."
     },
     {
       "id": "q-pres-sim-3",
       "tenseId": "present-simple",
       "tenseName": "Present Simple",
       "family": "PRESENT",
-      "prompt": "Water _____ at zero degrees Celsius under standard atmospheric pressure.",
-      "blankTarget": "freezes",
+      "prompt": "Water _____ into ice when it gets very cold.",
+      "blankTarget": "turns",
       "options": [
-        "freezes",
-        "is freezing",
-        "will freeze",
-        "has frozen"
+        "turn",
+        "is turning",
+        "turned",
+        "turns"
       ],
-      "answer": 0,
-      "signal": "universal scientific fact",
-      "explanation": "Universal scientific truths and physical laws are expressed using Present Simple.",
-      "vietnameseExplanation": "Quy luật vật lý và chân lý khoa học hiển nhiên luôn chia ở thì Hiện Tại Đơn."
+      "answer": 3,
+      "signal": "a fact that is always true; when it gets",
+      "explanation": "This is always true, so we use the present simple. 'Water' is uncountable and takes a singular verb.",
+      "vietnameseExplanation": "Đây là điều lúc nào cũng đúng nên dùng hiện tại đơn. 'Water' không đếm được, được coi như số ít, nên động từ thêm s."
     },
     {
       "id": "q-pres-sim-4",
       "tenseId": "present-simple",
       "tenseName": "Present Simple",
       "family": "PRESENT",
-      "prompt": "Our department head _____ not approve overtime requests unless submitted 48 hours in advance.",
-      "blankTarget": "does",
+      "prompt": "My brother _____ coffee, so he always asks for tea.",
+      "blankTarget": "doesn't like",
       "options": [
-        "is",
-        "does",
-        "do",
-        "has"
+        "don't like",
+        "doesn't like",
+        "isn't liking",
+        "hadn't liked"
       ],
       "answer": 1,
-      "signal": "habitual policy rule",
-      "explanation": "Negative present simple with third-person singular subject requires the auxiliary 'does not'.",
-      "vietnameseExplanation": "Câu phủ định Hiện Tại Đơn với chủ ngữ số ít (department head) cần mượn trợ động từ 'does not'."
+      "signal": "always asks",
+      "explanation": "'Like' describes a feeling, not an action, so we don't use the -ing form. With 'he', the negative is 'doesn't'.",
+      "vietnameseExplanation": "'Like' chỉ cảm xúc nên không chia -ing. Chủ ngữ là 'my brother' (he) thì dùng doesn't, không dùng don't."
     },
     {
       "id": "q-pres-sim-5",
       "tenseId": "present-simple",
       "tenseName": "Present Simple",
       "family": "PRESENT",
-      "prompt": "How often _____ your manager conduct performance evaluation reviews?",
-      "blankTarget": "does",
+      "prompt": "How often _____ your grandparents? - I go every Sunday.",
+      "blankTarget": "do you visit",
       "options": [
-        "does",
-        "is",
-        "has",
-        "did"
+        "do you visit",
+        "you visit",
+        "did you visit",
+        "will you visit"
       ],
       "answer": 0,
-      "signal": "How often",
-      "explanation": "'How often' queries frequency of occurrence, requiring auxiliary 'does' for singular subject 'manager'.",
-      "vietnameseExplanation": "'How often' hỏi về tần suất định kỳ, câu hỏi Hiện Tại Đơn chủ ngữ số ít cần trợ động từ 'does'."
+      "signal": "How often, every Sunday",
+      "explanation": "'How often' asks about a habit. A present simple question needs 'do' before 'you'.",
+      "vietnameseExplanation": "'How often' hỏi về thói quen nên dùng hiện tại đơn. Câu hỏi tiếng Anh cần trợ động từ: do you visit, đừng nói 'how often you visit'."
     },
     {
       "id": "q-pres-con-1",
       "tenseId": "present-continuous",
       "tenseName": "Present Continuous",
       "family": "PRESENT",
-      "prompt": "Please keep your voice down; the delegates _____ the bilateral trade agreement in the boardroom right now.",
-      "blankTarget": "are discussing",
+      "prompt": "Please be quiet. The baby _____ in the next room right now.",
+      "blankTarget": "is sleeping",
       "options": [
-        "discuss",
-        "are discussing",
-        "have discussed",
-        "discussed"
+        "sleeps",
+        "slept",
+        "is sleeping",
+        "has slept"
       ],
-      "answer": 1,
-      "signal": "right now, Please keep your voice down",
-      "explanation": "'right now' and the imperative cue indicate an action in progress at the exact moment of utterance.",
-      "vietnameseExplanation": "'right now' và lời nhắc giữ trật tự cho thấy cuộc họp đang diễn ra ngay lúc nói $\\rightarrow$ Hiện Tại Tiếp Diễn."
+      "answer": 2,
+      "signal": "right now",
+      "explanation": "'Right now' shows the action is happening at this moment, so we use am/is/are + -ing.",
+      "vietnameseExplanation": "'Right now' cho biết em bé đang ngủ ngay lúc này, nên dùng is + V-ing. 'Sleeps' chỉ dùng khi nói về thói quen."
     },
     {
       "id": "q-pres-con-2",
       "tenseId": "present-continuous",
       "tenseName": "Present Continuous",
       "family": "PRESENT",
-      "prompt": "Global temperatures _____ at an unprecedented rate due to carbon emissions.",
-      "blankTarget": "are rising",
+      "prompt": "I usually walk to school, but this week I _____ the bus because my foot hurts.",
+      "blankTarget": "am taking",
       "options": [
-        "rise",
-        "are rising",
-        "have risen",
-        "rose"
+        "take",
+        "am taking",
+        "takes",
+        "had taken"
       ],
       "answer": 1,
-      "signal": "at an unprecedented rate (ongoing changing trend)",
-      "explanation": "Gradual trends and evolving global changes in progress require Present Continuous.",
-      "vietnameseExplanation": "Các xu hướng biến đổi đang tiếp diễn của thời đại (changing situations) sử dụng Hiện Tại Tiếp Diễn."
+      "signal": "but this week",
+      "explanation": "This is only for a short time and is different from the usual habit, so we use the present continuous.",
+      "vietnameseExplanation": "Bình thường đi bộ, riêng tuần này đi xe buýt: đây là chuyện tạm thời nên dùng am taking. Hiện tại đơn (take) dành cho thói quen."
     },
     {
       "id": "q-pres-con-3",
       "tenseId": "present-continuous",
       "tenseName": "Present Continuous",
       "family": "PRESENT",
-      "prompt": "Look! The technicians _____ the backup power generators outside.",
-      "blankTarget": "are testing",
+      "prompt": "Look out of the window! It _____ really hard, so take your umbrella.",
+      "blankTarget": "is raining",
       "options": [
-        "test",
-        "are testing",
-        "tested",
-        "have tested"
+        "rains",
+        "rain",
+        "had rained",
+        "is raining"
       ],
-      "answer": 1,
-      "signal": "Look!",
-      "explanation": "Exclamatory sensory cues like 'Look!' or 'Listen!' alert to an action occurring in the present sensory field.",
-      "vietnameseExplanation": "Câu cảm thán 'Look!' báo hiệu hành động đang diễn ra trước mắt $\\rightarrow$ Hiện Tại Tiếp Diễn."
+      "answer": 3,
+      "signal": "Look out of the window!",
+      "explanation": "We can see the rain now, so we use the present continuous.",
+      "vietnameseExplanation": "'Look!' báo hiệu việc đang diễn ra trước mắt, nên nói it is raining. 'It rains' chỉ dùng cho điều thường xảy ra, như mưa vào mùa hè."
     },
     {
       "id": "q-pres-con-4",
       "tenseId": "present-continuous",
       "tenseName": "Present Continuous",
       "family": "PRESENT",
-      "prompt": "He is _____ complaining about his workload, which really demoralizes the team.",
-      "blankTarget": "constantly",
+      "prompt": "Where's Dad? - He _____ the car outside. Can you go and help him?",
+      "blankTarget": "is washing",
       "options": [
-        "seldom",
-        "constantly",
-        "never",
-        "once"
+        "washes",
+        "is washing",
+        "washed",
+        "has washed"
       ],
       "answer": 1,
-      "signal": "is complaining (expressing annoyance)",
-      "explanation": "Present continuous coupled with 'constantly' or 'always' emphasizes an annoying, repetitive habit.",
-      "vietnameseExplanation": "Hiện Tại Tiếp Diễn kết hợp với 'constantly/always' diễn tả lời phàn nàn về một thói quen xấu gây khó chịu."
+      "signal": "Where's Dad?, help him",
+      "explanation": "He has started but not finished, so you can still help. We use the present continuous.",
+      "vietnameseExplanation": "Bố đang rửa xe dở nên bạn mới ra giúp được. Việc đang làm thì dùng is washing, đừng quên is trước V-ing."
     },
     {
       "id": "q-pres-prf-1",
       "tenseId": "present-perfect",
       "tenseName": "Present Perfect",
       "family": "PRESENT",
-      "prompt": "The engineering department _____ three comprehensive audits since January.",
-      "blankTarget": "has completed",
+      "prompt": "We _____ to three new cafes since January.",
+      "blankTarget": "have been",
       "options": [
-        "completed",
-        "has completed",
-        "is completing",
-        "completes"
+        "went",
+        "go",
+        "are going",
+        "have been"
       ],
-      "answer": 1,
+      "answer": 3,
       "signal": "since January",
-      "explanation": "'since January' anchors a duration starting in the past and linking directly to the present, requiring Present Perfect.",
-      "vietnameseExplanation": "Cụm 'since January' (từ tháng 1 đến nay) là dấu hiệu kinh điển của thì Hiện Tại Hoàn Thành."
+      "explanation": "'Since January' means from January until now, so we use the present perfect.",
+      "vietnameseExplanation": "'Since January' là từ tháng Một đến giờ, nên dùng have + V3. 'Went' chỉ dùng khi thời gian đã kết thúc, như last January."
     },
     {
       "id": "q-pres-prf-2",
       "tenseId": "present-perfect",
       "tenseName": "Present Perfect",
       "family": "PRESENT",
-      "prompt": "Have you received the updated terms of service _____?",
-      "blankTarget": "yet",
+      "prompt": "I can't go out because I _____ my homework yet.",
+      "blankTarget": "haven't finished",
       "options": [
-        "already",
-        "yet",
-        "since",
-        "just"
+        "hadn't finished",
+        "don't finish",
+        "haven't finished",
+        "am not finishing"
       ],
-      "answer": 1,
-      "signal": "question at the end of sentence",
-      "explanation": "'yet' is utilized in questions and negative statements to query whether an expected action has occurred.",
-      "vietnameseExplanation": "'yet' đứng ở cuối câu hỏi và câu phủ định để hỏi xem sự việc mong đợi đã xảy ra hay chưa."
+      "answer": 2,
+      "signal": "yet, I can't",
+      "explanation": "The homework is not done now, and that is why the person can't go out. 'Yet' goes with the present perfect.",
+      "vietnameseExplanation": "Bài tập đến giờ vẫn chưa xong nên không đi chơi được. 'Chưa... (yet)' thường đi với haven't/hasn't + V3."
     },
     {
       "id": "q-pres-prf-3",
       "tenseId": "present-perfect",
       "tenseName": "Present Perfect",
       "family": "PRESENT",
-      "prompt": "Our primary server has _____ restarted, so full functionality should be restored within minutes.",
-      "blankTarget": "just",
+      "prompt": "Careful! I _____ the floor, so it's still wet.",
+      "blankTarget": "have just washed",
       "options": [
-        "yet",
-        "ago",
-        "just",
-        "ever"
+        "had just washed",
+        "just wash",
+        "have just washed",
+        "will just wash"
       ],
       "answer": 2,
-      "signal": "has just restarted (immediate past with present relevance)",
-      "explanation": "'just' fits between the auxiliary 'has' and past participle to signal an action concluded moments prior.",
-      "vietnameseExplanation": "'just' đứng giữa have/has và V3 để chỉ một hành động vừa mới xảy ra tức thì."
+      "signal": "just, it's still wet",
+      "explanation": "The action finished a moment ago and we see the result now, so we use 'have just' + past participle.",
+      "vietnameseExplanation": "Vừa lau xong và sàn vẫn còn ướt, tức là kết quả còn ở hiện tại. 'Vừa mới' = have just + V3."
     },
     {
       "id": "q-pres-prf-4",
       "tenseId": "present-perfect",
       "tenseName": "Present Perfect",
       "family": "PRESENT",
-      "prompt": "This is the most intricate algorithm I have _____ encountered in my career.",
-      "blankTarget": "ever",
+      "prompt": "This is the best pho I _____.",
+      "blankTarget": "have ever eaten",
       "options": [
-        "never",
-        "ever",
-        "yet",
-        "already"
+        "have ever eaten",
+        "had ever eaten",
+        "ever eat",
+        "am ever eating"
       ],
-      "answer": 1,
-      "signal": "This is the most + superlative",
-      "explanation": "Superlative structures ('This is the most...') customarily take a Present Perfect clause with 'ever'.",
-      "vietnameseExplanation": "Cấu trúc so sánh nhất ('This is the most...') đi kèm mệnh đề Hiện Tại Hoàn Thành với 'ever' (từng trải nghiệm)."
+      "answer": 0,
+      "signal": "This is the best... ever",
+      "explanation": "After 'This is the best...', we use the present perfect to talk about our whole life until now.",
+      "vietnameseExplanation": "Sau 'This is the best/first...' ta dùng have ever + V3, vì đang so với mọi lần từ trước đến giờ."
     },
     {
       "id": "q-pres-pfc-1",
       "tenseId": "present-perfect-continuous",
       "tenseName": "Present Perfect Continuous",
       "family": "PRESENT",
-      "prompt": "The legal analysts _____ the contract for four hours, and they still haven't finished the clauses.",
-      "blankTarget": "have been scrutinizing",
+      "prompt": "I _____ for this bus for forty minutes, and it still isn't here!",
+      "blankTarget": "have been waiting",
       "options": [
-        "scrutinized",
-        "have scrutinized",
-        "have been scrutinizing",
-        "are scrutinizing"
+        "am waiting",
+        "have been waiting",
+        "wait",
+        "had been waiting"
       ],
-      "answer": 2,
-      "signal": "for four hours, and they still haven't finished",
-      "explanation": "The continuation clause 'and they still haven't finished' proves ongoing duration, making Present Perfect Continuous essential.",
-      "vietnameseExplanation": "Vế sau 'and they still haven't finished' chứng minh hành động đọc hợp đồng đã kéo dài 4 tiếng và vẫn chưa xong."
+      "answer": 1,
+      "signal": "for forty minutes, still",
+      "explanation": "The waiting started in the past and is still going on, so we use have been + -ing.",
+      "vietnameseExplanation": "Đợi từ trước đến giờ và vẫn đang đợi thì dùng have been waiting. Lỗi hay gặp là nói 'I am waiting for forty minutes'."
     },
     {
       "id": "q-pres-pfc-2",
       "tenseId": "present-perfect-continuous",
       "tenseName": "Present Perfect Continuous",
       "family": "PRESENT",
-      "prompt": "Why are your clothes soaking wet? — I _____ the company garden in the rain.",
-      "blankTarget": "have been tending",
+      "prompt": "Why are your clothes so wet? - I _____ the car.",
+      "blankTarget": "have been washing",
       "options": [
-        "tended",
-        "had tended",
-        "have been tending",
-        "tend"
+        "have been washing",
+        "wash",
+        "had been washing",
+        "will be washing"
       ],
-      "answer": 2,
-      "signal": "Why are your clothes soaking wet? (present visible evidence)",
-      "explanation": "A present visible consequence ('clothes soaking wet') resulting from a prolonged recent activity requires Present Perfect Continuous.",
-      "vietnameseExplanation": "Hậu quả nhãn tiền ở hiện tại (quần áo ướt sũng) do một hành động kéo dài liên tục vừa mới xảy ra $\\rightarrow$ Hiện Tại Hoàn Thành Tiếp Diễn."
+      "answer": 0,
+      "signal": "Why are your clothes so wet?",
+      "explanation": "We can see the result of a recent activity now, so we use the present perfect continuous.",
+      "vietnameseExplanation": "Quần áo ướt là dấu vết của việc vừa làm lúc nãy, nên dùng have been + V-ing. Had been chỉ dùng khi cả câu chuyện nằm trong quá khứ."
     },
     {
       "id": "q-pres-pfc-3",
       "tenseId": "present-perfect-continuous",
       "tenseName": "Present Perfect Continuous",
       "family": "PRESENT",
-      "prompt": "How long _____ you been studying computational linguistics?",
-      "blankTarget": "have",
+      "prompt": "How long _____ English? - For about three years, and I'm still in the same class.",
+      "blankTarget": "have you been learning",
       "options": [
-        "did",
-        "have",
-        "were",
-        "had"
+        "are you learning",
+        "do you learn",
+        "have you been learning",
+        "were you learning"
       ],
-      "answer": 1,
-      "signal": "How long... been studying",
-      "explanation": "'How long have you been V-ing' is the canonical question formula to ask about duration of an ongoing study or profession.",
-      "vietnameseExplanation": "Cấu trúc hỏi thời lượng việc đang làm: 'How long have you been + V-ing?'."
+      "answer": 2,
+      "signal": "How long, still",
+      "explanation": "'How long' about something that continues now needs the present perfect continuous.",
+      "vietnameseExplanation": "Hỏi 'học được bao lâu rồi' mà nay vẫn học thì dùng How long have you been learning. Đừng hỏi 'How long are you learning'."
     },
     {
       "id": "q-past-sim-1",
       "tenseId": "past-simple",
       "tenseName": "Past Simple",
       "family": "PAST",
-      "prompt": "The founder _____ the technology venture in 2012 before selling it five years later.",
-      "blankTarget": "established",
+      "prompt": "My grandparents _____ this house in 1985.",
+      "blankTarget": "bought",
       "options": [
-        "has established",
-        "establishes",
-        "established",
-        "had established"
+        "have bought",
+        "bought",
+        "buy",
+        "are buying"
       ],
-      "answer": 2,
-      "signal": "in 2012",
-      "explanation": "Specific past calendar years ('in 2012') restrict the predicate exclusively to Past Simple.",
-      "vietnameseExplanation": "Mốc thời gian xác định trong quá khứ 'in 2012' bắt buộc chia ở thì Quá Khứ Đơn (established)."
+      "answer": 1,
+      "signal": "in 1985",
+      "explanation": "'In 1985' is a finished time in the past, so we use the past simple.",
+      "vietnameseExplanation": "Có năm cụ thể trong quá khứ thì dùng quá khứ đơn. Đừng dùng have bought cùng với 'in 1985'."
     },
     {
       "id": "q-past-sim-2",
       "tenseId": "past-simple",
       "tenseName": "Past Simple",
       "family": "PAST",
-      "prompt": "Why _____ the lead architect reject the preliminary blueprints during yesterday's briefing?",
-      "blankTarget": "did",
+      "prompt": "Why _____ to class yesterday? - I was ill.",
+      "blankTarget": "didn't you come",
       "options": [
-        "did",
-        "does",
-        "had",
-        "was"
+        "didn't you come",
+        "don't you come",
+        "haven't you come",
+        "aren't you coming"
       ],
       "answer": 0,
-      "signal": "yesterday's briefing",
-      "explanation": "Questions in the past simple require the past auxiliary 'did' regardless of the subject's person.",
-      "vietnameseExplanation": "Câu hỏi thời quá khứ có trạng từ 'yesterday' cần mượn trợ động từ 'did'."
+      "signal": "yesterday",
+      "explanation": "'Yesterday' is finished, so we use 'did'. After 'didn't', the verb stays in the base form.",
+      "vietnameseExplanation": "'Yesterday' đi với quá khứ đơn nên mượn did. Đã có didn't thì động từ giữ nguyên là come, không đổi thành came."
     },
     {
       "id": "q-past-sim-3",
       "tenseId": "past-simple",
       "tenseName": "Past Simple",
       "family": "PAST",
-      "prompt": "Although they arrived late, they _____ not miss the keynote presentation.",
-      "blankTarget": "did",
+      "prompt": "We took a taxi, so we _____ the last train yesterday.",
+      "blankTarget": "didn't miss",
       "options": [
-        "do",
-        "did",
-        "were",
-        "had"
+        "don't miss",
+        "haven't missed",
+        "won't miss",
+        "didn't miss"
       ],
-      "answer": 1,
-      "signal": "arrived late (past narrative)",
-      "explanation": "The coordinating past clause 'Although they arrived' maintains syntactic tense congruence with 'did not miss'.",
-      "vietnameseExplanation": "Sự đồng nhất về thì trong câu quá khứ: vế đầu dùng 'arrived', vế sau phủ định dùng 'did not miss'."
+      "answer": 3,
+      "signal": "took, yesterday",
+      "explanation": "Both actions finished yesterday, so we use the past simple. The negative is didn't + base verb.",
+      "vietnameseExplanation": "Chuyện xong từ hôm qua nên dùng didn't miss. Haven't missed không đi cùng yesterday được."
     },
     {
       "id": "q-past-con-1",
       "tenseId": "past-continuous",
       "tenseName": "Past Continuous",
       "family": "PAST",
-      "prompt": "At exactly 8:30 PM last night, the security team _____ the perimeter cameras.",
-      "blankTarget": "was recalibrating",
+      "prompt": "What were you doing at eight last night? - I _____ dinner with my family.",
+      "blankTarget": "was having",
       "options": [
-        "recalibrated",
-        "was recalibrating",
-        "has recalibrated",
-        "is recalibrating"
+        "was having",
+        "am having",
+        "have had",
+        "have"
       ],
-      "answer": 1,
-      "signal": "At exactly 8:30 PM last night",
-      "explanation": "A precise clock timestamp in the past ('At exactly 8:30 PM last night') requires Past Continuous.",
-      "vietnameseExplanation": "Một thời điểm chính xác cụ thể trong quá khứ (8:30 tối qua) bắt buộc chia thì Quá Khứ Tiếp Diễn."
+      "answer": 0,
+      "signal": "What were you doing, at eight last night",
+      "explanation": "The question asks what was in progress at that time, so the answer uses was/were + -ing.",
+      "vietnameseExplanation": "Câu hỏi 'lúc đó đang làm gì' dùng were you doing, nên trả lời bằng was having. Hỏi thì nào, trả lời thì đó."
     },
     {
       "id": "q-past-con-2",
       "tenseId": "past-continuous",
       "tenseName": "Past Continuous",
       "family": "PAST",
-      "prompt": "While the lead economist _____ the statistical model, an unexpected anomaly emerged.",
-      "blankTarget": "was testing",
+      "prompt": "I burned my hand while I _____ dinner last night.",
+      "blankTarget": "was cooking",
       "options": [
-        "tests",
-        "was testing",
-        "tested",
-        "has tested"
+        "am cooking",
+        "have cooked",
+        "cook",
+        "was cooking"
       ],
-      "answer": 1,
-      "signal": "While, anomaly emerged (past simple interrupt)",
-      "explanation": "'While' introduces a background duration (Past Continuous) interrupted by a sudden discrete event ('emerged').",
-      "vietnameseExplanation": "Hành động đang diễn ra (kiểm thử mô hình) thì hành động khác xen vào (xuất hiện sự cố) $\\rightarrow$ vế While chia Quá Khứ Tiếp Diễn."
+      "answer": 3,
+      "signal": "burned, while, last night",
+      "explanation": "The cooking was in progress when the accident happened, so we use the past continuous after 'while'.",
+      "vietnameseExplanation": "Đang nấu ăn thì bị bỏng: việc đang diễn ra dùng was cooking, việc xen vào dùng quá khứ đơn (burned)."
     },
     {
       "id": "q-past-con-3",
       "tenseId": "past-continuous",
       "tenseName": "Past Continuous",
       "family": "PAST",
-      "prompt": "The children were studying in the library while their parents _____ the academic counselor.",
-      "blankTarget": "were consulting",
+      "prompt": "The children _____ in the garden when it suddenly started to rain, so they ran inside.",
+      "blankTarget": "were playing",
       "options": [
-        "consulted",
-        "were consulting",
-        "had consulted",
-        "are consulting"
+        "are playing",
+        "were playing",
+        "have played",
+        "was playing"
       ],
       "answer": 1,
-      "signal": "were studying... while... (two parallel past ongoing actions)",
-      "explanation": "Two simultaneous ongoing actions happening in parallel in the past both take Past Continuous.",
-      "vietnameseExplanation": "Hai hành động xảy ra song song đồng thời trong quá khứ nối bằng 'while' đều chia Quá Khứ Tiếp Diễn."
+      "signal": "when it suddenly started",
+      "explanation": "The game was in progress when the rain began. 'Children' is plural, so we use 'were'.",
+      "vietnameseExplanation": "Bọn trẻ đang chơi thì mưa đổ xuống, nên dùng were playing. 'Children' là số nhiều dù không có s, vì vậy không dùng was."
     },
     {
       "id": "q-past-prf-1",
       "tenseId": "past-perfect",
       "tenseName": "Past Perfect",
       "family": "PAST",
-      "prompt": "By the time the fire department arrived at the scene, the security staff _____ the entire floor.",
-      "blankTarget": "had evacuated",
+      "prompt": "By the time we got to the cinema, the film _____, so we missed the first ten minutes.",
+      "blankTarget": "had already started",
       "options": [
-        "evacuated",
-        "had evacuated",
-        "was evacuating",
-        "has evacuated"
+        "has already started",
+        "had already started",
+        "already starts",
+        "will already start"
       ],
       "answer": 1,
-      "signal": "By the time + Past Simple",
-      "explanation": "'By the time + Past Simple' dictates that the primary event occurred prior to that past point, necessitating Past Perfect.",
-      "vietnameseExplanation": "'By the time' đi với Quá Khứ Đơn thì mệnh đề chính diễn tả hành động xảy ra trước đó phải chia Quá Khứ Hoàn Thành."
+      "signal": "By the time we got",
+      "explanation": "The film started first and we arrived later. We use had + past participle for the earlier action.",
+      "vietnameseExplanation": "Phim chiếu trước, mình đến sau. Việc xảy ra trước trong quá khứ dùng had + V3, còn has chỉ dùng khi liên quan đến hiện tại."
     },
     {
       "id": "q-past-prf-2",
       "tenseId": "past-perfect",
       "tenseName": "Past Perfect",
       "family": "PAST",
-      "prompt": "She discovered that someone _____ unauthorized modifications to the database before the audit started.",
-      "blankTarget": "had made",
+      "prompt": "I opened my bag and saw that someone _____ my wallet.",
+      "blankTarget": "had taken",
       "options": [
-        "made",
-        "had made",
-        "was making",
-        "has made"
+        "has taken",
+        "takes",
+        "is taking",
+        "had taken"
       ],
-      "answer": 1,
-      "signal": "before the audit started",
-      "explanation": "An action occurring earlier than a past point of discovery ('discovered... before the audit started') requires Past Perfect.",
-      "vietnameseExplanation": "Hành động sửa đổi database xảy ra trước khi phát hiện và trước khi kiểm toán bắt đầu $\\rightarrow$ Quá Khứ Hoàn Thành."
+      "answer": 3,
+      "signal": "opened, saw",
+      "explanation": "The wallet disappeared before I opened the bag, so we use the past perfect.",
+      "vietnameseExplanation": "Ví bị lấy trước khi tôi mở túi, nên lùi một bước: had taken. Câu đang kể ở quá khứ nên không dùng has taken."
     },
     {
       "id": "q-past-prf-3",
       "tenseId": "past-perfect",
       "tenseName": "Past Perfect",
       "family": "PAST",
-      "prompt": "Hardly _____ the conference begun when a technical malfunction disrupted the broadcast.",
-      "blankTarget": "had",
+      "prompt": "I was nervous at the airport because I _____ before.",
+      "blankTarget": "had never flown",
       "options": [
-        "did",
-        "was",
-        "had",
-        "has"
+        "have never flown",
+        "had never flown",
+        "never fly",
+        "am never flying"
       ],
-      "answer": 2,
-      "signal": "Hardly... when (inversion)",
-      "explanation": "Inversion formula 'Hardly + had + S + V3... when + Past Simple' indicates an immediate sequence in the past.",
-      "vietnameseExplanation": "Cấu trúc đảo ngữ chỉ hành động vừa mới xảy ra thì hành động khác ập tới: 'Hardly had + S + V3 when + Past Simple'."
+      "answer": 1,
+      "signal": "was nervous, before",
+      "explanation": "We are looking back from a moment in the past, so 'have never' becomes 'had never'.",
+      "vietnameseExplanation": "Mốc thời gian là lúc ở sân bay, đã là quá khứ, nên 'chưa từng' phải là had never flown. Have never flown tính đến bây giờ."
     },
     {
       "id": "q-past-pfc-1",
       "tenseId": "past-perfect-continuous",
       "tenseName": "Past Perfect Continuous",
       "family": "PAST",
-      "prompt": "The team _____ on the cryptographic protocol for eighteen months before they finally secured the patent.",
-      "blankTarget": "had been working",
+      "prompt": "We _____ for two hours when the bus finally came.",
+      "blankTarget": "had been waiting",
       "options": [
-        "worked",
-        "was working",
-        "had been working",
-        "has been working"
+        "have been waiting",
+        "are waiting",
+        "had been waiting",
+        "will have been waiting"
       ],
       "answer": 2,
-      "signal": "for eighteen months before they finally secured",
-      "explanation": "Emphasizes the duration of an ongoing effort that preceded a definitive past milestone ('before they secured').",
-      "vietnameseExplanation": "Nhấn mạnh quá trình nghiên cứu liên tục suốt 18 tháng trước thời điểm nhận được bằng sáng chế trong quá khứ."
+      "signal": "for two hours when... came",
+      "explanation": "The waiting went on for two hours up to a past moment, so we use had been + -ing.",
+      "vietnameseExplanation": "Đợi suốt hai tiếng tính đến lúc xe tới, mà 'came' là quá khứ, nên dùng had been waiting. Have been waiting là đợi đến tận bây giờ."
     },
     {
       "id": "q-past-pfc-2",
       "tenseId": "past-perfect-continuous",
       "tenseName": "Past Perfect Continuous",
       "family": "PAST",
-      "prompt": "Her voice was raspy because she _____ for three consecutive hours at the symposium.",
-      "blankTarget": "had been lecturing",
+      "prompt": "Grace's voice was tired because she _____ all afternoon.",
+      "blankTarget": "had been teaching",
       "options": [
-        "lectured",
-        "was lecturing",
-        "had been lecturing",
-        "has lectured"
+        "has been teaching",
+        "teaches",
+        "had been teaching",
+        "will be teaching"
       ],
       "answer": 2,
-      "signal": "Her voice was raspy (past consequence) because she... for three hours",
-      "explanation": "A past tangible state ('voice was raspy') caused by an ongoing prior activity requires Past Perfect Continuous.",
-      "vietnameseExplanation": "Hậu quả trong quá khứ (giọng bị khàn) do đã diễn thuyết liên tục suốt 3 tiếng trước đó $\\rightarrow$ Quá Khứ Hoàn Thành Tiếp Diễn."
+      "signal": "was tired, all afternoon",
+      "explanation": "A long activity before a past moment explains the result, so we use had been + -ing.",
+      "vietnameseExplanation": "Dạy cả buổi chiều nên lúc đó giọng mệt. Nguyên nhân kéo dài trước một mốc quá khứ thì dùng had been teaching."
     },
     {
       "id": "q-fut-sim-1",
       "tenseId": "future-simple",
       "tenseName": "Future Simple",
       "family": "FUTURE",
-      "prompt": "I completely forgot to send the receipt! Don't worry, I _____ it to you right away.",
-      "blankTarget": "will email",
+      "prompt": "Oh no, I forgot to send you the photos! Don't worry, I _____ them right now.",
+      "blankTarget": "will send",
       "options": [
-        "email",
-        "will email",
-        "am emailing",
-        "have emailed"
+        "will send",
+        "send",
+        "sent",
+        "have sent"
       ],
-      "answer": 1,
-      "signal": "Don't worry, I... right away (spontaneous decision)",
-      "explanation": "Spontaneous decisions made at the instant of speech are expressed with 'will + V-inf'.",
-      "vietnameseExplanation": "Quyết định bột phát nảy ra ngay tại thời điểm nói ('Quên gửi, để tôi gửi ngay') dùng Tương Lai Đơn với 'will'."
+      "answer": 0,
+      "signal": "Don't worry, right now",
+      "explanation": "The speaker decides at the moment of speaking, so we use 'will'.",
+      "vietnameseExplanation": "Vừa nhớ ra và quyết định ngay lúc nói thì dùng I will (I'll). Người Việt hay nói 'I send you now', thiếu mất will."
     },
     {
       "id": "q-fut-sim-2",
       "tenseId": "future-simple",
       "tenseName": "Future Simple",
       "family": "FUTURE",
-      "prompt": "Political analysts predict that consumer confidence _____ within the coming quarter.",
-      "blankTarget": "will rebound",
+      "prompt": "I think our team _____ the match next week.",
+      "blankTarget": "will win",
       "options": [
-        "rebounds",
-        "will rebound",
-        "is rebounding",
-        "rebounded"
+        "won",
+        "has won",
+        "will win",
+        "was winning"
       ],
-      "answer": 1,
-      "signal": "predict that... within the coming quarter",
-      "explanation": "Subjective speculative predictions about future conditions typically employ Future Simple with 'will'.",
-      "vietnameseExplanation": "Dự đoán chủ quan về tình hình tương lai sau các động từ như 'predict', 'think', 'believe' đi với 'will'."
+      "answer": 2,
+      "signal": "I think, next week",
+      "explanation": "'I think' introduces a guess about the future, so we use 'will'.",
+      "vietnameseExplanation": "Sau 'I think' mà đoán chuyện sắp tới thì dùng will + động từ nguyên thể."
     },
     {
       "id": "q-fut-sim-3",
       "tenseId": "future-simple",
       "tenseName": "Future Simple",
       "family": "FUTURE",
-      "prompt": "I promise I _____ never disclose the proprietary source code to any third party.",
-      "blankTarget": "will",
+      "prompt": "I'm so sorry. I promise I _____ late again tomorrow.",
+      "blankTarget": "won't be",
       "options": [
-        "will",
-        "am",
-        "do",
-        "have"
+        "am not",
+        "won't be",
+        "wasn't",
+        "haven't been"
       ],
-      "answer": 0,
-      "signal": "I promise",
-      "explanation": "Promises and binding commitments consistently use 'will + base verb'.",
-      "vietnameseExplanation": "Lời hứa trang trọng ('I promise') luôn đi kèm với trợ động từ 'will'."
+      "answer": 1,
+      "signal": "promise, tomorrow",
+      "explanation": "We use 'will' or 'won't' for promises about the future.",
+      "vietnameseExplanation": "Hứa hẹn chuyện sắp tới thì dùng will/won't. Đừng quên be trước tính từ late: won't be late."
     },
     {
       "id": "q-fut-con-1",
       "tenseId": "future-continuous",
       "tenseName": "Future Continuous",
       "family": "FUTURE",
-      "prompt": "This time next week, we _____ through the Scandinavian fjords on our holiday.",
-      "blankTarget": "will be cruising",
+      "prompt": "This time next week, we _____ on a beach in Phu Quoc!",
+      "blankTarget": "will be lying",
       "options": [
-        "will cruise",
-        "will be cruising",
-        "cruise",
-        "will have cruised"
+        "will be lying",
+        "lie",
+        "were lying",
+        "have lain"
       ],
-      "answer": 1,
+      "answer": 0,
       "signal": "This time next week",
-      "explanation": "'This time next week' specifies a continuous scene in progress at a future moment, requiring Future Continuous.",
-      "vietnameseExplanation": "'This time next week' (giờ này tuần sau) chỉ một hành động sẽ đang diễn ra tại thời điểm đó trong tương lai."
+      "explanation": "At that moment in the future the action will be in progress, so we use will be + -ing.",
+      "vietnameseExplanation": "'Giờ này tuần sau đang nằm trên bãi biển rồi': việc đang diễn ra ở một lúc trong tương lai thì dùng will be + V-ing."
     },
     {
       "id": "q-fut-con-2",
       "tenseId": "future-continuous",
       "tenseName": "Future Continuous",
       "family": "FUTURE",
-      "prompt": "Please don't call the director at 10 AM tomorrow; she _____ a board meeting at that time.",
-      "blankTarget": "will be chairing",
+      "prompt": "Don't call me at ten tomorrow. I _____ an exam then.",
+      "blankTarget": "will be taking",
       "options": [
-        "chairs",
-        "will be chairing",
-        "chaired",
-        "will chair"
+        "was taking",
+        "took",
+        "have taken",
+        "will be taking"
       ],
-      "answer": 1,
-      "signal": "at 10 AM tomorrow, at that time",
-      "explanation": "Specifying a specific future clock time when an action will be underway demands Future Continuous.",
-      "vietnameseExplanation": "Tại một mốc giờ cụ thể trong tương lai (10h sáng mai) hành động sẽ đang diễn ra $\\rightarrow$ Tương Lai Tiếp Diễn."
+      "answer": 3,
+      "signal": "at ten tomorrow, then",
+      "explanation": "The exam will be in progress at ten, so we use the future continuous.",
+      "vietnameseExplanation": "Mười giờ mai là đang ngồi thi, nên dùng will be taking. Đừng bỏ quên be: không nói 'will taking'."
     },
     {
       "id": "q-fut-prf-1",
       "tenseId": "future-perfect",
       "tenseName": "Future Perfect",
       "family": "FUTURE",
-      "prompt": "By the end of the fiscal year, our infrastructure team _____ the migration to the cloud.",
-      "blankTarget": "will have completed",
+      "prompt": "By the end of this month, I _____ all my exams, so let's go away together!",
+      "blankTarget": "will have finished",
       "options": [
-        "will complete",
-        "will have completed",
-        "completes",
-        "will be completing"
+        "have finished",
+        "finished",
+        "am finishing",
+        "will have finished"
       ],
-      "answer": 1,
-      "signal": "By the end of the fiscal year",
-      "explanation": "'By + future time marker' denotes completion prior to that boundary, mandating Future Perfect.",
-      "vietnameseExplanation": "'By the end of...' chỉ mốc thời hạn mà trước đó hành động sẽ hoàn thành xong xuôi $\\rightarrow$ Tương Lai Hoàn Thành."
+      "answer": 3,
+      "signal": "By the end of this month",
+      "explanation": "The exams will be complete before a future time, so we use will have + past participle.",
+      "vietnameseExplanation": "'By the end of...' là tính đến cuối tháng thì đã xong, nên dùng will have finished. Have finished nghĩa là bây giờ xong rồi."
     },
     {
       "id": "q-fut-prf-2",
       "tenseId": "future-perfect",
       "tenseName": "Future Perfect",
       "family": "FUTURE",
-      "prompt": "By the time the foreign dignitaries arrive at the summit, the treaty _____ signed.",
-      "blankTarget": "will have been",
+      "prompt": "By the time you get home, I _____ dinner, so we can eat straight away.",
+      "blankTarget": "will have cooked",
       "options": [
-        "will be",
-        "will have been",
-        "is",
-        "was"
+        "cooked",
+        "will have cooked",
+        "have cooked",
+        "had cooked"
       ],
       "answer": 1,
-      "signal": "By the time + Present Simple (passive future perfect)",
-      "explanation": "Future perfect passive: 'By the time + present simple... will have been + V3'.",
-      "vietnameseExplanation": "Thể bị động của Tương Lai Hoàn Thành kết hợp với mệnh đề 'By the time + Hiện Tại Đơn': will have been + V3."
+      "signal": "By the time you get home",
+      "explanation": "Dinner will be ready before you arrive. After 'by the time', use the present simple, not 'will'.",
+      "vietnameseExplanation": "Bạn về đến nhà thì cơm đã nấu xong, nên dùng will have cooked. Sau 'by the time' dùng hiện tại đơn: you get, không phải you will get."
     },
     {
       "id": "q-fut-prf-3",
       "tenseId": "future-perfect",
       "tenseName": "Future Perfect",
       "family": "FUTURE",
-      "prompt": "By December 2028, the spacecraft _____ over 500 million kilometers through deep space.",
-      "blankTarget": "will have traveled",
+      "prompt": "By next December, we _____ enough money for a new motorbike.",
+      "blankTarget": "will have saved",
       "options": [
-        "will travel",
-        "will have traveled",
-        "travels",
-        "is traveling"
+        "will have saved",
+        "have saved",
+        "had saved",
+        "saved"
       ],
-      "answer": 1,
-      "signal": "By December 2028",
-      "explanation": "'By' followed by a future calendar year indicates an action completed before that date.",
-      "vietnameseExplanation": "'By December 2028' báo hiệu quãng đường sẽ được hoàn thành trước thời điểm đó $\\rightarrow$ Tương Lai Hoàn Thành."
+      "answer": 0,
+      "signal": "By next December",
+      "explanation": "The saving will be complete before a future date, so we use the future perfect.",
+      "vietnameseExplanation": "'By next December' là mốc tương lai nên dùng will have saved. Had saved chỉ hợp với mốc quá khứ như 'by last December'."
     },
     {
       "id": "q-pres-pfc-4",
       "tenseId": "present-perfect-continuous",
       "tenseName": "Present Perfect Continuous",
       "family": "PRESENT",
-      "prompt": "The laboratory scientists _____ the chemical compound all morning, but haven't isolated the catalyst yet.",
-      "blankTarget": "have been testing",
+      "prompt": "Nam _____ to start his motorbike all morning, but it still isn't working.",
+      "blankTarget": "has been trying",
       "options": [
-        "tested",
-        "have tested",
-        "have been testing",
-        "are testing"
+        "is trying",
+        "has been trying",
+        "tries",
+        "had been trying"
       ],
-      "answer": 2,
-      "signal": "all morning, haven't isolated yet",
-      "explanation": "'all morning' emphasizes the uninterrupted ongoing process linking straight to the present moment.",
-      "vietnameseExplanation": "'all morning' (suốt cả buổi sáng) kết hợp với việc chưa xong nhấn mạnh quá trình liên tục $\\rightarrow$ Hiện Tại Hoàn Thành Tiếp Diễn."
+      "answer": 1,
+      "signal": "all morning, still",
+      "explanation": "He began this morning and hasn't stopped, so we use has been + -ing with 'all morning'.",
+      "vietnameseExplanation": "'All morning' cho thấy việc kéo dài từ sáng đến giờ, nên dùng has been trying. 'Is trying' chỉ nói lúc này, không nói được khoảng thời gian."
     },
     {
       "id": "q-pres-pfc-5",
       "tenseId": "present-perfect-continuous",
       "tenseName": "Present Perfect Continuous",
       "family": "PRESENT",
-      "prompt": "It _____ heavily since early dawn, flooding several low-lying streets in the city center.",
+      "prompt": "It _____ since early morning, so the streets are full of water.",
       "blankTarget": "has been raining",
       "options": [
+        "is raining",
         "rains",
-        "has rained",
-        "has been raining",
-        "rained"
+        "was raining",
+        "has been raining"
       ],
-      "answer": 2,
-      "signal": "since early dawn, flooding streets (present ongoing consequence)",
-      "explanation": "Continuous weather event originating in the past with active ongoing effects in the present requires Present Perfect Continuous.",
-      "vietnameseExplanation": "Mưa liên tục từ sáng sớm đến nay (since early dawn) gây ngập lụt hiện tại $\\rightarrow$ Hiện Tại Hoàn Thành Tiếp Diễn."
+      "answer": 3,
+      "signal": "since early morning",
+      "explanation": "'Since early morning' connects the past with now, so we use the present perfect continuous.",
+      "vietnameseExplanation": "Có 'since' (từ lúc... đến giờ) thì không dùng is raining. Hãy nói it has been raining since..."
     },
     {
       "id": "q-pres-pfc-6",
       "tenseId": "present-perfect-continuous",
       "tenseName": "Present Perfect Continuous",
       "family": "PRESENT",
-      "prompt": "Her eyes are bloodshot because she _____ at the computer screen without breaks for six hours.",
-      "blankTarget": "has been staring",
+      "prompt": "Your eyes are red. _____ at your phone all evening?",
+      "blankTarget": "Have you been looking",
       "options": [
-        "stared",
-        "had stared",
-        "has been staring",
-        "is staring"
+        "Do you look",
+        "Have you been looking",
+        "Had you been looking",
+        "Will you be looking"
       ],
-      "answer": 2,
-      "signal": "eyes are bloodshot (present consequence) for six hours",
-      "explanation": "An immediate physiological state in the present resulting from sustained recent activity demands Present Perfect Continuous.",
-      "vietnameseExplanation": "Dấu hiệu mắt đỏ ở hiện tại là kết quả của hành động nhìn màn hình liên tục suốt 6 tiếng vừa qua."
+      "answer": 1,
+      "signal": "Your eyes are red, all evening",
+      "explanation": "We see the result now and ask about the long activity before it.",
+      "vietnameseExplanation": "Mắt đỏ bây giờ là do việc kéo dài suốt buổi tối, nên hỏi bằng Have you been + V-ing. Do you look chỉ hỏi thói quen."
     },
     {
       "id": "q-pres-pfc-7",
       "tenseId": "present-perfect-continuous",
       "tenseName": "Present Perfect Continuous",
       "family": "PRESENT",
-      "prompt": "The United Nations _____ to broker a peaceful resolution for several months.",
-      "blankTarget": "has been attempting",
+      "prompt": "My parents _____ for a new flat since March, but they haven't found one yet.",
+      "blankTarget": "have been looking",
       "options": [
-        "attempts",
-        "has attempted",
-        "has been attempting",
-        "was attempting"
+        "have been looking",
+        "are looking",
+        "look",
+        "were looking"
       ],
-      "answer": 2,
-      "signal": "for several months (ongoing sustained effort)",
-      "explanation": "Sustained diplomatic efforts persisting without resolution over months require Present Perfect Continuous.",
-      "vietnameseExplanation": "Nhấn mạnh nỗ lực đàm phán liên tục không ngừng nghỉ suốt nhiều tháng qua."
+      "answer": 0,
+      "signal": "since March, yet",
+      "explanation": "They started in March and are still looking, so we use have been + -ing.",
+      "vietnameseExplanation": "Tìm nhà từ tháng Ba và giờ vẫn chưa thấy, nên dùng have been looking. Gặp since thì đừng dùng are looking."
     },
     {
       "id": "q-past-prf-4",
       "tenseId": "past-perfect",
       "tenseName": "Past Perfect",
       "family": "PAST",
-      "prompt": "Before she accepted the prestigious fellowship, she _____ with several senior advisors.",
-      "blankTarget": "had consulted",
+      "prompt": "We couldn't get a table on Saturday because we _____ one.",
+      "blankTarget": "hadn't booked",
       "options": [
-        "consulted",
-        "had consulted",
-        "has consulted",
-        "was consulting"
+        "hadn't booked",
+        "haven't booked",
+        "don't book",
+        "aren't booking"
       ],
-      "answer": 1,
-      "signal": "Before she accepted (action prior to past milestone)",
-      "explanation": "Consulting advisors took place before accepting the fellowship, establishing clear anteriority in the past.",
-      "vietnameseExplanation": "Hành động tham vấn cố vấn xảy ra trước khi chấp nhận học bổng trong quá khứ $\\rightarrow$ Quá Khứ Hoàn Thành."
+      "answer": 0,
+      "signal": "couldn't, on Saturday",
+      "explanation": "Booking should happen before Saturday evening, so we use the past perfect for the earlier time.",
+      "vietnameseExplanation": "Việc đặt bàn phải xảy ra trước tối thứ Bảy, nên dùng hadn't booked. 'Couldn't' cho biết cả câu nằm trong quá khứ."
     },
     {
       "id": "q-past-prf-5",
       "tenseId": "past-perfect",
       "tenseName": "Past Perfect",
       "family": "PAST",
-      "prompt": "By midnight, almost all festival attendees _____ the fairgrounds.",
-      "blankTarget": "had vacated",
+      "prompt": "By midnight, everyone _____ home, and the house was quiet again.",
+      "blankTarget": "had gone",
       "options": [
-        "vacated",
-        "had vacated",
-        "were vacating",
-        "have vacated"
+        "has gone",
+        "goes",
+        "is going",
+        "had gone"
       ],
-      "answer": 1,
-      "signal": "By midnight (past temporal boundary)",
-      "explanation": "'By + past time' requires the event to have culminated prior to that boundary.",
-      "vietnameseExplanation": "'By midnight' (trước nửa đêm) yêu cầu hành động rời khỏi phải hoàn tất trước mốc đó $\\rightarrow$ Quá Khứ Hoàn Thành."
+      "answer": 3,
+      "signal": "By midnight, was quiet",
+      "explanation": "People left before midnight, and the story is in the past, so we use the past perfect.",
+      "vietnameseExplanation": "'By midnight' là trước nửa đêm, và 'was quiet' cho biết đang kể chuyện quá khứ, nên dùng had gone."
     },
     {
       "id": "q-past-prf-6",
       "tenseId": "past-perfect",
       "tenseName": "Past Perfect",
       "family": "PAST",
-      "prompt": "The museum curator realized that an ancient relic _____ stolen days earlier.",
-      "blankTarget": "had been",
+      "prompt": "When Linh got home, she realised that she _____ her umbrella on the bus.",
+      "blankTarget": "had left",
       "options": [
-        "was",
-        "had been",
-        "has been",
-        "is"
+        "has left",
+        "leaves",
+        "had left",
+        "is leaving"
       ],
-      "answer": 1,
-      "signal": "realized... stolen days earlier (passive anteriority)",
-      "explanation": "The theft occurred days prior to the realization, requiring passive past perfect 'had been stolen'.",
-      "vietnameseExplanation": "Cổ vật bị đánh cắp trước thời điểm phát hiện vài ngày $\\rightarrow$ Bị động Quá Khứ Hoàn Thành (had been stolen)."
+      "answer": 2,
+      "signal": "got home, realised",
+      "explanation": "She left the umbrella first and realised it later. The earlier action takes 'had'.",
+      "vietnameseExplanation": "Để quên ô trước, về nhà mới nhớ ra. Sau realised, việc xảy ra trước dùng had left."
     },
     {
       "id": "q-past-prf-7",
       "tenseId": "past-perfect",
       "tenseName": "Past Perfect",
       "family": "PAST",
-      "prompt": "No sooner _____ the plane touched down than torrential rain battered the runway.",
-      "blankTarget": "had",
+      "prompt": "The test yesterday was much easier than I _____.",
+      "blankTarget": "had expected",
       "options": [
-        "did",
-        "was",
-        "had",
-        "has"
+        "have expected",
+        "expect",
+        "had expected",
+        "am expecting"
       ],
       "answer": 2,
-      "signal": "No sooner had... than (negative inversion)",
-      "explanation": "'No sooner had + subject + V3 than...' is the canonical correlative inversion structure for immediate past sequences.",
-      "vietnameseExplanation": "Cấu trúc đảo ngữ 'No sooner had + S + V3 than + Past Simple' (Vừa mới... thì đã...)."
+      "signal": "was, yesterday, than",
+      "explanation": "The expectation came before the test, so we use the past perfect.",
+      "vietnameseExplanation": "Mình đoán trước khi làm bài, còn bài thi là hôm qua, nên dùng than I had expected. Mẫu câu này rất hay dùng khi nói chuyện."
     },
     {
       "id": "q-past-pfc-3",
       "tenseId": "past-perfect-continuous",
       "tenseName": "Past Perfect Continuous",
       "family": "PAST",
-      "prompt": "The marathon runners _____ for over three hours when the sudden thunderstorm forced the race to halt.",
+      "prompt": "The runners _____ for almost an hour when the heavy rain began.",
       "blankTarget": "had been running",
       "options": [
-        "ran",
-        "were running",
         "had been running",
-        "have been running"
+        "have been running",
+        "are running",
+        "will be running"
       ],
-      "answer": 2,
-      "signal": "for over three hours when the sudden thunderstorm forced (duration prior to interruption)",
-      "explanation": "Emphasizes the sustained continuous duration leading up to a sudden past interruptive event.",
-      "vietnameseExplanation": "Nhấn mạnh các vận động viên đã chạy liên tục suốt hơn 3 tiếng trước khi cơn dông ập đến buộc dừng lại."
+      "answer": 0,
+      "signal": "for almost an hour when... began",
+      "explanation": "The run lasted almost an hour before the rain, and 'began' is past.",
+      "vietnameseExplanation": "Có khoảng thời gian (almost an hour) tính đến một mốc quá khứ (began) thì dùng had been + V-ing."
     },
     {
       "id": "q-past-pfc-4",
       "tenseId": "past-perfect-continuous",
       "tenseName": "Past Perfect Continuous",
       "family": "PAST",
-      "prompt": "He was utterly exhausted because he _____ the technical manual all through the night.",
-      "blankTarget": "had been translating",
+      "prompt": "Tom was exhausted that evening because he _____ boxes up the stairs all day.",
+      "blankTarget": "had been carrying",
       "options": [
-        "translated",
-        "was translating",
-        "had been translating",
-        "has translated"
+        "has been carrying",
+        "is carrying",
+        "carries",
+        "had been carrying"
       ],
-      "answer": 2,
-      "signal": "was utterly exhausted (past result), all through the night",
-      "explanation": "Past visible fatigue caused by an intensive continuous activity all night requires Past Perfect Continuous.",
-      "vietnameseExplanation": "Tình trạng kiệt sức trong quá khứ là kết quả của việc dịch tài liệu liên tục suốt đêm."
+      "answer": 3,
+      "signal": "was, that evening, all day",
+      "explanation": "The long, tiring activity came before that evening in the past.",
+      "vietnameseExplanation": "Khuân đồ cả ngày rồi tối mới mệt lử. Mốc là 'that evening' trong quá khứ nên dùng had been, không dùng has been."
     },
     {
       "id": "q-past-pfc-5",
       "tenseId": "past-perfect-continuous",
       "tenseName": "Past Perfect Continuous",
       "family": "PAST",
-      "prompt": "Prior to their sudden resignation, the CFO _____ for an independent audit for months.",
-      "blankTarget": "had been advocating",
+      "prompt": "My parents _____ money for years before they finally bought their own flat.",
+      "blankTarget": "had been saving",
       "options": [
-        "advocated",
-        "was advocating",
-        "had been advocating",
-        "has advocated"
+        "have been saving",
+        "had been saving",
+        "are saving",
+        "save"
       ],
-      "answer": 2,
-      "signal": "Prior to resignation... for months",
-      "explanation": "Long sustained continuous action leading up to a past resignation.",
-      "vietnameseExplanation": "Hành động liên tục kiến nghị kiểm toán suốt nhiều tháng trước khi từ chức."
+      "answer": 1,
+      "signal": "for years before... bought",
+      "explanation": "The saving went on for years up to the day they bought the flat.",
+      "vietnameseExplanation": "Để dành tiền nhiều năm rồi mới mua được nhà. Việc kéo dài trước 'bought' thì dùng had been saving."
     },
     {
       "id": "q-past-pfc-6",
       "tenseId": "past-perfect-continuous",
       "tenseName": "Past Perfect Continuous",
       "family": "PAST",
-      "prompt": "The industrial engine finally overheated because the coolant _____ slowly for weeks.",
+      "prompt": "The kitchen floor was wet because the fridge _____ all night.",
       "blankTarget": "had been leaking",
       "options": [
-        "leaked",
-        "was leaking",
         "had been leaking",
-        "has been leaking"
+        "has been leaking",
+        "leaks",
+        "is leaking"
       ],
-      "answer": 2,
-      "signal": "finally overheated (past event)... for weeks",
-      "explanation": "Cumulative continuous leakage prior to the breakdown justifies Past Perfect Continuous.",
-      "vietnameseExplanation": "Hiện tượng rò rỉ diễn ra âm ỉ suốt nhiều tuần trước khi máy bị quá nhiệt."
+      "answer": 0,
+      "signal": "was wet, all night",
+      "explanation": "The fridge leaked for a long time before someone saw the wet floor.",
+      "vietnameseExplanation": "Tủ lạnh rỉ nước suốt đêm nên sàn ướt. 'Was wet' là quá khứ nên nguyên nhân kéo dài trước đó dùng had been leaking."
     },
     {
       "id": "q-past-pfc-7",
       "tenseId": "past-perfect-continuous",
       "tenseName": "Past Perfect Continuous",
       "family": "PAST",
-      "prompt": "How long _____ they been residing in the capital before the revolution broke out?",
-      "blankTarget": "had",
+      "prompt": "How long _____ in Hue before you moved to Da Nang?",
+      "blankTarget": "had you been living",
       "options": [
-        "did",
-        "were",
-        "had",
-        "have"
+        "have you been living",
+        "are you living",
+        "had you been living",
+        "do you live"
       ],
       "answer": 2,
-      "signal": "How long had they been... before the revolution",
-      "explanation": "Past duration question: 'How long had + subject + been + V-ing before + past simple'.",
-      "vietnameseExplanation": "Câu hỏi thời lượng quá khứ: 'How long had they been residing... before...?'."
+      "signal": "How long, before you moved",
+      "explanation": "The question is about the time up to the move, and the move is in the past.",
+      "vietnameseExplanation": "Hỏi khoảng thời gian tính đến lúc chuyển nhà (moved, quá khứ) thì dùng had you been living. Have you been living là hỏi đến bây giờ."
     },
     {
       "id": "q-fut-con-3",
       "tenseId": "future-continuous",
       "tenseName": "Future Continuous",
       "family": "FUTURE",
-      "prompt": "Don't visit the lab tomorrow afternoon; the team _____ an intricate biometric calibration then.",
-      "blankTarget": "will be conducting",
+      "prompt": "Please don't visit us tomorrow afternoon. We _____ the whole flat, and it'll be a mess.",
+      "blankTarget": "will be painting",
       "options": [
-        "conducts",
-        "will conduct",
-        "will be conducting",
-        "has conducted"
+        "paint",
+        "painted",
+        "will be painting",
+        "have painted"
       ],
       "answer": 2,
-      "signal": "tomorrow afternoon... then",
-      "explanation": "Action will be in continuous progress at that specific future interval.",
-      "vietnameseExplanation": "Hành động sẽ đang diễn ra tại thời điểm cụ thể vào chiều mai $\\rightarrow$ Tương Lai Tiếp Diễn."
+      "signal": "tomorrow afternoon, it'll be",
+      "explanation": "The painting will be in progress when the visitor comes.",
+      "vietnameseExplanation": "Chiều mai nhà đang sơn dở nên bừa bộn. Việc đang diễn ra trong tương lai dùng will be painting."
     },
     {
       "id": "q-fut-con-4",
       "tenseId": "future-continuous",
       "tenseName": "Future Continuous",
       "family": "FUTURE",
-      "prompt": "At 8:00 AM on Monday, thousands of commuters _____ into the city center on the new transit line.",
-      "blankTarget": "will be streaming",
+      "prompt": "At eight on Monday morning, thousands of people _____ to work, so let's leave earlier.",
+      "blankTarget": "will be driving",
       "options": [
-        "stream",
-        "will stream",
-        "will be streaming",
-        "will have streamed"
+        "drove",
+        "were driving",
+        "will be driving",
+        "have driven"
       ],
       "answer": 2,
-      "signal": "At 8:00 AM on Monday (precise future timestamp)",
-      "explanation": "Precise future clock marker specifies an action in active progress.",
-      "vietnameseExplanation": "Đúng 8h sáng thứ Hai (thời điểm cụ thể tương lai) dòng người sẽ đang đổ về trung tâm."
+      "signal": "At eight on Monday morning, let's leave",
+      "explanation": "We are planning for a future time when the roads will already be busy.",
+      "vietnameseExplanation": "'Let's leave earlier' cho biết thứ Hai này chưa tới, nên dùng will be driving chứ không phải were driving."
     },
     {
       "id": "q-fut-con-5",
       "tenseId": "future-continuous",
       "tenseName": "Future Continuous",
       "family": "FUTURE",
-      "prompt": "Will you _____ using the centrifuge later today, or may I reserve it for my sample?",
-      "blankTarget": "be",
+      "prompt": "_____ your laptop this evening, or can I borrow it?",
+      "blankTarget": "Will you be using",
       "options": [
-        "are",
-        "be",
-        "have",
-        "been"
+        "Will you be using",
+        "Do you use",
+        "Did you use",
+        "Have you used"
       ],
-      "answer": 1,
-      "signal": "Will you be using (polite inquiry about future routine)",
-      "explanation": "Future continuous polite inquiry formula: 'Will you be + V-ing'.",
-      "vietnameseExplanation": "Cấu trúc hỏi lịch sự về kế hoạch của người khác: 'Will you be using...?'."
+      "answer": 0,
+      "signal": "this evening, can I borrow",
+      "explanation": "'Will you be using...?' is a polite way to ask about someone's plans before you ask for something.",
+      "vietnameseExplanation": "Muốn mượn đồ mà hỏi cho lịch sự thì dùng Will you be using...? Nghe nhẹ nhàng hơn là hỏi thẳng."
     },
     {
       "id": "q-fut-con-6",
       "tenseId": "future-continuous",
       "tenseName": "Future Continuous",
       "family": "FUTURE",
-      "prompt": "During the solar eclipse, millions of people _____ skyward with protective eyewear.",
-      "blankTarget": "will be gazing",
+      "prompt": "When you land in Hanoi tonight, I _____ for you at the arrivals gate.",
+      "blankTarget": "will be waiting",
       "options": [
-        "gaze",
-        "will gaze",
-        "will be gazing",
-        "gazed"
+        "wait",
+        "waited",
+        "have waited",
+        "will be waiting"
       ],
-      "answer": 2,
-      "signal": "During the solar eclipse (future temporal event)",
-      "explanation": "A continuous activity unfolding across a specific future event window requires Future Continuous.",
-      "vietnameseExplanation": "Trong suốt thời gian nhật thực xảy ra, hàng triệu người sẽ đang ngước nhìn lên bầu trời."
+      "answer": 3,
+      "signal": "When you land tonight",
+      "explanation": "The waiting will already be in progress when the plane lands.",
+      "vietnameseExplanation": "Lúc bạn hạ cánh thì tôi đang đứng đợi sẵn, nên dùng will be waiting. Vế 'when' dùng hiện tại đơn: when you land."
     },
     {
       "id": "q-fut-con-7",
       "tenseId": "future-continuous",
       "tenseName": "Future Continuous",
       "family": "FUTURE",
-      "prompt": "At this exact time tomorrow, the space capsule _____ with the orbital space station.",
-      "blankTarget": "will be docking",
+      "prompt": "Think of me at three o'clock tomorrow! I _____ my driving test.",
+      "blankTarget": "will be doing",
       "options": [
-        "docks",
-        "will dock",
-        "will be docking",
-        "will have docked"
+        "do",
+        "will be doing",
+        "did",
+        "have done"
       ],
-      "answer": 2,
-      "signal": "At this exact time tomorrow",
-      "explanation": "'At this exact time tomorrow' denotes ongoing progress at that milestone.",
-      "vietnameseExplanation": "Vào đúng giờ này ngày mai, tàu vũ trụ sẽ đang ghép nối với trạm không gian."
+      "answer": 1,
+      "signal": "at three o'clock tomorrow",
+      "explanation": "At three o'clock tomorrow the test will be in progress.",
+      "vietnameseExplanation": "Có giờ cụ thể trong tương lai (3 giờ mai) và việc đang diễn ra lúc đó thì dùng will be + V-ing."
     },
     {
       "id": "q-fut-prf-4",
       "tenseId": "future-perfect",
       "tenseName": "Future Perfect",
       "family": "FUTURE",
-      "prompt": "By next Friday, the contractors _____ the foundational reinforcement for the new hospital wing.",
-      "blankTarget": "will have completed",
+      "prompt": "The workers _____ the new bridge by next summer, so the trip to my village will be much shorter.",
+      "blankTarget": "will have built",
       "options": [
-        "will complete",
-        "will have completed",
-        "are completing",
-        "complete"
+        "built",
+        "have built",
+        "will have built",
+        "had built"
       ],
-      "answer": 1,
-      "signal": "By next Friday (completion before future marker)",
-      "explanation": "Action completed before next Friday requires Future Perfect.",
-      "vietnameseExplanation": "Trước thứ Sáu tới (By next Friday) công việc sẽ được hoàn tất xong xuôi $\\rightarrow$ Tương Lai Hoàn Thành."
+      "answer": 2,
+      "signal": "by next summer, will be",
+      "explanation": "The bridge will be complete before next summer.",
+      "vietnameseExplanation": "Tính đến hè sang năm thì cầu xây xong, nên dùng will have built. 'By' ở đây nghĩa là 'trước hoặc đúng lúc đó'."
     },
     {
       "id": "q-fut-prf-5",
       "tenseId": "future-perfect",
       "tenseName": "Future Perfect",
       "family": "FUTURE",
-      "prompt": "Will the municipal government _____ all carbon emission reduction targets by the end of 2030?",
-      "blankTarget": "have met",
+      "prompt": "_____ the book by tomorrow evening? Anna wants to borrow it at the weekend.",
+      "blankTarget": "Will you have finished",
       "options": [
-        "meet",
-        "have met",
-        "be meeting",
-        "had met"
+        "Have you finished",
+        "Will you have finished",
+        "Had you finished",
+        "Did you finish"
       ],
       "answer": 1,
-      "signal": "by the end of 2030",
-      "explanation": "Question querying completion prior to 2030: 'Will + subject + have + V3'.",
-      "vietnameseExplanation": "Câu hỏi hoàn thành mục tiêu trước năm 2030: 'Will the government have met...?'."
+      "signal": "by tomorrow evening",
+      "explanation": "We ask if the action will be complete before a future time.",
+      "vietnameseExplanation": "Hỏi 'đến tối mai là đọc xong chưa?' thì dùng Will you have finished. Have you finished là hỏi bây giờ đã xong chưa."
     },
     {
       "id": "q-fut-prf-6",
       "tenseId": "future-perfect",
       "tenseName": "Future Perfect",
       "family": "FUTURE",
-      "prompt": "By the time the keynote speaker finishes her remarks, the catering crew _____ all dessert platters.",
-      "blankTarget": "will have arranged",
+      "prompt": "Don't come after nine tonight. The shop _____ by then.",
+      "blankTarget": "will have closed",
       "options": [
-        "arranges",
-        "will arrange",
-        "will have arranged",
-        "arranged"
+        "has closed",
+        "closed",
+        "had closed",
+        "will have closed"
       ],
-      "answer": 2,
-      "signal": "By the time + Present Simple",
-      "explanation": "Action in the main clause will be concluded prior to the speaker finishing.",
-      "vietnameseExplanation": "Trước khi diễn giả phát biểu xong thì nhân viên phục vụ sẽ đã chuẩn bị xong các đĩa tráng miệng."
+      "answer": 3,
+      "signal": "tonight, by then",
+      "explanation": "'By then' means before nine tonight, which is still in the future.",
+      "vietnameseExplanation": "'By then' là đến lúc đó (9 giờ tối nay) thì tiệm đã đóng cửa rồi, nên dùng will have closed."
     },
     {
       "id": "q-fut-prf-7",
       "tenseId": "future-perfect",
       "tenseName": "Future Perfect",
       "family": "FUTURE",
-      "prompt": "In another ten years, advancements in renewable technology _____ conventional energy grids across Europe.",
-      "blankTarget": "will have transformed",
+      "prompt": "In ten years' time, our little town _____ completely.",
+      "blankTarget": "will have changed",
       "options": [
-        "transform",
-        "will transform",
-        "will have transformed",
-        "transformed"
+        "has changed",
+        "will have changed",
+        "changed",
+        "had changed"
       ],
-      "answer": 2,
-      "signal": "In another ten years (looking back from a future point of completion)",
-      "explanation": "Emphasizes the completed transformation achieved at the 10-year future mark.",
-      "vietnameseExplanation": "Sau 10 năm nữa, sự chuyển dịch năng lượng sẽ đã hoàn tất thay đổi các mạng lưới điện."
+      "answer": 1,
+      "signal": "In ten years' time",
+      "explanation": "We imagine standing in the future and looking back at a finished change.",
+      "vietnameseExplanation": "Hình dung mười năm nữa nhìn lại thì thị trấn đã thay đổi hẳn, nên dùng will have changed, không phải has changed."
     },
     {
       "id": "q-fut-pfc-3",
       "tenseId": "future-perfect-continuous",
       "tenseName": "Future Perfect Continuous",
       "family": "FUTURE",
-      "prompt": "By the time he retires next summer, Arthur _____ as Chief Justice for twenty-five years.",
-      "blankTarget": "will have been serving",
+      "prompt": "By the time he retires next summer, Mr Long _____ at this school for thirty years.",
+      "blankTarget": "will have been teaching",
       "options": [
-        "will serve",
-        "will be serving",
-        "will have been serving",
-        "will have served"
+        "has been teaching",
+        "is teaching",
+        "had been teaching",
+        "will have been teaching"
       ],
-      "answer": 2,
-      "signal": "By the time he retires... for twenty-five years",
-      "explanation": "Emphasizes the duration of tenure continuous up to the retirement juncture.",
-      "vietnameseExplanation": "Nhấn mạnh thâm niên phục vụ liên tục suốt 25 năm tính đến thời điểm ông ấy nghỉ hưu vào mùa hè tới."
+      "answer": 3,
+      "signal": "By the time he retires next summer, for thirty years",
+      "explanation": "We count how long an activity will last up to a future time, so we use will have been + -ing.",
+      "vietnameseExplanation": "Tính đến hè sang năm là thầy dạy tròn ba mươi năm. Mốc tương lai + khoảng thời gian → will have been + V-ing."
     },
     {
       "id": "q-fut-pfc-4",
       "tenseId": "future-perfect-continuous",
       "tenseName": "Future Perfect Continuous",
       "family": "FUTURE",
-      "prompt": "In November, our ecological research institute _____ marine biodiversity for half a century.",
-      "blankTarget": "will have been monitoring",
+      "prompt": "Next month, my parents _____ in this house for twenty years.",
+      "blankTarget": "will have been living",
       "options": [
-        "monitors",
-        "will monitor",
-        "will have been monitoring",
-        "has monitored"
+        "have been living",
+        "will have been living",
+        "are living",
+        "were living"
       ],
-      "answer": 2,
-      "signal": "In November... for half a century",
-      "explanation": "Highlights the landmark duration continuously maintained up to November.",
-      "vietnameseExplanation": "Đến tháng 11, viện nghiên cứu sẽ đã liên tục theo dõi đa dạng sinh học suốt nửa thế kỷ (50 năm)."
+      "answer": 1,
+      "signal": "Next month, for twenty years",
+      "explanation": "The twenty years will be complete next month, not today.",
+      "vietnameseExplanation": "Sang tháng sau mới đủ hai mươi năm, nên dùng will have been living. Have been living là tính đến hôm nay."
     },
     {
       "id": "q-fut-pfc-5",
       "tenseId": "future-perfect-continuous",
       "tenseName": "Future Perfect Continuous",
       "family": "FUTURE",
-      "prompt": "By midnight, the volunteer rescue crew _____ non-stop for eighteen grueling hours.",
-      "blankTarget": "will have been searching",
+      "prompt": "By midnight tonight, we _____ for twelve hours. Let's stop and sleep somewhere!",
+      "blankTarget": "will have been driving",
       "options": [
-        "will search",
-        "will be searching",
-        "will have been searching",
-        "have searched"
+        "will have been driving",
+        "have been driving",
+        "are driving",
+        "had been driving"
       ],
-      "answer": 2,
-      "signal": "By midnight... non-stop for eighteen hours",
-      "explanation": "Continuous effort accumulated up to the midnight milestone.",
-      "vietnameseExplanation": "Tính đến nửa đêm, đội cứu hộ sẽ đã liên tục tìm kiếm không ngừng nghỉ suốt 18 tiếng đồng hồ."
+      "answer": 0,
+      "signal": "By midnight tonight, for twelve hours",
+      "explanation": "Midnight is still in the future, and the driving will continue until then.",
+      "vietnameseExplanation": "Nửa đêm chưa tới, đến lúc đó mới đủ mười hai tiếng lái xe, nên dùng will have been driving."
     },
     {
       "id": "q-fut-pfc-6",
       "tenseId": "future-perfect-continuous",
       "tenseName": "Future Perfect Continuous",
       "family": "FUTURE",
-      "prompt": "When she finishes her doctoral dissertation defense, she _____ on that single hypothesis for six years.",
-      "blankTarget": "will have been focusing",
+      "prompt": "When she takes the test next June, Linh _____ English for exactly four years.",
+      "blankTarget": "will have been learning",
       "options": [
-        "focuses",
-        "will focus",
-        "will have been focusing",
-        "focused"
+        "has been learning",
+        "is learning",
+        "had been learning",
+        "will have been learning"
       ],
-      "answer": 2,
-      "signal": "When she finishes... for six years",
-      "explanation": "Continuous academic research duration up to the defense milestone.",
-      "vietnameseExplanation": "Khi bảo vệ xong luận án tiến sĩ, cô ấy sẽ đã tập trung nghiên cứu giả thuyết đó liên tục suốt 6 năm."
+      "answer": 3,
+      "signal": "next June, for exactly four years",
+      "explanation": "We look back from next June and say how long the learning has continued.",
+      "vietnameseExplanation": "Đến tháng Sáu tới Linh mới học đủ bốn năm. Có mốc tương lai và 'for four years' thì dùng will have been learning."
     },
     {
       "id": "q-fut-pfc-7",
       "tenseId": "future-perfect-continuous",
       "tenseName": "Future Perfect Continuous",
       "family": "FUTURE",
-      "prompt": "By next month, how long _____ you have been managing this international supply chain?",
-      "blankTarget": "will",
+      "prompt": "By next month, how long _____ in your band?",
+      "blankTarget": "will you have been playing",
       "options": [
-        "will",
-        "do",
-        "have",
-        "would"
+        "have you been playing",
+        "are you playing",
+        "will you have been playing",
+        "had you been playing"
       ],
-      "answer": 0,
-      "signal": "By next month, how long will you have been managing",
-      "explanation": "Question formula for future duration: 'How long will + subject + have been + V-ing by...'.",
-      "vietnameseExplanation": "Cấu trúc hỏi thời lượng tương lai hoàn thành tiếp diễn: 'How long will you have been managing by next month?'."
+      "answer": 2,
+      "signal": "By next month, how long",
+      "explanation": "The question is about the length of time up to next month, so 'will' comes before the subject.",
+      "vietnameseExplanation": "Hỏi 'tính đến tháng sau là được bao lâu' thì dùng how long will you have been + V-ing. Will đứng trước you."
     },
     {
       "id": "q-gram-gram-a1-1",
       "tenseId": "present-simple",
       "tenseName": "Present Simple",
       "family": "PRESENT",
-      "prompt": "I am a student. -> [Transform]: Negative with 'am'",
-      "blankTarget": "I am not a student.",
+      "prompt": "I _____ a student. I work in a hospital now.",
+      "blankTarget": "am not",
       "options": [
-        "I am not a student.",
-        "I not am a student.",
-        "I don't am a student.",
-        "I am no a student."
+        "is not",
+        "are not",
+        "am not",
+        "were not"
       ],
-      "answer": 0,
-      "signal": "Add 'not' after am, is or are.",
-      "explanation": "To make a negative sentence with 'be', we put 'not' after the verb. The verb 'be' stays in the sentence.",
-      "vietnameseExplanation": "Phủ định với 'be': thêm 'not' sau am/is/are. Tiếng Việt dùng 'không phải là', còn tiếng Anh vẫn giữ động từ 'be'.",
+      "answer": 2,
+      "signal": "now; subject I",
+      "explanation": "With 'I', the verb 'be' is 'am'. The negative is 'am not'.",
+      "vietnameseExplanation": "Với 'I' chỉ dùng am, phủ định là am not (I'm not). Is dùng cho he/she/it, còn are dùng cho you/we/they.",
       "source": "grammar.json"
     },
     {
@@ -1415,18 +1415,18 @@
       "tenseId": "present-simple",
       "tenseName": "Present Simple",
       "family": "PRESENT",
-      "prompt": "She is a teacher. -> [Transform]: Question with 'is'",
-      "blankTarget": "Is she a teacher?",
+      "prompt": "_____ your sister a teacher? - Yes, she is.",
+      "blankTarget": "Is",
       "options": [
-        "Does she is a teacher?",
-        "Is she a teacher?",
-        "She is a teacher?",
-        "Is she teacher?"
+        "Are",
+        "Is",
+        "Does",
+        "Was"
       ],
       "answer": 1,
-      "signal": "Put 'is' before the subject.",
-      "explanation": "In a question with 'be', the verb comes first. The subject comes after the verb.",
-      "vietnameseExplanation": "Câu hỏi với 'be': đưa am/is/are lên trước chủ ngữ. Tiếng Việt thêm 'không?' ở cuối câu, tiếng Anh đổi trật tự từ.",
+      "signal": "Yes, she is",
+      "explanation": "To make a question with 'be', put 'is' before the subject. The answer 'she is' shows the present.",
+      "vietnameseExplanation": "Câu hỏi với 'be' chỉ cần đưa is lên trước chủ ngữ, không mượn does. Câu trả lời 'Yes, she is' cho biết đang nói về hiện tại.",
       "source": "grammar.json"
     },
     {
@@ -1434,18 +1434,18 @@
       "tenseId": "present-simple",
       "tenseName": "Present Simple",
       "family": "PRESENT",
-      "prompt": "He has a car. -> [Transform]: Negative with 'have'",
-      "blankTarget": "He does not have a car.",
+      "prompt": "My uncle _____ a car, so he goes to work by bus.",
+      "blankTarget": "doesn't have",
       "options": [
-        "He has not a car.",
-        "He does not has a car.",
-        "He does not have a car.",
-        "He do not have a car."
+        "don't have",
+        "didn't have",
+        "isn't having",
+        "doesn't have"
       ],
-      "answer": 2,
-      "signal": "Use 'does not' and 'have' for he, she and it.",
-      "explanation": "We use 'do' or 'does' to make a negative with 'have'. After 'does not', the verb is 'have', not 'has'.",
-      "vietnameseExplanation": "Phủ định với 'have': dùng do not/does not + have. Với he/she/it dùng 'does not', và 'has' trở lại thành 'have'. Tiếng Việt chỉ cần thêm 'không'.",
+      "answer": 3,
+      "signal": "he goes",
+      "explanation": "We are talking about his life now, so we use the present simple. After 'doesn't', the verb is 'have', not 'has'.",
+      "vietnameseExplanation": "'He goes' cho biết đây là chuyện hiện tại. Sau doesn't, động từ trở về dạng gốc: doesn't have, không phải doesn't has.",
       "source": "grammar.json"
     },
     {
@@ -1453,18 +1453,18 @@
       "tenseId": "present-simple",
       "tenseName": "Present Simple",
       "family": "PRESENT",
-      "prompt": "You have a sister. -> [Transform]: Question with 'have'",
-      "blankTarget": "Do you have a sister?",
+      "prompt": "_____ any brothers or sisters? - Yes, I have two sisters.",
+      "blankTarget": "Do you have",
       "options": [
-        "Have you a sister?",
-        "Do you has a sister?",
-        "Does you have a sister?",
-        "Do you have a sister?"
+        "Does you have",
+        "Do you have",
+        "Are you having",
+        "Did you have"
       ],
-      "answer": 3,
-      "signal": "Start with 'Do' or 'Does' before the subject.",
-      "explanation": "We use 'do' or 'does' to ask a question with 'have'. The verb 'have' stays in its base form.",
-      "vietnameseExplanation": "Câu hỏi với 'have': thêm Do/Does ở đầu câu, động từ giữ nguyên là 'have'. Tiếng Việt dùng 'có ... không?'.",
+      "answer": 1,
+      "signal": "Yes, I have",
+      "explanation": "We use 'do' with 'you'. 'Have' about family is not an action, so we don't say 'are you having'.",
+      "vietnameseExplanation": "Với 'you' thì mượn do, không phải does. 'Have' nghĩa là 'có' thì không chia -ing, nên không nói 'are you having'.",
       "source": "grammar.json"
     },
     {
@@ -1472,18 +1472,18 @@
       "tenseId": "present-simple",
       "tenseName": "Present Simple",
       "family": "PRESENT",
-      "prompt": "There is a cat in the garden. -> [Transform]: Question with 'there is'",
-      "blankTarget": "Is there a cat in the garden?",
+      "prompt": "_____ a cat under our car right now?",
+      "blankTarget": "Is there",
       "options": [
-        "Is there a cat in the garden?",
-        "Are there a cat in the garden?",
-        "Does there is a cat in the garden?",
-        "Is there cat in the garden?"
+        "Is there",
+        "Are there",
+        "Was there",
+        "Were there"
       ],
       "answer": 0,
-      "signal": "Put 'is' before 'there'.",
-      "explanation": "In a question, 'is' comes before 'there'. We use 'there is' for one thing.",
-      "vietnameseExplanation": "Câu hỏi với 'there is': đưa 'is' lên trước 'there'. Tiếng Việt dùng 'có ... không?', tiếng Anh đảo 'is' lên đầu câu.",
+      "signal": "a cat, right now",
+      "explanation": "'A cat' is singular and 'right now' is present, so we need 'Is there'.",
+      "vietnameseExplanation": "'A cat' là số ít, 'right now' là hiện tại, nên hỏi bằng Is there. Are there dành cho số nhiều, ví dụ: Are there any cats?",
       "source": "grammar.json"
     },
     {
@@ -1491,18 +1491,18 @@
       "tenseId": "present-simple",
       "tenseName": "Present Simple",
       "family": "PRESENT",
-      "prompt": "There are apples in the bag. -> [Transform]: Negative with 'there are'",
-      "blankTarget": "There are no apples in the bag.",
+      "prompt": "There _____ any apples in the fridge at the moment, so I need to buy some.",
+      "blankTarget": "aren't",
       "options": [
-        "There is no apples in the bag.",
-        "There are no apples in the bag.",
-        "There are not apples in the bag.",
-        "There not are apples in the bag."
+        "isn't",
+        "weren't",
+        "wasn't",
+        "aren't"
       ],
-      "answer": 1,
-      "signal": "Use 'no' before the plural noun.",
-      "explanation": "We use 'there are' for more than one thing. We add 'no' before the noun to say there are none.",
-      "vietnameseExplanation": "Phủ định với 'there are': dùng 'no' trước danh từ số nhiều. Tiếng Việt nói 'không có'; tiếng Anh vẫn giữ 'there are'.",
+      "answer": 3,
+      "signal": "any apples, at the moment",
+      "explanation": "'Apples' is plural, so we use 'aren't'. 'At the moment' tells us it is present.",
+      "vietnameseExplanation": "'Apples' là số nhiều nên dùng there aren't. Tiếng Việt chỉ nói 'không có', còn tiếng Anh phải chia theo số ít hay số nhiều.",
       "source": "grammar.json"
     },
     {
@@ -1510,18 +1510,18 @@
       "tenseId": "present-simple",
       "tenseName": "Present Simple",
       "family": "PRESENT",
-      "prompt": "I can swim. -> [Transform]: Negative with 'can'",
-      "blankTarget": "I cannot swim.",
+      "prompt": "My little sister _____ how to swim, so she stays near us at the beach.",
+      "blankTarget": "doesn't know",
       "options": [
-        "I can not to swim.",
-        "I don't can swim.",
-        "I cannot swim.",
-        "I cannot swimming."
+        "don't know",
+        "isn't knowing",
+        "doesn't know",
+        "hasn't known"
       ],
       "answer": 2,
-      "signal": "Add 'not' after 'can'.",
-      "explanation": "'Can' shows ability. We add 'not' after it and use the base verb.",
-      "vietnameseExplanation": "Phủ định với 'can': thêm 'not' sau can (cannot hoặc can't). Động từ chính giữ nguyên, không thêm 'to'. Tiếng Việt dùng 'không thể' hoặc 'không biết'.",
+      "signal": "she stays",
+      "explanation": "'Know' is not an action, so it has no -ing form here. With 'she', use 'doesn't'.",
+      "vietnameseExplanation": "'Know' là động từ chỉ trạng thái nên không chia -ing. 'My little sister' là she, vì vậy dùng doesn't know.",
       "source": "grammar.json"
     },
     {
@@ -1529,18 +1529,18 @@
       "tenseId": "present-simple",
       "tenseName": "Present Simple",
       "family": "PRESENT",
-      "prompt": "She can cook. -> [Transform]: Question with 'can'",
-      "blankTarget": "Can she cook?",
+      "prompt": "_____ dinner on weekdays, or does your mum?",
+      "blankTarget": "Does your dad cook",
       "options": [
-        "Does she can cook?",
-        "Can she to cook?",
-        "Can she cooks?",
-        "Can she cook?"
+        "Do your dad cook",
+        "Is your dad cooking",
+        "Does your dad cook",
+        "Did your dad cook"
       ],
-      "answer": 3,
-      "signal": "Put 'can' before the subject.",
-      "explanation": "In a question with 'can', the word 'can' comes first. The main verb stays in the base form.",
-      "vietnameseExplanation": "Câu hỏi với 'can': đưa 'can' lên trước chủ ngữ. Không cần 'do/does'. Tiếng Việt thêm 'được không?' hoặc 'có thể ... không?'.",
+      "answer": 2,
+      "signal": "on weekdays, does your mum",
+      "explanation": "The question is about a habit. 'Your dad' is one person, so we use 'does' + the base verb.",
+      "vietnameseExplanation": "'On weekdays' là thói quen, và vế sau có 'does' nên vế đầu cũng dùng does. Sau does, động từ giữ nguyên: cook, không phải cooks.",
       "source": "grammar.json"
     },
     {
@@ -1548,18 +1548,18 @@
       "tenseId": "present-simple",
       "tenseName": "Present Simple",
       "family": "PRESENT",
-      "prompt": "I work in a shop. -> [Transform]: He or she and the verb",
-      "blankTarget": "She works in a shop.",
+      "prompt": "My friend Hoa _____ in a small bookshop. She starts at nine every day.",
+      "blankTarget": "works",
       "options": [
-        "She works in a shop.",
-        "She work in a shop.",
-        "She is work in a shop.",
-        "She working in a shop."
+        "works",
+        "work",
+        "worked",
+        "had worked"
       ],
       "answer": 0,
-      "signal": "Change 'I' to 'she' and add -s to the verb.",
-      "explanation": "In the present simple, the verb changes after he, she and it. We add -s to the base verb.",
-      "vietnameseExplanation": "Với he/she/it, thêm -s hoặc -es vào động từ. Tiếng Việt không đổi động từ theo chủ ngữ, nên người học hay quên -s.",
+      "signal": "starts, every day",
+      "explanation": "This is her job now, so we use the present simple. 'Hoa' = she, so the verb needs -s.",
+      "vietnameseExplanation": "Nói về công việc hiện nay thì dùng hiện tại đơn. Hoa là she nên work phải thêm s, lỗi quên s này rất hay gặp.",
       "source": "grammar.json"
     },
     {
@@ -1567,18 +1567,18 @@
       "tenseId": "present-simple",
       "tenseName": "Present Simple",
       "family": "PRESENT",
-      "prompt": "They like fish. -> [Transform]: Negative with 'do not'",
-      "blankTarget": "They do not like fish.",
+      "prompt": "My cousins _____ fish, so we usually have chicken when they visit.",
+      "blankTarget": "don't eat",
       "options": [
-        "They does not like fish.",
-        "They do not like fish.",
-        "They not like fish.",
-        "They do not likes fish."
+        "doesn't eat",
+        "aren't eating",
+        "didn't eat",
+        "don't eat"
       ],
-      "answer": 1,
-      "signal": "Use 'do not' before the base verb.",
-      "explanation": "We use 'do not' to make a negative with I, you, we and they. The main verb stays in the base form.",
-      "vietnameseExplanation": "Phủ định thì hiện tại đơn: dùng do not + động từ nguyên mẫu. Tiếng Việt chỉ thêm 'không' trước động từ.",
+      "answer": 3,
+      "signal": "usually, when they visit",
+      "explanation": "It is always true for them, so we use the present simple. 'My cousins' = they, so we say 'don't'.",
+      "vietnameseExplanation": "'My cousins' là số nhiều (they) nên dùng don't. Đây là thói quen ăn uống, không phải việc đang làm, nên không dùng aren't eating.",
       "source": "grammar.json"
     },
     {
@@ -1586,18 +1586,18 @@
       "tenseId": "present-simple",
       "tenseName": "Present Simple",
       "family": "PRESENT",
-      "prompt": "He likes tea. -> [Transform]: Negative with 'does not'",
-      "blankTarget": "He does not like tea.",
+      "prompt": "The shop near my house _____ on Sundays, so we go there on Saturdays.",
+      "blankTarget": "doesn't open",
       "options": [
-        "He does not likes tea.",
-        "He do not like tea.",
-        "He does not like tea.",
-        "He is not like tea."
+        "don't open",
+        "doesn't open",
+        "didn't open",
+        "hasn't opened"
       ],
-      "answer": 2,
-      "signal": "Use 'does not' and the base verb.",
-      "explanation": "With he, she and it, we use 'does not'. The main verb has no -s after it.",
-      "vietnameseExplanation": "Phủ định với he/she/it: dùng does not + động từ nguyên mẫu. Chữ -s chuyển sang 'does', nên động từ chính không còn -s.",
+      "answer": 1,
+      "signal": "on Sundays, we go",
+      "explanation": "'On Sundays' means every Sunday, so we use the present simple. 'The shop' = it, so we need 'doesn't'.",
+      "vietnameseExplanation": "'On Sundays' nghĩa là Chủ nhật nào cũng vậy, nên dùng hiện tại đơn. 'The shop' là it, đi với doesn't.",
       "source": "grammar.json"
     },
     {
@@ -1605,18 +1605,18 @@
       "tenseId": "present-simple",
       "tenseName": "Present Simple",
       "family": "PRESENT",
-      "prompt": "You live here. -> [Transform]: Yes/no question with 'do'",
-      "blankTarget": "Do you live here?",
+      "prompt": "_____ near here? - No, I live on the other side of the city.",
+      "blankTarget": "Do you live",
       "options": [
-        "Does you live here?",
-        "Are you live here?",
-        "Do you lives here?",
-        "Do you live here?"
+        "Do you live",
+        "Does you live",
+        "Did you live",
+        "Have you lived"
       ],
-      "answer": 3,
-      "signal": "Put 'Do' at the start of the sentence.",
-      "explanation": "We use 'do' to ask questions with I, you, we and they. The word order is Do, subject, verb.",
-      "vietnameseExplanation": "Câu hỏi Yes/No: thêm Do ở đầu câu, động từ giữ nguyên mẫu. Tiếng Việt thêm 'không?' ở cuối câu.",
+      "answer": 0,
+      "signal": "No, I live",
+      "explanation": "The answer 'I live' is present simple, so the question is too. Use 'do' with 'you'.",
+      "vietnameseExplanation": "Câu trả lời dùng 'I live' nên câu hỏi cũng ở hiện tại đơn. Với you phải mượn do, không dùng does.",
       "source": "grammar.json"
     },
     {
@@ -1624,18 +1624,18 @@
       "tenseId": "present-simple",
       "tenseName": "Present Simple",
       "family": "PRESENT",
-      "prompt": "She plays tennis. -> [Transform]: Yes/no question with 'does'",
-      "blankTarget": "Does she play tennis?",
+      "prompt": "_____ tennis? - Yes, she plays every weekend.",
+      "blankTarget": "Does Anna play",
       "options": [
-        "Does she play tennis?",
-        "Does she plays tennis?",
-        "Do she play tennis?",
-        "Is she play tennis?"
+        "Do Anna play",
+        "Did Anna play",
+        "Does Anna play",
+        "Is Anna playing"
       ],
-      "answer": 0,
-      "signal": "Use 'Does' and remove the -s from the verb.",
-      "explanation": "With he, she and it, we start the question with 'does'. The main verb goes back to the base form.",
-      "vietnameseExplanation": "Câu hỏi với he/she/it: dùng Does ở đầu câu và bỏ -s ở động từ chính. Chỉ có một chỗ thể hiện ngôi thứ ba, đó là 'does'.",
+      "answer": 2,
+      "signal": "she plays, every weekend",
+      "explanation": "The question is about a habit. 'Does' already carries the -s, so the verb is just 'play'.",
+      "vietnameseExplanation": "'Every weekend' là thói quen. Chữ s đã nằm ở does rồi nên động từ chính không thêm s nữa: Does Anna play.",
       "source": "grammar.json"
     },
     {
@@ -1643,18 +1643,18 @@
       "tenseId": "present-simple",
       "tenseName": "Present Simple",
       "family": "PRESENT",
-      "prompt": "You eat lunch at noon. -> [Transform]: Wh-question with 'do'",
-      "blankTarget": "When do you eat lunch?",
+      "prompt": "What time _____ lunch on school days? - Usually at half past eleven.",
+      "blankTarget": "do you have",
       "options": [
-        "When you eat lunch?",
-        "When do you eat lunch?",
-        "When does you eat lunch?",
-        "When are you eat lunch?"
+        "does you have",
+        "do you have",
+        "you have",
+        "have you had"
       ],
       "answer": 1,
-      "signal": "Ask about the time ('at noon'): put 'When' first, then 'do'.",
-      "explanation": "The question word comes at the start. Then we use 'do' or 'does' and the subject.",
-      "vietnameseExplanation": "Câu hỏi Wh với thì hiện tại đơn: Từ để hỏi + do/does + chủ ngữ + động từ nguyên mẫu. Tiếng Việt để từ hỏi ở cuối câu, tiếng Anh đưa lên đầu.",
+      "signal": "on school days, usually",
+      "explanation": "We ask about a habit with 'do' + subject + base verb. Don't leave out 'do'.",
+      "vietnameseExplanation": "Hỏi về thói quen thì cần do trước you. Người Việt hay bỏ quên do và nói 'what time you have lunch', bạn nhớ thêm vào nhé.",
       "source": "grammar.json"
     },
     {
@@ -1662,18 +1662,18 @@
       "tenseId": "present-simple",
       "tenseName": "Present Simple",
       "family": "PRESENT",
-      "prompt": "I eat breakfast. -> [Transform]: Adverb 'always'",
-      "blankTarget": "I always eat breakfast.",
+      "prompt": "I always _____ my teeth before I go to bed.",
+      "blankTarget": "brush",
       "options": [
-        "I eat always breakfast.",
-        "Always I eat breakfast.",
-        "I always eat breakfast.",
-        "I am always eat breakfast."
+        "brushes",
+        "am brushing",
+        "brushed",
+        "brush"
       ],
-      "answer": 2,
-      "signal": "Put 'always' before the main verb.",
-      "explanation": "Adverbs of frequency tell us how often something happens. They go before the main verb.",
-      "vietnameseExplanation": "Trạng từ tần suất (always, usually, never) đứng trước động từ chính. Tiếng Việt thường để 'luôn luôn' ở nhiều vị trí khác nhau.",
+      "answer": 3,
+      "signal": "always, before I go",
+      "explanation": "This is a habit, so we use the present simple. With 'I', there is no -s.",
+      "vietnameseExplanation": "'Always' chỉ thói quen nên dùng hiện tại đơn. Chủ ngữ là I nên động từ giữ nguyên, không thêm es.",
       "source": "grammar.json"
     },
     {
@@ -1681,18 +1681,18 @@
       "tenseId": "present-simple",
       "tenseName": "Present Simple",
       "family": "PRESENT",
-      "prompt": "He is late. -> [Transform]: Adverb with 'be'",
-      "blankTarget": "He is never late.",
+      "prompt": "Nam _____ late for class. He gets up at five thirty every day.",
+      "blankTarget": "is never",
       "options": [
-        "He never is late.",
-        "He does never late.",
-        "Never he is late.",
-        "He is never late."
+        "are never",
+        "is never",
+        "were never",
+        "does never"
       ],
-      "answer": 3,
-      "signal": "Add 'never' and put it after 'is', 'am' or 'are'.",
-      "explanation": "With the verb 'be', the adverb comes after it. This is different from other verbs.",
-      "vietnameseExplanation": "Với động từ 'be', trạng từ tần suất đứng sau am/is/are, khác với động từ thường (đứng trước). Tiếng Việt thường đặt 'không bao giờ' trước động từ.",
+      "answer": 1,
+      "signal": "gets up, every day",
+      "explanation": "'Late' is an adjective, so we need 'be', not 'do'. 'Never' comes after 'is'.",
+      "vietnameseExplanation": "'Late' là tính từ nên cần động từ be: is late. 'Never' đứng sau is, và ta không dùng does với tính từ.",
       "source": "grammar.json"
     },
     {
@@ -1700,18 +1700,18 @@
       "tenseId": "past-simple",
       "tenseName": "Past Simple",
       "family": "PAST",
-      "prompt": "I walk to school every day. -> [Transform]: Past Simple: Regular Verb",
-      "blankTarget": "I walked to school yesterday.",
+      "prompt": "I _____ to school yesterday because my bike was broken.",
+      "blankTarget": "walked",
       "options": [
-        "I walked to school yesterday.",
-        "I was walk to school yesterday.",
-        "I walking to school yesterday.",
-        "I did walked to school yesterday."
+        "walk",
+        "have walked",
+        "walked",
+        "am walking"
       ],
-      "answer": 0,
-      "signal": "Add -ed to the verb to talk about the past.",
-      "explanation": "The verb 'walk' becomes 'walked'. We use the past simple for a finished action.",
-      "vietnameseExplanation": "Thì quá khứ đơn với động từ có quy tắc: thêm -ed vào động từ. Tiếng Việt không đổi động từ mà dùng từ như \"đã\" hoặc \"hôm qua\".",
+      "answer": 2,
+      "signal": "yesterday, was",
+      "explanation": "The action finished yesterday. For regular verbs, we add -ed.",
+      "vietnameseExplanation": "Tiếng Việt chỉ cần 'hôm qua tôi đi bộ', còn tiếng Anh phải đổi động từ: walk → walked.",
       "source": "grammar.json"
     },
     {
@@ -1719,18 +1719,18 @@
       "tenseId": "past-simple",
       "tenseName": "Past Simple",
       "family": "PAST",
-      "prompt": "We study English and we plan a trip. -> [Transform]: Past Simple: Spelling of Regular Verbs",
-      "blankTarget": "We studied English and we planned a trip.",
+      "prompt": "We _____ the whole trip last weekend, and now everything is ready.",
+      "blankTarget": "planned",
       "options": [
-        "We studyed English and we planed a trip.",
-        "We studied English and we planned a trip.",
-        "We studied English and we planed a trip.",
-        "We studyed English and we planned a trip."
+        "plan",
+        "have planned",
+        "planned",
+        "are planning"
       ],
-      "answer": 1,
-      "signal": "Change y to ied, and double the last letter in short verbs.",
-      "explanation": "'Study' ends in consonant plus y, so it becomes 'studied'. 'Plan' is a short verb, so we write 'planned'.",
-      "vietnameseExplanation": "Quy tắc chính tả khi thêm -ed: study đổi thành studied, plan gấp đôi phụ âm thành planned. Tiếng Việt không có quy tắc này.",
+      "answer": 2,
+      "signal": "last weekend",
+      "explanation": "'Last weekend' is a finished time, so we use the past simple. Remember the double n: planned.",
+      "vietnameseExplanation": "'Last weekend' đã qua nên dùng quá khứ đơn, không dùng have planned. Khi viết nhớ gấp đôi chữ n: plan → planned.",
       "source": "grammar.json"
     },
     {
@@ -1738,18 +1738,18 @@
       "tenseId": "past-simple",
       "tenseName": "Past Simple",
       "family": "PAST",
-      "prompt": "I go to the market and buy some fruit. -> [Transform]: Past Simple: Irregular Verb",
-      "blankTarget": "I went to the market and bought some fruit.",
+      "prompt": "We _____ to the beach two days ago, and the water was lovely.",
+      "blankTarget": "went",
       "options": [
-        "I goed to the market and buyed some fruit.",
-        "I went to the market and buyed some fruit.",
-        "I went to the market and bought some fruit.",
-        "I was go to the market and bought some fruit."
+        "went",
+        "go",
+        "have gone",
+        "are going"
       ],
-      "answer": 2,
-      "signal": "Use the special past form of irregular verbs.",
-      "explanation": "'Go' becomes 'went' and 'buy' becomes 'bought'. These verbs do not take -ed.",
-      "vietnameseExplanation": "Động từ bất quy tắc có dạng quá khứ riêng (go - went, buy - bought) và phải học thuộc. Tiếng Việt chỉ thêm \"đã\" nên không có dạng riêng này.",
+      "answer": 0,
+      "signal": "two days ago, was",
+      "explanation": "'Ago' always points to a finished time, so we use the past simple. 'Go' is irregular: went.",
+      "vietnameseExplanation": "Thấy 'ago' là dùng quá khứ đơn. 'Go' là động từ bất quy tắc: go → went, đừng dùng have gone với ago.",
       "source": "grammar.json"
     },
     {
@@ -1757,18 +1757,18 @@
       "tenseId": "past-simple",
       "tenseName": "Past Simple",
       "family": "PAST",
-      "prompt": "She visited her aunt on Sunday. -> [Transform]: Past Simple: Negative",
-      "blankTarget": "She did not visit her aunt on Sunday.",
+      "prompt": "She _____ her aunt last Sunday because she had a cold.",
+      "blankTarget": "didn't visit",
       "options": [
-        "She did not visited her aunt on Sunday.",
-        "She was not visit her aunt on Sunday.",
-        "She not visited her aunt on Sunday.",
-        "She did not visit her aunt on Sunday."
+        "doesn't visit",
+        "hasn't visited",
+        "isn't visiting",
+        "didn't visit"
       ],
       "answer": 3,
-      "signal": "Use did not and the base form of the verb.",
-      "explanation": "'Did not' shows the past, so the main verb stays in the base form. We say 'did not visit', not 'did not visited'.",
-      "vietnameseExplanation": "Câu phủ định quá khứ: did not (didn't) + động từ nguyên mẫu. Động từ trở về dạng gốc, không còn -ed. Tiếng Việt dùng \"không\" hoặc \"chưa\".",
+      "signal": "last Sunday, had",
+      "explanation": "'Last Sunday' is finished, so the negative is didn't + base verb.",
+      "vietnameseExplanation": "Phủ định ở quá khứ là didn't + động từ nguyên thể: didn't visit, không phải didn't visited.",
       "source": "grammar.json"
     },
     {
@@ -1776,18 +1776,18 @@
       "tenseId": "past-simple",
       "tenseName": "Past Simple",
       "family": "PAST",
-      "prompt": "You watched a film last night. -> [Transform]: Past Simple: Yes/No Question",
-      "blankTarget": "Did you watch a film last night?",
+      "prompt": "_____ the football match last night? - Yes, it was great!",
+      "blankTarget": "Did you watch",
       "options": [
-        "Did you watch a film last night?",
-        "Did you watched a film last night?",
-        "Were you watch a film last night?",
-        "Do you watched a film last night?"
+        "Do you watch",
+        "Did you watch",
+        "Have you watched",
+        "Are you watching"
       ],
-      "answer": 0,
-      "signal": "Put did at the start and use the base form of the verb.",
-      "explanation": "'Did' comes before the subject. The main verb goes back to the base form.",
-      "vietnameseExplanation": "Câu hỏi Yes/No ở quá khứ: Did + chủ ngữ + động từ nguyên mẫu? Tiếng Việt thêm \"không\" hoặc \"chưa\" ở cuối câu, còn tiếng Anh đưa Did lên đầu.",
+      "answer": 1,
+      "signal": "last night, was",
+      "explanation": "'Last night' is a finished time, so the question starts with 'did'.",
+      "vietnameseExplanation": "Hỏi về tối qua thì dùng Did you + động từ nguyên thể. Have you watched không đi cùng last night.",
       "source": "grammar.json"
     },
     {
@@ -1795,18 +1795,18 @@
       "tenseId": "past-simple",
       "tenseName": "Past Simple",
       "family": "PAST",
-      "prompt": "He bought a new phone yesterday. -> [Transform]: Past Simple: Wh- Question",
-      "blankTarget": "What did he buy yesterday?",
+      "prompt": "What _____ for your birthday last week? - A new phone.",
+      "blankTarget": "did you get",
       "options": [
-        "What did he bought yesterday?",
-        "What did he buy yesterday?",
-        "What he bought yesterday?",
-        "What was he buy yesterday?"
+        "did you get",
+        "do you get",
+        "have you got",
+        "are you getting"
       ],
-      "answer": 1,
-      "signal": "Put the question word first, then did, the subject and the base verb.",
-      "explanation": "'What' replaces 'a new phone' and goes to the front. 'Did' stays before the subject, so 'buy' is in the base form.",
-      "vietnameseExplanation": "Câu hỏi có từ để hỏi ở quá khứ: Wh-word + did + chủ ngữ + động từ nguyên mẫu? Trong tiếng Việt từ để hỏi (\"cái gì\") thường đứng cuối câu, còn tiếng Anh đưa lên đầu.",
+      "answer": 0,
+      "signal": "last week",
+      "explanation": "The birthday was last week, so we use did + subject + base verb.",
+      "vietnameseExplanation": "'Last week' đã qua nên hỏi bằng did. Thứ tự là What + did + you + get, đừng quên did.",
       "source": "grammar.json"
     },
     {
@@ -1814,18 +1814,18 @@
       "tenseId": "past-continuous",
       "tenseName": "Past Continuous",
       "family": "PAST",
-      "prompt": "I watch TV at eight o'clock. -> [Transform]: Past Continuous",
-      "blankTarget": "I was watching TV at eight o'clock last night.",
+      "prompt": "At nine o'clock last night, we _____ a film, so we didn't hear the phone.",
+      "blankTarget": "were watching",
       "options": [
-        "I were watching TV at eight o'clock last night.",
-        "I was watch TV at eight o'clock last night.",
-        "I was watching TV at eight o'clock last night.",
-        "I watched TV at eight o'clock last night."
+        "were watching",
+        "are watching",
+        "have watched",
+        "was watching"
       ],
-      "answer": 2,
-      "signal": "Use was or were and the -ing form for an action in progress in the past.",
-      "explanation": "We use 'was' with I, he, she and it. We use 'were' with you, we and they.",
-      "vietnameseExplanation": "Quá khứ tiếp diễn: was/were + V-ing, chỉ hành động đang diễn ra tại một thời điểm trong quá khứ. Tiếng Việt dùng \"đang\" kèm \"lúc đó\".",
+      "answer": 0,
+      "signal": "At nine o'clock last night",
+      "explanation": "The film was in progress at that exact time in the past. With 'we', use 'were'.",
+      "vietnameseExplanation": "Một giờ cụ thể trong quá khứ và việc đang diễn ra thì dùng were watching. We đi với were, không đi với was.",
       "source": "grammar.json"
     },
     {
@@ -1833,18 +1833,18 @@
       "tenseId": "past-continuous",
       "tenseName": "Past Continuous",
       "family": "PAST",
-      "prompt": "I cooked dinner. The phone rang. -> [Transform]: Past Continuous with Past Simple",
-      "blankTarget": "I was cooking dinner when the phone rang.",
+      "prompt": "I _____ home when I saw an accident on the bridge.",
+      "blankTarget": "was riding",
       "options": [
-        "I cooked dinner when the phone was ringing.",
-        "I was cooking dinner while the phone was ringing.",
-        "I was cook dinner when the phone rang.",
-        "I was cooking dinner when the phone rang."
+        "am riding",
+        "have ridden",
+        "was riding",
+        "ride"
       ],
-      "answer": 3,
-      "signal": "Use past continuous for the longer action and past simple for the short action.",
-      "explanation": "The long action is 'was cooking'. The short action is 'rang'.",
-      "vietnameseExplanation": "Hành động dài đang diễn ra (was cooking) thì bị hành động ngắn chen vào (rang), nối bằng when. Giống cấu trúc \"đang... thì...\" trong tiếng Việt.",
+      "answer": 2,
+      "signal": "when I saw",
+      "explanation": "The ride was in progress and then something happened, so we use was + -ing.",
+      "vietnameseExplanation": "Đang chạy xe về thì thấy tai nạn: việc dài dùng was riding, việc ngắn xen vào dùng saw. Cả câu ở quá khứ nên không dùng am riding.",
       "source": "grammar.json"
     },
     {
@@ -1852,18 +1852,18 @@
       "tenseId": "future-simple",
       "tenseName": "Future Simple",
       "family": "FUTURE",
-      "prompt": "I visit my grandmother on Saturday. -> [Transform]: Future with Going To: Plan",
-      "blankTarget": "I am going to visit my grandmother on Saturday.",
+      "prompt": "I'm sure you _____ my grandmother when you meet her on Saturday.",
+      "blankTarget": "will love",
       "options": [
-        "I am going to visit my grandmother on Saturday.",
-        "I going to visit my grandmother on Saturday.",
-        "I am going visit my grandmother on Saturday.",
-        "I will going to visit my grandmother on Saturday."
+        "love",
+        "loved",
+        "have loved",
+        "will love"
       ],
-      "answer": 0,
-      "signal": "Use am, is or are + going to + base verb for a plan.",
-      "explanation": "The plan was made before now. The verb after 'to' is in the base form.",
-      "vietnameseExplanation": "Dùng be going to + động từ nguyên mẫu cho dự định đã có từ trước. Tương đương \"định\" hoặc \"sẽ\" trong tiếng Việt.",
+      "answer": 3,
+      "signal": "I'm sure, on Saturday",
+      "explanation": "This is a prediction about the future. After 'when', we use the present simple (meet), not 'will'.",
+      "vietnameseExplanation": "Đoán chuyện tương lai thì dùng will love. Để ý vế có 'when' vẫn dùng hiện tại đơn (when you meet), không thêm will.",
       "source": "grammar.json"
     },
     {
@@ -1871,18 +1871,18 @@
       "tenseId": "future-simple",
       "tenseName": "Future Simple",
       "family": "FUTURE",
-      "prompt": "She is going to buy a new bag. -> [Transform]: Future with Going To: Negative",
-      "blankTarget": "She is not going to buy a new bag.",
+      "prompt": "Don't wait for Minh. He probably _____ before ten tonight.",
+      "blankTarget": "won't arrive",
       "options": [
-        "She does not going to buy a new bag.",
-        "She is not going to buy a new bag.",
-        "She is going not to buy a new bag.",
-        "She not is going to buy a new bag."
+        "doesn't arrive",
+        "won't arrive",
+        "didn't arrive",
+        "hasn't arrived"
       ],
       "answer": 1,
-      "signal": "Put not after am, is or are.",
-      "explanation": "We keep 'going to' and add 'not' after 'is'. The main verb 'buy' does not change.",
-      "vietnameseExplanation": "Phủ định của be going to: thêm not sau am/is/are. Tiếng Việt dùng \"không định\" hoặc \"sẽ không\".",
+      "signal": "probably, tonight",
+      "explanation": "'Probably' shows a prediction, so we use 'won't' + base verb.",
+      "vietnameseExplanation": "'Probably' là phỏng đoán nên dùng won't arrive. Trong câu phủ định, probably đứng trước won't.",
       "source": "grammar.json"
     },
     {
@@ -1890,18 +1890,18 @@
       "tenseId": "future-simple",
       "tenseName": "Future Simple",
       "family": "FUTURE",
-      "prompt": "You are going to cook tonight. -> [Transform]: Future with Going To: Question",
-      "blankTarget": "Are you going to cook tonight?",
+      "prompt": "_____ me with these heavy bags, please?",
+      "blankTarget": "Will you help",
       "options": [
-        "Do you going to cook tonight?",
-        "Are you going to cooking tonight?",
-        "Are you going to cook tonight?",
-        "Will you going to cook tonight?"
+        "Will you help",
+        "Do you help",
+        "Did you help",
+        "Have you helped"
       ],
-      "answer": 2,
-      "signal": "Move am, is or are before the subject.",
-      "explanation": "'Are' moves to the front of the sentence. The rest of the sentence stays the same.",
-      "vietnameseExplanation": "Câu hỏi với be going to: đảo am/is/are lên trước chủ ngữ. Tiếng Việt thêm \"không\" ở cuối câu hoặc dùng \"có... không\".",
+      "answer": 0,
+      "signal": "please",
+      "explanation": "'Will you...?' is a way to ask someone to do something now.",
+      "vietnameseExplanation": "Nhờ ai giúp ngay lúc này thì hỏi Will you help me? Còn 'Do you help me?' lại là hỏi về thói quen.",
       "source": "grammar.json"
     },
     {
@@ -1909,18 +1909,18 @@
       "tenseId": "future-simple",
       "tenseName": "Future Simple",
       "family": "FUTURE",
-      "prompt": "I open the window. -> [Transform]: Future with Will: Decision or Offer",
-      "blankTarget": "I will open the window.",
+      "prompt": "It's really hot in here. - Wait a second, I _____ the window.",
+      "blankTarget": "will open",
       "options": [
-        "I will to open the window.",
-        "I will opening the window.",
-        "I am open the window.",
-        "I will open the window."
+        "open",
+        "opened",
+        "have opened",
+        "will open"
       ],
       "answer": 3,
-      "signal": "Use will + base verb for a quick decision or an offer.",
-      "explanation": "'Will' does not change for any subject. The verb after 'will' is always in the base form.",
-      "vietnameseExplanation": "Dùng will + động từ nguyên mẫu khi quyết định ngay lúc nói hoặc đưa ra lời đề nghị. Dịch là \"sẽ\" hoặc \"để tôi\".",
+      "signal": "Wait a second",
+      "explanation": "The speaker decides now and offers to do it, so we use 'will'.",
+      "vietnameseExplanation": "Vừa nghe than nóng là đề nghị mở cửa ngay, tức là quyết định tức thì, nên dùng I'll open. 'I open' là lỗi rất hay gặp.",
       "source": "grammar.json"
     },
     {
@@ -1928,18 +1928,18 @@
       "tenseId": "future-simple",
       "tenseName": "Future Simple",
       "family": "FUTURE",
-      "prompt": "He will come to the meeting. -> [Transform]: Future with Will: Negative",
-      "blankTarget": "He will not come to the meeting.",
+      "prompt": "Take a coat, or you _____ cold later.",
+      "blankTarget": "will be",
       "options": [
-        "He will not come to the meeting.",
-        "He will not to come to the meeting.",
-        "He does not will come to the meeting.",
-        "He will not comes to the meeting."
+        "are",
+        "were",
+        "will be",
+        "have been"
       ],
-      "answer": 0,
-      "signal": "Put not after will. The short form is won't.",
-      "explanation": "We add 'not' after 'will'. The short form 'won't' is common in speaking.",
-      "vietnameseExplanation": "Phủ định với will: will not (won't) + động từ nguyên mẫu. Tiếng Việt dùng \"sẽ không\".",
+      "answer": 2,
+      "signal": "later",
+      "explanation": "We are saying what we think will happen later, so we use 'will be'.",
+      "vietnameseExplanation": "'Later' là chuyện sắp tới nên dùng will. 'Cold' là tính từ nên cần be: will be cold, không nói 'will cold'.",
       "source": "grammar.json"
     },
     {
@@ -1947,18 +1947,18 @@
       "tenseId": "future-simple",
       "tenseName": "Future Simple",
       "family": "FUTURE",
-      "prompt": "It will rain tomorrow. -> [Transform]: Future with Will: Question",
-      "blankTarget": "Will it rain tomorrow?",
+      "prompt": "_____ tomorrow? - I don't know. Let's check the weather.",
+      "blankTarget": "Will it rain",
       "options": [
-        "Does it will rain tomorrow?",
-        "Will it rain tomorrow?",
-        "Will it to rain tomorrow?",
-        "Will it rains tomorrow?"
+        "Does it rain",
+        "Did it rain",
+        "Will it rain",
+        "Has it rained"
       ],
-      "answer": 1,
-      "signal": "Put will before the subject.",
-      "explanation": "'Will' moves to the front. The main verb stays in the base form.",
-      "vietnameseExplanation": "Câu hỏi với will: đưa will lên trước chủ ngữ. Tiếng Việt thêm \"không\" ở cuối: \"Ngày mai trời sẽ mưa không?\"",
+      "answer": 2,
+      "signal": "tomorrow",
+      "explanation": "In a question about the future, 'will' goes before the subject and the verb has no -s.",
+      "vietnameseExplanation": "Hỏi về ngày mai thì đưa will lên trước it: Will it rain? Sau will, động từ giữ nguyên, không thêm s.",
       "source": "grammar.json"
     },
     {
@@ -1966,18 +1966,18 @@
       "tenseId": "present-continuous",
       "tenseName": "Present Continuous",
       "family": "PRESENT",
-      "prompt": "I meet my friend at six. -> [Transform]: Present Continuous for Future Plans",
-      "blankTarget": "I am meeting my friend at six tonight.",
+      "prompt": "I can't come tonight because I _____ my cousin at the airport at eight.",
+      "blankTarget": "am meeting",
       "options": [
-        "I meeting my friend at six tonight.",
-        "I will meeting my friend at six tonight.",
-        "I am meeting my friend at six tonight.",
-        "I am meet my friend at six tonight."
+        "am meeting",
+        "meet",
+        "met",
+        "have met"
       ],
-      "answer": 2,
-      "signal": "Use am, is or are + verb-ing with a future time for a fixed plan.",
-      "explanation": "The word 'tonight' shows the future. The plan is fixed, for example with a time or a place.",
-      "vietnameseExplanation": "Hiện tại tiếp diễn dùng cho kế hoạch đã sắp xếp trong tương lai gần, thường có từ chỉ thời gian như \"tonight\" hoặc \"tomorrow\". Tiếng Việt dùng \"sẽ\" hoặc \"định\".",
+      "answer": 0,
+      "signal": "tonight, at eight",
+      "explanation": "We use the present continuous for plans we have already arranged with someone.",
+      "vietnameseExplanation": "Lịch hẹn đã sắp xếp với người khác thì dùng am/is/are + V-ing dù là chuyện tương lai. Đừng nói 'I meet my cousin tonight'.",
       "source": "grammar.json"
     },
     {
@@ -1985,18 +1985,18 @@
       "tenseId": "present-continuous",
       "tenseName": "Present Continuous",
       "family": "PRESENT",
-      "prompt": "He is cooking dinner now. -> [Transform]: Present Continuous: Now vs Future Plan",
-      "blankTarget": "He is cooking dinner with his friends tomorrow.",
+      "prompt": "What _____ on Saturday evening? - Nothing yet. Do you want to see a film?",
+      "blankTarget": "are you doing",
       "options": [
-        "He cooks dinner with his friends tomorrow.",
-        "He is cook dinner with his friends tomorrow.",
-        "He has cooked dinner with his friends tomorrow.",
-        "He is cooking dinner with his friends tomorrow."
+        "do you do",
+        "did you do",
+        "have you done",
+        "are you doing"
       ],
       "answer": 3,
-      "signal": "Change the time word from now to a future time.",
-      "explanation": "With 'now', the action is happening at this moment. With 'tomorrow', it is a plan for the future.",
-      "vietnameseExplanation": "Cùng một cấu trúc is cooking, nhưng now chỉ việc đang xảy ra, còn tomorrow chỉ kế hoạch tương lai. Thời gian trong câu quyết định nghĩa.",
+      "signal": "on Saturday evening, Nothing yet",
+      "explanation": "This asks about a plan for one evening in the future. 'What do you do?' asks about habits or a job.",
+      "vietnameseExplanation": "Hỏi bạn bè có kế hoạch gì chưa thì nói 'What are you doing on...?'. 'What do you do?' lại là hỏi về nghề nghiệp hoặc thói quen.",
       "source": "grammar.json"
     },
     {
@@ -2004,18 +2004,18 @@
       "tenseId": "present-perfect",
       "tenseName": "Present Perfect",
       "family": "PRESENT",
-      "prompt": "I lost my keys, so I can't open the door. -> [Transform]: Present Perfect: Result Now",
-      "blankTarget": "I have lost my keys, so I can't open the door.",
+      "prompt": "I _____ my keys, so I can't open the door. Can you help me look for them?",
+      "blankTarget": "have lost",
       "options": [
-        "I have lost my keys, so I can't open the door.",
-        "I has lost my keys, so I can't open the door.",
-        "I have lose my keys, so I can't open the door.",
-        "I am lost my keys, so I can't open the door."
+        "had lost",
+        "lose",
+        "was losing",
+        "have lost"
       ],
-      "answer": 0,
-      "signal": "Past action with a result that matters now uses have/has + past participle.",
-      "explanation": "The keys are still missing now, so the speaker uses the present perfect. The result is connected to the present.",
-      "vietnameseExplanation": "Hiện tại hoàn thành: hành động trong quá khứ nhưng kết quả còn ở hiện tại. Tiếng Việt dùng 'đã' cho mọi thì quá khứ, còn tiếng Anh phải chọn: 'have lost' (còn ảnh hưởng bây giờ) khác 'lost' (chỉ kể chuyện đã qua).",
+      "answer": 3,
+      "signal": "I can't open the door (result now)",
+      "explanation": "The keys are still missing, so the past action matters now. That is why we use the present perfect.",
+      "vietnameseExplanation": "Chìa khóa vẫn chưa tìm thấy, hậu quả còn ở hiện tại nên dùng have lost. Had lost chỉ dùng khi kể một câu chuyện trong quá khứ.",
       "source": "grammar.json"
     },
     {
@@ -2023,18 +2023,18 @@
       "tenseId": "present-perfect",
       "tenseName": "Present Perfect",
       "family": "PRESENT",
-      "prompt": "I started living here five years ago. -> [Transform]: Present Perfect with 'for'",
-      "blankTarget": "I have lived here for five years.",
+      "prompt": "We _____ in this flat for five years, and we still love it.",
+      "blankTarget": "have lived",
       "options": [
-        "I has lived here for five years.",
-        "I have lived here for five years.",
-        "I have lived here since five years.",
-        "I am living here for five years."
+        "live",
+        "have lived",
+        "are living",
+        "had lived"
       ],
       "answer": 1,
-      "signal": "'For' + a length of time shows how long a situation has continued until now.",
-      "explanation": "The situation started in the past and continues now. 'For five years' tells us the length of time.",
-      "vietnameseExplanation": "Dùng 'for' + khoảng thời gian (for five years = được năm năm). Tiếng Việt nói 'sống ở đây được năm năm' nên dễ dùng thì quá khứ; tiếng Anh dùng have + V3 vì việc vẫn tiếp diễn.",
+      "signal": "for five years, still",
+      "explanation": "They moved in five years ago and are still there, so we use the present perfect with 'for'.",
+      "vietnameseExplanation": "Bắt đầu từ trước và đến nay vẫn ở thì dùng have lived. Người Việt hay nói 'we live here for five years', câu này sai thì.",
       "source": "grammar.json"
     },
     {
@@ -2042,18 +2042,18 @@
       "tenseId": "present-perfect",
       "tenseName": "Present Perfect",
       "family": "PRESENT",
-      "prompt": "She began working at the bank in 2019. -> [Transform]: Present Perfect with 'since'",
-      "blankTarget": "She has worked at the bank since 2019.",
+      "prompt": "My aunt _____ at the same bank since 2019.",
+      "blankTarget": "has worked",
       "options": [
-        "She has worked at the bank for 2019.",
-        "She have worked at the bank since 2019.",
-        "She has worked at the bank since 2019.",
-        "She is working at the bank since 2019."
+        "has worked",
+        "works",
+        "worked",
+        "is working"
       ],
-      "answer": 2,
-      "signal": "'Since' + a starting point in time shows when a situation began.",
-      "explanation": "The job began in 2019 and she still works there. 'Since' points to the start, not the length.",
-      "vietnameseExplanation": "Dùng 'since' + mốc thời gian (since 2019 = từ năm 2019). Khác với 'for' (khoảng thời gian), 'since' chỉ điểm bắt đầu. Tiếng Việt đều nói 'từ/được', nhưng tiếng Anh phải phân biệt hai từ này.",
+      "answer": 0,
+      "signal": "since 2019",
+      "explanation": "'Since' + a starting point tells us the action continues until now, so we use the present perfect.",
+      "vietnameseExplanation": "'Since 2019' là từ 2019 đến nay nên dùng has worked. Đừng dùng works hay is working dù tiếng Việt nói 'đang làm từ 2019'.",
       "source": "grammar.json"
     },
     {
@@ -2061,18 +2061,18 @@
       "tenseId": "present-perfect",
       "tenseName": "Present Perfect",
       "family": "PRESENT",
-      "prompt": "He arrived a minute ago. -> [Transform]: Present Perfect with 'just'",
-      "blankTarget": "He has just arrived.",
+      "prompt": "Can I call you back? My parents _____, and I need to open the door.",
+      "blankTarget": "have just arrived",
       "options": [
-        "He have just arrived.",
-        "He just has arrived.",
-        "He is just arrived.",
-        "He has just arrived."
+        "had just arrived",
+        "just arrive",
+        "have just arrived",
+        "will just arrive"
       ],
-      "answer": 3,
-      "signal": "'Just' between have/has and the participle means a very recent action.",
-      "explanation": "The action finished a very short time ago. 'Just' goes after has and before the participle.",
-      "vietnameseExplanation": "'Just' nghĩa là 'vừa mới'. Đặt giữa have/has và V3: 'has just arrived' (vừa mới đến). Tiếng Việt đặt 'vừa mới' trước động từ, tiếng Anh cũng đặt trước động từ chính nhưng sau trợ động từ.",
+      "answer": 2,
+      "signal": "just, I need to",
+      "explanation": "They arrived a moment ago and are at the door now, so we use 'have just' + past participle.",
+      "vietnameseExplanation": "Bố mẹ vừa đến và đang đứng ngoài cửa, nên dùng have just arrived. 'Just' đứng giữa have và V3.",
       "source": "grammar.json"
     },
     {
@@ -2080,18 +2080,18 @@
       "tenseId": "present-perfect",
       "tenseName": "Present Perfect",
       "family": "PRESENT",
-      "prompt": "I don't need to cook because my brother cooked dinner earlier. -> [Transform]: Present Perfect with 'already'",
-      "blankTarget": "I don't need to cook because my brother has already cooked dinner.",
+      "prompt": "You don't need to cook. I _____ a pizza, and it's on its way.",
+      "blankTarget": "have already ordered",
       "options": [
-        "I don't need to cook because my brother has already cooked dinner.",
-        "I don't need to cook because my brother have already cooked dinner.",
-        "I don't need to cook because my brother already has cooked dinner.",
-        "I don't need to cook because my brother has cooked already dinner."
+        "had already ordered",
+        "have already ordered",
+        "already order",
+        "was already ordering"
       ],
-      "answer": 0,
-      "signal": "'Already' in a positive sentence shows something happened sooner than expected.",
-      "explanation": "The dinner is ready now, so no cooking is needed. 'Already' stresses that it is done.",
-      "vietnameseExplanation": "'Already' nghĩa là 'đã... rồi' trong câu khẳng định, nhấn mạnh việc xong sớm hơn dự kiến. Đặt giữa have/has và V3. Tiếng Việt có 'đã... rồi' bao quanh động từ, tiếng Anh chỉ cần một từ 'already'.",
+      "answer": 1,
+      "signal": "already, it's on its way",
+      "explanation": "The pizza is coming now because of something I did before. 'Already' shows it is done.",
+      "vietnameseExplanation": "Đã đặt pizza rồi và bây giờ bánh đang được giao, nên dùng have already + V3. 'Already' nghĩa là 'rồi', đứng sau have.",
       "source": "grammar.json"
     },
     {
@@ -2099,18 +2099,18 @@
       "tenseId": "present-perfect",
       "tenseName": "Present Perfect",
       "family": "PRESENT",
-      "prompt": "Did you finish the report? -> [Transform]: Present Perfect with 'yet'",
-      "blankTarget": "Have you finished the report yet?",
+      "prompt": "_____ your homework yet? - No, I still have two questions left.",
+      "blankTarget": "Have you finished",
       "options": [
-        "Have you finish the report yet?",
-        "Have you finished the report yet?",
-        "Did you finish the report yet?",
-        "Have you yet finished the report?"
+        "Had you finished",
+        "Do you finish",
+        "Are you finishing",
+        "Have you finished"
       ],
-      "answer": 1,
-      "signal": "'Yet' at the end of a question or negative sentence asks about something expected.",
-      "explanation": "The speaker expects the report to be done soon. 'Yet' goes at the end of the question.",
-      "vietnameseExplanation": "'Yet' dùng trong câu hỏi và câu phủ định, nghĩa là 'chưa/đã... chưa', đặt ở cuối câu. Ví dụ: 'Have you finished yet?' (Bạn xong chưa?), 'I haven't finished yet' (Tôi chưa xong).",
+      "answer": 3,
+      "signal": "yet, still",
+      "explanation": "'Yet' at the end of a question asks if something is done by now, so we use the present perfect.",
+      "vietnameseExplanation": "Hỏi '...xong chưa?' thì dùng Have you + V3 ... yet? Từ 'yet' đứng cuối câu, giống chữ 'chưa' trong tiếng Việt.",
       "source": "grammar.json"
     },
     {
@@ -2118,18 +2118,18 @@
       "tenseId": "present-perfect",
       "tenseName": "Present Perfect",
       "family": "PRESENT",
-      "prompt": "This is my first time eating sushi. -> [Transform]: Present Perfect for Life Experience",
-      "blankTarget": "I have never eaten sushi before.",
+      "prompt": "I _____ snow before, so I'm really excited about this trip.",
+      "blankTarget": "have never seen",
       "options": [
-        "I has never eaten sushi before.",
-        "I have ever eaten sushi before.",
-        "I have never eaten sushi before.",
-        "I haven't never eaten sushi before."
+        "had never seen",
+        "have never seen",
+        "never see",
+        "am never seeing"
       ],
-      "answer": 2,
-      "signal": "'Never' with the present perfect talks about life experience up to now.",
-      "explanation": "The sentence talks about all of the speaker's life until now. No exact time is given.",
-      "vietnameseExplanation": "Dùng have/has + V3 với 'never/ever' để nói về kinh nghiệm sống ('chưa từng', 'đã từng'). Tiếng Việt dùng 'chưa từng/đã từng', tiếng Anh không nêu thời điểm cụ thể.",
+      "answer": 1,
+      "signal": "never, before, I'm excited",
+      "explanation": "We use the present perfect for experiences in our life until now.",
+      "vietnameseExplanation": "Kể trải nghiệm từ trước đến giờ thì dùng have never + V3. Never đã mang nghĩa 'không' rồi nên đừng thêm not.",
       "source": "grammar.json"
     },
     {
@@ -2137,19 +2137,379 @@
       "tenseId": "present-perfect-continuous",
       "tenseName": "Present Perfect Continuous",
       "family": "PRESENT",
-      "prompt": "I started waiting for the bus at six, and I am still waiting. -> [Transform]: Present Perfect Continuous",
-      "blankTarget": "I have been waiting for the bus since six.",
+      "prompt": "You _____ since six o'clock this morning. Please take a break!",
+      "blankTarget": "have been working",
       "options": [
-        "I has been waiting for the bus since six.",
-        "I have waited for the bus since six.",
-        "I am waiting for the bus since six.",
-        "I have been waiting for the bus since six."
+        "are working",
+        "work",
+        "had been working",
+        "have been working"
       ],
       "answer": 3,
-      "signal": "Have/has been + verb-ing shows an action that began in the past and is still happening.",
-      "explanation": "The waiting began at six and has not stopped. The continuous form shows the action is still in progress.",
-      "vietnameseExplanation": "Hiện tại hoàn thành tiếp diễn nhấn mạnh hành động kéo dài liên tục đến bây giờ, như 'đang... mãi từ...'. Cấu trúc: have/has been + V-ing, thường đi với for/since.",
+      "signal": "since six o'clock",
+      "explanation": "The work started at six and is still going on. 'Since' needs a perfect tense here.",
+      "vietnameseExplanation": "Làm liên tục từ sáu giờ đến giờ thì dùng have been working. Tiếng Việt nói 'đang làm từ 6 giờ' nên nhiều bạn dùng nhầm are working.",
       "source": "grammar.json"
+    },
+    {
+      "id": "q-pres-con-5",
+      "tenseId": "present-continuous",
+      "tenseName": "Present Continuous",
+      "family": "PRESENT",
+      "prompt": "My sister _____ with us this month while her flat is being painted.",
+      "blankTarget": "is staying",
+      "options": [
+        "stays",
+        "stay",
+        "is staying",
+        "had stayed"
+      ],
+      "answer": 2,
+      "signal": "this month, while her flat is being painted",
+      "explanation": "She doesn't normally live here. It is a temporary situation, so we use the present continuous.",
+      "vietnameseExplanation": "Chị ấy chỉ ở nhờ trong tháng này, tức là tạm thời, nên dùng is staying. Nếu ở lâu dài thì mới nói 'she lives with us'."
+    },
+    {
+      "id": "q-pres-con-6",
+      "tenseId": "present-continuous",
+      "tenseName": "Present Continuous",
+      "family": "PRESENT",
+      "prompt": "Why _____ that heavy coat now? It's 35 degrees!",
+      "blankTarget": "are you wearing",
+      "options": [
+        "do you wear",
+        "did you wear",
+        "are you wearing",
+        "have you worn"
+      ],
+      "answer": 2,
+      "signal": "now",
+      "explanation": "We are talking about what the person has on at this moment, so we use the present continuous.",
+      "vietnameseExplanation": "Đang mặc trên người ngay lúc này thì dùng are you wearing. 'Do you wear' là hỏi thói quen ăn mặc nói chung."
+    },
+    {
+      "id": "q-pres-con-7",
+      "tenseId": "present-continuous",
+      "tenseName": "Present Continuous",
+      "family": "PRESENT",
+      "prompt": "Sorry, I can't talk now. I _____ dinner, and the oil is very hot.",
+      "blankTarget": "am cooking",
+      "options": [
+        "am cooking",
+        "cook",
+        "cooked",
+        "have cooked"
+      ],
+      "answer": 0,
+      "signal": "now",
+      "explanation": "The person is in the middle of cooking, so we use 'am' + -ing.",
+      "vietnameseExplanation": "Người nói đang nấu dở tay nên dùng am cooking. Nhớ đủ hai phần: am và V-ing, đừng nói 'I cooking'."
+    },
+    {
+      "id": "q-pres-pfc-8",
+      "tenseId": "present-perfect-continuous",
+      "tenseName": "Present Perfect Continuous",
+      "family": "PRESENT",
+      "prompt": "I _____ emails all day, and I've still got ten left to answer.",
+      "blankTarget": "have been writing",
+      "options": [
+        "am writing",
+        "write",
+        "have been writing",
+        "will be writing"
+      ],
+      "answer": 2,
+      "signal": "all day, still",
+      "explanation": "'All day' shows how long the activity has lasted until now, so we use the present perfect continuous.",
+      "vietnameseExplanation": "'All day' nhấn mạnh việc kéo dài cả ngày đến giờ, nên dùng have been writing. Nếu nói số lượng đã xong thì dùng 'I have written ten emails'."
+    },
+    {
+      "id": "q-past-con-4",
+      "tenseId": "past-continuous",
+      "tenseName": "Past Continuous",
+      "family": "PAST",
+      "prompt": "When I looked out of the window at six this morning, it _____.",
+      "blankTarget": "was raining",
+      "options": [
+        "rained",
+        "was raining",
+        "is raining",
+        "has rained"
+      ],
+      "answer": 1,
+      "signal": "When I looked, at six this morning",
+      "explanation": "The rain was already in progress when I looked. 'It rained' would mean it started after I looked.",
+      "vietnameseExplanation": "Lúc nhìn ra thì trời đang mưa sẵn rồi, nên dùng was raining. Nói 'it rained' nghe như tôi nhìn xong thì trời mới mưa."
+    },
+    {
+      "id": "q-past-con-5",
+      "tenseId": "past-continuous",
+      "tenseName": "Past Continuous",
+      "family": "PAST",
+      "prompt": "Why didn't you answer my call at ten last night? - Sorry, I _____.",
+      "blankTarget": "was sleeping",
+      "options": [
+        "am sleeping",
+        "have slept",
+        "sleep",
+        "was sleeping"
+      ],
+      "answer": 3,
+      "signal": "at ten last night",
+      "explanation": "The person was asleep at the time of the call, so we use the past continuous.",
+      "vietnameseExplanation": "Lúc điện thoại reo thì đang ngủ, nên nói I was sleeping. Tiếng Việt chỉ có 'đang ngủ', nhưng tiếng Anh phải đổi am thành was."
+    },
+    {
+      "id": "q-past-con-6",
+      "tenseId": "past-continuous",
+      "tenseName": "Past Continuous",
+      "family": "PAST",
+      "prompt": "Minh fell off his bike because he _____ at his phone.",
+      "blankTarget": "was looking",
+      "options": [
+        "is looking",
+        "was looking",
+        "has looked",
+        "looks"
+      ],
+      "answer": 1,
+      "signal": "fell",
+      "explanation": "He was in the middle of looking at his phone when he fell, so we use the past continuous.",
+      "vietnameseExplanation": "'Fell' là quá khứ, và lúc ngã thì Minh đang nhìn điện thoại, nên dùng was looking."
+    },
+    {
+      "id": "q-past-con-7",
+      "tenseId": "past-continuous",
+      "tenseName": "Past Continuous",
+      "family": "PAST",
+      "prompt": "When the teacher walked in, two students _____ on their desks.",
+      "blankTarget": "were standing",
+      "options": [
+        "were standing",
+        "are standing",
+        "have stood",
+        "was standing"
+      ],
+      "answer": 0,
+      "signal": "When the teacher walked in",
+      "explanation": "They were already on the desks when the teacher came in. 'Two students' needs 'were'.",
+      "vietnameseExplanation": "Giáo viên bước vào thì hai bạn đang đứng trên bàn sẵn rồi, nên dùng were standing. Số nhiều đi với were."
+    },
+    {
+      "id": "q-past-prf-8",
+      "tenseId": "past-perfect",
+      "tenseName": "Past Perfect",
+      "family": "PAST",
+      "prompt": "After they _____ dinner, they went for a walk by the river.",
+      "blankTarget": "had finished",
+      "options": [
+        "had finished",
+        "have finished",
+        "finish",
+        "are finishing"
+      ],
+      "answer": 0,
+      "signal": "After, went",
+      "explanation": "Dinner ended first and the walk came second. 'Went' shows that the story is in the past.",
+      "vietnameseExplanation": "Ăn xong rồi mới đi dạo, và 'went' là quá khứ, nên việc trước dùng had finished. Have finished không hợp với went."
+    },
+    {
+      "id": "q-past-prf-9",
+      "tenseId": "past-perfect",
+      "tenseName": "Past Perfect",
+      "family": "PAST",
+      "prompt": "Yuki knew the city well because she _____ there twice before.",
+      "blankTarget": "had been",
+      "options": [
+        "has been",
+        "is",
+        "will be",
+        "had been"
+      ],
+      "answer": 3,
+      "signal": "knew, twice before",
+      "explanation": "Her two visits happened before that past moment, so we use the past perfect.",
+      "vietnameseExplanation": "'Knew' ở quá khứ, hai lần ghé thăm lại còn trước đó nữa, nên dùng had been. Nếu là 'Yuki knows...' thì mới dùng has been."
+    },
+    {
+      "id": "q-past-pfc-8",
+      "tenseId": "past-perfect-continuous",
+      "tenseName": "Past Perfect Continuous",
+      "family": "PAST",
+      "prompt": "When I met Priya, she _____ Vietnamese for only six months, but she spoke it very well.",
+      "blankTarget": "had been learning",
+      "options": [
+        "has been learning",
+        "had been learning",
+        "is learning",
+        "learns"
+      ],
+      "answer": 1,
+      "signal": "When I met, for only six months",
+      "explanation": "Her six months of learning came before the day we met, so we use had been + -ing.",
+      "vietnameseExplanation": "Lúc tôi gặp Priya thì bạn ấy đã học được sáu tháng. Mốc 'met' ở quá khứ nên dùng had been learning."
+    },
+    {
+      "id": "q-past-pfc-9",
+      "tenseId": "past-perfect-continuous",
+      "tenseName": "Past Perfect Continuous",
+      "family": "PAST",
+      "prompt": "The roads were slippery because it _____ since the night before.",
+      "blankTarget": "had been raining",
+      "options": [
+        "has been raining",
+        "is raining",
+        "rains",
+        "had been raining"
+      ],
+      "answer": 3,
+      "signal": "were, since the night before",
+      "explanation": "'The night before' is the night before a past day, so we use the past perfect continuous.",
+      "vietnameseExplanation": "'The night before' là đêm hôm trước của một ngày trong quá khứ, nên dùng had been raining. Nếu là 'since last night' và đường đang trơn thì dùng has been."
+    },
+    {
+      "id": "q-fut-con-8",
+      "tenseId": "future-continuous",
+      "tenseName": "Future Continuous",
+      "family": "FUTURE",
+      "prompt": "It'll be easy to find me at the party tonight. I _____ a bright yellow dress.",
+      "blankTarget": "will be wearing",
+      "options": [
+        "will be wearing",
+        "wear",
+        "wore",
+        "have worn"
+      ],
+      "answer": 0,
+      "signal": "It'll be, tonight",
+      "explanation": "The speaker describes what they will have on during the party, so we use will be + -ing.",
+      "vietnameseExplanation": "Tả lúc ở bữa tiệc tối nay sẽ đang mặc gì thì nói I'll be wearing. Tiếng Việt hay nói gọn 'tối nay tôi mặc...', nhưng 'I wear' là sai."
+    },
+    {
+      "id": "q-fut-con-9",
+      "tenseId": "future-continuous",
+      "tenseName": "Future Continuous",
+      "family": "FUTURE",
+      "prompt": "We can't come at seven tomorrow because we _____ dinner with my grandparents at that time.",
+      "blankTarget": "will be having",
+      "options": [
+        "had",
+        "have had",
+        "will be having",
+        "will have had"
+      ],
+      "answer": 2,
+      "signal": "at seven tomorrow, at that time",
+      "explanation": "Dinner will be in progress at seven. 'Will have had' would mean dinner is already finished.",
+      "vietnameseExplanation": "Bảy giờ mai là đang ăn tối, nên dùng will be having. Will have had nghĩa là đã ăn xong rồi, vậy thì vẫn đến được."
+    },
+    {
+      "id": "q-fut-prf-8",
+      "tenseId": "future-perfect",
+      "tenseName": "Future Perfect",
+      "family": "FUTURE",
+      "prompt": "If Tom keeps running every day, he _____ over 500 kilometres by the end of the year.",
+      "blankTarget": "will have run",
+      "options": [
+        "will have run",
+        "has run",
+        "ran",
+        "had run"
+      ],
+      "answer": 0,
+      "signal": "by the end of the year",
+      "explanation": "We count the total up to a future time, so we use the future perfect.",
+      "vietnameseExplanation": "Cộng dồn đến cuối năm được bao nhiêu thì dùng will have + V3. V3 của run vẫn là run, không phải ran."
+    },
+    {
+      "id": "q-fut-prf-9",
+      "tenseId": "future-perfect",
+      "tenseName": "Future Perfect",
+      "family": "FUTURE",
+      "prompt": "When we meet again next June, you _____ from university!",
+      "blankTarget": "will have graduated",
+      "options": [
+        "have graduated",
+        "graduated",
+        "had graduated",
+        "will have graduated"
+      ],
+      "answer": 3,
+      "signal": "next June",
+      "explanation": "The graduation will happen before we meet, so it is already complete at that future time.",
+      "vietnameseExplanation": "Tháng Sáu tới gặp lại thì bạn đã tốt nghiệp rồi, nên dùng will have graduated. Nhớ giữ have với mọi chủ ngữ, không đổi thành has."
+    },
+    {
+      "id": "q-fut-pfc-8",
+      "tenseId": "future-perfect-continuous",
+      "tenseName": "Future Perfect Continuous",
+      "family": "FUTURE",
+      "prompt": "It's ten to three. At three o'clock, I _____ for this bus for a whole hour!",
+      "blankTarget": "will have been waiting",
+      "options": [
+        "have been waiting",
+        "am waiting",
+        "will have been waiting",
+        "was waiting"
+      ],
+      "answer": 2,
+      "signal": "At three o'clock, for a whole hour",
+      "explanation": "It is not three o'clock yet. The full hour will be complete in ten minutes.",
+      "vietnameseExplanation": "Bây giờ là ba giờ kém mười, đến ba giờ mới đủ một tiếng, nên dùng will have been waiting. Have been waiting chỉ tính đến lúc này."
+    },
+    {
+      "id": "q-fut-pfc-9",
+      "tenseId": "future-perfect-continuous",
+      "tenseName": "Future Perfect Continuous",
+      "family": "FUTURE",
+      "prompt": "By next Christmas, our neighbours _____ their house for two years, and it still won't be ready.",
+      "blankTarget": "will have been building",
+      "options": [
+        "will have been building",
+        "have been building",
+        "are building",
+        "had been building"
+      ],
+      "answer": 0,
+      "signal": "By next Christmas, for two years",
+      "explanation": "The building work will still be going on, and we count the time up to next Christmas.",
+      "vietnameseExplanation": "Tính đến Giáng sinh tới là xây hai năm mà vẫn chưa xong. Việc còn tiếp diễn nên dùng will have been building."
+    },
+    {
+      "id": "q-fut-pfc-10",
+      "tenseId": "future-perfect-continuous",
+      "tenseName": "Future Perfect Continuous",
+      "family": "FUTURE",
+      "prompt": "You'll be tired when you arrive tomorrow because you _____ for fifteen hours.",
+      "blankTarget": "will have been travelling",
+      "options": [
+        "were travelling",
+        "are travelling",
+        "had been travelling",
+        "will have been travelling"
+      ],
+      "answer": 3,
+      "signal": "when you arrive tomorrow, for fifteen hours",
+      "explanation": "The long trip will come just before a future moment and explains why you will be tired.",
+      "vietnameseExplanation": "Đi suốt mười lăm tiếng rồi mới tới nơi nên sẽ mệt. Nguyên nhân kéo dài trước một mốc tương lai thì dùng will have been travelling."
+    },
+    {
+      "id": "q-fut-pfc-11",
+      "tenseId": "future-perfect-continuous",
+      "tenseName": "Future Perfect Continuous",
+      "family": "FUTURE",
+      "prompt": "By the end of tomorrow's concert, the band _____ for almost three hours.",
+      "blankTarget": "will have been playing",
+      "options": [
+        "has been playing",
+        "will have been playing",
+        "is playing",
+        "had been playing"
+      ],
+      "answer": 1,
+      "signal": "By the end of tomorrow's concert, for almost three hours",
+      "explanation": "We count the playing time up to a future moment: the end of tomorrow's concert.",
+      "vietnameseExplanation": "Tính đến lúc buổi diễn ngày mai kết thúc là chơi gần ba tiếng. Dù chủ ngữ là the band, sau will luôn là have, không phải has."
     }
   ]
 }

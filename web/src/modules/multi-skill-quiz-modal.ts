@@ -429,6 +429,7 @@ export class MultiSkillQuizModal {
   private currentStageIndex = 0; // 0..4 (corresponds to STAGES[0..4])
   private stageQuestionIndex = 0; // 0..2 (3 questions per stage)
   private currentStageQuestions: DiagnosticQuestionItem[] = [];
+  private levelRange: [number, number] = [0, CEFR_ORDER.length - 1];
 
   // Calibrated results per skill
   private calibratedLevels: Record<SkillId, Cefr>;
@@ -653,27 +654,27 @@ export class MultiSkillQuizModal {
     this.renderQuestion();
   }
 
+  /** Each stage narrows a level range: right moves the next question up, wrong moves it down. */
   private loadStageQuestions(stageIdx: number): void {
-    const stageNum = stageIdx + 1;
-    const pool = this.questionsByStage.get(stageNum) || [];
+    this.levelRange = [0, CEFR_ORDER.length - 1];
+    const first = this.pickQuestion(stageIdx, cefrIndex('B1'));
+    this.currentStageQuestions = first ? [first] : [];
+  }
 
-    // Select 3 questions across the CEFR spectrum:
-    // 1. A2/B1 tier (Elementary/Intermediate)
-    // 2. B2 tier (Upper-Intermediate)
-    // 3. C1/C2 tier (Advanced/Mastery)
-    const lower = pool.filter(q => q.level === 'A1' || q.level === 'A2' || q.level === 'B1');
-    const mid = pool.filter(q => q.level === 'B2');
-    const upper = pool.filter(q => q.level === 'C1' || q.level === 'C2');
+  private queueNextQuestion(isCorrect: boolean, level: Cefr): void {
+    const asked = cefrIndex(level);
+    const [low, high] = this.levelRange;
+    this.levelRange = isCorrect ? [Math.max(low, asked), high] : [low, Math.max(low, asked - 1)];
+    const [newLow, newHigh] = this.levelRange;
+    if (newLow >= newHigh || this.currentStageQuestions.length >= 3) return;
+    const next = this.pickQuestion(this.currentStageIndex, Math.ceil((newLow + newHigh) / 2));
+    if (next) this.currentStageQuestions.push(next);
+  }
 
-    const q1 = lower.length > 0 ? lower[Math.floor(Math.random() * lower.length)] : pool[0];
-    const q2 = mid.length > 0 ? mid[Math.floor(Math.random() * mid.length)] : pool[Math.min(1, pool.length - 1)];
-    const q3 = upper.length > 0 ? upper[Math.floor(Math.random() * upper.length)] : pool[Math.min(2, pool.length - 1)];
-
-    this.currentStageQuestions = [q1, q2, q3].filter(Boolean);
-    if (this.currentStageQuestions.length === 0) {
-      // resile to any 3 items from pool
-      this.currentStageQuestions = pool.slice(0, 3);
-    }
+  private pickQuestion(stageIdx: number, levelIdx: number): DiagnosticQuestionItem | undefined {
+    const pool = this.questionsByStage.get(STAGES[stageIdx].stageNumber) ?? [];
+    const atLevel = pool.filter(q => q.level === CEFR_ORDER[levelIdx]);
+    return atLevel[Math.floor(Math.random() * atLevel.length)];
   }
 
   private renderQuestion(): void {
@@ -844,6 +845,7 @@ export class MultiSkillQuizModal {
       mode: 'practice'
     }, chosen ?? scope ?? undefined);
 
+    this.queueNextQuestion(isCorrect, q.level as Cefr);
     this.stageQuestionIndex++;
     if (this.stageQuestionIndex >= this.currentStageQuestions.length) {
       // Stage finished
@@ -859,11 +861,9 @@ export class MultiSkillQuizModal {
     this.activeListeningComponent?.teardown();
     this.activeListeningComponent = null;
 
-    // Calibrate this stage's skill level based on correct answers
+    // The range has closed on the highest level answered correctly
     const stageDef = STAGES[this.currentStageIndex];
-    const correct = this.stageCorrectCounts[this.currentStageIndex] || 0;
-    const calibrated = this.resolveSkillCefr(stageDef.skillId, correct);
-    this.calibratedLevels[stageDef.skillId] = calibrated;
+    this.calibratedLevels[stageDef.skillId] = CEFR_ORDER[this.levelRange[0]];
 
     AudioSynthesizer.play('stage-fanfare');
 
@@ -885,18 +885,6 @@ export class MultiSkillQuizModal {
       AudioSynthesizer.play('radar-reveal');
       this.renderRadarResults();
     }
-  }
-
-  private resolveSkillCefr(_skill: SkillId, correctCount: number): Cefr {
-    // 3 questions asked:
-    // 3 correct -> C2 (Mastery)
-    // 2 correct -> C1 (Effective Operational Proficiency)
-    // 1 correct -> B1 (Intermediate)
-    // 0 correct -> A1 (Breakthrough)
-    if (correctCount >= 3) return 'C2';
-    if (correctCount === 2) return 'C1';
-    if (correctCount === 1) return 'B1';
-    return 'A1';
   }
 
   public playSpeechPrompt(text: string, rate?: number): void {

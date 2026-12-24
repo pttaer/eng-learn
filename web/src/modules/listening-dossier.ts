@@ -5,13 +5,22 @@ import { icon } from '../utils/icons';
 import { SRSEngine } from '../core/srs-engine';
 import { StorageManager } from '../utils/storage';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
+import { DialoguePlayer, DialogueTurn } from '../core/dialogue-player';
 import listeningData from '../assets/data/listening.json';
-import { t } from '../core/i18n';
+import { getLocale, t } from '../core/i18n';
 import { openBottomSheet, renderOverflowButton } from '../core/mobile-ui-kit';
 import { attachTapContent } from '../core/gesture-kit';
 import { illustration } from '../utils/illustrations';
 
-export type ListeningMode = 'passive' | 'cloze';
+export type ListeningMode = 'passive' | 'cloze' | 'quiz';
+
+export interface ListeningQuestion {
+  q: string;
+  options: string[];
+  answer: number;
+  why: string;
+  whyVi: string;
+}
 
 export interface ClozeToken {
   type: 'text' | 'blank';
@@ -29,6 +38,8 @@ export interface ListeningPassage {
   ipa: string;
   traps: string;
   clozeGaps?: string[];
+  turns?: DialogueTurn[];
+  questions?: ListeningQuestion[];
 }
 
 const STOP_WORDS = new Set([
@@ -41,13 +52,21 @@ const STOP_WORDS = new Set([
   'same', 'than', 'too', 'very', 'can', 'will', 'just', 'should', 'now'
 ]);
 
+const NUMBER_WORDS: Record<string, string> = Object.fromEntries([
+  ...'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'
+    .split(' ').map((word, i) => [String(i), word]),
+  ...'thirty forty fifty sixty seventy eighty ninety'.split(' ').map((word, i) => [String((i + 3) * 10), word]),
+]);
+
+/** Compares words the way a listener would: "15" and "fifteen" are the same answer. */
 export function cleanListeningWord(text: string): string {
-  return text
+  const word = text
     .trim()
     .toLowerCase()
     .replace(/[’‘]/g, "'")
     .replace(/[“”]/g, '"')
     .replace(/[^a-z0-9']/g, '');
+  return NUMBER_WORDS[word] ?? word;
 }
 
 /**
@@ -129,9 +148,10 @@ export class ListeningDossier {
   private activeLevel: Cefr;
   private currentIndex: number = 0;
   private currentCardHandle: any = null;
-  private currentMode: ListeningMode = 'passive';
+  private currentMode: ListeningMode = 'quiz';
   private playbackSpeed: number = 1.0; // 0.8x, 1.0x, 1.2x
   private userGapInputs: Map<number, string> = new Map();
+  private quizAnswers: Map<string, number> = new Map();
   private completedPassages: Set<string> = new Set();
   public onBatchComplete?: () => void;
 
@@ -152,9 +172,32 @@ export class ListeningDossier {
   }
 
   private applyLevel(): void {
-    this.passages = this.allPassages.filter(p => p.cefrLevel === this.activeLevel);
+    DialoguePlayer.stop();
+    // Conversations with questions come first; single sentences follow
+    const atLevel = this.allPassages.filter(p => p.cefrLevel === this.activeLevel);
+    this.passages = [...atLevel.filter(p => p.questions?.length), ...atLevel.filter(p => !p.questions?.length)];
     this.currentIndex = 0;
     this.userGapInputs.clear();
+  }
+
+  /** Passages without questions fall back to free listening. */
+  private get shownMode(): ListeningMode {
+    const hasQuestions = Boolean(this.passages[this.currentIndex]?.questions?.length);
+    return this.currentMode === 'quiz' && !hasQuestions ? 'passive' : this.currentMode;
+  }
+
+  private modeLabel(mode: ListeningMode): string {
+    if (mode === 'quiz') return t('listening.quiz_mode');
+    return mode === 'cloze' ? t('listening.cloze_transcription') : t('listening.passive_passages');
+  }
+
+  private playPassage(item: ListeningPassage, rate: number): void {
+    if (item.turns?.length) {
+      DialoguePlayer.play(item.turns, rate);
+    } else {
+      DialoguePlayer.stop();
+      AudioSynthesizer.speak(item.audioText, rate);
+    }
   }
 
   public setMode(mode: ListeningMode): void {
@@ -239,12 +282,12 @@ export class ListeningDossier {
             ${t('listening.title')} · ${t('listening.active_transcription')}
           </span>
           <h2 style="margin: 0; font-size: var(--font-h3, 16px); font-weight: 700; color: var(--ink-primary); line-height: 1.3;">
-            ${this.currentMode === 'cloze' ? t('listening.cloze_transcription') : t('listening.passive_passages')}
+            ${this.modeLabel(this.currentMode)}
           </h2>
           <div style="font-size: var(--font-kicker); color: var(--ink-secondary); display: flex; gap: 8px; flex-wrap: wrap;">
             <span>CEFR ${this.activeLevel}</span>
             <span>•</span>
-            <span>${this.currentMode === 'cloze' ? t('listening.active_cloze') : t('listening.three_pass_protocol')}</span>
+            <span>${this.currentMode === 'cloze' ? t('listening.active_cloze') : this.currentMode === 'quiz' ? t('listening.quiz_status') : t('listening.three_pass_protocol')}</span>
           </div>
         </div>
         <div class="app-hero-banner-art">
@@ -256,12 +299,12 @@ export class ListeningDossier {
         <div class="listening-header-row">
           <span class="telemetry-label">${t('listening.active_transcription')}</span>
           <div class="dossier-status-pill">
-            <span class="telemetry-value">${this.currentMode === 'cloze' ? t('listening.active_cloze') : t('listening.three_pass_protocol')}</span>
+            <span class="telemetry-value">${this.currentMode === 'cloze' ? t('listening.active_cloze') : this.currentMode === 'quiz' ? t('listening.quiz_status') : t('listening.three_pass_protocol')}</span>
           </div>
         </div>
         <div class="listening-mode-cluster">
           <button type="button" class="ui-filter-pill btn-listen-mode-pill" aria-label="${t('listening.mode_cluster_aria', undefined, 'Listening Mode')}">
-            <span>${this.currentMode === 'cloze' ? t('listening.cloze_transcription') : t('listening.passive_passages')} ▾</span>
+            <span>${this.modeLabel(this.currentMode)} ▾</span>
           </button>
         </div>
         ${levelRowHtml(this.allPassages, this.activeLevel)}
@@ -286,6 +329,12 @@ export class ListeningDossier {
       openBottomSheet({
         title: t('listening.mode_cluster_aria', undefined, 'Listening Mode'),
         items: [
+          {
+            id: 'quiz',
+            label: t('listening.quiz_mode'),
+            active: this.currentMode === 'quiz',
+            onSelect: () => { if (this.currentMode !== 'quiz') this.setMode('quiz'); },
+          },
           {
             id: 'passive',
             label: t('listening.passive_passages'),
@@ -328,16 +377,19 @@ export class ListeningDossier {
       statusBadge = srsState.repetitions >= 3 ? 'MASTERED' : 'REVIEW';
     }
 
-    const frontEl = this.currentMode === 'cloze'
+    const mode = this.shownMode;
+    const frontEl = mode === 'cloze'
       ? this.renderClozeFront(item)
-      : this.renderPassiveFront(item);
+      : mode === 'quiz'
+        ? this.renderQuizFront(item)
+        : this.renderPassiveFront(item);
 
     const backEl = this.renderBackContent(item);
 
     const cardHandle = AtomicCard.create({
       id: item.id,
       pillar: 'LISTEN',
-      category: this.currentMode === 'cloze' ? 'CLOZE TRANSCRIPTION' : 'PHONETICS',
+      category: this.modeLabel(mode),
       indexStr: `${String(this.currentIndex + 1).padStart(2, '0')} / ${String(this.passages.length).padStart(2, '0')}`,
       statusBadge,
       hideFrontRating: true,
@@ -350,7 +402,9 @@ export class ListeningDossier {
         mainText: item.audioText
       },
       audioText: item.audioText,
+      onSpeak: () => this.playPassage(item, this.playbackSpeed),
       onRate: (rating) => {
+        DialoguePlayer.stop();
         const nextState = SRSEngine.rateCard(srsState, item.id, rating);
         StorageManager.setCardState(item.id, nextState);
 
@@ -386,7 +440,7 @@ export class ListeningDossier {
     `;
 
     const speak = (rate: number) => {
-      AudioSynthesizer.speak(item.audioText, rate);
+      this.playPassage(item, rate);
     };
 
     frontEl.querySelector('.btn-play-audio')?.addEventListener('click', (e) => {
@@ -410,6 +464,84 @@ export class ListeningDossier {
       );
     }
 
+    return frontEl;
+  }
+
+  private renderQuizFront(item: ListeningPassage): HTMLElement {
+    const questions = item.questions ?? [];
+    const frontEl = document.createElement('div');
+    frontEl.className = 'listening-front listening-quiz';
+    frontEl.innerHTML = `
+      <div class="card-prompt-label">${t('listening.quiz_prompt')}</div>
+      <div class="listening-quiz-title">${this.escapeHTML(item.title)}</div>
+      <div class="listening-quiz-actions">
+        <button type="button" class="ui-primary-cta btn-play-audio">${t('listening.play_normal')}</button>
+        <button type="button" class="hud-btn btn-play-slow">${t('listening.play_slow')}</button>
+        <button type="button" class="hud-btn btn-play-stop">${t('listening.stop')}</button>
+      </div>
+      <ol class="listening-quiz-list"></ol>
+      <p class="listening-quiz-score" role="status"></p>
+    `;
+
+    const bindPlay = (selector: string, action: () => void) =>
+      frontEl.querySelector(selector)?.addEventListener('click', e => {
+        e.stopPropagation();
+        action();
+      });
+    bindPlay('.btn-play-audio', () => this.playPassage(item, 1.0));
+    bindPlay('.btn-play-slow', () => this.playPassage(item, 0.8));
+    bindPlay('.btn-play-stop', () => DialoguePlayer.stop());
+
+    const scoreEl = frontEl.querySelector('.listening-quiz-score') as HTMLElement;
+    const answerOf = (index: number) => this.quizAnswers.get(`${item.id}:${index}`);
+    const paintScore = () => {
+      const answered = questions.filter((_, i) => answerOf(i) !== undefined).length;
+      const correct = questions.filter((question, i) => answerOf(i) === question.answer).length;
+      scoreEl.textContent = answered === questions.length
+        ? t('listening.quiz_done', { correct, total: questions.length })
+        : '';
+    };
+
+    const list = frontEl.querySelector('.listening-quiz-list') as HTMLElement;
+    questions.forEach((question, index) => {
+      const row = document.createElement('li');
+      row.className = 'drill-item listening-quiz-item';
+      row.innerHTML = `
+        <p class="drill-prompt" id="lq-${item.id}-${index}">${this.escapeHTML(question.q)}</p>
+        <div class="drill-options" role="group" aria-labelledby="lq-${item.id}-${index}">
+          ${question.options.map((option, i) => `<button type="button" class="drill-option" data-option="${i}">${this.escapeHTML(option)}</button>`).join('')}
+        </div>
+        <div class="drill-feedback" role="status" hidden></div>
+      `;
+      const paint = () => {
+        const chosen = answerOf(index);
+        if (chosen === undefined) return;
+        const right = chosen === question.answer;
+        row.classList.add(right ? 'is-right' : 'is-wrong');
+        row.querySelectorAll<HTMLButtonElement>('.drill-option').forEach((button, i) => {
+          button.disabled = true;
+          button.classList.toggle('is-selected', i === chosen);
+        });
+        const feedback = row.querySelector('.drill-feedback') as HTMLElement;
+        feedback.hidden = false;
+        feedback.innerHTML = `
+          <strong>${right ? t('listening.quiz_right') : t('listening.quiz_wrong', { answer: this.escapeHTML(question.options[question.answer]) })}</strong>
+          <span>${this.escapeHTML(getLocale() === 'vi' ? question.whyVi : question.why)}</span>
+        `;
+      };
+      row.querySelectorAll<HTMLButtonElement>('.drill-option').forEach((button, i) => {
+        button.addEventListener('click', e => {
+          e.stopPropagation();
+          this.quizAnswers.set(`${item.id}:${index}`, i);
+          AudioSynthesizer.play(i === question.answer ? 'absorb' : 'click');
+          paint();
+          paintScore();
+        });
+      });
+      paint();
+      list.appendChild(row);
+    });
+    paintScore();
     return frontEl;
   }
 
@@ -506,7 +638,7 @@ export class ListeningDossier {
     // 1. Play audio at active speed
     frontEl.querySelector('.btn-cloze-play')?.addEventListener('click', (e) => {
       e.stopPropagation();
-      AudioSynthesizer.speak(item.audioText, this.playbackSpeed);
+      this.playPassage(item, this.playbackSpeed);
     });
 
     // 2. Playback speed selection
@@ -635,9 +767,11 @@ export class ListeningDossier {
     const backEl = document.createElement('div');
     backEl.className = 'listening-back';
 
-    const transcriptHtml = this.currentMode === 'cloze'
+    const transcriptHtml = this.shownMode === 'cloze'
       ? this.renderHighlightedTranscript(item)
-      : `"${this.escapeHTML(item.audioText)}"`;
+      : item.turns?.length
+        ? item.turns.map((turn, i, all) => `<span class="listening-turn">${turn.speaker === all[i - 1]?.speaker ? '' : `<strong>${this.escapeHTML(turn.speaker)}:</strong> `}${this.escapeHTML(turn.text)}</span>`).join('')
+        : `"${this.escapeHTML(item.audioText)}"`;
 
     backEl.innerHTML = `
       <div class="card-prompt-label">${t('listening.pass3_title', undefined, 'Pass 3 · Phonetic Gap Analysis & Transcript')}</div>
@@ -694,6 +828,7 @@ export class ListeningDossier {
   }
 
   public teardown(): void {
+    DialoguePlayer.stop();
     this.currentCardHandle = null;
     this.userGapInputs.clear();
   }
