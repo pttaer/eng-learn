@@ -5,6 +5,7 @@
 > **Platform Scope:** [`.agents/rules/mobile-first-priority.md`](file:///e:/Eng/.agents/rules/mobile-first-priority.md) — **Mobile App Only (Android APK + iOS WebView/PWA). Desktop web browsers and Electron desktop are not supported targets.**  
 > **UI Quality & Safety Gates:** [`.agents/rules/canonical-spacing.md`](file:///e:/Eng/.agents/rules/canonical-spacing.md)  
 > **Localization Rule:** [`.agents/rules/universal-localization.md`](file:///e:/Eng/.agents/rules/universal-localization.md)  
+> **Anti-Regression Rules (from 118 chats):** [`.agents/rules/anti-regression-rules.md`](file:///e:/Eng/.agents/rules/anti-regression-rules.md) — **read before any UI, scroll, back-stack, modal, audio/TTS, i18n copy, removal, or QA/screenshot task.**  
 > **Design Tokens:** [`web/src/assets/styles/variables.css`](file:///e:/Eng/web/src/assets/styles/variables.css) · **Full Typography Spec:** [`docs/TYPOGRAPHY_SPACING_RULES.md`](file:///e:/Eng/docs/TYPOGRAPHY_SPACING_RULES.md)
 
 ---
