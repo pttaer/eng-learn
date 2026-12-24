@@ -44,6 +44,7 @@ function loadApp({ storage = {} } = {}) {
       compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
     }).outputText;
     const req = (id) => {
+      if (!id.startsWith('.')) return {}; // packages such as animejs only draw; the tests never call them
       const base = path.resolve(path.dirname(file), id);
       const hit = [base, `${base}.ts`, path.join(base, 'index.ts')].find((f) => fs.existsSync(f) && fs.statSync(f).isFile());
       if (!hit) throw new Error(`Cannot resolve ${id} from ${file}`);

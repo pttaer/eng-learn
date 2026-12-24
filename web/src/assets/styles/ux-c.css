@@ -1916,7 +1916,9 @@
   }
 
   .quiz-footer-strip .quiz-skip-stage-btn {
-    width: 100% !important;
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto !important;
     justify-content: center !important;
     min-height: 44px !important;
     margin-left: 0 !important;

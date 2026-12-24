@@ -5063,6 +5063,11 @@ html[data-motion="reduce"] {
   flex-shrink: 0;
 }
 
+/* Question cards have no header or footer bars of their own, so the card carries the padding */
+.multi-skill-card.multi-skill-question-card.completion-receipt-card {
+  padding: 16px !important;
+}
+
 /* Multi-Skill Modal & Celestial Skill Radar */
 .multi-skill-card {
   display: flex !important;

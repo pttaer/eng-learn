@@ -38,47 +38,52 @@ export const STAGES: readonly StageDefinition[] = [
   {
     stageNumber: 1,
     skillId: 'vocab',
-    name: 'Vocabulary & Collocations',
+    name: 'Words and phrases',
     label: 'VOCAB',
     iconName: 'book',
-    briefing: 'Evaluating lexical precision, academic word choices, and high-frequency collocations.'
+    briefing: 'Choose the word or phrase that fits best.'
   },
   {
     stageNumber: 2,
     skillId: 'grammar',
-    name: 'Grammar & Syntax',
+    name: 'Grammar',
     label: 'GRAMMAR',
     iconName: 'zap',
-    briefing: 'Assessing syntactic structures, clausal condensation, inversion, and repair.'
+    briefing: 'Choose the sentence or form that is correct.'
   },
   {
     stageNumber: 3,
     skillId: 'reading',
-    name: 'Reading Comprehension',
+    name: 'Reading',
     label: 'READING',
     iconName: 'eye',
-    briefing: 'Testing inference, contextual discourse decoding, and academic cloze comprehension.'
+    briefing: 'Read the text, then answer.'
   },
   {
     stageNumber: 4,
     skillId: 'listening',
-    name: 'Listening & Phonetics',
+    name: 'Listening',
     label: 'LISTENING',
     iconName: 'volume',
-    briefing: 'Decoding connected speech, catenation, elision, weak forms, and assimilation.'
+    briefing: 'Play the audio, then answer. You can replay it.'
   },
   {
     stageNumber: 5,
     skillId: 'writing',
-    name: 'Writing & Precision',
+    name: 'Writing',
     label: 'WRITING',
     iconName: 'landmark',
-    briefing: 'Evaluating rhetorical register, cohesive devices, and formal syntactic elegance.'
+    briefing: 'Choose the version that is clearest and fits the reader.'
   }
 ];
 
 // Fallback curated questions for listening (Stage 4) across A1-C2
 // Fallback curated questions for listening (Stage 4) across A1-C2
+/** A skill's short name in the learner's language. */
+function skillLabel(skill: SkillId): string {
+  return t(`quiz.stage_label_${skill}`, undefined, skill.charAt(0).toUpperCase() + skill.slice(1));
+}
+
 const CURATED_LISTENING_QUESTIONS: DiagnosticQuestionItem[] = [
   {
     id: 'diag-a1-listen',
@@ -208,6 +213,8 @@ export interface ListeningPromptOptions {
   onRateChange?: (rate: number) => void;
   onAnswer?: (choiceIndex: number, isCorrect: boolean) => void;
   onGapSubmit?: (userText: string, isCorrect: boolean) => void;
+  /** The box asks for a phrase without saying which one, so a scored quiz leaves it out. */
+  showGap?: boolean;
 }
 
 export class ListeningPromptComponent {
@@ -218,6 +225,7 @@ export class ListeningPromptComponent {
   private onRateChange?: (rate: number) => void;
   private onAnswer?: (choiceIndex: number, isCorrect: boolean) => void;
   private onGapSubmit?: (userText: string, isCorrect: boolean) => void;
+  private showGap: boolean;
 
   constructor(options: ListeningPromptOptions) {
     this.question = options.question;
@@ -225,6 +233,7 @@ export class ListeningPromptComponent {
     this.onRateChange = options.onRateChange;
     this.onAnswer = options.onAnswer;
     this.onGapSubmit = options.onGapSubmit;
+    this.showGap = options.showGap ?? true;
 
     this.element = document.createElement('div');
     this.element.className = 'listening-prompt-card';
@@ -328,7 +337,7 @@ export class ListeningPromptComponent {
     this.element.innerHTML = `
       <!-- Audio Player Strip with Speed Controls & Phonetic Hint Trigger -->
       <div class="listening-player-strip" style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); padding: 10px 14px; background: var(--bg-surface-sunk); border-radius: 6px; margin-bottom: var(--space-12);">
-        <div style="display: flex; align-items: center; gap: 8px;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
           <button type="button" class="hud-btn btn-listening-play" style="font-weight: 700; color: var(--cyan, #38bdf8); border-color: var(--cyan, #38bdf8); padding: 8px 14px;">
             ${icon('volume', 14)}<span>${t('quiz.play_audio_btn', undefined, '▶ Play Audio')}</span>
           </button>
@@ -351,7 +360,7 @@ export class ListeningPromptComponent {
       </div>
 
       <!-- Connected-Speech Gap-Fill Console -->
-      <div class="connected-speech-gap-card" style="margin-bottom: var(--space-16); padding: 12px 14px; background: var(--bg-surface-sunk); border: 1px solid var(--border-subtle); border-radius: 6px;">
+      ${this.showGap ? `<div class="connected-speech-gap-card" style="margin-bottom: var(--space-16); padding: 12px 14px; background: var(--bg-surface-sunk); border: 1px solid var(--border-subtle); border-radius: 6px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
           <span style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-muted);">
             ${t('quiz.gap_console_label', undefined, 'LISTENING GAP-FILL · TYPE WHAT YOU HEAR:')}
@@ -364,7 +373,7 @@ export class ListeningPromptComponent {
           </button>
         </div>
         <div class="listening-gap-feedback" style="display: none; margin-top: 6px; font-family: var(--font-mono); font-size: var(--font-kicker);"></div>
-      </div>
+      </div>` : ''}
     `;
 
     this.bindEvents();
@@ -438,6 +447,7 @@ export class MultiSkillQuizModal {
   private stageAskedCounts: number[] = [0, 0, 0, 0, 0];
 
   // Speech rate for listening playback
+  private finished = false;
   private speechRate: number = 1.0;
   private activeListeningComponent: ListeningPromptComponent | null = null;
   private static activeInstance: MultiSkillQuizModal | null = null;
@@ -478,7 +488,7 @@ export class MultiSkillQuizModal {
     this.overlay.className = 'completion-modal-overlay interactive multi-skill-modal-overlay';
     this.overlay.setAttribute('role', 'dialog');
     this.overlay.setAttribute('aria-modal', 'true');
-    this.overlay.setAttribute('aria-label', 'CEFR Multi-Skill Diagnostic & Skill Radar');
+    this.overlay.setAttribute('aria-label', t('quiz.profile_title', undefined, 'YOUR SKILL LEVELS'));
     this.overlay.addEventListener('click', (e) => {
       if (e.target === this.overlay) {
         this.close();
@@ -534,7 +544,7 @@ export class MultiSkillQuizModal {
 
   private card(inner: string, maxWidth: string = '620px', showCloseBtn: boolean = true, extraClass: string = ''): void {
     this.overlay.innerHTML = `
-      <div class="completion-receipt-card multi-skill-card ${extraClass}" tabindex="-1" style="position: relative; max-width: ${maxWidth}; width: 100%; max-height: calc(100dvh - 32px); outline: none;">
+      <div class="completion-receipt-card multi-skill-card ${extraClass || 'multi-skill-question-card'}" tabindex="-1" style="position: relative; max-width: ${maxWidth}; width: 100%; max-height: calc(100dvh - 32px); outline: none;">
         ${showCloseBtn ? `<button type="button" class="multi-skill-card-close-btn" aria-label="${t('common.close', undefined, 'Close')}" style="position: absolute; top: 12px; right: 12px; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: none; color: var(--ink-muted); font-size: 18px; cursor: pointer; border-radius: var(--radius-btn, 10px); z-index: 5;">✕</button>` : ''}
         ${inner}
       </div>
@@ -685,7 +695,7 @@ export class MultiSkillQuizModal {
 
     const q = this.currentStageQuestions[this.stageQuestionIndex];
     if (!q) {
-      this.advanceStage();
+      this.advanceStage(true);
       return;
     }
 
@@ -702,7 +712,7 @@ export class MultiSkillQuizModal {
             return `
               <div class="stepper-step ${stateClass}">
                 <span class="step-num">${i < this.currentStageIndex ? '✓' : i + 1}</span>
-                <span class="step-label">${st.label}</span>
+                <span class="step-label">${skillLabel(st.skillId)}</span>
               </div>
             `;
           }).join('')}
@@ -717,7 +727,7 @@ export class MultiSkillQuizModal {
       <div class="quiz-telemetry-header" style="margin-bottom: var(--space-12); display: flex; flex-direction: column; gap: 6px;">
         <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-8);">
           <span class="telemetry-label" style="display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--ink-primary); font-size: var(--font-kicker); letter-spacing: 0.06em;">
-            ${icon(stageDef.iconName, 13)} ${stageDef.name.toUpperCase()}
+            ${icon(stageDef.iconName, 13)} ${t(`quiz.stage_name_${stageDef.skillId}`, undefined, stageDef.name).toUpperCase()}
           </span>
           <span class="skill-badge-pill">${q.level}</span>
         </div>
@@ -728,7 +738,7 @@ export class MultiSkillQuizModal {
       </div>
 
       <div style="font-size: var(--font-body-compact); color: var(--ink-muted); margin-bottom: var(--space-8); line-height: 1.4;">
-        ${stageDef.briefing}
+        ${t(`quiz.stage_brief_${stageDef.skillId}`, undefined, stageDef.briefing)}
       </div>
 
       <div style="font-size: var(--font-h3); font-weight: 700; margin-bottom: var(--space-8); line-height: 1.4;">
@@ -789,13 +799,17 @@ export class MultiSkillQuizModal {
         this.activeListeningComponent = new ListeningPromptComponent({
           question: q,
           speechRate: this.speechRate,
+          showGap: false,
           onRateChange: (rate) => {
             this.speechRate = rate;
           },
           // Typed gap answers score once (-1 = wrong); short pause so the feedback line is readable
           onAnswer: (choiceIdx) => {
             this.overlay.querySelectorAll<HTMLButtonElement>('.placement-option').forEach(b => { b.disabled = true; });
-            setTimeout(() => this.handleAnswer(choiceIdx), 700);
+            // Skipping or closing during the pause must not answer the next question
+            setTimeout(() => {
+              if (this.currentStageQuestions[this.stageQuestionIndex] === q && this.overlay.isConnected) this.handleAnswer(choiceIdx);
+            }, 700);
           }
         });
         mount.appendChild(this.activeListeningComponent.getElement());
@@ -816,7 +830,7 @@ export class MultiSkillQuizModal {
     // Wire skip stage
     this.overlay.querySelector('.quiz-skip-stage-btn')?.addEventListener('click', () => {
       AudioSynthesizer.play('click');
-      this.advanceStage();
+      this.advanceStage(true);
     });
 
     // Focus first option for keyboard accessibility
@@ -856,14 +870,15 @@ export class MultiSkillQuizModal {
     }
   }
 
-  private advanceStage(): void {
+  private advanceStage(skipped = false): void {
     AudioSynthesizer.stopSpeech();
     this.activeListeningComponent?.teardown();
     this.activeListeningComponent = null;
 
     // The range has closed on the highest level answered correctly
     const stageDef = STAGES[this.currentStageIndex];
-    this.calibratedLevels[stageDef.skillId] = CEFR_ORDER[this.levelRange[0]];
+    // A skipped stage says nothing about the skill, so its level stays as it was
+    if (!skipped) this.calibratedLevels[stageDef.skillId] = CEFR_ORDER[this.levelRange[0]];
 
     AudioSynthesizer.play('stage-fanfare');
 
@@ -881,6 +896,7 @@ export class MultiSkillQuizModal {
       const speakingIdx = Math.round((listenIdx + writeIdx) / 2);
       this.calibratedLevels.speaking = CEFR_ORDER[speakingIdx] || 'B1';
       this.diagnosedLevels = { ...this.calibratedLevels };
+      this.finished = true;
 
       AudioSynthesizer.play('radar-reveal');
       this.renderRadarResults();
@@ -903,7 +919,7 @@ export class MultiSkillQuizModal {
       <div class="completion-receipt-card multi-skill-card" style="max-width: 620px; width: 100%;">
         <!-- Pinned Sticky Header: Left Kicker, Right Close Button (44x44) -->
         <header class="multi-skill-header">
-          <span class="telemetry-label">${t('quiz.diagnostic_complete', undefined, 'DIAGNOSTIC COMPLETE')}</span>
+          <span class="telemetry-label">${this.finished ? t('quiz.diagnostic_complete', undefined, 'DIAGNOSTIC COMPLETE') : t('quiz.profile_title', undefined, 'YOUR SKILL LEVELS')}</span>
           <button type="button" class="multi-skill-close-btn" aria-label="${t('common.close', undefined, 'Close')}">✕</button>
         </header>
 
@@ -933,16 +949,16 @@ export class MultiSkillQuizModal {
                 const current = this.calibratedLevels[skill];
                 const diagLevel = this.diagnosedLevels[skill] || 'B2';
                 const isAbove = cefrIndex(current) > cefrIndex(diagLevel);
-                const skillLabel = skill === 'vocab' ? 'Vocabulary' : skill.charAt(0).toUpperCase() + skill.slice(1);
+                const label = skillLabel(skill);
                 return `
                   <div class="skill-calibration-row" data-skill="${skill}">
                     <div class="skill-row-meta">
-                      <span class="skill-row-title">${skillLabel}</span>
+                      <span class="skill-row-title">${label}</span>
                       <span class="skill-amber-hint" style="${isAbove ? '' : 'display: none;'}">
                         ${icon('alertTriangle', 11)} ${t('quiz.above_diagnosed', { level: diagLevel }, `Above diagnosed (${diagLevel})`)}
                       </span>
                     </div>
-                    <div class="level-track" role="radiogroup" aria-label="${skillLabel} CEFR Level" data-skill="${skill}">
+                    <div class="level-track" role="radiogroup" aria-label="${label} · CEFR" data-skill="${skill}">
                       ${CEFR_ORDER.map(l => `
                         <button type="button" role="radio" aria-checked="${l === current ? 'true' : 'false'}" tabindex="${l === current ? '0' : '-1'}" class="skill-level-btn ${l === current ? 'active' : ''}" data-level="${l}" data-skill="${skill}" title="${skillLabel} ${l}">
                           <span class="btn-level-text">${l}</span>
@@ -1181,7 +1197,7 @@ export class MultiSkillQuizModal {
       const labelY = cy - r;
       return `
         <polygon points="${points}" class="radar-ring radar-ring-${tier}" stroke="var(--ink-muted, #94a3b8)" stroke-width="0.8" stroke-dasharray="2,3" fill="none" opacity="0.3" />
-        <text x="${cx + 14}" y="${labelY.toFixed(1)}" class="radar-tier-label" font-size="8.5" font-weight="600" text-anchor="start" dominant-baseline="middle" fill="var(--ink-muted, #94a3b8)" opacity="0.75">${tier}</text>
+        <text x="${cx + 14}" y="${labelY.toFixed(1)}" class="radar-tier-label" font-size="8.5" font-weight="600" text-anchor="start" dominant-baseline="middle" fill="var(--ink-muted, #94a3b8)" opacity="0.75">${k % 2 === 1 && tier !== 'C2' ? tier : ''}</text>
       `;
     }).join('');
 
@@ -1246,7 +1262,7 @@ export class MultiSkillQuizModal {
       return `
         <line x1="${cx}" y1="${cy}" x2="${outerX.toFixed(1)}" y2="${outerY.toFixed(1)}" class="radar-axis-spoke" stroke="var(--ink-muted, #94a3b8)" stroke-width="1" opacity="0.3" />
         <text x="${textX.toFixed(1)}" y="${textY.toFixed(1)}" class="radar-axis-label" text-anchor="${textAnchor}" dominant-baseline="${dominantBaseline}" font-size="11" font-weight="700" letter-spacing="0.06em" fill="var(--ink-secondary, #cbd5e1)">
-          ${axis.label}
+          ${skillLabel(axis.skill).toUpperCase()}
         </text>
       `;
     }).join('');

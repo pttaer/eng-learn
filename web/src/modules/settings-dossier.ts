@@ -960,14 +960,14 @@ export class SettingsDossier {
     // Retake Placement
     if (target.closest('.btn-action-placement')) {
       AudioSynthesizer.play('click');
-      PlacementQuiz.open();
+      PlacementQuiz.open(() => this.draw());
       return;
     }
 
     // Open Skill Radar
     if (target.closest('.btn-action-radar')) {
       AudioSynthesizer.play('click');
-      MultiSkillQuizModal.open('radar');
+      MultiSkillQuizModal.open('radar', () => this.draw());
       return;
     }
 
@@ -1115,7 +1115,7 @@ export class SettingsDossier {
       NotificationEngine.dispatch(
         t('settings.notif_test_title', undefined, 'Vocabulary Review Reminder'),
         {
-          body: t('settings.notif_test_body', undefined, 'Keep your streak active! 3 high-yield C2 collocations are ready for review.'),
+          body: t('settings.notif_test_body', undefined, 'This is a test. Your study reminders will look like this.'),
           data: { route: '#collocations' }
         }
       ).then(() => {
@@ -1133,7 +1133,7 @@ export class SettingsDossier {
         NotificationEngine.dispatch(
           t('settings.notif_test_title', undefined, 'Vocabulary Review Reminder'),
           {
-            body: t('settings.notif_test_body', undefined, 'Keep your streak active! 3 high-yield C2 collocations are ready for review.'),
+            body: t('settings.notif_test_body', undefined, 'This is a test. Your study reminders will look like this.'),
             data: { route: '#collocations' }
           }
         ).then(() => {
@@ -1207,6 +1207,9 @@ export class SettingsDossier {
           message: t('settings.reset_complete_msg', undefined, 'All study progress and cached data have been cleared. The app will now reload.'),
           type: 'info',
           onConfirm: () => {
+            // Anything saved from memory while this message was open would bring old progress back
+            localStorage.clear();
+            StorageManager.clearCache();
             window.location.hash = '#tree';
             window.location.reload();
           }

@@ -53,7 +53,7 @@ export class PlacementQuiz {
     this.overlay.className = 'completion-modal-overlay interactive';
     this.overlay.setAttribute('role', 'dialog');
     this.overlay.setAttribute('aria-modal', 'true');
-    this.overlay.setAttribute('aria-label', 'Find your English level');
+    this.overlay.setAttribute('aria-label', t('placement.title', undefined, 'FIND YOUR STARTING POINT'));
     document.body.appendChild(this.overlay);
 
     this.keyHandler = (e: KeyboardEvent) => {
@@ -76,6 +76,8 @@ export class PlacementQuiz {
 
   private card(inner: string): void {
     this.overlay.innerHTML = `<div class="completion-receipt-card placement-quiz-card squircle-md" style="max-width: 520px; width: 100%; max-height: calc(100dvh - 32px); text-align: left; align-items: stretch; box-sizing: border-box; border-radius: var(--radius-squircle-md, 16px); box-shadow: var(--shadow-ambient);">${inner}</div>`;
+    // Move focus into the quiz so a screen reader or keyboard does not stay on the page behind it
+    this.overlay.querySelector<HTMLElement>('.placement-start, .placement-option, .placement-accept')?.focus({ preventScroll: true });
   }
 
   private renderIntro(): void {
@@ -91,7 +93,7 @@ export class PlacementQuiz {
       </div>
       <div class="action-stack placement-actions-cluster" style="width: 100%; display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
         <button class="hud-btn placement-start btn-start-placement apple-press" style="width: 100%; justify-content: center; min-height: 44px; padding: 12px 0; font-weight: 700; border: none; background: var(--accent-gold, #a5b4fc); color: var(--bg-canvas); border-radius: var(--radius-btn, 10px);">${t('placement.start_btn', undefined, 'Start (~2 mins)')}</button>
-        <button class="hud-btn placement-skip apple-press" style="width: 100%; justify-content: center; min-height: 44px; padding: 10px 0; border: none; background: var(--bg-surface-sunk, rgba(255, 255, 255, 0.04)); color: var(--ink-secondary); border-radius: var(--radius-btn, 10px);">${t('placement.skip_to_a1', undefined, 'Skip and start at A1')}</button>
+        <button class="hud-btn placement-skip apple-press" style="width: 100%; justify-content: center; min-height: 44px; padding: 10px 0; border: none; background: var(--bg-surface-sunk, rgba(255, 255, 255, 0.04)); color: var(--ink-secondary); border-radius: var(--radius-btn, 10px);">${t('placement.skip_to_level', { level: StorageManager.getLearnerLevel() }, `Skip and stay at ${StorageManager.getLearnerLevel()}`)}</button>
       </div>
     `);
     this.overlay.querySelector('.placement-start')?.addEventListener('click', () => this.renderQuestion());
