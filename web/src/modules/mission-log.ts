@@ -44,6 +44,10 @@ export class MissionLog {
     this.container.className = 'dossier-workspace dossier-habits interactive';
     this.days = (habitsData as any).days || [];
     this.activeLevel = StorageManager.getLearnerLevel() || 'B2';
+    // Carry on from the first day that is not finished yet
+    const progress = StorageManager.loadState().habitProgress;
+    const next = this.days.findIndex(d => !progress[d.day]?.completed);
+    this.activeDayIndex = next >= 0 ? next : 0;
     window.addEventListener('learner-level-change', () => {
       this.activeLevel = StorageManager.getLearnerLevel() || 'B2';
       if (this.container.isConnected) this.render();
@@ -76,7 +80,7 @@ export class MissionLog {
           <div style="font-size: var(--font-kicker); color: var(--ink-secondary); display: flex; gap: 8px; flex-wrap: wrap;">
             <span>${t('habits.level_label', undefined, 'LEVEL:')} ${this.activeLevel}</span>
             <span>•</span>
-            <span>${t('habits.day_indicator', { current: this.activeDayIndex + 1, total: 30 }, `DAY ${this.activeDayIndex + 1} / 30`)}</span>
+            <span class="active-day-indicator">${t('habits.day_indicator', { current: this.activeDayIndex + 1, total: 30 }, `DAY ${this.activeDayIndex + 1} / 30`)}</span>
           </div>
         </div>
         <div class="app-hero-banner-art">
@@ -138,7 +142,8 @@ export class MissionLog {
       chip.type = 'button';
       chip.className = `day-chip ${isSelected ? 'selected' : ''} ${isCompleted ? 'completed' : ''}`;
       chip.textContent = String(d.day).padStart(2, '0');
-      chip.title = `Day ${d.day}: ${t('habits.day_title_' + d.day, undefined, d.title)}`;
+      chip.setAttribute('aria-label', `${t('habits.day_indicator', { current: d.day, total: 30 }, `DAY ${d.day} / 30`)}: ${t('habits.day_title_' + d.day, undefined, d.title)}`);
+      chip.setAttribute('aria-pressed', String(isSelected));
 
       chip.addEventListener('click', () => {
         this.activeDayIndex = idx;
@@ -225,6 +230,8 @@ export class MissionLog {
       checkbox.addEventListener('change', (e) => {
         e.stopPropagation();
         const checked = checkbox.checked;
+        const before = StorageManager.loadState().habitProgress[day.day];
+        const alreadyPaid = Boolean(before?.completedAt);
         StorageManager.setHabitTask(day.day, idx, checked, tasks.length);
 
         if (checked) {
@@ -233,7 +240,7 @@ export class MissionLog {
 
         // Re-check if day is now completed
         const updatedState = StorageManager.loadState();
-        if (updatedState.habitProgress[day.day]?.completed) {
+        if (checked && !alreadyPaid && updatedState.habitProgress[day.day]?.completed) {
           AudioSynthesizer.play('absorb');
           if (this.onDayCompleted) {
             this.onDayCompleted(day.day);
@@ -249,8 +256,12 @@ export class MissionLog {
       });
     });
 
-    const indicator = this.container.querySelector('.active-day-indicator');
-    if (indicator) {
+    const prev = this.container.querySelector<HTMLButtonElement>('.nav-btn-prev-day');
+    const next = this.container.querySelector<HTMLButtonElement>('.nav-btn-next-day');
+    if (prev) prev.disabled = this.activeDayIndex === 0;
+    if (next) next.disabled = this.activeDayIndex >= this.days.length - 1;
+
+    for (const indicator of this.container.querySelectorAll('.active-day-indicator')) {
       indicator.textContent = t('habits.day_indicator', { current: this.activeDayIndex + 1, total: 30 }, `DAY ${this.activeDayIndex + 1} / 30`);
     }
   }
