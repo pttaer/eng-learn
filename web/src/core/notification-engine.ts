@@ -39,8 +39,8 @@ const DEFAULT_REMINDER_TIME = '20:00';
 const REMINDER_DAY_KEY = 'eng_reminder_day';
 const STREAK_ALERT_DAY_KEY = 'eng_streak_alert_day';
 
-/** Up to `limit` words from the most overdue cards, plus the total due count. */
-function dueWords(states: Record<string, SRSCardState>, limit = 3): { words: string[]; total: number } {
+/** Up to `limit` words from the most overdue cards, the total due count, and the screen that reviews the first one. */
+function dueWords(states: Record<string, SRSCardState>, limit = 3): { words: string[]; total: number; route: string } {
   const now = Date.now();
   const due = Object.entries(states)
     .filter(([id, s]) => SRSEngine.isWordCard(id) && s.dueDate <= now)
@@ -51,7 +51,8 @@ function dueWords(states: Record<string, SRSCardState>, limit = 3): { words: str
     if (label) words.push(label);
     if (words.length === limit) break;
   }
-  return { words, total: due.length };
+  const route = due.length > 0 && !due[0][0].startsWith('colloc') ? '#vocab' : '#collocations';
+  return { words, total: due.length, route };
 }
 
 /** Opens an in-app hash route. */
@@ -268,7 +269,7 @@ export class NotificationEngine {
 
     // 1. Calculate due items
     let dueCount = 0;
-    let dueSample: { words: string[]; total: number } = { words: [], total: 0 };
+    let dueSample = { words: [] as string[], total: 0, route: '#collocations' };
     try {
       const states = cardStatesOverride ?? StorageManager.loadState().cardStates;
       dueCount = SRSEngine.getDueCount(states);
@@ -294,7 +295,7 @@ export class NotificationEngine {
     // Check active error ledger for high-converting Personal Revenge Drills
     let activeErrors: any[] = [];
     try {
-      activeErrors = SerlGauntletEngine.getActiveRecords();
+      activeErrors = SerlGauntletEngine.getDueRecords();
     } catch {
       activeErrors = [];
     }
@@ -332,7 +333,7 @@ export class NotificationEngine {
         icon: DEFAULT_ICON,
         badge: DEFAULT_ICON,
         tag: DEFAULT_TAG,
-        data: { route: '#collocations', type: 'due_cards', dueCount }
+        data: { route: dueSample.route, type: 'due_cards', dueCount }
       });
 
       return {
@@ -429,7 +430,7 @@ export class NotificationEngine {
       const xpToNext = info.spanInLevel - info.progressInLevel;
       let mistakesCount = 0;
       try {
-        mistakesCount = SerlGauntletEngine.getActiveRecords().length;
+        mistakesCount = SerlGauntletEngine.getDueRecords().length;
       } catch {}
       const left = this.questsLeft();
 
@@ -469,13 +470,13 @@ export class NotificationEngine {
       const xpToNext = info.spanInLevel - info.progressInLevel;
       let mistakesCount = 0;
       try {
-        mistakesCount = SerlGauntletEngine.getActiveRecords().length;
+        mistakesCount = SerlGauntletEngine.getDueRecords().length;
       } catch {}
 
       let payload: NotificationPayload;
       let activeErrors: any[] = [];
       try {
-        activeErrors = SerlGauntletEngine.getActiveRecords();
+        activeErrors = SerlGauntletEngine.getDueRecords();
       } catch {
         activeErrors = [];
       }
@@ -488,7 +489,8 @@ export class NotificationEngine {
           currentLocale
         );
       } else if (dueCount > 0) {
-        payload = NotificationCatalog.getDueCardsNotification(dueCount, dueWords(states).words, currentLocale);
+        const due = dueWords(states);
+        payload = { ...NotificationCatalog.getDueCardsNotification(dueCount, due.words, currentLocale), route: due.route };
       } else if (streak > 0 && prog.lastActiveDate !== getTodayString()) {
         payload = NotificationCatalog.getStreakReminderNotification(streak, questsLeft, currentLocale);
       } else {
