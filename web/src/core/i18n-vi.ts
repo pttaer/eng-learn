@@ -2014,7 +2014,7 @@ export const VI_DICTIONARY: TranslationDictionary = {
   'settings.info_acoustics': "• <strong>Âm thanh:</strong> Bộ tổng hợp âm thanh Web Audio API + Công cụ SpeechSynthesis",
   'settings.info_architecture': '• <strong>Thiết kế:</strong> Giao diện tối ưu cho thao tác chạm trên điện thoại',
   'settings.info_offline': "• <strong>Ngoại tuyến:</strong> PWA Service Worker sẵn sàng hoạt động 100% khi không có mạng",
-  'settings.info_version': '• <strong>Phiên bản:</strong> Singularity 1.0.0',
+  'settings.info_version': '• <strong>Phiên bản:</strong> Singularity {version}',
   'settings.mins_per_day': "{mins} phút/ngày",
   'settings.motion_full': "Hoạt ảnh mượt mà",
   'settings.motion_label': "Chuyển động: {mode}",

@@ -309,12 +309,10 @@ export class SkillTreeView {
     const current = tasks.findIndex(task => !task.ok);
     const streak = StorageManager.getStreak();
     const streakText = t('tree.streak_days', { n: streak }, `${streak}-day streak`);
-    const ctaLabel = left === 0
-      ? t('tree.all_done', undefined, 'ALL DONE ✓')
-      : t('tree.today_cta', undefined, "Start today's workout");
-    const cta = `
+    // Nothing left to open once every task is done; both skins already show the "all done" line
+    const cta = left === 0 ? '' : `
       <button type="button" class="ui-primary-cta btn-continue-workout">
-        <span>${ctaLabel}</span>${left === 0 ? '' : ` ${icon('arrowRight')}`}
+        <span>${t('tree.today_cta', undefined, "Start today's workout")}</span> ${icon('arrowRight')}
       </button>`;
 
     if (getAppSkin() === 'metro') {

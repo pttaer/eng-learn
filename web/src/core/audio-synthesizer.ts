@@ -740,6 +740,8 @@ export class AudioSynthesizer {
   }
 
   private static applyVolumeToBus(): void {
+    // Clips play outside the audio graph, so mute and volume changes must reach them directly
+    if (this.activeKokoroAudio) this.activeKokoroAudio.volume = this.clipVolume();
     if (!this.masterGain || !this.ctx) return;
     try {
       const now = this.ctx.currentTime;
@@ -2317,8 +2319,7 @@ export class AudioSynthesizer {
       audio.playbackRate = Math.max(0.5, Math.min(2.0, rate || 1.0));
       if ('preservesPitch' in audio) (audio as any).preservesPitch = true;
       if ('webkitPreservesPitch' in audio) (audio as any).webkitPreservesPitch = true;
-      const vol = this.getMuteState() ? 0 : Math.max(0, Math.min(1, this.getVoiceVolume()));
-      audio.volume = vol;
+      audio.volume = this.clipVolume();
 
       let settled = false;
       this.activeKokoroAudio = audio;
@@ -2331,27 +2332,27 @@ export class AudioSynthesizer {
         if (this.activeKokoroAudio === audio) this.activeKokoroAudio = null;
         onEndCb?.();
       };
-      audio.onerror = () => {
-        if (settled) return;
+      const fail = () => {
+        // Stopping a clip that is still loading also rejects play(); only a clip still in use may fall back
+        if (settled || this.activeKokoroAudio !== audio) return;
         settled = true;
-        if (this.activeKokoroAudio === audio) this.activeKokoroAudio = null;
+        this.activeKokoroAudio = null;
         if (onFallback) onFallback();
         else onEndCb?.();
       };
+      audio.onerror = fail;
       const playPromise = audio.play();
       if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(() => {
-          if (settled) return;
-          settled = true;
-          if (this.activeKokoroAudio === audio) this.activeKokoroAudio = null;
-          if (onFallback) onFallback();
-          else onEndCb?.();
-        });
+        playPromise.catch(fail);
       }
       return true;
     } catch {
       return false;
     }
+  }
+
+  private static clipVolume(): number {
+    return this.getMuteState() ? 0 : Math.max(0, Math.min(1, this.getVoiceVolume()));
   }
 
   private static stopKokoroAudio(): void {

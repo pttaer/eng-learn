@@ -39,7 +39,7 @@ const APKSIGNER_JAR = path.join(BT, 'lib', 'apksigner.jar');
 
 const MIN_SDK = 24;
 const TARGET_SDK = 34;          // 35 forces edge-to-edge on Android 15 and would put the nav under the gesture bar
-const VERSION_NAME = '1.0';
+const VERSION_NAME = require('../package.json').version;
 const VERSION_CODE = Math.floor(Date.now() / 60000); // minutes since epoch: always increases between builds
 
 function run(cmd, args, opts = {}) {

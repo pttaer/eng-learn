@@ -2014,7 +2014,7 @@ export const EN_DICTIONARY: TranslationDictionary = {
   'settings.info_acoustics': "• <strong>Acoustics:</strong> Web Audio API procedural synthesizer + SpeechSynthesis engine",
   'settings.info_architecture': "• <strong>Architecture:</strong> Fluid responsive layout optimized for mobile touch ergonomics",
   'settings.info_offline': "• <strong>Offline:</strong> PWA Service Worker ready for full offline operation",
-  'settings.info_version': "• <strong>Version:</strong> Singularity 1.0.0",
+  'settings.info_version': "• <strong>Version:</strong> Singularity {version}",
   'settings.mins_per_day': "{mins} mins/day",
   'settings.motion_full': "Smooth Animation",
   'settings.motion_label': "Motion: {mode}",

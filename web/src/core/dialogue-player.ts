@@ -1,5 +1,4 @@
 import { AudioSynthesizer } from './audio-synthesizer';
-import { getKokoroAudioUrl } from './kokoro-audio-manifest';
 
 export interface DialogueTurn {
   speaker: string;
@@ -29,11 +28,11 @@ export class DialoguePlayer {
         onEnd?.();
         return;
       }
-      const hasClip = Boolean(getKokoroAudioUrl(turn.text));
+      // Clips ignore pitch and voice; they are for the spoken fallback if a clip cannot play
       AudioSynthesizer.speak(turn.text, {
         rate,
-        pitch: hasClip ? 1.0 : this.pitchFor(turn, turns, speakers),
-        voice: hasClip ? null : this.voiceFor(turn, turns, speakers),
+        pitch: this.pitchFor(turn, turns, speakers),
+        voice: this.voiceFor(turn, turns, speakers),
         onEnd: () => {
           if (run === this.run) this.timer = setTimeout(() => next(index + 1), TURN_GAP_MS);
         },

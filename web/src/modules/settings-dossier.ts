@@ -612,7 +612,7 @@ export class SettingsDossier {
           </h2>
 
           <div style="display: flex; flex-direction: column; gap: 6px; font-size: var(--font-body-compact, 13px); color: var(--ink-secondary); line-height: 1.6;">
-            <div>${t('settings.info_version', undefined, '• <strong>Version:</strong> Singularity 1.0.0 (Gold Standard 760px Architecture)')}</div>
+            <div>${t('settings.info_version', { version: ProfileSyncEngine.APP_VERSION }, `• <strong>Version:</strong> Singularity ${ProfileSyncEngine.APP_VERSION}`)}</div>
             <div>${t('settings.info_architecture', undefined, '• <strong>Architecture:</strong> 100% Client-Side Pure TypeScript • Zero Server Dependency • Zero Trackers')}</div>
             <div>${t('settings.info_offline', undefined, '• <strong>Offline:</strong> PWA Service Worker ready for full offline operation')}</div>
             <div>${t('settings.info_acoustics', undefined, '• <strong>Acoustics:</strong> Apple-Calm Acoustic Haptics & Dual Audio Bus Synthesizer')}</div>

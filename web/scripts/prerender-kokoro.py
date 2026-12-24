@@ -182,10 +182,8 @@ def encode_opus(samples, sr: int, out_path: Path, bitrate: str) -> None:
             tmp_ogg.unlink()
 
 
-def write_manifest_ts(bitrate: str, active_hashes: set[str] | None = None) -> tuple[int, int]:
-    files = sorted(OUT_DIR.glob("*.ogg"))
-    if active_hashes is not None:
-        files = [f for f in files if f.stem in active_hashes]
+def write_manifest_ts(bitrate: str, active_hashes: set[str]) -> tuple[int, int]:
+    files = [f for f in sorted(OUT_DIR.glob("*.ogg")) if f.stem in active_hashes]
     hashes = [f.stem for f in files]
     total_bytes = sum(f.stat().st_size for f in files)
     voices_label = "af_heart, bf_emma, am_michael, bm_george"
@@ -279,7 +277,6 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--cuda-dir", default=None)
     parser.add_argument("--refresh-monologues", action="store_true")
-    parser.add_argument("--active-only-manifest", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
@@ -312,7 +309,7 @@ def main() -> None:
         return
 
     if not todo:
-        count, total_bytes = write_manifest_ts(args.bitrate, all_active_hashes if args.active_only_manifest else None)
+        count, total_bytes = write_manifest_ts(args.bitrate, all_active_hashes)
         print(f"[KOKORO] Manifest updated: {count} clips ({total_bytes / (1024 * 1024):.2f} MB)", flush=True)
         return
 
@@ -357,7 +354,7 @@ def main() -> None:
                 ok -= 1
                 print(f"[ERR] encode {h}: {exc}", flush=True)
 
-    count, total_bytes = write_manifest_ts(args.bitrate, all_active_hashes if args.active_only_manifest else None)
+    count, total_bytes = write_manifest_ts(args.bitrate, all_active_hashes)
     missing = [x["hash"] for x in items if not (OUT_DIR / f"{x['hash']}.ogg").exists()]
     print(
         f"[KOKORO] Done in {(time.time() - t0)/60:.1f}m | rendered={ok} errors={errors} | missing={len(missing)} "

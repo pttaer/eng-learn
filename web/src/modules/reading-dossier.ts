@@ -561,6 +561,7 @@ export class ReadingDossier {
     this.bindModeEvents();
     this.bindEvents();
     this.renderCurrentPass();
+    this.revealActivePass();
     return this.container;
   }
 
@@ -591,6 +592,16 @@ export class ReadingDossier {
       const targetTab = this.container.querySelector(`.stepper-step[data-pass="${pass}"]`) as HTMLElement | null;
       targetTab?.focus();
     }
+  }
+
+  /** The strip is rebuilt at its start on every render; bring the selected pass back into view. */
+  private revealActivePass(): void {
+    const strip = this.container.querySelector<HTMLElement>('.reading-pass-pills');
+    const tab = strip?.querySelector<HTMLElement>('.is-active');
+    if (!strip || !tab) return;
+    const s = strip.getBoundingClientRect();
+    const r = tab.getBoundingClientRect();
+    strip.scrollLeft += r.left - s.left - (s.width - r.width) / 2;
   }
 
   private bindEvents(): void {

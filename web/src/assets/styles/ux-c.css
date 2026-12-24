@@ -2949,9 +2949,15 @@ html[data-cognitive-mode="cockpit"] .gentle-only {
   overflow-x: auto;
   scrollbar-width: none;
   margin-bottom: 10px;
-  padding: 2px 18px 2px 0;
-  -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
-  mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+  padding: 2px 0;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+}
+
+/* Room for the fade, so the last pass is fully visible once scrolled to the end */
+.dossier-reading .reading-pass-pills::after {
+  content: '';
+  flex: 0 0 20px;
 }
 
 .dossier-reading .reading-pass-pills::-webkit-scrollbar {
