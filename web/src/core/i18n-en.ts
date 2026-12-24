@@ -3217,4 +3217,11 @@ export const EN_DICTIONARY: TranslationDictionary = {
   'lexicon.not_found': "This word is not in the dictionary yet. Try its base form, for example \"go\" instead of \"went\".",
   'lexicon.cannot_save': "No meaning to review yet",
   'reader.not_in_dictionary': "This word is not in the dictionary yet.",
+  'listening.gap_aria': "Missing word {n}",
+  'grammar.rated_undo': "Grammar card rated",
+  'grammar.set_complete': "Set complete",
+  'mediation.empty_draft': "Write your version first, then check it.",
+  'reading.word_card': "WORD",
+  'reading.word_card_prompt': "WHAT DOES IT MEAN HERE?",
+  'reading.word_card_answer': "MEANING & ORIGIN",
 };

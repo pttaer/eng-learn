@@ -4,6 +4,7 @@ import { AtomicCard } from '../core/atomic-card';
 import { icon } from '../utils/icons';
 import { SRSEngine } from '../core/srs-engine';
 import { StorageManager } from '../utils/storage';
+import { ProgressionEngine } from '../core/progression-engine';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { DialoguePlayer, DialogueTurn } from '../core/dialogue-player';
 import listeningData from '../assets/data/listening.json';
@@ -41,6 +42,8 @@ export interface ListeningPassage {
   turns?: DialogueTurn[];
   questions?: ListeningQuestion[];
 }
+
+const SESSION_SIZE = 5;
 
 const STOP_WORDS = new Set([
   'a', 'an', 'the', 'in', 'on', 'at', 'to', 'of', 'for', 'is', 'am', 'are', 'was', 'were',
@@ -153,6 +156,8 @@ export class ListeningDossier {
   private userGapInputs: Map<number, string> = new Map();
   private quizAnswers: Map<string, number> = new Map();
   private completedPassages: Set<string> = new Set();
+  /** Each visit builds a new session, so passages due again come first. */
+  private isStale: boolean = false;
   public onBatchComplete?: () => void;
 
   constructor() {
@@ -175,8 +180,10 @@ export class ListeningDossier {
     DialoguePlayer.stop();
     // Conversations with questions come first; single sentences follow
     const atLevel = this.allPassages.filter(p => p.cefrLevel === this.activeLevel);
-    this.passages = [...atLevel.filter(p => p.questions?.length), ...atLevel.filter(p => !p.questions?.length)];
+    const ordered = [...atLevel.filter(p => p.questions?.length), ...atLevel.filter(p => !p.questions?.length)];
+    this.passages = SRSEngine.studyOrder(ordered as any[], StorageManager.loadState().cardStates).slice(0, SESSION_SIZE);
     this.currentIndex = 0;
+    this.isStale = false;
     this.userGapInputs.clear();
   }
 
@@ -274,6 +281,7 @@ export class ListeningDossier {
   }
 
   public render(): HTMLElement {
+    if (this.isStale) this.applyLevel();
     this.container.innerHTML = `
       <!-- Acoustic Studio Hero Banner -->
       <div class="app-hero-banner listening-hero-banner" style="margin-bottom: var(--space-12, 12px);">
@@ -363,7 +371,6 @@ export class ListeningDossier {
           <div class="app-illustration-wrap" style="margin-bottom: var(--space-12, 12px);">
             ${illustration('no-data', { size: 'empty', ariaLabel: t('reading.no_passages', undefined, 'No passages available for this level.') })}
           </div>
-          <div class="telemetry-label">[NO CONTENT]</div>
           <p>${t('reading.no_passages', undefined, 'No passages available for this level.')}</p>
         </div>
       `;
@@ -407,14 +414,21 @@ export class ListeningDossier {
         DialoguePlayer.stop();
         const nextState = SRSEngine.rateCard(srsState, item.id, rating);
         StorageManager.setCardState(item.id, nextState);
+        ProgressionEngine.recordActivity('listening', 1);
+        this.userGapInputs.clear();
+        // Next time this passage comes up its questions are open again
+        item.questions?.forEach((_, i) => this.quizAnswers.delete(`${item.id}:${i}`));
+        this.completedPassages.delete(item.id);
 
-        if (this.currentIndex < this.passages.length - 1) {
+        if (rating === 'again' && this.passages.length > 1) {
+          this.passages = SRSEngine.requeue(this.passages, this.currentIndex);
+        } else if (rating === 'good') {
           this.currentIndex += 1;
-          this.userGapInputs.clear();
-          this.renderCurrentCard();
-        } else if (this.onBatchComplete) {
-          this.onBatchComplete();
         }
+        const finished = this.currentIndex >= this.passages.length;
+        if (finished) this.applyLevel();
+        this.renderCurrentCard();
+        if (finished) this.onBatchComplete?.();
       }
     });
 
@@ -630,7 +644,7 @@ export class ListeningDossier {
       const widthCh = Math.max(5, token.cleanWord.length + 1.5);
       const placeholder = '_'.repeat(Math.min(token.cleanWord.length, 8));
 
-      return `<span class="cloze-gap-slot"><input type="text" class="cloze-gap-input ${statusClass}" data-gap-index="${idx}" data-answer="${token.cleanWord}" placeholder="${placeholder}" value="${this.escapeHTML(currentVal)}" aria-label="Gap ${idx + 1}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="width: ${widthCh}ch;" /><span class="cloze-punct">${this.escapeHTML(token.trailingPunct || '')}</span></span>`;
+      return `<span class="cloze-gap-slot"><input type="text" class="cloze-gap-input ${statusClass}" data-gap-index="${idx}" data-answer="${token.cleanWord}" placeholder="${placeholder}" value="${this.escapeHTML(currentVal)}" aria-label="${t('listening.gap_aria', { n: idx + 1 })}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="width: ${widthCh}ch;" /><span class="cloze-punct">${this.escapeHTML(token.trailingPunct || '')}</span></span>`;
     }).join(' ');
   }
 
@@ -705,7 +719,7 @@ export class ListeningDossier {
           correctCountEl.textContent = String(score.correct);
         }
         if (badgeEl) {
-          badgeEl.innerHTML = `GAPS: <span class="cloze-correct-count" style="font-weight: 700; color: ${score.percentage === 100 ? 'var(--good)' : 'var(--accent-gold)'};">${score.correct}</span> / <span class="cloze-total-count">${score.total}</span> (${score.percentage}%)`;
+          badgeEl.innerHTML = `${t('listening.gaps_label', undefined, 'GAPS:')} <span class="cloze-correct-count" style="font-weight: 700; color: ${score.percentage === 100 ? 'var(--good)' : 'var(--accent-gold)'};">${score.correct}</span> / <span class="cloze-total-count">${score.total}</span> (${score.percentage}%)`;
         }
 
         if (score.percentage === 100 && score.total > 0) {
@@ -713,10 +727,6 @@ export class ListeningDossier {
             this.completedPassages.add(item.id);
             AudioSynthesizer.play('level-up');
             AudioSynthesizer.play('streak-chime');
-
-            const srsState = StorageManager.getCardState(item.id);
-            const nextState = SRSEngine.rateCard(srsState, item.id, 'good');
-            StorageManager.setCardState(item.id, nextState);
           }
           if (bannerEl) {
             bannerEl.style.display = 'block';
@@ -758,7 +768,7 @@ export class ListeningDossier {
       if (bannerEl) bannerEl.style.display = 'none';
       const badgeEl = frontEl.querySelector('.cloze-progress-badge');
       if (badgeEl) {
-        badgeEl.innerHTML = `GAPS: <span class="cloze-correct-count" style="font-weight: 700; color: var(--accent-gold);">0</span> / <span class="cloze-total-count">${tokens.filter(t => t.type === 'blank').length}</span> (0%)`;
+        badgeEl.innerHTML = `${t('listening.gaps_label', undefined, 'GAPS:')} <span class="cloze-correct-count" style="font-weight: 700; color: var(--accent-gold);">0</span> / <span class="cloze-total-count">${tokens.filter(t => t.type === 'blank').length}</span> (0%)`;
       }
     });
   }
@@ -831,5 +841,6 @@ export class ListeningDossier {
     DialoguePlayer.stop();
     this.currentCardHandle = null;
     this.userGapInputs.clear();
+    this.isStale = true;
   }
 }

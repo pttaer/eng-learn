@@ -3217,4 +3217,11 @@ export const VI_DICTIONARY: TranslationDictionary = {
   'lexicon.not_found': "Từ điển chưa có từ này. Bạn thử tra dạng gốc nhé, ví dụ \"go\" thay vì \"went\".",
   'lexicon.cannot_save': "Chưa có nghĩa để ôn",
   'reader.not_in_dictionary': "Từ điển chưa có từ này.",
+  'listening.gap_aria': "Từ còn thiếu số {n}",
+  'grammar.rated_undo': "Đã lưu đánh giá ngữ pháp",
+  'grammar.set_complete': "Xong một lượt",
+  'mediation.empty_draft': "Bạn viết phần của mình trước rồi hãy kiểm tra nhé.",
+  'reading.word_card': "TỪ MỚI",
+  'reading.word_card_prompt': "TỪ NÀY NGHĨA LÀ GÌ TRONG CÂU?",
+  'reading.word_card_answer': "NGHĨA & NGUỒN GỐC",
 };
