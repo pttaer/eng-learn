@@ -13,6 +13,7 @@ import { isPackUnlocked } from '../core/progressive-guide';
 import { StorageManager } from '../utils/storage';
 import { NotificationEngine } from '../core/notification-engine';
 import { backStack } from '../core/back-stack';
+import { UndoManager } from '../core/undo-manager';
 
 export type NoteCategory = 'brainstorm' | 'boost' | 'ponytail' | 'vocab' | 'grammar' | 'ideas' | 'general';
 
@@ -512,6 +513,11 @@ export class FloatingNote {
       }
     });
 
+    // The phone can close the app right after it goes to the background
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') this.flushSave();
+    });
+
     // 8. Viewport Resize recalibration
     window.addEventListener('resize', () => {
       this.clampBubblePosition();
@@ -795,6 +801,7 @@ export class FloatingNote {
   }
 
   public minimize(): void {
+    this.flushSave();
     backStack.remove('floating-note');
     this.isOpenState = false;
     this.windowEl.style.display = 'none';
@@ -869,8 +876,9 @@ export class FloatingNote {
       tab.dataset.id = note.id;
       tab.innerHTML = `
         <span class="tab-icon" aria-hidden="true">${this.getCategoryIcon(note.category)}</span>
-        <span class="tab-title-text">${note.title || t('note.untitled', undefined, 'Untitled Note')}</span>
+        <span class="tab-title-text"></span>
       `;
+      tab.querySelector('.tab-title-text')!.textContent = note.title || t('note.untitled', undefined, 'Untitled Note');
       tab.addEventListener('click', () => {
         this.activeNoteId = note.id;
         this.renderTabs();
@@ -905,7 +913,7 @@ export class FloatingNote {
 
   private createNewNote(): void {
     const newCategory: NoteCategory = (this.selectedCategory !== 'all' ? this.selectedCategory : 'ideas') as NoteCategory;
-    const newCatLabel = newCategory.charAt(0).toUpperCase() + newCategory.slice(1);
+    const newCatLabel = t(`note.cat_${newCategory}`, undefined, newCategory);
     const newNote: NoteItem = {
       id: 'note-' + Date.now(),
       title: t('note.new_note_default', { cat: newCatLabel }, `New ${newCatLabel} Note`),
@@ -927,7 +935,20 @@ export class FloatingNote {
     HapticEngine.trigger('success');
   }
 
+  /** Puts a deleted note back as it was. */
+  private offerUndo(before: NoteItem[], activeId: string): void {
+    UndoManager.register(t('note.deleted_undo', undefined, 'Note deleted'), () => {
+      this.notes = before;
+      this.activeNoteId = activeId;
+      this.saveNotes();
+      this.renderTabs();
+      this.renderActiveNote();
+    });
+  }
+
   private deleteCurrentNote(): void {
+    const before = this.notes.map(n => ({ ...n }));
+    const activeId = this.activeNoteId;
     if (this.notes.length <= 1) {
       // If only one note exists, simply clear content
       const note = this.getActiveNote();
@@ -938,6 +959,7 @@ export class FloatingNote {
         this.saveNotes();
         this.renderTabs();
         this.renderActiveNote();
+        this.offerUndo(before, activeId);
       }
       return;
     }
@@ -949,6 +971,7 @@ export class FloatingNote {
       this.saveNotes();
       this.renderTabs();
       this.renderActiveNote();
+      this.offerUndo(before, activeId);
       AcousticHaptics.nudge();
       HapticEngine.trigger('medium');
     }
@@ -970,10 +993,20 @@ export class FloatingNote {
     }
 
     this.saveTimeout = window.setTimeout(() => {
+      this.saveTimeout = null;
       this.saveNotes();
       this.renderTabs();
       this.showSavedIndicator();
     }, 200);
+  }
+
+  /** Saves typing that is still waiting for its timer. */
+  private flushSave(): void {
+    if (!this.saveTimeout) return;
+    clearTimeout(this.saveTimeout);
+    this.saveTimeout = null;
+    this.saveNotes();
+    this.showSavedIndicator();
   }
 
   private updateTelemetry(): void {
