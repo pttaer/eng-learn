@@ -97,6 +97,19 @@ export interface AppStorageState {
   };
   catProfiles?: Partial<Record<SkillId, CatAssessmentRecord>>;
   onboardingProfile?: OnboardingProfile;
+  /** Words saved by the learner that no built-in deck has, by card id. */
+  savedWords?: Record<string, SavedWord>;
+}
+
+export interface SavedWord {
+  word: string;
+  definition: string;
+  vietnamese: string;
+  ipa?: string;
+  pos?: string;
+  example?: string;
+  cefrLevel?: Cefr;
+  savedAt: number;
 }
 
 export type LearnerJourney = 'fresh' | 'restarting' | 'stuck' | 'steady';
@@ -230,7 +243,12 @@ export class StorageManager {
     const base = this.freshState();
     const s = isObj(parsed.streak) ? parsed.streak : {};
     const cardStates = objectsOnly(parsed.cardStates);
-    for (const card of Object.values(cardStates)) card.dueDate = num(card.dueDate, Date.now());
+    for (const [id, card] of Object.entries(cardStates)) {
+      card.cardId = id;
+      card.dueDate = num(card.dueDate, Date.now());
+      card.easeFactor = Math.max(1.3, num(card.easeFactor, 2.5));
+      for (const field of ['repetitions', 'interval', 'lastReviewed', 'totalReviews', 'totalLapses']) card[field] = Math.max(0, num(card[field], 0));
+    }
     const habitProgress = objectsOnly(parsed.habitProgress);
     for (const day of Object.values(habitProgress)) {
       if (!Array.isArray(day.completedTasks)) day.completedTasks = [];
@@ -258,6 +276,9 @@ export class StorageManager {
       state.treeProgress = isObj(parsed.treeProgress)
         ? Object.fromEntries(Object.entries(parsed.treeProgress).filter(([, v]) => typeof v === 'number' && Number.isFinite(v)))
         : {};
+    }
+    if (parsed.savedWords !== undefined) {
+      state.savedWords = Object.fromEntries(Object.entries(objectsOnly(parsed.savedWords)).filter(([, w]) => typeof w.word === 'string'));
     }
     const o = parsed.onboardingProfile;
     if (isObj(o)) state.onboardingProfile = { ...o, goals: Array.isArray(o.goals) ? o.goals : [] };
@@ -501,11 +522,26 @@ export class StorageManager {
     this.saveState(state);
   }
 
+  /** Puts a card in the review queue. Saving a word is not a review, so counts and streak stay as they are. */
+  public static addCardState(cardId: string, cardState: SRSCardState): void {
+    const state = this.loadState();
+    state.cardStates[cardId] = cardState;
+    this.saveState(state);
+  }
+
+  /** Takes back one rating: the card returns to `previous` (or leaves the queue) and the review is not counted. */
+  public static undoReview(cardId: string, previous: SRSCardState | undefined): void {
+    const state = this.loadState();
+    if (previous) state.cardStates[cardId] = previous;
+    else delete state.cardStates[cardId];
+    state.totalCardsReviewed = Math.max(0, state.totalCardsReviewed - 1);
+    this.saveState(state);
+  }
+
   public static deleteCardState(cardId: string): void {
     const state = this.loadState();
     if (state.cardStates && state.cardStates[cardId]) {
       delete state.cardStates[cardId];
-      if (state.totalCardsReviewed > 0) state.totalCardsReviewed -= 1;
       this.saveState(state);
     }
   }
@@ -625,6 +661,15 @@ export class StorageManager {
     if (state.streak.currentStreak > state.streak.longestStreak) {
       state.streak.longestStreak = state.streak.currentStreak;
     }
+  }
+
+  /** Counts today as studied. `atLeast` lifts the streak to the one the XP engine holds. */
+  public static touchDailyStreak(atLeast = 0): void {
+    const state = this.loadState();
+    this.touchStreak(state);
+    state.streak.currentStreak = Math.max(state.streak.currentStreak, atLeast);
+    state.streak.longestStreak = Math.max(state.streak.longestStreak, state.streak.currentStreak);
+    this.saveState(state);
   }
 
   public static getStreak(): number {

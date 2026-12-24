@@ -387,6 +387,7 @@ export class ProfileSyncEngine {
       curTree[id] = Math.max(curTree[id] ?? 0, pct);
     }
     current.onboardingProfile ??= incoming.onboardingProfile;
+    if (incoming.savedWords) current.savedWords = { ...incoming.savedWords, ...current.savedWords };
 
     // 9. Merge CAT Profiles
     if (!current.catProfiles) current.catProfiles = {};

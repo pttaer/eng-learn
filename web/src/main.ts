@@ -27,6 +27,7 @@ import {
 } from './core/progressive-guide';
 import { SkillTreeView } from './modules/skill-tree-view';
 import { StorageManager } from './utils/storage';
+import { adoptLegacyWordCards } from './core/saved-words';
 import { escapeHtml } from './utils/html';
 import { registerServiceWorker } from './core/pwa';
 import { ParticleCanvas } from './core/particle-canvas';
@@ -158,6 +159,7 @@ class App {
     AcousticHaptics.bindInteractiveElements(document);
     CursorTracker.init();
     ZenMode.init();
+    adoptLegacyWordCards();
     LexiconDrawer.init();
     // An optional extra: it must never stop the app from opening
     try {

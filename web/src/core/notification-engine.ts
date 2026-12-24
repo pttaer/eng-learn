@@ -12,7 +12,7 @@ import { SRSEngine, SRSCardState } from './srs-engine';
 import { StorageManager } from '../utils/storage';
 import { ProgressionEngine, getTodayString } from './progression-engine';
 import { UsageTracker, localDayKey } from './usage-tracker';
-import collocationsData from '../assets/data/collocations.json';
+import { wordForCard } from './saved-words';
 import { I18n, t, type Locale } from './i18n';
 import { NotificationCatalog, type NotificationPayload } from './notification-catalog';
 import { SerlGauntletEngine } from './serl-gauntlet-engine';
@@ -39,28 +39,15 @@ const DEFAULT_REMINDER_TIME = '20:00';
 const REMINDER_DAY_KEY = 'eng_reminder_day';
 const STREAK_ALERT_DAY_KEY = 'eng_streak_alert_day';
 
-// Card ids are 'colloc-N' (collocations) or 'lex-<word>' (saved from the lexicon drawer).
-const COLLOC_LABELS: Record<string, string> = {};
-for (const c of collocationsData as Array<{ id?: string; phrase?: string }>) {
-  if (c && c.id && c.phrase) COLLOC_LABELS[c.id] = c.phrase;
-}
-
-/** Readable word or phrase for a card id, or null when the id has no readable label. */
-function labelForCard(cardId: string): string | null {
-  if (COLLOC_LABELS[cardId]) return COLLOC_LABELS[cardId];
-  if (cardId.startsWith('lex-')) return cardId.slice(4).replace(/-/g, ' ');
-  return null;
-}
-
 /** Up to `limit` words from the most overdue cards, plus the total due count. */
 function dueWords(states: Record<string, SRSCardState>, limit = 3): { words: string[]; total: number } {
   const now = Date.now();
   const due = Object.entries(states)
-    .filter(([, s]) => s.dueDate <= now)
+    .filter(([id, s]) => SRSEngine.isWordCard(id) && s.dueDate <= now)
     .sort((a, b) => a[1].dueDate - b[1].dueDate);
   const words: string[] = [];
   for (const [id] of due) {
-    const label = labelForCard(id);
+    const label = wordForCard(id);
     if (label) words.push(label);
     if (words.length === limit) break;
   }

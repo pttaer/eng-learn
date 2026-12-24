@@ -2477,7 +2477,7 @@ export const VI_DICTIONARY: TranslationDictionary = {
   'lexicon.status_next_review': "Trạng thái: Ôn tập sau {days} ngày ({date})",
   'lexicon.status_not_in_srs': "Chưa nằm trong danh sách ôn tập ngắt quãng",
   'lexicon.synonyms': "Từ đồng nghĩa & Liên quan",
-  'lexicon.in_srs_due_today': "✓ Đã có trong bộ thẻ · cần ôn hôm nay",
+  'lexicon.in_srs_due_today': "✓ Đã lưu để ôn",
   'lexicon.added_toast': 'Đã thêm "{word}" vào bộ thẻ SRS',
   'lexicon.translate_sentence': "Dịch câu ví dụ",
   'lexicon.tier_c2': "C2 Thành thạo",
@@ -3213,4 +3213,8 @@ export const VI_DICTIONARY: TranslationDictionary = {
   'settings.skin_label': "Phong cách: {name}",
   'settings.skin_halo': "Vành sáng",
   'settings.skin_metro': "Tuyến tàu",
+  'colloc.rated_undo': "Đã lưu đánh giá cụm từ",
+  'lexicon.not_found': "Từ điển chưa có từ này. Bạn thử tra dạng gốc nhé, ví dụ \"go\" thay vì \"went\".",
+  'lexicon.cannot_save': "Chưa có nghĩa để ôn",
+  'reader.not_in_dictionary': "Từ điển chưa có từ này.",
 };

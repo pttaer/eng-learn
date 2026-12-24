@@ -75,11 +75,11 @@ export class SRSEngine {
 
     if (typeof window !== 'undefined' && (window as any).StorageManager) {
       const sm = (window as any).StorageManager;
-      if (typeof sm.getCardState === 'function' && typeof sm.setCardState === 'function') {
+      if (typeof sm.getCardState === 'function' && typeof sm.addCardState === 'function') {
         const existing = sm.getCardState(cardId);
         if (existing) return existing;
         const state = this.createInitialState(cardId, level);
-        sm.setCardState(cardId, state);
+        sm.addCardState(cardId, state);
         return state;
       }
     }
@@ -94,7 +94,6 @@ export class SRSEngine {
         }
         const state = this.createInitialState(cardId, level);
         parsed.cardStates[cardId] = state;
-        parsed.totalCardsReviewed = (parsed.totalCardsReviewed || 0) + 1;
         parsed.lastSyncTimestamp = Date.now();
         localStorage.setItem('STARK_ENG_STATE', JSON.stringify(parsed));
         return state;
@@ -146,6 +145,8 @@ export class SRSEngine {
       // Grade 4 ('good'): Ease Factor remains unchanged in SM-2 formula (ΔEF = 0)
       state.dueDate = now + (state.interval * ONE_DAY_MS);
     }
+    // Imported cards may carry this alias; a stale one would keep the card due forever
+    if (state.nextReview !== undefined) state.nextReview = state.dueDate;
 
     return state;
   }
@@ -185,6 +186,15 @@ export class SRSEngine {
     overdue.sort((a, b) => cardStates[a.id].dueDate - cardStates[b.id].dueDate);
 
     return [...overdue, ...unseen].slice(0, limit);
+  }
+
+  /** The whole deck in study order: due cards (oldest first), new cards, then the ones that are not due yet. */
+  public static studyOrder<T extends SRSDeckItem>(deck: T[], cardStates: Record<string, SRSCardState>): T[] {
+    const now = Date.now();
+    const ready = this.getDueCards(deck, cardStates, deck.length);
+    const later = deck.filter(item => cardStates[item.id]?.dueDate > now)
+      .sort((a, b) => cardStates[a.id].dueDate - cardStates[b.id].dueDate);
+    return [...ready, ...later];
   }
 
   /**
@@ -289,8 +299,13 @@ export class SRSEngine {
     };
   }
 
+  /** Word cards the learner can open from the Words tab. Error-ledger entries share the store but have no deck. */
+  public static isWordCard(cardId: string): boolean {
+    return /^(vocab|colloc|saved)-/.test(cardId);
+  }
+
   /**
-   * Returns the count of cards currently due for review.
+   * Returns the count of word cards currently due for review.
    */
   public static getDueCount(cardStates?: Record<string, SRSCardState>, now: number = Date.now()): number {
     if (!cardStates) {
@@ -309,6 +324,7 @@ export class SRSEngine {
     const states = cardStates || {};
     let count = 0;
     for (const id in states) {
+      if (!this.isWordCard(id)) continue;
       const card = states[id];
       const dueTime = card?.nextReview ?? card?.dueDate;
       if (card && typeof dueTime === 'number' && (dueTime <= now || (card.nextReview && card.nextReview <= now))) {

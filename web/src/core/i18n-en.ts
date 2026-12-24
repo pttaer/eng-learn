@@ -2477,7 +2477,7 @@ export const EN_DICTIONARY: TranslationDictionary = {
   'lexicon.status_next_review': "Status: Next review in {days}d ({date})",
   'lexicon.status_not_in_srs': "Not yet in your spaced repetition review queue",
   'lexicon.synonyms': "Synonyms & Relatives",
-  'lexicon.in_srs_due_today': "✓ In SRS deck · due today",
+  'lexicon.in_srs_due_today': "✓ Saved for review",
   'lexicon.added_toast': 'Added "{word}" to SRS deck',
   'lexicon.translate_sentence': "Translate sentence",
   'lexicon.tier_c2': "C2 Mastery",
@@ -3213,4 +3213,8 @@ export const EN_DICTIONARY: TranslationDictionary = {
   'settings.skin_label': "Style: {name}",
   'settings.skin_halo': "Halo",
   'settings.skin_metro': "Metro line",
+  'colloc.rated_undo': "Collocation rated",
+  'lexicon.not_found': "This word is not in the dictionary yet. Try its base form, for example \"go\" instead of \"went\".",
+  'lexicon.cannot_save': "No meaning to review yet",
+  'reader.not_in_dictionary': "This word is not in the dictionary yet.",
 };
