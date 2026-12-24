@@ -11,7 +11,7 @@ module.exports = async function runFlow06(ctx) {
     await ctx.navigateHash('#analytics');
     await sleep(500);
     const probe = await ctx.probeLayoutAndTokens();
-    await ctx.clickSelector('.btn-seed-sample-drill, .btn-launch-drill', 300);
+    await ctx.clickSelector('.btn-launch-drill', 300);
     const afterProbe = await ctx.probeLayoutAndTokens();
     return {
       ok: probe.badTokens.length === 0 && afterProbe.badTokens.length === 0 && afterProbe.overflowPx <= 2,

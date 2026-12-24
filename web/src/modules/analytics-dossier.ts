@@ -49,6 +49,7 @@ export class AnalyticsDossier {
   private container: HTMLElement;
   private activeDrill: RehabMicroDrill | null = null;
   private activeDrillRecord: SerlErrorRecord | null = null;
+  private drillScored = false;
   private drillTimer: any = null;
   private drillSecondsRemaining: number = 0;
 
@@ -72,6 +73,9 @@ export class AnalyticsDossier {
     if (this.drillTimer) {
       clearInterval(this.drillTimer);
       this.drillTimer = null;
+      // The countdown stops with the screen, so the drill cannot be resumed half-way
+      this.activeDrill = null;
+      this.activeDrillRecord = null;
     }
   }
 
@@ -112,8 +116,8 @@ export class AnalyticsDossier {
               ${getRadarAxes().map(axis => {
       const val = masteries[axis.id] || 0;
       return `
-                  <div class="axis-pill-item" style="display: flex; flex-direction: column; gap: 6px; background: var(--bg-surface-sunk); padding: 6px 10px; border-radius: 8px;">
-                    <span style="font-size: var(--font-kicker); color: var(--ink-muted, #94a3b8); font-weight: 600;">${axis.label}</span>
+                  <div class="axis-pill-item" style="display: flex; flex-direction: column; gap: 6px; background: var(--bg-surface-sunk); padding: 6px 8px; border-radius: 8px;">
+                    <span style="font-size: var(--font-kicker); color: var(--ink-muted, #94a3b8); font-weight: 600; letter-spacing: 0; overflow-wrap: normal; word-break: normal;">${axis.label}</span>
                     <span style="font-size: var(--font-body-compact); font-weight: 700; color: ${axis.color};">${val}% <small style="font-size: var(--font-kicker); opacity: 0.7;">(${this.pctToCefr(val)})</small></span>
                   </div>
                 `;
@@ -204,11 +208,8 @@ export class AnalyticsDossier {
           <div style="color: var(--ink-good); margin-bottom: 10px;">${icon('check', 32)}</div>
           <h4 style="margin: 0 0 6px; font-size: var(--font-h4); font-weight: 700;">${t('analytics.queue_clear', undefined, 'Rehabilitation Queue Clear')}</h4>
           <p style="margin: 0 0 16px; font-size: var(--font-body-compact); color: var(--ink-muted, #94a3b8); max-width: 280px;">
-            Zero pending error lapses currently due. As you practice drills and mock exams, mistakes will auto-feed here.
+            ${t('analytics.queue_clear_desc', undefined, 'Nothing to review right now. Mistakes you make in practice will show up here.')}
           </p>
-          <button class="btn-seed-sample-drill" style="background: var(--accent-gold-soft); border: 1px solid var(--accent-gold); color: var(--accent-gold); padding: 8px 16px; border-radius: var(--radius-btn, 10px); font-size: var(--font-body-compact); font-weight: 600; cursor: pointer; min-height: var(--touch-target-min, 44px); display: inline-flex; align-items: center; justify-content: center;">
-            ${t('analytics.test_sample_drill', undefined, '+ Test Sample Rehabilitation Micro-Drill')}
-          </button>
         </div>
       `;
     }
@@ -273,21 +274,6 @@ export class AnalyticsDossier {
   }
 
   private bindEvents(): void {
-    // Seed sample error button
-    this.container.querySelector('.btn-seed-sample-drill')?.addEventListener('click', () => {
-      SerlGauntletEngine.recordError({
-        sourceModule: 'writing',
-        category: 'LEXICAL_COLLOCATION',
-        cefrLevel: 'C1',
-        prompt: 'Institutional investors relied at macroeconomic forecasts before allocating capital.',
-        learnerInput: 'relied at',
-        expectedOutput: 'relied on',
-        explanation: 'Collocational constraint: "rely" strictly requires the preposition "on", never "at".',
-        l1VietnameseTip: 'Người học tiếng Việt hay dịch từ "ở/tại" thành "at". Chuẩn xác: rely on / depend on.'
-      });
-      this.render();
-    });
-
     // Launch drill buttons
     this.container.querySelectorAll('.btn-launch-drill').forEach(btn => {
       btn.addEventListener('click', (e) => {
@@ -332,6 +318,7 @@ export class AnalyticsDossier {
 
   private startDrill(record: SerlErrorRecord): void {
     this.activeDrillRecord = record;
+    this.drillScored = false;
     this.activeDrill = SerlGauntletEngine.generateMicroDrill(record);
     this.drillSecondsRemaining = this.activeDrill.timeLimitSec;
 
@@ -356,7 +343,9 @@ export class AnalyticsDossier {
   }
 
   private submitDrillAnswer(answer: string): void {
-    if (!this.activeDrillRecord) return;
+    // One answer per drill: a second tap while the feedback shows would be scored again
+    if (!this.activeDrillRecord || this.drillScored) return;
+    this.drillScored = true;
     if (this.drillTimer) clearInterval(this.drillTimer);
 
     const result = SerlGauntletEngine.evaluateDrillAnswer(this.activeDrillRecord.id, answer);
