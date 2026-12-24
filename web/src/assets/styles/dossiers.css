@@ -6154,6 +6154,10 @@ html[data-motion="reduce"] {
 
 .badge-recipient,
 .badge-channel {
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal;
+  flex-shrink: 1;
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
   padding: 4px 8px;
@@ -6787,8 +6791,19 @@ html[data-motion="reduce"] {
     display: flex;
   }
 
+  /* The page is the one scroller on a phone, so both panes take their natural height */
   .mediation-split-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    flex: none;
+    height: auto;
+    overflow: visible;
+  }
+
+  .mediation-source-panel,
+  .source-document-scroll {
+    flex: none;
+    height: auto;
+    overflow: visible;
   }
 
   .mediation-split-grid.show-source-mobile .mediation-workbench-panel {
@@ -6802,7 +6817,7 @@ html[data-motion="reduce"] {
   .mediation-textarea {
     height: 180px;
     min-height: 180px;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.5;
   }
 

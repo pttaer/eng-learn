@@ -211,7 +211,7 @@ export class MediationDossier {
   private currentScenarioIndex: number = 0;
   private currentScenarios: MediationScenario[] = [];
 
-  private activeMobileTab: 'source' | 'workbench' = 'workbench';
+  private activeMobileTab: 'source' | 'workbench' = 'source';
   public lastEvaluation: MediationEvaluation | null = null;
   public isEvaluating: boolean = false;
 
