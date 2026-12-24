@@ -216,6 +216,7 @@ export class MediationDossier {
   public isEvaluating: boolean = false;
 
   public onBatchComplete?: () => void;
+  private readonly rewardedScenarios = new Set<string>();
 
   constructor() {
     this.container = document.createElement('div');
@@ -596,7 +597,7 @@ export class MediationDossier {
       if (feedbackEl) {
         feedbackEl.innerHTML = `
           <div class="feedback-error-alert" role="alert">
-            ${icon('alarm', 16)} Please draft your mediated resolution before evaluating.
+            ${icon('alarm', 16)} ${t('mediation.empty_draft')}
           </div>
         `;
       }
@@ -610,10 +611,11 @@ export class MediationDossier {
 
     if (evaluation.isPassed) {
       AudioSynthesizer.play('absorb');
-      ProgressionEngine.addXP(45);
-      ProgressionEngine.recordActivity('studio', 1);
-      if (this.onBatchComplete) {
-        this.onBatchComplete();
+      // Checking the same passed answer again earns nothing more; the reward itself is in the route manifest
+      if (!this.rewardedScenarios.has(scenario.id)) {
+        this.rewardedScenarios.add(scenario.id);
+        ProgressionEngine.recordActivity('mediation', 1);
+        this.onBatchComplete?.();
       }
     } else {
       AudioSynthesizer.play('alarm');
