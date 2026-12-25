@@ -132,6 +132,7 @@ export class InterceptionModal {
     } catch { }
 
     AdversaryRegistry.recordEncounter({
+      bottleneckId: bottleneck.id,
       sourceModule: 'cognitive_interception',
       category: bottleneck.category,
       academicTitle: bottleneck.academicTitle,

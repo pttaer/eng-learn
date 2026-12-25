@@ -46,7 +46,9 @@ export class AdversaryRegistry {
     return `btnk_${Math.abs(hash).toString(36)}`;
   }
 
+  /** Pass `bottleneckId` when answering a variation of a known weak point: its prompt differs from the original. */
   public static recordEncounter(data: {
+    bottleneckId?: string;
     sourceModule: string;
     category: ErrorCategory;
     academicTitle: string;
@@ -57,12 +59,15 @@ export class AdversaryRegistry {
     passed: boolean;
     linguisticExplanation: string;
     l1VietnameseTip?: string;
-  }): CognitiveBottleneck {
+  }): CognitiveBottleneck | null {
     const all = this.load();
-    const id = this.generateId(data.category, data.prompt, data.expectedAnswer);
+    const id = data.bottleneckId ?? this.generateId(data.category, data.prompt, data.expectedAnswer);
     let bottleneck = all[id];
 
     const now = Date.now();
+
+    // A right answer to something never missed is not a weak point
+    if (!bottleneck && data.passed) return null;
 
     if (!bottleneck) {
       bottleneck = {
@@ -71,8 +76,8 @@ export class AdversaryRegistry {
         academicTitle: data.academicTitle,
         cefrLevel: data.cefrLevel,
         threatLevel: 1,
-        failCount: data.passed ? 0 : 1,
-        passStreak: data.passed ? 1 : 0,
+        failCount: 1,
+        passStreak: 0,
         mutationStage: 'isolation',
         traits: ['recognition_deficit'],
         status: 'active',
