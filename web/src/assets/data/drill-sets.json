@@ -905,7 +905,8 @@
       "skill": "listening",
       "cefrLevel": "C1",
       "minutes": 5,
-      "objective": "Understand what a speaker implies from context rather than states directly.",
+      "objective": "Work out what a speaker means when they don't say it directly.",
+      "objectiveVi": "Hiểu điều người nói muốn nói khi họ không nói thẳng.",
       "items": [
         {
           "type": "choice",
@@ -919,7 +920,8 @@
             "She's enthusiastic about testing it"
           ],
           "answer": 2,
-          "why": "Words like 'suppose', 'curious', 'cost implications', and the hesitant 'creative' suggest diplomatic skepticism."
+          "why": "Words like 'suppose', 'curious', 'cost implications', and the hesitant 'creative' suggest diplomatic skepticism.",
+          "whyVi": "'I suppose', 'I'd be curious to know' và quãng ngập ngừng trước 'creative' cho thấy cô ấy còn nghi ngại nhưng nói khéo."
         },
         {
           "type": "choice",
@@ -933,7 +935,8 @@
             "The candidate is perfectly suited for the role"
           ],
           "answer": 1,
-          "why": "Phrases like 'unconventional for our sector' and backhanded compliments ('you can't fault his commitment') suggest reservations."
+          "why": "Phrases like 'unconventional for our sector' and backhanded compliments ('you can't fault his commitment') suggest reservations.",
+          "whyVi": "'Unconventional for our sector' là lời chê nhẹ. Câu khen 'you can't fault his commitment' cũng ngầm ý rằng những mặt khác chưa ổn."
         },
         {
           "type": "truefalse",
@@ -941,7 +944,8 @@
           "statement": "The speaker is directly criticising the project's progress.",
           "speak": "The project is advancing. We're on track, more or less. A few unexpected challenges cropped up, but these things happen. I wouldn't say we're behind schedule exactly.",
           "answer": false,
-          "why": "The speaker uses vague positive language ('advancing', 'more or less') and minimises problems, implying subtle concerns rather than direct criticism."
+          "why": "The speaker uses vague positive language ('advancing', 'more or less') and minimises problems, implying subtle concerns rather than direct criticism.",
+          "whyVi": "Người nói không chê thẳng. Các cụm như 'more or less' và 'I wouldn't say ... exactly' chỉ gợi ý rằng dự án đang có vấn đề."
         },
         {
           "type": "gap",
@@ -952,7 +956,8 @@
             "challenges",
             "challenge"
           ],
-          "why": "The speaker mentions 'unexpected challenges' when discussing the project's progress."
+          "why": "The speaker mentions 'unexpected challenges' when discussing the project's progress.",
+          "whyVi": "Người nói dùng 'unexpected challenges'. 'Crop up' nghĩa là bất ngờ phát sinh."
         }
       ]
     },
@@ -962,7 +967,8 @@
       "skill": "listening",
       "cefrLevel": "C1",
       "minutes": 5,
-      "objective": "Understand colloquial short dialogues; determine how the speaker feels or how they are speaking.",
+      "objective": "Follow short, informal conversations and work out how the speakers feel.",
+      "objectiveVi": "Theo dõi các đoạn hội thoại ngắn, thân mật và nhận ra cảm xúc của người nói.",
       "items": [
         {
           "type": "choice",
@@ -976,7 +982,8 @@
             "Indifferent"
           ],
           "answer": 1,
-          "why": "Speaker A says 'gutting' (British colloquial for very disappointing) and mentions looking forward to it."
+          "why": "Speaker A says 'gutting' (British colloquial for very disappointing) and mentions looking forward to it.",
+          "whyVi": "'Gutting' là tiếng lóng Anh-Anh, nghĩa là rất đáng thất vọng. Speaker A cũng nói mình đã rất mong buổi diễn đó."
         },
         {
           "type": "gap",
@@ -986,7 +993,8 @@
           "answers": [
             "gutting"
           ],
-          "why": "Speaker A uses the colloquial expression 'gutting' to express disappointment."
+          "why": "Speaker A uses the colloquial expression 'gutting' to express disappointment.",
+          "whyVi": "'Gutting' dùng khi nói về một chuyện khiến bạn rất thất vọng. Từ này thân mật, chủ yếu dùng ở Anh."
         },
         {
           "type": "choice",
@@ -1000,7 +1008,8 @@
             "Confrontational"
           ],
           "answer": 0,
-          "why": "Speaker C shows concern, and Speaker D reassures them despite being tired."
+          "why": "Speaker C shows concern, and Speaker D reassures them despite being tired.",
+          "whyVi": "Speaker C hỏi thăm vì lo lắng, còn Speaker D trấn an dù đang rất mệt ('knackered')."
         },
         {
           "type": "truefalse",
@@ -1008,7 +1017,8 @@
           "statement": "Speaker D is serious about a major problem.",
           "speak": "Speaker C: 'You've been quiet lately. Everything alright?' Speaker D: 'Yeah, just been knackered at work. Nothing I can't handle, though.'",
           "answer": false,
-          "why": "Speaker D says 'nothing I can't handle', downplaying the situation."
+          "why": "Speaker D says 'nothing I can't handle', downplaying the situation.",
+          "whyVi": "'Nothing I can't handle' nghĩa là 'tôi lo được', nên Speaker D cho rằng chuyện không nghiêm trọng."
         },
         {
           "type": "choice",
@@ -1022,7 +1032,8 @@
             "They're unsure and busy"
           ],
           "answer": 3,
-          "why": "Speaker E says they're 'snowed under' (overwhelmed) and non-committal ('I'll let you know')."
+          "why": "Speaker E says they're 'snowed under' (overwhelmed) and non-committal ('I'll let you know').",
+          "whyVi": "'Snowed under' nghĩa là ngập đầu trong công việc. 'I'll let you know' là câu trả lời chưa chắc chắn."
         }
       ]
     },
@@ -1032,7 +1043,8 @@
       "skill": "listening",
       "cefrLevel": "C2",
       "minutes": 3,
-      "objective": "Identify attitude shown through word choice and tone of voice; distinguish between subtle shades of meaning.",
+      "objective": "Notice a speaker's attitude from small word choices.",
+      "objectiveVi": "Nhận ra thái độ của người nói qua những lựa chọn từ ngữ nhỏ.",
       "items": [
         {
           "type": "choice",
@@ -1046,7 +1058,8 @@
             "Professional indifference"
           ],
           "answer": 1,
-          "why": "Phrases like 'shall we say' and 'I suppose' paired with criticisms ('without much consultation') convey veiled frustration."
+          "why": "Phrases like 'shall we say' and 'I suppose' paired with criticisms ('without much consultation') convey veiled frustration.",
+          "whyVi": "'Shall we say' và 'I suppose' nghe lịch sự, nhưng đi kèm lời chê 'without much consultation' nên lộ rõ sự bực bội."
         },
         {
           "type": "truefalse",
@@ -1054,7 +1067,8 @@
           "statement": "The speaker believes the decision-making process was adequately transparent.",
           "speak": "The decision was made by those in charge, shall we say, without much consultation from those of us actually doing the work. I suppose it's efficient in theory.",
           "answer": false,
-          "why": "The speaker criticises the lack of consultation and is being sarcastic about efficiency."
+          "why": "The speaker criticises the lack of consultation and is being sarcastic about efficiency.",
+          "whyVi": "Người nói phàn nàn rằng những người trực tiếp làm việc hầu như không được hỏi ý kiến."
         },
         {
           "type": "choice",
@@ -1068,7 +1082,8 @@
             "They think it will definitely succeed"
           ],
           "answer": 0,
-          "why": "Words like 'admirable in a way' and 'I suspect' complications show measured skepticism beneath surface politeness."
+          "why": "Words like 'admirable in a way' and 'I suspect' complications show measured skepticism beneath surface politeness.",
+          "whyVi": "'Admirable, in a way' ghi nhận ý tốt, nhưng 'I suspect' và 'considerably more complicated' cho thấy người nói không tin sẽ suôn sẻ."
         },
         {
           "type": "gap",
@@ -1078,7 +1093,8 @@
           "answers": [
             "admirable"
           ],
-          "why": "The word 'admirable' is qualified by 'in a way', showing the speaker's reserved endorsement."
+          "why": "The word 'admirable' is qualified by 'in a way', showing the speaker's reserved endorsement.",
+          "whyVi": "'Admirable' là đáng khen, nhưng thêm 'in a way' thì lời khen chỉ còn một nửa."
         }
       ]
     },
@@ -1088,7 +1104,8 @@
       "skill": "pronunciation",
       "cefrLevel": "C1",
       "minutes": 5,
-      "objective": "Recognise stress patterns in two- and three-syllable words and place word stress correctly.",
+      "objective": "Find the stressed syllable in common two- and three-syllable words.",
+      "objectiveVi": "Tìm âm tiết được nhấn trong những từ quen thuộc có hai hoặc ba âm tiết.",
       "items": [
         {
           "type": "stress",
@@ -1099,7 +1116,8 @@
             "oOo"
           ],
           "answer": 1,
-          "why": "Banana is ba-NA-na: the stress falls on the second syllable."
+          "why": "Banana is ba-NA-na: the stress falls on the second syllable.",
+          "whyVi": "Đọc là ba-NA-na: nhấn âm tiết thứ hai, hai âm còn lại đọc nhẹ."
         },
         {
           "type": "stress",
@@ -1110,7 +1128,8 @@
             "oO"
           ],
           "answer": 0,
-          "why": "Mountain is MOUN-tain: the stress falls on the first syllable."
+          "why": "Mountain is MOUN-tain: the stress falls on the first syllable.",
+          "whyVi": "Đọc là MOUN-tain: nhấn âm tiết đầu."
         },
         {
           "type": "stress",
@@ -1121,7 +1140,8 @@
             "oOo"
           ],
           "answer": 1,
-          "why": "Tomorrow is to-MOR-row: the stress falls on the second syllable."
+          "why": "Tomorrow is to-MOR-row: the stress falls on the second syllable.",
+          "whyVi": "Đọc là to-MOR-row: nhấn âm tiết thứ hai."
         },
         {
           "type": "stress",
@@ -1132,7 +1152,8 @@
             "oOo"
           ],
           "answer": 0,
-          "why": "Elephant is EL-e-phant: the stress falls on the first syllable."
+          "why": "Elephant is EL-e-phant: the stress falls on the first syllable.",
+          "whyVi": "Đọc là EL-e-phant: nhấn âm tiết đầu."
         },
         {
           "type": "choice",
@@ -1144,7 +1165,8 @@
             "winter"
           ],
           "answer": 0,
-          "why": "'Machine' is pronounced ma-CHINE (second syllable); 'market' is MAR-ket and 'winter' is WIN-ter, both first syllable."
+          "why": "'Machine' is pronounced ma-CHINE (second syllable); 'market' is MAR-ket and 'winter' is WIN-ter, both first syllable.",
+          "whyVi": "'Machine' đọc là ma-CHINE, nhấn âm tiết thứ hai. 'Market' và 'winter' đều nhấn âm đầu."
         }
       ]
     },
@@ -1154,7 +1176,8 @@
       "skill": "pronunciation",
       "cefrLevel": "C1",
       "minutes": 3,
-      "objective": "Distinguish how the same word sounds different in American and British English.",
+      "objective": "Hear how the same word can sound different in British and American English.",
+      "objectiveVi": "Nhận ra cùng một từ được đọc khác nhau thế nào trong tiếng Anh Anh và Anh Mỹ.",
       "items": [
         {
           "type": "choice",
@@ -1162,12 +1185,13 @@
           "prompt": "How do British speakers pronounce 'vitamin'?",
           "options": [
             "VIT-a-min",
-            "vi-TAM-in"
+            "VY-ta-min"
           ],
           "answer": 0,
           "accent": "uk",
           "speak": "In British English, vitamin is pronounced VIT-a-min with stress on the first syllable.",
-          "why": "British English stresses the first syllable: VIT-a-min."
+          "why": "In British English the first vowel is short, as in 'sit'. Americans say VY-ta-min, with the vowel in 'my'.",
+          "whyVi": "Người Anh đọc nguyên âm đầu ngắn như trong 'sit'. Người Mỹ đọc VY-ta-min, với nguyên âm như trong 'my'."
         },
         {
           "type": "choice",
@@ -1180,7 +1204,8 @@
           "answer": 1,
           "accent": "us",
           "speak": "Americans typically say SKED-ule without the 'sh' sound.",
-          "why": "American English uses a 'k' sound at the start: SKED-ule."
+          "why": "American English uses a 'k' sound at the start: SKED-ule.",
+          "whyVi": "Người Mỹ đọc đầu từ này là 'sk': SKED-ule. Nhiều người Anh đọc là SHED-ule."
         },
         {
           "type": "choice",
@@ -1188,12 +1213,13 @@
           "prompt": "How do British speakers pronounce 'privacy'?",
           "options": [
             "PRIV-a-cy",
-            "PRI-va-cy"
+            "PRY-va-cy"
           ],
           "answer": 0,
           "accent": "uk",
           "speak": "In British English, privacy is pronounced PRIV-a-cy with a short 'i' sound in the first syllable.",
-          "why": "British English uses a short 'i' sound: PRIV-a-cy, whereas American English uses PRI-va-cy."
+          "why": "Most British speakers use a short 'i': PRIV-a-cy. Americans say PRY-va-cy, with the vowel in 'my'.",
+          "whyVi": "Đa số người Anh dùng âm 'i' ngắn: PRIV-a-cy. Người Mỹ đọc PRY-va-cy, với nguyên âm như trong 'my'."
         },
         {
           "type": "choice",
@@ -1206,14 +1232,16 @@
           "answer": 1,
           "accent": "us",
           "speak": "Americans say MOH-bul, ending with an unstressed syllable.",
-          "why": "American English ends with an unstressed schwa sound: MOH-bul."
+          "why": "American English ends with an unstressed schwa sound: MOH-bul.",
+          "whyVi": "Người Mỹ đọc âm cuối rất nhẹ: MOH-bul. Người Anh đọc phần cuối giống 'mile'."
         },
         {
           "type": "truefalse",
           "id": "pron-5-difference",
           "statement": "Both British and American speakers stress the second syllable of the word 'schedule.'",
           "answer": false,
-          "why": "Americans pronounce schedule as SKED-ule (first syllable stress), while it may vary in British English; but the key difference is the initial 'k' versus 'sh' sound."
+          "why": "Both stress the first syllable. What usually differs is the start: SKED-ule in American English, often SHED-ule in British English.",
+          "whyVi": "Cả hai đều nhấn âm tiết đầu. Khác biệt thường nằm ở âm mở đầu: người Mỹ đọc SKED-ule, người Anh hay đọc SHED-ule."
         }
       ]
     },
@@ -1223,7 +1251,8 @@
       "skill": "pronunciation",
       "cefrLevel": "C1",
       "minutes": 3,
-      "objective": "Understand how falling and rising intonation changes the meaning or function of an utterance.",
+      "objective": "Hear how a rising or falling voice changes the meaning of a sentence.",
+      "objectiveVi": "Nghe ra việc lên giọng hay xuống giọng làm thay đổi ý nghĩa của câu như thế nào.",
       "items": [
         {
           "type": "choice",
@@ -1235,14 +1264,16 @@
             "A command"
           ],
           "answer": 1,
-          "why": "Rising intonation turns a statement into a yes/no question or request for confirmation."
+          "why": "Rising intonation turns a statement into a yes/no question or request for confirmation.",
+          "whyVi": "Lên giọng ở cuối biến câu kể thành câu hỏi để xác nhận lại, giống như thêm 'đúng không?'."
         },
         {
           "type": "truefalse",
           "id": "inton-2-certainty",
           "statement": "Falling intonation at the end of a statement suggests the speaker is uncertain.",
           "answer": false,
-          "why": "Falling intonation signals finality and certainty; rising intonation suggests hesitation or uncertainty."
+          "why": "Falling intonation signals finality and certainty; rising intonation suggests hesitation or uncertainty.",
+          "whyVi": "Xuống giọng ở cuối câu cho thấy người nói chắc chắn và đã nói xong. Lên giọng mới gợi sự lưỡng lự."
         },
         {
           "type": "choice",
@@ -1254,7 +1285,8 @@
             "Sarcasm or disapproval"
           ],
           "answer": 2,
-          "why": "Falling intonation combined with slow, exaggerated delivery often signals sarcasm or the opposite meaning."
+          "why": "Falling intonation combined with slow, exaggerated delivery often signals sarcasm or the opposite meaning.",
+          "whyVi": "Nói chậm và xuống giọng nghe thiếu hào hứng, nên câu khen thường thành mỉa mai."
         },
         {
           "type": "choice",
@@ -1267,7 +1299,8 @@
             "Rising on bananas only"
           ],
           "answer": 1,
-          "why": "Items in a list have rising or level tone except the final item, which falls to signal the list is complete."
+          "why": "Items in a list have rising or level tone except the final item, which falls to signal the list is complete.",
+          "whyVi": "Khi liệt kê, giọng thường lên ở từng món và xuống ở món cuối để báo là đã hết."
         }
       ]
     },
@@ -1277,7 +1310,8 @@
       "skill": "pronunciation",
       "cefrLevel": "C2",
       "minutes": 5,
-      "objective": "Master stress patterns in four-syllable words, including words with secondary stress.",
+      "objective": "Find the main stress in longer words.",
+      "objectiveVi": "Tìm trọng âm chính trong những từ dài.",
       "items": [
         {
           "type": "stress",
@@ -1289,7 +1323,8 @@
             "Oooo"
           ],
           "answer": 1,
-          "why": "Education is pronounced ed-yu-KAY-shun with primary stress on the third syllable."
+          "why": "Education is pronounced ed-yu-KAY-shun with primary stress on the third syllable.",
+          "whyVi": "Đọc là ed-u-CA-tion. Từ kết thúc bằng '-tion' thường nhấn vào âm tiết ngay trước đuôi này."
         },
         {
           "type": "stress",
@@ -1301,7 +1336,8 @@
             "ooOo"
           ],
           "answer": 0,
-          "why": "Particular is pronounced par-TIC-u-lar with primary stress on the second syllable."
+          "why": "Particular is pronounced par-TIC-u-lar with primary stress on the second syllable.",
+          "whyVi": "Đọc là par-TIC-u-lar: nhấn âm tiết thứ hai."
         },
         {
           "type": "stress",
@@ -1313,7 +1349,8 @@
             "ooOo"
           ],
           "answer": 1,
-          "why": "Technology is pronounced tek-NOL-o-jee with primary stress on the second syllable."
+          "why": "Technology is pronounced tek-NOL-o-jee with primary stress on the second syllable.",
+          "whyVi": "Đọc là tech-NOL-o-gy. Từ kết thúc bằng '-ology' nhấn vào âm 'ol'."
         },
         {
           "type": "stress",
@@ -1325,19 +1362,21 @@
             "oOoo"
           ],
           "answer": 2,
-          "why": "Community is pronounced co-MMU-ni-ty with primary stress on the second syllable."
+          "why": "Community is pronounced com-MU-ni-ty, with the main stress on the second syllable. Words ending in -ity are stressed just before that ending.",
+          "whyVi": "Đọc là com-MU-ni-ty. Từ kết thúc bằng '-ity' nhấn vào âm tiết ngay trước đuôi này."
         },
         {
           "type": "choice",
           "id": "stress-4-5-syllables",
           "prompt": "Which word has stress on the first syllable?",
           "options": [
-            "photograph",
+            "television",
             "photography",
             "photographer"
           ],
           "answer": 0,
-          "why": "Photograph: PHOT-o-graph (first syllable); photography: pho-TOG-ra-phy (second syllable)."
+          "why": "We say TEL-e-vi-sion, but pho-TOG-ra-phy and pho-TOG-ra-pher have the stress on the second syllable.",
+          "whyVi": "Đọc là TEL-e-vi-sion, nhấn âm đầu. 'Photography' và 'photographer' đều nhấn âm tiết thứ hai."
         }
       ]
     },
@@ -1347,19 +1386,21 @@
       "skill": "pronunciation",
       "cefrLevel": "C1",
       "minutes": 3,
-      "objective": "Identify which word the speaker stresses to change the meaning or focus of a sentence.",
+      "objective": "Work out what a speaker means from the word they stress.",
+      "objectiveVi": "Hiểu ý người nói qua từ mà họ nhấn mạnh.",
       "items": [
         {
           "type": "choice",
           "id": "stress-contr-1",
           "prompt": "In 'I think WE should handle this,' which word is stressed and why?",
           "options": [
-            "'I' — to emphasise the speaker's view",
-            "'WE' — to suggest shared responsibility",
-            "'should' — to express obligation"
+            "'I', to show it is only an opinion",
+            "'WE', to say it should be us and not someone else",
+            "'should', to say it is a duty"
           ],
           "answer": 1,
-          "why": "Stressing 'WE' implies the decision should involve everyone, shifting focus from individual to collective action."
+          "why": "Stressing 'we' sets it against other people: we should do it, not another person or team.",
+          "whyVi": "Nhấn vào 'we' là để đối lập với người khác: việc này nên do chúng ta làm, không phải ai khác."
         },
         {
           "type": "choice",
@@ -1371,7 +1412,8 @@
             "To emphasise the speaker's preference"
           ],
           "answer": 0,
-          "why": "Contrastive stress on 'coffee' highlights what she does prefer when contrasted with what she doesn't (tea)."
+          "why": "Contrastive stress on 'coffee' highlights what she does prefer when contrasted with what she doesn't (tea).",
+          "whyVi": "Nhấn vào 'coffee' để làm rõ thứ cô ấy thích, đối lập với 'tea'."
         },
         {
           "type": "choice",
@@ -1383,14 +1425,16 @@
             "Other tasks were not finished on time"
           ],
           "answer": 2,
-          "why": "Stressing 'project' suggests that while the project was done on time, perhaps other things were not."
+          "why": "Stressing 'project' suggests that while the project was done on time, perhaps other things were not.",
+          "whyVi": "Nhấn vào 'project' ngầm ý rằng dự án thì xong đúng hạn, còn những việc khác thì chưa chắc."
         },
         {
           "type": "truefalse",
           "id": "stress-contr-4",
           "statement": "Contrastive stress always makes a sentence sound angry or negative.",
           "answer": false,
-          "why": "Contrastive stress simply shifts focus or creates contrast; the emotional tone depends on context and intonation."
+          "why": "Contrastive stress simply shifts focus or creates contrast; the emotional tone depends on context and intonation.",
+          "whyVi": "Nhấn mạnh để đối lập chỉ hướng sự chú ý vào một từ. Câu nghe có gay gắt hay không còn tùy giọng điệu và tình huống."
         }
       ]
     },
@@ -1400,60 +1444,66 @@
       "skill": "reading",
       "cefrLevel": "C1",
       "minutes": 8,
-      "objective": "Understand a passage about banking, current accounts, and savings; recognise key financial vocabulary.",
-      "passage": "Opening a current account is one of the most straightforward financial decisions adults make. Most banks offer similar features: a debit card, regular statements, and the ability to deposit and withdraw funds easily. However, understanding the fine print matters. Many accounts include overdraft protection, which allows you to spend beyond your balance up to a set limit—but this comes with interest charges. If you are eligible for an interest-bearing savings account, you can build wealth by setting aside a lump sum initially and letting it accrue interest over time. Some people opt out of overdraft protection to avoid overspending, whilst others prefer the flexibility. When choosing between accounts, review whether you receive a monthly statement, which balance queries cost, and what happens if your account falls inactive. The right choice depends on your spending habits and financial goals.",
+      "objective": "Read about choosing a bank account and pick out the key details.",
+      "objectiveVi": "Đọc về cách chọn tài khoản ngân hàng và tìm những chi tiết quan trọng.",
+      "passage": "Opening a current account is easy. Choosing the right one takes a little longer. Most banks offer the same basics: a debit card, regular statements and a simple way to pay money in or take it out. The differences are in the small print.\n\nMany accounts come with an overdraft, which lets you spend more than you have, up to a set limit. The catch is that you pay interest on whatever you borrow. Some people opt out so that they are never tempted. Others like to have it there for a bad month.\n\nIf you are eligible for a savings account that pays interest, you could put in a lump sum at the start and leave it to grow. Before you decide, check how often you will get a statement, which services the bank charges for, and what happens if you stop using the account. The right choice depends on how you spend and what you are saving for.",
       "items": [
         {
           "type": "choice",
           "id": "banking-1-overdraft",
-          "prompt": "According to the passage, what is the main risk of overdraft protection?",
+          "prompt": "According to the passage, what is the catch with an overdraft?",
           "options": [
             "Your account may be closed",
             "You pay interest charges on borrowed money",
             "The bank will not allow withdrawals"
           ],
           "answer": 1,
-          "why": "The passage states overdraft protection 'comes with interest charges.'"
+          "why": "The writer says that 'you pay interest on whatever you borrow'.",
+          "whyVi": "Bài viết nói bạn phải trả lãi cho số tiền mình vay. 'The catch' là mặt trái mà người ta dễ bỏ qua."
         },
         {
           "type": "gap",
           "id": "banking-2-lump-sum",
-          "prompt": "If you want to save efficiently, the passage suggests depositing a ___ initially and letting interest build.",
+          "prompt": "If you open a savings account, you could put in a ___ at the start and leave it to grow. (two words)",
           "answers": [
             "lump sum"
           ],
-          "why": "The passage explains that 'setting aside a lump sum initially' helps build wealth through accrued interest."
+          "why": "A lump sum is a large amount of money paid all at once, not in small parts.",
+          "whyVi": "'Lump sum' là một khoản tiền lớn đưa vào một lần, không chia nhỏ."
         },
         {
           "type": "truefalse",
           "id": "banking-3-eligible",
-          "statement": "Everyone is eligible for an interest-bearing savings account.",
+          "statement": "According to the passage, anyone can open a savings account that pays interest.",
           "answer": false,
-          "why": "The passage says 'if you are eligible,' implying eligibility criteria exist and not everyone qualifies."
+          "why": "The writer says 'if you are eligible', which means that some people don't meet the conditions.",
+          "whyVi": "Bài viết nói 'if you are eligible', nghĩa là phải đủ điều kiện, nên không phải ai cũng mở được."
         },
         {
           "type": "choice",
           "id": "banking-4-opt-out",
-          "prompt": "Why might someone opt out of overdraft protection?",
+          "prompt": "Why do some people opt out of an overdraft?",
           "options": [
-            "To avoid spending more than they can afford",
-            "To reduce monthly fees",
-            "To earn more interest"
+            "So that they aren't tempted to overspend",
+            "So that they get more statements",
+            "So that they earn more interest"
           ],
           "answer": 0,
-          "why": "The passage states some people 'opt out of overdraft protection to avoid overspending.'"
+          "why": "They opt out 'so that they are never tempted' to spend money they don't have.",
+          "whyVi": "Họ từ chối để không bị cám dỗ tiêu số tiền mình không có. 'Opt out' là chọn không tham gia."
         },
         {
           "type": "choice",
           "id": "banking-5-choice",
-          "prompt": "What should you review when choosing an account?",
+          "prompt": "What does the writer tell you to check before you choose?",
           "options": [
-            "The colour of your debit card",
-            "Only the interest rate",
-            "Monthly statements, balance query costs, and inactivity policies"
+            "Which card looks best",
+            "How much your friends pay",
+            "Statements, charges and what happens to unused accounts"
           ],
           "answer": 2,
-          "why": "The passage advises to 'review whether you receive a monthly statement, which balance queries cost, and what happens if your account falls inactive.'"
+          "why": "The last paragraph lists these three things to check before you decide.",
+          "whyVi": "Đoạn cuối liệt kê ba điều cần xem: sao kê, các khoản phí và chuyện gì xảy ra nếu bạn ngừng dùng tài khoản."
         }
       ]
     },
@@ -1463,8 +1513,9 @@
       "skill": "reading",
       "cefrLevel": "C1",
       "minutes": 3,
-      "objective": "Understand tone, sarcasm, and idioms in informal written communication.",
-      "passage": "Mia: Do you seriously expect me to finish that report by Friday? Josh: Well, I'm not letting you go without a solid plan. Mia: Fine. I'll start tonight. Josh: Brilliant. Thanks for understanding.",
+      "objective": "Pick up tone and informal phrases in text messages.",
+      "objectiveVi": "Nhận ra giọng điệu và các cụm từ thân mật trong tin nhắn.",
+      "passage": "Mia: Do you seriously expect me to finish that report by Friday?\n\nJosh: I know, it's a big ask. How about I do the charts and you do the rest?\n\nMia: Fine. I'll start tonight.\n\nJosh: You're a star. I owe you one.\n\nMia: You owe me about ten.",
       "items": [
         {
           "type": "choice",
@@ -1472,42 +1523,46 @@
           "prompt": "What is Mia's tone in her first message?",
           "options": [
             "Enthusiastic",
-            "Frustrated or sceptical",
+            "Annoyed",
             "Confused"
           ],
           "answer": 1,
-          "why": "'Do you seriously expect me' with a question mark signals doubt and frustration about the unrealistic deadline."
+          "why": "'Do you seriously expect me to ...?' isn't a real question. It shows that she thinks the deadline is unreasonable.",
+          "whyVi": "'Do you seriously expect me to ...?' không phải câu hỏi thật. Mia đang tỏ ý rằng hạn chót này thật vô lý."
         },
         {
           "type": "choice",
           "id": "text-2-letting-go",
-          "prompt": "What does Josh mean by 'I'm not letting you go without a solid plan'?",
+          "prompt": "What does Josh mean by 'it's a big ask'?",
           "options": [
-            "He insists they create a plan before proceeding",
-            "He is angry with Mia",
-            "He is dismissing Mia"
+            "He knows that he is asking for a lot",
+            "He has an important question",
+            "He wants the report to be longer"
           ],
           "answer": 0,
-          "why": "This is an idiom meaning 'I won't allow you to proceed without' a solid plan; it shows he wants planning first."
+          "why": "'A big ask' is an informal way to say that a request is difficult or takes a lot of effort.",
+          "whyVi": "'A big ask' là cách nói thân mật, nghĩa là một yêu cầu khó hoặc tốn nhiều công sức."
         },
         {
           "type": "truefalse",
           "id": "text-3-agreement",
-          "statement": "By saying 'Fine,' Mia is genuinely happy about the task.",
+          "statement": "When Mia writes 'Fine', she is happy about the work.",
           "answer": false,
-          "why": "'Fine' here signals reluctant acceptance; combined with 'I'll start tonight,' it shows she is complying but not enthusiastically."
+          "why": "After her first message, a short 'Fine.' means 'All right, if I have to'. She agrees, but not gladly.",
+          "whyVi": "Sau tin nhắn đầu, chữ 'Fine.' cụt lủn nghĩa là 'Thôi được'. Mia đồng ý nhưng không vui vẻ gì."
         },
         {
           "type": "choice",
           "id": "text-4-josh-response",
-          "prompt": "Josh says 'Brilliant. Thanks for understanding.' What does he value?",
+          "prompt": "What does Mia suggest with 'You owe me about ten'?",
           "options": [
-            "Mia's speed",
-            "Mia's enthusiasm",
-            "Mia's willingness to cooperate despite difficulty"
+            "Josh borrowed ten pounds from her",
+            "The report is ten pages long",
+            "She has helped Josh many times before"
           ],
           "answer": 2,
-          "why": "He praises her for 'understanding,' meaning he appreciates that she grasps the importance and has agreed to help."
+          "why": "'I owe you one' means 'I should do you a favour in return'. Mia jokes that he owes her many favours, not just one.",
+          "whyVi": "'I owe you one' nghĩa là 'tôi nợ bạn một lần giúp đỡ'. Mia đùa rằng Josh đã nợ cô nhiều lần rồi."
         }
       ]
     },
@@ -1517,48 +1572,53 @@
       "skill": "reading",
       "cefrLevel": "C2",
       "minutes": 3,
-      "objective": "Understand formal language conventions in professional job applications and identify key rhetorical strategies.",
-      "passage": "I am writing to express my strong interest in the Senior Software Engineer position at your esteemed organisation. With eight years of progressive experience in full-stack development and a demonstrated track record of delivering high-impact solutions, I am confident that my technical expertise and leadership capabilities align precisely with your requirements. My recent achievements include spearheading a cross-functional initiative that reduced system latency by 40%, and mentoring junior developers to achieve industry certifications. I am particularly drawn to your commitment to innovation and would welcome the opportunity to contribute to your ambitious roadmap.",
+      "objective": "See how a strong job application supports its claims.",
+      "objectiveVi": "Xem một thư xin việc tốt chứng minh những điều mình nói như thế nào.",
+      "passage": "I am writing to apply for the post of Senior Software Engineer. I have worked in web development for eight years, the last three leading a team of six, and I have a strong track record of delivering complex projects on time. Last year I led work across four departments that cut our system's response time by 40 per cent. I also mentor two junior developers, both of whom have since been promoted. I was particularly drawn to your open-source projects, which are rare among companies of your size, and I would welcome the chance to contribute to them.",
       "items": [
         {
           "type": "choice",
           "id": "job-1-purpose",
-          "prompt": "What is the primary purpose of the opening sentence?",
+          "prompt": "Why does the writer include the figure of 40 per cent?",
           "options": [
-            "To describe the writer's background",
-            "To formally state the application's intent and express genuine interest",
-            "To list qualifications"
+            "To explain why the old system failed",
+            "To support a claim with a result that can be measured",
+            "To compare the company with its competitors"
           ],
           "answer": 1,
-          "why": "The sentence 'I am writing to express my strong interest' formally establishes the letter's purpose and demonstrates engagement."
+          "why": "A number makes the achievement concrete. 'I improved the system' would be much easier to doubt.",
+          "whyVi": "Con số khiến thành tích trở nên cụ thể. Nếu chỉ viết 'I improved the system' thì người đọc dễ nghi ngờ hơn nhiều."
         },
         {
           "type": "gap",
           "id": "job-2-track-record",
-          "prompt": "The writer mentions a 'demonstrated ___ of delivering solutions' to prove value.",
+          "prompt": "I have a strong ___ of delivering complex projects on time. (two words)",
           "answers": [
             "track record"
           ],
-          "why": "'Track record' is a formal phrase meaning proven history of success, used in professional writing to show accomplishments."
+          "why": "A 'track record' is everything you have achieved, or failed to achieve, in the past.",
+          "whyVi": "'Track record' là thành tích đã có trong quá khứ, dùng để chứng minh năng lực."
         },
         {
           "type": "choice",
           "id": "job-3-motivation",
-          "prompt": "Why does the writer mention the company's 'commitment to innovation'?",
+          "prompt": "Why does the writer mention the open-source projects?",
           "options": [
-            "To show alignment between personal values and company culture",
-            "To question the organisation's direction",
-            "To criticise past practices"
+            "To show a real interest in this particular company",
+            "To point out something the company should change",
+            "To explain why they left their last job"
           ],
           "answer": 0,
-          "why": "Stating 'particularly drawn to your commitment' shows the writer's motivation is genuine and values-aligned, not just salary-seeking."
+          "why": "It shows that the writer has looked closely at this company and isn't sending the same letter to everyone.",
+          "whyVi": "Chi tiết này cho thấy người viết đã tìm hiểu kỹ công ty, chứ không gửi cùng một lá thư cho mọi nơi."
         },
         {
           "type": "truefalse",
           "id": "job-4-informal",
-          "statement": "The language used in this application letter is informal and conversational.",
+          "statement": "'I was drawn to your open-source projects' means that the company invited the writer to join them.",
           "answer": false,
-          "why": "Phrases like 'esteemed organisation,' 'progressive experience,' and 'spearheading' are formal, professional, and carefully chosen."
+          "why": "'Be drawn to' something means to find it attractive or interesting. Nobody has invited the writer yet.",
+          "whyVi": "'Be drawn to' nghĩa là bị thu hút bởi điều gì đó. Chưa ai mời người viết cả."
         }
       ]
     },
@@ -1568,8 +1628,9 @@
       "skill": "reading",
       "cefrLevel": "C2",
       "minutes": 3,
-      "objective": "Read a property description and extract factual details, recognise marketing language, and answer comprehension questions.",
-      "passage": "Riverside Manor is a handsome Victorian villa set on 2.5 acres of mature parkland in the heart of the Cotswolds. Built in 1887, this prestigious property features original cornicing, high ceilings, and hardwood floors throughout its nine reception rooms. The master suite enjoys views across the valley, whilst the fully equipped kitchen has been sympathetically updated to combine period charm with modern convenience. The property includes a self-contained cottage, ideal for guest accommodation or rental income, and extensive outbuildings suitable for conversion to additional living space. The grounds are enhanced by a natural spring-fed pond and established woodland. Access is via a private drive, and the property is positioned near excellent schools and market towns. Early viewings are strongly recommended for this rare opportunity.",
+      "objective": "Find the facts behind the selling language in a house advert.",
+      "objectiveVi": "Tìm thông tin thật đằng sau lời lẽ quảng cáo trong tin bán nhà.",
+      "passage": "Riverside Manor is a handsome Victorian villa set in 2.5 acres of mature gardens in the heart of the Cotswolds. Built in 1887, it keeps its high ceilings, original fireplaces and wooden floors. The main bedroom looks out across the valley, while the kitchen has been sympathetically updated to combine period charm with modern convenience.\n\nThe property includes a self-contained cottage, ideal for guests or for rental income, and several outbuildings that could be converted into extra living space, subject to planning permission. The gardens slope down to a natural pond and a small wood.\n\nGood schools and two market towns are within easy reach. Early viewing is strongly recommended.",
       "items": [
         {
           "type": "choice",
@@ -1581,7 +1642,8 @@
             "5 acres"
           ],
           "answer": 1,
-          "why": "The passage explicitly states the property is 'set on 2.5 acres of mature parkland.'"
+          "why": "The first sentence says that the villa is 'set in 2.5 acres of mature gardens'.",
+          "whyVi": "Câu đầu nói ngôi nhà nằm trong khu vườn rộng 2,5 mẫu Anh ('2.5 acres')."
         },
         {
           "type": "gap",
@@ -1590,38 +1652,42 @@
           "answers": [
             "1887"
           ],
-          "why": "The passage states 'Built in 1887,' establishing the construction date."
+          "why": "The advert says 'Built in 1887', which is why the house is called Victorian.",
+          "whyVi": "Tin quảng cáo ghi 'Built in 1887'. Đó là thời Nữ hoàng Victoria nên nhà được gọi là 'Victorian'."
         },
         {
           "type": "choice",
           "id": "property-3-cottage",
           "prompt": "What is suggested as a use for the self-contained cottage?",
           "options": [
-            "Guest accommodation or generating rental income",
-            "Storage for farm equipment",
-            "Staff quarters only"
+            "Somewhere for guests to stay or a way to earn rent",
+            "A place to store farm equipment",
+            "Rooms for staff only"
           ],
           "answer": 0,
-          "why": "The passage describes it as 'ideal for guest accommodation or rental income,' offering two distinct purposes."
+          "why": "The cottage is 'ideal for guests or for rental income'.",
+          "whyVi": "Tin viết căn nhà nhỏ này hợp cho khách ở hoặc cho thuê để kiếm thêm tiền."
         },
         {
           "type": "truefalse",
           "id": "property-4-original",
-          "statement": "The kitchen retains all original Victorian fixtures and fittings.",
+          "statement": "The kitchen is exactly as it was in 1887.",
           "answer": false,
-          "why": "The passage says the kitchen 'has been sympathetically updated to combine period charm with modern convenience,' meaning some original features have been modernised."
+          "why": "It has been 'sympathetically updated': modernised, but in a way that suits the old house.",
+          "whyVi": "Bếp đã được 'sympathetically updated', tức là hiện đại hóa nhưng vẫn hợp với ngôi nhà cổ."
         },
         {
           "type": "choice",
           "id": "property-5-outbuildings",
-          "prompt": "What does the passage suggest about the outbuildings?",
+          "prompt": "What does the advert suggest about the outbuildings?",
           "options": [
-            "They are occupied by staff",
-            "They are currently unusable",
-            "They could be converted into additional homes"
+            "People are living in them now",
+            "They are too old to be used",
+            "They may become living space if permission is given"
           ],
           "answer": 2,
-          "why": "The passage notes they are 'suitable for conversion to additional living space,' indicating development potential."
+          "why": "'Subject to planning permission' means that you can convert them only if the local council agrees.",
+          "whyVi": "'Subject to planning permission' nghĩa là chỉ được cải tạo khi chính quyền địa phương cho phép."
         }
       ]
     },
@@ -1631,20 +1697,22 @@
       "skill": "vocabulary",
       "cefrLevel": "C1",
       "minutes": 8,
-      "objective": "idioms and phrasal verbs of communication (for example \"getting at\", \"on hold\", \"move on\", \"get back to someone\") and precise word choice in context (illustrate versus demonstrate, jargon versus slogans, misleading versus misguided, released versus published).",
+      "objective": "Use common phrases for talking, explaining and sharing information.",
+      "objectiveVi": "Dùng các cụm từ thông dụng khi nói chuyện, giải thích và chia sẻ thông tin.",
       "items": [
         {
           "type": "choice",
           "id": "ex-communication-1",
-          "prompt": "When the director didn't ___ the issue directly, we all sensed she was avoiding something serious.",
+          "prompt": "Sorry, I'm not sure what you're ___. Could you say it more directly?",
           "options": [
-            "get to",
-            "move on",
-            "hold on",
-            "get back to"
+            "getting at",
+            "getting by",
+            "getting over",
+            "getting on"
           ],
           "answer": 0,
-          "why": "'Get to' the issue means to reach or address its core; 'move on' means continue, 'hold on' means wait, and 'get back to' means reply later."
+          "why": "'What are you getting at?' means 'What are you trying to say?' We use it when someone is hinting at something.",
+          "whyVi": "'What are you getting at?' nghĩa là 'Ý bạn là gì?', dùng khi ai đó nói bóng gió."
         },
         {
           "type": "gap",
@@ -1653,7 +1721,8 @@
           "answers": [
             "hold"
           ],
-          "why": "On hold means suspended or postponed; a fixed phrase indicating something is temporarily paused."
+          "why": "On hold means suspended or postponed; a fixed phrase indicating something is temporarily paused.",
+          "whyVi": "'Put something on hold' nghĩa là tạm dừng việc gì đó, có thể làm tiếp sau."
         },
         {
           "type": "choice",
@@ -1666,27 +1735,30 @@
             "metaphors"
           ],
           "answer": 1,
-          "why": "Jargon refers to technical or specialised vocabulary that obscures meaning; slogans are catchphrases, not technical language."
+          "why": "Jargon refers to technical or specialised vocabulary that obscures meaning; slogans are catchphrases, not technical language.",
+          "whyVi": "'Jargon' là từ chuyên môn mà người ngoài ngành khó hiểu. 'Slogan' là khẩu hiệu."
         },
         {
           "type": "truefalse",
           "id": "ex-communication-4",
           "statement": "A misleading statement is one that is mistaken or confused in its reasoning.",
           "answer": false,
-          "why": "Misleading means deliberately or unintentionally designed to deceive; misguided means poorly reasoned or ill-advised."
+          "why": "'Misleading' means giving people the wrong idea. The word for ideas based on bad judgement is 'misguided'.",
+          "whyVi": "'Misleading' là gây hiểu lầm cho người khác. Còn ý tưởng sai vì phán đoán kém thì gọi là 'misguided'."
         },
         {
           "type": "choice",
           "id": "ex-communication-5",
-          "prompt": "The findings were ___ in three peer-reviewed journals simultaneously.",
+          "prompt": "The findings were ___ in a medical journal last spring.",
           "options": [
-            "released",
+            "written",
             "published",
             "illustrated",
             "demonstrated"
           ],
           "answer": 1,
-          "why": "Published is the correct word for academic work appearing in journals; released suggests making available to the public."
+          "why": "Research is 'published in' a journal. 'Illustrated' and 'demonstrated' mean shown with examples or evidence.",
+          "whyVi": "Nghiên cứu được 'published in' một tạp chí khoa học. 'Illustrated' và 'demonstrated' là minh họa, chứng minh."
         }
       ]
     },
@@ -1696,48 +1768,51 @@
       "skill": "vocabulary",
       "cefrLevel": "C1",
       "minutes": 5,
-      "objective": "word families. Use the noun or adjective form of a verb in a gap (for example endeavour, differentiate, dominate, contradict).",
+      "objective": "Change a word into the form that fits the sentence.",
+      "objectiveVi": "Đổi từ sang dạng phù hợp với câu.",
       "items": [
         {
           "type": "gap",
           "id": "ex-more-definitions-1",
-          "prompt": "Despite her best ___, she could not convince the committee to change their position.",
+          "prompt": "Despite her best ___, she could not change their minds. (endeavour, plural noun)",
           "answers": [
             "endeavours",
-            "endeavors",
-            "endeavour",
-            "endeavor"
+            "endeavors"
           ],
-          "why": "Endeavour (noun) means an attempt or effort; the verb form would be 'endeavour to do', but here we need the noun."
+          "why": "'Endeavour' can be a verb or a noun. As a noun it means an attempt, and here it is a formal word for 'efforts'.",
+          "whyVi": "'Endeavour' vừa là động từ vừa là danh từ. Ở đây là danh từ số nhiều, cách nói trang trọng của 'efforts'."
         },
         {
           "type": "gap",
           "id": "ex-more-definitions-2",
-          "prompt": "The ___ factor between the two theories became increasingly clear as research progressed.",
+          "prompt": "Price is the main ___ factor between the two phones. (differentiate)",
           "answers": [
             "differentiating"
           ],
-          "why": "A differentiating factor is one that makes things distinct or sets them apart from one another."
+          "why": "A differentiating factor is the thing that makes one different from the other. The -ing form works as an adjective here.",
+          "whyVi": "'Differentiating factor' là yếu tố tạo nên sự khác biệt. Dạng -ing ở đây dùng như tính từ."
         },
         {
           "type": "choice",
           "id": "ex-more-definitions-3",
-          "prompt": "Her ___ personality meant she had a strong influence on team decisions.",
+          "prompt": "She had a ___ influence on every decision the team made.",
           "options": [
-            "dominating",
+            "dominate",
             "dominated",
             "dominance",
             "dominant"
           ],
           "answer": 3,
-          "why": "Dominant (adjective) describes something that is most influential or powerful; dominating is a verb form, dominance is a noun."
+          "why": "Before the noun 'influence' we need an adjective: dominant. 'Dominate' is the verb and 'dominance' is the noun.",
+          "whyVi": "Trước danh từ 'influence' cần tính từ: 'dominant'. 'Dominate' là động từ, 'dominance' là danh từ."
         },
         {
           "type": "truefalse",
           "id": "ex-more-definitions-4",
-          "statement": "A contradiction in evidence means the evidence supports two opposite conclusions.",
-          "answer": true,
-          "why": "A contradiction is a direct opposition between two statements or facts; they cannot both be true simultaneously."
+          "statement": "If two statements contradict each other, they can both be completely true.",
+          "answer": false,
+          "why": "To contradict is to say the opposite. If one statement is completely true, the other can't be.",
+          "whyVi": "'Contradict' là nói điều trái ngược. Nếu câu này hoàn toàn đúng thì câu kia không thể đúng."
         },
         {
           "type": "match",
@@ -1745,22 +1820,23 @@
           "pairs": [
             {
               "left": "endeavour",
-              "right": "a serious attempt to achieve something"
+              "right": "try hard to do something"
             },
             {
               "left": "differentiate",
-              "right": "to recognise or show the difference between things"
+              "right": "show how two things are not the same"
             },
             {
               "left": "dominate",
-              "right": "to have the strongest influence or control"
+              "right": "have the most control or influence"
             },
             {
               "left": "contradict",
-              "right": "to assert the opposite of what someone has said"
+              "right": "say the opposite of something"
             }
           ],
-          "why": "Matching word forms to their definitions reinforces understanding of word families and precise meanings."
+          "why": "The nouns are endeavour, differentiation, dominance and contradiction. Learning the whole family gives you four words for the price of one.",
+          "whyVi": "Danh từ tương ứng là endeavour, differentiation, dominance và contradiction. Hãy học cả họ từ cùng lúc."
         }
       ]
     },
@@ -1770,51 +1846,57 @@
       "skill": "vocabulary",
       "cefrLevel": "C2",
       "minutes": 8,
-      "objective": "body and health vocabulary in fixed phrases (for example \"run down\", \"come down with\", \"a stiff neck\", \"on the mend\").",
+      "objective": "Use everyday phrases about being ill and getting better.",
+      "objectiveVi": "Dùng các cụm từ hằng ngày khi nói về ốm đau và hồi phục.",
       "items": [
         {
           "type": "gap",
           "id": "ex-body-health-2-1",
-          "prompt": "Marcus seemed exhausted all week because he had been ___ for months, struggling with fatigue and low immunity.",
+          "prompt": "Marcus has been working too hard for months, and he's feeling ___. (two words: tired and not very well)",
           "answers": [
-            "run down"
+            "run down",
+            "run-down"
           ],
-          "why": "Run down means tired and in poor health, typically from overwork or stress; a fixed phrase describing physical depletion."
+          "why": "'Run down' means tired and in poor health, usually from too much work or stress.",
+          "whyVi": "'Run down' là kiệt sức, sức khỏe kém, thường do làm việc quá nhiều hoặc căng thẳng."
         },
         {
           "type": "choice",
           "id": "ex-body-health-2-2",
-          "prompt": "The teacher worried that she might ___ influenza from one of her students.",
+          "prompt": "She was fine yesterday, but today she's shivering. I think she's ___ something.",
           "options": [
-            "come down with",
-            "go down with",
-            "pick up",
-            "catch"
+            "coming down with",
+            "coming up with",
+            "getting away with",
+            "putting up with"
           ],
           "answer": 0,
-          "why": "Come down with means to become ill with a specific disease; pick up is informal, go down with is British but less common for illness onset."
+          "why": "'Come down with' an illness means to start to have it. 'Come up with' means to think of an idea.",
+          "whyVi": "'Come down with' là bắt đầu bị ốm. 'Come up with' là nghĩ ra ý tưởng, đừng nhầm hai cụm này."
         },
         {
           "type": "gap",
           "id": "ex-body-health-2-3",
-          "prompt": "After sleeping awkwardly, Daniel woke with ___ and struggled to turn his head.",
+          "prompt": "I slept in a strange position, and now I've got ___. I can't turn my head. (a pain in the neck: a + s... + neck)",
           "answers": [
             "a stiff neck",
             "stiff neck"
           ],
-          "why": "A stiff neck is a fixed phrase describing limited neck movement due to muscle tension or inflammation."
+          "why": "'A stiff neck' is the usual phrase when your neck hurts and is hard to move.",
+          "whyVi": "'A stiff neck' là cụm quen dùng khi cổ đau và khó xoay, tiếng Việt gọi là 'vẹo cổ'."
         },
         {
           "type": "truefalse",
           "id": "ex-body-health-2-4",
           "statement": "If someone is on the mend, they are gradually recovering from an illness or injury.",
           "answer": true,
-          "why": "On the mend means in the process of recovering or improving; the metaphor refers to something being repaired or restored."
+          "why": "On the mend means in the process of recovering or improving; the metaphor refers to something being repaired or restored.",
+          "whyVi": "'On the mend' nghĩa là đang dần khỏe lại sau khi ốm hoặc bị thương. 'Mend' vốn nghĩa là sửa chữa."
         },
         {
           "type": "choice",
           "id": "ex-body-health-2-5",
-          "prompt": "The ___ in his shoulder was painful but temporary, lasting only a few days before it faded completely.",
+          "prompt": "The dull ___ in his shoulder lasted a few days and then went away.",
           "options": [
             "cough",
             "ailment",
@@ -1822,7 +1904,8 @@
             "rash"
           ],
           "answer": 2,
-          "why": "An ache is a dull, lasting pain in one part of the body, which fits a temporary pain in a shoulder. A cough is a specific symptom, an ailment is a general illness, and a rash is a skin condition."
+          "why": "An ache is a pain that isn't sharp but goes on for some time. 'A dull ache' is a very common phrase.",
+          "whyVi": "'Ache' là cơn đau âm ỉ, kéo dài. 'A dull ache' là cụm rất hay gặp."
         }
       ]
     },
@@ -1832,12 +1915,13 @@
       "skill": "vocabulary",
       "cefrLevel": "C2",
       "minutes": 3,
-      "objective": "meanings of formal words (for example \"ameliorate\", \"tenuous\", \"pertinent\", \"expedite\").",
+      "objective": "Understand formal words you meet in reports and serious articles.",
+      "objectiveVi": "Hiểu các từ trang trọng hay gặp trong báo cáo và bài viết nghiêm túc.",
       "items": [
         {
           "type": "choice",
           "id": "ex-formal-word-meanings-1",
-          "prompt": "The new policy was designed to ___ the living conditions of rural communities.",
+          "prompt": "The new policy did ___ living conditions: within two years, most homes had clean water.",
           "options": [
             "worsen",
             "ameliorate",
@@ -1845,16 +1929,18 @@
             "document"
           ],
           "answer": 1,
-          "why": "Ameliorate means to make better or improve; worsen is the opposite, examine and document don't fit the context."
+          "why": "'Ameliorate' is a formal word for 'improve', and clean water is an improvement.",
+          "whyVi": "'Ameliorate' là cách nói trang trọng của 'improve'. Có nước sạch rõ ràng là một sự cải thiện."
         },
         {
           "type": "gap",
           "id": "ex-formal-word-meanings-2",
-          "prompt": "The evidence linking the suspect to the crime was ___, resting on circumstantial details rather than solid proof.",
+          "prompt": "The link between the suspect and the crime is ___: one witness thinks she may have seen his car. (weak, starts with t)",
           "answers": [
             "tenuous"
           ],
-          "why": "Tenuous means weak, insubstantial, or based on flimsy evidence; describes a connection that is barely holding together."
+          "why": "A 'tenuous' link is so weak that it could easily turn out to be nothing.",
+          "whyVi": "'Tenuous' là mong manh, yếu ớt. Một mối liên hệ 'tenuous' rất dễ hóa ra không có gì."
         },
         {
           "type": "choice",
@@ -1867,14 +1953,16 @@
             "irrelevant"
           ],
           "answer": 0,
-          "why": "Pertinent means relevant and applicable to the matter at hand; the other options suggest irrelevance or obstruction."
+          "why": "Pertinent means relevant and applicable to the matter at hand; the other options suggest irrelevance or obstruction.",
+          "whyVi": "'Pertinent' nghĩa là đúng vào vấn đề đang bàn. Ba từ còn lại đều chỉ sự lạc đề hoặc cản trở."
         },
         {
           "type": "truefalse",
           "id": "ex-formal-word-meanings-4",
           "statement": "To expedite a process means to deliberately slow it down for careful consideration.",
           "answer": false,
-          "why": "Expedite means to speed up or hasten a process; it is the opposite of slowing something down."
+          "why": "Expedite means to speed up or hasten a process; it is the opposite of slowing something down.",
+          "whyVi": "'Expedite' nghĩa là đẩy nhanh, trái ngược hẳn với làm chậm lại."
         },
         {
           "type": "match",
@@ -1882,18 +1970,19 @@
           "pairs": [
             {
               "left": "ameliorate",
-              "right": "to make better or improve"
+              "right": "make something better"
             },
             {
               "left": "tenuous",
-              "right": "weak or insubstantial, lacking solid foundation"
+              "right": "weak and easily broken"
             },
             {
               "left": "pertinent",
-              "right": "relevant and applicable to a specific matter"
+              "right": "directly connected to the subject"
             }
           ],
-          "why": "Matching formal words to their definitions reinforces understanding of sophisticated vocabulary at C2 level."
+          "why": "These words are mostly for writing. In conversation, people say 'improve', 'weak' and 'relevant'.",
+          "whyVi": "Những từ này chủ yếu dùng khi viết. Khi nói chuyện, người ta dùng 'improve', 'weak' và 'relevant'."
         }
       ]
     },
@@ -1903,36 +1992,40 @@
       "skill": "vocabulary",
       "cefrLevel": "C1",
       "minutes": 8,
-      "objective": "health and wellbeing vocabulary in context (symptoms, treatments, habits).",
+      "objective": "Talk about symptoms, treatment and healthy habits.",
+      "objectiveVi": "Nói về triệu chứng, cách điều trị và thói quen tốt cho sức khỏe.",
       "items": [
         {
           "type": "choice",
           "id": "ex-body-health-1-1",
-          "prompt": "The patient complained of ___ in the lower back, which had persisted for several weeks.",
+          "prompt": "The patient complained of ___ in her lower back, especially when she got out of bed.",
           "options": [
-            "strain",
+            "stiffness",
             "discharge",
             "fatigue",
             "nausea"
           ],
           "answer": 0,
-          "why": "Strain (muscular tension or injury) fits the context of lower back pain; discharge, fatigue, nausea are other symptoms."
+          "why": "Your back can be stiff, meaning hard to move. Fatigue (tiredness) and nausea (feeling sick) affect your whole body.",
+          "whyVi": "Lưng có thể bị 'stiff', tức là cứng và khó cử động. 'Fatigue' (mệt mỏi) và 'nausea' (buồn nôn) là cảm giác của cả cơ thể."
         },
         {
           "type": "gap",
           "id": "ex-body-health-1-2",
-          "prompt": "The doctor prescribed antibiotics to treat the ___ infection.",
+          "prompt": "Antibiotics don't work on viruses. They only treat ___ infections. (bacteria, adjective)",
           "answers": [
             "bacterial"
           ],
-          "why": "Bacterial (adjective) describes an infection caused by bacteria; used to distinguish from viral infections."
+          "why": "The adjective from 'bacteria' is 'bacterial'. The one from 'virus' is 'viral'.",
+          "whyVi": "Tính từ của 'bacteria' là 'bacterial', của 'virus' là 'viral'."
         },
         {
           "type": "truefalse",
           "id": "ex-body-health-1-3",
           "statement": "A vaccination is a treatment given to cure a disease that someone already has.",
           "answer": false,
-          "why": "A vaccination prevents disease by building immunity; treatment cures an existing disease."
+          "why": "A vaccination prevents disease by building immunity; treatment cures an existing disease.",
+          "whyVi": "Vắc-xin giúp phòng bệnh trước khi mắc. Chữa bệnh đang có thì gọi là 'treatment'."
         },
         {
           "type": "choice",
@@ -1945,17 +2038,19 @@
             "risks"
           ],
           "answer": 2,
-          "why": "Habits (regular practices or routines) are what maintain health; symptoms indicate illness, treatments cure it, risks threaten it."
+          "why": "Habits (regular practices or routines) are what maintain health; symptoms indicate illness, treatments cure it, risks threaten it.",
+          "whyVi": "'Habits' là những việc làm đều đặn. 'Symptoms' là triệu chứng, 'treatments' là cách điều trị, 'risks' là rủi ro."
         },
         {
           "type": "gap",
           "id": "ex-body-health-1-5",
-          "prompt": "The physiotherapist recommended ___ therapy to help recover mobility after the injury.",
+          "prompt": "After the accident, he spent six weeks in ___, learning to walk again. (starts with r)",
           "answers": [
             "rehabilitation",
             "rehab"
           ],
-          "why": "Rehabilitation therapy helps restore function and mobility after injury or illness; a standard term in healthcare."
+          "why": "'Rehabilitation', or 'rehab' for short, is treatment that helps you return to normal life after an injury or illness.",
+          "whyVi": "'Rehabilitation', gọi tắt là 'rehab', là phục hồi chức năng sau chấn thương hoặc bệnh nặng."
         }
       ]
     },
@@ -1965,49 +2060,54 @@
       "skill": "vocabulary",
       "cefrLevel": "C2",
       "minutes": 3,
-      "objective": "near-synonyms with different connotations (for example \"fastidious\" versus \"meticulous\", \"frugal\" versus \"stingy\").",
+      "objective": "Choose between words with similar meanings but different feelings.",
+      "objectiveVi": "Chọn giữa những từ gần nghĩa nhưng mang sắc thái khác nhau.",
       "items": [
         {
           "type": "choice",
           "id": "ex-precise-words-1",
-          "prompt": "Elena's ___ attention to detail ensured that every report met the highest standards.",
+          "prompt": "He corrects tiny mistakes that nobody else cares about. It drives his colleagues mad: he's so ___.",
           "options": [
-            "fastidious",
             "meticulous",
             "pedantic",
-            "obsessive"
+            "diligent",
+            "thorough"
           ],
           "answer": 1,
-          "why": "Meticulous (very careful and precise) suits professional excellence; fastidious emphasises cleanliness, pedantic is negative."
+          "why": "All four describe careful people, but only 'pedantic' is a criticism: it means caring too much about small rules.",
+          "whyVi": "Cả bốn từ đều nói về người cẩn thận, nhưng chỉ 'pedantic' mang ý chê: quá câu nệ tiểu tiết."
         },
         {
           "type": "gap",
           "id": "ex-precise-words-2",
-          "prompt": "Her ___ approach to household expenses meant she never wasted money on unnecessary items.",
+          "prompt": "She is ___ rather than mean: she wastes nothing, but she is generous to her friends. (careful with money, starts with f)",
           "answers": [
             "frugal"
           ],
-          "why": "Frugal means economical and unwasteful in a positive sense; stingy implies unwillingness to spend fairly."
+          "why": "'Frugal' is careful with money in a good way. 'Mean' or 'stingy' is unwilling to spend, especially on others.",
+          "whyVi": "'Frugal' là tiết kiệm theo nghĩa tốt. 'Mean' hoặc 'stingy' là keo kiệt, nhất là với người khác."
         },
         {
           "type": "choice",
           "id": "ex-precise-words-3",
-          "prompt": "The critic was ___ in dismissing the entire exhibition without acknowledging any merit.",
+          "prompt": "My uncle earns plenty, but he has never once bought anyone a coffee. People say he is ___.",
           "options": [
-            "fastidious",
-            "meticulous",
-            "dismissive",
-            "frugal"
+            "frugal",
+            "thrifty",
+            "stingy",
+            "prudent"
           ],
           "answer": 2,
-          "why": "Dismissive (showing lack of respect or consideration) describes an attitude; fastidious and meticulous describe care, frugal is about spending."
+          "why": "'Stingy' is negative: he could share, but he won't. The other three are positive words for careful spending.",
+          "whyVi": "'Stingy' mang nghĩa xấu: có tiền mà không chịu chia sẻ. Ba từ còn lại đều khen người biết chi tiêu."
         },
         {
           "type": "truefalse",
           "id": "ex-precise-words-4",
-          "statement": "A meticulous person and a fastidious person have identical concerns about cleanliness.",
-          "answer": false,
-          "why": "Meticulous emphasises precision in work; fastidious emphasises cleanliness and careful standards about environment and presentation."
+          "statement": "'Fastidious' can suggest that someone is too hard to please.",
+          "answer": true,
+          "why": "A fastidious person wants everything clean and exactly right, and other people may find that tiring.",
+          "whyVi": "Người 'fastidious' muốn mọi thứ sạch sẽ, đúng ý từng chút, nên đôi khi khiến người khác mệt mỏi."
         },
         {
           "type": "match",
@@ -2015,18 +2115,19 @@
           "pairs": [
             {
               "left": "fastidious",
-              "right": "very concerned with cleanliness and details; can be overly sensitive"
+              "right": "wants everything clean and just right"
             },
             {
               "left": "meticulous",
-              "right": "extremely careful and precise in work; shows great attention to detail"
+              "right": "checks every detail of their work"
             },
             {
               "left": "frugal",
-              "right": "economical with money; avoiding waste in a positive, prudent way"
+              "right": "spends little and wastes nothing"
             }
           ],
-          "why": "Matching near-synonyms to their distinct meanings clarifies connotations and proper usage in context."
+          "why": "'Meticulous' and 'frugal' usually praise someone. 'Fastidious' can be praise or a gentle criticism.",
+          "whyVi": "'Meticulous' và 'frugal' thường là lời khen. 'Fastidious' có thể là khen, cũng có thể là chê nhẹ."
         }
       ]
     },
@@ -2036,49 +2137,54 @@
       "skill": "vocabulary",
       "cefrLevel": "C1",
       "minutes": 3,
-      "objective": "prepositions and fixed forms after opinion and qualifying phrases (for example \"sceptical about\", \"in keeping with\", \"on the whole\").",
+      "objective": "Use fixed phrases to give a balanced opinion.",
+      "objectiveVi": "Dùng các cụm từ cố định để đưa ra ý kiến cân bằng.",
       "items": [
         {
           "type": "gap",
           "id": "ex-statements-opinions-1",
-          "prompt": "James remained ___ the proposal, believing the risks outweighed the potential benefits.",
+          "prompt": "James was ___ the plan. He thought it was too risky. (sceptical + a preposition)",
           "answers": [
             "sceptical about",
             "skeptical about",
             "sceptical of",
             "skeptical of"
           ],
-          "why": "Sceptical about (or sceptical of) is the fixed phrase meaning doubtful or unconvinced regarding something."
+          "why": "We say 'sceptical about' or 'sceptical of' something when we doubt that it is true or will work.",
+          "whyVi": "Dùng 'sceptical about' hoặc 'sceptical of' khi bạn nghi ngờ điều gì đó có đúng hoặc có hiệu quả không."
         },
         {
           "type": "choice",
           "id": "ex-statements-opinions-2",
-          "prompt": "The new office layout was ___ the company's commitment to flexible working arrangements.",
+          "prompt": "The quiet, simple design is ___ the rest of the old building. It looks as if it has always been there.",
           "options": [
             "in keeping with",
-            "in line with",
-            "consistent to",
-            "matching with"
+            "in exchange for",
+            "in contrast to",
+            "in charge of"
           ],
           "answer": 0,
-          "why": "In keeping with means in harmony or agreement with; in line with is similar but less formal; the others are not fixed phrases."
+          "why": "'In keeping with' means that something suits or matches the things around it.",
+          "whyVi": "'In keeping with' nghĩa là hài hòa, phù hợp với những thứ xung quanh."
         },
         {
           "type": "gap",
           "id": "ex-statements-opinions-3",
-          "prompt": "___, the presentation was well organised, though a few technical issues arose.",
+          "prompt": "___, the talk went well, although the microphone failed twice. (three words with the + w...: in general)",
           "answers": [
             "On the whole",
             "on the whole"
           ],
-          "why": "On the whole is a fixed phrase introducing a balanced or overall opinion; means 'in general' or 'considering everything'."
+          "why": "'On the whole' means 'in general'. It is useful when something was mostly good, but not perfect.",
+          "whyVi": "'On the whole' nghĩa là 'nhìn chung', dùng khi mọi thứ hầu như tốt nhưng chưa hoàn hảo."
         },
         {
           "type": "truefalse",
           "id": "ex-statements-opinions-4",
           "statement": "To be sceptical about something means to accept it without questioning.",
           "answer": false,
-          "why": "Sceptical means having doubts or not convinced; the opposite of accepting something without question."
+          "why": "Sceptical means having doubts or not convinced; the opposite of accepting something without question.",
+          "whyVi": "'Sceptical' là hoài nghi, trái ngược với việc tin ngay mà không thắc mắc."
         },
         {
           "type": "choice",
@@ -2091,7 +2197,8 @@
             "against"
           ],
           "answer": 2,
-          "why": "In accord with means in agreement or harmony with; at odds/variance mean disagreement or conflict."
+          "why": "In accord with means in agreement or harmony with; at odds/variance mean disagreement or conflict.",
+          "whyVi": "'In accord with' nghĩa là phù hợp, thống nhất với. 'At odds with' và 'at variance with' đều nghĩa là trái ngược."
         }
       ]
     },
@@ -2101,12 +2208,13 @@
       "skill": "vocabulary",
       "cefrLevel": "C1",
       "minutes": 3,
-      "objective": "idioms that complete a sentence (for example \"bite the bullet\", \"a blessing in disguise\", \"the last straw\").",
+      "objective": "Use well-known idioms in the right situation.",
+      "objectiveVi": "Dùng các thành ngữ quen thuộc đúng tình huống.",
       "items": [
         {
           "type": "choice",
           "id": "ex-idiomatic-1",
-          "prompt": "Rather than delay further, the board decided to ___ and approve the merger.",
+          "prompt": "Nobody wanted to raise prices, but the board finally decided to ___ and do it.",
           "options": [
             "bite the bullet",
             "pass the buck",
@@ -2114,36 +2222,40 @@
             "cut corners"
           ],
           "answer": 0,
-          "why": "Bite the bullet means to face a difficult situation bravely; the other idioms suggest evasion, impatience, or shortcuts."
+          "why": "'Bite the bullet' means to do something unpleasant that you can't avoid any longer.",
+          "whyVi": "'Bite the bullet' là cắn răng làm một việc khó chịu mà không thể tránh thêm nữa."
         },
         {
           "type": "gap",
           "id": "ex-idiomatic-2",
-          "prompt": "Losing her job initially seemed devastating, but it proved to be ___, opening doors to a better career.",
+          "prompt": "Losing that job turned out to be a ___ in disguise. She found a much better one. (one word)",
           "answers": [
-            "a blessing in disguise"
+            "blessing"
           ],
-          "why": "A blessing in disguise is an idiom meaning something that seems bad initially but turns out to be fortunate."
+          "why": "'A blessing in disguise' is something that seems bad at first but brings a good result.",
+          "whyVi": "'A blessing in disguise' giống câu 'trong cái rủi có cái may'."
         },
         {
           "type": "choice",
           "id": "ex-idiomatic-3",
-          "prompt": "When he cancelled their holiday plans at the last moment, it was ___ for their relationship.",
+          "prompt": "He had already cancelled twice. When he did it again, it was ___, and she ended the relationship.",
           "options": [
-            "a blow to",
-            "a setback to",
-            "a challenge to",
+            "a piece of cake",
+            "the tip of the iceberg",
+            "a drop in the ocean",
             "the last straw"
           ],
           "answer": 3,
-          "why": "The last straw is an idiom meaning the final problem that causes collapse or breakdown; the others are less idiomatic."
+          "why": "'The last straw' is one more small problem after many others, the one that makes you lose patience.",
+          "whyVi": "'The last straw' giống 'giọt nước tràn ly': chuyện cuối cùng khiến bạn hết chịu nổi."
         },
         {
           "type": "truefalse",
           "id": "ex-idiomatic-4",
           "statement": "To bite the bullet means to avoid making a difficult decision.",
           "answer": false,
-          "why": "To bite the bullet means to face and deal with something difficult; it's about confronting, not avoiding."
+          "why": "To bite the bullet means to face and deal with something difficult; it's about confronting, not avoiding.",
+          "whyVi": "Ngược lại: 'bite the bullet' là chấp nhận đối mặt với việc khó, không phải né tránh."
         },
         {
           "type": "match",
@@ -2151,307 +2263,331 @@
           "pairs": [
             {
               "left": "bite the bullet",
-              "right": "to face a difficult situation courageously"
+              "right": "do something hard that you have been avoiding"
             },
             {
               "left": "a blessing in disguise",
-              "right": "something apparently bad that turns out to be fortunate"
+              "right": "bad luck that turns out well"
             },
             {
               "left": "the last straw",
-              "right": "a final problem causing the breaking point"
+              "right": "the final problem that makes you give up"
             }
           ],
-          "why": "Matching idioms to their meanings reinforces understanding of figurative language at C1 level."
+          "why": "You can't guess these from the single words, so learn each idiom together with a situation where you would use it.",
+          "whyVi": "Không thể đoán nghĩa từ từng từ riêng lẻ, nên hãy học mỗi thành ngữ cùng một tình huống cụ thể."
         }
       ]
     },
     {
       "id": "ex-science-fiction",
-      "title": "The Speculative Mirror: How Science Fiction Shapes Our Understanding of Technology",
+      "title": "What Science Fiction Is Really About",
       "skill": "reading",
       "cefrLevel": "C1",
       "minutes": 8,
-      "objective": "Identify referencing words and discourse linkers that connect ideas in science-fiction criticism; understand how the genre functions as commentary on contemporary technological anxieties.",
-      "passage": "Science fiction's enduring appeal lies in its capacity to interrogate our relationship with technology before we fully understand it. Rather than merely predicting gadgets and innovations, the genre operates as a sophisticated thought experiment. When authors construct futures where artificial intelligence surpasses human cognition, or where digital consciousness replaces biological identity, they invite readers to examine our present assumptions about progress. This reflective function distinguishes science fiction from other speculative narratives. Moreover, such stories become cultural markers against which societies measure themselves. As technologies emerge that once seemed purely fictional—facial recognition systems, autonomous vehicles, neural interfaces—we find ourselves referencing these literary precedents to articulate concerns. Consequently, the genre shifts from entertainment to critical apparatus. Furthermore, the prevalence of dystopian narratives suggests a fundamental anxiety about technological determinism itself. In other words, the repeated question in contemporary science fiction is not whether we can develop something, but whether we should. Authors like Voss and Chen have demonstrated that the most compelling speculative fiction addresses power structures embedded within technological systems. These writers recognise that innovations carry ideological weight; they are never neutral tools. Hence, science fiction remains essential not as prophecy, but as ethical scaffolding for navigating genuine technological transformation.",
+      "objective": "Follow a writer's argument and the words that link it together.",
+      "objectiveVi": "Theo dõi lập luận của người viết và những từ nối các ý với nhau.",
+      "passage": "People often praise science fiction for getting the future right. It rarely does. The writers of the 1950s promised us flying cars and holidays on the moon, but hardly any of them saw the mobile phone coming.\n\nThat isn't really a weakness, because prediction was never the point. A good story takes one change, such as a machine that can read thoughts, and asks how ordinary people would live with it. Who would own the machine? Who would be afraid of it? In other words, the invention is only an excuse to look at ourselves.\n\nThis is why the best of these books age so well. Mary Shelley published 'Frankenstein' in 1818, when electricity was still a novelty, yet her question about who is responsible for the things we create could have been asked last week. The science has dated. The worry has not.\n\nSo when a new technology makes the news and someone says 'It's like something out of a film', they aren't only making a joke. They are borrowing a story to explain what makes them uneasy.",
       "items": [
         {
           "type": "choice",
           "id": "ex-science-fiction-1",
-          "prompt": "According to the passage, when the author says that science fiction 'operates as a sophisticated thought experiment' (paragraph 1), this means that such fiction:",
+          "prompt": "According to the writer, what is science fiction mainly for?",
           "options": [
-            "provides accurate predictions about future inventions",
-            "entertains readers with implausible technological fantasy",
-            "creates imaginary scenarios to test ideas and assumptions",
-            "documents historical developments in a speculative manner"
+            "Predicting future inventions correctly",
+            "Entertaining us with impossible ideas",
+            "Exploring how people would live with a change",
+            "Recording the history of science"
           ],
           "answer": 2,
-          "why": "The passage states the genre invites readers to 'examine our present assumptions about progress' through constructed futures."
+          "why": "The second paragraph says that a good story takes one change 'and asks how ordinary people would live with it'.",
+          "whyVi": "Đoạn hai nói một câu chuyện hay đưa ra một thay đổi rồi hỏi người bình thường sẽ sống với nó ra sao."
         },
         {
           "type": "gap",
           "id": "ex-science-fiction-2",
-          "prompt": "The passage indicates that when real technologies emerge that 'once seemed purely fictional,' people begin to ___ these literary precedents to articulate concerns.",
+          "prompt": "For the writer, the invention in a story is only an ___ to look at ourselves. (one word)",
           "answers": [
-            "reference",
-            "referencing"
+            "excuse"
           ],
-          "why": "Direct quote: 'we find ourselves referencing these literary precedents to articulate concerns.'"
+          "why": "'An excuse to' do something is a reason you use so that you can do what you really want to do.",
+          "whyVi": "'An excuse to' là cái cớ để làm điều mình thật sự muốn làm."
         },
         {
           "type": "truefalse",
           "id": "ex-science-fiction-3",
-          "statement": "According to the passage, the primary function of science fiction is to predict technological innovations that will later become reality.",
+          "statement": "The writer thinks that 'Frankenstein' no longer matters because its science is old.",
           "answer": false,
-          "why": "The passage explicitly states the genre's function is not prophecy but serving as 'ethical scaffolding' and 'critical apparatus.'"
+          "why": "'The science has dated. The worry has not.' The book's question still matters today.",
+          "whyVi": "Người viết nói phần khoa học đã cũ, nhưng nỗi lo thì chưa. Câu hỏi của cuốn sách vẫn còn nguyên giá trị."
         },
         {
           "type": "match",
           "id": "ex-science-fiction-4",
           "pairs": [
             {
-              "left": "This reflective function",
-              "right": "distinguishes science fiction from other speculative narratives"
+              "left": "'It rarely does.'",
+              "right": "It doesn't often get the future right."
             },
             {
-              "left": "Consequently, the genre shifts",
-              "right": "from entertainment to critical apparatus"
+              "left": "'The worry has not.'",
+              "right": "People still ask the same question."
             },
             {
-              "left": "Hence, science fiction remains essential",
-              "right": "not as prophecy, but as ethical scaffolding"
+              "left": "'They are borrowing a story ...'",
+              "right": "People use a film to explain a fear."
             }
           ],
-          "why": "Linkers (This, Consequently, Hence) connect cause-effect relationships across ideas in the passage."
+          "why": "Short sentences like these lean on the one before. To understand them, look back for the missing words.",
+          "whyVi": "Những câu ngắn này dựa vào câu đứng trước. Muốn hiểu, hãy nhìn lại để tìm phần bị lược bỏ."
         },
         {
           "type": "choice",
           "id": "ex-science-fiction-5",
-          "prompt": "The phrase 'In other words' in the third paragraph signals that the author is:",
+          "prompt": "What does 'In other words' do in the second paragraph?",
           "options": [
-            "contradicting the previous statement",
-            "providing a clearer restatement of an earlier point",
-            "introducing a completely new topic",
-            "moving from examples to abstract theory"
+            "It disagrees with the sentence before",
+            "It gives the same idea more simply",
+            "It starts a completely new topic",
+            "It introduces a list of examples"
           ],
           "answer": 1,
-          "why": "The phrase introduces a rephrased version of the anxiety about technological determinism: 'not whether we can develop something, but whether we should.'"
+          "why": "The writer has just asked two questions about people. 'In other words' sums up what those questions are really about.",
+          "whyVi": "'In other words' nghĩa là 'nói cách khác': người viết tóm lại ý của hai câu hỏi vừa nêu."
         }
       ]
     },
     {
       "id": "ex-forensic-linguistics",
-      "title": "Words as Evidence: The Role of Language Analysis in Criminal Investigation",
+      "title": "The Case of the Unknown Author",
       "skill": "reading",
       "cefrLevel": "C1",
       "minutes": 8,
-      "objective": "Comprehend how forensic linguists identify authorship and analyse recorded statements to solve crimes; understand the relationship between linguistic features and investigative conclusions.",
-      "passage": "Forensic linguistics applies rigorous linguistic analysis to legal and criminal contexts, transforming spoken and written language into probative evidence. When investigators encounter ransom notes, threatening emails, or ambiguous witness statements, linguists examine patterns that remain largely invisible to untrained observers. These patterns—frequency of specific vocabulary choices, sentence construction preferences, idiosyncratic phrases—constitute what scholars term an individual's linguistic fingerprint. The discipline gained prominence during the 1990s when authorship analysis helped identify anonymous letter-writers and document forgers. Contemporary applications extend further: linguists analyse the consistency of recorded confessions, detect fabrication in witness testimony, and even identify coerced statements where linguistic markers reveal psychological pressure. The methodology relies upon comparative analysis; linguists establish a reference corpus from a suspect's known writing or speech, then compare it systematically against disputed samples. This rigorous approach means that linguistic evidence, when properly collected and analysed, meets the threshold for admissibility in courts worldwide. Nonetheless, critics argue that the discipline lacks complete standardisation in its protocols. Therefore, recent initiatives have focused on establishing internationally agreed benchmarks. As a result, forensic linguistics now functions as a legitimate subdiscipline within both linguistics and forensic science. Additionally, universities have begun offering specialised certification programmes in the field. Consequently, the calibre and consistency of expert testimony has improved substantially since the early applications of the discipline.",
+      "objective": "Understand how language can be used as evidence, and where its limits are.",
+      "objectiveVi": "Hiểu ngôn ngữ được dùng làm bằng chứng như thế nào và giới hạn của nó ở đâu.",
+      "passage": "In 2013 a British newspaper received a tip that a new crime novel by the unknown Robert Galbraith had really been written by J.K. Rowling. It asked for expert help, and one of the experts, Patrick Juola, ran the text through a computer.\n\nHe didn't look for rare words or clever phrases, which are easy to copy. Instead, he measured things that nobody thinks about, such as how long the words were and how often very common ones like 'the' and 'of' appeared. He then compared the results with books by Rowling and by several other writers. The novel looked a lot like Rowling's work. That didn't prove anything, but it was enough for the newspaper to ask, and she soon admitted it.\n\nForensic linguists use similar methods on threatening emails and disputed wills. Their work has limits. A short text may contain too little to measure, and people don't write to a friend as they write to a bank. For that reason, a good expert rarely says 'This person wrote it'. They say that the evidence points towards one person more than another.",
       "items": [
         {
           "type": "choice",
           "id": "ex-forensic-linguistics-1",
-          "prompt": "What does the passage suggest is the most fundamental characteristic of forensic linguistic evidence?",
+          "prompt": "Why did Juola measure words like 'the' and 'of'?",
           "options": [
-            "It comprises patterns of language use that are unique to individuals",
-            "It is always admissible in all legal jurisdictions",
-            "It is more reliable than DNA evidence in identifying suspects",
-            "It eliminates the need for witness testimony in criminal cases"
+            "They are the hardest words to spell",
+            "Writers use them without thinking",
+            "They show how educated a writer is",
+            "Crime writers try to avoid them"
           ],
           "answer": 0,
-          "why": "The passage explains that these patterns 'constitute what scholars term an individual's linguistic fingerprint.'"
+          "why": "He measured 'things that nobody thinks about'. Habits like these are hard to hide or copy.",
+          "whyVi": "Ông đo những thứ không ai để ý. Thói quen vô thức như vậy rất khó che giấu hoặc bắt chước."
         },
         {
           "type": "truefalse",
           "id": "ex-forensic-linguistics-2",
-          "statement": "According to the passage, forensic linguists can determine authorship of disputed documents by comparing them with known writing samples from suspects.",
-          "answer": true,
-          "why": "The passage describes the 'comparative analysis' methodology: establishing a corpus from 'a suspect's known writing' then comparing it 'systematically against disputed samples.'"
+          "statement": "According to the text, the computer results proved that Rowling was the author.",
+          "answer": false,
+          "why": "The text says 'That didn't prove anything'. The question was settled only when she admitted it.",
+          "whyVi": "Bài viết nói kết quả đó chưa chứng minh được gì. Chỉ khi bà thừa nhận thì mọi chuyện mới rõ."
         },
         {
           "type": "gap",
           "id": "ex-forensic-linguistics-3",
-          "prompt": "The passage states that forensic linguistics gained prominence in the 1990s when it helped identify ___ letter-writers and document forgers.",
+          "prompt": "A very short text is a problem because it may contain too little to ___. (one word)",
           "answers": [
-            "anonymous"
+            "measure"
           ],
-          "why": "Direct quote: 'authorship analysis helped identify anonymous letter-writers and document forgers.'"
+          "why": "The method depends on counting, so it needs plenty of words to work with.",
+          "whyVi": "Phương pháp này dựa vào việc đếm, nên cần văn bản đủ dài."
         },
         {
           "type": "match",
           "id": "ex-forensic-linguistics-4",
           "pairs": [
             {
-              "left": "Nonetheless, critics argue",
-              "right": "that the discipline lacks complete standardisation in its protocols"
+              "left": "'she soon admitted it'",
+              "right": "She said that she had written the novel."
             },
             {
-              "left": "Therefore, recent initiatives",
-              "right": "have focused on establishing internationally agreed benchmarks"
+              "left": "'similar methods'",
+              "right": "Counting and comparing features of a text."
             },
             {
-              "left": "As a result, forensic linguistics",
-              "right": "now functions as a legitimate subdiscipline"
+              "left": "'For that reason'",
+              "right": "Because the evidence has limits."
             }
           ],
-          "why": "Discourse markers (Nonetheless, Therefore, As a result) reveal cause-effect and counter-argument relationships."
+          "why": "Words such as 'it', 'similar' and 'that' point back to something the writer has already said.",
+          "whyVi": "Các từ như 'it', 'similar' và 'that' trỏ về điều đã được nói trước đó."
         },
         {
           "type": "choice",
           "id": "ex-forensic-linguistics-5",
-          "prompt": "When the passage mentions that linguists 'detect fabrication in witness testimony,' it implies that:",
+          "prompt": "What does the writer suggest about good experts?",
           "options": [
-            "all witness statements contain deliberate lies",
-            "witnesses intentionally employ forensic linguistic techniques",
-            "linguistic evidence is more important than physical evidence",
-            "certain linguistic markers can reveal when someone is not telling the truth"
+            "They refuse to work on emails",
+            "They work only for newspapers",
+            "They trust the computer completely",
+            "They are careful not to claim too much"
           ],
           "answer": 3,
-          "why": "The passage indicates linguists can analyse 'linguistic markers' that 'reveal psychological pressure' and fabrication in testimony."
+          "why": "They rarely say 'This person wrote it'. They say only which way the evidence points.",
+          "whyVi": "Họ hiếm khi khẳng định 'người này đã viết', mà chỉ nói bằng chứng nghiêng về phía ai."
         }
       ]
     },
     {
       "id": "ex-ethical-journalism",
-      "title": "Truth, Sources, and the Architecture of Responsible Reporting",
+      "title": "What Good Newspapers Do with Mistakes",
       "skill": "reading",
       "cefrLevel": "C2",
       "minutes": 8,
-      "objective": "Analyse how journalists balance accuracy with fairness; distinguish between factual claims and opinion; evaluate the importance of sourcing and corrections in maintaining credibility.",
-      "passage": "Contemporary journalism operates within an increasingly complex ecosystem where the distinction between information and interpretation has become dangerously ambiguous. Responsible reporting demands more than merely assembling claims; it requires journalists to construct a transparent architecture wherein sources are identified, competing perspectives are represented, and the evidentiary foundation of each assertion is clearly visible to readers. The collapse of this transparency occurs when outlets conflate analysis with reporting, often presenting opinionated commentary as factual narration. Critically, the responsibility for clarity does not rest solely with journalists but extends to readers who must develop media literacy sufficient to distinguish speculation from substantiation. Nonetheless, publications bear primary accountability for this distinction. When errors emerge—and they inevitably do—correction protocols reveal institutional commitment to accuracy rather than narrative consistency. Furthermore, the speed of digital dissemination has exacerbated the tension between verification and timeliness; many outlets now publish rapidly without adequate sourcing, then issue corrections quietly after stories have circulated widely. Consequently, damage to credibility accumulates faster than remedial efforts can repair it. The most ethical publications adopt what might be called restorative transparency: they acknowledge errors prominently, explain the corrective process, and revisit stories with updated evidence. By contrast, organisations that bury corrections signal that reputation management matters more than epistemic integrity. Hence, the markers of ethically sound journalism are not primarily stylistic but structural—visible sourcing, proportional weight given to competing claims, and a visible commitment to revision. These characteristics transform journalism from mere information transfer into something resembling genuine knowledge architecture.",
+      "objective": "Follow a careful argument about trust, mistakes and responsibility.",
+      "objectiveVi": "Theo dõi một lập luận chặt chẽ về lòng tin, sai sót và trách nhiệm.",
+      "passage": "Every newspaper gets things wrong. What separates the good ones is what they do next.\n\nTake two papers that print the same false figure about a local hospital. The first changes the number on its website that evening and says nothing. The second changes it too, but adds a note at the top: what was wrong, how it happened and when it was put right. The first paper looks tidier. The second deserves more trust, precisely because it has let us see the mess.\n\nIt is tempting to blame speed, and speed certainly doesn't help. A story that once took a day to check now gets a few minutes. But haste explains the error, not the silence afterwards. Quietly correcting a page is a choice, and it is usually made to protect a reputation rather than a reader.\n\nReaders are not entirely off the hook. An opinion column is not a report, and anyone who shares the former as if it were the latter adds to the confusion. Still, the heavier duty lies with the people who publish. They know where a claim came from, who disputes it and how sure they are. The least they can do is tell us.",
       "items": [
         {
           "type": "choice",
           "id": "ex-ethical-journalism-1",
-          "prompt": "The passage suggests that the primary distinction between ethical and unethical journalism lies in:",
+          "prompt": "Why does the second newspaper deserve more trust?",
           "options": [
-            "the author's writing style and rhetorical flourishes",
-            "the structural transparency of sources and the representation of competing perspectives",
-            "the speed at which stories are published online",
-            "whether the journalist has formally trained at a university"
+            "It makes fewer mistakes",
+            "It is open about its mistake",
+            "It corrects the figure faster",
+            "It checks its stories for a whole day"
           ],
           "answer": 1,
-          "why": "The passage states 'the markers of ethically sound journalism are not primarily stylistic but structural—visible sourcing, proportional weight given to competing claims.'"
+          "why": "Both papers made the same mistake and corrected it. Only the second told its readers.",
+          "whyVi": "Cả hai báo đều sai và đều sửa. Chỉ tờ thứ hai nói rõ cho độc giả biết."
         },
         {
           "type": "truefalse",
           "id": "ex-ethical-journalism-2",
-          "statement": "According to the passage, readers bear no responsibility for distinguishing between factual claims and opinion in journalism.",
+          "statement": "The writer thinks that readers have no responsibility at all.",
           "answer": false,
-          "why": "The passage explicitly states responsibility 'extends to readers who must develop media literacy sufficient to distinguish speculation from substantiation.'"
+          "why": "Readers are 'not entirely off the hook': they shouldn't share an opinion column as if it were a report.",
+          "whyVi": "Người viết nói độc giả cũng có phần trách nhiệm: đừng chia sẻ bài quan điểm như thể đó là tin tức."
         },
         {
           "type": "gap",
           "id": "ex-ethical-journalism-3",
-          "prompt": "The passage argues that when publications publish rapidly without adequate sourcing and then issue corrections quietly, the damage to credibility accumulates faster than ___ efforts can repair it.",
+          "prompt": "Being in a hurry explains the error, but not the ___ afterwards. (one word)",
           "answers": [
-            "remedial"
+            "silence"
           ],
-          "why": "Direct quote: 'damage to credibility accumulates faster than remedial efforts can repair it.'"
+          "why": "The writer accepts that speed causes mistakes. Hiding them is a separate decision.",
+          "whyVi": "Người viết thừa nhận vội vàng gây ra lỗi. Nhưng im lặng che giấu lỗi lại là một lựa chọn khác."
         },
         {
           "type": "choice",
           "id": "ex-ethical-journalism-4",
-          "prompt": "What does the passage imply by describing ethical journalism as 'restorative transparency'?",
+          "prompt": "What does 'the heavier duty lies with the people who publish' mean?",
           "options": [
-            "Publications should avoid publishing any stories that contain even minor inaccuracies",
-            "Publications should prioritise speed of publication over accuracy verification",
-            "Publications should publicly acknowledge errors, explain corrections, and revisit stories with updated evidence",
-            "Publications should refuse to correct any previously published material"
+            "Publishers work longer hours than reporters",
+            "Readers should stop trusting publishers",
+            "Publishers are more responsible than readers",
+            "Publishing the news costs a lot of money"
           ],
           "answer": 2,
-          "why": "The passage explains that ethical outlets 'acknowledge errors prominently, explain the corrective process, and revisit stories with updated evidence.'"
+          "why": "'Lie with' someone means to be that person's responsibility. 'Heavier' compares publishers with readers.",
+          "whyVi": "'Lie with' nghĩa là thuộc trách nhiệm của ai. 'Heavier' so sánh người đăng tin với người đọc."
         },
         {
           "type": "match",
           "id": "ex-ethical-journalism-5",
           "pairs": [
             {
-              "left": "Responsible reporting demands",
-              "right": "transparent sourcing and representation of competing perspectives"
+              "left": "'the former'",
+              "right": "an opinion column"
             },
             {
-              "left": "The collapse of transparency occurs",
-              "right": "when outlets conflate analysis with reporting"
+              "left": "'the latter'",
+              "right": "a report"
             },
             {
-              "left": "Hence, markers of ethical journalism",
-              "right": "are structural rather than stylistic"
+              "left": "'the mess'",
+              "right": "the mistake and how it happened"
             }
           ],
-          "why": "These pairs show logical relationships (demand → requirement; collapse → cause; hence → conclusion) between concepts."
+          "why": "'The former' is the first of two things just mentioned, and 'the latter' is the second.",
+          "whyVi": "'The former' là thứ được nhắc trước, 'the latter' là thứ được nhắc sau trong hai thứ vừa nêu."
         }
       ]
     },
     {
       "id": "ex-socio-cultural",
-      "title": "The Unwritten Code: How Shared Institutions Shape Collective Identity",
+      "title": "More Than a Nice Day Out",
       "skill": "reading",
       "cefrLevel": "C2",
       "minutes": 8,
-      "objective": "Comprehend how national institutions and cultural references function as mirrors of collective identity; analyse the passage's argument about tacit cultural knowledge.",
-      "passage": "The National Trust in Britain exemplifies how ostensibly peripheral institutions become repositories of national identity in ways that transcend their formal purpose. Established originally to preserve buildings and landscapes of significant historical value, the organisation has metamorphosed into something far more symbolically resonant. Membership conveys not merely access to country houses and gardens but participation in a distinctly British cultural conversation. This seemingly paradoxical phenomenon—wherein an administrative body tasked with conservation becomes a marker of class, education, and cultural capital—reveals profound truths about how societies construct shared meaning. Furthermore, the ritual of National Trust visits functions as a kind of cultural currency; families signal sophistication through their engagement with such institutions. Nonetheless, this observation does not imply cynicism toward genuinely held appreciation for heritage preservation. Rather, it highlights the symbiotic relationship between individual values and institutional prestige. Consequently, the National Trust operates simultaneously as genuine sanctuary for historical artefacts and as symbol of Britishness itself. What appears as mere aesthetic appreciation masks deeper negotiations about belonging and social position. In other words, when an individual chooses to join the Trust or visit a protected estate, they are not merely consuming leisure activity but inscribing themselves within a particular narrative about British identity. Moreover, the organisation's expansion reflects changing definitions of heritage itself; contemporary concerns about environmental stewardship and industrial archaeology now sit alongside traditional architectural conservation. Hence, the Trust embodies a living archive wherein past, present, and future orientations toward Britishness remain perpetually contested and renewed.",
+      "objective": "Understand what a national institution means to different people.",
+      "objectiveVi": "Hiểu một tổ chức lâu đời có ý nghĩa thế nào với những người khác nhau.",
+      "passage": "Ask a British family what they did last Sunday, and there is a fair chance that the answer involves a country house, a walk and a slice of cake. Behind the cake is the National Trust, a charity with more than five million members.\n\nIt did not begin with grand houses. Its founders, in 1895, wanted to protect open land so that people from crowded cities had somewhere to walk. Most of the houses came later, many of them in the middle of the twentieth century, when their owners could no longer afford to run them. A charity set up to give ordinary people fresh air found itself looking after the dining rooms of the rich.\n\nThat mixture is part of its appeal, and of its difficulties. For some members, belonging to the Trust says something about who they are, or who they would like to be. Others would be baffled by the idea: they just want a nice day out. And when the Trust began to say more about where the money for certain houses had come from, including slavery, some visitors were grateful, while others felt that their Sunday had been spoiled.\n\nPerhaps that is what happens to any institution that people love. They stop seeing an organisation and start seeing a picture of themselves, and nobody likes a stranger touching up their portrait.",
       "items": [
         {
           "type": "choice",
           "id": "ex-socio-cultural-1",
-          "prompt": "According to the passage, the National Trust functions as a 'marker of class, education, and cultural capital' primarily because:",
+          "prompt": "Why was the National Trust set up?",
           "options": [
-            "membership fees are prohibitively expensive for working-class families",
-            "the organisation actively discriminates against certain groups of people",
-            "it was established exclusively for aristocratic families",
-            "visiting its properties has become associated with particular social positions and cultural values"
+            "To save country houses from ruin",
+            "To teach people about British history",
+            "To help rich owners with their bills",
+            "To protect open land for people to enjoy"
           ],
           "answer": 3,
-          "why": "The passage explains that membership and engagement with the Trust signal 'sophistication' and function as 'cultural currency' in British society."
+          "why": "Its founders 'wanted to protect open land'. The houses came later.",
+          "whyVi": "Những người sáng lập muốn bảo vệ đất trống để người thành phố có chỗ đi dạo. Các ngôi nhà đến sau này."
         },
         {
           "type": "gap",
           "id": "ex-socio-cultural-2",
-          "prompt": "The passage argues that when individuals visit National Trust estates, they are not merely consuming leisure activity but inscribing themselves within a particular ___ about British identity.",
+          "prompt": "Many houses came to the Trust because their owners could no longer ___ to run them. (one word)",
           "answers": [
-            "narrative"
+            "afford"
           ],
-          "why": "Direct quote: 'they are not merely consuming leisure activity but inscribing themselves within a particular narrative about British identity.'"
+          "why": "'Can't afford to' do something means not to have enough money for it.",
+          "whyVi": "'Can't afford to' nghĩa là không đủ tiền để làm việc gì đó."
         },
         {
           "type": "truefalse",
           "id": "ex-socio-cultural-3",
-          "statement": "The passage suggests that the National Trust's role as a cultural symbol is inconsistent with its legitimate function of preserving historical sites.",
+          "statement": "According to the writer, all members join in order to say something about who they are.",
           "answer": false,
-          "why": "The passage states the Trust 'operates simultaneously as genuine sanctuary for historical artefacts and as symbol of Britishness itself.'"
+          "why": "That is true only 'for some members'. Others 'just want a nice day out'.",
+          "whyVi": "Điều đó chỉ đúng với một số hội viên. Những người khác chỉ muốn một ngày đi chơi vui vẻ."
         },
         {
           "type": "match",
           "id": "ex-socio-cultural-4",
           "pairs": [
             {
-              "left": "Consequently, the National Trust operates",
-              "right": "simultaneously as genuine sanctuary and as symbol of Britishness"
+              "left": "'That mixture'",
+              "right": "fresh air for everyone and the homes of the rich"
             },
             {
-              "left": "In other words, when an individual chooses to join",
-              "right": "they are inscribing themselves within a narrative about British identity"
+              "left": "'baffled by the idea'",
+              "right": "surprised that membership could say who you are"
             },
             {
-              "left": "Hence, the Trust embodies",
-              "right": "a living archive wherein orientations toward Britishness remain perpetually contested and renewed"
+              "left": "'their Sunday had been spoiled'",
+              "right": "didn't want to hear about the money from slavery"
             }
           ],
-          "why": "Discourse markers (Consequently, In other words, Hence) structure the argument's progression and clarify relationships between ideas."
+          "why": "To follow a writer's argument, check what each short phrase refers back to.",
+          "whyVi": "Để theo kịp lập luận, hãy xem mỗi cụm từ ngắn đang nhắc lại điều gì ở trước."
         },
         {
           "type": "choice",
           "id": "ex-socio-cultural-5",
-          "prompt": "What does the passage imply by noting that contemporary heritage concerns now include 'environmental stewardship and industrial archaeology'?",
+          "prompt": "What does the last sentence suggest?",
           "options": [
-            "Definitions of British heritage and identity are evolving and expanding",
-            "The National Trust has abandoned its original purpose of preserving country houses",
-            "Environmental concerns are more important than architectural conservation",
-            "The Trust has become less selective about which institutions it protects"
+            "People react badly when something they identify with is changed",
+            "Visitors dislike the paintings in country houses",
+            "The Trust should repair its old portraits",
+            "Only members should be allowed to visit the houses"
           ],
           "answer": 0,
-          "why": "The passage states this expansion 'reflects changing definitions of heritage itself' and emphasises that orientations toward Britishness remain 'perpetually contested and renewed.'"
+          "why": "The 'portrait' is people's image of themselves. When the Trust changes its story, they feel that someone is changing them.",
+          "whyVi": "'Portrait' ở đây là hình ảnh mà người ta thấy về chính mình. Khi tổ chức kể khác đi, họ thấy như mình bị sửa."
         }
       ]
     },

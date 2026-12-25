@@ -16,6 +16,9 @@ const SKILLS = ['grammar', 'vocabulary', 'listening', 'pronunciation', 'reading'
 const BANNED = /\b(fuck|shit|bitch|bastard|asshole|damn|crap|dick|pussy|cock|cunt|slut|whore)\b|\b(get drunk|drunk driving|beer|vodka|whiskey|liquor|tobacco|cigarette|cocaine|heroin)\b|\b(porn|nude|naked|erotic|hooker|brothel|condom)\b/i;
 const ITEM_TYPES = ['choice', 'gap', 'truefalse', 'match', 'stress'];
 
+// Every set must explain itself in Vietnamese too; plain ASCII means it was left in English.
+const isVietnamese = s => typeof s === 'string' && /[^\x00-\x7f]/.test(s);
+
 function textsOf(obj) {
   return JSON.stringify(obj);
 }
@@ -40,6 +43,7 @@ for (const set of sets) {
   else levelCount[set.cefrLevel]++;
   if (!(set.minutes > 0)) fail(`${where}: minutes must be positive`);
   if (!set.title || !set.objective) fail(`${where}: title and objective required`);
+  if (!isVietnamese(set.objectiveVi)) fail(`${where}: objectiveVi must be Vietnamese text`);
   if (!Array.isArray(set.items) || set.items.length < 4 || set.items.length > 5) {
     fail(`${where}: needs 4 or 5 items, has ${set.items && set.items.length}`);
     continue;
@@ -55,6 +59,7 @@ for (const set of sets) {
     itemIds.add(item.id);
     if (!ITEM_TYPES.includes(item.type)) fail(`${iw}: unknown type "${item.type}"`);
     if (typeof item.why !== 'string' || item.why.length < 20 || item.why.length > 240) fail(`${iw}: why must be 20-240 chars`);
+    if (!isVietnamese(item.whyVi)) fail(`${iw}: whyVi must be Vietnamese text`);
     if (item.speak !== undefined && (typeof item.speak !== 'string' || !item.speak.trim())) fail(`${iw}: speak must be non-empty text`);
     if (item.accent !== undefined && !['us', 'uk'].includes(item.accent)) fail(`${iw}: accent must be us or uk`);
     if (BANNED.test(textsOf(item))) fail(`${iw}: banned term`);
