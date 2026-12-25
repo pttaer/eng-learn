@@ -177,7 +177,7 @@ export const L1_TAXONOMY: Record<L1FaultType, L1PatternDefinition> = {
     type: 'CRAM_TEMPLATE_CLICHE',
     title: 'Cram-School Template Addiction ("Học vẹt" Cliché)',
     vietnameseRootCause: 'Thói quen học thuộc lòng các cụm từ sáo rỗng từ lò luyện thi (every coin has two sides, plays an indispensable role, in this day and age).',
-    linguisticExplanation: 'Overuse of memorized cram-school idioms and formulaic padding that Band 7+ examiners actively penalize for lack of precision and authentic register.',
+    linguisticExplanation: 'Overuse of memorized cram-school idioms and formulaic padding that make writing sound vague and memorized instead of precise and natural.',
     commonExamples: [
       { bad: 'Internet plays an indispensable role in our society.', good: 'The internet is fundamental to modern communication.' },
       { bad: 'Every coin has two sides.', good: 'This policy entails significant structural trade-offs.' },
@@ -298,7 +298,7 @@ const REMEDIATION_BANK: RemediationDrill[] = [
     faultySentence: 'Digital infrastructure plays an indispensable role in economic resilience.',
     expectedCorrection: 'Digital infrastructure underpins economic resilience.',
     vietnameseExplanation: 'Thay thế cụm từ rườm rà "plays an indispensable role in" bằng động từ học thuật cô đọng "underpins" hoặc "is fundamental to".',
-    contrastiveAnalysis: 'Lò luyện thi thường nhồi nhét cấu trúc dài dòng để đếm chữ, trong khi chuẩn viết học thuật Band 8.5+ đánh giá cao tính súc tích và động từ mạnh.'
+    contrastiveAnalysis: 'Lò luyện thi thường nhồi nhét cấu trúc dài dòng để đếm chữ, trong khi văn viết học thuật tốt đánh giá cao tính súc tích và động từ mạnh.'
   },
   {
     id: 'rem-bluntness-1',

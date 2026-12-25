@@ -553,13 +553,13 @@ export class NotificationCatalog {
         route: '#collocations'
       },
       {
-        title: 'Phòng luyện viết Franklin: Câu văn Band 8.0',
+        title: 'Phòng luyện viết Franklin: chép lại một câu hay',
         body: `Chép và phân tích 1 câu mẫu tu từ để nâng tầm độ mạch lạc trong bài viết!`,
         route: '#writing'
       },
       {
         title: 'Luyện nói 4-3-2: Phản xạ trôi chảy trong 4 phút',
-        body: `Giám khảo AI đã sẵn sàng. Luyện nói 4-3-2 để xóa tan ngập ngừng hôm nay!`,
+        body: `Nói về một chủ đề ba lần, mỗi lần ngắn hơn, để bớt ngập ngừng.`,
         route: '#speaking'
       },
       {
@@ -579,7 +579,7 @@ export class NotificationCatalog {
       },
       {
         title: 'Từ vựng C2 đắt giá: Thay thế từ đơn giản',
-        body: `Thay vì dùng 'big problem', hãy thử 'insurmountable obstacle' để gây ấn tượng mạnh với giám khảo!`,
+        body: `Thay vì dùng 'big problem', hãy thử 'insurmountable obstacle' khi nói về một trở ngại không thể vượt qua.`,
         route: '#collocations'
       },
       {
@@ -588,7 +588,7 @@ export class NotificationCatalog {
         route: '#collocations'
       },
       {
-        title: 'Cụm từ vàng cho Task 2: ' + (ctx.targetWord || 'Paradigm'),
+        title: 'Cụm từ hay cho bài luận: ' + (ctx.targetWord || 'Paradigm'),
         body: `Thay vì nói 'Nowadays many people think', hãy thử 'It is widely contended in contemporary discourse'.`,
         route: '#writing'
       },
@@ -613,7 +613,7 @@ export class NotificationCatalog {
         route: '#collocations'
       },
       {
-        title: 'Cụm từ vàng cho Task 2: ' + (ctx.targetWord || 'Paradigm'),
+        title: 'Cụm từ hay cho bài luận: ' + (ctx.targetWord || 'Paradigm'),
         body: `Thay vì nói 'Nowadays many people think', hãy thử 'It is widely contended in contemporary discourse'.`,
         route: '#writing'
       },
@@ -641,7 +641,7 @@ export class NotificationCatalog {
               ? '3 phút nghỉ trưa: Reset não bộ với 1 bài đố phản xạ'
               : 'Xả stress cuối ngày: 5 phút luyện nói phản xạ cùng AI')),
         body: isWeekend
-          ? 'Thử sức với 1 bài thi mô phỏng Mock Exam hoàn chỉnh để đo lường thực lực hiện tại!'
+          ? 'Cuối tuần rảnh rỗi? Xem lại tiến độ của bạn trong tuần qua.'
           : 'Duy trì đều đặn mỗi ngày là bí quyết duy nhất để biến tiếng Anh thành bản năng thứ hai.',
         route: isWeekend ? '#analytics' : '#collocations'
       }
@@ -659,13 +659,13 @@ export class NotificationCatalog {
         route: '#collocations'
       },
       {
-        title: 'Franklin Copywork Studio: Master Band 8.0 Cohesion',
+        title: 'Franklin Copywork: rebuild one great sentence',
         body: `Reconstruct 1 rhetorical model sentence today to sharpen your essay variety!`,
         route: '#writing'
       },
       {
         title: 'Speaking 4-3-2 Drill: Train fluency under pressure',
-        body: `Your AI examiner is ready. 4 minutes of speech delivery eliminates hesitation!`,
+        body: `Talk about one topic three times, a little faster each time.`,
         route: '#speaking'
       },
       {
@@ -680,12 +680,12 @@ export class NotificationCatalog {
       },
       {
         title: 'Preposition Trap: ' + (ctx.targetWord || 'Juxtapose'),
-        body: `'Agree with' vs 'Agree on'? Discover subtle nuances that separate Band 7 from Band 8!`,
+        body: `'Agree with' vs 'Agree on'? You agree with a person, but on a plan. Practise the difference.`,
         route: '#collocations'
       },
       {
         title: 'High-Impact C2 Upgrade',
-        body: `Swap 'big problem' for 'insurmountable obstacle' to impress examiners instantly!`,
+        body: `When a problem can't be solved at all, call it an 'insurmountable obstacle'.`,
         route: '#collocations'
       },
       {
@@ -700,7 +700,7 @@ export class NotificationCatalog {
       },
       {
         title: 'Error Spotting: Is ' + '"' + 'She suggested me to go' + '"' + ' correct?',
-        body: `This is a fatal Task 2 grammar slip! Correct: 'She suggested that I go'. Spot more traps in the vault!`,
+        body: `This is a common mistake. Correct: 'She suggested that I go'. Spot more traps in the vault!`,
         route: '#writing'
       },
       {
@@ -757,8 +757,8 @@ export class NotificationCatalog {
         body: 'Người Việt hay nói "thảo luận về", nhưng tiếng Anh là "discuss" trực tiếp. Bấm để bóc 8 bẫy tư duy kinh điển!'
       },
       {
-        title: '1 từ duy nhất phân biệt Band 6.5 và 8.0 Task 2!',
-        body: 'Thay từ "big problem" bằng cụm từ học thuật nào để giám khảo Cambridge cộng điểm ngay lập tức?'
+        title: 'Có cách nào hay hơn "big problem"?',
+        body: 'Khi viết trang trọng, bạn có thể thay "big problem" bằng cụm từ nào? Chạm để xem câu mẫu.'
       },
       {
         title: '💡 "In my city have many parks": Bạn có thấy sai?',
@@ -776,8 +776,8 @@ export class NotificationCatalog {
 
     const templatesEn = [
       {
-        title: '1 Single Word Separates Band 6.5 from 8.0!',
-        body: 'What C2 phrase instantly upgrades "big problem" in academic writing? Tap 3s to see the native model.'
+        title: 'Is there a better way to say "big problem"?',
+        body: 'Formal writing has a more exact phrase for it. Tap to see an example.'
       },
       {
         title: 'Interlanguage Trap: Why never say "discuss about"?',
@@ -930,12 +930,12 @@ export class NotificationCatalog {
       { kicker: 'BẪY TIẾNG VIỆT', text: 'Tại sao không bao giờ nên nói "discuss about"?' },
       { kicker: 'PHÁT ÂM', text: '"Receipt" và "Debt" hoàn toàn KHÔNG có âm /p/ và /b/!' },
       { kicker: 'BẪY GIAO TIẾP', text: 'Tây giật mình khi nghe bạn nói "I am fine, thank you"!' },
-      { kicker: 'BAND 8.0', text: 'Người bản xứ không bao giờ nói "Although... but..."' },
+      { kicker: 'NGỮ PHÁP', text: 'Người bản xứ không bao giờ nói "Although... but..."' },
       { kicker: 'DANH TỪ KHỐI', text: '"Informations" hay "Information"? Coi chừng mất điểm oan' },
       { kicker: 'THÀNH NGỮ', text: '"Break a leg" không phải chúc gãy chân mà là chúc may mắn!' },
       { kicker: 'CỤM TỪ', text: '"inflict damage" chuẩn hơn "make damage"' },
       { kicker: 'NÂNG CẤP C2', text: 'Thay "big problem" bằng "insurmountable obstacle"' },
-      { kicker: 'MẸO TASK 2', text: 'Dùng "It is widely contended that..." thay "In my opinion"' },
+      { kicker: 'MẸO VIẾT LUẬN', text: 'Dùng "It is widely contended that..." thay "In my opinion"' },
       { kicker: 'LUYỆN NÓI', text: 'Luyện 4-3-2 để xóa tan từ đệm uhm, ah' },
       { kicker: 'BẪY GIỚI TỪ', text: '"agree with someone" nhưng "agree to a proposal"' },
       { kicker: 'BẪY NGHĨA', text: '"Actually" là "thực ra là", không phải "hiện tại"' },
@@ -945,12 +945,12 @@ export class NotificationCatalog {
       { kicker: 'VIETNAMESE L1', text: 'Why do native speakers never say "discuss about"?' },
       { kicker: 'PRONUNCIATION', text: '"Receipt" & "Debt" have completely silent /p/ and /b/!' },
       { kicker: 'NATIVE NUANCE', text: 'Never reply "I am fine, thank you" in casual conversation!' },
-      { kicker: 'BAND 8.0', text: 'Never pair "Although... but..." in the same sentence' },
+      { kicker: 'GRAMMAR', text: 'Never pair "Although... but..." in the same sentence' },
       { kicker: 'MASS NOUNS', text: '"Information" is uncountable: never add -s!' },
       { kicker: 'IDIOM SECRET', text: '"Break a leg" means good luck, not injury!' },
       { kicker: 'COLLOCATION', text: 'Say "inflict damage" instead of "make damage"' },
       { kicker: 'C2 UPGRADE', text: 'Upgrade "big problem" to "insurmountable obstacle"' },
-      { kicker: 'TASK 2 TIP', text: 'Open with "It is widely contended that..."' },
+      { kicker: 'ESSAY TIP', text: 'Open with "It is widely contended that..."' },
       { kicker: 'SPEAKING', text: '4-3-2 pacing drill completely eliminates fillers' },
       { kicker: 'PREPOSITIONS', text: '"agree with someone" vs "agree to a proposal"' },
       { kicker: 'FALSE FRIEND', text: '"Actually" means "in reality", not "currently"' },
@@ -998,8 +998,8 @@ export class NotificationCatalog {
       return {
         title: isVi ? 'Đổi gió 2 phút buổi tối' : '2-Minute Evening Reset',
         body: isVi
-          ? 'Thử thách phản xạ với 1 bẫy từ vựng Cambridge. Nhẹ nhàng, dễ nhớ!'
-          : 'Test your intuition on 1 tricky Cambridge collocation before bed.',
+          ? 'Thử thách phản xạ với 1 bẫy từ vựng. Nhẹ nhàng, dễ nhớ!'
+          : 'Test your intuition on 1 tricky collocation before bed.',
         route: '#collocations',
         category: 'daily_reminder',
         type: 'day0_evening',
