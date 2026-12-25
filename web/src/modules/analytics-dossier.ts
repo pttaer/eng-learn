@@ -4,13 +4,14 @@
  * Features:
  * 1. 6-Axis CEFR Competency Radar (Reading, Writing, Listening, Speaking, Grammar, Mediation)
  *    rendered with native pure mathematical SVG <polygon> and concentric tiers (A1-C2).
- * 2. 30-Day Predictive CEFR Mastery Trajectory Corridor with upper/lower +/- 5% confidence corridor.
+ * 2. Cards remembered per day, and where the pace of the last two weeks leads in 30 days.
  * 3. Interactive SERL 2.0 Rehabilitation Micro-Drill Launcher.
  * 4. Zero third-party runtime charting dependencies (100% native SVG and CSS).
  */
 
 import { Cefr } from '../core/cefr';
-import { SkillId } from '../utils/storage';
+import { SkillId, StorageManager } from '../utils/storage';
+import { FORECAST_DAYS, StudyForecast, countRemembered, forecastStudy } from '../core/study-history';
 import { SkillTreeEngine } from '../core/skill-tree-engine';
 import { SerlGauntletEngine, SerlErrorRecord, RehabMicroDrill } from '../core/serl-gauntlet-engine';
 import { icon } from '../utils/icons';
@@ -81,11 +82,9 @@ export class AnalyticsDossier {
 
   private renderDashboard(): void {
     const masteries = this.calculateBranchMasteries();
-    const masteryVals = Object.values(masteries);
-    const avgMastery = masteryVals.length ? Math.round(masteryVals.reduce((a, b) => a + b, 0) / masteryVals.length) : 0;
     const radarSvg = AnalyticsDossier.generateRadarSvg(masteries, 320);
-    const targetPct = 85;
-    const trajectorySvg = AnalyticsDossier.generateTrajectorySvg(avgMastery, targetPct, 480, 180);
+    const state = StorageManager.loadState();
+    const forecast = forecastStudy(state.studyHistory, countRemembered(state.cardStates));
     const serlStats = SerlGauntletEngine.getStats();
     const dueErrors = SerlGauntletEngine.getActiveRecords();
 
@@ -125,24 +124,11 @@ export class AnalyticsDossier {
             </div>
           </div>
 
-          <!-- CEFR Mastery Trajectory Card -->
           <div class="analytics-card trajectory-card" style="background: var(--bg-surface, #0f172a); border: 1px solid var(--border-hairline); border-radius: 12px; padding: 16px;">
-            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-              <div>
-                <span class="badge-sub" style="font-size: var(--font-kicker); font-weight: 700; letter-spacing: 0.08em; color: var(--accent-gold, #f59e0b); text-transform: uppercase;">${t('analytics.predictive_corridor', undefined, '30-DAY PROJECTION')}</span>
-                <h3 style="margin: 2px 0 0; font-size: var(--font-body); font-weight: 700;">${t('analytics.band_trajectory_title', undefined, 'CEFR Progress Trajectory')}</h3>
-              </div>
-              <span style="font-size: var(--font-kicker); color: var(--ink-muted, #94a3b8);">${t('analytics.target_label', undefined, 'Target:')} <strong>CEFR C1</strong></span>
-            </div>
-
-            <div class="trajectory-svg-container" style="width: 100%; overflow-x: hidden;">
-              ${trajectorySvg}
-            </div>
-            <div style="display: flex; justify-content: space-between; font-size: var(--font-kicker); color: var(--ink-muted, #94a3b8); margin-top: 8px;">
-              <span>${t('analytics.day1_baseline', undefined, '● Day 1 (Start)')}</span>
-              <span>${t('analytics.trajectory_curve', undefined, '--- Projected Curve (±5%)')}</span>
-              <span>${t('analytics.day30_target', undefined, 'Day 30 Target')}</span>
-            </div>
+            <h3 style="margin: 0 0 8px; font-size: var(--font-h4); font-weight: 700;">${t('analytics.forecast_title', undefined, 'Cards you remember')}</h3>
+            <p class="forecast-summary" style="margin: 0 0 12px; font-size: var(--font-body-compact); line-height: 1.5; color: var(--ink-primary);">${this.forecastSummary(forecast)}</p>
+            ${forecast.past.length > 1 ? AnalyticsDossier.generateForecastSvg(forecast) : ''}
+            <p style="margin: 10px 0 0; font-size: var(--font-kicker); line-height: 1.5; color: var(--ink-secondary);">${t('analytics.forecast_note', undefined, 'A card counts when you got it right at your last review. Your level is measured by the skill check.')}</p>
           </div>
 
         </div>
@@ -152,7 +138,7 @@ export class AnalyticsDossier {
           
           <div class="analytics-card serl-card" style="background: var(--bg-surface, #0f172a); border: 1px solid var(--border-hairline); border-radius: 12px; padding: 16px; flex: 1; display: flex; flex-direction: column;">
             
-            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px;">
               <div>
                 <span class="badge-sub" style="font-size: var(--font-kicker); font-weight: 700; letter-spacing: 0.08em; color: var(--accent-purple, #a855f7); text-transform: uppercase;">${t('analytics.serl_engine', undefined, 'SERL 2.0 ADAPTIVE ENGINE')}</span>
                 <h2 style="margin: 2px 0 0; font-size: var(--font-h3); font-weight: 700;">${t('analytics.error_rehab_title', undefined, 'Error Rehabilitation Gauntlet')}</h2>
@@ -195,6 +181,17 @@ export class AnalyticsDossier {
     `;
 
     this.bindEvents();
+  }
+
+  private forecastSummary(f: StudyForecast): string {
+    if (f.now === 0 && f.past.length < 2) return t('analytics.forecast_empty', undefined, 'Review your first cards and your progress will show here.');
+    const start = t('analytics.forecast_now', { count: f.now }, `Now: ${f.now}.`);
+    if (!f.ahead) return `${start} ${t('analytics.forecast_wait', { days: f.daysNeeded }, `Days until your 30-day forecast: ${f.daysNeeded}.`)}`;
+    const { expected, low, high } = f.ahead;
+    if (expected <= f.now) return `${start} ${t('analytics.forecast_flat', { days: f.paceDays }, `This has not grown in the last ${f.paceDays} days. Review a few cards a day to move it up.`)}`;
+    const reach = t('analytics.forecast_reach', { days: f.paceDays, expected }, `At your pace over the last ${f.paceDays} days, you would reach about ${expected} in 30 days.`);
+    const range = low === high ? '' : ` ${t('analytics.forecast_range', { low, high }, `Slower week: ${low}. Faster week: ${high}.`)}`;
+    return `${start} ${reach}${range}`;
   }
 
   private renderSerlQueueOrDrill(dueErrors: SerlErrorRecord[]): string {
@@ -484,67 +481,36 @@ export class AnalyticsDossier {
     `;
   }
 
-  /**
-   * Generates a 30-Day CEFR Mastery Trajectory Projection Curve SVG string
-   */
-  public static generateTrajectorySvg(currentPct: number, targetPct = 85, width = 480, height = 180): string {
-    const padX = 40;
-    const padY = 25;
-    const graphW = width - padX * 2;
-    const graphH = height - padY * 2;
-
-    const minPct = 0;
-    const maxPct = 100;
-    const pctSpan = maxPct - minPct;
-
-    const getY = (p: number) => padY + graphH * (1 - (p - minPct) / pctSpan);
-    const getX = (day: number) => padX + (day / 30) * graphW;
-
-    // Build trajectory curve points across 30 days
-    const days = [0, 5, 10, 15, 20, 25, 30];
-    const curvePoints: { x: number; y: number }[] = [];
-    const upperPoints: { x: number; y: number }[] = [];
-    const lowerPoints: { x: number; y: number }[] = [];
-
-    days.forEach(d => {
-      const progress = d / 30;
-      const projected = currentPct + (targetPct - currentPct) * Math.sin((progress * Math.PI) / 2);
-      curvePoints.push({ x: getX(d), y: getY(projected) });
-      upperPoints.push({ x: getX(d), y: getY(Math.min(100, projected + 5)) });
-      lowerPoints.push({ x: getX(d), y: getY(Math.max(0, projected - 5)) });
-    });
-
-    const trajectoryPath = curvePoints.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
-
-    // Shaded confidence corridor polygon
-    const corridorPoints = [
-      ...upperPoints.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`),
-      ...lowerPoints.reverse().map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`)
-    ].join(' ');
-
-    const targetY = getY(targetPct);
-
+  /** Solid line: what the learner really remembered. Dashed line and band: the same pace continued. */
+  public static generateForecastSvg(f: StudyForecast): string {
+    const width = 340;
+    const height = 200;
+    const left = 40;
+    const right = 14;
+    const top = 14;
+    const bottom = 30;
+    const first = f.past[0].day;
+    const last = f.ahead ? FORECAST_DAYS : 0;
+    const most = Math.max(4, f.ahead?.high ?? 0, f.ahead?.expected ?? 0, ...f.past.map(p => p.value));
+    const size = 10 ** Math.floor(Math.log10(most / 2));
+    const step = [1, 1.5, 2, 3, 5, 10].map(n => n * size).find(n => Number.isInteger(n) && n * 2 >= most)!;
+    const max = Math.max(2, step * 2);
+    const x = (day: number) => (left + ((day - first) / (last - first)) * (width - left - right)).toFixed(1);
+    const y = (value: number) => (top + (1 - value / max) * (height - top - bottom)).toFixed(1);
+    const label = (px: string, anchor: string, text: string) => `<text x="${px}" y="${height - 8}" text-anchor="${anchor}" font-size="13" fill="var(--ink-secondary)">${text}</text>`;
+    const today = t('analytics.forecast_today', undefined, 'Today');
+    const ahead = f.ahead;
     return `
-      <svg viewBox="0 0 ${width} ${height}" class="cefr-trajectory-svg" style="width: 100%; height: auto; max-width: 100%; display: block;" role="img" aria-label="${t('analytics.trajectory_aria', undefined, 'CEFR Progress Trajectory Projection')}">
-        <!-- Horizontal Grid Lines (20% to 100%) -->
-        ${[20, 40, 60, 80, 100].map(p => `
-          <line x1="${padX}" y1="${getY(p).toFixed(1)}" x2="${(width - padX).toFixed(1)}" y2="${getY(p).toFixed(1)}" stroke="var(--border-hairline)" stroke-width="1" />
-          <text x="${padX - 8}" y="${getY(p).toFixed(1)}" text-anchor="end" dominant-baseline="central" font-size="11" fill="var(--ink-muted)">${p}%</text>
-        `).join('')}
-
-        <!-- Target Line -->
-        <line x1="${padX}" y1="${targetY.toFixed(1)}" x2="${(width - padX).toFixed(1)}" y2="${targetY.toFixed(1)}" stroke="var(--accent-gold)" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.8" />
-        <text x="${width - padX + 4}" y="${targetY.toFixed(1)}" dominant-baseline="central" font-size="11" font-weight="700" fill="var(--accent-gold)">${targetPct}%</text>
-
-        <!-- Confidence Corridor -->
-        <polygon points="${corridorPoints}" fill="var(--accent-gold-soft)" />
-
-        <!-- Projected Path -->
-        <path d="${trajectoryPath}" fill="none" stroke="var(--ink-info, var(--accent-gold))" stroke-width="2.5" stroke-linecap="round" />
-
-        <!-- Current & Target Points -->
-        <circle cx="${curvePoints[0].x.toFixed(1)}" cy="${curvePoints[0].y.toFixed(1)}" r="4" fill="var(--ink-info, var(--accent-gold))" stroke="var(--bg-surface)" stroke-width="1.5" />
-        <circle cx="${curvePoints[curvePoints.length - 1].x.toFixed(1)}" cy="${curvePoints[curvePoints.length - 1].y.toFixed(1)}" r="5" fill="var(--accent-gold)" stroke="var(--bg-surface)" stroke-width="1.5" />
+      <svg viewBox="0 0 ${width} ${height}" class="study-forecast-svg" style="width: 100%; height: auto; max-width: 100%; display: block;" role="img" aria-label="${t('analytics.forecast_aria', { count: f.now }, `Chart of cards remembered. Now: ${f.now}.`)}">
+        ${[0, max / 2, max].map(v => `
+          <line x1="${left}" y1="${y(v)}" x2="${width - right}" y2="${y(v)}" stroke="var(--border-subtle)" stroke-width="1" />
+          <text x="${left - 6}" y="${y(v)}" text-anchor="end" dominant-baseline="central" font-size="13" fill="var(--ink-secondary)">${v}</text>`).join('')}
+        ${ahead ? `
+          <polygon points="${x(0)},${y(f.now)} ${x(last)},${y(ahead.high)} ${x(last)},${y(ahead.low)}" fill="var(--accent-gold-soft)" />
+          <line x1="${x(0)}" y1="${y(f.now)}" x2="${x(last)}" y2="${y(ahead.expected)}" stroke="var(--accent-gold)" stroke-width="2" stroke-dasharray="5,5" />` : ''}
+        <polyline points="${f.past.map(p => `${x(p.day)},${y(p.value)}`).join(' ')}" fill="none" stroke="var(--accent-gold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="${x(0)}" cy="${y(f.now)}" r="4.5" fill="var(--accent-gold)" stroke="var(--bg-surface)" stroke-width="1.5" />
+        ${ahead ? label(x(0), 'middle', today) + label(String(width - right), 'end', t('analytics.forecast_plus30', undefined, 'In 30 days')) : label(String(left), 'start', t('analytics.forecast_start', undefined, 'Start')) + label(String(width - right), 'end', today)}
       </svg>
     `;
   }

@@ -236,6 +236,7 @@ const treeDataMod = load('core/skill-tree-data.ts', {
 });
 const storageMod = load('utils/storage.ts', {
   './streak': load('utils/streak.ts'),
+  '../core/study-history': load('core/study-history.ts'),
   '../core/cefr': cefrMod,
   '../core/skill-tree-data': treeDataMod
 });

@@ -387,6 +387,9 @@ export class ProfileSyncEngine {
       curTree[id] = Math.max(curTree[id] ?? 0, pct);
     }
     current.onboardingProfile ??= incoming.onboardingProfile;
+    for (const [day, count] of Object.entries(incoming.studyHistory || {})) {
+      current.studyHistory = { ...current.studyHistory, [day]: Math.max(count, current.studyHistory?.[day] ?? 0) };
+    }
     if (incoming.savedWords) current.savedWords = { ...incoming.savedWords, ...current.savedWords };
 
     // 9. Merge CAT Profiles

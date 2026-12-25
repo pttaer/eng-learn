@@ -55,6 +55,7 @@ const deps = {
   './cefr': cefr,
   '../core/skill-tree-data': treeData,
   './srs-engine': {},
+  '../core/study-history': load('core/study-history.ts'),
   './streak': load('utils/streak.ts'),
   '../utils/backup-keys': load('utils/backup-keys.ts')
 };

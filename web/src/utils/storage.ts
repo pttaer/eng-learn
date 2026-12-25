@@ -1,6 +1,7 @@
 import { Cefr, isCefr } from '../core/cefr';
 import { SKILL_BRANCHES } from '../core/skill-tree-data';
 import { SRSCardState } from '../core/srs-engine';
+import { StudyHistory, countRemembered, recordDay } from '../core/study-history';
 import { advanceStreak, liveStreak } from './streak';
 import type { ImportMode, ImportResult, UnifiedProfile } from '../core/profile-sync-engine';
 
@@ -99,6 +100,8 @@ export interface AppStorageState {
   onboardingProfile?: OnboardingProfile;
   /** Words saved by the learner that no built-in deck has, by card id. */
   savedWords?: Record<string, SavedWord>;
+  /** Cards remembered at the end of each study day, for the progress chart. */
+  studyHistory?: StudyHistory;
 }
 
 export interface SavedWord {
@@ -276,6 +279,12 @@ export class StorageManager {
       state.treeProgress = isObj(parsed.treeProgress)
         ? Object.fromEntries(Object.entries(parsed.treeProgress).filter(([, v]) => typeof v === 'number' && Number.isFinite(v)))
         : {};
+    }
+    if (isObj(parsed.studyHistory)) {
+      state.studyHistory = Object.fromEntries(
+        Object.entries(parsed.studyHistory as Record<string, unknown>)
+          .filter(([day, n]) => /^\d{4}-\d{2}-\d{2}$/.test(day) && typeof n === 'number' && Number.isFinite(n) && n >= 0)
+      ) as StudyHistory;
     }
     if (parsed.savedWords !== undefined) {
       state.savedWords = Object.fromEntries(Object.entries(objectsOnly(parsed.savedWords)).filter(([, w]) => typeof w.word === 'string'));
@@ -516,7 +525,9 @@ export class StorageManager {
 
   public static setCardState(cardId: string, cardState: SRSCardState): void {
     const state = this.loadState();
+    const before = countRemembered(state.cardStates);
     state.cardStates[cardId] = cardState;
+    state.studyHistory = recordDay(state.studyHistory, before, countRemembered(state.cardStates));
     state.totalCardsReviewed += 1;
     this.touchStreak(state);
     this.saveState(state);
@@ -534,6 +545,7 @@ export class StorageManager {
     const state = this.loadState();
     if (previous) state.cardStates[cardId] = previous;
     else delete state.cardStates[cardId];
+    if (state.studyHistory) state.studyHistory = recordDay(state.studyHistory, 0, countRemembered(state.cardStates));
     state.totalCardsReviewed = Math.max(0, state.totalCardsReviewed - 1);
     this.saveState(state);
   }
