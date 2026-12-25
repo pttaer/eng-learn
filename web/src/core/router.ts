@@ -28,7 +28,7 @@ export type RouteId =
 export type HubTabId = 'tree' | 'skills' | 'words' | 'me';
 export type ParentHubId = Exclude<HubTabId, 'tree'>;
 
-const PARENT_HUB_MAP: Record<RouteId, ParentHubId | null> = {
+export const PARENT_HUB_MAP: Record<RouteId, ParentHubId | null> = {
   tree: null,
   singularity: null,
   skills: null,

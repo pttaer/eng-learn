@@ -17,6 +17,7 @@ const PATHS = {
   arrowLeft: '<path d="M19 12H5M11.5 18.5 5 12l6.5-6.5"/>',
   arrowRight: '<path d="M5 12h14M12.5 5.5 19 12l-6.5 6.5"/>',
   chevronLeft: '<path d="m14.5 17.5-5.5-5.5 5.5-5.5"/>',
+  chevronDown: '<path d="m6.5 9.5 5.5 5.5 5.5-5.5"/>',
   chevronRight: '<path d="m9.5 17.5 5.5-5.5-5.5-5.5"/>',
   lock: '<rect class="icon-fill" x="4" y="10.5" width="16" height="10.5" rx="2.8"/><path d="M7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5"/>',
   clock: '<circle class="icon-fill" cx="12" cy="12" r="9.5"/><path d="M12 6.8v5.4l3.6 2"/>',

@@ -20,7 +20,8 @@ import { FloatingNote } from './floating-note';
 import { MultiSkillQuizModal } from './multi-skill-quiz-modal';
 import { ProgressionModal } from './progression-modal';
 import { SlideMenuDrawer } from './slide-menu-drawer';
-import { ScrollAffordance } from '../core/scroll-affordance';
+import { stationLineHtml } from '../core/station-line';
+import { CEFR_ORDER } from '../core/cefr';
 
 type HubIconTone = 'indigo' | 'sky' | 'emerald' | 'amber' | 'rose' | 'neutral';
 
@@ -101,7 +102,7 @@ function buildRowsHtml(rows: HubRowSpec[]): string {
       : '';
     return `
       <button type="button" class="ios-grouped-row ${row.rowClass || ''}" data-row-id="${row.id}">
-        <span class="ios-row-icon is-tone-${row.tone || 'indigo'}" aria-hidden="true">${icon(row.iconName, 17, { variant: 'duotone', strokeWidth: 1.85 })}</span>
+        <span class="ios-row-icon is-tone-${row.tone || 'indigo'}" aria-hidden="true">${icon(row.iconName, 26, { strokeWidth: 2.1 })}</span>
         <span class="ios-row-main">
           <span class="ios-row-title-line">
             <span class="ios-row-title">${row.title}</span>
@@ -141,18 +142,20 @@ function renderGroupedSection(
   return section;
 }
 
-function renderHubHeaderActions(extraHtml = ''): string {
-  const streak = ProgressionEngine.getState().streak || 0;
+/** Station sign: the tab name in large white type on black, with the level plate. */
+function renderHubSign(title: string, extraHtml = '', showLevel = true): string {
+  const level = StorageManager.getLearnerLevel() || 'B2';
   return `
-    <div class="ios-hub-header-actions">
-      <span class="ios-hub-streak-pill" title="${t('nav.daily_streak', undefined, 'Daily Streak')}: ${streak}d">
-        ${icon('flame', 13)} ${streak}d
-      </span>
+    <header class="hub-sign">
+      <div class="hub-sign-row">
+        <h1 class="ios-hub-title">${title}</h1>
+        ${showLevel ? `<span class="today-level" aria-label="${t('nav.level', undefined, 'Level')} ${level}">${level}</span>` : ''}
+        <button type="button" class="ios-hub-menu-btn btn-hud-drawer-menu" aria-label="${t('nav.open_menu', undefined, 'Open menu')}">
+          ${icon('menu', 24)}
+        </button>
+      </div>
       ${extraHtml}
-      <button type="button" class="ios-hub-menu-btn btn-hud-drawer-menu" aria-label="${t('nav.open_menu', undefined, 'Open menu')}" title="${t('nav.open_menu', undefined, 'Open menu')}">
-        ${icon('menu', 18)}
-      </button>
-    </div>
+    </header>
   `;
 }
 
@@ -250,7 +253,8 @@ export class SkillsHubView extends BaseHubView {
         title: t('hub.skill_speak_title', undefined, 'Speaking'),
         subtitle: t('hub.skill_speak_desc', undefined, '4-3-2 timed fluency rounds'),
       },
-      {
+      // The easiest summary task is A2, so a beginner does not see it yet
+      ...(StorageManager.getLearnerLevel() === 'A1' ? [] : [{
         id: 'mediate',
         featureId: 'mediate',
         iconName: 'scale',
@@ -259,7 +263,7 @@ export class SkillsHubView extends BaseHubView {
         valueText: StorageManager.getLearnerLevel(),
         title: t('hub.skill_mediate_title', undefined, 'Mediation'),
         subtitle: t('hub.skill_mediate_desc', undefined, 'Summarize messages & tone'),
-      },
+      } as HubRowSpec]),
     ];
 
     const labRows: HubRowSpec[] = [
@@ -301,26 +305,9 @@ export class SkillsHubView extends BaseHubView {
       },
     ];
 
-    this.container.innerHTML = `
-      <header class="ios-hub-header">
-        <div class="ios-hub-title-row">
-          <h1 class="ios-hub-title">${t('hub.skills_title', undefined, 'Skills')}</h1>
-          ${renderHubHeaderActions(`
-            <button type="button" class="ios-hub-help-btn" aria-label="${t('hub.skills_help_aria', undefined, 'About Skills tab')}">
-              ${icon('helpCircle', 20)}
-            </button>
-          `)}
-        </div>
-        <p class="ios-hub-subtitle">${t('hub.skills_subtitle', undefined, 'Pick one short session to practice right away.')}</p>
-      </header>
-    `;
+    this.container.innerHTML = renderHubSign(t('hub.skills_title', undefined, 'Skills'));
 
     bindHubMenuAction(this.container, this.onNavigate);
-    this.container.querySelector('.ios-hub-help-btn')?.addEventListener('click', () => {
-      AudioSynthesizer.play('click');
-      this.openHelpPopup();
-    });
-
     const visibleCore = coreRows.filter(r => !r.featureId || isFeatureHighlighted(r.featureId));
     const visibleLabs = labRows.filter(r => !r.featureId || isFeatureHighlighted(r.featureId));
 
@@ -349,6 +336,16 @@ export class SkillsHubView extends BaseHubView {
       });
       this.container.appendChild(card);
     }
+
+    const help = document.createElement('button');
+    help.type = 'button';
+    help.className = 'practice-link ios-hub-help-btn';
+    help.innerHTML = `${icon('helpCircle', 20)} ${t('hub.skills_help_title', undefined, 'What is the Skills tab?')}`;
+    help.addEventListener('click', () => {
+      AudioSynthesizer.play('click');
+      this.openHelpPopup();
+    });
+    this.container.appendChild(help);
 
     return this.container;
   }
@@ -475,23 +472,7 @@ export class WordsHubView extends BaseHubView {
       },
     ];
 
-    const reviewed = st.totalCardsReviewed || 0;
-    const cefr = (st.learnerLevel || StorageManager.getLearnerLevel() || 'A1').toUpperCase();
-
-    this.container.innerHTML = `
-      <header class="ios-hub-header">
-        <div class="ios-hub-title-row">
-          <h1 class="ios-hub-title">${t('hub.words_title', undefined, 'Words')}</h1>
-          ${renderHubHeaderActions()}
-        </div>
-        <p class="ios-hub-subtitle">${t('hub.words_subtitle', undefined, 'Build natural phrasing, grammar accuracy, and instant recall.')}</p>
-      </header>
-      <div class="ios-words-telemetry" aria-label="${t('hub.words_title', undefined, 'Words')}">
-        <span class="ios-words-stat">${t('nav.level', undefined, 'Level')} <strong>${cefr}</strong></span>
-        <span class="ios-words-sep" aria-hidden="true">·</span>
-        <span class="ios-words-stat"><strong>${reviewed}</strong> ${t('completion.total_reviews', undefined, 'Reviews')}</span>
-      </div>
-    `;
+    this.container.innerHTML = renderHubSign(t('hub.words_title', undefined, 'Words'));
 
     const visibleCore = coreRows.filter(r => !r.featureId || isFeatureHighlighted(r.featureId));
     bindHubMenuAction(this.container, this.onNavigate);
@@ -534,7 +515,6 @@ export class MeHubView extends BaseHubView {
   }
 
   public render(): HTMLElement {
-    const levelInfo = ProgressionEngine.getLevelInfo();
     const state = ProgressionEngine.getState();
     const cefr = StorageManager.getLearnerLevel() || 'B2';
 
@@ -582,63 +562,35 @@ export class MeHubView extends BaseHubView {
       return !r.featureId || isFeatureHighlighted(r.featureId);
     });
 
-    const mainRows: HubRowSpec[] = [];
-
-    mainRows.push({
+    const rows: HubRowSpec[] = [...visibleTools, {
       id: 'settings',
       iconName: 'sliders',
       tone: 'neutral',
       route: 'settings',
       rowClass: 'ios-hub-row-settings',
-      title: t('settings.title', undefined, 'Settings & Backup'),
+      title: t('hub.me_settings_title'),
       subtitle: t('hub.me_settings_desc', undefined, 'Level, audio, reminders & backup'),
+    }];
+
+    const xpToday = state.xpToday || 0;
+    const goal = getDailyGoalXp();
+    const filled = Math.min(10, Math.floor((xpToday / Math.max(1, goal)) * 10));
+    const levelLine = stationLineHtml({
+      labels: [...CEFR_ORDER],
+      current: CEFR_ORDER.indexOf(cefr),
+      ariaLabel: `${t('nav.level', undefined, 'Level')} ${cefr}`,
     });
 
-    const railHtml = visibleTools.length > 0 ? `
-      <div class="ios-quick-rail" role="region" aria-label="${t('hub.me_tools_sheet_title', undefined, 'Tools & Progress')}">
-        ${visibleTools.map(r => `
-          <button type="button" class="ios-rail-tile" data-rail-id="${r.id}">
-            <span class="ios-row-icon is-tone-${r.tone || 'indigo'}" aria-hidden="true">${icon(r.iconName, 17, { variant: 'duotone', strokeWidth: 1.85 })}</span>
-            <span class="ios-rail-title">${r.title}</span>
-          </button>
-        `).join('')}
-      </div>
-    ` : '';
-
     this.container.innerHTML = `
-      <header class="ios-hub-header">
-        <div class="ios-hub-title-row">
-          <h1 class="ios-hub-title">${t('nav.profile', undefined, 'Profile')}</h1>
-          ${renderHubHeaderActions()}
-        </div>
-      </header>
+      ${renderHubSign(t('nav.me', undefined, 'Profile'), levelLine, false)}
       <button type="button" class="ios-profile-hero" aria-label="${t('nav.rpg_progression', undefined, 'Level & Quests')}">
-        <div class="ios-profile-badge">${cefr}</div>
-        <div class="ios-profile-meta">
-          <div class="ios-profile-rank">${t('nav.level', undefined, 'Level')} ${levelInfo.level} · ${levelInfo.xp} XP</div>
-          <div class="ios-profile-sub">${t('hub.streak_summary', { days: state.streak }, `${state.streak}-day streak`)}</div>
-          <div class="ios-profile-sub">${t('hub.daily_goal_progress', { xp: state.xpToday || 0, goal: getDailyGoalXp() }, `Today: ${state.xpToday || 0} / ${getDailyGoalXp()} XP`)}</div>
-        </div>
-        <span class="ios-row-chev" aria-hidden="true">${icon('chevronRight', 16)}</span>
+        <span class="ios-profile-row">
+          <span class="ios-hub-streak-pill" title="${t('nav.daily_streak', undefined, 'Daily streak')}"><strong>${state.streak || 0}</strong> ${t('hub.streak_days_label')}</span>
+          <span class="ios-profile-sub">${t('hub.daily_goal_progress', { xp: xpToday, goal }, `Today: ${xpToday} / ${goal} XP`)}</span>
+        </span>
+        <span class="ios-profile-bar" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i class="${i < filled ? 'is-on' : ''}"></i>`).join('')}</span>
       </button>
-      <button type="button" class="ui-primary-cta me-primary-cta">
-        ${icon('compass', 18)}
-        <span>${t('hub.me_radar_title', undefined, 'Quick Skill Check')}</span>
-      </button>
-      ${railHtml}
     `;
-
-    const railEl = this.container.querySelector('.ios-quick-rail') as HTMLElement | null;
-    if (railEl) {
-      ScrollAffordance.attach(railEl);
-      const toolMap = new Map(visibleTools.map(r => [r.id, r]));
-      railEl.querySelectorAll<HTMLElement>('.ios-rail-tile').forEach((tile) => {
-        tile.addEventListener('click', () => {
-          const spec = toolMap.get(tile.dataset.railId || '');
-          if (spec) this.handleRowActivate(spec);
-        });
-      });
-    }
 
     bindHubMenuAction(this.container, this.onNavigate);
     this.container.querySelector('.ios-profile-hero')?.addEventListener('click', () => {
@@ -646,14 +598,19 @@ export class MeHubView extends BaseHubView {
       ProgressionModal.open();
     });
 
-    this.container.querySelector('.me-primary-cta')?.addEventListener('click', () => {
+    this.container.appendChild(
+      renderGroupedSection(t('hub.me_tools_sheet_title', undefined, 'Tools & Progress'), rows, this.handleRowActivate)
+    );
+
+    const check = document.createElement('button');
+    check.type = 'button';
+    check.className = 'ui-primary-cta me-primary-cta';
+    check.innerHTML = `<span>${t('hub.me_radar_title', undefined, 'Quick Skill Check')}</span>${icon('arrowRight', 24)}`;
+    check.addEventListener('click', () => {
       AudioSynthesizer.play('click');
       MultiSkillQuizModal.open('quiz');
     });
-
-    this.container.appendChild(
-      renderGroupedSection(t('hub.me_prefs_kicker', undefined, 'Preferences'), mainRows, this.handleRowActivate)
-    );
+    this.container.appendChild(check);
 
     return this.container;
   }

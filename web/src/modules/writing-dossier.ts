@@ -1,6 +1,7 @@
 import { Cefr } from '../core/cefr';
 import { defaultLevel, levelRowHtml, bindLevelChips } from '../core/level-filter';
 import { icon } from '../utils/icons';
+import { openBottomSheet } from '../core/mobile-ui-kit';
 import { SRSEngine } from '../core/srs-engine';
 import { StorageManager } from '../utils/storage';
 import { ProgressionEngine } from '../core/progression-engine';
@@ -11,7 +12,9 @@ import { SkillTreeEngine } from '../core/skill-tree-engine';
 import { MotionEngine } from '../core/motion-engine';
 import drillsData from '../assets/data/drills.json';
 import { t } from '../core/i18n';
+import { viLine } from '../core/beginner-help';
 import { SemanticParaphraseEvaluator } from '../core/semantic-paraphrase-evaluator';
+import { scrollPageTop } from '../core/preserve-scroll';
 import { attachAutoEvaluate, attachTapContent } from '../core/gesture-kit';
 
 export interface WritingItem {
@@ -135,9 +138,18 @@ export function calculateWritingMetrics(targetStr: string, typedStr: string, ela
   };
 }
 
+const countWords = (text: string): number => text.trim() ? text.trim().split(/\s+/).length : 0;
+
 const SESSION_SIZE = 5;
 
 export type CopyworkStep = 'analyze' | 'type' | 'diff';
+
+const STEPS: CopyworkStep[] = ['analyze', 'type', 'diff'];
+const STEP_LABEL_KEYS: Record<CopyworkStep, string> = {
+  analyze: 'writing.step1_analyze',
+  type: 'writing.step2_type',
+  diff: 'writing.step3_evaluate',
+};
 
 export class WritingDossier {
   private container: HTMLElement;
@@ -196,19 +208,22 @@ export class WritingDossier {
     const item = this.items[this.currentIndex];
 
     this.container.innerHTML = `
-      <div class="copywork-studio" style="width: 100%; max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-16); padding-bottom: calc(var(--safe-bottom-dock, 84px) + env(safe-area-inset-bottom, 0px) + 24px);">
+      <div class="copywork-studio">
         <!-- Top Studio Bar -->
-        <div class="dossier-control-bar" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-hairline); padding-bottom: 12px;">
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
-            <span class="telemetry-label" style="color: var(--accent-gold); font-weight: 700;">${t('writing.franklin_copywork')}</span>
-            <span class="hud-status-badge register-badge" style="border: none !important; background: var(--bg-surface-sunk, rgba(255, 255, 255, 0.06)) !important;" title="${t('writing.register_label', undefined, 'REGISTER:')} ${item.register}">${t('writing.register_label', undefined, 'REGISTER:')} ${item.register.split('/')[0].trim()}</span>
-            ${levelRowHtml(this.allItems, this.activeLevel)}
+        <div class="dossier-control-bar">
+          <button type="button" class="ui-filter-pill btn-writing-prompts" aria-label="${t('writing.prompts_aria')}">
+            <span class="practice-mode-name">${item.register.split('/')[0].trim()}</span>
+            <span class="practice-count card-counter">${this.currentIndex + 1}/${this.items.length}</span>
+            ${icon('chevronDown', 16)}
+          </button>
+          ${levelRowHtml(this.allItems, this.activeLevel)}
+        </div>
+        <div class="practice-hero">
+          <div class="step-indicator copywork-stepper-grid station-line" role="tablist" aria-label="${t('writing.copywork_steps_aria', undefined, 'Copywork steps')}">
+            ${STEPS.map((step, i) => `
+            <button type="button" role="tab" aria-selected="${this.currentStep === step}" data-step="${step}" class="station ${this.currentStep === step ? 'is-active' : i < STEPS.indexOf(this.currentStep) ? 'is-done' : ''}">${t(STEP_LABEL_KEYS[step])}</button>`).join('')}
           </div>
-          <div class="step-indicator copywork-stepper-grid" role="tablist" aria-label="${t('writing.copywork_steps_aria', undefined, 'Copywork steps')}">
-            <button type="button" role="tab" aria-selected="${this.currentStep === 'analyze'}" data-step="analyze" class="step-item ${this.currentStep === 'analyze' ? 'active-step' : ''}">${t('writing.step1_analyze')}</button>
-            <button type="button" role="tab" aria-selected="${this.currentStep === 'type'}" data-step="type" class="step-item ${this.currentStep === 'type' ? 'active-step' : ''}">${t('writing.step2_type')}</button>
-            <button type="button" role="tab" aria-selected="${this.currentStep === 'diff'}" data-step="diff" class="step-item ${this.currentStep === 'diff' ? 'active-step' : ''}">${t('writing.step3_evaluate')}</button>
-          </div>
+          ${this.renderStepHero(item)}
         </div>
 
         <!-- Dynamic Studio Content Pane -->
@@ -216,14 +231,6 @@ export class WritingDossier {
           ${this.renderStepContent(item)}
         </div>
 
-        <!-- Bottom Navigation & Counter -->
-        <div class="dossier-nav-bar" style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-hairline); padding-top: var(--space-16); width: 100%; max-width: none; box-sizing: border-box;">
-          <button class="hud-btn nav-btn-prev" ${this.currentIndex === 0 ? 'disabled' : ''}>${icon('arrowLeft')} ${t('writing.prev_prompt')}</button>
-          <span class="telemetry-value card-counter" style="font-family: var(--font-mono); font-size: var(--font-body-compact);">
-            ${t('writing.prompt_counter', { current: this.currentIndex + 1, total: this.items.length })}
-          </span>
-          <button class="hud-btn nav-btn-next" ${this.currentIndex === this.items.length - 1 ? 'disabled' : ''}>${t('writing.next_prompt')} ${icon('arrowRight')}</button>
-        </div>
       </div>
     `;
 
@@ -251,79 +258,66 @@ export class WritingDossier {
     return this.container;
   }
 
+  /** What the learner works on, on the line colour: the sentence itself, the task, or the result. */
+  private renderStepHero(item: WritingItem): string {
+    if (this.currentStep === 'analyze') {
+      return `<p class="model-sentence-display practice-title" lang="en">${item.masterSentence}${viLine(item.masterSentence, 'writing')}</p>
+        <button type="button" class="practice-round btn-speak-model" title="${t('writing.listen_model_title', undefined, 'Listen to Native Pronunciation')}">${icon('volume', 20)} ${t('writing.play_model')}</button>`;
+    }
+    if (this.currentStep === 'type') {
+      return `<h2 class="practice-title">${t('writing.type_heading')}</h2><p class="practice-lead">${t('writing.type_hint')}</p>`;
+    }
+    const metrics = calculateWritingMetrics(item.masterSentence, this.typedContent, this.elapsedSeconds);
+    return `<p class="practice-score"><strong class="val-accuracy">${metrics.accuracyPct}%</strong><span>${t('writing.accuracy_caption')}</span></p>`;
+  }
+
   private renderStepContent(item: WritingItem): string {
     switch (this.currentStep) {
       case 'analyze':
         return `
-          <div class="copywork-card" style="background: var(--bg-surface); border: 1px solid var(--border-hairline); padding: 16px; border-radius: 12px; box-shadow: var(--shadow-card);">
-            <div class="copywork-header-row">
-              <span class="telemetry-label" style="color: var(--accent-gold); font-weight: 700;">${t('writing.step1_heading')}</span>
-              <button class="hud-btn btn-speak-model" style="padding: 8px 14px; min-height: 44px; display: inline-flex; align-items: center; font-size: var(--font-kicker); border-radius: var(--radius-btn, 10px);" title="${t('writing.listen_model_title', undefined, 'Listen to Native Pronunciation')}">${icon('volume')} ${t('writing.play_model')}</button>
-            </div>
-
+          <div class="copywork-card practice-body">
             <div class="writing-question">
-              <span class="telemetry-label">${t('writing.question_label')}</span>
-              <p>${item.question}</p>
+              <h2 class="practice-kicker">${t('writing.question_label')}</h2>
+              <p lang="en">${item.question}</p>
+              ${viLine(item.question, 'writing')}
             </div>
 
-            <div class="model-sentence-display" style="font-size: var(--font-h2); line-height: 1.6; font-weight: 500; color: var(--ink-primary); max-width: 68ch; margin: 16px 0 20px 0; border-left: 3px solid var(--accent-gold); padding-left: 16px;">
-              "${item.masterSentence}"
-            </div>
+            <h2 class="practice-kicker">${t('writing.meal_scaffolding')}</h2>
+            <ol class="anchor-line meal-line" lang="en">
+              ${[item.meal.m, item.meal.e, item.meal.a, item.meal.l].map((part, i) => `<li data-letter="${'MEAL'[i]}">${part}${viLine(part, 'writing')}</li>`).join('')}
+            </ol>
 
-            <!-- MEAL Structural Decomposition -->
-            <div class="meal-blueprint-box" style="border: none; padding: 16px 16px 24px 16px; background: var(--bg-surface-sunk); border-radius: var(--radius-squircle-sm, 10px); margin-bottom: 20px;">
-              <div class="telemetry-label" style="margin-bottom: 10px;">${t('writing.meal_scaffolding')}</div>
-              <div style="display: grid; grid-template-columns: 32px 1fr; gap: 8px 12px; font-size: var(--font-body-compact); line-height: 1.5;">
-                <strong style="font-family: var(--font-mono); color: var(--accent-gold);">M:</strong> <span>${item.meal.m}</span>
-                <strong style="font-family: var(--font-mono); color: var(--accent-gold);">E:</strong> <span>${item.meal.e}</span>
-                <strong style="font-family: var(--font-mono); color: var(--accent-gold);">A:</strong> <span>${item.meal.a}</span>
-                <strong style="font-family: var(--font-mono); color: var(--accent-gold);">L:</strong> <span>${item.meal.l}</span>
-              </div>
-            </div>
-
-            <div style="font-size: var(--font-body-compact); color: var(--ink-muted); margin-bottom: 24px; line-height: 1.5;">
-              <strong>${t('writing.rhetorical_commentary')}</strong> ${item.stylistic}
-            </div>
-
-            <button class="hud-btn btn-proceed-type" style="width: 100%; justify-content: center; background: var(--accent-gold); color: var(--bg-canvas); padding: 14px 0; font-size: var(--font-h4); font-weight: 700; border: none; cursor: pointer; border-radius: var(--radius-btn, 10px); box-shadow: var(--shadow-glow);">
-              ${t('writing.memorized_start')} ${icon('arrowRight')}
-            </button>
+            <p class="practice-note"><strong>${t('writing.rhetorical_commentary')}</strong> ${item.stylistic}${viLine(item.stylistic, 'writing')}</p>
+          </div>
+          <div class="practice-dock">
+            <button type="button" class="practice-btn-primary btn-proceed-type"><span>${t('writing.memorized_start')}</span>${icon('arrowRight', 22)}</button>
           </div>
         `;
 
       case 'type':
         return `
-          <div class="copywork-card" style="background: var(--bg-surface); border: 1px solid var(--border-hairline); padding: 16px; border-radius: 12px; box-shadow: var(--shadow-card);">
+          <div class="copywork-card practice-body practice-body--fill">
             <div class="copywork-header-row">
-              <span class="telemetry-label" style="color: var(--accent-gold); font-weight: 700;">${t('writing.step2_title', undefined, 'STEP 2 · RECONSTRUCT FROM MEMORY')}</span>
-              <button class="hud-btn btn-peek-model" style="padding: 8px 14px; min-height: 44px; display: inline-flex; align-items: center; font-size: var(--font-kicker); border-radius: var(--radius-btn, 10px); border: none; background: var(--bg-surface-sunk);">${icon('eye')} ${t('writing.peek_model', undefined, 'Peek Model (2s)')}</button>
+              <label class="practice-kicker" for="copywork-input">${t('writing.your_sentence')}</label>
+              <button type="button" class="practice-link btn-peek-model">${icon('eye', 20)} ${t('writing.peek_model', undefined, 'Peek Model (2s)')}</button>
             </div>
-
-            <div id="peek-container" style="display: none; font-size: var(--font-body); line-height: 1.5; color: var(--ink-muted); padding: 12px; background: var(--bg-surface-sunk); border: none; margin-bottom: 16px; border-radius: var(--radius-squircle-sm, 10px);">
-              "${item.masterSentence}"
-            </div>
-
-            <div style="font-size: var(--font-h4); margin-bottom: 12px; color: var(--ink-secondary);">
-              ${t('writing.topic_label', undefined, 'Topic:')} <strong>${item.title}</strong>
-            </div>
-
+            ${viLine(item.masterSentence, 'writing')}
+            <div id="peek-container" lang="en" style="display: none;">${item.masterSentence}</div>
             <textarea
-              class="copywork-input"
-              aria-label="${t('writing.reconstruct_aria', undefined, 'Reconstruct master sentence from memory')}"
+              id="copywork-input"
+              class="copywork-input practice-textarea"
+              lang="en"
               rows="6"
               placeholder="${t('writing.reconstruct_placeholder', undefined, 'Reconstruct the complete master sentence from memory...')}"
-              style="width: 100%; font-family: var(--font-sans); font-size: max(16px, var(--font-h3)); line-height: 1.65; padding: 16px; border: 1px solid transparent; border-radius: var(--radius-squircle-sm, 10px); box-sizing: border-box; resize: vertical; background: var(--bg-surface-sunk); color: var(--ink-primary);"
             >${escapeHtml(this.typedContent)}</textarea>
-
-            <div class="typing-telemetry-bar" style="display: flex; justify-content: space-between; align-items: center; margin: 12px 0 20px 0; font-family: var(--font-mono); font-size: var(--font-body-compact); color: var(--ink-muted);">
-              <span id="char-word-counter">${t('writing.counter_init', undefined, '0 CHARS | 0 WORDS')}</span>
-              <span id="elapsed-timer">${t('writing.timer_init', undefined, 'TIME: 00:00')}</span>
+            <div class="typing-telemetry-bar">
+              <span id="char-word-counter">${t('writing.words_counter', { words: countWords(this.typedContent) })}</span>
+              <span id="elapsed-timer">0:00</span>
             </div>
-
-            <div class="copywork-empty-error" role="alert" style="display: none; font-size: 13px; color: var(--status-warning, #fbbf24); margin-bottom: 10px;"></div>
-            <button class="hud-btn btn-evaluate-type" style="width: 100%; justify-content: center; background: var(--accent-gold); color: var(--bg-canvas); padding: 14px 0; font-size: var(--font-h4); font-weight: 700; border: none; cursor: pointer; border-radius: var(--radius-btn, 10px); box-shadow: var(--shadow-glow);">
-              ${t('writing.evaluate_reconstruction', undefined, 'Evaluate Reconstruction')} ${icon('arrowRight')}
-            </button>
+            <div class="copywork-empty-error" role="alert" style="display: none;"></div>
+          </div>
+          <div class="practice-dock">
+            <button type="button" class="practice-btn-primary btn-evaluate-type"><span>${t('writing.evaluate_reconstruction', undefined, 'Evaluate Reconstruction')}</span>${icon('arrowRight', 22)}</button>
           </div>
         `;
 
@@ -332,34 +326,14 @@ export class WritingDossier {
         const tokens = computeDiffTokens(item.masterSentence, this.typedContent);
         const semantic = SemanticParaphraseEvaluator.evaluate(item.masterSentence, this.typedContent);
 
-        const accuracyColor = metrics.accuracyPct >= 80 ? 'var(--ink-good)' : metrics.accuracyPct >= 60 ? 'var(--accent-gold)' : 'var(--status-warning, #fbbf24)';
 
         return `
-          <div class="copywork-card" style="background: var(--bg-surface); border: 1px solid var(--border-hairline); padding: 16px; border-radius: 12px; box-shadow: var(--shadow-card);">
-            <div class="copywork-header-row">
-              <span class="telemetry-label" style="color: var(--accent-gold); font-weight: 700;">${t('writing.step3_title', undefined, 'STEP 3 · MYERS-HIRSCHBERG SPLIT-DIFF')}</span>
-              <span class="telemetry-value" style="color: ${accuracyColor}; font-size: var(--font-body); font-weight: 700;">${t('writing.accuracy_label', undefined, 'ACCURACY:')} ${metrics.accuracyPct}%</span>
-            </div>
-
-            <!-- Fluency Metrics Bar -->
-            <div class="copywork-metrics-grid">
-              <div>
-                <div class="telemetry-label">${t('writing.accuracy', undefined, 'ACCURACY')}</div>
-                <div class="val-accuracy" style="font-size: var(--font-body); font-weight: 700; color: ${accuracyColor};">${metrics.accuracyPct}%</div>
-              </div>
-              <div>
-                <div class="telemetry-label">${t('writing.net_wpm', undefined, 'NET WPM')}</div>
-                <div class="val-wpm" style="font-size: var(--font-body); font-weight: 700;">${metrics.netWpm}</div>
-              </div>
-              <div>
-                <div class="telemetry-label">${t('writing.errors', undefined, 'ERRORS')}</div>
-                <div class="val-errors" style="font-size: var(--font-body); font-weight: 700; color: ${metrics.errorCount === 0 ? 'var(--ink-good)' : 'var(--status-warning, #fbbf24)'};">${metrics.errorCount}</div>
-              </div>
-              <div>
-                <div class="telemetry-label">${t('writing.time', undefined, 'TIME')}</div>
-                <div class="val-time" style="font-size: var(--font-body); font-weight: 700;">${metrics.elapsedSec}s</div>
-              </div>
-            </div>
+          <div class="copywork-card practice-body">
+            <dl class="copywork-metrics-grid">
+              <div><dt>${t('writing.errors', undefined, 'Errors')}</dt><dd class="val-errors">${metrics.errorCount}</dd></div>
+              <div><dt>${t('writing.net_wpm', undefined, 'Words per minute')}</dt><dd class="val-wpm">${metrics.netWpm}</dd></div>
+              <div><dt>${t('writing.time', undefined, 'Time')}</dt><dd class="val-time">${metrics.elapsedSec}s</dd></div>
+            </dl>
 
             <!-- Dual Parallel Pedagogical Comparison: Candidate Attempt vs Target Model -->
             <div class="copywork-diff-container" role="region" aria-label="${t('writing.diff_eval_aria', undefined, 'Sentence comparison')}" aria-live="polite" aria-atomic="true" style="margin-bottom: 16px;">
@@ -420,7 +394,7 @@ export class WritingDossier {
               ${semantic.detectedSyntacticShifts.length > 0 ? `
                 <div style="margin-bottom: 8px; font-size: var(--font-kicker); color: var(--ink-muted);">
                   <strong style="color: var(--accent-gold);">${t('writing.syntactic_transformations', undefined, 'Syntactic Transformations:')}</strong>
-                  ${semantic.detectedSyntacticShifts.map(s => `<span class="hud-status-badge" style="margin-left: 4px; padding: 2px 8px; border: none; background: var(--good-soft); color: var(--ink-good);">${s}</span>`).join('')}
+                  ${semantic.detectedSyntacticShifts.map(s => `<span class="hud-status-badge" style="margin-left: 4px; padding: 2px 8px; border: none; background: var(--good-soft); color: var(--ink-good);">${t(`paraphrase.shift.${s.split(' ')[0].toLowerCase()}`, undefined, s)}</span>`).join('')}
                 </div>
               ` : ''}
 
@@ -434,6 +408,7 @@ export class WritingDossier {
             <div class="writing-own">
               <span class="telemetry-label">${t('writing.own_title')}</span>
               <p>${item.question}</p>
+              ${viLine(item.question, 'writing')}
               <textarea class="writing-own-input" rows="6" aria-label="${t('writing.own_title')}" placeholder="${t('writing.own_placeholder')}"></textarea>
               <button type="button" class="hud-btn btn-own-compare" aria-expanded="false">${t('writing.own_compare')}</button>
               <div class="writing-own-model" hidden>
@@ -525,25 +500,25 @@ export class WritingDossier {
   private bindEvents(item: WritingItem): void {
     bindLevelChips(this.container, level => this.setLevel(level));
 
-    // Navigation prev / next
-    this.container.querySelector('.nav-btn-prev')?.addEventListener('click', () => {
-      if (this.currentIndex > 0) {
-        this.clearTimer();
-        this.currentIndex--;
-        this.currentStep = 'analyze';
-        this.typedContent = '';
-        this.render();
-      }
-    });
-
-    this.container.querySelector('.nav-btn-next')?.addEventListener('click', () => {
-      if (this.currentIndex < this.items.length - 1) {
-        this.clearTimer();
-        this.currentIndex++;
-        this.currentStep = 'analyze';
-        this.typedContent = '';
-        this.render();
-      }
+    this.container.querySelector('.btn-writing-prompts')?.addEventListener('click', () => {
+      AudioSynthesizer.play('click');
+      openBottomSheet({
+        title: t('writing.prompts_aria'),
+        items: this.items.map((entry, i) => ({
+          id: entry.id,
+          label: `${i + 1}. ${entry.title}`,
+          subtitle: entry.register,
+          active: i === this.currentIndex,
+          onSelect: () => {
+            if (i === this.currentIndex) return;
+            this.clearTimer();
+            this.currentIndex = i;
+            this.currentStep = 'analyze';
+            this.typedContent = '';
+            this.render();
+          },
+        })),
+      });
     });
 
     this.container.querySelectorAll<HTMLButtonElement>('.copywork-stepper-grid [data-step]').forEach((tabBtn) => {
@@ -596,6 +571,7 @@ export class WritingDossier {
       this.typedContent = Drafts.get(this.draftId());
       this.elapsedSeconds = 0;
       this.render();
+      scrollPageTop();
       this.startTypingTimer();
       const textarea = this.container.querySelector('.copywork-input') as HTMLTextAreaElement | null;
       textarea?.focus();
@@ -608,11 +584,9 @@ export class WritingDossier {
       Drafts.save(this.draftId(), this.typedContent);
       const errEl = this.container.querySelector('.copywork-empty-error') as HTMLElement | null;
       if (errEl && errEl.style.display !== 'none') errEl.style.display = 'none';
-      const chars = this.typedContent.length;
-      const words = this.typedContent.trim() ? this.typedContent.trim().split(/\s+/).length : 0;
       const counterEl = this.container.querySelector('#char-word-counter');
       if (counterEl) {
-        counterEl.textContent = t('writing.chars_words_counter', { chars, words }, `${chars} CHARS | ${words} WORDS`);
+        counterEl.textContent = t('writing.words_counter', { words: countWords(this.typedContent) });
       }
 
       // Procedural mechanical keystroke acoustics with debounce & slight pitch variance
@@ -640,7 +614,8 @@ export class WritingDossier {
     if (textarea && evalBtn?.parentElement) {
       attachAutoEvaluate(textarea, {
         delayMs: 1500,
-        minChars: 12,
+        // Stopping to think is not finishing: wait until most of the sentence is there
+        minChars: Math.max(12, Math.round(item.masterSentence.length * 0.8)),
         barHost: evalBtn.parentElement,
         cancelLabel: t('common.cancel_auto_eval', undefined, 'Auto-evaluating... Tap to cancel'),
         onTrigger: () => evalBtn.click(),
@@ -663,6 +638,7 @@ export class WritingDossier {
       this.clearTimer();
       this.currentStep = 'diff';
       this.render();
+      scrollPageTop();
     });
 
     // Step 3: SRS Rating buttons
@@ -692,6 +668,7 @@ export class WritingDossier {
         this.currentStep = 'analyze';
         this.typedContent = '';
         this.render();
+        scrollPageTop();
         if (finished) this.onBatchComplete?.();
       });
     });
@@ -704,9 +681,8 @@ export class WritingDossier {
       this.elapsedSeconds++;
       const timerEl = this.container.querySelector('#elapsed-timer');
       if (timerEl) {
-        const m = String(Math.floor(this.elapsedSeconds / 60)).padStart(2, '0');
         const s = String(this.elapsedSeconds % 60).padStart(2, '0');
-        timerEl.textContent = t('writing.elapsed_time_label', { min: m, sec: s }, `TIME: ${m}:${s}`);
+        timerEl.textContent = `${Math.floor(this.elapsedSeconds / 60)}:${s}`;
       }
     }, 1000);
   }

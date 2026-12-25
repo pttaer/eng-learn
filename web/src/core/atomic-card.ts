@@ -3,6 +3,7 @@ import { AudioSynthesizer } from './audio-synthesizer';
 import { HapticEngine } from './haptic-engine';
 import { AcousticHaptics } from './acoustic-haptics';
 import { t } from './i18n';
+import { scrollPageTop } from './preserve-scroll';
 
 export interface AtomicCardConfig {
   id: string;
@@ -35,6 +36,8 @@ export interface AtomicCardConfig {
   /** Replaces the default reading of audioText, e.g. for dialogues with several voices */
   onSpeak?: () => void;
   hideFrontRating?: boolean;
+  /** The front draws its own header and action dock (its flip button calls handle.flip). */
+  plainFront?: boolean;
   onRate?: (rating: 'again' | 'good') => void;
   onFlip?: (isFlipped: boolean) => void;
 }
@@ -94,6 +97,7 @@ export class AtomicCard {
       if (config.onFlip) {
         config.onFlip(isFlipped);
       }
+      scrollPageTop();
     };
 
     // Rate Action (Forgiving & Gentle)
@@ -111,6 +115,7 @@ export class AtomicCard {
       if (config.onRate) {
         config.onRate(rating);
       }
+      scrollPageTop();
     };
 
     // ==========================================
@@ -178,9 +183,10 @@ export class AtomicCard {
       doFlip();
     });
 
-    faceFront.appendChild(frontHeader);
+    if (config.plainFront) faceFront.classList.add('is-plain');
+    else faceFront.appendChild(frontHeader);
     faceFront.appendChild(frontBody);
-    faceFront.appendChild(frontDock);
+    if (!config.plainFront) faceFront.appendChild(frontDock);
 
     // ==========================================
     // 2. BACK FACE

@@ -8,8 +8,10 @@ import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { SkillTreeEngine } from '../core/skill-tree-engine';
 import readingData from '../assets/data/reading.json';
 import { t } from '../core/i18n';
+import { viLine, viReveal } from '../core/beginner-help';
 import { ExtensiveReaderDossier } from './extensive-reader-dossier';
 import { backStack } from '../core/back-stack';
+import { scrollPageTop } from '../core/preserve-scroll';
 import { openBottomSheet, renderOverflowButton } from '../core/mobile-ui-kit';
 import { attachHorizontalSwipe, attachTapContent } from '../core/gesture-kit';
 
@@ -354,6 +356,7 @@ export class ReadingDossier {
   private activeLevel: Cefr;
   private currentArticleIndex: number = 0;
   private currentPass: ReadingPass = 1;
+  private shownPass = '';
   private miningCardIndex: number = 0;
   /** Word cards of the open article, in play order; a forgotten card is played again. */
   private miningQueue: { articleId: string; cards: any[] } | null = null;
@@ -438,45 +441,39 @@ export class ReadingDossier {
     }
 
     const article = this.articles[this.currentArticleIndex];
-    const mm = String(Math.floor(this.skimSecondsRemaining / 60)).padStart(2, '0');
-    const ss = String(this.skimSecondsRemaining % 60).padStart(2, '0');
 
     this.container.innerHTML = `
       <div class="dossier-control-bar reading-topbar">
         <button type="button" class="reading-article-pill" aria-label="${t('reading.articles', undefined, 'Articles')}">
           <span class="reading-article-pill-label">${t('reading.article_n', { n: this.currentArticleIndex + 1 }, `Article ${this.currentArticleIndex + 1}`)}/${this.articles.length}</span>
-          <span class="reading-article-pill-sep">·</span>
-          <span class="reading-article-pill-time">${this.formatReadingTime(article.readingTime, true)}</span>
-          <span class="reading-article-pill-caret" aria-hidden="true">▾</span>
+          ${icon('chevronDown', 16)}
         </button>
-        <div class="reading-topbar-actions">
-          ${this.currentPass === 1 ? `
-            <button type="button" class="reading-skim-chip btn-toggle-timer ${this.isSkimTimerRunning ? 'is-running' : ''}" title="${t('reading.start_timer', undefined, 'Start 60s Skim Timer')}" aria-label="${t('reading.start_timer', undefined, 'Start 60s Skim Timer')}">
-              <span aria-hidden="true">⏱</span>
-              <span class="timer-display-text val-time" role="timer" aria-live="polite" aria-atomic="true">${mm}:${ss}</span>
-            </button>
-          ` : ''}
+      </div>
+
+      <div class="practice-hero reading-hero">
+        <nav class="reading-pass-stepper" role="tablist" aria-label="${t('reading.reading_passes', undefined, 'Reading passes')}">
+          <div class="station-line">
+          ${READING_PASS_CONFIGS.map(cfg => `
+            <button
+              type="button"
+              id="reading-pass-tab-${cfg.pass}"
+              class="station ${cfg.pass === this.currentPass ? 'is-active' : cfg.pass < this.currentPass ? 'is-done' : ''}"
+              data-pass="${cfg.pass}"
+              role="tab"
+              aria-selected="${cfg.pass === this.currentPass}"
+              aria-controls="reading-pass-panel"
+              tabindex="${cfg.pass === this.currentPass ? '0' : '-1'}"
+            >${getReadingPassBadge(cfg.pass).split('·').pop()!.trim()}</button>
+          `).join('')}
+          </div>
+        </nav>
+        ${this.currentPass === 1 ? `<h2 class="practice-title reading-article-title" lang="en">${this.escapeHtml(article.title)}</h2>` : ''}
+        <div class="reading-hero-row">
+          <span>${t('reading.words_short', { count: article.wordCount }, `${article.wordCount} words`)} · ${this.formatReadingTime(article.readingTime, true)}</span>
           ${levelRowHtml(this.allArticles, this.activeLevel)}
           <div class="reading-overflow-slot"></div>
         </div>
       </div>
-
-      <nav class="reading-pass-pills reading-pass-stepper" role="tablist" aria-label="${t('reading.reading_passes', undefined, 'Reading passes')}">
-        ${READING_PASS_CONFIGS.map(cfg => `
-          <button
-            type="button"
-            id="reading-pass-tab-${cfg.pass}"
-            class="reading-pass-pill stepper-step ${cfg.pass === this.currentPass ? 'is-active' : ''}"
-            data-pass="${cfg.pass}"
-            role="tab"
-            aria-selected="${cfg.pass === this.currentPass}"
-            aria-controls="reading-pass-panel"
-            tabindex="${cfg.pass === this.currentPass ? '0' : '-1'}"
-          >
-            ${getReadingPassBadge(cfg.pass)}
-          </button>
-        `).join('')}
-      </nav>
 
       <div class="reading-content-slot" id="reading-pass-panel" role="tabpanel" aria-labelledby="reading-pass-tab-${this.currentPass}"></div>
     `;
@@ -563,7 +560,10 @@ export class ReadingDossier {
     this.bindModeEvents();
     this.bindEvents();
     this.renderCurrentPass();
-    this.revealActivePass();
+    // A new step or article starts at its top; a redraw of the same one stays put
+    const shown = `${this.currentArticleIndex}:${this.currentPass}`;
+    if (shown !== this.shownPass) scrollPageTop();
+    this.shownPass = shown;
     return this.container;
   }
 
@@ -591,19 +591,9 @@ export class ReadingDossier {
     AudioSynthesizer.play('click');
     this.render();
     if (focusTab) {
-      const targetTab = this.container.querySelector(`.stepper-step[data-pass="${pass}"]`) as HTMLElement | null;
+      const targetTab = this.container.querySelector(`.station[data-pass="${pass}"]`) as HTMLElement | null;
       targetTab?.focus();
     }
-  }
-
-  /** The strip is rebuilt at its start on every render; bring the selected pass back into view. */
-  private revealActivePass(): void {
-    const strip = this.container.querySelector<HTMLElement>('.reading-pass-pills');
-    const tab = strip?.querySelector<HTMLElement>('.is-active');
-    if (!strip || !tab) return;
-    const s = strip.getBoundingClientRect();
-    const r = tab.getBoundingClientRect();
-    strip.scrollLeft += r.left - s.left - (s.width - r.width) / 2;
   }
 
   private bindEvents(): void {
@@ -662,7 +652,7 @@ export class ReadingDossier {
     }
 
     // Stepper pass tabs
-    const stepTabs = this.container.querySelectorAll('.stepper-step');
+    const stepTabs = this.container.querySelectorAll('.station[data-pass]');
     stepTabs.forEach(tab => {
       tab.addEventListener('click', () => {
         const pass = parseInt((tab as HTMLElement).dataset.pass || '1', 10) as ReadingPass;
@@ -990,7 +980,7 @@ export class ReadingDossier {
         }
         text = parts.join('');
       }
-      return `<p class="reading-paragraph">${text}</p>`;
+      return `<p class="reading-paragraph">${text}</p>${viReveal(p, 'reading')}`;
     }).join('');
 
     slot.innerHTML = `
@@ -1019,22 +1009,10 @@ export class ReadingDossier {
       <div class="reading-pass1-layout" data-mobile-active="${this.mobileActiveTab}">
         <!-- Calm Document Reader (Strict 68ch measure & relaxed 1.72 line-height) -->
         <article class="calm-reader reading-text-pane">
-          <header class="reading-header">
-            <div class="reading-meta-row">
-              <span class="reading-genre-pill">${this.escapeHtml(article.genre)}</span>
-              <span class="reading-meta-dot">${t('reading.words_short', { count: article.wordCount }, `${article.wordCount} words`)} · ${this.formatReadingTime(article.readingTime)}</span>
-            </div>
-            <h2 class="reading-article-title">${this.escapeHtml(article.title)}</h2>
-          </header>
           <div class="reading-body ${this.isFocusModeActive ? 'skim-focused' : ''}">
             ${highlightedContent}
           </div>
 
-          <div class="pass-progression-bar">
-            <button type="button" class="hud-btn btn-proceed-next reading-proceed-btn">
-              ${t('reading.proceed_pass2', undefined, 'Proceed to Pass 2: Structure')} ${icon('arrowRight')}
-            </button>
-          </div>
         </article>
 
         <aside class="reading-sidebar-pane">
@@ -1043,7 +1021,7 @@ export class ReadingDossier {
 
           <div class="reading-sidebar-card reading-gist-card">
             <div class="telemetry-label">${t('reading.thesis_gist', undefined, 'Thesis Gist')}</div>
-            <p class="reading-gist-text">${data.thesisGist}</p>
+            <p class="reading-gist-text">${data.thesisGist}${viLine(data.thesisGist, 'reading')}</p>
           </div>
 
           <div class="reading-sidebar-card">
@@ -1060,16 +1038,24 @@ export class ReadingDossier {
             <div class="reading-checks-list">
               ${data.comprehensionChecks.map((check: any, idx: number) => `
                 <div class="comp-check-item">
-                  <div class="comp-question">${idx + 1}. ${check.question}</div>
+                  <div class="comp-question">${idx + 1}. ${check.question}${viLine(check.question, 'reading')}</div>
                   <details class="comp-answer-reveal">
                     <summary class="comp-reveal-summary">${t('reading.reveal_verification', undefined, 'Reveal Verification')}</summary>
-                    <p class="comp-answer">${check.answer}</p>
+                    <p class="comp-answer">${check.answer}${viLine(check.answer, 'reading')}</p>
                   </details>
                 </div>
               `).join('')}
             </div>
           </div>
         </aside>
+      </div>
+
+      <div class="practice-dock">
+        <button type="button" class="practice-btn-secondary btn-toggle-timer ${this.isSkimTimerRunning ? 'is-running' : ''}" title="${t('reading.start_timer', undefined, 'Start 60s Skim Timer')}" aria-label="${t('reading.start_timer', undefined, 'Start 60s Skim Timer')}">
+          ${icon('clock', 20)}
+          <span class="timer-display-text val-time" role="timer" aria-live="polite" aria-atomic="true">${Math.floor(this.skimSecondsRemaining / 60)}:${String(this.skimSecondsRemaining % 60).padStart(2, '0')}</span>
+        </button>
+        <button type="button" class="practice-btn-primary btn-proceed-next"><span>${t('reading.proceed_pass2', undefined, 'Proceed to Pass 2: Structure')}</span>${icon('arrowRight', 22)}</button>
       </div>
     `;
 
@@ -1153,7 +1139,7 @@ export class ReadingDossier {
         this.skimTimerInterval = setInterval(() => {
           if (this.skimSecondsRemaining > 0) {
             this.skimSecondsRemaining -= 1;
-            if (timerText) timerText.textContent = `${String(Math.floor(this.skimSecondsRemaining / 60)).padStart(2, '0')}:${String(this.skimSecondsRemaining % 60).padStart(2, '0')}`;
+            if (timerText) timerText.textContent = `${Math.floor(this.skimSecondsRemaining / 60)}:${String(this.skimSecondsRemaining % 60).padStart(2, '0')}`;
           } else {
             clearInterval(this.skimTimerInterval);
             this.isSkimTimerRunning = false;
@@ -1238,10 +1224,8 @@ export class ReadingDossier {
           `).join('')}
         </div>
 
-        <div class="pass-progression-bar">
-          <button class="hud-btn btn-proceed-next" style="padding: 8px 16px; font-weight: 700;">
-            ${t('reading.proceed_pass3', undefined, 'Proceed to Pass 3: Vocabulary')} ${icon('arrowRight')}
-          </button>
+        <div class="practice-dock">
+          <button type="button" class="practice-btn-primary btn-proceed-next"><span>${t('reading.proceed_pass3', undefined, 'Proceed to Pass 3: Vocabulary')}</span>${icon('arrowRight', 22)}</button>
         </div>
       </div>
     `;
@@ -1271,10 +1255,8 @@ export class ReadingDossier {
       <div class="reading-mining-layout">
         <div class="mining-card-mount"></div>
 
-        <div class="pass-progression-bar" style="margin-top: 16px;">
-          <button class="hud-btn btn-proceed-next" style="padding: 8px 16px; font-weight: 700;">
-            ${t('reading.proceed_pass4', undefined, 'Proceed to Pass 4: Summary')} ${icon('arrowRight')}
-          </button>
+        <div class="practice-dock">
+          <button type="button" class="practice-btn-primary btn-proceed-next"><span>${t('reading.proceed_pass4', undefined, 'Proceed to Pass 4: Summary')}</span>${icon('arrowRight', 22)}</button>
         </div>
       </div>
     `;
@@ -1374,7 +1356,7 @@ export class ReadingDossier {
             ${synthesis.reconstructionPrompt || 'Close this dossier. In your notebook or writing buffer, reconstruct the central thesis of the article in exactly 3 complex sentences utilizing at least 3 of the mined vocabulary items.'}
           </p>
           <div style="margin-top: 16px;">
-            <button class="hud-btn btn-finish-reading" style="width: 100%; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 10px 20px; font-weight: 700; background: var(--accent-gold); color: var(--bg-canvas); border: none; border-radius: var(--radius-btn, 10px); box-shadow: var(--shadow-glow);">
+            <button type="button" class="practice-btn-primary btn-finish-reading">
               ${t('reading.btn_complete_pass', undefined, 'Complete Intensive Pass & Log to Record')}
             </button>
           </div>

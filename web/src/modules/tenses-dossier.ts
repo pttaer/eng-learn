@@ -13,9 +13,12 @@ import { ProgressionEngine } from '../core/progression-engine';
 import { ScrollAffordance } from '../core/scroll-affordance';
 import tensesData from '../assets/data/tenses-bank.json';
 import { t, getLocale } from '../core/i18n';
+import { isBeginner, viLine } from '../core/beginner-help';
 import { openBottomSheet } from '../core/mobile-ui-kit';
 import { illustration } from '../utils/illustrations';
-import { withPreservedScroll } from '../core/preserve-scroll';
+import { revealAnswer, scrollPageTop, withPreservedScroll } from '../core/preserve-scroll';
+
+const BASIC_TENSES = ['present-simple', 'present-continuous'];
 
 export interface TenseMetadata {
   id: string;
@@ -86,9 +89,15 @@ export class TensesDossier {
     this.allQuestions = (tensesData as any).questions || [];
     this.filterPool();
     this.pickNextRandomQuestion();
+    window.addEventListener('learner-level-change', () => this.filterPool());
     window.addEventListener('eng:locale-changed', () => {
       if (this.container.isConnected) this.render();
     });
+  }
+
+  /** An A1 learner starts with the two basic tenses; picking a family or a tense opens the rest. */
+  private isBasicPool(): boolean {
+    return StorageManager.getSkillLevel('grammar') === 'A1' && this.activeFamily === 'ALL' && this.selectedTenseId === 'ALL';
   }
 
   private filterPool(): void {
@@ -99,6 +108,7 @@ export class TensesDossier {
     if (this.selectedTenseId !== 'ALL') {
       pool = pool.filter(q => q.tenseId === this.selectedTenseId);
     }
+    if (this.isBasicPool()) pool = pool.filter(q => BASIC_TENSES.includes(q.tenseId));
     this.currentPool = pool.length > 0 ? pool : this.allQuestions;
   }
 
@@ -186,7 +196,7 @@ export class TensesDossier {
 
       <div class="tenses-mode-header" style="display: flex; gap: 8px; flex-wrap: wrap;">
         <button type="button" class="ui-filter-pill btn-tenses-mode-pill">
-          <span>${this.viewMode === 'drill' ? t('tenses.drill_short', undefined, 'Drill') : this.viewMode === 'gauntlet' ? t('tenses.gauntlet_short', undefined, 'Practice') : t('tenses.codex_short', undefined, 'Codex')}${this.viewMode !== 'gauntlet' ? ` · ${this.activeFamily === 'ALL' ? t('tenses.all_tenses') : this.activeFamily === 'PRESENT' ? t('tenses.present') : this.activeFamily === 'PAST' ? t('tenses.past') : t('tenses.future')}` : ''} ▾</span>
+          <span>${this.viewMode === 'drill' ? t('tenses.drill_short', undefined, 'Drill') : this.viewMode === 'gauntlet' ? t('tenses.gauntlet_short', undefined, 'Practice') : t('tenses.codex_short', undefined, 'Codex')}${this.viewMode !== 'gauntlet' ? ` · ${this.isBasicPool() ? t('tenses.basic_two') : this.activeFamily === 'ALL' ? t('tenses.all_tenses') : this.activeFamily === 'PRESENT' ? t('tenses.present') : this.activeFamily === 'PAST' ? t('tenses.past') : t('tenses.future')}` : ''} ▾</span>
         </button>
       </div>
 
@@ -238,7 +248,7 @@ export class TensesDossier {
 
     this.bindEvents();
     if (this.viewMode === 'drill' || this.viewMode === 'gauntlet') {
-      MotionEngine.riseIn(this.container.querySelectorAll('.tenses-card-question, .tenses-choice-btn'), 10);
+      if (!this.hasAnswered) MotionEngine.riseIn(this.container.querySelectorAll('.tenses-card-question, .tenses-choice-btn'), 10);
     } else {
       MotionEngine.riseIn(this.container.querySelectorAll('.tense-codex-card'), 8);
     }
@@ -284,7 +294,7 @@ export class TensesDossier {
           </div>
 
           <div class="tenses-prompt-sentence">
-            ${this.formatPromptWithBlank(q.prompt)}
+            ${this.formatPromptWithBlank(q.prompt)}${viLine(q.prompt, 'grammar')}
           </div>
 
           ${q.signal ? `
@@ -326,14 +336,14 @@ export class TensesDossier {
                 <span class="correct-answer-callout">${t('action.show_answer')}: <u>${this.escapeHtml(this.currentShuffledOptions[this.currentCorrectIndex])}</u></span>
               </div>
               <div class="explanation-body">
-                <p class="explanation-en"><strong>${t('tenses.rule_label', undefined, 'Rule:')}</strong> ${this.escapeHtml(q.explanation)}</p>
                 ${q.vietnameseExplanation ? `
-                  <p class="explanation-vn"><strong>${t('feedback.vietnamese_translation')}:</strong> ${this.escapeHtml(q.vietnameseExplanation)}</p>
+                  <p class="explanation-vn"><strong>${t('tenses.explain_vi')}:</strong> ${this.escapeHtml(q.vietnameseExplanation)}</p>
                 ` : ''}
+                <p class="explanation-en" ${isBeginner('grammar') ? 'hidden' : ''}><strong>${t('tenses.rule_label', undefined, 'Rule:')}</strong> ${this.escapeHtml(q.explanation)}</p>
               </div>
               <div class="explanation-actions">
                 <button class="hud-btn btn-next-random-question" style="background: var(--accent-gold); color: var(--bg-canvas); font-weight: 700; padding: 10px 20px;">
-                  ${icon('dice', 14)} ${t('action.next')} (Enter / Space)
+                  ${t('action.next')} ${icon('arrowRight', 20)}
                 </button>
               </div>
             </div>
@@ -385,7 +395,7 @@ export class TensesDossier {
           </div>
 
           <div class="tenses-prompt-sentence">
-            ${this.formatPromptWithBlank(q.prompt)}
+            ${this.formatPromptWithBlank(q.prompt)}${viLine(q.prompt, 'grammar')}
           </div>
 
           ${q.signal ? `
@@ -427,10 +437,10 @@ export class TensesDossier {
                 <span class="correct-answer-callout">${t('tenses.correct_ans_label', undefined, 'Đáp án đúng:')} <u>${this.escapeHtml(this.currentShuffledOptions[this.currentCorrectIndex])}</u></span>
               </div>
               <div class="explanation-body">
-                <p class="explanation-en"><strong>${t('tenses.rule_label', undefined, 'Rule:')}</strong> ${this.escapeHtml(q.explanation)}</p>
                 ${q.vietnameseExplanation ? `
                   <p class="explanation-vn"><strong>${t('tenses.explanation_vn_label', undefined, 'Contrastive Note:')}</strong> ${this.escapeHtml(q.vietnameseExplanation)}</p>
                 ` : ''}
+                <p class="explanation-en" ${isBeginner('grammar') ? 'hidden' : ''}><strong>${t('tenses.rule_label', undefined, 'Rule:')}</strong> ${this.escapeHtml(q.explanation)}</p>
               </div>
               <div class="explanation-actions">
                 <button class="hud-btn btn-next-gauntlet-question" style="background: var(--accent-gold); color: var(--bg-canvas); font-weight: 700; padding: 10px 20px;">
@@ -621,6 +631,7 @@ export class TensesDossier {
     }
 
     withPreservedScroll(this.container, () => this.render());
+    revealAnswer(this.container.querySelector('.tenses-explanation-drawer'));
   }
 
   private advanceGauntlet(): void {
@@ -721,12 +732,14 @@ export class TensesDossier {
         AudioSynthesizer.play('click');
         this.pickNextRandomQuestion();
         this.render();
+        scrollPageTop();
       });
 
       // Next gauntlet question button
       this.container.querySelector('.btn-next-gauntlet-question')?.addEventListener('click', () => {
         AudioSynthesizer.play('click');
         this.advanceGauntlet();
+        scrollPageTop();
       });
     }
 

@@ -193,7 +193,7 @@ it('Verifies Service Worker push listener in sw.js', () => {
 it('Verifies hub streak pill markup in ios-hubs.ts', () => {
   const code = fs.readFileSync(path.join(__dirname, '../src/modules/ios-hubs.ts'), 'utf8');
   assert(code.includes('ios-hub-streak-pill'), 'ios-hubs.ts must render the streak pill');
-  assert(code.includes("icon('flame'") && code.includes('${streak}d'), 'streak pill must display flame + ${streak}d format');
+  assert(code.includes('<strong>${state.streak') && code.includes("t('hub.streak_days_label')"), 'streak must display as a number + label');
   assert(code.includes("t('nav.daily_streak'"), 'streak pill must have a localized title');
 });
 

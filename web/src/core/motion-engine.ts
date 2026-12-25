@@ -140,7 +140,7 @@ export class MotionEngine {
   /**
    * Spatial page/card entrance transition
    */
-  public static fadeSlideIn(targetEl: HTMLElement, direction: 'up' | 'down' = 'up'): JSAnimation | null {
+  public static fadeSlideIn(targetEl: HTMLElement): JSAnimation | null {
     if (!targetEl) return null;
     if (this.isReducedMotion()) {
       targetEl.style.opacity = '1';
@@ -148,12 +148,11 @@ export class MotionEngine {
       return null;
     }
 
-    const yOffset = direction === 'up' ? [20, 0] : [-20, 0];
+    // Never from 0: a full page starting invisible reads as a blank flash
     const anim = animate(targetEl, {
-      y: yOffset,
-      opacity: [0, 1],
-      ease: 'outQuart',
-      duration: 460,
+      opacity: [0.7, 1],
+      ease: 'outQuad',
+      duration: 180,
       onComplete: () => {
         if (targetEl && targetEl.style) {
           targetEl.style.removeProperty('opacity');
@@ -172,11 +171,11 @@ export class MotionEngine {
   public static riseIn(targets: string | NodeList | HTMLElement[], delayStep = 45): JSAnimation | null {
     if (this.isReducedMotion()) return null;
     const anim = animate(targets, {
-      y: [14, 0],
-      opacity: [0, 1],
+      y: [10, 0],
+      opacity: [0.5, 1],
       ease: 'outQuart',
-      duration: 560,
-      delay: stagger(delayStep, { start: 80 }),
+      duration: 240,
+      delay: stagger(delayStep, { start: 0 }),
       onComplete: () => {
         const els = typeof targets === 'string' ? document.querySelectorAll<HTMLElement>(targets) : targets;
         Array.from(els as ArrayLike<HTMLElement>).forEach(el => {

@@ -37,6 +37,10 @@ class I18nManager {
         const stored = localStorage.getItem(STORAGE_KEY);
         if (stored === 'vi' || stored === 'en') {
           savedLocale = stored;
+        } else if (!localStorage.getItem('STARK_ENG_STATE') && navigator.language?.toLowerCase().startsWith('vi')) {
+          // First run on a Vietnamese phone: a beginner cannot read an English welcome screen
+          savedLocale = 'vi';
+          localStorage.setItem(STORAGE_KEY, savedLocale);
         }
       }
     } catch {

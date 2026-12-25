@@ -315,7 +315,9 @@ export function attachAutoEvaluate(input: HTMLTextAreaElement | HTMLInputElement
     void bar.offsetWidth;
     bar.classList.add('is-counting');
     timer = window.setTimeout(() => {
+      const seen = bar.getClientRects().length > 0;
       cancel();
+      if (!seen) return; // Hidden behind the keyboard: never submit without a visible countdown
       isEvaluating = true;
       lastEvaluatedText = input.value.trim();
       try {

@@ -9,7 +9,6 @@ const NODE_BRANCH_META: Record<string, { name: string; icon: string }> = {
   mediation: { name: 'Mediation', icon: 'globe' },
 };
 
-import { getAppSkin } from '../core/app-skin';
 import { icon } from '../utils/icons';
 import { SKILL_BRANCHES } from '../core/skill-tree-data';
 import { SkillTreeEngine } from '../core/skill-tree-engine';
@@ -245,6 +244,11 @@ export class SkillTreeView {
 
       const seenRoutes = new Set<RouteId>();
       const personalized: Array<{ route: RouteId; ok: boolean; label: string }> = [];
+      // A beginner needs words before anything else; the goals follow
+      if (level === 'A1') {
+        seenRoutes.add('vocab').add('mediate');
+        personalized.push(goalTaskMap.vocab[0]);
+      }
       for (const g of profile.goals) {
         for (const item of goalTaskMap[g] ?? []) {
           if (!seenRoutes.has(item.route) && personalized.length < 3) {
@@ -309,19 +313,16 @@ export class SkillTreeView {
 
   private renderWorkoutBanner(): string {
     const { tasks, left, level } = this.getWorkout();
-    const total = Math.max(1, tasks.length);
-    const done = tasks.length - left;
     const current = tasks.findIndex(task => !task.ok);
     const streak = ProgressionEngine.getState().streak;
     const streakText = t('tree.streak_days', { n: streak }, `${streak}-day streak`);
-    // Nothing left to open once every task is done; both skins already show the "all done" line
+    // Nothing left to open once every task is done; the line itself already says "all done"
     const cta = left === 0 ? '' : `
       <button type="button" class="ui-primary-cta btn-continue-workout">
         <span>${t('tree.today_cta', undefined, "Start today's workout")}</span> ${icon('arrowRight')}
       </button>`;
 
-    if (getAppSkin() === 'metro') {
-      return `
+    return `
       <section class="workout-banner today-metro">
         <div class="today-sign">
           <h1>${t('nav.today', undefined, 'Today')}</h1><span class="today-level">${level}</span>
@@ -337,30 +338,6 @@ export class SkillTreeView {
           </li>`).join('')}
           <li class="today-end">${left === 0 ? t('tree.all_done', undefined, 'ALL DONE') : t('tree.line_end', undefined, 'Done for today')}</li>
         </ol>
-        ${cta}
-      </section>`;
-    }
-
-    // Partial credit: "4/10 cards" counts as 0.4 of a task
-    const share = tasks.reduce((sum, task) => {
-      const m = /^(\d+)\/(\d+)/.exec(task.label);
-      return sum + (task.ok ? 1 : m ? Math.min(1, Number(m[1]) / Math.max(1, Number(m[2]))) : 0);
-    }, 0) / total;
-    const ring = 2 * Math.PI * 128;
-    const rest = tasks.filter((task, i) => !task.ok && i !== current).map(task => task.label);
-    return `
-      <section class="workout-banner today-halo">
-        <div class="today-halo-head"><h1>${t('nav.today', undefined, 'Today')}</h1><span>${level}${streak > 0 ? ` · ${streakText}` : ''}</span></div>
-        <div class="today-ring">
-          <svg viewBox="0 0 300 300" aria-hidden="true">
-            <circle class="ring-track" cx="150" cy="150" r="128"/>
-            ${share > 0 ? `<circle class="ring-arc" cx="150" cy="150" r="128" transform="rotate(-90 150 150)" stroke-dasharray="${(ring * share).toFixed(1)} ${ring.toFixed(1)}"/>` : ''}
-            <circle class="ring-core" cx="150" cy="150" r="113"/>
-          </svg>
-          <div class="today-ring-text"><strong>${done}</strong><span>${t('tree.of_tasks', { n: total }, `of ${total} tasks`)}</span></div>
-        </div>
-        <p class="today-next">${current >= 0 ? tasks[current].label : t('tree.all_done', undefined, 'ALL DONE')}</p>
-        ${rest.length ? `<p class="today-rest">${t('tree.then', { list: rest.join(', ') }, `Then: ${rest.join(', ')}`)}</p>` : ''}
         ${cta}
       </section>`;
   }

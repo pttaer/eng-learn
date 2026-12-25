@@ -14,29 +14,6 @@
   align-items: center;
   gap: var(--space-16);
   contain: layout style;
-  animation: fadeInDossier var(--duration-fast) var(--ease-snappy);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dossier-workspace {
-    animation: none;
-  }
-}
-
-html[data-motion="reduce"] .dossier-workspace {
-  animation: none;
-}
-
-@keyframes fadeInDossier {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 /* Dossier Control & Filter Bar */

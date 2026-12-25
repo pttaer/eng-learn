@@ -15,6 +15,7 @@
  */
 
 import { Cefr } from '../core/cefr';
+import { levelDistance } from '../core/level-filter';
 import { icon } from '../utils/icons';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { StorageManager } from '../utils/storage';
@@ -226,6 +227,7 @@ export class MediationDossier {
     this.container.setAttribute('aria-label', t('mediation.workbench_aria', undefined, 'CEFR Split-Screen Mediation Workbench'));
 
     this.initScenarios();
+    window.addEventListener('learner-level-change', () => this.initScenarios());
   }
 
   private initScenarios(): void {
@@ -240,7 +242,8 @@ export class MediationDossier {
     if (filtered.length === 0) {
       filtered = MEDIATION_SCENARIOS;
     }
-    this.currentScenarios = filtered;
+    this.currentScenarios = [...filtered].sort((a, b) =>
+      levelDistance(a.level, this.currentLevel) - levelDistance(b.level, this.currentLevel));
     this.currentScenarioIndex = 0;
     this.lastEvaluation = null;
   }
@@ -282,8 +285,8 @@ export class MediationDossier {
           <div class="panel-header-strip">
             <div class="badge-cluster">
               <span class="hud-status-badge badge-tier">${scenario.level}</span>
-              <span class="hud-status-badge badge-recipient" title="${t('mediation.target_recipient_title', undefined, 'Target Recipient Persona')}">👤 ${scenario.recipient}</span>
-              <span class="hud-status-badge badge-channel" title="${t('mediation.target_channel_title', undefined, 'Target Communication Channel')}">💬 ${scenario.channel}</span>
+              <span class="hud-status-badge badge-recipient" title="${t('mediation.target_recipient_title', undefined, 'Target Recipient Persona')}">${scenario.recipient}</span>
+              <span class="hud-status-badge badge-channel" title="${t('mediation.target_channel_title', undefined, 'Target Communication Channel')}">${scenario.channel}</span>
             </div>
             <span class="target-envelope-pill">${t('mediation.target_words', { min: scenario.targetWordRange[0], max: scenario.targetWordRange[1] }, `TARGET: ${scenario.targetWordRange[0]}-${scenario.targetWordRange[1]} WORDS`)}</span>
           </div>

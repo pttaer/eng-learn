@@ -293,7 +293,7 @@ const REMEDIATION_BANK: RemediationDrill[] = [
   {
     id: 'rem-cram-cliche-1',
     type: 'CRAM_TEMPLATE_CLICHE',
-    title: 'De-Slop: Replacing "Plays an Indispensable Role"',
+    title: 'Rewrite: "Plays an Indispensable Role"',
     prompt: 'Replace the cram-school cliché with an active academic verb:',
     faultySentence: 'Digital infrastructure plays an indispensable role in economic resilience.',
     expectedCorrection: 'Digital infrastructure underpins economic resilience.',

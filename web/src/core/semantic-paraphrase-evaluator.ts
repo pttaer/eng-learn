@@ -9,6 +9,8 @@
  * 100% offline, zero API dependencies.
  */
 
+import { t } from './i18n';
+
 export interface DetectedSynonymPair {
   original: string;
   used: string;
@@ -233,7 +235,7 @@ export class SemanticParaphraseEvaluator {
         detectedSyntacticShifts: [],
         matchedKeyConcepts: [],
         missingKeyConcepts: this.extractConcepts(normOrig),
-        actionableFeedback: ['Please provide a sentence reconstruction.']
+        actionableFeedback: [t('paraphrase.empty')]
       };
     }
 
@@ -324,23 +326,23 @@ export class SemanticParaphraseEvaluator {
     const actionableFeedback: string[] = [];
 
     if (isAcceptableParaphrase) {
-      actionableFeedback.push('✓ Excellent paraphrase: Core propositions accurately retained with legitimate structural variation.');
+      actionableFeedback.push(t('paraphrase.excellent'));
     } else if (conceptCoveragePct < 60) {
-      actionableFeedback.push(`Missing key semantic ideas: ${missingKeyConcepts.slice(0, 3).join(', ')}.`);
+      actionableFeedback.push(t('paraphrase.missing', { words: missingKeyConcepts.slice(0, 3).join(', ') }));
     }
 
     if (detectedSynonyms.length > 0) {
       actionableFeedback.push(
-        `✓ Academic Lexical Variety: Detected synonyms ${detectedSynonyms.map(s => `"${s.used}" for "${s.original}"`).join(', ')}.`
+        t('paraphrase.synonyms', { words: detectedSynonyms.map(s => `${s.original} / ${s.used}`).join(', ') })
       );
     }
 
     if (detectedSyntacticShifts.length > 0) {
-      actionableFeedback.push(`✓ Sophisticated Syntactic Shift: ${detectedSyntacticShifts.join('; ')}.`);
+      actionableFeedback.push(t('paraphrase.structure'));
     }
 
     if (collocationBonus > 0) {
-      actionableFeedback.push(`✓ Discourse Linker Bonus: +${collocationBonus}pts for cohesive transitions.`);
+      actionableFeedback.push(t('paraphrase.linkers', { points: collocationBonus }));
     }
 
     return {

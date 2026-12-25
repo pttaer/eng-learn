@@ -1,3 +1,14 @@
+/** After an answer, bring the explanation above the main button. */
+export function revealAnswer(el: Element | null | undefined): void {
+  const calm = document.documentElement.dataset.motion === 'reduce' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(() => el?.scrollIntoView({ block: 'nearest', behavior: calm ? 'instant' : 'smooth' }));
+}
+
+/** A new question, step or card always starts at its top. */
+export function scrollPageTop(): void {
+  document.getElementById('workspace-mount')?.scrollTo({ top: 0, behavior: 'instant' });
+}
+
 /**
  * Preserve scroll offsets on a component and its scrollable ancestors across synchronous
  * innerHTML re-renders so in-place taps (arrows, toggles, dots, options) never jump to top.

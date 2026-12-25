@@ -1,4 +1,5 @@
 import { AudioSynthesizer } from './audio-synthesizer';
+import { backStack } from './back-stack';
 import { t } from './i18n';
 import { icon } from '../utils/icons';
 
@@ -76,6 +77,7 @@ export function openBottomSheet(opts: BottomSheetOptions): () => void {
 
   const close = () => {
     window.removeEventListener('keydown', onKey);
+    backStack.remove('bottom-sheet');
     backdrop.remove();
     if (activeSheetClose === close) activeSheetClose = null;
     opts.onClose?.();
@@ -156,6 +158,7 @@ export function openBottomSheet(opts: BottomSheetOptions): () => void {
   window.addEventListener('keydown', onKey);
 
   activeSheetClose = close;
+  backStack.push('bottom-sheet', close);
   document.body.appendChild(backdrop);
   closeBtn.focus();
 
@@ -264,10 +267,16 @@ export function renderAccordionSection(opts: AccordionSectionOptions): HTMLEleme
   trigger.addEventListener('click', () => {
     AudioSynthesizer.play('click');
     const next = !section.classList.contains('is-open');
+    const topBefore = trigger.getBoundingClientRect().top;
     section.classList.toggle('is-open', next);
     trigger.setAttribute('aria-expanded', next ? 'true' : 'false');
     body.hidden = !next;
     opts.onToggle?.(next);
+    // A section closing above must not push the tapped title off screen
+    const moved = trigger.getBoundingClientRect().top - topBefore;
+    let scroller: HTMLElement | null = section;
+    while (scroller && !(scroller.scrollHeight > scroller.clientHeight && /auto|scroll/.test(getComputedStyle(scroller).overflowY))) scroller = scroller.parentElement;
+    if (moved) (scroller ?? document.scrollingElement)?.scrollBy({ top: moved, behavior: 'instant' });
   });
 
   // Heading wrapper lets screen readers jump between sections

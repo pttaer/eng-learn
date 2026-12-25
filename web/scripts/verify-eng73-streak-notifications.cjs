@@ -9,12 +9,12 @@ const headerHudTs = fs.readFileSync(path.join(__dirname, '../src/modules/header-
 const hudBaseCss = fs.readFileSync(path.join(__dirname, '../src/assets/styles/hud-base.css'), 'utf8');
 const storageTs = fs.readFileSync(path.join(__dirname, '../src/utils/storage.ts'), 'utf8');
 
-// 1. Hub title bar: streak pill in '🔥 <N>d' format, fed by ProgressionEngine
+// 1. Hub title bar: streak pill as a number + label, fed by ProgressionEngine
 const iosHubsTs = fs.readFileSync(path.join(__dirname, '../src/modules/ios-hubs.ts'), 'utf8');
 assert(iosHubsTs.includes('ios-hub-streak-pill'), 'ios-hubs.ts must render the streak pill');
-assert(iosHubsTs.includes("icon('flame'") && iosHubsTs.includes('${streak}d'), 'ios-hubs.ts must render streak as flame icon + "<N>d"');
-assert(iosHubsTs.includes('ProgressionEngine.getState().streak'), 'ios-hubs.ts must derive streak from ProgressionEngine');
-console.log('✓ Suite 1: Streak pill (🔥 <N>d) verified in ios-hubs.ts');
+assert(iosHubsTs.includes('<strong>${state.streak') && iosHubsTs.includes("t('hub.streak_days_label')"), 'ios-hubs.ts must render streak as a large number + "days in a row"');
+assert(iosHubsTs.includes('const state = ProgressionEngine.getState();'), 'ios-hubs.ts must derive streak from ProgressionEngine');
+console.log('✓ Suite 1: Streak count verified in ios-hubs.ts');
 
 // 3. Settings Dossier: Notification Toggle Switch
 const settingsTs = fs.readFileSync(path.join(__dirname, '../src/modules/settings-dossier.ts'), 'utf8');

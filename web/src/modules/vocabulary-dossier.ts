@@ -12,10 +12,13 @@ import { defaultLevel } from '../core/level-filter';
 import { UndoManager } from '../core/undo-manager';
 import { AcousticHaptics } from '../core/acoustic-haptics';
 import { t } from '../core/i18n';
+import { beginnerCard, BeginnerWord, isBeginner, meaningOptions } from '../core/beginner-help';
+import { scrollPageTop } from '../core/preserve-scroll';
 
 export type VocabMode = string;
 
 const SESSION_SIZE = 20;
+const BEGINNER_SESSION_SIZE = 8;
 
 const MODE_TABS: Record<string, string> = {
   ROOT_FORGE: 'Root Forge',
@@ -31,6 +34,14 @@ const getModeLabel = (m: string): string => {
   if (m === 'PARTICLE_LAB') return t('vocab.particle_lab');
   return (MODE_TABS[m] || prettyMode(m)).replace(/^Mode [A-C]: /, '');
 };
+
+const toBeginnerWord = (item: VocabItem): BeginnerWord => ({
+  id: item.id,
+  text: item.wordOrChunk,
+  vietnamese: item.vietnamese,
+  example: item.contextSentence,
+  partOfSpeech: item.partOfSpeech
+});
 
 /** "noun, verb" -> "danh từ, động từ" in the Vietnamese interface. */
 const wordClassLabel = (pos: string | undefined): string =>
@@ -66,6 +77,8 @@ export class VocabularyDossier {
   private isStale: boolean = false;
   private activeRemindCard: VocabItem | null = null;
   private currentCardHandle: any = null;
+  /** New words already shown to a beginner; they come back as a question. */
+  private taught = new Set<string>();
   public onBatchComplete?: () => void;
 
   constructor() {
@@ -104,7 +117,7 @@ export class VocabularyDossier {
           : item.mode === this.activeMode && item.cefrLevel === this.activeLevel
       )
     );
-    this.currentList = SRSEngine.studyOrder(pool, states).slice(0, SESSION_SIZE);
+    this.currentList = SRSEngine.studyOrder(pool, states).slice(0, isBeginner('vocab') ? BEGINNER_SESSION_SIZE : SESSION_SIZE);
     this.currentIndex = 0;
     this.sessionDone = 0;
     this.reviewCountInRun = 0;
@@ -226,6 +239,10 @@ export class VocabularyDossier {
     const isRemind = !!this.activeRemindCard;
 
     const srsState = StorageManager.getCardState(item.id);
+    if (isBeginner('vocab') && item.vietnamese) {
+      this.renderBeginnerCard(slot, item, Boolean(srsState) || this.taught.has(item.id));
+      return;
+    }
     let statusBadge: 'NEW' | 'REVIEW' | 'MASTERED' = 'NEW';
     if (srsState) {
       statusBadge = srsState.repetitions >= 3 ? 'MASTERED' : 'REVIEW';
@@ -306,6 +323,24 @@ export class VocabularyDossier {
     HeaderHUD.setContextualDock(null);
   }
 
+  /** A beginner first meets the word with its meaning, then recalls it a few cards later. */
+  private renderBeginnerCard(slot: Element, item: VocabItem, known: boolean): void {
+    this.currentCardHandle = null;
+    const pool = this.allDeck.filter(i => i.cefrLevel === 'A1').map(toBeginnerWord);
+    const word = toBeginnerWord(item);
+    slot.appendChild(beginnerCard(word, known ? meaningOptions(word, pool) : null, rating => {
+      if (rating) {
+        this.handleRate(item.id, rating, srsTier(item.cefrLevel));
+      } else {
+        this.taught.add(item.id);
+        this.currentList = SRSEngine.requeue(this.currentList, this.currentIndex);
+        this.renderCurrentCard();
+      }
+      scrollPageTop();
+    }));
+    HeaderHUD.setContextualDock(null);
+  }
+
   private handleRate(cardId: string, rating: 'again' | 'good', cardLevel: number): void {
     const srsState = StorageManager.getCardState(cardId);
     const nextCardState = SRSEngine.rateCard(srsState, cardId, rating, cardLevel);
@@ -356,11 +391,9 @@ export class VocabularyDossier {
         AudioSynthesizer.play('level-up');
         UndoManager.dismiss();
         this.filterDeck();
-        if (this.onBatchComplete) {
-          this.onBatchComplete();
-          return;
-        }
+        // The next session waits behind the completion screen, not the card that was just answered
         this.render();
+        this.onBatchComplete?.();
         return;
       }
 

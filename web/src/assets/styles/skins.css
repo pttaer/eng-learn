@@ -1,4 +1,4 @@
-/* Visual styles: "halo" (ring of light) and "metro" (line signage).
+/* Visual style: metro line signage.
    Accent tokens need !important because AccentThemeManager sets them inline. */
 
 /* ---------- Shared: phone type scale and calm canvas ---------- */
@@ -33,52 +33,10 @@ html[data-skin] .workout-banner {
 html[data-skin] .workout-banner :is(h1, p, ol) { margin: 0; padding: 0; }
 html[data-skin] .workout-banner .btn-continue-workout { width: 100%; height: auto !important; min-height: 58px !important; font-size: 18px !important; margin: 20px 0 8px; }
 
-/* ---------- A: Halo ---------- */
-html[data-skin="halo"]:not([data-font="inter"], [data-font="jakarta"]) { --font-sans: 'Be Vietnam Pro', system-ui, sans-serif; }
-html[data-skin="halo"] {
-  --bg-canvas: #000; --bg-surface: #0b0b14; --bg-surface-modal: #0f0f1a; --bg-card: #000; --bg-surface-elevated: #17172a;
-  --bg-sunk: #0f0f1a; --bg-surface-sunk: #0f0f1a; --bg-paper: #000;
-  --ink-primary: #f6f6fb; --ink-secondary: #c9c9d8; --ink-muted: #b4b4c6;
-  --radius-btn: 29px;
-
-  --ring-track: #26263a; --ring-glow: rgba(91, 95, 232, 0.5); --ring-arc: var(--accent-gold);
-}
-html[data-skin="halo"][data-theme="light"] {
-  --bg-canvas: #fff; --bg-surface: #fff; --bg-surface-modal: #fff; --bg-card: #fff; --bg-surface-elevated: #eeeffc;
-  --bg-sunk: #f4f4fb; --bg-surface-sunk: #f4f4fb; --bg-paper: #fff;
-  --ink-primary: #0a0a14; --ink-secondary: #3a3a4e; --ink-muted: #4a4a60;
-
-  --ring-track: #dddff5; --ring-glow: rgba(142, 147, 255, 0.42); --ring-arc: var(--accent-gold);
-}
-.today-halo { text-align: center; }
-.today-halo-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.today-halo-head h1 { font-size: 22px; font-weight: 600; }
-.today-halo-head span { font-size: 15px; color: var(--ink-muted); }
-.today-ring { position: relative; width: min(300px, 80vw); aspect-ratio: 1; margin: 18px auto 14px; border-radius: 50%; }
-.today-ring::before { content: ''; position: absolute; inset: 9%; border-radius: 50%; box-shadow: 0 0 56px 14px var(--ring-glow); }
-.today-ring svg { position: relative; }
-.today-ring svg { width: 100%; height: 100%; display: block; }
-.ring-track, .ring-arc { fill: none; stroke-width: 15; }
-.ring-track { stroke: var(--ring-track); }
-.ring-arc { stroke: var(--ring-arc); stroke-linecap: round; }
-.ring-core { fill: #000; stroke: rgba(255, 255, 255, 0.5); }
-.today-ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; }
-.today-ring-text strong { font-size: 88px; font-weight: 400; line-height: 1; letter-spacing: -0.04em; }
-.today-ring-text span { font-size: 15px; color: #c9c9d8; }
-.today-next { font-size: 26px; font-weight: 600; line-height: 1.25; color: var(--ink-primary); }
-.today-rest { margin-top: 6px !important; font-size: 16px; line-height: 1.5; color: var(--ink-muted); }
-html[data-skin="halo"] .ios-hub-title { font-size: 32px; font-weight: 500; letter-spacing: -0.03em; }
-html[data-skin="halo"] .ios-grouped-list { background: none; border: 0; box-shadow: none; }
-html[data-skin="halo"] .ios-grouped-row { background: none; border: 0; padding-left: 0; padding-right: 0; }
-html[data-skin="halo"] .ios-row-icon { width: 46px; height: 46px; border-radius: 50%; background: none; border: 3px solid var(--ring-track); color: var(--ink-primary); }
-html[data-skin="halo"] .card-face { border-color: transparent !important; box-shadow: none !important; background: var(--bg-canvas) !important; }
-html[data-skin="halo"] .card-face-front .card-stimulus-text { font-weight: 400 !important; letter-spacing: -0.02em; text-align: center; padding: 48px 0; }
-html[data-skin="halo"] .card-face-front .card-prompt-label { text-align: center; }
-
-/* ---------- B: Metro ---------- */
+/* ---------- Metro line ---------- */
 html[data-skin="metro"]:not([data-font="inter"], [data-font="jakarta"], [data-font="vietnam"]) { --font-sans: Archivo, system-ui, sans-serif; }
 html[data-skin="metro"] {
-  --line: #1447e6;
+  --line: #1240d0;
   --bg-canvas: #0b0b0c; --bg-surface: #0b0b0c; --bg-surface-modal: #161618; --bg-card: #161618; --bg-surface-elevated: #242428;
   --bg-sunk: #1c1c1f; --bg-surface-sunk: #1c1c1f; --bg-paper: #0b0b0c;
   --ink-primary: #fff; --ink-secondary: #dcdce2; --ink-muted: #c2c2ca;
@@ -94,8 +52,8 @@ html[data-skin="metro"][data-theme="light"] {
 }
 /* Line blue replaces the default accent; an accent the learner picked still wins */
 html[data-skin="metro"]:is(:not([data-accent-theme]), [data-accent-theme="indigo"]) { --accent: #9db2ff !important; --accent-gold: #9db2ff !important; --accent-star: #9db2ff !important; --accent-lavender: #9db2ff !important; --accent-purple: #9db2ff !important; --accent-amber: #9db2ff !important; --accent-cyan: #9db2ff !important; --cyan: #9db2ff !important; --focus-ring-inner: #9db2ff !important; --accent-gold-soft: rgba(157, 178, 255, 0.16) !important; --accent-cyan-soft: rgba(157, 178, 255, 0.16) !important; }
-html[data-skin="metro"]:is(:not([data-accent-theme]), [data-accent-theme="indigo"])[data-theme="light"] { --accent: #1447e6 !important; --accent-gold: #1447e6 !important; --accent-star: #1447e6 !important; --accent-lavender: #1447e6 !important; --accent-purple: #1447e6 !important; --accent-amber: #1447e6 !important; --accent-cyan: #1447e6 !important; --cyan: #1447e6 !important; --focus-ring-inner: #1447e6 !important; --accent-gold-soft: rgba(20, 71, 230, 0.1) !important; --accent-cyan-soft: rgba(20, 71, 230, 0.1) !important; }
-html[data-skin="metro"] { --sign: #1447e6; --sign-sunk: #0f38ba; }
+html[data-skin="metro"]:is(:not([data-accent-theme]), [data-accent-theme="indigo"])[data-theme="light"] { --accent: #1240d0 !important; --accent-gold: #1240d0 !important; --accent-star: #1240d0 !important; --accent-lavender: #1240d0 !important; --accent-purple: #1240d0 !important; --accent-amber: #1240d0 !important; --accent-cyan: #1240d0 !important; --cyan: #1240d0 !important; --focus-ring-inner: #1240d0 !important; --accent-gold-soft: rgba(20, 71, 230, 0.1) !important; --accent-cyan-soft: rgba(20, 71, 230, 0.1) !important; }
+html[data-skin="metro"] { --sign: #1240d0; --sign-sunk: #0f38ba; }
 html[data-skin="metro"][data-accent-theme]:not([data-accent-theme="indigo"]) { --sign: color-mix(in srgb, var(--accent-gold) 40%, #000); --sign-sunk: color-mix(in srgb, var(--accent-gold) 28%, #000); --line: var(--sign); }
 html[data-skin="metro"] :is([data-line="grammar"], [data-row-id="grammar"], [data-row-id="habits"]) { --line: #d92d20; }
 html[data-skin="metro"] :is([data-line="speak"], [data-row-id="speak"], [data-row-id="blitz"]) { --line: #f79009; --on-line: #0b0b0c; }
@@ -136,9 +94,7 @@ html[data-skin="metro"] .card-face-front:not(:has(:is(input, textarea, select, c
 html[data-skin="metro"] .card-face-front:not(:has(:is(input, textarea, select, canvas, .drill-option, .btn-play-audio))) .card-stimulus-text { font-weight: 800 !important; letter-spacing: -0.03em; padding: 40px 0 16px; }
 html[data-skin="metro"] .card-face-front:not(:has(:is(input, textarea, select, canvas, .drill-option, .btn-play-audio))) .card-reveal-btn { background: #fff; color: #0b0b0c; }
 html[data-skin="metro"] .card-face-back .btn-rate-good { background: var(--ink-primary); color: var(--bg-canvas); }
-html[data-skin="halo"]:is(:not([data-accent-theme]), [data-accent-theme="indigo"]) { --cta-bg: #fff !important; --cta-bg-hover: #e4e6ff; --cta-fg: #000 !important; }
-html[data-skin="halo"][data-theme="light"]:is(:not([data-accent-theme]), [data-accent-theme="indigo"]) { --cta-bg: #0a0a14 !important; --cta-bg-hover: #26263a; --cta-fg: #fff !important; }
-html[data-skin="metro"]:is(:not([data-accent-theme]), [data-accent-theme="indigo"]) { --cta-bg: #1447e6 !important; --cta-bg-hover: #0f38ba; --cta-fg: #fff !important; }
+html[data-skin="metro"]:is(:not([data-accent-theme]), [data-accent-theme="indigo"]) { --cta-bg: #1240d0 !important; --cta-bg-hover: #0f38ba; --cta-fg: #fff !important; }
 
 /* ---------- Shared: remaining screens ---------- */
 html[data-skin] .ios-hub-help-ok { background: var(--cta-bg); color: var(--cta-fg); font-size: 16px; }

@@ -4,6 +4,7 @@
  * and 1-click SuperMemo-2 (SM-2) spaced repetition card bookmarking.
  */
 
+import { sentenceVi } from '../core/beginner-help';
 import { icon } from '../utils/icons';
 import { cardIdForWord, saveWord, unsaveWord } from '../core/saved-words';
 import { StorageManager } from '../utils/storage';
@@ -363,7 +364,7 @@ export class LexiconDrawer {
               <span>${t('action.listen', undefined, 'Listen')}</span>
             </button>
             <button type="button" class="lexicon-example-btn" id="lexicon-example-vn-toggle" aria-label="${t('lexicon.translate_sentence', undefined, 'Translate sentence')}">
-              <span>🇻🇳 ${t('lexicon.translate_btn_label', undefined, 'Translate sentence')}</span>
+              <span>${t('lexicon.translate_btn_label', undefined, 'Translate sentence')}</span>
             </button>
           </div>
         </div>
@@ -773,7 +774,7 @@ export class LexiconDrawer {
       this.contextValueEl.innerHTML = `"${highlighted}"`;
       this.contextSection.style.display = 'flex';
 
-      const vnTrans = entry.contextTranslation || (entry.word.toLowerCase() === 'ephemeral'
+      const vnTrans = entry.contextTranslation || sentenceVi(entry.contextSentence) || (entry.word.toLowerCase() === 'ephemeral'
         ? 'Sự nổi tiếng lan truyền trên mạng xã hội vốn rất phù du, tan biến ngay khi các thuật toán phân bổ lại sự chú ý của người dùng.'
         : '');
       if (vnTrans) {

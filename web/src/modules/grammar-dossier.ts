@@ -12,6 +12,7 @@ import { defaultLevel } from '../core/level-filter';
 import { SkillTreeEngine } from '../core/skill-tree-engine';
 import { feedback } from '../core/feedback';
 import { t } from '../core/i18n';
+import { isBeginner, viLine } from '../core/beginner-help';
 import { openBottomSheet } from '../core/mobile-ui-kit';
 import { illustration } from '../utils/illustrations';
 import { TensesDossier } from './tenses-dossier';
@@ -199,7 +200,7 @@ export class GrammarDossier {
         items: [
           ...(curItem ? [{
             id: 'listen-prompt',
-            label: `🔊 ${t('action.pronounce', undefined, 'Listen to pronunciation')}`,
+            label: t('action.pronounce', undefined, 'Listen to pronunciation'),
             onSelect: () => AudioSynthesizer.speak(curItem.targetTransformation),
           }] : []),
           ...modes.map(m => ({
@@ -259,16 +260,17 @@ export class GrammarDossier {
     const frontEl = document.createElement('div');
     frontEl.className = 'grammar-front-content';
     frontEl.innerHTML = `
-      <div class="card-prompt-label">${item.title}</div>
+      <div class="card-prompt-label">${item.title}${viLine(item.title, 'grammar')}</div>
       <div class="card-main-text" style="font-family: var(--font-sans); font-size: var(--font-learn-prompt, clamp(17px, 2.5vw, 20px)); line-height: var(--font-learn-prompt-line, 1.55); font-weight: 600; max-width: 68ch; margin: 10px 0; letter-spacing: -0.01em;">
-        "${item.promptSentence}"
+        "${item.promptSentence}"${viLine(item.promptSentence, 'grammar')}
       </div>
       <div class="card-sub-text" style="font-family: var(--font-mono); font-size: var(--font-body-compact); margin-bottom: 8px;">
-        ${t('grammar.cue_label', undefined, 'Tip:')} ${item.grammaticalCue}
+        ${t('grammar.cue_label', undefined, 'Tip:')} ${item.grammaticalCue}${viLine(item.grammaticalCue, 'grammar')}
       </div>
       <div class="grammar-formula-bar" style="margin-bottom: 12px;">
-        ${t('grammar.formula_step', undefined, 'STEP-BY-STEP SYNTACTIC FORMULA')}: ${item.formula}
+        ${t('grammar.formula_step', undefined, 'STEP-BY-STEP SYNTACTIC FORMULA')}: ${item.formula}${viLine(item.formula, 'grammar')}
       </div>
+      ${isBeginner('grammar') ? `<p class="beginner-rule" lang="vi">${item.vietnamese}</p>` : ''}
 
       <!-- Interactive Syntactic Transformation Console (ENG-60) -->
       <div class="grammar-transform-console">
@@ -303,7 +305,7 @@ export class GrammarDossier {
     backEl.innerHTML = `
       <div class="card-prompt-label">${t('grammar.target_resolution', undefined, 'TARGET RESOLUTION')} // ${item.title.toUpperCase()}</div>
       <div class="card-main-text" style="font-family: var(--font-sans); font-size: var(--font-learn-prompt, clamp(17px, 2.5vw, 20px)); line-height: var(--font-learn-prompt-line, 1.55); font-weight: 700; max-width: 68ch; margin: 10px 0; letter-spacing: -0.01em;">
-        "${item.targetTransformation}"
+        "${item.targetTransformation}"${viLine(item.targetTransformation, 'grammar')}
       </div>
 
       <!-- Syntactic Repair Diff -->
@@ -316,7 +318,7 @@ export class GrammarDossier {
 
       <!-- Formula Bar -->
       <div class="grammar-formula-bar">
-        ${t('grammar.syntactic_matrix_step', undefined, 'STEP-BY-STEP SYNTACTIC MATRIX')}: ${item.formula}
+        ${t('grammar.syntactic_matrix_step', undefined, 'STEP-BY-STEP SYNTACTIC MATRIX')}: ${item.formula}${viLine(item.formula, 'grammar')}
       </div>
 
       <!-- Vietnamese Comparative Syntax Drawer -->
@@ -326,7 +328,7 @@ export class GrammarDossier {
       </div>
 
       <!-- Rhetorical Analysis -->
-      <div class="grammar-analysis-box" style="margin-top: 8px;">
+      <div class="grammar-analysis-box" style="margin-top: 8px;" ${isBeginner('grammar') ? 'hidden' : ''}>
         <span class="telemetry-label">${t('grammar.rhetorical_analysis', undefined, 'RHETORICAL & SYNTACTIC ANALYSIS')}:</span>
         <p style="font-size: var(--font-body-compact); line-height: 1.5; margin-top: 4px;">${item.analysis}</p>
       </div>
@@ -335,7 +337,7 @@ export class GrammarDossier {
       <div class="grammar-exemplar-box" style="margin-top: 8px;">
         <span class="telemetry-label">${t('grammar.contrastive_exemplar', undefined, 'CONTRASTIVE EXEMPLAR IN ADVANCED REGISTER')}:</span>
         <blockquote style="font-style: italic; border-left: 2px solid var(--accent-gold); padding-left: 10px; margin: 6px 0; font-size: var(--font-body-compact); line-height: 1.5;">
-          "${item.exemplarContext}"
+          "${item.exemplarContext}"${viLine(item.exemplarContext, 'grammar')}
         </blockquote>
       </div>
     `;
@@ -469,9 +471,9 @@ export class GrammarDossier {
       if (currentType === 'match') {
         html += `<span class="diff-token-match">${escaped}</span>`;
       } else if (currentType === 'delete') {
-        html += `<span class="diff-token-delete" title="${t('grammar.diff_omission_title', undefined, 'Missing or original word')}">[del: ${escaped}]</span>`;
+        html += `<del class="diff-token-delete" title="${t('grammar.diff_omission_title', undefined, 'Missing or original word')}">${escaped}</del>`;
       } else {
-        html += `<span class="diff-token-insert" title="${t('grammar.diff_insert_title', undefined, 'Added or corrected word')}">[ins: ${escaped}]</span>`;
+        html += `<ins class="diff-token-insert" title="${t('grammar.diff_insert_title', undefined, 'Added or corrected word')}">${escaped}</ins>`;
       }
     };
 

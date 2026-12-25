@@ -319,7 +319,7 @@ export const ESCAPE_JIGSAW_BANK: ChunkJigsawItem[] = [
 export const ESCAPE_PARAPHRASE_BANK: AntiTemplateParaphraseItem[] = [
   {
     id: 'deslop-role-01',
-    title: 'De-Slop: "Plays an Indispensable Role"',
+    title: 'Rewrite: "Plays an Indispensable Role"',
     cefr: 'C1',
     bloatedSentence: 'It is widely known that the internet plays an indispensable role in the daily lives of people in this day and age.',
     detectedCliche: 'plays an indispensable role in ... in this day and age',
@@ -332,7 +332,7 @@ export const ESCAPE_PARAPHRASE_BANK: AntiTemplateParaphraseItem[] = [
   },
   {
     id: 'deslop-coin-02',
-    title: 'De-Slop: "Every Coin Has Two Sides"',
+    title: 'Rewrite: "Every Coin Has Two Sides"',
     cefr: 'C1',
     bloatedSentence: 'Taking all the aforementioned points into consideration, every coin has two sides when it comes to remote work.',
     detectedCliche: 'aforementioned points into consideration ... every coin has two sides',
@@ -345,7 +345,7 @@ export const ESCAPE_PARAPHRASE_BANK: AntiTemplateParaphraseItem[] = [
   },
   {
     id: 'deslop-debate-03',
-    title: 'De-Slop: "Sparked a Heated Debate"',
+    title: 'Rewrite: "Sparked a Heated Debate"',
     cefr: 'C1',
     bloatedSentence: 'In recent years, whether artificial intelligence will replace teachers has sparked a heated debate among scientists and society.',
     detectedCliche: 'has sparked a heated debate',
@@ -358,7 +358,7 @@ export const ESCAPE_PARAPHRASE_BANK: AntiTemplateParaphraseItem[] = [
   },
   {
     id: 'deslop-horizon-04',
-    title: 'De-Slop: "Broaden Horizons & Knowledge"',
+    title: 'Rewrite: "Broaden Horizons & Knowledge"',
     cefr: 'C1',
     bloatedSentence: 'Studying abroad helps international students widen their horizon and broaden their knowledge about foreign cultures.',
     detectedCliche: 'widen their horizon and broaden their knowledge',

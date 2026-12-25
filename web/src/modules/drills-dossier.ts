@@ -3,6 +3,7 @@ import { orderForLearner } from '../core/level-filter';
 import { SkillId, StorageManager } from '../utils/storage';
 import { ProgressionEngine } from '../core/progression-engine';
 import { AcousticHaptics } from '../core/acoustic-haptics';
+import { backStack } from '../core/back-stack';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { attachSwipeCard } from '../core/gesture-kit';
 import { openBottomSheet, renderOverflowButton } from '../core/mobile-ui-kit';
@@ -458,6 +459,14 @@ export class DrillsDossier {
     this.responses = {};
     this.checked = false;
     this.stopPlayback();
+    if (!set) return;
+    // The phone's Back button returns to the list of sets first
+    backStack.push('drill-set', () => {
+      if (!this.root.isConnected || !this.active) return false;
+      this.openSet(null);
+      withPreservedScroll(this.root, () => this.draw());
+      return true;
+    });
   }
 
   /** A checked set counts as practice, pays for each right answer the first time that day, and files the misses. */

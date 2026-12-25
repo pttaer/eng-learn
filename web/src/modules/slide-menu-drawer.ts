@@ -126,7 +126,7 @@ export class SlideMenuDrawer {
           <button type="button" class="fb-menu-row" data-act="theme">
             <span class="ios-row-icon is-tone-neutral" aria-hidden="true">${icon(isDark ? 'moon' : 'sun', 17)}</span>
             <span class="fb-menu-row-label">${t('settings.theme', undefined, 'Theme')}</span>
-            <span class="ios-row-value fb-menu-theme-val">${isDark ? t('settings.theme_dark', undefined, 'Dark') : t('settings.theme_light', undefined, 'Light')}</span>
+            <span class="ios-row-value fb-menu-theme-val">${isDark ? t('settings.theme_dark_short', undefined, 'Dark') : t('settings.theme_light_short', undefined, 'Light')}</span>
           </button>
           <button type="button" class="fb-menu-row" data-act="locale">
             <span class="ios-row-icon is-tone-neutral" aria-hidden="true">${icon('globe', 17)}</span>
@@ -135,8 +135,8 @@ export class SlideMenuDrawer {
           </button>
           <button type="button" class="fb-menu-row" data-act="sound">
             <span class="ios-row-icon is-tone-neutral" aria-hidden="true">${icon(isMuted ? 'mute' : 'volume', 17)}</span>
-            <span class="fb-menu-row-label">${t('nav.audio_mute', undefined, 'Sound')}</span>
-            <span class="ios-row-value fb-menu-sound-val">${isMuted ? 'OFF' : 'ON'}</span>
+            <span class="fb-menu-row-label">${t('settings.sound_music', undefined, 'Sound')}</span>
+            <span class="ios-row-value fb-menu-sound-val">${isMuted ? t('settings.status_off') : t('settings.status_on')}</span>
           </button>
           <button type="button" class="fb-menu-row" data-act="settings">
             <span class="ios-row-icon is-tone-neutral" aria-hidden="true">${icon('sliders', 17)}</span>
@@ -276,7 +276,7 @@ export class SlideMenuDrawer {
       document.documentElement.setAttribute('data-theme', next);
       localStorage.setItem('eng_theme', next);
       const val = drawer.querySelector('.fb-menu-theme-val');
-      if (val) val.textContent = next === 'dark' ? t('settings.theme_dark', undefined, 'Dark') : t('settings.theme_light', undefined, 'Light');
+      if (val) val.textContent = next === 'dark' ? t('settings.theme_dark_short', undefined, 'Dark') : t('settings.theme_light_short', undefined, 'Light');
     });
 
     drawer.querySelector('[data-act="locale"]')?.addEventListener('click', () => {
@@ -291,7 +291,7 @@ export class SlideMenuDrawer {
       AudioSynthesizer.play('click');
       HapticEngine.trigger('selection');
       const val = drawer.querySelector('.fb-menu-sound-val');
-      if (val) val.textContent = muted ? 'OFF' : 'ON';
+      if (val) val.textContent = muted ? t('settings.status_off') : t('settings.status_on');
     });
 
     drawer.querySelector('[data-act="settings"]')?.addEventListener('click', () => {

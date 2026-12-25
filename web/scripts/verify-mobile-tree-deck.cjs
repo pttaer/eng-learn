@@ -258,7 +258,7 @@ const constellationEngineMod = load('modules/constellation-engine.ts', {
 const { ConstellationEngine } = constellationEngineMod;
 
 const skillTreeViewMod = load('modules/skill-tree-view.ts', {
-  '../core/app-skin': load('core/app-skin.ts'),
+
   '../utils/icons': iconsMod,
   animejs: () => {},
   '../core/skill-tree-data': treeDataMod,

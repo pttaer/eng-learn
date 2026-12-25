@@ -7,9 +7,8 @@ import { AudioSynthesizer } from './core/audio-synthesizer';
 import { AcousticHaptics } from './core/acoustic-haptics';
 import { CursorTracker } from './core/cursor-tracker';
 import { PerspectiveCanvas } from './core/perspective-canvas';
-import { applyAppSkin } from './core/app-skin';
 import { AccentThemeManager } from './core/accent-theme';
-import { Router, RouteId, HubTabId, getParentHub, isHubUnlocked } from './core/router';
+import { Router, RouteId, HubTabId, getParentHub, isHubUnlocked, PARENT_HUB_MAP } from './core/router';
 import { backStack } from './core/back-stack';
 import { MotionEngine } from './core/motion-engine';
 import { HeaderHUD, getRouteName } from './modules/header-hud';
@@ -147,7 +146,6 @@ class App {
     // 0. Initialize theme & font preset
     const savedTheme = localStorage.getItem('eng_theme') || 'dark';
     document.documentElement.setAttribute('data-theme', savedTheme);
-    applyAppSkin();
     AccentThemeManager.init();
     FontManager.init();
     (window as any).FontManager = FontManager;
@@ -249,6 +247,11 @@ class App {
       return false;
     };
 
+    // The keyboard shrinks the window: keep the field being typed in on screen
+    window.addEventListener('resize', () => {
+      const field = document.activeElement;
+      if (field?.matches('input, textarea')) requestAnimationFrame(() => field.scrollIntoView({ block: 'center' }));
+    });
     window.addEventListener('hashchange', () => {
       openDeepLinkModal(window.location.hash.toLowerCase());
     });
@@ -374,6 +377,12 @@ class App {
 
   private async handleRouteChange(route: RouteId): Promise<void> {
     const seq = ++this.navSeq;
+    // Keep the current page up until the next one is ready, so nothing blank shows in between
+    const nextSpec = DOSSIER_ROUTES[route];
+    if (nextSpec) {
+      await this.getDossier(nextSpec.dossier).catch(() => {});
+      if (seq !== this.navSeq) return;
+    }
     AudioSynthesizer.play('whoosh');
     MotionEngine.cancelAll();
     AudioSynthesizer.stopSpeech();
@@ -407,6 +416,11 @@ class App {
       }
     }
     backStack.clear();
+    // Practice screens take the colour of their line and the full height (no bottom nav; Back leaves)
+    // The real owner, not the visible tab: a new learner has not unlocked those tabs yet
+    const owner = PARENT_HUB_MAP[route];
+    document.documentElement.dataset.route = route;
+    document.documentElement.toggleAttribute('data-practice', owner === 'skills' || owner === 'words');
     this.headerHud.updateTelemetry(route);
     this.workspaceMount.innerHTML = '';
     this.workspaceMount.classList.remove('tree-mode');
@@ -535,7 +549,7 @@ class App {
 
     I18n.localizeDom(this.workspaceMount);
     ScrollAffordance.scan(this.workspaceMount);
-    MotionEngine.fadeSlideIn(this.workspaceMount, 'up');
+    if (!slideClass) MotionEngine.fadeSlideIn(this.workspaceMount);
   }
 
   private bindKeyboardShortcuts(): void {

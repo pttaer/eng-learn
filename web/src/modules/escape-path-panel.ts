@@ -143,7 +143,7 @@ export function renderEscapePathPanel(): HTMLElement {
           <span class="drill-mono cefr-chip">${item.cefr}</span>
         </div>
         <h4 class="escape-item-title">${item.title}</h4>
-        <p class="escape-prompt-guide">${item.contextPrompt}</p>
+        <p class="escape-prompt-guide">${t(`escape.prompt.${item.id}`, undefined, item.contextPrompt)}</p>
 
         <div class="token-cloud-box">
           ${item.tokens.map((tok, idx) => `

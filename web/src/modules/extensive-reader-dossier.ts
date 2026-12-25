@@ -139,7 +139,7 @@ export class ExtensiveReaderDossier {
           
           <div style="display: flex; align-items: center; gap: 8px;">
             <button class="hud-btn btn-audio-play" style="padding: 6px 14px; font-size: var(--font-kicker); border-radius: var(--radius-btn, 10px);" aria-label="${t('reader.toggle_audio_aria', undefined, 'Toggle Audio Read-Along')}">
-              ${this.isAudioPlaying ? `⏸ ${t('reader.pause_audio', undefined, 'Pause Audio')}` : `▶ ${t('reader.listen_tts', undefined, 'Listen (TTS)')}`}
+              ${this.isAudioPlaying ? `${icon('pause', 18)} ${t('reader.pause_audio', undefined, 'Pause Audio')}` : `${icon('play', 18)} ${t('reader.listen_tts', undefined, 'Listen (TTS)')}`}
             </button>
             <button class="hud-btn btn-speed-toggle" style="padding: 6px 10px; font-size: var(--font-kicker); border-radius: var(--radius-btn, 10px); font-family: var(--font-mono);" aria-label="${t('reader.audio_speed_aria', undefined, 'Audio Speed')}">
               ${this.currentSpeed}x
@@ -339,7 +339,7 @@ export class ExtensiveReaderDossier {
           <div style="font-size: var(--font-kicker); font-family: var(--font-mono); color: var(--accent-cyan, #38bdf8);">${[pos, entry?.cefrLevel ? `CEFR ${entry.cefrLevel}` : ''].filter(Boolean).join(' • ')}</div>
         </div>
         <button type="button" class="btn-popover-speak hud-btn" style="padding: 4px 8px; font-size: var(--font-kicker); border-radius: var(--radius-btn, 10px);" title="${t('action.pronounce', undefined, 'Pronounce')}">
-          🔊
+          ${icon('volume', 18)}
         </button>
       </div>
 

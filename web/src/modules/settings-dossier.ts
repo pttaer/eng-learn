@@ -29,7 +29,6 @@ import { withPreservedScroll } from '../core/preserve-scroll';
 import { icon } from '../utils/icons';
 import { Cefr, CEFR_ORDER, CEFR_LABELS } from '../core/cefr';
 import { I18n, t } from '../core/i18n';
-import { getAppSkin, setAppSkin } from '../core/app-skin';
 import { AccentThemeManager, ACCENT_THEMES, AccentThemeId } from '../core/accent-theme';
 import { FontManager, FONT_PRESETS, FontPresetId } from '../core/font-preset';
 import { isUnlockAllToolsEnabled, setUnlockAllTools } from '../core/progressive-guide';
@@ -269,12 +268,6 @@ export class SettingsDossier {
             <button type="button" class="hud-btn btn-toggle-theme" style="min-height: var(--touch-target-min, 44px); padding: 10px 14px; justify-content: flex-start; font-weight: 600; gap: 10px;">
               ${currentTheme === 'dark' ? icon('sun', 16) : icon('moon', 16)}
               <span>${t('settings.theme_label', { mode: currentTheme === 'dark' ? t('settings.theme_dark_mode', undefined, 'Dark Mode') : t('settings.theme_light_mode', undefined, 'Light Mode') }, `Theme: ${currentTheme === 'dark' ? 'Dark Mode' : 'Light Mode'}`)}</span>
-            </button>
-
-            <!-- Visual Style Toggle -->
-            <button type="button" class="hud-btn btn-toggle-skin" style="min-height: var(--touch-target-min, 44px); padding: 10px 14px; justify-content: flex-start; font-weight: 600; gap: 10px;">
-              ${icon('layers', 16)}
-              <span>${t('settings.skin_label', { name: getAppSkin() === 'metro' ? t('settings.skin_metro', undefined, 'Metro line') : t('settings.skin_halo', undefined, 'Halo') }, 'Style')}</span>
             </button>
 
             <!-- Motion Toggle -->
@@ -735,9 +728,6 @@ export class SettingsDossier {
       themeBtn.innerHTML = `${currentTheme === 'dark' ? icon('sun', 16) : icon('moon', 16)}<span>${t('settings.theme_label', { mode: currentTheme === 'dark' ? t('settings.theme_dark_mode', undefined, 'Dark Mode') : t('settings.theme_light_mode', undefined, 'Light Mode') }, `Theme: ${currentTheme === 'dark' ? 'Dark Mode' : 'Light Mode'}`)}</span>`;
     }
 
-    const skinLabel = this.root.querySelector('.btn-toggle-skin span');
-    if (skinLabel) skinLabel.textContent = t('settings.skin_label', { name: getAppSkin() === 'metro' ? t('settings.skin_metro', undefined, 'Metro line') : t('settings.skin_halo', undefined, 'Halo') }, 'Style');
-
     const motionBtn = this.root.querySelector('.btn-toggle-motion');
     if (motionBtn) {
       motionBtn.classList.toggle('active', isReducedMotion);
@@ -990,15 +980,6 @@ export class SettingsDossier {
       const next = cur === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       setPref('eng_theme', next);
-      AudioSynthesizer.play('click');
-      HapticEngine.trigger('selection');
-      this.patchAppearanceState();
-      return;
-    }
-
-    // Visual Style Toggle
-    if (target.closest('.btn-toggle-skin')) {
-      setAppSkin(getAppSkin() === 'metro' ? 'halo' : 'metro');
       AudioSynthesizer.play('click');
       HapticEngine.trigger('selection');
       this.patchAppearanceState();

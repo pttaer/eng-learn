@@ -12,10 +12,22 @@ import { SkillTreeEngine } from '../core/skill-tree-engine';
 import { ScrollAffordance } from '../core/scroll-affordance';
 import { HeaderHUD } from './header-hud';
 import collocationsData from '../assets/data/collocations.json';
-import { t } from '../core/i18n';
+import { getLocale, t } from '../core/i18n';
 import { openBottomSheet } from '../core/mobile-ui-kit';
 import { attachTapContent } from '../core/gesture-kit';
 import { illustration } from '../utils/illustrations';
+import { beginnerCard, BeginnerWord, isBeginner, meaningOptions } from '../core/beginner-help';
+import { scrollPageTop } from '../core/preserve-scroll';
+
+const BEGINNER_SESSION_SIZE = 8;
+
+const toBeginnerWord = (item: CollocationItem): BeginnerWord => ({
+  id: item.id,
+  text: item.phrase,
+  vietnamese: item.vietnamese,
+  example: item.example,
+  partOfSpeech: item.category
+});
 
 export interface CollocationItem {
   id: string;
@@ -42,6 +54,8 @@ export class CollocationsDossier {
   private pageSize: number = 50;
   /** Due cards change while the learner is elsewhere, so each visit builds the due list again. */
   private isStale: boolean = false;
+  /** New phrases already shown to a beginner; they come back as a question. */
+  private taught = new Set<string>();
   public onBatchComplete?: () => void;
 
   constructor() {
@@ -78,6 +92,10 @@ export class CollocationsDossier {
     return this.viewMode === 'drill' && this.activeCategory === 'DUE' && this.searchQuery.trim() === '';
   }
 
+  private isBeginnerDrill(): boolean {
+    return this.viewMode === 'drill' && isBeginner('vocab');
+  }
+
   private filterCards(): void {
     this.isStale = false;
     // Practice follows the learner's level; the dictionary keeps its fixed order
@@ -105,6 +123,15 @@ export class CollocationsDossier {
       );
     }
 
+    if (this.isBeginnerDrill()) {
+      const states = StorageManager.loadState().cardStates;
+      const pool = this.isDueQueue() ? rawDeck : list;
+      // Short example sentences first: they are the easiest to read. Phrases met at another level stay in review.
+      const beginnerPool = pool.filter(i => i.cefrLevel === 'A1' || states[i.id])
+        .sort((a, b) => (a.example?.length ?? 0) - (b.example?.length ?? 0));
+      list = SRSEngine.studyOrder(beginnerPool, states).slice(0, BEGINNER_SESSION_SIZE);
+    }
+
     this.currentList = list;
     this.currentIndex = 0;
     this.currentPage = 1;
@@ -123,14 +150,14 @@ export class CollocationsDossier {
       <div class="collocations-mode-header">
         <div class="view-mode-toggle">
           <button class="hud-btn view-toggle-btn ${this.viewMode === 'drill' ? 'active' : ''}" data-view="drill">${icon('zap')} ${t('colloc.active_srs')}</button>
-          <button class="hud-btn view-toggle-btn ${this.viewMode === 'dictionary' ? 'active' : ''}" data-view="dictionary">${icon('book')} ${t('colloc.full_lexicon', { total: total.toLocaleString() })}</button>
+          <button class="hud-btn view-toggle-btn ${this.viewMode === 'dictionary' ? 'active' : ''}" data-view="dictionary">${icon('book')} ${t('colloc.full_lexicon', { total: total.toLocaleString(getLocale()) })}</button>
         </div>
         ${this.viewMode === 'dictionary' ? `
           <div class="lexicon-badge-summary" style="text-align: left; margin: 4px 0 0 0;">
             <span class="telemetry-value" style="text-align: left;">${
               this.currentList.length !== total
-                ? t('colloc.filtered_count', { shown: this.currentList.length.toLocaleString(), total: total.toLocaleString() }, `${this.currentList.length.toLocaleString()} / ${total.toLocaleString()} matches`)
-                : t('colloc.total_count', { total: total.toLocaleString() })
+                ? t('colloc.filtered_count', { shown: this.currentList.length.toLocaleString(), total: total.toLocaleString(getLocale()) }, `${this.currentList.length.toLocaleString()} / ${total.toLocaleString()} matches`)
+                : t('colloc.total_count', { total: total.toLocaleString(getLocale()) })
             }</span>
           </div>
         ` : ''}
@@ -310,8 +337,8 @@ export class CollocationsDossier {
     const summaryVal = this.container.querySelector('.lexicon-badge-summary .telemetry-value');
     if (summaryVal) {
       summaryVal.textContent = this.currentList.length !== total
-        ? t('colloc.filtered_count', { shown: this.currentList.length.toLocaleString(), total: total.toLocaleString() }, `${this.currentList.length.toLocaleString()} / ${total.toLocaleString()} matches`)
-        : t('colloc.total_count', { total: total.toLocaleString() });
+        ? t('colloc.filtered_count', { shown: this.currentList.length.toLocaleString(), total: total.toLocaleString(getLocale()) }, `${this.currentList.length.toLocaleString()} / ${total.toLocaleString()} matches`)
+        : t('colloc.total_count', { total: total.toLocaleString(getLocale()) });
     }
     const tableContainer = this.container.querySelector('.lexicon-table-container');
     if (!tableContainer) return;
@@ -418,6 +445,10 @@ export class CollocationsDossier {
 
     const item = this.currentList[this.currentIndex];
     const srsState = StorageManager.getCardState(item.id);
+    if (this.isBeginnerDrill()) {
+      this.renderBeginnerCard(slot, item, Boolean(srsState) || this.taught.has(item.id));
+      return;
+    }
     let statusBadge: 'NEW' | 'REVIEW' | 'MASTERED' = 'NEW';
     if (srsState) {
       statusBadge = srsState.repetitions >= 3 ? 'MASTERED' : 'REVIEW';
@@ -449,6 +480,24 @@ export class CollocationsDossier {
     slot.appendChild(this.currentCardHandle.element);
 
     // Keep global mobile bottom dock cleanly visible instead of overriding with duplicate actions
+    HeaderHUD.setContextualDock(null);
+  }
+
+  /** A beginner first meets the phrase with its meaning, then recalls it a few cards later. */
+  private renderBeginnerCard(slot: Element, item: CollocationItem, known: boolean): void {
+    this.currentCardHandle = null;
+    const pool = (collocationsData as CollocationItem[]).filter(i => i.cefrLevel === 'A1').map(toBeginnerWord);
+    const word = toBeginnerWord(item);
+    slot.appendChild(beginnerCard(word, known ? meaningOptions(word, pool) : null, rating => {
+      if (rating) {
+        this.handleRate(item.id, rating);
+      } else {
+        this.taught.add(item.id);
+        this.currentList = SRSEngine.requeue(this.currentList, this.currentIndex);
+        this.navigateCard(0);
+      }
+      scrollPageTop();
+    }));
     HeaderHUD.setContextualDock(null);
   }
 
@@ -484,7 +533,7 @@ export class CollocationsDossier {
     }
 
     // A due card leaves the queue once remembered; the batch ends when none are left
-    if (this.isDueQueue()) {
+    if (this.isDueQueue() || this.isBeginnerDrill()) {
       this.currentList = this.currentList.filter(i => i.id !== cardId);
       if (this.currentList.length === 0) {
         UndoManager.dismiss();
