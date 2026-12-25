@@ -49,6 +49,7 @@ export class SkillTreeView {
     window.addEventListener('eng:guide-changed', () => {
       if (this.container.isConnected) this.render();
     });
+    this.bindKeyboard();
   }
 
   public getViewMode(): 'map' | 'deck' | '3d' {
@@ -216,6 +217,9 @@ export class SkillTreeView {
       else if (id.startsWith('listen-') || id.startsWith('passage-')) done.listen++;
     }
 
+    // Articles read to the end count too, not only word cards
+    done.reading += ProgressionEngine.activityToday('reading');
+
     const level: Cefr = StorageManager.getLearnerLevel() || 'B2';
     const profile = StorageManager.getOnboardingProfile();
     if (profile && profile.goals.length > 0) {
@@ -273,7 +277,6 @@ export class SkillTreeView {
     const listen = { route: 'listen' as RouteId, ok: done.listen >= 1, label: t('tree.task_listen_one') };
     const speak = { route: 'speak' as RouteId, ok: done.speaking >= 1, label: t('tree.task_speak_one') };
     const grammar = { route: 'grammar' as RouteId, ok: done.grammar >= 1, label: t('tree.task_grammar_one') };
-    done.reading += ProgressionEngine.activityToday('reading');
     const read = { route: 'read' as RouteId, ok: done.reading >= 1, label: t('tree.task_read_one') };
     const write = { route: 'write' as RouteId, ok: done.writing >= 1, label: t('tree.task_write_one') };
 
@@ -453,7 +456,7 @@ export class SkillTreeView {
     });
 
     const dotsHtml = branches.map((b, i) => `
-      <button type="button" class="skyrim-ring-dot ${i === idx ? 'active' : ''}" data-branch-idx="${i}" aria-label="${b.name}" aria-pressed="${i === idx ? 'true' : 'false'}"></button>
+      <button type="button" class="skyrim-ring-dot ${i === idx ? 'active' : ''}" data-branch-idx="${i}" aria-label="${t(`branch.${b.id}.name`, undefined, b.name)}" aria-pressed="${i === idx ? 'true' : 'false'}"></button>
     `).join('');
 
     return `
@@ -462,10 +465,10 @@ export class SkillTreeView {
           ${icon('chevronLeft', 18)}
         </button>
         <div style="text-align: center; min-width: 0; flex: 1;">
-          <div style="font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; color: var(--accent-gold); letter-spacing: 0.05em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+          <div style="font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; color: var(--accent-gold); letter-spacing: 0.05em; overflow-wrap: anywhere;">
             ${bName.toUpperCase()}
           </div>
-          <div style="font-size: 11px; color: var(--ink-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+          <div style="font-size: 11px; color: var(--ink-secondary); overflow-wrap: anywhere;">
             ${masteredCount}/${nodes.length} · ${bTagline}
           </div>
         </div>
@@ -508,7 +511,7 @@ export class SkillTreeView {
       const bName = t(`branch.${branch.id}.name`, undefined, branch.name);
       const bTagline = t(`branch.${branch.id}.tagline`, undefined, branch.tagline);
       return `
-        <button type="button" class="branch-summary-card" data-route="${branch.routeTarget}" aria-label="Open ${bName}" title="${bName} — ${bTagline}" style="background: var(--bg-surface); border: 1px solid var(--border-subtle); padding: 8px 12px; border-radius: var(--radius-btn, 10px); cursor: pointer; transition: border-color 0.18s, box-shadow 0.18s; display: flex; flex-direction: column; justify-content: space-between; min-height: 50px; box-shadow: var(--shadow-btn);">
+        <button type="button" class="branch-summary-card" data-route="${branch.routeTarget}" aria-label="${bName}" title="${bName} — ${bTagline}" style="background: var(--bg-surface); border: 1px solid var(--border-subtle); padding: 8px 12px; border-radius: var(--radius-btn, 10px); cursor: pointer; transition: border-color 0.18s, box-shadow 0.18s; display: flex; flex-direction: column; justify-content: space-between; min-height: 50px; box-shadow: var(--shadow-btn);">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; width: 100%;">
             <span style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--accent-gold); font-weight: 700; line-height: 1.25; max-width: 78%;">
               ${bName.toUpperCase()}
@@ -568,7 +571,8 @@ export class SkillTreeView {
     `;
   }
 
-  private bindEvents(): void {
+  /** Bound once: the container outlives every redraw. */
+  private bindKeyboard(): void {
     this.container.addEventListener('keydown', (e: KeyboardEvent) => {
       const el = (e.target as Element).closest('.constellation-node, .branch-summary-card, .deck-badge, .deck-branch-card');
       if (el && (e.key === 'Enter' || e.key === ' ')) {
@@ -577,7 +581,9 @@ export class SkillTreeView {
         el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
       }
     });
+  }
 
+  private bindEvents(): void {
     // View Mode Segmented Tabs (List view | Star Map | 3D Core)
     this.container.querySelectorAll<HTMLButtonElement>('.constellation-view-switcher [data-view-mode]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -799,7 +805,7 @@ export class SkillTreeView {
     modal.innerHTML = `
       <div class="completion-receipt-card skill-node-card">
         <div class="skill-node-topbar">
-          <span class="skill-branch-pill">${icon(branchMeta.icon as any, 14)} ${branchMeta.name} · ${t('nav.level', undefined, 'Level')} ${node.level}</span>
+          <span class="skill-branch-pill">${icon(branchMeta.icon as any, 14)} ${t(`branch.${node.branchId}.name`, undefined, branchMeta.name)} · ${t('nav.level', undefined, 'Level')} ${node.level}</span>
           <span class="skill-cefr-pill">CEFR ${node.cefrLevel}</span>
         </div>
 
@@ -822,7 +828,7 @@ export class SkillTreeView {
                 ${icon('lock', 12)} ${t('tree.prereq_required', undefined, 'Prerequisite Required')}
               </div>
               <div style="font-size: var(--text-xs); color: var(--ink-primary); line-height: 1.5;">
-                Requires mastery in <strong>${prereqStatus.prereqName}</strong> (${prereqStatus.currentPct}% / ${prereqStatus.requiredPct}% needed). Complete review drills in that skill first to unlock.
+                ${t('tree.prereq_desc', { prereq: prereqStatus.prereqName, current: prereqStatus.currentPct, required: prereqStatus.requiredPct }, `First reach ${prereqStatus.requiredPct}% in ${prereqStatus.prereqName}.`)}
               </div>
             </div>
           ` : `
@@ -898,18 +904,14 @@ export class SkillTreeView {
     });
 
     modal.querySelector('.btn-launch-drill')?.addEventListener('click', () => {
-      window.removeEventListener('keydown', onKeyDown, true);
-      AudioSynthesizer.play('click');
-      modal.remove();
+      closeModal();
       if (this.onNavigate) {
         this.onNavigate(node.routeTarget);
       }
     });
 
     modal.querySelector('.btn-train-prereq')?.addEventListener('click', () => {
-      window.removeEventListener('keydown', onKeyDown, true);
-      AudioSynthesizer.play('click');
-      modal.remove();
+      closeModal();
       if (this.onNavigate) {
         this.onNavigate(node.routeTarget);
       }
