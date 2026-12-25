@@ -33,6 +33,24 @@ export function renderEscapePathPanel(): HTMLElement {
   let assembledTiles: string[] = [];
   let availableTiles: string[] = [];
 
+  function modeLabel(): string {
+    const progress = EscapePathEngine.getProgress();
+    return currentMode === 'radar'
+              ? t('escape.tab_radar', { done: progress.spottingCompleted.length, total: ESCAPE_SPOTTING_BANK.length }, `1. Calque Radar (${progress.spottingCompleted.length}/${ESCAPE_SPOTTING_BANK.length})`)
+              : currentMode === 'jigsaw'
+                ? t('escape.tab_jigsaw', { done: progress.jigsawCompleted.length, total: ESCAPE_JIGSAW_BANK.length }, `2. Chunk Jigsaw (${progress.jigsawCompleted.length}/${ESCAPE_JIGSAW_BANK.length})`)
+                : t('escape.tab_deslop', { done: progress.paraphraseCompleted.length, total: ESCAPE_PARAPHRASE_BANK.length }, `3. Naturalness Studio (${progress.paraphraseCompleted.length}/${ESCAPE_PARAPHRASE_BANK.length})`);
+  }
+
+  /** Shows a finished exercise in the header without redrawing the exercise and its feedback. */
+  function complete(kind: 'spotting' | 'jigsaw' | 'paraphrase', id: string, xp: number): void {
+    EscapePathEngine.markCompleted(kind, id, xp);
+    const label = root.querySelector('.escape-mode-label');
+    const total = root.querySelector('.escape-xp');
+    if (label) label.textContent = modeLabel();
+    if (total) total.textContent = `XP: ${EscapePathEngine.getProgress().totalScore}`;
+  }
+
   function draw(): void {
     const progress = EscapePathEngine.getProgress();
 
@@ -44,7 +62,7 @@ export function renderEscapePathPanel(): HTMLElement {
             <h3 class="escape-title">${t('escape.deprogramming_title', undefined, 'Breaking Mechanical Writing Habits')}</h3>
           </div>
           <div class="escape-telemetry-badge">
-            <span class="drill-mono">XP: ${progress.totalScore}</span>
+            <span class="drill-mono escape-xp">XP: ${progress.totalScore}</span>
           </div>
         </div>
 
@@ -54,11 +72,7 @@ export function renderEscapePathPanel(): HTMLElement {
 
         <div class="escape-mode-bar">
           <button type="button" class="ui-filter-pill btn-escape-mode-pill" style="width: 100%; justify-content: space-between;">
-            <span>${currentMode === 'radar'
-              ? t('escape.tab_radar', { done: progress.spottingCompleted.length, total: ESCAPE_SPOTTING_BANK.length }, `1. Calque Radar (${progress.spottingCompleted.length}/${ESCAPE_SPOTTING_BANK.length})`)
-              : currentMode === 'jigsaw'
-                ? t('escape.tab_jigsaw', { done: progress.jigsawCompleted.length, total: ESCAPE_JIGSAW_BANK.length }, `2. Chunk Jigsaw (${progress.jigsawCompleted.length}/${ESCAPE_JIGSAW_BANK.length})`)
-                : t('escape.tab_deslop', { done: progress.paraphraseCompleted.length, total: ESCAPE_PARAPHRASE_BANK.length }, `3. Naturalness Studio (${progress.paraphraseCompleted.length}/${ESCAPE_PARAPHRASE_BANK.length})`)}</span>
+            <span class="escape-mode-label">${modeLabel()}</span>
             <span>▾</span>
           </button>
         </div>
@@ -100,6 +114,10 @@ export function renderEscapePathPanel(): HTMLElement {
     else if (currentMode === 'jigsaw') renderJigsawMode(mount);
     else renderDeslopMode(mount);
 
+    bindSwipe(mount);
+  }
+
+  function bindSwipe(mount: HTMLElement): void {
     const card = mount.querySelector('.escape-exercise-card') as HTMLElement | null;
     if (card) {
       attachSwipeCard(card, {
@@ -157,7 +175,7 @@ export function renderEscapePathPanel(): HTMLElement {
           AcousticHaptics.chime();
           btn.classList.add('token-fault-hit');
           btn.innerHTML = `<span class="fault-struck">${tok.text}</span> → <span class="fault-fixed">${tok.replacement || 'Ø'}</span>`;
-          EscapePathEngine.markCompleted('spotting', item.id, 15);
+          complete('spotting', item.id, 15);
           feedbackCard.style.display = 'block';
           feedbackCard.innerHTML = `
             <div class="feedback-badge-good">${t('escape.trap_neutralized', undefined, '✓ L1 TRANSFER TRAP FIXED')}</div>
@@ -185,6 +203,11 @@ export function renderEscapePathPanel(): HTMLElement {
   }
 
   function renderJigsawMode(container: HTMLElement): void {
+    // Moving a tile replaces the card, so the new one needs its swipe again
+    const redrawJigsaw = () => {
+      renderJigsawMode(container);
+      bindSwipe(container);
+    };
     const item = ESCAPE_JIGSAW_BANK[jigsawIndex];
     const isDone = EscapePathEngine.getProgress().jigsawCompleted.includes(item.id);
 
@@ -245,7 +268,7 @@ export function renderEscapePathPanel(): HTMLElement {
         const idx = Number((btn as HTMLElement).dataset.idx);
         const tile = availableTiles.splice(idx, 1)[0];
         assembledTiles.push(tile);
-        renderJigsawMode(container);
+        redrawJigsaw();
       });
     });
 
@@ -256,7 +279,7 @@ export function renderEscapePathPanel(): HTMLElement {
         const idx = Number((btn as HTMLElement).dataset.idx);
         const tile = assembledTiles.splice(idx, 1)[0];
         availableTiles.push(tile);
-        renderJigsawMode(container);
+        redrawJigsaw();
       });
     });
 
@@ -265,7 +288,7 @@ export function renderEscapePathPanel(): HTMLElement {
       AcousticHaptics.tap();
       availableTiles = [];
       assembledTiles = [];
-      renderJigsawMode(container);
+      redrawJigsaw();
     });
 
     // Check button
@@ -276,7 +299,7 @@ export function renderEscapePathPanel(): HTMLElement {
 
       if (isMatch) {
         AcousticHaptics.chime();
-        EscapePathEngine.markCompleted('jigsaw', item.id, 20);
+        complete('jigsaw', item.id, 20);
         feedback.style.display = 'block';
         feedback.innerHTML = `
           <div class="feedback-badge-good">${t('escape.sequence_valid', undefined, '✓ NATURAL ENGLISH PHRASING')}</div>
@@ -362,7 +385,7 @@ export function renderEscapePathPanel(): HTMLElement {
       const result = EscapePathEngine.evaluateParaphrase(textarea.value, item);
       if (result.passed) {
         AcousticHaptics.chime();
-        EscapePathEngine.markCompleted('paraphrase', item.id, 25);
+        complete('paraphrase', item.id, 25);
         feedback.style.display = 'block';
         feedback.innerHTML = `
           <div class="feedback-badge-good">✓ ${result.feedback}</div>
