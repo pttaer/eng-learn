@@ -3199,6 +3199,8 @@ export const VI_DICTIONARY: TranslationDictionary = {
   'settings.skin_label': "Phong cách: {name}",
   'settings.skin_halo': "Vành sáng",
   'settings.skin_metro': "Tuyến tàu",
+  'settings.skin_slash': "Nét chém",
+  'tree.up_next': "Bài tiếp theo",
   'colloc.rated_undo': "Đã lưu đánh giá cụm từ",
   'lexicon.not_found': "Từ điển chưa có từ này. Bạn thử tra dạng gốc nhé, ví dụ \"go\" thay vì \"went\".",
   'lexicon.cannot_save': "Chưa có nghĩa để ôn",

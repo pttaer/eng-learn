@@ -29,7 +29,7 @@ import { withPreservedScroll } from '../core/preserve-scroll';
 import { icon } from '../utils/icons';
 import { Cefr, CEFR_ORDER, CEFR_LABELS } from '../core/cefr';
 import { I18n, t } from '../core/i18n';
-import { getAppSkin, setAppSkin } from '../core/app-skin';
+import { getAppSkin, nextAppSkin, setAppSkin } from '../core/app-skin';
 import { AccentThemeManager, ACCENT_THEMES, AccentThemeId } from '../core/accent-theme';
 import { FontManager, FONT_PRESETS, FontPresetId } from '../core/font-preset';
 import { isUnlockAllToolsEnabled, setUnlockAllTools } from '../core/progressive-guide';
@@ -38,6 +38,15 @@ import { attachWheelScrub } from '../core/gesture-kit';
 import { FloatingNote } from './floating-note';
 import { NotificationEngine } from '../core/notification-engine';
 import { illustration } from '../utils/illustrations';
+
+function skinLabelText(): string {
+  const names = {
+    halo: t('settings.skin_halo', undefined, 'Halo'),
+    metro: t('settings.skin_metro', undefined, 'Metro line'),
+    slash: t('settings.skin_slash', undefined, 'Slash'),
+  };
+  return t('settings.skin_label', { name: names[getAppSkin()] }, 'Style');
+}
 
 export class SettingsDossier {
   private root: HTMLElement;
@@ -274,7 +283,7 @@ export class SettingsDossier {
             <!-- Visual Style Toggle -->
             <button type="button" class="hud-btn btn-toggle-skin" style="min-height: var(--touch-target-min, 44px); padding: 10px 14px; justify-content: flex-start; font-weight: 600; gap: 10px;">
               ${icon('layers', 16)}
-              <span>${t('settings.skin_label', { name: getAppSkin() === 'metro' ? t('settings.skin_metro', undefined, 'Metro line') : t('settings.skin_halo', undefined, 'Halo') }, 'Style')}</span>
+              <span>${skinLabelText()}</span>
             </button>
 
             <!-- Motion Toggle -->
@@ -736,7 +745,7 @@ export class SettingsDossier {
     }
 
     const skinLabel = this.root.querySelector('.btn-toggle-skin span');
-    if (skinLabel) skinLabel.textContent = t('settings.skin_label', { name: getAppSkin() === 'metro' ? t('settings.skin_metro', undefined, 'Metro line') : t('settings.skin_halo', undefined, 'Halo') }, 'Style');
+    if (skinLabel) skinLabel.textContent = skinLabelText();
 
     const motionBtn = this.root.querySelector('.btn-toggle-motion');
     if (motionBtn) {
@@ -998,7 +1007,7 @@ export class SettingsDossier {
 
     // Visual Style Toggle
     if (target.closest('.btn-toggle-skin')) {
-      setAppSkin(getAppSkin() === 'metro' ? 'halo' : 'metro');
+      setAppSkin(nextAppSkin());
       AudioSynthesizer.play('click');
       HapticEngine.trigger('selection');
       this.patchAppearanceState();

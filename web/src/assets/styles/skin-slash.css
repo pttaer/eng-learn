@@ -1,0 +1,161 @@
+/* Visual style "slash": one strong colour with black and white, diagonal cuts, slanted display type.
+   Loud on the screens where you choose what to do, flat on the screens where you read and answer.
+   Shapes sit on ::before layers so focus rings on the real buttons are never clipped. */
+
+html[data-skin="slash"]:not([data-font="inter"], [data-font="jakarta"]) { --font-sans: 'Be Vietnam Pro', system-ui, sans-serif; }
+html[data-skin="slash"] {
+  --slash: #1238d6;
+  --slash-deep: #0b2596;
+  --slash-hi: #6fd6ff;
+  --slash-on: #fff;
+  --slash-echo: var(--slash-hi);
+  --slash-ink: #6fd6ff;
+  --slab: #1f1f22;
+  --slash-dots: radial-gradient(circle, rgba(0, 0, 0, 0.24) 1.5px, transparent 1.8px) 0 0 / 9px 9px;
+  --slash-type: 'Archivo', 'Be Vietnam Pro', system-ui, sans-serif;
+
+  --bg-canvas: #000; --bg-surface: #000; --bg-surface-modal: #121214; --bg-card: #000; --bg-surface-elevated: #232327;
+  --bg-sunk: #17171a; --bg-surface-sunk: #17171a; --bg-paper: #000;
+  --ink-primary: #fff; --ink-secondary: #e4e4ea; --ink-muted: #c6c6ce;
+  --border-subtle: #3c3c44;
+  --radius-btn: 4px; --radius-sm: 3px; --radius: 4px; --radius-md: 4px; --radius-lg: 4px; --radius-xl: 6px; --radius-squircle-sm: 4px; --radius-squircle-md: 4px;
+}
+html[data-skin="slash"][data-theme="light"] {
+  --slash-ink: #1238d6;
+  --slab: #ececf0;
+  --bg-canvas: #fff; --bg-surface: #fff; --bg-surface-modal: #fff; --bg-card: #fff; --bg-surface-elevated: #e9e9ef;
+  --bg-sunk: #f2f2f5; --bg-surface-sunk: #f2f2f5; --bg-paper: #fff;
+  --ink-primary: #000; --ink-secondary: #26262b; --ink-muted: #42424a;
+  --border-subtle: #cfcfd6;
+}
+/* The accent picked in Settings recolours the whole style. --slash-on is the text colour on --slash. */
+html[data-skin="slash"][data-accent-theme="gold"] { --slash: #ffd800; --slash-deep: #e3bc00; --slash-hi: #fff; --slash-ink: #ffd800; --slash-on: #000; --slash-echo: #ffd800; }
+html[data-skin="slash"][data-accent-theme="gold"][data-theme="light"] { --slash-ink: #6b5600; }
+html[data-skin="slash"][data-accent-theme="rose"] { --slash: #d4000f; --slash-deep: #96000b; --slash-hi: #fff; --slash-ink: #ff8a93; --slash-on: #fff; --slash-echo: #d4000f; }
+html[data-skin="slash"][data-accent-theme="rose"][data-theme="light"] { --slash-ink: #b0000c; }
+html[data-skin="slash"][data-accent-theme="emerald"] { --slash: #00704a; --slash-deep: #004d33; --slash-hi: #7df0c0; --slash-ink: #34d399; --slash-on: #fff; }
+html[data-skin="slash"][data-accent-theme="emerald"][data-theme="light"] { --slash-ink: #00603f; }
+html[data-skin="slash"][data-accent-theme="cyan"] { --slash: #006994; --slash-deep: #004a69; --slash-hi: #8ae3ff; --slash-ink: #6fd6ff; --slash-on: #fff; }
+html[data-skin="slash"][data-accent-theme="cyan"][data-theme="light"] { --slash-ink: #00587a; }
+html[data-skin="slash"][data-accent-theme="violet"] { --slash: #6a1fd0; --slash-deep: #491391; --slash-hi: #d9c2ff; --slash-ink: #cbb0ff; --slash-on: #fff; }
+html[data-skin="slash"][data-accent-theme="violet"][data-theme="light"] { --slash-ink: #6a1fd0; }
+html[data-skin="slash"] {
+  --accent: var(--slash-ink) !important; --accent-gold: var(--slash-ink) !important; --accent-star: var(--slash-ink) !important;
+  --accent-lavender: var(--slash-ink) !important; --accent-purple: var(--slash-ink) !important; --accent-amber: var(--slash-ink) !important;
+  --accent-cyan: var(--slash-ink) !important; --cyan: var(--slash-ink) !important; --focus-ring-inner: var(--slash-ink) !important;
+  --accent-gold-soft: color-mix(in srgb, var(--slash-ink) 16%, transparent) !important;
+  --accent-cyan-soft: color-mix(in srgb, var(--slash-ink) 16%, transparent) !important;
+}
+html[data-skin="slash"] {
+  --cta-bg: var(--slash) !important; --cta-bg-hover: var(--slash-deep); --cta-fg: var(--slash-on) !important;
+  --btn-active-bg: var(--slash) !important; --btn-active-fg: var(--slash-on) !important; --btn-active-border: var(--slash) !important;
+}
+html[data-skin="slash"][data-contrast="high"] { --slab: #000; --ink-secondary: #fff; --ink-muted: #fff; }
+html[data-skin="slash"][data-contrast="high"][data-theme="light"] { --slab: #fff; --ink-secondary: #000; --ink-muted: #000; }
+html[data-skin="slash"][data-contrast="high"] .ios-grouped-row { outline: 1px solid var(--ink-primary); }
+
+/* ---------- Colour band behind the top of the hub screens ---------- */
+html[data-skin="slash"]:has(.ios-hub-shell, .ios-back-bar, .today-slash) #app {
+  background: linear-gradient(var(--slash), var(--slash)) 0 0 / 100% calc(env(safe-area-inset-top, 0px) + 12px) no-repeat var(--bg-canvas) !important;
+}
+html[data-skin="slash"]:has(.today-slash) .hud-header { background: var(--slash) !important; border-color: transparent !important; box-shadow: 0 0 0 100vmax var(--slash); clip-path: inset(-100vh -100vw 0 -100vw); }
+html[data-skin="slash"]:has(.today-slash) :is(.hud-brand-title, .hud-brand-title *) { color: var(--slash-on) !important; font-family: var(--slash-type); font-weight: 800; }
+html[data-skin="slash"] :is(.ios-hub-header, .today-slash) { position: relative; isolation: isolate; }
+html[data-skin="slash"] :is(.ios-hub-header, .today-slash)::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  background: var(--slash-dots), var(--slash);
+}
+html[data-skin="slash"] .ios-hub-header { padding-bottom: 14px; margin-bottom: 14px; }
+html[data-skin="slash"] .ios-hub-header::before { inset: -18px -12px -14px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 22px)); }
+html[data-skin="slash"] .ios-hub-subtitle { color: var(--slash-on) !important; }
+
+html[data-skin="slash"] .ios-hub-title-row { flex-wrap: wrap; row-gap: 8px; }
+html[data-skin="slash"] .ios-hub-title { flex: 1 1 130px; max-width: fit-content; }
+
+/* Slanted title on a black plate */
+html[data-skin="slash"] :is(.ios-hub-title, .today-slash h1) { position: relative; isolation: isolate; width: fit-content; padding: 2px 16px 4px 12px !important; color: #fff !important; font-family: var(--slash-type); font-size: 32px; font-weight: 800; font-style: italic; line-height: 1.25; letter-spacing: -0.02em; transform: rotate(-3deg); }
+html[data-skin="slash"] :is(.ios-hub-title, .today-slash h1)::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #000; clip-path: polygon(0 9%, 100% 0, 96% 100%, 3% 93%); }
+@media (width < 375px) {
+  html[data-skin="slash"] :is(.ios-hub-title, .today-slash h1) { padding-right: 12px !important; font-size: 27px; }
+}
+html[data-skin="slash"] :is(.ios-hub-streak-pill, .ios-hub-help-btn, .ios-hub-menu-btn, .hud-header .btn-hud-drawer-menu) { background: #000 !important; color: #fff !important; border-color: #000 !important; }
+html[data-skin="slash"] .ios-hub-streak-pill * { color: inherit !important; }
+
+/* ---------- Today ---------- */
+/* The band runs to the screen edges; the workspace around it still blocks sideways scroll */
+html[data-skin="slash"] .skill-tree-view:has(.today-slash) { overflow-x: visible !important; }
+html[data-skin="slash"] .today-slash { padding: 0 0 4px !important; }
+.today-slash::before { inset: -20px -12px 34px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 34px), 0 100%); }
+.today-slash-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; }
+.today-slash-meta { margin-top: 12px !important; color: var(--slash-on); font-size: 16px; font-weight: 600; line-height: 1.4; }
+.today-burst { position: relative; isolation: isolate; width: 136px; height: 136px; display: flex; align-items: center; justify-content: center; color: #fff; text-align: center; }
+.today-burst::before,
+.today-burst::after { content: ''; position: absolute; inset: 0; z-index: -1; clip-path: polygon(50% 0, 62% 17%, 82% 8%, 82% 28%, 100% 38%, 87% 53%, 97% 74%, 77% 76%, 68% 97%, 50% 84%, 30% 100%, 25% 79%, 4% 78%, 13% 57%, 0 40%, 18% 30%, 16% 9%, 38% 17%); }
+.today-burst::before { background: #fff; transform: rotate(9deg); }
+.today-burst::after { background: #000; transform: scale(0.95); }
+.today-burst strong { font-family: var(--slash-type); font-size: 40px; font-weight: 800; font-style: italic; line-height: 0.95; letter-spacing: -0.04em; }
+.today-cards { list-style: none; display: grid; gap: 8px; margin: 14px 0 0 !important; }
+.today-cards .today-stop-btn { position: relative; isolation: isolate; min-height: 60px; padding: 10px 16px 10px 20px; flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; color: #fff; }
+.today-cards .today-stop::before,
+.today-cards .today-stop::after { display: none; }
+.today-cards .today-stop-btn::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #000; clip-path: polygon(0 5%, 100% 0, 97.5% 100%, 2.5% 95%); transition: transform 160ms var(--ease-snappy); }
+.today-cards .today-stop:nth-child(even) .today-stop-btn::before { clip-path: polygon(2.5% 0, 98% 6%, 100% 95%, 0 100%); }
+.today-cards .today-stop-btn:active::before { transform: translateX(8px); }
+.today-cards .today-stop-btn:focus-visible { outline: 3px solid var(--slash-on); outline-offset: 0; }
+.today-cards .today-stop-text { display: grid; gap: 3px; min-width: 0; flex: 1; }
+.today-cards .today-stop-name { font-family: var(--slash-type); font-size: 19px; font-weight: 700; font-style: italic; overflow-wrap: anywhere; }
+.today-cards .is-current { margin: 0 -4px; }
+.today-cards .is-current .today-stop-btn { min-height: 86px; color: #000; }
+.today-cards .is-current .today-stop-btn::before { background: var(--slash-hi); }
+.today-cards .is-current .today-stop-name { font-size: 25px; font-weight: 800; }
+.today-cards .today-up { font-size: 14px; font-weight: 700; line-height: 1.2; }
+.today-cards .is-done .today-stop-name { font-weight: 600; text-decoration: line-through; text-decoration-thickness: 2px; }
+.today-cards .today-stop-btn svg { flex-shrink: 0; }
+.today-clear { margin: 14px 0 0 !important; color: var(--slash-on); font-family: var(--slash-type); font-size: 28px; font-weight: 800; font-style: italic; }
+html[data-skin="slash"] .today-slash .btn-continue-workout { position: relative; isolation: isolate; margin: 18px 0 0; background: none !important; border: 0 !important; box-shadow: none !important; color: #000 !important; font-family: var(--slash-type); font-size: 21px !important; font-weight: 800; font-style: italic; min-height: 64px !important; }
+html[data-skin="slash"] .today-slash .btn-continue-workout::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 1; transform: none; background: #fff; clip-path: polygon(1.5% 8%, 99.5% 0, 97% 93%, 0 100%); }
+html[data-skin="slash"] .today-slash .btn-continue-workout::after { content: ''; display: block; position: absolute; inset: 7px -5px -7px 5px; z-index: -2; opacity: 1; transform: none; background: #000; clip-path: polygon(1.5% 8%, 99.5% 0, 97% 93%, 0 100%); }
+html[data-skin="slash"][data-theme="dark"] .today-slash .btn-continue-workout::after { background: var(--slash-echo); }
+
+/* ---------- Lists ---------- */
+html[data-skin="slash"] .ios-section-kicker { color: var(--ink-primary) !important; font-family: var(--slash-type); font-size: 16px; font-weight: 800; font-style: italic; }
+html[data-skin="slash"] .ios-grouped-list { background: none; border: 0; border-radius: 0; box-shadow: none !important; overflow: visible; display: grid; gap: 8px; }
+html[data-skin="slash"] .ios-grouped-row { position: relative; isolation: isolate; background: none !important; border: 0; box-shadow: none !important; padding-left: 12px; padding-right: 10px; }
+html[data-skin="slash"] .ios-grouped-row::after { display: none; }
+html[data-skin="slash"] .ios-grouped-row::before { content: ''; display: block; position: absolute; inset: 0 -4px; width: auto; height: auto; z-index: -1; opacity: 1; background: var(--slab); clip-path: polygon(0 0, 100% 5%, 98.5% 100%, 1% 95%); transition: transform 160ms var(--ease-snappy); }
+html[data-skin="slash"] .ios-grouped-row:nth-child(even)::before { clip-path: polygon(1.5% 5%, 99% 0, 100% 96%, 0 100%); }
+html[data-skin="slash"] .ios-grouped-row:active { transform: none; }
+html[data-skin="slash"] .ios-grouped-row:active::before { background: var(--slash); transform: translateX(8px); }
+html[data-skin="slash"] .ios-grouped-row:active :is(.ios-row-title, .ios-row-subtitle, .ios-row-value, .ios-row-chev) { color: var(--slash-on) !important; }
+html[data-skin="slash"] .ios-row-title { font-family: var(--slash-type); font-size: 20px; font-weight: 800; font-style: italic; }
+html[data-skin="slash"] .ios-row-icon { width: 44px; height: 44px; border: 0; border-radius: 0; background: var(--slash) !important; color: var(--slash-on) !important; clip-path: polygon(12% 0, 100% 8%, 90% 100%, 0 90%); }
+
+/* ---------- Bottom bar ---------- */
+html[data-skin="slash"] .hud-bottom-nav { background: #000 !important; border-top: 0 !important; }
+html[data-skin="slash"] .bnav-btn { position: relative; isolation: isolate; background: none !important; }
+html[data-skin="slash"] .bnav-btn :is(.bnav-icon, .bnav-icon svg, .bnav-label) { color: #fff !important; stroke: currentColor; }
+html[data-skin="slash"] .bnav-btn.is-active :is(.bnav-icon, .bnav-icon svg, .bnav-label) { color: var(--slash-on) !important; }
+html[data-skin="slash"] .bnav-btn.is-active::before { content: ''; display: block; position: absolute; inset: 0; width: auto; height: auto; z-index: -1; opacity: 1; background: var(--slash); clip-path: polygon(8% 0, 100% 7%, 92% 100%, 0 93%); transform: none; }
+html[data-skin="slash"] .bnav-btn:focus-visible { outline-color: #fff; outline-offset: -2px; }
+
+/* ---------- Study screens: colour in the title bar, flat below ---------- */
+html[data-skin="slash"] .ios-back-bar { position: relative; isolation: isolate; margin-bottom: 20px !important; }
+html[data-skin="slash"] .ios-back-bar::before { content: ''; position: absolute; inset: -20px -12px -10px; z-index: -1; background: var(--slash-dots), var(--slash); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), 0 100%); }
+html[data-skin="slash"] .ios-back-bar :is(button, .ios-back-label, svg) { color: var(--slash-on) !important; background: none !important; border-color: transparent !important; box-shadow: none !important; }
+html[data-skin="slash"] .ios-back-label { font-family: var(--slash-type); font-size: 21px; font-weight: 800; font-style: italic; white-space: normal; overflow: visible; }
+html[data-skin="slash"] .ios-back-bar button:focus-visible { outline-color: var(--slash-on); }
+
+/* Plain recall prompts get the full colour; a prompt with its own controls keeps the flat surface */
+html[data-skin="slash"] .card-face-front:not(:has(:is(input, textarea, select, canvas, .drill-option, .btn-play-audio))) { background: var(--slash-dots), var(--slash) !important; border-color: var(--slash) !important; --ink-primary: var(--slash-on); --ink-secondary: var(--slash-on); --ink-muted: var(--slash-on); --accent-gold: var(--slash-on) !important; --bg-surface-sunk: var(--slash-deep); --bg-sunk: var(--slash-deep); --bg-surface-elevated: var(--slash-deep); --border-subtle: color-mix(in srgb, var(--slash-on) 40%, transparent); }
+html[data-skin="slash"] .card-face-front:not(:has(:is(input, textarea, select, canvas, .drill-option, .btn-play-audio))) :is(.card-prompt-label, .telemetry-badge, .card-badge-status, .card-stimulus-text, .card-context-text, .card-ipa-text, .card-index-counter, .card-audio-btn) { color: var(--slash-on) !important; }
+html[data-skin="slash"] .card-face-front:not(:has(:is(input, textarea, select, canvas, .drill-option, .btn-play-audio))) .card-badge-status { background: #000 !important; color: #fff !important; }
+html[data-skin="slash"] .card-face-front:not(:has(:is(input, textarea, select, canvas, .drill-option, .btn-play-audio))) .card-stimulus-text { font-family: var(--slash-type); font-weight: 800 !important; font-style: italic; letter-spacing: -0.03em; padding: 40px 0 16px; }
+html[data-skin="slash"] .card-face-front:not(:has(:is(input, textarea, select, canvas, .drill-option, .btn-play-audio))) .card-reveal-btn { background: #fff !important; color: #000 !important; }
+
+/* ---------- Motion: one short diagonal cut on entry ---------- */
+@keyframes slash-band { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes slash-burst { from { transform: scale(0.3) rotate(-50deg); } to { transform: scale(0.95); } }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-skin="slash"]:not([data-motion="reduce"]) :is(.ios-hub-header, .today-slash, .ios-back-bar)::before { animation: slash-band 260ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  html[data-skin="slash"]:not([data-motion="reduce"]) .today-burst::after { animation: slash-burst 380ms cubic-bezier(0.34, 1.56, 0.64, 1) 80ms backwards; }
+}

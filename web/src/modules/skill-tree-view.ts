@@ -320,6 +320,33 @@ export class SkillTreeView {
         <span>${t('tree.today_cta', undefined, "Start today's workout")}</span> ${icon('arrowRight')}
       </button>`;
 
+    if (getAppSkin() === 'slash') {
+      return `
+      <section class="workout-banner today-slash">
+        <div class="today-slash-head">
+          <div>
+            <h1>${t('nav.today', undefined, 'Today')}</h1>
+            <p class="today-slash-meta">${level}${streak > 0 ? ` · ${streakText}` : ''}</p>
+          </div>
+          <div class="today-burst" role="img" aria-label="${done} ${t('tree.of_tasks', { n: total }, `of ${total} tasks`)}"><strong>${done}/${total}</strong></div>
+        </div>
+        <ol class="today-cards">
+          ${tasks.map((task, i) => `
+          <li class="today-stop ${task.ok ? 'is-done' : ''} ${i === current ? 'is-current' : ''}">
+            <button type="button" class="today-stop-btn" data-route="${task.route}">
+              <span class="today-stop-text">
+                ${i === current ? `<span class="today-up">${t('tree.up_next', undefined, 'Up next')}</span>` : ''}
+                <span class="today-stop-name">${task.label}</span>
+              </span>
+              ${icon(task.ok ? 'check' : 'chevronRight', 20)}
+            </button>
+          </li>`).join('')}
+        </ol>
+        ${left === 0 ? `<p class="today-clear">${t('tree.all_done', undefined, 'ALL DONE')}</p>` : ''}
+        ${cta}
+      </section>`;
+    }
+
     if (getAppSkin() === 'metro') {
       return `
       <section class="workout-banner today-metro">

@@ -3199,6 +3199,8 @@ export const EN_DICTIONARY: TranslationDictionary = {
   'settings.skin_label': "Style: {name}",
   'settings.skin_halo': "Halo",
   'settings.skin_metro': "Metro line",
+  'settings.skin_slash': "Slash",
+  'tree.up_next': "Up next",
   'colloc.rated_undo': "Collocation rated",
   'lexicon.not_found': "This word is not in the dictionary yet. Try its base form, for example \"go\" instead of \"went\".",
   'lexicon.cannot_save': "No meaning to review yet",
