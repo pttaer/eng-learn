@@ -378,7 +378,7 @@
     "level": "C1",
     "skill": "grammar",
     "stage": 2,
-    "prompt": "Choose the correct verb form:",
+    "prompt": "Choose the verb form that is correct in formal English:",
     "context": "The regulatory commission recommended that the pharmaceutical company ______ all clinical trial data immediately.",
     "options": [
       "discloses",
@@ -387,7 +387,7 @@
       "should have disclosed"
     ],
     "answer": 2,
-    "explanation": "Verbs of recommendation such as 'recommend that' take the subjunctive in the that-clause, using the base form 'disclose' regardless of the subject or tense.",
+    "explanation": "In formal English, 'recommend that' is followed by the base form of the verb (the subjunctive), whatever the subject or tense: 'that the company disclose'. In everyday British English you may also hear 'discloses' or 'should disclose'.",
     "vietnamese": "Ủy ban quản lý đề nghị hãng dược công khai ngay dữ liệu thử nghiệm lâm sàng. Với thức giả định (subjunctive) sau các động từ như 'recommend that', động từ trong mệnh đề phụ luôn ở dạng nguyên thể không chia ('disclose'), bất kể chủ ngữ là số ít hay số nhiều."
   },
   {

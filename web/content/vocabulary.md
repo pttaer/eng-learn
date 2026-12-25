@@ -66,7 +66,7 @@
 - **IPA**: /ˈwɔː.tər/
 - **Definition**: The clear liquid that we drink.
 - **Vietnamese**: nước
-- **Context**: Can I have a glass of water, please?
+- **Context**: I drink a lot of water when it's hot.
 - **CEFR Rank**: A1
 - **Collocates**: drink water, a glass of water, cold water
 - **Synonyms**: -
@@ -474,7 +474,7 @@
 - **IPA**: /hɒt/
 - **Definition**: Very warm; the opposite of cold.
 - **Vietnamese**: nóng
-- **Context**: Be careful! The soup is very hot.
+- **Context**: This tea is too hot. I'll drink it later.
 - **CEFR Rank**: A1
 - **Collocates**: hot water, a hot day, hot tea
 - **Synonyms**: boiling
