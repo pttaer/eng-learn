@@ -2,68 +2,46 @@ import { AudioSynthesizer } from './audio-synthesizer';
 import { ParticleCanvas } from './particle-canvas';
 import { t } from './i18n';
 import { backStack } from './back-stack';
+import { openBottomSheet } from './mobile-ui-kit';
 
 export interface TourStep {
+  /** Text comes from tour.<id>_title and tour.<id>_desc */
+  id: string;
   target: string;
-  fallbackTarget?: string;
   title: string;
   desc: string;
-  badge?: string;
-  route?: string;
 }
 
+/**
+ * One step per main tab. Skills and Words open as the learner practises, so start() keeps
+ * only the tabs on screen; while some are still closed, Today uses the "locked" text.
+ */
 export const TOUR_STEPS: TourStep[] = [
   {
-    target: '.hud-desktop-nav, .hud-bottom-nav, .hud-telemetry-cluster',
-    fallbackTarget: '.hud-brand-title',
-    title: 'Simple 4-Tab Navigation',
-    desc: 'Switch directly between Today, Skills, Words, and your Profile & Progress without digging through menus.',
-    badge: 'NAVIGATION',
-    route: 'tree'
+    id: 'today',
+    target: '.bnav-tree, .hud-nav-tab[data-route="tree"]',
+    title: 'Today: start here',
+    desc: 'Your short tasks for the day are here. Do the first one, then the next.'
   },
   {
-    target: '.workout-banner',
-    fallbackTarget: '#workout-banner',
-    title: "Today's Short Workout",
-    desc: 'Three focused daily tasks tailored to your level: vocab review, copywork, and a quick speaking round.',
-    badge: 'DAILY PLAN',
-    route: 'tree'
+    id: 'skills',
+    target: '.bnav-skills, .hud-nav-tab[data-route="skills"]',
+    title: 'Skills: pick what to practise',
+    desc: 'Reading, listening, writing and speaking, whenever you want extra practice.'
   },
   {
-    target: '.constellation-container',
-    fallbackTarget: '.mobile-skill-deck, #constellation-svg',
-    title: 'Learning Roadmap',
-    desc: 'Switch between the simple Skill Grid and full interactive Star Map as you build mastery step by step.',
-    badge: 'ROADMAP',
-    route: 'tree'
+    id: 'words',
+    target: '.bnav-words, .hud-nav-tab[data-route="words"]',
+    title: 'Words: review what you learn',
+    desc: 'Your flashcards, phrases and grammar. Words come back just before you forget them.'
   },
   {
-    target: '.constellation-node[data-node-id="voc-1"]',
-    fallbackTarget: '.deck-branch-card, .constellation-node',
-    title: 'Skill Nodes & Practice',
-    desc: 'Tap any skill group or node to see what it trains and jump straight into a short session.',
-    badge: 'TOPICS',
-    route: 'tree'
-  },
-  {
-    target: '.branches-summary-grid',
-    fallbackTarget: '.deck-carousel-track, .constellation-footer-grid',
-    title: 'Core Areas Unlocked Gradually',
-    desc: 'Start with Vocabulary and Core Skills first; Grammar, Mediation, Analytics, and Exam tools appear as you practice.',
-    badge: 'DISCIPLINES',
-    route: 'tree'
-  },
-  {
-    target: '.hud-actions',
-    fallbackTarget: '.btn-settings, .bnav-me',
-    title: 'Theme, Audio & Backups',
-    desc: 'Customize light/dark mode, interface language, focus sound, and export or restore your local backup anytime.',
-    badge: 'PREFERENCES',
-    route: 'tree'
+    id: 'me',
+    target: '.bnav-me, .hud-nav-tab[data-route="me"]',
+    title: 'Me: progress and settings',
+    desc: 'See how you are doing, change your level or language, and save a backup. You can replay this tour from Settings.'
   }
 ];
-
-export const ONBOARDING_TOUR_STEPS = TOUR_STEPS;
 
 export class SpotlightTour {
   private static overlay: HTMLElement | null = null;
@@ -73,13 +51,14 @@ export class SpotlightTour {
   private static currentTargetEl: HTMLElement | null = null;
   private static currentStepIndex = 0;
   private static active = false;
-  private static steps: TourStep[] = ONBOARDING_TOUR_STEPS;
+  private static steps: TourStep[] = TOUR_STEPS;
   private static boundKeyHandler: ((e: KeyboardEvent) => void) | null = null;
   private static boundResizeHandler: (() => void) | null = null;
   private static boundScrollHandler: (() => void) | null = null;
   private static scrollDebounceTimer: any = null;
 
   public static readonly STORAGE_KEY = 'eng_onboarding_completed';
+  private static readonly OFFERED_KEY = 'eng_tour_offered';
 
   public static isCompleted(): boolean {
     if (typeof localStorage === 'undefined') return false;
@@ -99,6 +78,24 @@ export class SpotlightTour {
         localStorage.removeItem(this.STORAGE_KEY);
       }
     } catch {}
+  }
+
+  /** Ask a new learner once, right after onboarding, if they want the tour. */
+  public static offerOnce(): void {
+    try {
+      if (this.active || this.isCompleted() || localStorage.getItem(this.OFFERED_KEY) === 'true') return;
+      localStorage.setItem(this.OFFERED_KEY, 'true');
+    } catch {
+      return;
+    }
+    openBottomSheet({
+      title: t('tour.offer_title', undefined, 'Want a quick look around?'),
+      subtitle: t('tour.offer_desc', undefined, 'It takes about 20 seconds.'),
+      items: [
+        { id: 'tour-start', label: t('tour.offer_yes', undefined, 'Show me around'), onSelect: () => this.start(true) },
+        { id: 'tour-later', label: t('tour.offer_no', undefined, 'Not now'), subtitle: t('tour.offer_no_hint', undefined, 'You can find it later in Settings.'), onSelect: () => {} }
+      ]
+    });
   }
 
   public static isOpen(): boolean {
@@ -128,9 +125,7 @@ export class SpotlightTour {
         <div class="tour-card" id="tourCard">
           <div class="tour-card-header">
             <div class="tour-step-badge" id="tourStepBadge">
-            <span class="tour-step-pill" id="tourStepPill">${t('tour.step_badge', { step: 1, total: 6 }, 'Step 1 of 6')}</span>
-            <span class="tour-step-divider" id="tourStepDivider" aria-hidden="true">·</span>
-            <span class="tour-step-kicker" id="tourStepKicker" style="display: none;"></span>
+            <span class="tour-step-pill" id="tourStepPill">${t('tour.step_badge', { step: 1, total: 4 }, 'Step 1 of 4')}</span>
           </div>
             <button class="tour-card-close" id="tourCloseBtn" aria-label="${t('tour.close_title', undefined, 'Close Spotlight Tour (Esc)')}" title="${t('tour.close_title', undefined, 'Close (Esc)')}">✕</button>
           </div>
@@ -139,12 +134,12 @@ export class SpotlightTour {
           <div class="tour-card-footer">
             <div class="tour-progress-hud">
               <div class="tour-mini-track">
-                <div class="tour-mini-bar" id="tourMiniBar" style="width: 16.6%;"></div>
+                <div class="tour-mini-bar" id="tourMiniBar" style="width: 25%;"></div>
               </div>
-              <span class="tour-step-count" id="tourStepCount">1 / 6</span>
+              <span class="tour-step-count" id="tourStepCount">1 / 4</span>
             </div>
             <div class="tour-card-actions">
-              <button class="ctrl" id="tourPrevBtn" style="display: none;">${t('tour.btn_prev', undefined, '← Previous')}</button>
+              <button class="ctrl" id="tourPrevBtn" hidden>${t('tour.btn_prev', undefined, '← Previous')}</button>
               <button class="ctrl" id="tourSkipBtn">${t('tour.btn_skip', undefined, 'Skip')}</button>
               <button class="ctrl ctrl-primary" id="tourNextBtn">${t('tour.btn_next', undefined, 'Next →')}</button>
             </div>
@@ -188,13 +183,8 @@ export class SpotlightTour {
     this.initDOM();
     if (!this.overlay) return;
 
-    // Navigate to constellation tree route if needed (allow async hashchange settle to re-measure targets)
-    const navigated = window.location.hash !== '#tree' && window.location.hash !== '';
-    if (navigated) {
+    if (window.location.hash !== '#tree' && window.location.hash !== '') {
       window.location.hash = '#tree';
-      window.setTimeout(() => {
-        if (this.active) this.renderCurrentStep();
-      }, 90);
     }
 
     this.currentStepIndex = 0;
@@ -224,6 +214,18 @@ export class SpotlightTour {
     window.addEventListener('scroll', this.boundScrollHandler, { passive: true, capture: true });
 
     AudioSynthesizer.play('tour-step');
+    this.showFirstStep();
+  }
+
+  /** Opening from another screen: wait for the tabs to be drawn before pointing at them. */
+  private static showFirstStep(triesLeft = 20): void {
+    if (!this.active) return;
+    const visible = TOUR_STEPS.filter(step => this.getTargetElement(step));
+    if (visible.length === 0 && triesLeft > 0) {
+      window.setTimeout(() => this.showFirstStep(triesLeft - 1), 50);
+      return;
+    }
+    this.steps = visible.length > 0 ? visible : TOUR_STEPS;
     this.renderCurrentStep();
   }
 
@@ -313,15 +315,9 @@ export class SpotlightTour {
   }
 
   private static getTargetElement(step: TourStep): HTMLElement | null {
-    try {
-      let el = document.querySelector(step.target) as HTMLElement | null;
-      if (!el && step.fallbackTarget) {
-        el = document.querySelector(step.fallbackTarget) as HTMLElement | null;
-      }
-      return el;
-    } catch {
-      return null;
-    }
+    // The same tab exists in the phone bar and the wide-screen bar; only one is shown
+    return Array.from(document.querySelectorAll<HTMLElement>(step.target))
+      .find(el => el.getClientRects().length > 0) ?? null;
   }
 
   private static renderCurrentStep(): void {
@@ -331,30 +327,19 @@ export class SpotlightTour {
     const totalSteps = this.steps.length;
     const stepNumber = this.currentStepIndex + 1;
 
-    // Update Step Badge & Header Meta
-    const badgeEl = this.overlay.querySelector('#tourStepBadge') as HTMLElement | null;
-    const pillEl = this.overlay.querySelector('#tourStepPill') as HTMLElement | null;
-    const kickerEl = this.overlay.querySelector('#tourStepKicker') as HTMLElement | null;
-    const dividerEl = this.overlay.querySelector('#tourStepDivider') as HTMLElement | null;
+    const pillEl = this.overlay.querySelector('#tourStepPill');
+    if (pillEl) pillEl.textContent = t('tour.step_of', { current: stepNumber, total: totalSteps }, `Step ${stepNumber} of ${totalSteps}`);
 
-    const stepLabel = t('tour.step_of', { current: stepNumber, total: totalSteps }, `Step ${stepNumber} of ${totalSteps}`);
-    const badgeText = step.badge ? t('tour.badge_' + step.badge.toLowerCase().replace(/[^a-z0-9]+/g, '_'), undefined, step.badge) : '';
-
-    if (pillEl && kickerEl) {
-      pillEl.textContent = stepLabel;
-      kickerEl.textContent = badgeText;
-      kickerEl.style.display = badgeText ? 'inline' : 'none';
-      if (dividerEl) dividerEl.style.display = badgeText ? 'inline' : 'none';
-    } else if (badgeEl) {
-      badgeEl.textContent = badgeText ? `${stepLabel} · ${badgeText}` : stepLabel;
-    }
-
-    // Update Title & Desc
     const titleEl = this.overlay.querySelector('#tourTitle');
-    if (titleEl) titleEl.textContent = t(`tour.step${stepNumber}_title`, undefined, step.title);
+    if (titleEl) titleEl.textContent = t(`tour.${step.id}_title`, undefined, step.title);
 
     const descEl = this.overlay.querySelector('#tourDesc');
-    if (descEl) descEl.textContent = t(`tour.step${stepNumber}_desc`, undefined, step.desc);
+    if (descEl) {
+      const tabsLocked = step.id === 'today' && totalSteps < TOUR_STEPS.length;
+      descEl.textContent = tabsLocked
+        ? t('tour.today_desc_locked', undefined, 'Your short tasks for the day are here. More tabs, such as Skills and Words, open as you practise.')
+        : t(`tour.${step.id}_desc`, undefined, step.desc);
+    }
 
     // Update Mini Progress Bar HUD
     const miniBar = this.overlay.querySelector('#tourMiniBar') as HTMLElement | null;
@@ -371,7 +356,7 @@ export class SpotlightTour {
     // Navigation buttons state
     const prevBtn = this.overlay.querySelector('#tourPrevBtn') as HTMLElement | null;
     if (prevBtn) {
-      prevBtn.style.display = this.currentStepIndex === 0 ? 'none' : 'inline-flex';
+      prevBtn.hidden = this.currentStepIndex === 0;
       prevBtn.textContent = t('tour.btn_prev', undefined, '← Previous');
     }
 
@@ -418,6 +403,7 @@ export class SpotlightTour {
 
     // If target element is hidden, detached, or zero-sized: center card and hide spotlight
     if (!rect || rect.width === 0 || rect.height === 0) {
+      this.overlay?.classList.add('no-target');
       spotlight.style.display = 'none';
       arrow.style.display = 'none';
       card.style.top = `${Math.min(maxTop, Math.max(minTop, (window.innerHeight - cardHeight) / 2))}px`;
@@ -425,6 +411,7 @@ export class SpotlightTour {
       return;
     }
 
+    this.overlay?.classList.remove('no-target');
     spotlight.style.display = 'block';
     arrow.style.display = 'block';
     if (targetEl) {

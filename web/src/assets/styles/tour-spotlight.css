@@ -13,9 +13,7 @@
   pointer-events: none;
   visibility: hidden;
   opacity: 0;
-  background: var(--modal-backdrop, rgba(5, 7, 13, 0.78));
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  /* No blur or tint here: it would hide the tab being shown. The spotlight's shadow dims the rest. */
   transition: opacity 0.2s ease;
   will-change: opacity;
 }
@@ -24,6 +22,11 @@
   visibility: visible;
   opacity: 1;
   pointer-events: auto;
+}
+
+/* Nothing to point at: dim the whole screen instead */
+.tour-overlay.no-target {
+  background: var(--modal-backdrop, rgba(5, 7, 13, 0.78));
 }
 
 /* Elevated target element above frosted overlay */
@@ -214,7 +217,7 @@
   -webkit-backdrop-filter: blur(16px);
   border: 1.5px solid var(--accent-gold);
   border-radius: var(--radius-squircle-md, 16px);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); /* short enough not to reach the tab below */
   padding: 16px 20px;
   display: flex;
   flex-direction: column;
@@ -398,6 +401,10 @@
 }
 
 /* Tour Action Controls */
+.tour-card-actions .ctrl[hidden] {
+  display: none !important;
+}
+
 .tour-card-actions {
   display: flex;
   align-items: center;
@@ -517,7 +524,8 @@
 
   .tour-card-actions {
     display: grid !important;
-    grid-template-columns: repeat(3, 1fr) !important;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
     width: 100% !important;
     gap: 8px !important;
   }

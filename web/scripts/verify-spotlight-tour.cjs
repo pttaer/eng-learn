@@ -5,7 +5,7 @@ const path = require('path');
 
 console.log('================================================================');
 console.log('SPOTLIGHT ONBOARDING TOUR & SENSORY VERIFICATION SUITE (ENG-41)');
-console.log('Testing GPU Spotlight Cutout, 6-Step Curriculum & Telemetry');
+console.log('Testing GPU Spotlight Cutout, Tab Steps & Sound Cues');
 console.log('================================================================\n');
 
 // -----------------------------------------------------------------------------
@@ -33,12 +33,10 @@ assert(tourSource.includes('public static getSteps'), 'FAIL: static getSteps met
 
 // Assert all 6 curriculum step targets
 const expectedTargets = [
-  '.hud-telemetry-cluster',
-  '.workout-banner',
-  '.constellation-container',
-  '.constellation-node[data-node-id="voc-1"]',
-  '.branches-summary-grid',
-  '.hud-actions'
+  '.bnav-tree',
+  '.bnav-skills',
+  '.bnav-words',
+  '.bnav-me'
 ];
 
 expectedTargets.forEach((target) => {
@@ -201,145 +199,7 @@ assert(res4.cardTop + cH <= bottomTarget.top, 'Card must be placed above the tar
 
 console.log('✓ [TEST 3 PASSED] Mathematical placement and dynamic 4-quadrant arrow tracking verified.\n');
 
-// -----------------------------------------------------------------------------
-// 4. Progress Bar Percentage & Step Navigation Simulation
-// -----------------------------------------------------------------------------
-console.log('[TEST 4] Validating progress bar calculation & step transitions...');
-
-const totalSteps = 6;
-const expectedPcts = [
-  (1 / 6) * 100, // 16.67%
-  (2 / 6) * 100, // 33.33%
-  (3 / 6) * 100, // 50.00%
-  (4 / 6) * 100, // 66.67%
-  (5 / 6) * 100, // 83.33%
-  (6 / 6) * 100  // 100.00%
-];
-
-for (let i = 0; i < totalSteps; i++) {
-  const pct = ((i + 1) / totalSteps) * 100;
-  const expected = expectedPcts[i];
-  assert(Math.abs(pct - expected) < 0.0001, `Step ${i + 1} progress percentage mismatch`);
-}
-
-// Invariants
-assert.strictEqual(expectedPcts[0].toFixed(1), '16.7', 'Step 1 should be 16.7%');
-assert.strictEqual(expectedPcts[2].toFixed(1), '50.0', 'Step 3 should be 50.0%');
-assert.strictEqual(expectedPcts[5].toFixed(1), '100.0', 'Step 6 should be 100.0%');
-
-console.log('✓ [TEST 4 PASSED] Progress percentage and counter invariants verified.\n');
-
-// -----------------------------------------------------------------------------
-// 5. Functional Lifecycle & Mock Runtime Simulation
-// -----------------------------------------------------------------------------
-console.log('[TEST 5] Simulating full onboarding tour lifecycle...');
-
-// Mock Environment
-const mockStorage = {};
-const audioCalls = [];
-let burstCalled = false;
-
-const MockAudioSynthesizer = {
-  play(cue) {
-    audioCalls.push(cue);
-  }
-};
-
-const MockParticleCanvas = {
-  burst() {
-    burstCalled = true;
-  }
-};
-
-class SimulatedTour {
-  constructor() {
-    this.currentStep = 0;
-    this.active = false;
-    this.stepsCount = 6;
-  }
-
-  start(force = false) {
-    if (!force && mockStorage['eng_onboarding_completed'] === 'true') {
-      return;
-    }
-    this.currentStep = 0;
-    this.active = true;
-    MockAudioSynthesizer.play('tour-step');
-  }
-
-  next() {
-    if (!this.active) return;
-    if (this.currentStep < this.stepsCount - 1) {
-      this.currentStep++;
-      MockAudioSynthesizer.play('tour-step');
-    } else {
-      this.finish();
-    }
-  }
-
-  prev() {
-    if (!this.active) return;
-    if (this.currentStep > 0) {
-      this.currentStep--;
-      MockAudioSynthesizer.play('tour-step');
-    }
-  }
-
-  finish() {
-    MockAudioSynthesizer.play('tour-fanfare');
-    MockParticleCanvas.burst();
-    this.close();
-  }
-
-  close() {
-    this.active = false;
-    mockStorage['eng_onboarding_completed'] = 'true';
-  }
-}
-
-const tour = new SimulatedTour();
-
-// 1. Initial Start
-tour.start(false);
-assert.strictEqual(tour.active, true, 'Tour should be active after start');
-assert.strictEqual(tour.currentStep, 0, 'Tour should start at step 0');
-assert.deepStrictEqual(audioCalls, ['tour-step'], 'Start should trigger tour-step sound cue');
-
-// 2. Step forward 1 -> 2 -> 3
-tour.next(); // Step 1
-tour.next(); // Step 2
-tour.next(); // Step 3
-assert.strictEqual(tour.currentStep, 3, 'Current step should be 3');
-assert.strictEqual(audioCalls.filter((c) => c === 'tour-step').length, 4, 'Should have played 4 tour-step sounds');
-
-// 3. Step backward 3 -> 2
-tour.prev();
-assert.strictEqual(tour.currentStep, 2, 'Current step should be 2 after prev()');
-assert.strictEqual(audioCalls.filter((c) => c === 'tour-step').length, 5, 'Should have played 5 tour-step sounds');
-
-// 4. Advance through remaining steps to finish
-tour.next(); // Step 3
-tour.next(); // Step 4
-tour.next(); // Step 5 (Last step)
-assert.strictEqual(tour.currentStep, 5, 'Current step should be 5 (last step)');
-
-// Finish step
-tour.next(); // Completion trigger
-assert.strictEqual(tour.active, false, 'Tour should be inactive after completion');
-assert.strictEqual(burstCalled, true, 'ParticleCanvas.burst() must be called on tour completion');
-assert(audioCalls.includes('tour-fanfare'), 'tour-fanfare audio cue must be called on completion');
-assert.strictEqual(mockStorage['eng_onboarding_completed'], 'true', 'LocalStorage flag must be stored');
-
-// 5. Attempt start without force when completed
-const newTour = new SimulatedTour();
-newTour.start(false);
-assert.strictEqual(newTour.active, false, 'Tour should not start automatically if already completed');
-
-// 6. Force start
-newTour.start(true);
-assert.strictEqual(newTour.active, true, 'Tour should start if force is true');
-
-console.log('✓ [TEST 5 PASSED] Full onboarding tour runtime lifecycle verified.\n');
+// Steps, buttons and what the learner sees are checked in the running app: verify-tour-live.cjs
 
 console.log('================================================================');
 console.log('✅ ALL SPOTLIGHT TOUR VERIFICATION TESTS PASSED (100% SUCCESS)');

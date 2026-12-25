@@ -257,7 +257,7 @@ class App {
     if (initialHash === '#placement' || initialHash === '#quiz' || initialHash === '#mistakes') {
       setTimeout(() => openDeepLinkModal(initialHash), 300);
     } else if (!StorageManager.isPlacementDone()) {
-      setTimeout(() => OnboardingCheckin.open(), 300);
+      setTimeout(() => OnboardingCheckin.open(() => setTimeout(() => SpotlightTour.offerOnce(), 500)), 300);
     }
   }
 

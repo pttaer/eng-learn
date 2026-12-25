@@ -3642,8 +3642,7 @@ body.zen-active,
 .hud-status-dialog,
 .hud-confirm-dialog,
 #ielts-confirm-dialog,
-#skill-node-modal,
-.tour-overlay.open {
+#skill-node-modal {
   background: var(--modal-backdrop, rgba(5, 7, 13, 0.78)) !important;
   backdrop-filter: blur(12px) !important;
   -webkit-backdrop-filter: blur(12px) !important;
