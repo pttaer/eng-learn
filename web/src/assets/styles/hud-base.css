@@ -1779,7 +1779,7 @@ body.zen-active,
   }
 
   .zen-floating-pill {
-    top: 14px !important;
+    top: calc(14px + env(safe-area-inset-top, 0px)) !important;
     padding: 8px 16px !important;
     gap: 8px !important;
     transform: translate(-50%, 0) !important;

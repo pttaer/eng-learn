@@ -1,4 +1,5 @@
 import { AudioSynthesizer } from './audio-synthesizer';
+import { backStack } from './back-stack';
 import { t } from './i18n';
 
 export type ZenChangeListener = (active: boolean) => void;
@@ -31,6 +32,7 @@ export class ZenMode {
   private static boundMouseMoveHandler: ((e: MouseEvent) => void) | null = null;
   private static boundTouchStartHandler: ((e: TouchEvent) => void) | null = null;
   private static boundFullscreenHandler: (() => void) | null = null;
+  private static boundVisibilityHandler: (() => void) | null = null;
   private static wasFullscreen: boolean = false;
   private static pillElement: HTMLElement | null = null;
   private static hotzoneElement: HTMLElement | null = null;
@@ -68,6 +70,16 @@ export class ZenMode {
         }
       };
       document.addEventListener('fullscreenchange', this.boundFullscreenHandler);
+    }
+
+    // The background tone must not keep playing with the phone locked or another app open
+    if (typeof document !== 'undefined') {
+      this.boundVisibilityHandler = () => {
+        if (!this.active) return;
+        if (document.visibilityState === 'hidden') AudioSynthesizer.stopFocusHum();
+        else AudioSynthesizer.startFocusHum();
+      };
+      document.addEventListener('visibilitychange', this.boundVisibilityHandler);
     }
 
     this.initialized = true;
@@ -108,11 +120,13 @@ export class ZenMode {
     this.applyDOMClasses(this.active);
 
     if (this.active) {
+      backStack.push('zen-mode', () => { this.setZenMode(false); });
       AudioSynthesizer.startFocusHum();
       this.playAudioSafe('absorb');
       this.mountFloatingRescuePill();
       this.requestFullscreenSafe();
     } else {
+      backStack.remove('zen-mode');
       AudioSynthesizer.stopFocusHum();
       this.playAudioSafe('click');
       this.unmountFloatingRescuePill();
@@ -402,6 +416,11 @@ export class ZenMode {
     if (this.boundFullscreenHandler && typeof document !== 'undefined') {
       document.removeEventListener('fullscreenchange', this.boundFullscreenHandler);
       this.boundFullscreenHandler = null;
+    }
+
+    if (this.boundVisibilityHandler && typeof document !== 'undefined') {
+      document.removeEventListener('visibilitychange', this.boundVisibilityHandler);
+      this.boundVisibilityHandler = null;
     }
 
     if (this.chordTimer) {
