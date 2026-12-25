@@ -36,8 +36,8 @@ export const ACCENT_THEMES: Record<AccentThemeId, AccentThemeConfig> = {
     swatch: '#34d399',
     accent: '#34d399',
     accentSoft: 'rgba(52, 211, 153, 0.16)',
-    accentLight: '#059669',
-    accentSoftLight: 'rgba(5, 150, 105, 0.12)',
+    accentLight: '#065f46',
+    accentSoftLight: 'rgba(6, 95, 70, 0.12)',
     accentStar: '#6ee7b7',
     accentStarGlow: 'rgba(110, 231, 183, 0.45)'
   },
@@ -47,8 +47,8 @@ export const ACCENT_THEMES: Record<AccentThemeId, AccentThemeConfig> = {
     swatch: '#38bdf8',
     accent: '#38bdf8',
     accentSoft: 'rgba(56, 189, 248, 0.16)',
-    accentLight: '#0284c7',
-    accentSoftLight: 'rgba(2, 132, 199, 0.12)',
+    accentLight: '#075985',
+    accentSoftLight: 'rgba(7, 89, 133, 0.12)',
     accentStar: '#7dd3fc',
     accentStarGlow: 'rgba(125, 211, 252, 0.45)'
   },
@@ -58,8 +58,8 @@ export const ACCENT_THEMES: Record<AccentThemeId, AccentThemeConfig> = {
     swatch: '#fbbf24',
     accent: '#fbbf24',
     accentSoft: 'rgba(251, 191, 36, 0.16)',
-    accentLight: '#d97706',
-    accentSoftLight: 'rgba(217, 119, 6, 0.12)',
+    accentLight: '#92400e',
+    accentSoftLight: 'rgba(146, 64, 14, 0.12)',
     accentStar: '#fde68a',
     accentStarGlow: 'rgba(253, 230, 138, 0.45)'
   },
@@ -69,8 +69,8 @@ export const ACCENT_THEMES: Record<AccentThemeId, AccentThemeConfig> = {
     swatch: '#fb7185',
     accent: '#fb7185',
     accentSoft: 'rgba(251, 113, 133, 0.16)',
-    accentLight: '#e11d48',
-    accentSoftLight: 'rgba(225, 29, 72, 0.12)',
+    accentLight: '#be123c',
+    accentSoftLight: 'rgba(190, 18, 60, 0.12)',
     accentStar: '#fda4af',
     accentStarGlow: 'rgba(253, 164, 175, 0.45)'
   },
@@ -80,8 +80,8 @@ export const ACCENT_THEMES: Record<AccentThemeId, AccentThemeConfig> = {
     swatch: '#c084fc',
     accent: '#c084fc',
     accentSoft: 'rgba(192, 132, 252, 0.16)',
-    accentLight: '#7c3aed',
-    accentSoftLight: 'rgba(124, 58, 237, 0.12)',
+    accentLight: '#6d28d9',
+    accentSoftLight: 'rgba(109, 40, 217, 0.12)',
     accentStar: '#d8b4fe',
     accentStarGlow: 'rgba(216, 180, 254, 0.45)'
   }
