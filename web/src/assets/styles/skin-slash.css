@@ -120,7 +120,7 @@ html[data-skin="slash"][data-theme="dark"] .today-slash .btn-continue-workout::a
 
 /* ---------- Lists ---------- */
 html[data-skin="slash"] .ios-section-kicker { color: var(--ink-primary) !important; font-family: var(--slash-type); font-size: 16px; font-weight: 800; font-style: italic; }
-html[data-skin="slash"] .ios-grouped-list { background: none; border: 0; border-radius: 0; box-shadow: none !important; overflow: visible; display: grid; gap: 8px; }
+html[data-skin="slash"] .ios-grouped-list { background: none; border: 0; border-radius: 0; box-shadow: none !important; overflow: visible; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 html[data-skin="slash"] .ios-grouped-row { position: relative; isolation: isolate; background: none !important; border: 0; box-shadow: none !important; padding-left: 12px; padding-right: 10px; }
 html[data-skin="slash"] .ios-grouped-row::after { display: none; }
 html[data-skin="slash"] .ios-grouped-row::before { content: ''; display: block; position: absolute; inset: 0 -4px; width: auto; height: auto; z-index: -1; opacity: 1; background: var(--slab); clip-path: polygon(0 0, 100% 5%, 98.5% 100%, 1% 95%); transition: transform 160ms var(--ease-snappy); }

@@ -2048,8 +2048,9 @@ body.zen-active,
     left: 0;
     right: 0;
     z-index: var(--z-bottom-nav, 400);
-    height: 60px;
-    height: calc(var(--bottom-nav-height, 56px) + env(safe-area-inset-bottom, 0px));
+    /* Grows when large text wraps; HeaderHUD publishes the real height */
+    height: auto;
+    min-height: calc(56px + env(safe-area-inset-bottom, 0px));
     padding-bottom: env(safe-area-inset-bottom, 0px);
     background: rgba(8, 10, 15, 0.86);
     backdrop-filter: blur(18px);
@@ -2074,7 +2075,7 @@ body.zen-active,
     flex: 1;
     min-width: 48px;
     min-height: 48px;
-    height: 48px;
+    height: auto;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -2086,7 +2087,7 @@ body.zen-active,
     font-family: var(--font-sans);
     text-decoration: none;
     cursor: pointer;
-    padding: 2px 4px;
+    padding: 5px 4px;
     gap: 2px;
     transition: color 0.14s ease;
     touch-action: manipulation;
@@ -2105,8 +2106,6 @@ body.zen-active,
     font-weight: 600;
     letter-spacing: 0;
     text-transform: none;
-    white-space: nowrap;
-    overflow: hidden;
     max-width: 100%;
     text-align: center;
     line-height: 1.15;
@@ -4128,6 +4127,8 @@ html[data-theme="light"] .ios-row-icon.is-tone-neutral {
   font-weight: 600;
   color: var(--ink-primary);
   line-height: 1.3;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .ios-row-subtitle {
@@ -4282,9 +4283,8 @@ html[data-theme="light"] .ios-row-icon.is-tone-neutral {
 
 .ios-back-label {
   min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  text-align: left;
+  overflow-wrap: anywhere;
 }
 
 .ios-back-trailing {
@@ -5021,9 +5021,7 @@ button.deck-badge {
 .ui-accordion-summary {
   font-size: 12px;
   color: var(--ink-secondary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
 .ui-accordion-chev {

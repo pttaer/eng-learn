@@ -77,6 +77,7 @@ export class HeaderHUD {
   public onNavigateToSettings?: () => void;
   private static instance: HeaderHUD | null = null;
   private contextualActions: ContextualDockAction[] | null = null;
+  private navResize: ResizeObserver | null = null;
 
   public static getInstance(): HeaderHUD | null {
     return HeaderHUD.instance;
@@ -234,6 +235,28 @@ export class HeaderHUD {
     } else {
       this.syncBnavPaint();
     }
+    this.trackNavHeight();
+  }
+
+  /** Large system text makes the bottom bar taller; screens must keep clear of its real height. */
+  private trackNavHeight(): void {
+    if (typeof ResizeObserver === 'undefined') return;
+    const nav = this.element.querySelector<HTMLElement>('.hud-bottom-nav');
+    if (!nav) return;
+    this.navResize?.disconnect();
+    this.navResize = new ResizeObserver(() => {
+      const root = document.documentElement.style;
+      const safeArea = parseFloat(getComputedStyle(nav).paddingBottom) || 0;
+      const height = Math.ceil(nav.offsetHeight - safeArea);
+      if (height > 58) {
+        root.setProperty('--bottom-nav-height', `${height}px`);
+        root.setProperty('--safe-bottom-dock', `${height + 28}px`);
+      } else {
+        root.removeProperty('--bottom-nav-height');
+        root.removeProperty('--safe-bottom-dock');
+      }
+    });
+    this.navResize.observe(nav);
   }
 
   public static setContextualDock(actions: ContextualDockAction[] | null): void {

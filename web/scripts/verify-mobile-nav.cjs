@@ -35,7 +35,11 @@ assert.ok(stylesSrc.includes('.hud-bottom-nav'), 'Missing .hud-bottom-nav class 
 assert.ok(stylesSrc.includes('position: fixed'), 'Bottom nav must be fixed positioned');
 assert.ok(stylesSrc.includes('bottom: 0'), 'Bottom nav must anchor to bottom: 0');
 assert.ok(stylesSrc.includes('var(--z-bottom-nav'), 'Bottom nav must bind z-index to canonical --z-bottom-nav token');
-assert.ok(stylesSrc.includes('height: 60px'), 'Bottom nav must define 60px fixed height');
+const navRule = (stylesSrc.match(/\.hud-bottom-nav \{[^}]*position: fixed[^}]*\}/) || [''])[0];
+assert.match(navRule, /min-height: calc\(56px \+ env\(safe-area-inset-bottom/, 'Bottom nav must be at least 56px plus the safe area');
+assert.match(navRule, /[^-]height: auto/, 'Bottom nav must grow with large text');
+const labelRule = (stylesSrc.match(/\.bnav-btn \.bnav-label \{[^}]*\}/) || [''])[0];
+assert.ok(labelRule && !/nowrap|overflow: hidden/.test(labelRule), 'Bottom nav labels must wrap, not get cut');
 assert.ok(stylesSrc.includes('safe-area-inset-bottom'), 'Bottom nav must respect iOS safe-area-inset-bottom');
 assert.ok(stylesSrc.includes('.bnav-btn'), 'Missing .bnav-btn bottom nav button class');
 console.log('✓ 3. Fixed mobile bottom navigation bar CSS geometry verified.');
