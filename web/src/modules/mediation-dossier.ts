@@ -82,7 +82,7 @@ export const MEDIATION_SCENARIOS: MediationScenario[] = [
     title: 'Incident Briefing: Distributed Deadlock',
     recipient: 'Chief Operating Officer (Non-Technical Executive)',
     channel: 'Executive Slack Urgent Briefing',
-    goal: 'Condense this 240-word technical incident postmortem into a crisp 40-60 word executive brief specifying: root cause, customer blast radius, downtime duration, and permanent prevention.',
+    goal: 'Condense this technical incident postmortem into a crisp 40-60 word executive brief specifying: root cause, customer blast radius, downtime duration, and permanent prevention.',
     sourceType: 'text',
     sourceText: `At 04:12 UTC, during automated database migration shard rebalancing, the primary consensus coordinator encountered an unforeseen distributed deadlock between transaction isolation locks and distributed WAL replicas. This condition caused worker thread pool exhaustion across all 32 ingest worker nodes in the EU-West cluster. Consequently, 14,200 active enterprise checkout requests received HTTP 504 gateway timeouts between 04:12 and 04:47 UTC (total outage duration: 35 minutes). Our site reliability engineering team manually intervened by isolating the corrupted shard partition and executing a rolling reboot of the consensus layer at 04:41 UTC. Full system telemetry returned to nominal latency by 04:47 UTC. We have verified zero persistent data corruption or financial transaction loss. To permanently avert recursion, engineering has committed a patch enforcing strict monotonic lock ordering and reduced connection timeout thresholds from 30s to 4s.`,
     targetWordRange: [38, 62],
