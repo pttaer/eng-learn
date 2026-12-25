@@ -211,6 +211,19 @@ async function runGestureQA() {
       assert.strictEqual(barCancelled, true, '1-tap on auto-eval bar must cancel');
       console.log('  [PASS] Auto-evaluate (mediate minChars + 1-tap cancel)');
 
+      // 5b. WRITING RECALL (write): a pause never submits, only the button compares
+      await page.goto(`${TARGET_URL}#write`, { waitUntil: 'networkidle0' });
+      await page.waitForSelector('.btn-proceed-type', { timeout: 5000 });
+      await page.$eval('.btn-proceed-type', el => el.click());
+      await page.waitForSelector('.copywork-input', { timeout: 3000 });
+      await page.type('.copywork-input', 'In five years of managing projects');
+      await new Promise(r => setTimeout(r, 2200));
+      const draftAfterPause = await page.evaluate(() => document.querySelector('.copywork-input')?.value ?? null);
+      assert.strictEqual(draftAfterPause, 'In five years of managing projects', 'A typing pause must keep the learner on the writing step');
+      await page.$eval('.btn-evaluate-type', el => el.click());
+      await page.waitForSelector('.btn-rate-srs', { timeout: 3000 });
+      console.log('  [PASS] Writing recall (pause keeps the draft, button compares)');
+
       // 6. TAP CONTENT (colloc) + REDUCED MOTION CHECK
       await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
       await page.goto(`${TARGET_URL}#colloc`, { waitUntil: 'networkidle0' });

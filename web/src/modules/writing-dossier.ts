@@ -12,7 +12,7 @@ import { MotionEngine } from '../core/motion-engine';
 import drillsData from '../assets/data/drills.json';
 import { t } from '../core/i18n';
 import { SemanticParaphraseEvaluator } from '../core/semantic-paraphrase-evaluator';
-import { attachAutoEvaluate, attachTapContent } from '../core/gesture-kit';
+import { attachTapContent } from '../core/gesture-kit';
 
 export interface WritingItem {
   id: string;
@@ -637,15 +637,7 @@ export class WritingDossier {
 
     // Step 2 -> Step 3
     const evalBtn = this.container.querySelector('.btn-evaluate-type') as HTMLElement | null;
-    if (textarea && evalBtn?.parentElement) {
-      attachAutoEvaluate(textarea, {
-        delayMs: 1500,
-        minChars: 12,
-        barHost: evalBtn.parentElement,
-        cancelLabel: t('common.cancel_auto_eval', undefined, 'Auto-evaluating... Tap to cancel'),
-        onTrigger: () => evalBtn.click(),
-      });
-    }
+    // Only the button compares: a learner who stops to remember must not be shown the answer
     evalBtn?.addEventListener('click', () => {
       const currentVal = (this.container.querySelector('.copywork-input') as HTMLTextAreaElement | null)?.value ?? this.typedContent;
       this.typedContent = currentVal;
