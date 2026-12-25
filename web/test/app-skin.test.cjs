@@ -45,3 +45,12 @@ test('index.html restores the slash style before first paint', () => {
   assert.match(html, /k === 'slash'/);
   assert.match(html, /skin-slash\.css/);
 });
+
+test('the slash style never clips the header, which holds the bottom bar', () => {
+  const css = fs.readFileSync(path.join(WEB, 'src/assets/styles/skin-slash.css'), 'utf8');
+  for (const [, selector, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    if (/\.hud-header\s*$/.test(selector)) {
+      assert.doesNotMatch(body, /clip-path|overflow|transform|isolation|filter|contain/, selector.trim());
+    }
+  }
+});

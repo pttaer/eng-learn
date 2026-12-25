@@ -58,7 +58,8 @@ html[data-skin="slash"][data-contrast="high"] .ios-grouped-row { outline: 1px so
 html[data-skin="slash"]:has(.ios-hub-shell, .ios-back-bar, .today-slash) #app {
   background: linear-gradient(var(--slash), var(--slash)) 0 0 / 100% calc(env(safe-area-inset-top, 0px) + 12px) no-repeat var(--bg-canvas) !important;
 }
-html[data-skin="slash"]:has(.today-slash) .hud-header { background: var(--slash) !important; border-color: transparent !important; box-shadow: 0 0 0 100vmax var(--slash); clip-path: inset(-100vh -100vw 0 -100vw); }
+/* Never clip or isolate the header: the fixed bottom bar lives inside it */
+html[data-skin="slash"]:has(.today-slash) .hud-header { background: var(--slash) !important; border: 0 !important; border-image: conic-gradient(var(--slash) 0 0) fill 0 / 0 / 12px 100vw 0 100vw !important; }
 html[data-skin="slash"]:has(.today-slash) :is(.hud-brand-title, .hud-brand-title *) { color: var(--slash-on) !important; font-family: var(--slash-type); font-weight: 800; }
 html[data-skin="slash"] :is(.ios-hub-header, .today-slash) { position: relative; isolation: isolate; }
 html[data-skin="slash"] :is(.ios-hub-header, .today-slash)::before {
