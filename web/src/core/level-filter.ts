@@ -25,6 +25,9 @@ export function isWithinReach(itemLevel: Cefr, learnerLevel: Cefr): boolean {
   return CEFR_ORDER.indexOf(itemLevel) <= CEFR_ORDER.indexOf(learnerLevel) + 1;
 }
 
+/** The word-for-word lab starts at B2, so A1 and A2 learners are not sent there. */
+export const isEscapeWithinReach = (): boolean => isWithinReach('B2', StorageManager.getLearnerLevel() || 'B2');
+
 /**
  * Orders items for a learner: own level first, then easier, then harder ones.
  * Inside a level the groups take turns, so one topic does not fill a whole session.

@@ -1,0 +1,220 @@
+/* One task per screen: the parts that a view shows only on request. */
+.view-more {
+  margin: 8px 0;
+  min-width: 0;
+}
+
+.view-more > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--touch-target-min, 44px);
+  color: var(--accent-gold);
+  font-size: var(--font-body-compact);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.view-more > summary::-webkit-details-marker { display: none; }
+.view-more > summary::after { content: '▾'; }
+.view-more[open] > summary::after { content: '▴'; }
+
+.dossier-reading .reading-topbar .reading-pass-pills {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.dossier-reading .reading-overflow-slot { flex: 0 0 auto; }
+.dossier-reading .reading-skim-chip[hidden],
+.email-builder .drill-actions[hidden],
+.mission-card .card-bottom-dock[hidden] { display: none !important; }
+
+.dossier-reading .reading-article-pill {
+  white-space: normal;
+  text-align: left;
+}
+
+.dossier-writing .btn-speak-model {
+  min-width: var(--touch-target-min, 44px);
+  min-height: var(--touch-target-min, 44px);
+  vertical-align: middle;
+}
+
+.dossier-writing .copywork-card .copywork-header-row { justify-content: flex-end; }
+
+.writing-register,
+.writing-recall-question,
+.blitz-ready-rule,
+.escape-counter,
+.email-task {
+  margin: 0 0 12px;
+  font-size: var(--font-body-compact);
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.writing-recall-question,
+.email-task {
+  font-size: var(--font-body);
+  color: var(--ink-primary);
+}
+
+.sounds-progress:empty { display: none; }
+
+.email-slider { accent-color: var(--accent-gold); }
+.email-register-scale span { color: var(--ink-secondary); }
+.email-register-scale .is-on {
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+/* Checking your own sentence comes before looking at the answer */
+.dossier-grammar .grammar-verify-btn {
+  background: var(--cta-bg);
+  border-color: var(--cta-bg);
+  color: var(--cta-fg);
+}
+
+.dossier-grammar .card-reveal-btn {
+  background: transparent !important;
+  color: var(--ink-secondary) !important;
+  border: 1px solid var(--border-hairline) !important;
+  box-shadow: none !important;
+}
+
+.btn-email-scenario-pill {
+  width: 100%;
+  justify-content: space-between !important;
+  text-align: left;
+  white-space: normal !important;
+  height: auto !important;
+}
+
+.email-draft-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.escape-footer-nav .drill-btn:disabled { opacity: 0.45; }
+
+/* Previous, position and next on one line, so changing prompt needs no scrolling */
+.dossier-writing .dossier-nav-bar {
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  padding-top: 8px !important;
+}
+
+.dossier-writing .dossier-nav-bar > .hud-btn {
+  order: 0 !important;
+  flex: 0 1 auto !important;
+  width: auto !important;
+}
+
+.dossier-writing .dossier-nav-bar > .card-counter {
+  order: 0 !important;
+  flex: 0 1 auto !important;
+  width: auto !important;
+}
+
+.dossier-writing .copywork-stepper-grid,
+.dossier-writing .writing-question { margin-top: 0; }
+
+.ui-sheet-item.is-active .ui-sheet-item-sub { color: inherit; }
+
+/* Keep a result that is scrolled into view clear of the bottom bar */
+.grammar-diff-feedback,
+.radar-feedback-card,
+.jigsaw-feedback-card,
+.deslop-feedback-card { scroll-margin-bottom: calc(var(--safe-bottom-dock, 84px) + 12px); }
+
+.dossier-reading .reading-skim-chip { flex: 0 0 auto; }
+
+.email-register-scale {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.email-register-scale span:nth-child(2) { text-align: center; }
+.email-register-scale span:nth-child(3) { text-align: right; }
+
+.mediation-task {
+  margin: 0 0 12px;
+  font-size: var(--font-body);
+  line-height: 1.5;
+  color: var(--ink-primary);
+}
+
+.btn-start-writing { width: 100%; margin-top: 12px; }
+.mediation-feedback-console:empty { display: none !important; }
+
+/* The hint is a line to tap, not a box, until it is opened */
+.tenses-drill-container .tense-signal-callout:not([open]) {
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+.analytics-missing,
+.serl-empty-state {
+  margin: 10px 0 0;
+  font-size: var(--font-body-compact);
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.today-map-more { margin-top: 12px; }
+.mediation-feedback-console { scroll-margin-top: 80px; }
+.tenses-explanation-drawer { scroll-margin-bottom: calc(var(--safe-bottom-dock, 84px) + 12px); }
+
+/* After answering: the right option and the chosen one, so the question, the result and Next fit together */
+.tenses-drill-container .tenses-choice-btn.choice-disabled { display: none !important; }
+.tenses-drill-container .tense-signal-callout summary { min-width: var(--touch-target-min, 44px); }
+.tenses-telemetry-cluster .telemetry-mobile-compact > :nth-child(n + 4) { display: none; }
+
+.rubric-metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rubric-metrics-grid .metric-card { min-width: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 768px) {
+  .mediation-workbench-panel .workbench-header-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .mediation-workbench-panel .mediation-task { margin-bottom: 4px; }
+
+  .mediation-workbench-panel .mediation-textarea {
+    height: 132px !important;
+    min-height: 132px !important;
+  }
+}
+
+.rubric-metrics-grid .metric-desc {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+
+.analytics-start {
+  padding: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+}
+
+.analytics-start p {
+  margin: 0 0 16px;
+  font-size: var(--font-body);
+  line-height: 1.5;
+}
+
+.analytics-start .ui-primary-cta {
+  box-sizing: border-box;
+  width: 100%;
+  text-decoration: none;
+}

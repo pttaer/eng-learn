@@ -37,6 +37,10 @@ class I18nManager {
         const stored = localStorage.getItem(STORAGE_KEY);
         if (stored === 'vi' || stored === 'en') {
           savedLocale = stored;
+        } else if (localStorage.getItem('STARK_ENG_STATE') === null) {
+          // First launch: follow the phone. Anyone who already used the app keeps English until they change it.
+          savedLocale = /^vi\b/i.test(navigator.language) ? 'vi' : 'en';
+          localStorage.setItem(STORAGE_KEY, savedLocale);
         }
       }
     } catch {

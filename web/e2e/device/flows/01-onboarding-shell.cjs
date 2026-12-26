@@ -6,51 +6,28 @@ module.exports = async function runFlow01(ctx) {
   const FLOW = '01-onboarding-shell';
   const { page } = ctx;
 
-  // 1. Cold-start onboarding flow + empty-name edge case
-  await ctx.runCheck(FLOW, 'F01-01', 'Cold-start onboarding & empty-name guard', 'logic-flaw', async () => {
+  // 1. Cold start: two questions, the five-question first lesson, then Today
+  await ctx.runCheck(FLOW, 'F01-01', 'Cold-start check-in & first lesson', 'logic-flaw', async () => {
     await sleep(600);
-    const hasOnboard = await page.evaluate(() => Boolean(document.querySelector('.onboard-next-btn, .onboard-skip-btn')));
-    if (!hasOnboard) {
-      return { ok: false, detail: 'Onboarding wizard did not appear on cold-start' };
-    }
+    const shown = await page.evaluate(() => Boolean(document.querySelector('.first-run-option[data-level]')));
+    if (!shown) return { ok: false, detail: 'The first question did not appear on cold-start' };
 
-    // Step 1: Language -> Next
-    await ctx.clickSelector('.onboard-next-btn', 350);
-
-    // Step 2: Name input -> test empty submit edge case
-    const hasNameInput = await page.evaluate(() => Boolean(document.querySelector('.onboard-name-input')));
-    let emptyBlocked = false;
-    if (hasNameInput) {
-      await ctx.clickSelector('.onboard-next-btn', 250);
-      emptyBlocked = await page.evaluate(() => {
-        const err = document.querySelector('.onboard-name-error');
-        const stillOnName = Boolean(document.querySelector('.onboard-name-input'));
-        return stillOnName && (!err || window.getComputedStyle(err).display !== 'none');
-      });
-      await ctx.typeSelector('.onboard-name-input', 'AnhTester');
-      await ctx.clickSelector('.onboard-next-btn', 350);
-    }
-
-    // Step 3: Journey -> Next
-    await ctx.clickSelector('.onboard-journey-opt', 200);
-    await ctx.clickSelector('.onboard-next-btn', 350);
-
-    // Step 4: Level -> Next
-    await ctx.clickSelector('.onboard-level-opt[data-level="B1"]', 200);
-    await ctx.clickSelector('.onboard-next-btn', 350);
-
-    // Step 5: Goal -> Finish
-    await ctx.clickSelector('.onboard-goal-opt', 200);
+    await ctx.clickSelector('.first-run-option[data-level="B1"]', 350);
+    const waitsForGoal = await page.evaluate(() => Boolean(document.querySelector('.onboard-finish-btn')?.disabled));
+    await ctx.clickSelector('.first-run-option[data-goal]', 200);
     await ctx.clickSelector('.onboard-finish-btn', 500);
 
-    const afterState = await page.evaluate(() => ({
-      overlayStillOpen: Boolean(document.querySelector('.onboard-finish-btn, .onboard-next-btn')),
-      storageKeys: Object.keys(localStorage).filter((k) => /onboard|profile|eng_/i.test(k)),
-    }));
+    let answered = 0;
+    while (answered < 5 && (await ctx.clickSelector('.starter-lesson [data-do="pick"]', 300)).ok) {
+      answered++;
+      await ctx.clickSelector('.starter-lesson [data-do="next"]', 400);
+    }
+    const result = await ctx.clickSelector('.tip-screen .ios-hub-help-ok', 500);
+    const left = await page.evaluate(() => Boolean(document.querySelector('.first-run, .tip-screen')));
 
     return {
-      ok: !afterState.overlayStillOpen && emptyBlocked && afterState.storageKeys.length > 0,
-      detail: `emptyBlocked=${emptyBlocked}, overlayClosed=${!afterState.overlayStillOpen}, keys=${afterState.storageKeys.length}`,
+      ok: waitsForGoal && answered === 5 && result.ok && !left,
+      detail: `waitsForGoal=${waitsForGoal}, answered=${answered}, result=${result.ok}, leftOpen=${left}`,
     };
   });
 

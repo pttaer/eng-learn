@@ -2,7 +2,6 @@ import { AudioSynthesizer } from './audio-synthesizer';
 import { ParticleCanvas } from './particle-canvas';
 import { t } from './i18n';
 import { backStack } from './back-stack';
-import { openBottomSheet } from './mobile-ui-kit';
 
 export interface TourStep {
   /** Text comes from tour.<id>_title and tour.<id>_desc */
@@ -64,7 +63,6 @@ export class SpotlightTour {
   private static scrollDebounceTimer: any = null;
 
   public static readonly STORAGE_KEY = 'eng_onboarding_completed';
-  private static readonly OFFERED_KEY = 'eng_tour_offered';
 
   public static isCompleted(): boolean {
     if (typeof localStorage === 'undefined') return false;
@@ -84,24 +82,6 @@ export class SpotlightTour {
         localStorage.removeItem(this.STORAGE_KEY);
       }
     } catch {}
-  }
-
-  /** Ask a new learner once, right after onboarding, if they want the tour. */
-  public static offerOnce(): void {
-    try {
-      if (this.active || this.isCompleted() || localStorage.getItem(this.OFFERED_KEY) === 'true') return;
-      localStorage.setItem(this.OFFERED_KEY, 'true');
-    } catch {
-      return;
-    }
-    openBottomSheet({
-      title: t('tour.offer_title', undefined, 'Want a quick look around?'),
-      subtitle: t('tour.offer_desc', undefined, 'It takes about 20 seconds.'),
-      items: [
-        { id: 'tour-start', label: t('tour.offer_yes', undefined, 'Show me around'), onSelect: () => this.start(true) },
-        { id: 'tour-later', label: t('tour.offer_no', undefined, 'Not now'), subtitle: t('tour.offer_no_hint', undefined, 'You can find it later in Settings.'), onSelect: () => {} }
-      ]
-    });
   }
 
   public static isOpen(): boolean {
@@ -133,7 +113,7 @@ export class SpotlightTour {
             <div class="tour-step-badge" id="tourStepBadge">
             <span class="tour-step-pill" id="tourStepPill">${t('tour.step_badge', { step: 1, total: 4 }, 'Step 1 of 4')}</span>
           </div>
-            <button class="tour-card-close" id="tourCloseBtn" aria-label="${t('tour.close_title', undefined, 'Close Spotlight Tour (Esc)')}" title="${t('tour.close_title', undefined, 'Close (Esc)')}">✕</button>
+            <button class="tour-card-close" id="tourCloseBtn" aria-label="${t('tour.close_title', undefined, 'Close Spotlight Tour')}" title="${t('tour.close_title', undefined, 'Close')}">✕</button>
           </div>
           <div class="tour-card-title" id="tourTitle">${t('tour.default_title', undefined, 'Feature Tour')}</div>
           <p class="tour-card-desc" id="tourDesc">${t('tour.default_desc', undefined, 'Discover key study tools and workflows.')}</p>
@@ -167,7 +147,7 @@ export class SpotlightTour {
     const skipBtn = overlay.querySelector('#tourSkipBtn') as HTMLElement | null;
     if (skipBtn) skipBtn.textContent = t('tour.btn_skip', undefined, 'Skip');
     const closeBtnEl = overlay.querySelector('#tourCloseBtn');
-    if (closeBtnEl) closeBtnEl.setAttribute('title', t('tour.close_title', undefined, 'Close (Esc)'));
+    if (closeBtnEl) closeBtnEl.setAttribute('title', t('tour.close_title', undefined, 'Close'));
     if (skipBtn) skipBtn.addEventListener('click', () => this.close());
 
     const prevBtn = overlay.querySelector('#tourPrevBtn');

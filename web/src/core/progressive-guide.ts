@@ -1,12 +1,12 @@
 import { StorageManager } from '../utils/storage';
 import { Cefr, CEFR_ORDER } from './cefr';
 import { CognitiveScaffoldingEngine } from './cognitive-scaffolding-mode';
+import { isEscapeWithinReach } from './level-filter';
 import { AudioSynthesizer } from './audio-synthesizer';
 import { icon } from '../utils/icons';
 import { renderGuideScreen } from './guide-screen';
 import { t } from './i18n';
 import { openBottomSheet } from './mobile-ui-kit';
-import { attachWheelScrub } from './gesture-kit';
 import type { RouteId } from './router';
 
 export type GuideFeatureId =
@@ -404,7 +404,7 @@ export function checkAndFormatTierUnlock(): {
     title: t(copy.titleKey, undefined, copy.defaultTitle),
     label: t(copy.bodyKey, undefined, copy.defaultBody),
     ctaLabel: t('guide.explore_now', undefined, 'Explore now'),
-    route: copy.route,
+    route: copy.route === 'escape' && !isEscapeWithinReach() ? 'drills' : copy.route,
   };
 }
 
@@ -599,18 +599,6 @@ export function renderWelcomeStarterBanner(
   `;
 
   const lvlPill = el.querySelector('.ios-welcome-level-pill') as HTMLElement | null;
-  if (lvlPill) {
-    attachWheelScrub(lvlPill, {
-      onStep: (delta) => {
-        const cur = StorageManager.getLearnerLevel() || 'B2';
-        const idx = Math.max(0, CEFR_ORDER.indexOf(cur));
-        const next = CEFR_ORDER[(idx + delta + CEFR_ORDER.length) % CEFR_ORDER.length];
-        StorageManager.setLearnerLevel(next);
-        lvlPill.textContent = `${t('nav.change_level', undefined, 'Level')}: ${next} ▾`;
-        onPickLevel(next);
-      },
-    });
-  }
   lvlPill?.addEventListener('click', () => {
     AudioSynthesizer.play('click');
     const cur = StorageManager.getLearnerLevel() || 'B2';

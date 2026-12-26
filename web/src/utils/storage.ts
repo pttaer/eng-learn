@@ -12,6 +12,9 @@ export interface ProfileSyncEngineAdapter {
   importProfile(jsonStr: string, mode?: ImportMode): ImportResult;
 }
 
+/** Daily study time the learner can pick in Settings. */
+export const DAILY_MINUTES: readonly number[] = [10, 15, 30, 60];
+
 export type SkillId = 'vocab' | 'grammar' | 'reading' | 'listening' | 'writing' | 'speaking';
 
 export const ALL_SKILLS: readonly SkillId[] = ['vocab', 'grammar', 'reading', 'listening', 'writing', 'speaking'];
@@ -292,6 +295,8 @@ export class StorageManager {
     const o = parsed.onboardingProfile;
     if (isObj(o)) state.onboardingProfile = { ...o, goals: Array.isArray(o.goals) ? o.goals : [] };
     else delete state.onboardingProfile;
+    // The check-in used to save only the overall level and left every skill on A1
+    if (ALL_SKILLS.every(skill => state.skillLevels[skill] === 'A1')) state.skillLevels = this.followOverallLevel(state, level);
     return state;
   }
 
@@ -345,6 +350,14 @@ export class StorageManager {
       writing: level,
       speaking: level
     };
+  }
+
+  /** A skill keeps its own level only once a check has measured it; the others go by the level the learner chose. */
+  private static followOverallLevel(state: AppStorageState, level: Cefr): Record<SkillId, Cefr> {
+    const skills = this.migratedSkillLevels(state, level);
+    if (state.skillProfileHistory?.length) return skills;
+    for (const skill of ALL_SKILLS) if (!state.catProfiles?.[skill]) skills[skill] = level;
+    return skills;
   }
 
   private static migratedSkillLevels(parsed: Partial<AppStorageState>, defaultLevel: Cefr): Record<SkillId, Cefr> {
@@ -475,6 +488,7 @@ export class StorageManager {
   public static setLearnerLevel(level: Cefr): void {
     const state = this.loadState();
     state.learnerLevel = level;
+    state.skillLevels = this.followOverallLevel(state, level);
     this.saveState(state);
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('eng:level-changed', { detail: { level } }));
@@ -1012,8 +1026,11 @@ export class StorageManager {
 
   public static getDailyTimeBudget(): number {
     if (typeof localStorage === 'undefined') return 30;
-    const b = parseInt(localStorage.getItem('eng_daily_time_budget') || '30', 10);
-    return (b === 15 || b === 30 || b === 60) ? b : 30;
+    const chosen = parseInt(localStorage.getItem('eng_daily_time_budget') || '', 10);
+    if (DAILY_MINUTES.includes(chosen)) return chosen;
+    // Not chosen yet: follow the pace, so the two never disagree
+    const pace = this.getOnboardingProfile()?.pace;
+    return pace === 'light' ? 10 : pace === 'steady' ? 15 : 30;
   }
 
   public static setDailyTimeBudget(minutes: number): void {
@@ -1025,7 +1042,7 @@ export class StorageManager {
 
   public static cycleDailyTimeBudget(): number {
     const cur = this.getDailyTimeBudget();
-    const next = cur === 15 ? 30 : cur === 30 ? 60 : 15;
+    const next = DAILY_MINUTES[(DAILY_MINUTES.indexOf(cur) + 1) % DAILY_MINUTES.length];
     this.setDailyTimeBudget(next);
     return next;
   }

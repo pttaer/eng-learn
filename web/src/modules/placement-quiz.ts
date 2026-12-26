@@ -92,7 +92,7 @@ export class PlacementQuiz {
         </p>
       </div>
       <div class="action-stack placement-actions-cluster" style="width: 100%; display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-        <button class="hud-btn placement-start btn-start-placement apple-press" style="width: 100%; justify-content: center; min-height: 44px; padding: 12px 0; font-weight: 700; border: none; background: var(--accent-gold, #a5b4fc); color: var(--bg-canvas); border-radius: var(--radius-btn, 10px);">${t('placement.start_btn', undefined, 'Start (~2 mins)')}</button>
+        <button class="hud-btn placement-start btn-start-placement apple-press" style="width: 100%; justify-content: center; min-height: 44px; padding: 12px 0; font-weight: 700; border: none; background: var(--cta-bg); color: var(--cta-fg); border-radius: var(--radius-btn, 10px);">${t('placement.start_btn', undefined, 'Start (~2 mins)')}</button>
         <button class="hud-btn placement-skip apple-press" style="width: 100%; justify-content: center; min-height: 44px; padding: 10px 0; border: none; background: var(--bg-surface-sunk, rgba(255, 255, 255, 0.04)); color: var(--ink-secondary); border-radius: var(--radius-btn, 10px);">${t('placement.skip_to_level', { level: StorageManager.getLearnerLevel() }, `Skip and stay at ${StorageManager.getLearnerLevel()}`)}</button>
       </div>
     `);
@@ -116,8 +116,10 @@ export class PlacementQuiz {
         <span class="hud-badge placement-skill-badge" style="letter-spacing: 0.08em; font-weight: 700; color: var(--gold-primary, #ca8a04); text-transform: uppercase; white-space: nowrap; flex-shrink: 0; border: none;">${badgeText}</span>
       </div>
       <div class="modal-scroll-body">
-        <div class="placement-prompt-title" style="font-size: var(--font-h3); font-weight: 700; line-height: 1.35; margin: 0 0 ${q.context ? 'var(--space-8)' : 'var(--space-16)'} 0; color: var(--ink-primary);">${this.escape(q.prompt)}</div>
-        ${q.context ? `<div class="placement-context-box" style="font-size: var(--font-body-compact); color: var(--ink-secondary); line-height: 1.5; margin: 0 0 var(--space-16) 0;">${this.escape(q.context)}</div>` : ''}
+        <div class="ask-field ask-field-inset" style="margin-bottom: var(--space-16);">
+        <div class="placement-prompt-title" style="font-size: var(--font-h3); font-weight: 700; line-height: 1.35; margin: 0; color: var(--ink-primary);">${this.escape(q.prompt)}</div>
+        ${q.context ? `<div class="placement-context-box" style="font-size: var(--font-body-compact); color: var(--ink-secondary); line-height: 1.5;">${this.escape(q.context)}</div>` : ''}
+        </div>
         <div role="group" aria-label="${t('quiz.choose_answer_aria', undefined, 'Choose the answer')}" class="action-stack" style="width: 100%; display: flex; flex-direction: column; gap: 12px; margin-top: 8px;">
           ${q.options.map((o, i) => `<button class="hud-btn placement-option apple-press" data-i="${i}" style="width: 100%; box-sizing: border-box; justify-content: flex-start; padding: 12px 14px; text-align: left; white-space: normal; min-height: 44px; text-transform: none; border: none; background: var(--bg-surface-sunk, rgba(255, 255, 255, 0.04)); color: var(--ink-primary); border-radius: var(--radius-btn, 10px); font-family: var(--font-sans); font-size: var(--font-body-compact); line-height: 1.4; display: inline-flex; align-items: center; gap: 8px;"><strong style="font-family: var(--font-mono); flex-shrink: 0;">${i + 1}.</strong> <span>${this.escape(o)}</span></button>`).join('')}
         </div>
@@ -164,7 +166,7 @@ export class PlacementQuiz {
         </p>
       </div>
       <div class="action-stack placement-actions-cluster" style="width: 100%; display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
-        <button class="hud-btn placement-accept" style="width: 100%; justify-content: center; min-height: 44px; padding: 12px 0; font-weight: 700; border: none; background: var(--accent-gold, #a5b4fc); color: var(--bg-canvas); border-radius: var(--radius-btn, 10px);">${t('placement.start_at', { level }, `Start at ${level}`)}</button>
+        <button class="hud-btn placement-accept" style="width: 100%; justify-content: center; min-height: 44px; padding: 12px 0; font-weight: 700; border: none; background: var(--cta-bg); color: var(--cta-fg); border-radius: var(--radius-btn, 10px);">${t('placement.start_at', { level }, `Start at ${level}`)}</button>
         <div style="display: flex; flex-wrap: wrap; gap: 8px 10px; justify-content: center; margin-top: 6px;">
           ${CEFR_ORDER.filter(l => l !== level).map(l => `<button class="hud-btn placement-pick" data-level="${l}" style="padding: 6px 14px; min-height: 44px; min-width: 44px; border: 1px solid var(--border-hairline); border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center; justify-content: center;">${l}</button>`).join('')}
         </div>

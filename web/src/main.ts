@@ -1,5 +1,6 @@
 import { PlacementQuiz } from './modules/placement-quiz';
 import { OnboardingCheckin } from './modules/onboarding-checkin';
+import { StarterLesson } from './modules/starter-lesson';
 import { MultiSkillQuizModal } from './modules/multi-skill-quiz-modal';
 import { icon } from './utils/icons';
 import { illustration } from './utils/illustrations';
@@ -258,8 +259,26 @@ class App {
     if (initialHash === '#placement' || initialHash === '#quiz' || initialHash === '#mistakes') {
       setTimeout(() => openDeepLinkModal(initialHash), 300);
     } else if (!StorageManager.isPlacementDone()) {
-      setTimeout(() => OnboardingCheckin.open(() => setTimeout(() => SpotlightTour.offerOnce(), 500)), 300);
+      setTimeout(() => OnboardingCheckin.open(() => this.openStarterLesson()), 300);
+    } else if (StarterLesson.isPending() && (initialHash === '' || initialHash === '#tree')) {
+      setTimeout(() => this.openStarterLesson(), 300);
     }
+  }
+
+  /** The first lesson starts straight after the check-in, so nobody has to find it on Today. */
+  private openStarterLesson(): void {
+    const backToToday = (): void => {
+      window.dispatchEvent(new CustomEvent('learner-level-change'));
+    };
+    StarterLesson.open({
+      level: StorageManager.getLearnerLevel() || 'A1',
+      goal: StorageManager.getOnboardingProfile()?.goals[0] ?? 'vocab',
+      onClose: backToToday,
+      onTour: () => {
+        backToToday();
+        setTimeout(() => SpotlightTour.start(true), 300);
+      },
+    });
   }
 
   /** Lazily import + instantiate a dossier once; wires completion rewards from the manifest. */
@@ -387,6 +406,7 @@ class App {
     }
     PlacementQuiz.close();
     OnboardingCheckin.close();
+    StarterLesson.close();
     MultiSkillQuizModal.closeActive();
     LexiconDrawer.close();
     MistakeVault.close();
@@ -690,7 +710,8 @@ class App {
     const closeModal = () => {
       AudioSynthesizer.play('click');
       cleanup();
-      this.router.navigate('tree');
+      // Mediation shows its feedback on the answer under this receipt: let the learner read it
+      if (location.hash !== '#mediate') this.router.navigate('tree');
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -791,7 +812,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const busy = !StorageManager.isPlacementDone()
         || document.hidden
         || !['tree', 'skills', 'words', 'me'].includes(route)
-        || !!document.querySelector('.completion-modal-overlay, .mistake-vault-modal-overlay, .ui-sheet-backdrop, .tour-overlay, .ios-hub-help-overlay, .commute-player-overlay, .fb-menu-drawer-overlay, .lexicon-drawer.open, .lexicon-drawer.is-open')
+        || !!document.querySelector('.first-run, .completion-modal-overlay, .mistake-vault-modal-overlay, .ui-sheet-backdrop, .tour-overlay, .ios-hub-help-overlay, .commute-player-overlay, .fb-menu-drawer-overlay, .lexicon-drawer.open, .lexicon-drawer.is-open')
         || FloatingNote.isOpen();
       if (!busy) InterceptionModal.launch(candidate);
       else if (++interceptTries < 10) setTimeout(tryIntercept, 15_000);

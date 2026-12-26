@@ -30,6 +30,7 @@ function loadGuideModule({ reviews = 0, streak = 0, cockpit = false } = {}) {
         setLearnerLevel: () => {},
       },
     },
+    './level-filter': { isEscapeWithinReach: () => true },
     './cefr': { Cefr: {}, CEFR_ORDER: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] },
     './cognitive-scaffolding-mode': { CognitiveScaffoldingEngine: { isCockpit: () => cockpit } },
     './audio-synthesizer': { AudioSynthesizer: { play: () => {} } },
@@ -37,7 +38,6 @@ function loadGuideModule({ reviews = 0, streak = 0, cockpit = false } = {}) {
     './back-stack': { backStack: { push: () => {}, remove: () => {} } },
     './i18n': { t: (_k, _p, fallback) => fallback || _k },
     './guide-screen': { renderGuideScreen: () => null },
-    './gesture-kit': { attachWheelScrub: () => {} },
     './mobile-ui-kit': { openBottomSheet: () => () => {} },
   };
 

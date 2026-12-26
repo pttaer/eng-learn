@@ -82,51 +82,54 @@ async function followTour(page, expected, shot) {
   assert.strictEqual(await page.evaluate(() => window.SpotlightTour.isOpen()), false, 'tour closes after the last step');
 }
 
-async function newLearner(browser, { width, height, locale, theme }) {
+async function newLearner(browser, { width, height, locale, theme, ai }) {
   const context = await browser.createBrowserContext();
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.setViewport({ width, height, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
-  await page.evaluateOnNewDocument((l, th) => {
+  await page.evaluateOnNewDocument((l, th, model) => {
     try {
       if (!localStorage.getItem('eng_locale')) { localStorage.setItem('eng_locale', l); localStorage.setItem('eng_theme', th); }
+      if (model) localStorage.setItem('eng_ai_server', 'http://127.0.0.1:9');
     } catch { }
-  }, locale, theme);
+  }, locale, theme, ai);
   await page.goto(page.base = `http://localhost:${server.address().port}/`, { waitUntil: 'load' });
-  await page.waitForSelector('.onboard-next-btn', { timeout: 15000 });
-  for (let i = 0; i < 5; i++) {
-    await page.evaluate(() => {
-      const input = document.querySelector('.onboard-name-input');
-      if (input) { input.value = 'Minh'; input.dispatchEvent(new Event('input', { bubbles: true })); }
-      document.querySelector('.onboard-next-btn, .onboard-finish-btn').click();
-    });
-    await wait(400);
+  // Two questions, then the five of the first lesson
+  await page.waitForSelector('.first-run-option[data-level]', { timeout: 15000 });
+  const path = ['.first-run-option[data-level="A2"]', '.first-run-option[data-goal="vocab"]', '.onboard-finish-btn'];
+  for (let i = 0; i < 5; i++) path.push('.starter-lesson [data-do="pick"]', '.starter-lesson [data-do="next"]');
+  for (const selector of path) {
+    await page.waitForSelector(selector, { timeout: 4000 });
+    await page.$eval(selector, el => el.click());
+    await wait(350);
   }
   return { page, errors, context };
 }
 
-const offer = page => page.waitForSelector('.ui-sheet-item', { timeout: 4000 }).then(() => true, () => false);
+const offer = page => page.waitForSelector('.tip-screen', { timeout: 4000 }).then(() => true, () => false);
 
 async function check(browser, cfg) {
   const name = `${cfg.locale}-${cfg.theme}-${cfg.width}`;
   const { page, errors, context } = await newLearner(browser, cfg);
+  const owl = ['tutor'];
 
-  assert(await offer(page), `${name}: tour is offered after onboarding`);
+  assert(await offer(page), `${name}: tour is offered after the first lesson`);
   if (process.env.TOUR_SHOTS) { await wait(400); await page.screenshot({ path: `${process.env.TOUR_SHOTS}/${name}-offer.png` }); }
 
   if (cfg.decline) {
-    await page.evaluate(() => document.querySelectorAll('.ui-sheet-item')[1].click());
-    assert.strictEqual(await page.evaluate(() => window.SpotlightTour.isOpen()), false, `${name}: "Not now" does not start the tour`);
+    await page.evaluate(() => document.querySelector('.tip-screen .ios-hub-help-ok').click());
+    await wait(600);
+    assert.strictEqual(await page.evaluate(() => window.SpotlightTour.isOpen()), false, `${name}: going on to learn does not start the tour`);
   } else {
-    await page.evaluate(() => document.querySelectorAll('.ui-sheet-item')[0].click());
-    // A new learner has only Today, Miss Owl and Me; the other tabs open later
-    await followTour(page, ['today', 'tutor', 'me'], `${name}-new`);
+    await page.evaluate(() => document.querySelector('.tip-screen .tip-later').click());
+    // A new learner has only Today and Me, and Miss Owl when there is an AI model; the other tabs open later
+    await followTour(page, ['today', ...owl, 'me'], `${name}-new`);
   }
 
   await page.reload({ waitUntil: 'load' });
   await wait(1800);
-  assert.strictEqual(await page.$('.ui-sheet-item'), null, `${name}: the offer comes back after a restart`);
+  assert.strictEqual(await page.$('.tip-screen'), null, `${name}: the offer comes back after a restart`);
 
   await page.evaluate(() => {
     const guide = JSON.parse(localStorage.getItem('eng_guide_state_v1') || '{}');
@@ -136,7 +139,7 @@ async function check(browser, cfg) {
   await page.reload({ waitUntil: 'load' });
   await page.waitForSelector('.btn-rerun-tour', { timeout: 10000 });
   await page.evaluate(() => document.querySelector('.btn-rerun-tour').click());
-  await followTour(page, ['today', 'skills', 'tutor', 'words', 'me'], `${name}-all`);
+  await followTour(page, ['today', 'skills', ...owl, 'words', 'me'], `${name}-all`);
 
   assert.deepStrictEqual(errors, [], `${name}: page errors`);
   await context.close();
@@ -153,7 +156,7 @@ async function check(browser, cfg) {
     await Promise.all([
       { width: 360, height: 800, locale: 'vi', theme: 'dark' },
       { width: 375, height: 667, locale: 'vi', theme: 'light', decline: true },
-      { width: 375, height: 812, locale: 'en', theme: 'light' },
+      { width: 375, height: 812, locale: 'en', theme: 'light', ai: true },
     ].map(cfg => check(browser, cfg)));
   } finally {
     await browser.close();
