@@ -1,6 +1,7 @@
 package app.englishsingularity;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.media.AudioAttributes;
 import android.os.Build;
@@ -19,9 +20,12 @@ import org.json.JSONObject;
  * Shared Android TextToSpeech engine & neural/high-quality Voice selector.
  * Ensures Google Speech Services (com.google.android.tts) and highest-quality
  * local English voices are preferred over robotic OEM/AOSP fallback voices.
+ * An installed Kokoro engine, when there is one, reads English ahead of both.
  */
 public final class TtsVoiceHelper {
     public static final String GOOGLE_TTS_PACKAGE = "com.google.android.tts";
+    /** sherpa-onnx's TTS engine app. Every APK of it has this name, whichever model is inside. */
+    public static final String KOKORO_TTS_PACKAGE = "com.k2fsa.sherpa.onnx.tts.engine";
     public static final String PREF_TTS_VOICE = "preferred_tts_voice";
 
     private TtsVoiceHelper() {}
@@ -32,6 +36,34 @@ public final class TtsVoiceHelper {
             PackageManager pm = context.getPackageManager();
             pm.getPackageInfo(packageName, 0);
             return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** True if the sherpa-onnx engine is installed, enabled and built with a Kokoro model (a folder in its assets). */
+    public static boolean hasKokoro(Context context) {
+        try {
+            PackageManager pm = context.getPackageManager();
+            Intent service = new Intent(TextToSpeech.Engine.INTENT_ACTION_TTS_SERVICE).setPackage(KOKORO_TTS_PACKAGE);
+            if (pm.queryIntentServices(service, 0).isEmpty()) return false;
+            String[] assets = pm.getResourcesForApplication(KOKORO_TTS_PACKAGE).getAssets().list("");
+            if (assets == null) return false;
+            for (String name : assets) {
+                if (name.startsWith("kokoro")) return true;
+            }
+        } catch (Exception ignored) {}
+        return false;
+    }
+
+    public static boolean isEnglish(String langTag) {
+        return "en".equals(Locale.forLanguageTag(normalizeTag(langTag)).getLanguage());
+    }
+
+    /** Asks the running engine for English; false if it does not speak it. */
+    public static boolean useEnglish(TextToSpeech engine) {
+        try {
+            return engine.setLanguage(Locale.US) >= TextToSpeech.LANG_AVAILABLE;
         } catch (Exception e) {
             return false;
         }
@@ -133,18 +165,19 @@ public final class TtsVoiceHelper {
         }
         if (voices == null || voices.isEmpty()) return null;
 
-        // 1. Honor explicit user-selected voice if installed
+        Locale target = Locale.forLanguageTag(normalizeTag(langTag));
+
+        // 1. Honor explicit user-selected voice if installed, but never for another language
         if (preferredVoiceName != null && !preferredVoiceName.trim().isEmpty()) {
             String wanted = preferredVoiceName.trim();
             for (Voice v : voices) {
-                if (v != null && wanted.equals(v.getName()) && isVoiceInstalled(v)) {
+                if (v != null && wanted.equals(v.getName()) && scoreVoice(v, target) != Integer.MIN_VALUE) {
                     return v;
                 }
             }
         }
 
         // 2. Score installed voices for target locale
-        Locale target = Locale.forLanguageTag(normalizeTag(langTag));
         Voice best = null;
         int bestScore = Integer.MIN_VALUE;
         for (Voice v : voices) {

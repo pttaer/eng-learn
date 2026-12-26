@@ -9,6 +9,8 @@ import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.SystemClock;
 import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
@@ -66,6 +68,30 @@ public class MainActivity extends Activity {
     private String lastAppliedTtsLang = null;
     private String lastAppliedPreferredVoice = null;
     private String activeUtteranceId = null;
+
+    // Kokoro reads English when its engine app is installed. tts reads everything else, and English
+    // too while Kokoro is loading or after it has failed. All of this is guarded by ttsLock.
+    private static final long KOKORO_CHECK_MS = 500;
+    private static final long KOKORO_WAIT_MS = 3500;
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private TextToSpeech kokoro;
+    private boolean kokoroReady = false;
+    private boolean kokoroFailed = false;
+    private int kokoroSlowLines = 0;
+    private KokoroLine kokoroLine = null;
+
+    /** The line Kokoro is reading, kept so the phone's engine can read it if Kokoro does not. */
+    private static final class KokoroLine {
+        String text;
+        String lang;
+        float rate;
+        float pitch;
+        String id;
+        long sentAt;
+        boolean heard = false;
+        int idleChecks = 0;
+    }
+
     private String pendingText = null;
     private String pendingLang = "en-US";
     private float pendingRate = 1.0f;
@@ -309,6 +335,7 @@ public class MainActivity extends Activity {
                 org.json.JSONObject obj = TtsVoiceHelper.buildTtsInfoJson(tts, activeTtsEngine, pref);
                 try {
                     obj.put("ready", true);
+                    if (kokoroReady) obj.put("engine", "Kokoro");
                 } catch (Exception ignored) {}
                 return obj.toString();
             }
@@ -326,6 +353,13 @@ public class MainActivity extends Activity {
                 lastAppliedPreferredVoice = null;
                 if (ttsReady && tts != null) {
                     TtsVoiceHelper.applyBestVoice(tts, pendingLang, clean);
+                }
+                // A voice picked by hand belongs to the phone's engine; Auto goes back to Kokoro
+                if (clean.isEmpty()) initKokoro();
+                else {
+                    KokoroLine cut = kokoroLine;
+                    releaseKokoro();
+                    if (cut != null) notifyTtsEvent(cut.id, "end"); // the page waits for it
                 }
             }
         }
@@ -390,6 +424,168 @@ public class MainActivity extends Activity {
     private String getPreferredTtsVoice() {
         return getSharedPreferences(SingularityWidgetProvider.PREFS_NAME, Context.MODE_PRIVATE)
             .getString(TtsVoiceHelper.PREF_TTS_VOICE, "");
+    }
+
+    private void initKokoro() {
+        synchronized (ttsLock) {
+            if (kokoro != null || kokoroFailed || !getPreferredTtsVoice().isEmpty()
+                    || !TtsVoiceHelper.hasKokoro(getApplicationContext())) return;
+            final TextToSpeech[] made = new TextToSpeech[1];
+            made[0] = new TextToSpeech(getApplicationContext(),
+                status -> mainHandler.post(() -> onKokoroInit(made[0], status)),
+                TtsVoiceHelper.KOKORO_TTS_PACKAGE);
+            kokoro = made[0];
+        }
+    }
+
+    private void onKokoroInit(TextToSpeech engine, int status) {
+        synchronized (ttsLock) {
+            if (engine == null || engine != kokoro) return;
+            if (status != TextToSpeech.SUCCESS || !TtsVoiceHelper.useEnglish(engine)) {
+                Log.w(TAG, "Kokoro engine did not start; the phone's engine reads English");
+                kokoroFailed = true;
+                releaseKokoro();
+                return;
+            }
+            TtsVoiceHelper.configureAudioAttributes(engine);
+            engine.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                @Override
+                public void onStart(String utteranceId) {
+                    // Too early: the engine has only begun to work on the line. See onAudioAvailable.
+                }
+
+                @Override
+                public void onAudioAvailable(String utteranceId, byte[] audio) {
+                    synchronized (ttsLock) {
+                        KokoroLine line = kokoroLine;
+                        if (line == null || line.heard || !line.id.equals(utteranceId)) return;
+                        line.heard = true;
+                        kokoroSlowLines = 0;
+                    }
+                    notifyTtsEvent(utteranceId, "start");
+                }
+
+                @Override
+                public void onDone(String utteranceId) {
+                    synchronized (ttsLock) {
+                        KokoroLine line = kokoroLine;
+                        if (line == null || !line.id.equals(utteranceId)) return;
+                        if (!line.heard) {
+                            handOverKokoroLine(line, false);
+                            return;
+                        }
+                        kokoroLine = null;
+                    }
+                    notifyTtsEvent(utteranceId, "end");
+                }
+
+                @Override
+                public void onError(String utteranceId) {
+                    synchronized (ttsLock) {
+                        KokoroLine line = kokoroLine;
+                        if (line != null && line.id.equals(utteranceId)) handOverKokoroLine(line, true);
+                    }
+                }
+
+                @Override
+                public void onError(String utteranceId, int errorCode) {
+                    onError(utteranceId);
+                }
+            });
+            kokoroReady = true;
+        }
+    }
+
+    private void releaseKokoro() {
+        synchronized (ttsLock) {
+            TextToSpeech engine = kokoro;
+            kokoro = null;
+            kokoroReady = false;
+            kokoroLine = null;
+            if (engine == null) return;
+            try {
+                engine.stop();
+                engine.shutdown();
+            } catch (Exception ignored) {}
+        }
+    }
+
+    private void stopKokoroLine() {
+        synchronized (ttsLock) {
+            if (kokoroLine == null) return;
+            kokoroLine = null;
+            try {
+                kokoro.stop();
+            } catch (Exception ignored) {}
+        }
+    }
+
+    /** Lets the phone's engine read a line Kokoro did not finish. giveUp: no more Kokoro until the app is reopened. */
+    private void handOverKokoroLine(KokoroLine line, boolean giveUp) {
+        synchronized (ttsLock) {
+            if (giveUp) {
+                Log.w(TAG, "Kokoro engine stopped working; the phone's engine reads English");
+                kokoroFailed = true;
+                releaseKokoro();
+            }
+            speakWithPhone(line.text, line.lang, line.rate, line.pitch, line.id);
+        }
+    }
+
+    /** An engine that crashes or is uninstalled mid-line sends no callback at all, so it has to be watched. */
+    private final Runnable kokoroWatch = new Runnable() {
+        @Override
+        public void run() {
+            synchronized (ttsLock) {
+                KokoroLine line = kokoroLine;
+                if (line == null) return;
+                line.idleChecks = kokoro.isSpeaking() ? 0 : line.idleChecks + 1;
+                if (line.idleChecks >= 3) {
+                    handOverKokoroLine(line, true);
+                } else if (!line.heard && SystemClock.elapsedRealtime() - line.sentAt >= KOKORO_WAIT_MS) {
+                    handOverKokoroLine(line, ++kokoroSlowLines >= 2);
+                } else {
+                    mainHandler.postDelayed(this, KOKORO_CHECK_MS);
+                }
+            }
+        }
+    };
+
+    /** False if Kokoro cannot take this line, so the phone's engine should. */
+    private boolean speakWithKokoro(String text, String langTag, float rate, float pitch, String id) {
+        synchronized (ttsLock) {
+            if (!kokoroReady || !TtsVoiceHelper.isEnglish(langTag)
+                    || text.length() > TextToSpeech.getMaxSpeechInputLength()) return false;
+            KokoroLine line = new KokoroLine();
+            line.text = text;
+            line.lang = langTag;
+            line.rate = rate;
+            line.pitch = pitch;
+            line.id = id;
+            line.sentAt = SystemClock.elapsedRealtime();
+            kokoroLine = line;
+            int result = TextToSpeech.ERROR;
+            try {
+                kokoro.setSpeechRate(rate);
+                kokoro.setPitch(pitch);
+                result = kokoro.speak(text, TextToSpeech.QUEUE_FLUSH, null, id);
+            } catch (Exception e) {
+                Log.e(TAG, "Kokoro speak failed", e);
+            }
+            if (result != TextToSpeech.SUCCESS) {
+                kokoroFailed = true;
+                releaseKokoro();
+                return false;
+            }
+            pendingText = null;
+            pendingUtteranceId = null;
+            if (tts != null && ttsReady) {
+                try { tts.stop(); } catch (Exception ignored) {}
+            }
+            mainHandler.removeCallbacks(kokoroWatch);
+            mainHandler.postDelayed(kokoroWatch, KOKORO_CHECK_MS);
+            return true;
+        }
     }
 
     private void initNativeTts() {
@@ -479,7 +675,7 @@ public class MainActivity extends Activity {
                         return;
                     }
                     if (queuedText != null) {
-                        speakNative(queuedText, queuedLang, queuedRate, queuedPitch, queuedId);
+                        speakWithPhone(queuedText, queuedLang, queuedRate, queuedPitch, queuedId);
                     } else if (queuedId != null) {
                         notifyTtsEvent(queuedId, "error");
                     }
@@ -544,20 +740,32 @@ public class MainActivity extends Activity {
 
         synchronized (ttsLock) {
             activeUtteranceId = safeId;
+            if (!speakWithKokoro(text, langTag, clampedRate, clampedPitch, safeId)) {
+                speakWithPhone(text, langTag, clampedRate, clampedPitch, safeId);
+            }
+        }
+    }
+
+    /** Google's engine or the phone's default one. */
+    private void speakWithPhone(String text, String langTag, float rate, float pitch, String safeId) {
+        synchronized (ttsLock) {
+            stopKokoroLine();
             if (!ttsReady || tts == null) {
                 pendingText = text;
                 pendingLang = langTag;
-                pendingRate = clampedRate;
-                pendingPitch = clampedPitch;
+                pendingRate = rate;
+                pendingPitch = pitch;
                 pendingUtteranceId = safeId;
                 initNativeTts();
                 return;
             }
             try {
                 applyTtsLocale(tts, langTag);
-                tts.setSpeechRate(clampedRate);
-                tts.setPitch(clampedPitch);
-                tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, safeId);
+                tts.setSpeechRate(rate);
+                tts.setPitch(pitch);
+                if (tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, safeId) != TextToSpeech.SUCCESS) {
+                    notifyTtsEvent(safeId, "error");
+                }
             } catch (Exception e) {
                 Log.e(TAG, "Native TTS speak failed", e);
                 notifyTtsEvent(safeId, "error");
@@ -649,6 +857,7 @@ public class MainActivity extends Activity {
             activeUtteranceId = null;
             pendingText = null;
             pendingUtteranceId = null;
+            stopKokoroLine();
             if (tts != null && ttsReady) {
                 try {
                     tts.stop();
@@ -670,6 +879,7 @@ public class MainActivity extends Activity {
         setContentView(webView);
 
         initNativeTts();
+        initKokoro();
 
         // Auto-request POST_NOTIFICATIONS on Android 13+ (API 33+) so notifications are never silently blocked
         checkAndRequestNotificationPermission();
@@ -1029,6 +1239,7 @@ public class MainActivity extends Activity {
             pendingText = null;
             pendingUtteranceId = null;
             ttsReady = false;
+            releaseKokoro();
             if (tts != null) {
                 try {
                     tts.stop();
