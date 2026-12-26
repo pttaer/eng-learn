@@ -157,14 +157,21 @@ export interface HoldButtonOptions {
   onTap?: () => void;
 }
 
+/** When the last hold ended. Shared, because the screen may have drawn a new button under the finger. */
+let holdEndedAt = -Infinity;
+/** A click this soon after a hold is the finger lifting, not a tap. */
+const HOLD_CLICK_MS = 400;
+
 /**
  * Hold-to-speak / morphing CTA gesture: short tap triggers onTap;
  * press-and-hold >= holdMs triggers onHoldStart and release triggers onHoldEnd.
+ * onHoldStart may redraw the button, so the release is watched on the window.
  */
 export function attachHoldButton(btn: HTMLElement, opts: HoldButtonOptions): void {
   const holdMs = opts.holdMs ?? 280;
   let timer: number | null = null;
   let held = false;
+  let pointerId = -1;
 
   btn.classList.add('ui-hold-target');
   btn.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -177,10 +184,14 @@ export function attachHoldButton(btn: HTMLElement, opts: HoldButtonOptions): voi
   };
 
   btn.addEventListener('pointerdown', (e: PointerEvent) => {
-    if (e.button !== 0) return;
-    held = false;
+    if (e.button !== 0 || held) return;
     clear();
+    pointerId = e.pointerId;
+    window.addEventListener('pointerup', end, true);
+    window.addEventListener('pointercancel', end, true);
     timer = window.setTimeout(() => {
+      timer = null;
+      if (!btn.isConnected) return;
       held = true;
       btn.classList.add('is-holding');
       HapticEngine.trigger('selection');
@@ -188,146 +199,28 @@ export function attachHoldButton(btn: HTMLElement, opts: HoldButtonOptions): voi
     }, holdMs);
   });
 
-  const end = () => {
+  const end = (e: PointerEvent) => {
+    if (e.pointerId !== pointerId) return;
+    window.removeEventListener('pointerup', end, true);
+    window.removeEventListener('pointercancel', end, true);
     clear();
     if (held) {
       held = false;
+      holdEndedAt = performance.now();
       btn.classList.remove('is-holding');
       HapticEngine.trigger('selection');
       opts.onHoldEnd?.();
     }
   };
 
-  btn.addEventListener('pointerup', end);
-  btn.addEventListener('pointercancel', end);
   btn.addEventListener('click', (e) => {
-    if (held) {
+    if (performance.now() - holdEndedAt < HOLD_CLICK_MS) {
       e.preventDefault();
       e.stopImmediatePropagation();
       return;
     }
     opts.onTap?.();
   });
-}
-
-export interface WheelScrubOptions {
-  stepPx?: number;
-  onStep: (delta: -1 | 1) => void;
-}
-
-/**
- * Vertical scrub/wheel gesture on a picker pill: dragging vertically steps values
- * with haptic ticks while preserving normal tap-to-open-sheet behavior.
- */
-export function attachWheelScrub(el: HTMLElement, opts: WheelScrubOptions): void {
-  const stepPx = opts.stepPx ?? 24;
-  const deadzonePx = 12;
-  let startY = 0;
-  let accumY = 0;
-  let scrubbed = false;
-  let active = false;
-
-  el.style.touchAction = 'none';
-
-  el.addEventListener('touchstart', (e: TouchEvent) => {
-    if (e.touches.length !== 1) return;
-    startY = e.touches[0].clientY;
-    accumY = 0;
-    scrubbed = false;
-    active = true;
-  }, { passive: true });
-
-  el.addEventListener('touchmove', (e: TouchEvent) => {
-    if (!active || e.touches.length !== 1) return;
-    const curY = e.touches[0].clientY;
-    const dy = curY - startY;
-    if (!scrubbed && Math.abs(dy) < deadzonePx) return;
-    if (Math.abs(dy - accumY) >= stepPx) {
-      const dir: -1 | 1 = dy > accumY ? 1 : -1;
-      accumY = dy;
-      scrubbed = true;
-      HapticEngine.trigger('selection');
-      opts.onStep(dir);
-    }
-  }, { passive: true });
-
-  el.addEventListener('touchend', () => {
-    active = false;
-  }, { passive: true });
-
-  el.addEventListener('click', (e) => {
-    if (scrubbed) {
-      scrubbed = false;
-      e.preventDefault();
-      e.stopImmediatePropagation();
-    }
-  }, true);
-}
-
-export interface AutoEvaluateOptions {
-  delayMs?: number;
-  minChars?: number;
-  barHost: HTMLElement;
-  cancelLabel: string;
-  onTrigger: () => void;
-}
-
-/**
- * Auto-evaluate after typing pauses for delayMs, showing a thin countdown bar
- * that cancels in 1 tap.
- */
-export function attachAutoEvaluate(input: HTMLTextAreaElement | HTMLInputElement, opts: AutoEvaluateOptions): () => void {
-  const delay = opts.delayMs ?? 1500;
-  const minChars = opts.minChars ?? 8;
-  let timer: number | null = null;
-  let lastEvaluatedText = '';
-  let isEvaluating = false;
-
-  const bar = document.createElement('button');
-  bar.type = 'button';
-  bar.className = 'ui-auto-eval-bar';
-  bar.hidden = true;
-  bar.setAttribute('aria-label', opts.cancelLabel);
-  bar.innerHTML = `<span class="ui-auto-eval-fill"></span><span class="ui-auto-eval-text">${opts.cancelLabel}</span>`;
-  opts.barHost.appendChild(bar);
-
-  const cancel = () => {
-    if (timer !== null) {
-      window.clearTimeout(timer);
-      timer = null;
-    }
-    bar.hidden = true;
-    bar.classList.remove('is-counting');
-  };
-
-  bar.addEventListener('click', () => {
-    AudioSynthesizer.play('click');
-    cancel();
-  });
-
-  const onInput = () => {
-    cancel();
-    const trimmed = input.value.trim();
-    if (trimmed.length < minChars) return;
-    if (trimmed === lastEvaluatedText || isEvaluating) return;
-    bar.hidden = false;
-    // Restart CSS countdown animation
-    void bar.offsetWidth;
-    bar.classList.add('is-counting');
-    timer = window.setTimeout(() => {
-      cancel();
-      isEvaluating = true;
-      lastEvaluatedText = input.value.trim();
-      try {
-        opts.onTrigger();
-      } finally {
-        isEvaluating = false;
-      }
-    }, delay);
-  };
-
-  input.addEventListener('input', onInput);
-  return cancel;
 }
 
 export interface TapContentOptions {

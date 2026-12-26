@@ -156,29 +156,34 @@ async function runGestureQA() {
 
       await page.goto(`${TARGET_URL}#habits`, { waitUntil: 'networkidle0' });
       await page.waitForSelector('.mission-day-card-slot', { timeout: 5000 });
-      const dayBefore = await page.$eval('.active-day-indicator', el => el.textContent);
+      const dayBefore = await page.$eval('.mission-day-card-slot', el => el.innerText);
       await dispatchTouchSwipe(page, '.mission-day-card-slot', 280, 360, 100, 360);
       await new Promise(r => setTimeout(r, 200));
-      const dayAfter = await page.$eval('.active-day-indicator', el => el.textContent);
+      const dayAfter = await page.$eval('.mission-day-card-slot', el => el.innerText);
       assert.notStrictEqual(dayAfter, dayBefore, 'Horizontal swipe on #habits must change day');
       console.log('  [PASS] Horizontal swipe (read passes + habits day switch)');
 
-      // 3. WHEEL SCRUB (settings) + touch-action: none + tap fallback opens sheet
+      // 3. PICKER ROWS (settings): dragging over a row scrolls and never changes the level; Back closes the sheet
       await page.goto(`${TARGET_URL}#settings`, { waitUntil: 'networkidle0' });
       await page.waitForSelector('.ui-accordion-trigger', { timeout: 5000 });
       await page.click('.ui-accordion[data-accordion-id="learning"] .ui-accordion-trigger');
       await page.waitForSelector('.btn-pick-cefr', { timeout: 3000 });
       const cefrTouchAction = await page.$eval('.btn-pick-cefr', el => window.getComputedStyle(el).touchAction);
-      assert.strictEqual(cefrTouchAction, 'none', 'Wheel scrub pill must have touch-action: none');
+      assert.notStrictEqual(cefrTouchAction, 'none', 'The page must scroll from .btn-pick-cefr');
       const cefrBefore = await page.$eval('.btn-pick-cefr', el => el.textContent);
       await dispatchTouchSwipe(page, '.btn-pick-cefr', 180, 260, 180, 330, 8);
       await new Promise(r => setTimeout(r, 200));
       const cefrAfter = await page.$eval('.btn-pick-cefr', el => el.textContent);
-      assert.notStrictEqual(cefrAfter, cefrBefore, 'Vertical scrub on .btn-pick-cefr must step CEFR level');
+      assert.strictEqual(cefrAfter, cefrBefore, 'Dragging over .btn-pick-cefr must not change the level');
       await page.click('.btn-pick-cefr');
       await page.waitForSelector('.ui-sheet-panel', { timeout: 3000 });
-      await page.click('.ui-sheet-close');
-      console.log('  [PASS] Wheel scrub (settings) + touch-action: none + sheet fallback');
+      await page.evaluate(() => window.__handleNativeBack());
+      assert.deepStrictEqual(
+        await page.evaluate(() => [document.querySelectorAll('.ui-sheet-panel').length, location.hash]),
+        [0, '#settings'],
+        'Back must close the sheet and stay on Settings'
+      );
+      console.log('  [PASS] Settings rows ignore drags; Back closes the sheet only');
 
       // 4. HOLD BUTTON (speak): hold-target CSS + short tap toggle
       await page.goto(`${TARGET_URL}#speak`, { waitUntil: 'networkidle0' });
@@ -195,21 +200,18 @@ async function runGestureQA() {
       await page.$eval('.btn-timer-toggle', el => el.click());
       console.log('  [PASS] Hold-to-speak (.ui-hold-target + short tap toggle)');
 
-      // 5. AUTO-EVALUATE (mediate): short ignored, >=12 chars shows bar, 1-tap cancel works, 1.5s auto-triggers
+      // 5. CHECKING (mediate): a pause never marks the answer, only the button does
       await page.goto(`${TARGET_URL}#mediate`, { waitUntil: 'networkidle0' });
       await page.waitForSelector('#mediation-textarea', { timeout: 5000 });
       // Phones open on the source text; writing is the second tab
       await page.click('.mobile-toggle-btn[data-pane="workbench"]');
-      await page.type('#mediation-textarea', 'short');
-      const barHiddenShort = await page.$eval('.ui-auto-eval-bar', el => el.hidden);
-      assert.strictEqual(barHiddenShort, true, 'Auto-eval bar must stay hidden for < 12 chars');
-      await page.type('#mediation-textarea', ' enough text to evaluate now');
-      const barVisible = await page.$eval('.ui-auto-eval-bar', el => !el.hidden);
-      assert.strictEqual(barVisible, true, 'Auto-eval bar must appear for >= 12 chars');
-      await page.$eval('.ui-auto-eval-bar', el => el.click());
-      const barCancelled = await page.$eval('.ui-auto-eval-bar', el => el.hidden);
-      assert.strictEqual(barCancelled, true, '1-tap on auto-eval bar must cancel');
-      console.log('  [PASS] Auto-evaluate (mediate minChars + 1-tap cancel)');
+      await page.type('#mediation-textarea', 'short enough text to evaluate now');
+      await new Promise(r => setTimeout(r, 2200));
+      const consoleText = () => page.$eval('#mediation-feedback-console', el => el.textContent.trim());
+      assert.strictEqual(await consoleText(), '', 'A typing pause must not mark the answer');
+      await page.$eval('#btn-evaluate', el => el.click());
+      assert.notStrictEqual(await consoleText(), '', 'The check button must show a result');
+      console.log('  [PASS] Mediation (pause marks nothing, button checks)');
 
       // 5b. WRITING RECALL (write): a pause never submits, only the button compares
       await page.goto(`${TARGET_URL}#write`, { waitUntil: 'networkidle0' });

@@ -15,6 +15,7 @@ import { icon } from '../utils/icons';
 import { cardIdForWord, saveWord } from '../core/saved-words';
 import { StorageManager } from '../utils/storage';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
+import { backStack } from '../core/back-stack';
 import { AcousticHaptics } from '../core/acoustic-haptics';
 import { ProgressionEngine } from '../core/progression-engine';
 import { setPref } from '../utils/storage';
@@ -388,17 +389,23 @@ export class ExtensiveReaderDossier {
         saveBtn.textContent = t('reader.btn_saved_srs', undefined, '✓ Saved to Flashcards!');
         saveBtn.disabled = true;
       }
-      setTimeout(() => this.dismissPopover(), 800);
+      setTimeout(() => {
+        // Another word may be open by now
+        if (this.activePopover === popover) this.dismissPopover();
+      }, 800);
     });
 
     document.body.appendChild(popover);
     this.activePopover = popover;
+    // Back closes the word, not the story
+    backStack.push('reader-word', () => this.dismissPopover());
   }
 
   private dismissPopover(): void {
     if (this.activePopover) {
       this.activePopover.remove();
       this.activePopover = null;
+      backStack.remove('reader-word');
     }
   }
 
@@ -406,7 +413,6 @@ export class ExtensiveReaderDossier {
    * Plays passage narration via AudioSynthesizer (wraps browser speechSynthesis / native Android TTS).
    */
   private playAudio(text: string): void {
-    if (!AudioSynthesizer.isSpeechSupported()) return;
     this.stopAudio();
 
     this.isAudioPlaying = true;
