@@ -29,10 +29,15 @@ TEMPO = 1.03
 RAW = clips.ROOT / ".kokoro-cache" / "owl-raw"
 
 
+# How a Vietnamese teacher names the sounds that the page writes as /s/ or /ɪz/
+SOUNDS = {"t": "tờ", "d": "đờ", "ɪd": "ít đờ", "s": "xờ", "z": "dờ", "ɪz": "ít dờ", "ʃ": "sờ", "tʃ": "chờ", "dʒ": "giờ", "j": "i"}
+
+
 def spoken(text: str, vietnamese: bool) -> str:
     """Signs the page shows but a voice cannot read."""
     if vietnamese:
         text = re.sub(r"(\d)/(\d)", r"\1 trên \2", text).replace(" + ", " cộng ")
+        text = re.sub(r"/([^/]+)/", lambda m: ", ".join(SOUNDS[x] for x in m[1].split(", ")), text)
     else:
         text = text.replace(" + ", " plus ")
     return re.sub(r'[“”"]', "", text)
