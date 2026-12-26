@@ -7,6 +7,8 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.res.Configuration;
+import android.graphics.Bitmap;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -15,17 +17,20 @@ import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
 import android.util.ArrayMap;
 import android.util.SizeF;
+import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.View;
 import android.widget.RemoteViews;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * 100% Offline Responsive Home Screen Widget for English Singularity.
- * Supports Compact (2x1 / 2x2), Standard (4x1 / 4x2), and Expanded Tabbed Dossier (4x3 / 4x4)
- * with animated tab switching, dual TTS audio pronunciation, active recall toggle, quest checklist,
- * and 4 Pillars direct launchers.
+ * Offline home screen widget. Every size has one task, learning the word on it:
+ * small sizes show the word, larger ones add its sound, meaning and example, and the largest
+ * one can swap the word for a three-option quiz. Everything else is one tap away, in the app.
  */
 public class SingularityWidgetProvider extends AppWidgetProvider {
 
@@ -39,7 +44,8 @@ public class SingularityWidgetProvider extends AppWidgetProvider {
     public static final String PREF_TAGS = "custom_tags";
     public static final String PREF_WORD_INDEX = "word_rotation_index";
     public static final String PREF_ACTIVE_TAB = "expanded_active_tab";
-    public static final String PREF_RECALL_MASKED = "recall_masked";
+    private static final int TAB_WORD = 0;
+    private static final int TAB_QUIZ = 1;
     public static final String PREF_QUIZ_INDEX = "widget_quiz_index";
     public static final String PREF_QUIZ_SELECTED = "widget_quiz_selected";
     public static final String PREF_QUIZ_SCORE = "widget_quiz_score";
@@ -52,66 +58,69 @@ public class SingularityWidgetProvider extends AppWidgetProvider {
     public static final String PREF_CEFR_LEVEL = "cefr_level";
     public static final String PREF_GUIDE_TIER = "guide_tier";
     public static final String PREF_REVIEWS_COUNT = "reviews_count";
+    public static final String PREF_SKIN = "app_skin";
+    public static final String PREF_ACCENT = "app_accent";
 
-    public static class WordCardData {
-        public final String word;
-        public final String phonetic;
-        public final String meaning;
-        public final String example;
-        public final String tags;
+    /** One word, as the web app sends it or from the built-in list. */
+    private static class Word {
+        final String word, phonetic, definition, vietnamese, example;
 
-        public WordCardData(String word, String phonetic, String meaning, String example, String tags) {
+        Word(String word, String phonetic, String definition, String vietnamese, String example) {
             this.word = word;
             this.phonetic = phonetic;
-            this.meaning = meaning;
+            this.definition = definition;
+            this.vietnamese = vietnamese;
             this.example = example;
-            this.tags = tags;
+        }
+
+        String gloss(boolean isVi) {
+            return isVi && !vietnamese.isEmpty() ? vietnamese : definition;
+        }
+
+        /** The IPA line. Phrases carry a level and category there instead, which is no help here. */
+        String ipa() {
+            return phonetic.startsWith("/") ? phonetic : "";
         }
     }
 
-    public static WordCardData getWordCard(SharedPreferences prefs, int index) {
-        String customJson = prefs.getString(PREF_CUSTOM_WORDS_JSON, null);
-        if (customJson != null && !customJson.trim().isEmpty()) {
-            try {
-                org.json.JSONArray arr = new org.json.JSONArray(customJson);
-                if (arr.length() > 0) {
-                    int safe = Math.abs(index) % arr.length();
-                    org.json.JSONObject obj = arr.getJSONObject(safe);
-                    return new WordCardData(
-                        obj.optString("word", "Ephemeral"),
-                        obj.optString("phonetic", ""),
-                        obj.optString("meaning", ""),
-                        obj.optString("example", ""),
-                        obj.optString("tags", "")
-                    );
-                }
-            } catch (Exception ignored) {}
-        }
+    /** The learner's own queue, or the built-in list until the app has been opened once. */
+    private static List<Word> loadWords(SharedPreferences prefs) {
+        List<Word> words = new ArrayList<>();
+        try {
+            org.json.JSONArray arr = new org.json.JSONArray(prefs.getString(PREF_CUSTOM_WORDS_JSON, "[]"));
+            for (int i = 0; i < arr.length(); i++) {
+                org.json.JSONObject o = arr.getJSONObject(i);
+                // "meaning" can hold both languages: "definition, blank line, flag, Vietnamese"
+                String[] both = o.optString("meaning", "").split("🇻🇳", 2);
+                String definition = o.optString("definition", "").trim();
+                String vietnamese = o.optString("vietnamese", "").trim();
+                if (definition.isEmpty()) definition = both[0].trim();
+                if (vietnamese.isEmpty() && both.length > 1) vietnamese = both[1].trim();
+                if (definition.isEmpty()) definition = vietnamese;
+                String word = o.optString("word", "").trim();
+                if (word.isEmpty() || definition.isEmpty()) continue;
+                words.add(new Word(word, o.optString("phonetic", "").trim(), definition, vietnamese, unquote(o.optString("example", ""))));
+            }
+        } catch (Exception ignored) {}
+        return words.isEmpty() ? builtInWords() : words;
+    }
 
-        if (index == 0 && prefs.contains(PREF_WORD)) {
-            return new WordCardData(
-                prefs.getString(PREF_WORD, OFFLINE_WORDS[0][0]),
-                prefs.getString(PREF_PHONETIC, OFFLINE_WORDS[0][1]),
-                prefs.getString(PREF_MEANING, OFFLINE_WORDS[0][2]),
-                prefs.getString(PREF_EXAMPLE, OFFLINE_WORDS[0][3]),
-                prefs.getString(PREF_TAGS, OFFLINE_WORDS[0][4])
-            );
-        }
+    private static List<Word> builtInWords() {
+        List<Word> words = new ArrayList<>();
+        for (String[] w : OFFLINE_WORDS) words.add(new Word(w[0], w[1], w[2], w[4], unquote(w[3])));
+        return words;
+    }
 
-        int safeIdx = Math.abs(index) % OFFLINE_WORDS.length;
-        return new WordCardData(
-            OFFLINE_WORDS[safeIdx][0],
-            OFFLINE_WORDS[safeIdx][1],
-            OFFLINE_WORDS[safeIdx][2],
-            OFFLINE_WORDS[safeIdx][3],
-            OFFLINE_WORDS[safeIdx][4]
-        );
+    private static Word wordAt(List<Word> words, int index) {
+        return words.get(Math.floorMod(index, words.size()));
+    }
+
+    private static String unquote(String text) {
+        return text.replaceAll("[“”\"]", "").trim();
     }
 
     public static final String ACTION_NEXT_WORD = "app.englishsingularity.ACTION_NEXT_WORD";
     public static final String ACTION_SPEAK_WORD = "app.englishsingularity.ACTION_SPEAK_WORD";
-    public static final String ACTION_SPEAK_SENTENCE = "app.englishsingularity.ACTION_SPEAK_SENTENCE";
-    public static final String ACTION_TOGGLE_RECALL = "app.englishsingularity.ACTION_TOGGLE_RECALL";
     public static final String ACTION_SELECT_TAB = "app.englishsingularity.ACTION_SELECT_TAB";
     public static final String ACTION_ANSWER_QUIZ = "app.englishsingularity.ACTION_ANSWER_QUIZ";
     public static final String ACTION_NEXT_QUIZ = "app.englishsingularity.ACTION_NEXT_QUIZ";
@@ -135,151 +144,121 @@ public class SingularityWidgetProvider extends AppWidgetProvider {
         return PendingIntent.getActivity(context, requestCode, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
-    // Curated offline C2 / Academic IELTS pool for standalone offline widget rotation & quiz
+    // Built-in words, for before the app has been opened: word, IPA, meaning, example, Vietnamese
     private static final String[][] OFFLINE_WORDS = {
         {
             "Ephemeral",
             "/ɪˈfem.ər.əl/ • adj",
             "Lasting for only a very short time; transient or fleeting.",
             "“Fame in the digital era is intensely ephemeral, vanishing as swiftly as it emerges.”",
-            "Collocations: ephemeral nature, ephemeral pleasure  •  Synonyms: transient, fleeting",
-            "Phù du, ngắn ngủi, sớm nở tối tàn"
+            "Ngắn ngủi, chóng qua"
         },
         {
             "Ubiquitous",
             "/juːˈbɪk.wɪ.təs/ • adj",
             "Present, appearing, or found everywhere simultaneously.",
             "“Mobile devices have become ubiquitous in daily modern life.”",
-            "Collocations: ubiquitous presence, ubiquitous influence  •  Synonyms: omnipresent, pervasive",
-            "Phổ biến khắp nơi, đâu đâu cũng thấy"
+            "Có ở khắp nơi"
         },
         {
             "Paradigm",
             "/ˈpær.ə.daɪm/ • n",
             "A typical example, pattern, model, or conceptual framework.",
             "“The shift marked an entirely new paradigm in economic thought.”",
-            "Collocations: paradigm shift, dominant paradigm  •  Synonyms: archetype, model, standard",
-            "Mô hình chuẩn mực, khuôn mẫu tư duy"
+            "Mô hình, khuôn mẫu"
         },
         {
             "Salient",
             "/ˈseɪ.li.ənt/ • adj",
             "Most noticeable, prominent, or of pivotal importance.",
             "“She highlighted the salient features of the academic proposal.”",
-            "Collocations: salient point, salient feature  •  Synonyms: prominent, conspicuous, pivotal",
-            "Nổi bật, then chốt, đáng chú ý nhất"
+            "Nổi bật nhất, đáng chú ý nhất"
         },
         {
             "Mitigate",
             "/ˈmɪt.ɪ.ɡeɪt/ • v",
             "Make less severe, serious, painful, or damaging.",
             "“Stringent safeguards mitigate systemic failure risk.”",
-            "Collocations: mitigate risk, mitigate impact  •  Synonyms: alleviate, attenuate, reduce",
-            "Làm giảm nhẹ, xoa dịu, giảm thiểu tác hại"
+            "Làm nhẹ bớt, giảm bớt"
         },
         {
             "Juxtapose",
             "/ˌdʒʌk.stəˈpəʊz/ • v",
             "Place close together for contrasting effect.",
             "“The essay juxtaposes urban decay and modern high-tech.”",
-            "Collocations: juxtapose with, starkly juxtaposed  •  Synonyms: compare, contrast, collate",
-            "Đặt cạnh nhau để làm nổi bật tương phản"
+            "Đặt cạnh nhau để so sánh"
         },
         {
             "Plausible",
             "/ˈplɔː.zə.bəl/ • adj",
             "Reasonable or probable; having an appearance of truth.",
             "“The investigator offered a plausible explanation for the anomaly.”",
-            "Collocations: plausible explanation, highly plausible  •  Synonyms: credible, believable, feasible",
-            "Hợp lý, đáng tin cậy, có thể xảy ra"
+            "Nghe hợp lý, có thể đúng"
         },
         {
             "Exacerbate",
             "/ɪɡˈzæs.ə.beɪt/ • v",
             "Make a problem, bad situation, or negative feeling worse.",
             "“Budget cutbacks will exacerbate the existing labor shortage.”",
-            "Collocations: exacerbate tension, exacerbate crisis  •  Synonyms: aggravate, worsen, inflame",
-            "Làm trầm trọng thêm, làm xấu đi tình hình"
+            "Làm cho tệ hơn"
         },
         {
             "Proponent",
             "/prəˈpəʊ.nənt/ • n",
             "A person who advocates a theory, proposal, or course of action.",
             "“He was an articulate proponent of sustainable clean energy.”",
-            "Collocations: leading proponent, vocal proponent  •  Synonyms: advocate, champion, supporter",
-            "Người ủng hộ tích cực, người đề xướng"
+            "Người ủng hộ"
         },
         {
             "Comprehensive",
             "/ˌkɒm.prɪˈhen.sɪv/ • adj",
             "Including or dealing with all or nearly all aspects of something.",
             "“The research paper provides a comprehensive review of the empirical data.”",
-            "Collocations: comprehensive review, comprehensive guide  •  Synonyms: exhaustive, thorough, complete",
-            "Toàn diện, bao quát tất cả khía cạnh"
+            "Đầy đủ, bao quát"
         },
         {
             "Pragmatic",
             "/præɡˈmæt.ɪk/ • adj",
             "Dealing with things sensibly and realistically based on practical results.",
             "“They adopted a pragmatic approach to resolve the complex dilemma.”",
-            "Collocations: pragmatic approach, pragmatic solution  •  Synonyms: practical, sensible, realistic",
-            "Thực tế, thực dụng, trọng tính khả thi"
+            "Thực tế, thực dụng"
         },
         {
             "Ambivalent",
             "/æmˈbɪv.ə.lənt/ • adj",
             "Having mixed feelings or contradictory ideas about something.",
             "“Many scholars remain ambivalent about the rapid proliferation of AI.”",
-            "Collocations: feel ambivalent, highly ambivalent  •  Synonyms: equivocal, uncertain, undecided",
-            "Lưỡng lự, có cảm xúc trái chiều mâu thuẫn"
+            "Lưỡng lự, vừa thích vừa không"
         },
         {
             "Conundrum",
             "/kəˈnʌn.drəm/ • n",
             "A confusing and difficult problem or question.",
             "“Balancing economic growth with conservation is a major policy conundrum.”",
-            "Collocations: ethical conundrum, solve a conundrum  •  Synonyms: enigma, puzzle, dilemma",
-            "Câu đố hóc búa, bài toán nan giải"
+            "Vấn đề khó giải"
         },
         {
             "Resilient",
             "/rɪˈzɪl.jənt/ • adj",
             "Able to withstand or recover quickly from difficult conditions.",
             "“The local ecosystem proved remarkably resilient against severe droughts.”",
-            "Collocations: resilient economy, highly resilient  •  Synonyms: robust, adaptable, buoyant",
-            "Kiên cường, bền bỉ, phục hồi nhanh chóng"
+            "Kiên cường, mau hồi phục"
         },
         {
             "Tenacious",
             "/təˈneɪ.ʃəs/ • adj",
             "Tending to keep a firm hold of something; clinging or determined.",
             "“Her tenacious defense of human rights earned international acclaim.”",
-            "Collocations: tenacious grip, tenacious pursuit  •  Synonyms: persistent, resolute, steadfast",
-            "Kiên trì, ngoan cường, bám đuổi đến cùng"
+            "Kiên trì, không bỏ cuộc"
         },
         {
             "Scrutinize",
             "/ˈskruː.tɪ.naɪz/ • v",
             "Examine or inspect closely and thoroughly.",
             "“Regulators must rigorously scrutinize the bank's internal transactions.”",
-            "Collocations: closely scrutinize, carefully scrutinized  •  Synonyms: inspect, examine, audit",
-            "Soi xét kỹ lưỡng, kiểm tra thấu đáo"
+            "Xem xét kỹ"
         }
     };
-
-    /**
-     * Resolves concise gloss for Flash Quiz options (prioritizing pure translation/definition over long blocks).
-     */
-    private static String getOptionGloss(org.json.JSONObject obj, boolean isVietnamese) {
-        if (obj == null) return "";
-        if (isVietnamese) {
-            String vn = obj.optString("vietnamese", "").trim();
-            if (!vn.isEmpty()) return vn;
-        }
-        String def = obj.optString("definition", "").trim();
-        if (!def.isEmpty()) return def;
-        return obj.optString("meaning", "").trim();
-    }
 
     /**
      * Internal singleton TTS engine for instant home-screen word pronunciation.
@@ -397,580 +376,326 @@ public class SingularityWidgetProvider extends AppWidgetProvider {
         updateWidget(context, appWidgetManager, appWidgetId, newOptions);
     }
 
-    public static void updateWidget(Context context, AppWidgetManager appWidgetManager, int widgetId, Bundle options) {
-        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        int streak = prefs.getInt(PREF_STREAK, 0);
-        String progress = prefs.getString(PREF_PROGRESS, "Lv.4 • 2/3 Quests");
-        int index = prefs.getInt(PREF_WORD_INDEX, 0);
+    /** A layout, how much of the word it shows, and the smallest space that fits it. */
+    private static class Size {
+        final int layout, meaningLines, exampleLines;
+        final boolean ipa;
+        final float minWidth, minHeight;
 
-        WordCardData currentWord = getWordCard(prefs, index);
-        String word = currentWord.word;
-        String phonetic = currentWord.phonetic;
-        String meaning = currentWord.meaning;
-        String example = currentWord.example;
-        String tags = currentWord.tags;
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            // Android 12+ multi-size responsive layout map
-            RemoteViews smallViews = buildRemoteViews(context, R.layout.widget_singularity_small, streak, progress, word, phonetic, meaning, example, tags, true);
-            RemoteViews mediumViews = buildRemoteViews(context, R.layout.widget_singularity_medium, streak, progress, word, phonetic, meaning, example, tags, false);
-            RemoteViews expandedViews = buildRemoteViews(context, R.layout.widget_singularity_expanded, streak, progress, word, phonetic, meaning, example, tags, false);
-
-            Map<SizeF, RemoteViews> viewMapping = new ArrayMap<>();
-            viewMapping.put(new SizeF(110f, 60f), smallViews);
-            viewMapping.put(new SizeF(220f, 90f), mediumViews);
-            viewMapping.put(new SizeF(220f, 170f), expandedViews);
-
-            appWidgetManager.updateAppWidget(widgetId, new RemoteViews(viewMapping));
-        } else {
-            // Universal fallback for API < 31 based on widget options
-            Bundle opts = options != null ? options : appWidgetManager.getAppWidgetOptions(widgetId);
-            int minWidth = opts != null ? opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250) : 250;
-            int minHeight = opts != null ? opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 110) : 110;
-
-            int layoutId;
-            boolean isCompact = false;
-            if (minHeight >= 170 && minWidth >= 200) {
-                layoutId = R.layout.widget_singularity_expanded;
-            } else if (minWidth < 200 || minHeight < 90) {
-                layoutId = R.layout.widget_singularity_small;
-                isCompact = true;
-            } else {
-                layoutId = R.layout.widget_singularity_medium;
-            }
-
-            RemoteViews views = buildRemoteViews(context, layoutId, streak, progress, word, phonetic, meaning, example, tags, isCompact);
-            appWidgetManager.updateAppWidget(widgetId, views);
+        Size(int layout, int meaningLines, int exampleLines, boolean ipa, float minWidth, float minHeight) {
+            this.layout = layout;
+            this.meaningLines = meaningLines;
+            this.exampleLines = exampleLines;
+            this.ipa = ipa;
+            this.minWidth = minWidth;
+            this.minHeight = minHeight;
         }
     }
 
-    private static RemoteViews buildRemoteViews(Context context, int layoutId, int streak, String progress,
-            String word, String phonetic, String meaning, String example, String tags, boolean isCompact) {
-        RemoteViews views = new RemoteViews(context.getPackageName(), layoutId);
+    /** From largest to smallest. Heights are fixed parts + text, and the text part follows the phone's text size. */
+    private static Size[] sizes(Context context, boolean quiz) {
+        float text = Math.max(1f, context.getResources().getConfiguration().fontScale);
+        int large = quiz ? R.layout.widget_singularity_quiz : R.layout.widget_singularity_expanded;
+        return new Size[] {
+            new Size(large, 5, 4, true, 220, 118 + 200 * text),
+            new Size(large, 3, 2, true, 220, 118 + 120 * text),
+            new Size(R.layout.widget_singularity_medium, 2, 3, true, 220, 76 + 120 * text),
+            new Size(R.layout.widget_singularity_medium, 2, 2, true, 220, 76 + 100 * text),
+            new Size(R.layout.widget_singularity_medium, 2, 0, true, 220, 70 + 62 * text),
+            new Size(R.layout.widget_singularity_medium, 2, 0, false, 220, 70 + 44 * text),
+            new Size(R.layout.widget_singularity_small, 4, 0, false, 110, 60 + 78 * text),
+            new Size(R.layout.widget_singularity_small, 2, 0, false, 110, 60 + 40 * text),
+            new Size(R.layout.widget_singularity_strip, 1, 0, false, 220, 30 + 20 * text),
+            new Size(R.layout.widget_singularity_small, 0, 0, false, 110, 40),
+        };
+    }
+
+    public static void updateWidget(Context context, AppWidgetManager appWidgetManager, int widgetId, Bundle options) {
         SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-        String appLocale = prefs.getString("app_locale", "en");
-        boolean isVietnamese = "vi".equalsIgnoreCase(appLocale) ||
-            (progress != null && (progress.contains("Cấp") || progress.contains("Nhiệm vụ") || progress.contains("chuỗi") || progress.contains("thẻ")));
-        String cefrLevel = prefs.getString(PREF_CEFR_LEVEL, "C2");
-        if (cefrLevel == null || cefrLevel.trim().isEmpty()) cefrLevel = "C2";
-        cefrLevel = cefrLevel.trim().toUpperCase(Locale.US);
-        int guideTier = prefs.getInt(PREF_GUIDE_TIER, 3);
-        int reviewsCount = prefs.getInt(PREF_REVIEWS_COUNT, 1);
-        boolean isFirstRunStarter = (guideTier <= 1 && reviewsCount == 0);
-
-        // Streak pill (compact: "🔥 12d", standard: "🔥 12-Day Streak") - one tap jumps to Habits / Daily Quests
-        String streakText;
-        try {
-            int formatRes = isCompact ? R.string.widget_streak_compact_format : R.string.widget_streak_format;
-            streakText = context.getString(formatRes, streak);
-        } catch (Exception e) {
-            streakText = isCompact ? ("🔥 " + streak + "d") : ("🔥 " + streak + (streak == 1 ? " Day Streak" : "-Day Streak"));
+        if (WidgetSlash.SKIN.equals(prefs.getString(PREF_SKIN, ""))) {
+            updateSlashWidget(context, appWidgetManager, widgetId, options);
+            return;
         }
-        views.setTextViewText(R.id.widget_streak, streakText);
-        views.setOnClickPendingIntent(R.id.widget_streak, createActivityPendingIntent(context, ACTION_OPEN_HABITS, 201));
+        Size[] sizes = sizes(context, prefs.getInt(PREF_ACTIVE_TAB, 0) == TAB_QUIZ);
 
-        // Intent: Tap next word (↻)
-        Intent nextIntent = new Intent(context, SingularityWidgetProvider.class);
-        nextIntent.setAction(ACTION_NEXT_WORD);
-        PendingIntent nextPending = PendingIntent.getBroadcast(
-            context, 100, nextIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        views.setOnClickPendingIntent(R.id.widget_action_next, nextPending);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            // The home screen picks the largest one that fits
+            Map<SizeF, RemoteViews> views = new ArrayMap<>();
+            for (Size size : sizes) views.put(new SizeF(size.minWidth, size.minHeight), buildViews(context, prefs, size));
+            appWidgetManager.updateAppWidget(widgetId, new RemoteViews(views));
+            return;
+        }
 
-        if (layoutId == R.layout.widget_singularity_expanded) {
-            // ==========================================
-            // TABBED EXPANDED WIDGET SETUP (ViewFlipper)
-            // ==========================================
-            int activeTab = prefs.getInt(PREF_ACTIVE_TAB, 0);
-            if (activeTab < 0 || activeTab > 3) activeTab = 0;
+        // Older phones report the upright size as min width x max height, and sideways as the reverse
+        Bundle o = options != null ? options : appWidgetManager.getAppWidgetOptions(widgetId);
+        int minWidth = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250);
+        int minHeight = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 110);
+        Size upright = pick(sizes, minWidth, o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, minHeight));
+        Size sideways = pick(sizes, o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, minWidth), minHeight);
+        appWidgetManager.updateAppWidget(widgetId,
+            new RemoteViews(buildViews(context, prefs, sideways), buildViews(context, prefs, upright)));
+    }
 
-            // Context-aware root tap fallback for the active tab view
-            String activeRootAction;
-            switch (activeTab) {
-                case 1: activeRootAction = ACTION_OPEN_QUIZ; break;
-                case 2: activeRootAction = ACTION_OPEN_HABITS; break;
-                case 3: activeRootAction = ACTION_OPEN_SKILLS; break;
-                default: activeRootAction = isFirstRunStarter ? ACTION_OPEN_TREE : ACTION_OPEN_VOCAB; break;
-            }
-            views.setOnClickPendingIntent(R.id.widget_root, createActivityPendingIntent(context, activeRootAction, 200));
+    private static Size pick(Size[] sizes, int width, int height) {
+        for (Size size : sizes) {
+            if (width >= size.minWidth && height >= size.minHeight) return size;
+        }
+        return sizes[sizes.length - 1];
+    }
 
-            // Switch ViewFlipper active displayed child
-            views.setInt(R.id.widget_flipper, "setDisplayedChild", activeTab);
+    private static boolean isVietnamese(SharedPreferences prefs) {
+        return "vi".equalsIgnoreCase(prefs.getString("app_locale", Locale.getDefault().getLanguage()));
+    }
 
-            // Tab styles
-            int activeBg = R.drawable.widget_tab_active_bg;
-            int inactiveBg = R.drawable.widget_tab_inactive_bg;
-            int activeColor = 0xFFA5B4FC;
-            int inactiveColor = 0xFF64748B;
+    /** Strings in the language chosen in the app, which can differ from the phone's. */
+    private static Context localized(Context context, boolean isVi) {
+        Configuration config = new Configuration(context.getResources().getConfiguration());
+        config.setLocale(new Locale(isVi ? "vi" : "en"));
+        return context.createConfigurationContext(config);
+    }
 
-            views.setInt(R.id.widget_tab_word, "setBackgroundResource", activeTab == 0 ? activeBg : inactiveBg);
-            views.setTextColor(R.id.widget_tab_word, activeTab == 0 ? activeColor : inactiveColor);
+    private static PendingIntent broadcast(Context context, int requestCode, Intent intent) {
+        return PendingIntent.getBroadcast(context, requestCode, intent.setClass(context, SingularityWidgetProvider.class),
+            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
 
-            views.setInt(R.id.widget_tab_quiz, "setBackgroundResource", activeTab == 1 ? activeBg : inactiveBg);
-            views.setTextColor(R.id.widget_tab_quiz, activeTab == 1 ? activeColor : inactiveColor);
-
-            views.setInt(R.id.widget_tab_quests, "setBackgroundResource", activeTab == 2 ? activeBg : inactiveBg);
-            views.setTextColor(R.id.widget_tab_quests, activeTab == 2 ? activeColor : inactiveColor);
-
-            views.setInt(R.id.widget_tab_pillars, "setBackgroundResource", activeTab == 3 ? activeBg : inactiveBg);
-            views.setTextColor(R.id.widget_tab_pillars, activeTab == 3 ? activeColor : inactiveColor);
-
-            // Tab Click PendingIntents
-            Intent tab0 = new Intent(context, SingularityWidgetProvider.class);
-            tab0.setAction(ACTION_SELECT_TAB);
-            tab0.putExtra("tab_index", 0);
-            views.setOnClickPendingIntent(R.id.widget_tab_word, PendingIntent.getBroadcast(
-                context, 1000, tab0, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-
-            Intent tab1 = new Intent(context, SingularityWidgetProvider.class);
-            tab1.setAction(ACTION_SELECT_TAB);
-            tab1.putExtra("tab_index", 1);
-            views.setOnClickPendingIntent(R.id.widget_tab_quiz, PendingIntent.getBroadcast(
-                context, 1001, tab1, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-
-            Intent tab2 = new Intent(context, SingularityWidgetProvider.class);
-            tab2.setAction(ACTION_SELECT_TAB);
-            tab2.putExtra("tab_index", 2);
-            views.setOnClickPendingIntent(R.id.widget_tab_quests, PendingIntent.getBroadcast(
-                context, 1002, tab2, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-
-            Intent tab3 = new Intent(context, SingularityWidgetProvider.class);
-            tab3.setAction(ACTION_SELECT_TAB);
-            tab3.putExtra("tab_index", 3);
-            views.setOnClickPendingIntent(R.id.widget_tab_pillars, PendingIntent.getBroadcast(
-                context, 1003, tab3, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-
-            // --- TAB 1 (Word Card) ---
-            views.setTextViewText(R.id.widget_word, word);
-            views.setTextViewText(R.id.widget_phonetic, phonetic);
-
-            // One-tap jump to Vocabulary Dossier on any card element
-            views.setOnClickPendingIntent(R.id.widget_card_content, createActivityPendingIntent(context, ACTION_OPEN_VOCAB, 210));
-            views.setOnClickPendingIntent(R.id.widget_word, createActivityPendingIntent(context, ACTION_OPEN_VOCAB, 211));
-            views.setOnClickPendingIntent(R.id.widget_phonetic, createActivityPendingIntent(context, ACTION_OPEN_VOCAB, 212));
-            views.setOnClickPendingIntent(R.id.widget_meaning, createActivityPendingIntent(context, ACTION_OPEN_VOCAB, 213));
-            views.setOnClickPendingIntent(R.id.widget_example, createActivityPendingIntent(context, ACTION_OPEN_VOCAB, 214));
-
-            String cefrBadgeSuffix = isFirstRunStarter
-                ? (isVietnamese ? " KHỞI ĐẦU" : " STARTER")
-                : (isVietnamese ? " HỌC THUẬT" : " ACADEMIC");
-            String cefrTag = cefrLevel + cefrBadgeSuffix;
-            if (tags != null && tags.contains("CEFR:")) {
-                try {
-                    int idx = tags.indexOf("CEFR:");
-                    String part = tags.substring(idx + 5).trim();
-                    String level = part.split("[^A-Za-z0-9]")[0];
-                    if (!level.isEmpty()) cefrTag = level.toUpperCase(Locale.US) + cefrBadgeSuffix;
-                } catch (Exception ignored) {}
-            }
-
-            String hook = prefs.getString("notification_hook", "");
-            String tip = prefs.getString("notification_tip", "");
-            String displayBadge = (hook != null && !hook.trim().isEmpty()) ? hook : tip;
-            if (displayBadge != null && !displayBadge.trim().isEmpty()) {
-                views.setTextViewText(R.id.widget_badge_cefr, displayBadge);
-            } else {
-                views.setTextViewText(R.id.widget_badge_cefr, cefrTag);
-            }
-            views.setOnClickPendingIntent(R.id.widget_badge_cefr, createActivityPendingIntent(context, ACTION_OPEN_VOCAB, 217));
-
-            // Active Recall Masking Toggle
-            boolean isMasked = prefs.getBoolean(PREF_RECALL_MASKED, false);
-            try {
-                views.setTextViewText(R.id.widget_btn_recall_toggle, context.getString(isMasked ? R.string.widget_btn_recall_reveal : R.string.widget_btn_recall_hide));
-            } catch (Exception e) {
-                views.setTextViewText(R.id.widget_btn_recall_toggle, isMasked ? "👁 Reveal" : "👁 Hide");
-            }
-            if (isMasked) {
-                views.setTextViewText(R.id.widget_meaning, "••••••••••••••••••••••••••••••••••••••••••••••••••");
-                views.setTextViewText(R.id.widget_example, "“••••••••••••••••••••••••••••••••••••••••••••••••••”");
-            } else {
-                views.setTextViewText(R.id.widget_meaning, meaning);
-                views.setTextViewText(R.id.widget_example, example);
-            }
-
-            Intent recallIntent = new Intent(context, SingularityWidgetProvider.class);
-            recallIntent.setAction(ACTION_TOGGLE_RECALL);
-            views.setOnClickPendingIntent(R.id.widget_btn_recall_toggle, PendingIntent.getBroadcast(
-                context, 600, recallIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-
-            // Dual Audio: Word Pronunciation
-            Intent audioWordIntent = new Intent(context, SingularityWidgetProvider.class);
-            audioWordIntent.setAction(ACTION_SPEAK_WORD);
-            audioWordIntent.putExtra("word_to_speak", word);
-            views.setOnClickPendingIntent(R.id.widget_btn_audio_word, PendingIntent.getBroadcast(
-                context, 500, audioWordIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-
-            // Dual Audio: Model Sentence Pronunciation
-            Intent audioSentenceIntent = new Intent(context, SingularityWidgetProvider.class);
-            audioSentenceIntent.setAction(ACTION_SPEAK_SENTENCE);
-            audioSentenceIntent.putExtra("sentence_to_speak", example);
-            views.setOnClickPendingIntent(R.id.widget_btn_audio_sentence, PendingIntent.getBroadcast(
-                context, 501, audioSentenceIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-
-            // Collocations & Synonyms Tag Block
-            boolean hasTags = tags != null && !tags.trim().isEmpty();
-            views.setViewVisibility(R.id.widget_tags_container, hasTags ? View.VISIBLE : View.GONE);
-            views.setOnClickPendingIntent(R.id.widget_tags_container, createActivityPendingIntent(context, ACTION_OPEN_VOCAB, 215));
-            views.setOnClickPendingIntent(R.id.widget_tags, createActivityPendingIntent(context, ACTION_OPEN_VOCAB, 216));
-            if (hasTags) {
-                if (isMasked) {
-                    String recallHint;
-                    try {
-                        recallHint = context.getString(R.string.widget_recall_hint);
-                    } catch (Exception e) {
-                        recallHint = isVietnamese
-                            ? "[Chế độ Gợi nhớ Tích cực] Chạm '👁 Hiện' để mở nghĩa & cụm từ"
-                            : "[Active Recall Mode] Tap '👁 Reveal' to uncover meaning & collocations";
-                    }
-                    views.setTextViewText(R.id.widget_tags, recallHint);
-                } else {
-                    views.setTextViewText(R.id.widget_tags, tags);
-                }
-            }
-
-            // --- TAB 2 (Vocab Flash Quiz) ---
-            int quizIdx = prefs.getInt(PREF_QUIZ_INDEX, 0);
-            int quizSelected = prefs.getInt(PREF_QUIZ_SELECTED, -1);
-            int quizScore = prefs.getInt(PREF_QUIZ_SCORE, 0);
-
-            String customJson = prefs.getString(PREF_CUSTOM_WORDS_JSON, null);
-            org.json.JSONArray customArr = null;
-            if (customJson != null && !customJson.trim().isEmpty()) {
-                try {
-                    org.json.JSONArray a = new org.json.JSONArray(customJson);
-                    if (a.length() >= 3) customArr = a;
-                } catch (Exception ignored) {}
-            }
-
-            String quizWord;
-            String quizPhonetic;
-            String correctDef;
-            String distractor1 = null;
-            String distractor2 = null;
-
-            if (customArr != null) {
-                int len = customArr.length();
-                int targetWordIdx = Math.abs(quizIdx) % len;
-                org.json.JSONObject targetObj = customArr.optJSONObject(targetWordIdx);
-
-                quizWord = targetObj != null ? targetObj.optString("word", "Ephemeral") : "Ephemeral";
-                quizPhonetic = targetObj != null ? targetObj.optString("phonetic", "") : "";
-                correctDef = getOptionGloss(targetObj, isVietnamese);
-                if (correctDef.isEmpty()) correctDef = "Ephemeral definition";
-
-                for (int step = 1; step < len; step++) {
-                    int candIdx = (targetWordIdx + step) % len;
-                    org.json.JSONObject candObj = customArr.optJSONObject(candIdx);
-                    String candDef = getOptionGloss(candObj, isVietnamese);
-                    if (!candDef.isEmpty() && !candDef.equalsIgnoreCase(correctDef)) {
-                        if (distractor1 == null) {
-                            distractor1 = candDef;
-                        } else if (!distractor1.equalsIgnoreCase(candDef)) {
-                            distractor2 = candDef;
-                            break;
-                        }
-                    }
-                }
-
-                // If fewer than 2 distinct distractors found in customArr, backfill from OFFLINE_WORDS
-                int offIdx = 0;
-                while ((distractor1 == null || distractor2 == null) && offIdx < OFFLINE_WORDS.length) {
-                    String offDef = (isVietnamese && OFFLINE_WORDS[offIdx].length > 5)
-                        ? OFFLINE_WORDS[offIdx][5]
-                        : OFFLINE_WORDS[offIdx][2];
-                    if (!offDef.equalsIgnoreCase(correctDef)) {
-                        if (distractor1 == null) {
-                            distractor1 = offDef;
-                        } else if (!distractor1.equalsIgnoreCase(offDef)) {
-                            distractor2 = offDef;
-                            break;
-                        }
-                    }
-                    offIdx++;
-                }
-            } else {
-                int targetWordIdx = Math.abs(quizIdx) % OFFLINE_WORDS.length;
-                quizWord = OFFLINE_WORDS[targetWordIdx][0];
-                quizPhonetic = OFFLINE_WORDS[targetWordIdx][1];
-                correctDef = (isVietnamese && OFFLINE_WORDS[targetWordIdx].length > 5)
-                    ? OFFLINE_WORDS[targetWordIdx][5]
-                    : OFFLINE_WORDS[targetWordIdx][2];
-
-                for (int step = 1; step < OFFLINE_WORDS.length; step++) {
-                    int candIdx = (targetWordIdx + step) % OFFLINE_WORDS.length;
-                    String candDef = (isVietnamese && OFFLINE_WORDS[candIdx].length > 5)
-                        ? OFFLINE_WORDS[candIdx][5]
-                        : OFFLINE_WORDS[candIdx][2];
-                    if (!candDef.equalsIgnoreCase(correctDef)) {
-                        if (distractor1 == null) {
-                            distractor1 = candDef;
-                        } else if (!distractor1.equalsIgnoreCase(candDef)) {
-                            distractor2 = candDef;
-                            break;
-                        }
-                    }
-                }
-            }
-
-            if (distractor1 == null) distractor1 = isVietnamese ? "Phổ biến khắp nơi" : "Present everywhere simultaneously";
-            if (distractor2 == null) distractor2 = isVietnamese ? "Làm giảm nhẹ tác hại" : "Make less severe or damaging";
-
-            // Determine randomized correct position (0, 1, or 2)
-            int correctSlot = Math.abs(quizIdx * 7 + 1) % 3;
-            String[] options = new String[3];
-            if (correctSlot == 0) {
-                options[0] = correctDef;
-                options[1] = distractor1;
-                options[2] = distractor2;
-            } else if (correctSlot == 1) {
-                options[0] = distractor1;
-                options[1] = correctDef;
-                options[2] = distractor2;
-            } else {
-                options[0] = distractor1;
-                options[1] = distractor2;
-                options[2] = correctDef;
-            }
-
-            views.setTextViewText(R.id.widget_quiz_question, quizWord + "  " + quizPhonetic);
-            views.setTextViewText(R.id.widget_quiz_badge_cefr, cefrLevel + " QUIZ");
-            String scoreText = isVietnamese
-                ? ("🧠 " + quizScore + " Đúng (+" + (quizScore * 10) + " XP)")
-                : ("🧠 " + quizScore + " Correct (+" + (quizScore * 10) + " XP)");
-            views.setTextViewText(R.id.widget_quiz_score, scoreText);
-
-            // One-tap jump to Speed Recall Blitz Quiz in app when tapping quiz header/prompt
-            views.setOnClickPendingIntent(R.id.widget_quiz_prompt_label, createActivityPendingIntent(context, ACTION_OPEN_QUIZ, 220));
-            views.setOnClickPendingIntent(R.id.widget_quiz_question, createActivityPendingIntent(context, ACTION_OPEN_QUIZ, 221));
-            views.setOnClickPendingIntent(R.id.widget_quiz_score, createActivityPendingIntent(context, ACTION_OPEN_QUIZ, 222));
-            views.setOnClickPendingIntent(R.id.widget_quiz_badge_cefr, createActivityPendingIntent(context, ACTION_OPEN_QUIZ, 223));
-            views.setOnClickPendingIntent(R.id.widget_quiz_feedback, createActivityPendingIntent(context, ACTION_OPEN_QUIZ, 224));
-
-            int[] optContainerIds = { R.id.widget_quiz_opt_1, R.id.widget_quiz_opt_2, R.id.widget_quiz_opt_3 };
-            int[] optTextIds = { R.id.widget_quiz_opt_text_1, R.id.widget_quiz_opt_text_2, R.id.widget_quiz_opt_text_3 };
-            String[] prefixes = { "A. ", "B. ", "C. " };
-
-            if (quizSelected == -1) {
-                // Unanswered state
-                views.setTextViewText(R.id.widget_quiz_feedback, isVietnamese ? "Chọn 1 đáp án để kiểm tra phản xạ" : "Tap an option to test active recall");
-                views.setTextColor(R.id.widget_quiz_feedback, 0xFFA5B4FC);
-
-                for (int i = 0; i < 3; i++) {
-                    views.setTextViewText(optTextIds[i], prefixes[i] + options[i]);
-                    views.setTextColor(optTextIds[i], 0xFFF3F4F6);
-                    views.setInt(optContainerIds[i], "setBackgroundResource", R.drawable.widget_btn_bg);
-
-                    Intent optIntent = new Intent(context, SingularityWidgetProvider.class);
-                    optIntent.setAction(ACTION_ANSWER_QUIZ);
-                    optIntent.putExtra("option_index", i);
-                    views.setOnClickPendingIntent(optContainerIds[i], PendingIntent.getBroadcast(
-                        context, 700 + i, optIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-                }
-            } else {
-                // Answered state
-                boolean isUserCorrect = (quizSelected == correctSlot);
-                if (isUserCorrect) {
-                    views.setTextViewText(R.id.widget_quiz_feedback, isVietnamese ? ("🎉 Chính xác! (+10 XP) • " + quizWord) : ("🎉 Correct! (+10 XP) • " + quizWord));
-                    views.setTextColor(R.id.widget_quiz_feedback, 0xFFA5B4FC);
-                } else {
-                    views.setTextViewText(R.id.widget_quiz_feedback, (isVietnamese ? "❌ Chưa đúng! Đáp án đúng: " : "❌ Incorrect! Correct: ") + correctDef);
-                    views.setTextColor(R.id.widget_quiz_feedback, 0xFFF87171);
-                }
-
-                for (int i = 0; i < 3; i++) {
-                    if (i == correctSlot) {
-                        views.setTextViewText(optTextIds[i], "✔ " + prefixes[i] + options[i]);
-                        views.setTextColor(optTextIds[i], 0xFFA5B4FC);
-                        views.setInt(optContainerIds[i], "setBackgroundResource", R.drawable.widget_tab_active_bg);
-                    } else if (i == quizSelected) {
-                        views.setTextViewText(optTextIds[i], "✖ " + prefixes[i] + options[i]);
-                        views.setTextColor(optTextIds[i], 0xFFEF4444);
-                        views.setInt(optContainerIds[i], "setBackgroundResource", R.drawable.widget_btn_bg);
-                    } else {
-                        views.setTextViewText(optTextIds[i], prefixes[i] + options[i]);
-                        views.setTextColor(optTextIds[i], 0xFF64748B);
-                        views.setInt(optContainerIds[i], "setBackgroundResource", R.drawable.widget_btn_bg);
-                    }
-
-                    // Once answered, clicking options does not re-trigger
-                    views.setOnClickPendingIntent(optContainerIds[i], null);
-                }
-            }
-
-            // Next question action
-            Intent nextQuizIntent = new Intent(context, SingularityWidgetProvider.class);
-            nextQuizIntent.setAction(ACTION_NEXT_QUIZ);
-            views.setOnClickPendingIntent(R.id.widget_quiz_action_next, PendingIntent.getBroadcast(
-                context, 800, nextQuizIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-
-            // --- TAB 3 (Quests) ---
-            int level = prefs.getInt(PREF_LEVEL, 1);
-            int questsTotal = prefs.getInt(PREF_QUESTS_TOTAL, 3);
-            if (questsTotal <= 0) questsTotal = 3;
-            int completedQuests = prefs.getInt(PREF_COMPLETED_QUESTS, -1);
-
-            if (completedQuests == -1) {
-                // Fallback to progress string parsing if not yet synced via explicit fields
-                completedQuests = 0;
-                if (progress != null) {
-                    try {
-                        if (progress.contains("Lv.")) {
-                            String afterLv = progress.substring(progress.indexOf("Lv.") + 3).trim();
-                            String lvNum = afterLv.split("[^0-9]")[0];
-                            if (!lvNum.isEmpty()) level = Integer.parseInt(lvNum);
-                        } else if (progress.contains("Cấp")) {
-                            String afterLv = progress.substring(progress.indexOf("Cấp") + 3).trim();
-                            String lvNum = afterLv.split("[^0-9]")[0];
-                            if (!lvNum.isEmpty()) level = Integer.parseInt(lvNum);
-                        }
-                        if (progress.contains("/3")) {
-                            String beforeSlash = progress.substring(0, progress.indexOf("/3")).trim();
-                            int lastSpace = beforeSlash.lastIndexOf(' ');
-                            if (lastSpace >= 0) beforeSlash = beforeSlash.substring(lastSpace + 1);
-                            if (!beforeSlash.isEmpty()) completedQuests = Integer.parseInt(beforeSlash);
-                        }
-                    } catch (Exception ignored) {}
-                }
-            }
-            if (completedQuests < 0) completedQuests = 0;
-            if (completedQuests > questsTotal) completedQuests = questsTotal;
-
-            int questPct = Math.round(((float) completedQuests / (float) questsTotal) * 100);
-            String bannerTitle = streakText + " • " + (isVietnamese ? ("Cấp " + level + " Khám phá") : ("Lv." + level + " Explorer"));
-            views.setTextViewText(R.id.widget_quest_banner, bannerTitle);
-            views.setProgressBar(R.id.widget_quest_progress_bar, 100, questPct, false);
-            views.setTextViewText(R.id.widget_quest_progress_text, completedQuests + "/" + questsTotal + " " + (isVietnamese ? "Hoàn thành (" : "Completed (") + questPct + "%)");
-            views.setOnClickPendingIntent(R.id.widget_quest_banner, createActivityPendingIntent(context, ACTION_OPEN_HABITS, 230));
-            views.setOnClickPendingIntent(R.id.widget_quest_progress_text, createActivityPendingIntent(context, ACTION_OPEN_HABITS, 231));
-
-            String questsJson = prefs.getString(PREF_QUESTS_JSON, null);
-            org.json.JSONArray qArr = null;
-            if (questsJson != null && !questsJson.trim().isEmpty()) {
-                try {
-                    qArr = new org.json.JSONArray(questsJson);
-                } catch (Exception ignored) {}
-            }
-
-            int[] qTitleIds = { R.id.widget_quest_title_1, R.id.widget_quest_title_2, R.id.widget_quest_title_3 };
-            int[] qStatusIds = { R.id.widget_quest_status_1, R.id.widget_quest_status_2, R.id.widget_quest_status_3 };
-            int[] qItemIds = { R.id.widget_quest_item_1, R.id.widget_quest_item_2, R.id.widget_quest_item_3 };
-
-            for (int i = 0; i < 3; i++) {
-                boolean qDone = false;
-                String qTitle = "";
-                int xpReward = 50;
-                String category = "";
-
-                if (qArr != null && i < qArr.length()) {
-                    org.json.JSONObject qObj = qArr.optJSONObject(i);
-                    if (qObj != null) {
-                        qDone = qObj.optBoolean("completed", false);
-                        qTitle = qObj.optString("title", "");
-                        xpReward = qObj.optInt("xp", 50);
-                        category = qObj.optString("category", "");
-                    }
-                } else {
-                    qDone = completedQuests > i;
-                    if (i == 0) qTitle = isVietnamese ? "15 Thẻ SRS Ôn Tập" : "15 SRS Cards Reviewed";
-                    else if (i == 1) qTitle = isVietnamese ? "1 Bài Viết Franklin Copywork" : "1 Franklin Rhetorical Copywork";
-                    else qTitle = isVietnamese ? "1 Bài Luyện Nói Examiner" : "1 Examiner Speaking Simulation";
-                }
-
-                views.setTextViewText(qTitleIds[i], (qDone ? "✔  " : "○  ") + qTitle);
-                views.setTextColor(qTitleIds[i], qDone ? 0xFFA5B4FC : 0xFFF3F4F6);
-
-                String statusText = qDone
-                    ? (isVietnamese ? "Xong (+" + xpReward + " XP)" : "Done (+" + xpReward + " XP)")
-                    : (isVietnamese ? "Bắt đầu →" : "Start →");
-                views.setTextViewText(qStatusIds[i], statusText);
-                views.setTextColor(qStatusIds[i], qDone ? 0xFF64748B : 0xFFA5B4FC);
-
-                String actionTarget = ACTION_OPEN_VOCAB;
-                if ("copywork".equalsIgnoreCase(category) || "writing".equalsIgnoreCase(category)) {
-                    actionTarget = ACTION_OPEN_WRITING;
-                } else if ("speech".equalsIgnoreCase(category) || "speaking".equalsIgnoreCase(category)) {
-                    actionTarget = ACTION_OPEN_SPEAKING;
-                } else if ("reading".equalsIgnoreCase(category)) {
-                    actionTarget = ACTION_OPEN_READING;
-                } else if ("listening".equalsIgnoreCase(category)) {
-                    actionTarget = ACTION_OPEN_LISTENING;
-                }
-                views.setOnClickPendingIntent(qItemIds[i], createActivityPendingIntent(context, actionTarget, 420 + i));
-            }
-
-            // --- TAB 4 (4 Pillars Studios) ---
-            views.setOnClickPendingIntent(R.id.widget_tile_reading, createActivityPendingIntent(context, ACTION_OPEN_READING, 410));
-            views.setOnClickPendingIntent(R.id.widget_tile_writing, createActivityPendingIntent(context, ACTION_OPEN_WRITING, 411));
-            views.setOnClickPendingIntent(R.id.widget_tile_listening, createActivityPendingIntent(context, ACTION_OPEN_LISTENING, 412));
-            views.setOnClickPendingIntent(R.id.widget_tile_speaking, createActivityPendingIntent(context, ACTION_OPEN_SPEAKING, 413));
-
-            // Universal bottom deep links synchronized with 4-Tab iOS Hubs & GMTK starter flow
-            String ctaAction = ACTION_OPEN_VOCAB;
-            String ctaLabel = isVietnamese ? "Học tiếp" : "Study";
-            if (activeTab == 1) {
-                ctaAction = ACTION_OPEN_QUIZ;
-                ctaLabel = isVietnamese ? "Tốc biến" : "Blitz";
-            } else if (activeTab == 2) {
-                ctaAction = guideTier < 3 ? ACTION_OPEN_ME : ACTION_OPEN_HABITS;
-                ctaLabel = guideTier < 3 ? (isVietnamese ? "Hồ sơ" : "Me") : (isVietnamese ? "Nhiệm vụ" : "Quests");
-            } else if (activeTab == 3) {
-                ctaAction = ACTION_OPEN_SKILLS;
-                ctaLabel = isVietnamese ? "Kỹ năng" : "Skills";
-            } else if (isFirstRunStarter) {
-                ctaAction = ACTION_OPEN_TREE;
-                ctaLabel = isVietnamese ? "Bắt đầu" : "Starter";
-            }
-            views.setTextViewText(R.id.widget_btn_vocab, ctaLabel);
-            views.setOnClickPendingIntent(R.id.widget_kicker, createActivityPendingIntent(context, ACTION_OPEN_TREE, 250));
-            views.setOnClickPendingIntent(R.id.widget_btn_vocab, createActivityPendingIntent(context, ctaAction, 300));
-            views.setTextViewText(R.id.widget_btn_ielts, isVietnamese ? "Đố nhanh" : "Quiz");
-            views.setOnClickPendingIntent(R.id.widget_btn_ielts, createActivityPendingIntent(context, ACTION_OPEN_QUIZ, 400));
-
+    private static RemoteViews buildViews(Context context, SharedPreferences prefs, Size size) {
+        boolean isVi = isVietnamese(prefs);
+        Context strings = localized(context, isVi);
+        RemoteViews views = new RemoteViews(context.getPackageName(), size.layout);
+        if (size.layout == R.layout.widget_singularity_quiz) {
+            bindQuiz(context, strings, views, prefs, isVi);
         } else {
-            // ==========================================
-            // SMALL, MEDIUM & STANDARD WIDGET SETUP
-            // ==========================================
-            views.setTextViewText(R.id.widget_word, word);
-            views.setTextViewText(R.id.widget_phonetic, phonetic);
-            views.setTextViewText(R.id.widget_meaning, meaning);
+            bindWord(context, strings, views, prefs, size, isVi);
+        }
+        return views;
+    }
 
-            String compactAction = isFirstRunStarter ? ACTION_OPEN_TREE : ACTION_OPEN_VOCAB;
-            // Direct one-tap deep links to Vocabulary Dossier (or Starter Today view for brand-new learners)
-            views.setOnClickPendingIntent(R.id.widget_root, createActivityPendingIntent(context, compactAction, 200));
-            views.setOnClickPendingIntent(R.id.widget_card_content, createActivityPendingIntent(context, compactAction, 203));
-            views.setOnClickPendingIntent(R.id.widget_word, createActivityPendingIntent(context, ACTION_OPEN_VOCAB, 204));
-            views.setOnClickPendingIntent(R.id.widget_phonetic, createActivityPendingIntent(context, ACTION_OPEN_VOCAB, 205));
-            views.setOnClickPendingIntent(R.id.widget_meaning, createActivityPendingIntent(context, ACTION_OPEN_VOCAB, 206));
+    /** The text shrinks to fit its box; as many lines as there are words keeps a long word in one piece. */
+    private static void setWord(RemoteViews views, Word word, int maxLines) {
+        views.setTextViewText(R.id.widget_word, word.word);
+        views.setInt(R.id.widget_word, "setMaxLines", Math.min(maxLines, word.word.split("\\s+").length));
+    }
 
-            // Single audio button
-            Intent audioIntent = new Intent(context, SingularityWidgetProvider.class);
-            audioIntent.setAction(ACTION_SPEAK_WORD);
-            audioIntent.putExtra("word_to_speak", word);
-            views.setOnClickPendingIntent(R.id.widget_btn_audio, PendingIntent.getBroadcast(
-                context, 500, audioIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+    private static void bindWord(Context context, Context strings, RemoteViews views, SharedPreferences prefs, Size size, boolean isVi) {
+        Word word = wordAt(loadWords(prefs), prefs.getInt(PREF_WORD_INDEX, 0));
+        bindCard(context, strings, views, prefs);
+        setWord(views, word, size.layout == R.layout.widget_singularity_strip ? 1 : 3);
+        if (size.layout == R.layout.widget_singularity_small) {
+            views.setInt(R.id.widget_root, "setGravity", size.meaningLines > 0 ? Gravity.TOP : Gravity.CENTER_VERTICAL);
+        }
+        views.setViewVisibility(R.id.widget_meaning, size.meaningLines > 0 ? View.VISIBLE : View.GONE);
+        views.setTextViewText(R.id.widget_meaning, word.gloss(isVi));
+        if (size.meaningLines > 0) views.setInt(R.id.widget_meaning, "setMaxLines", size.meaningLines);
 
-            if (layoutId != R.layout.widget_singularity_small) {
-                String hook = prefs.getString("notification_hook", "");
-                String tip = prefs.getString("notification_tip", "");
-                String displayProgress = (hook != null && !hook.trim().isEmpty()) ? hook : ((tip != null && !tip.trim().isEmpty()) ? tip : progress);
-                views.setTextViewText(R.id.widget_progress, displayProgress);
-                views.setOnClickPendingIntent(R.id.widget_progress, createActivityPendingIntent(context, isFirstRunStarter ? ACTION_OPEN_TREE : ACTION_OPEN_HABITS, 202));
+        boolean isExpanded = size.layout == R.layout.widget_singularity_expanded;
+        if (!isExpanded && size.layout != R.layout.widget_singularity_medium) return;
 
-                boolean hasExample = example != null && !example.trim().isEmpty();
-                views.setViewVisibility(R.id.widget_example, hasExample ? View.VISIBLE : View.GONE);
-                if (hasExample) {
-                    views.setTextViewText(R.id.widget_example, example);
-                    views.setOnClickPendingIntent(R.id.widget_example, createActivityPendingIntent(context, ACTION_OPEN_VOCAB, 207));
-                }
+        boolean showExample = size.exampleLines > 0 && !word.example.isEmpty();
+        views.setViewVisibility(R.id.widget_phonetic, size.ipa && !word.ipa().isEmpty() ? View.VISIBLE : View.GONE);
+        views.setTextViewText(R.id.widget_phonetic, word.ipa());
+        views.setViewVisibility(R.id.widget_example, showExample ? View.VISIBLE : View.GONE);
+        views.setTextViewText(R.id.widget_example, word.example);
+        if (showExample) views.setInt(R.id.widget_example, "setMaxLines", size.exampleLines);
 
-                views.setTextViewText(R.id.widget_btn_vocab, isFirstRunStarter ? (isVietnamese ? "Bắt đầu" : "Starter") : (isVietnamese ? "Học tiếp" : "Study"));
-                views.setOnClickPendingIntent(R.id.widget_btn_vocab, createActivityPendingIntent(context, compactAction, 300));
-                views.setTextViewText(R.id.widget_btn_ielts, isVietnamese ? "Đố nhanh" : "Quiz");
-            views.setOnClickPendingIntent(R.id.widget_btn_ielts, createActivityPendingIntent(context, ACTION_OPEN_QUIZ, 400));
+        bindListen(context, strings, views, word, showExample);
+
+        if (!isExpanded) return;
+        bindFooter(context, views, prefs);
+        views.setTextViewText(R.id.widget_btn_quiz, strings.getString(R.string.widget_quiz));
+    }
+
+    /** A tap on the card opens the app; the arrow brings the next word. */
+    private static void bindCard(Context context, Context strings, RemoteViews views, SharedPreferences prefs) {
+        boolean isNewLearner = prefs.getInt(PREF_GUIDE_TIER, 3) <= 1 && prefs.getInt(PREF_REVIEWS_COUNT, 1) == 0;
+        views.setOnClickPendingIntent(R.id.widget_root,
+            createActivityPendingIntent(context, isNewLearner ? ACTION_OPEN_TREE : ACTION_OPEN_VOCAB, 200));
+        views.setContentDescription(R.id.widget_action_next, strings.getString(R.string.widget_next));
+        views.setOnClickPendingIntent(R.id.widget_action_next, broadcast(context, 100, new Intent(ACTION_NEXT_WORD)));
+    }
+
+    /** Says what is on the card: the word, then its example when that is showing too. */
+    private static void bindListen(Context context, Context strings, RemoteViews views, Word word, boolean showExample) {
+        Intent listen = new Intent(ACTION_SPEAK_WORD).putExtra("word_to_speak", showExample ? word.word + ". " + word.example : word.word);
+        views.setContentDescription(R.id.widget_btn_audio, strings.getString(R.string.widget_listen));
+        views.setOnClickPendingIntent(R.id.widget_btn_audio, broadcast(context, showExample ? 501 : 500, listen));
+    }
+
+    /** Only the first half of the hook asks for something ("12 cards due • Lv.4"). */
+    private static String alertText(SharedPreferences prefs) {
+        return prefs.getString("notification_hook", "").split(" • ")[0];
+    }
+
+    private static void bindFooter(Context context, RemoteViews views, SharedPreferences prefs) {
+        views.setTextViewText(R.id.widget_alert, alertText(prefs));
+        views.setOnClickPendingIntent(R.id.widget_alert, createActivityPendingIntent(context, ACTION_OPEN_TREE, 250));
+        views.setOnClickPendingIntent(R.id.widget_btn_quiz,
+            broadcast(context, 1001, new Intent(ACTION_SELECT_TAB).putExtra("tab_index", TAB_QUIZ)));
+    }
+
+    /** Which option holds the right meaning, 0 to 2. */
+    private static int correctSlot(int quizIndex) {
+        return Math.abs(quizIndex * 7 + 1) % 3;
+    }
+
+    /** The right meaning in its slot, with two different ones from the words that follow. */
+    private static String[] quizOptions(List<Word> words, int quizIndex, boolean isVi) {
+        String right = wordAt(words, quizIndex).gloss(isVi);
+        List<String> wrong = new ArrayList<>();
+        List<Word> pool = new ArrayList<>();
+        for (int step = 1; step < words.size(); step++) pool.add(wordAt(words, quizIndex + step));
+        pool.addAll(builtInWords()); // a short queue still gets three options
+        for (Word w : pool) {
+            String gloss = w.gloss(isVi);
+            if (wrong.size() < 2 && !gloss.equalsIgnoreCase(right) && !wrong.contains(gloss)) wrong.add(gloss);
+        }
+        wrong.add(correctSlot(quizIndex), right);
+        return wrong.toArray(new String[0]);
+    }
+
+    private static void bindQuiz(Context context, Context strings, RemoteViews views, SharedPreferences prefs, boolean isVi) {
+        setWord(views, wordAt(loadWords(prefs), prefs.getInt(PREF_QUIZ_INDEX, 0)), 3);
+        bindQuestion(context, strings, views, prefs, isVi, R.drawable.widget_btn_bg, R.drawable.widget_opt_good,
+            R.drawable.widget_opt_bad, R.drawable.widget_ic_good, R.drawable.widget_ic_bad);
+    }
+
+    private static void bindQuestion(Context context, Context strings, RemoteViews views, SharedPreferences prefs, boolean isVi,
+                                     int plainBg, int rightBg, int wrongBg, int rightIcon, int wrongIcon) {
+        List<Word> words = loadWords(prefs);
+        int quizIndex = prefs.getInt(PREF_QUIZ_INDEX, 0);
+        int selected = prefs.getInt(PREF_QUIZ_SELECTED, -1);
+        int correct = correctSlot(quizIndex);
+        String[] options = quizOptions(words, quizIndex, isVi);
+
+        views.setContentDescription(R.id.widget_quiz_close, strings.getString(R.string.widget_quiz_close));
+        views.setOnClickPendingIntent(R.id.widget_quiz_close,
+            broadcast(context, 1000, new Intent(ACTION_SELECT_TAB).putExtra("tab_index", TAB_WORD)));
+        views.setContentDescription(R.id.widget_action_next, strings.getString(R.string.widget_next_question));
+        views.setOnClickPendingIntent(R.id.widget_action_next, broadcast(context, 800, new Intent(ACTION_NEXT_QUIZ)));
+
+        int[] ids = { R.id.widget_quiz_opt_1, R.id.widget_quiz_opt_2, R.id.widget_quiz_opt_3 };
+        for (int i = 0; i < ids.length; i++) {
+            boolean isRight = selected != -1 && i == correct;
+            boolean isWrong = selected == i && i != correct;
+            views.setTextViewText(ids[i], options[i]);
+            views.setInt(ids[i], "setBackgroundResource",
+                isRight ? rightBg : isWrong ? wrongBg : plainBg);
+            views.setTextViewCompoundDrawablesRelative(ids[i], 0, 0,
+                isRight ? rightIcon : isWrong ? wrongIcon : 0, 0);
+            views.setContentDescription(ids[i], isRight ? options[i] + ". " + strings.getString(R.string.widget_answer_right)
+                : isWrong ? options[i] + ". " + strings.getString(R.string.widget_answer_wrong) : options[i]);
+            // One answer per question
+            views.setOnClickPendingIntent(ids[i], selected != -1 ? null
+                : broadcast(context, 700 + i, new Intent(ACTION_ANSWER_QUIZ).putExtra("option_index", i)));
+        }
+    }
+
+    /** The Slash style draws its shapes to size, so it needs the real sizes the home screen shows. */
+    private static void updateSlashWidget(Context context, AppWidgetManager appWidgetManager, int widgetId, Bundle options) {
+        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        Bundle o = options != null ? options : appWidgetManager.getAppWidgetOptions(widgetId);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            List<SizeF> shown = o.getParcelableArrayList(AppWidgetManager.OPTION_APPWIDGET_SIZES);
+            if (shown != null && !shown.isEmpty()) {
+                Map<SizeF, RemoteViews> views = new ArrayMap<>();
+                for (SizeF size : shown) views.put(size, buildSlashViews(context, prefs, size.getWidth(), size.getHeight()));
+                appWidgetManager.updateAppWidget(widgetId, new RemoteViews(views));
+                return;
             }
         }
+        int minWidth = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250);
+        int minHeight = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 110);
+        int maxWidth = Math.max(minWidth, o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, minWidth));
+        int maxHeight = Math.max(minHeight, o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, minHeight));
+        appWidgetManager.updateAppWidget(widgetId, new RemoteViews(
+            buildSlashViews(context, prefs, maxWidth, minHeight), buildSlashViews(context, prefs, minWidth, maxHeight)));
+    }
 
+    private static RemoteViews buildSlashViews(Context context, SharedPreferences prefs, float width, float height) {
+        width = Math.max(width, 40);
+        height = Math.max(height, 40);
+        boolean isVi = isVietnamese(prefs);
+        Context strings = localized(context, isVi);
+        WidgetSlash slash = new WidgetSlash(context, prefs.getString(PREF_ACCENT, ""));
+        boolean isWide = width >= 220;
+        boolean hasQuiz = isWide && height >= 250;
+        boolean isQuiz = hasQuiz && prefs.getInt(PREF_ACTIVE_TAB, 0) == TAB_QUIZ;
+        Word word = wordAt(loadWords(prefs), prefs.getInt(isQuiz ? PREF_QUIZ_INDEX : PREF_WORD_INDEX, 0));
+        String meaning = word.gloss(isVi);
+        float plate = height >= 300 ? 76 : height >= 170 ? 62 : 48;
+
+        RemoteViews views;
+        if (isQuiz) {
+            views = new RemoteViews(context.getPackageName(), R.layout.widget_slash_quiz);
+            Bitmap title = slash.word(word.word, width - 122, plate, 38);
+            views.setImageViewBitmap(R.id.widget_word, title);
+            bindQuestion(context, strings, views, prefs, isVi, R.drawable.widget_slash_slab, R.drawable.widget_slash_slab_right,
+                R.drawable.widget_slash_slab_wrong, R.drawable.widget_slash_ic_right, R.drawable.widget_slash_ic_wrong);
+            int selected = prefs.getInt(PREF_QUIZ_SELECTED, -1);
+            int[] ids = { R.id.widget_quiz_opt_1, R.id.widget_quiz_opt_2, R.id.widget_quiz_opt_3 };
+            views.setTextColor(ids[correctSlot(prefs.getInt(PREF_QUIZ_INDEX, 0))], selected == -1 ? 0xffffffff : 0xff000000);
+            // One text size for all three, small enough for the longest, with room for the tick
+            float option = (height - 8 - Math.max(44, slash.toDp(title.getHeight())) - 16 - 14) / 3;
+            WidgetSlash.Fit smallest = null;
+            for (String text : quizOptions(loadWords(prefs), prefs.getInt(PREF_QUIZ_INDEX, 0), isVi)) {
+                WidgetSlash.Fit fit = slash.fit("", text, "", width - 24 - 32 - 34, option - 10);
+                if (smallest == null || fit.meaning < smallest.meaning) smallest = fit;
+            }
+            for (int id : ids) {
+                views.setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_PX, smallest.meaning);
+                views.setInt(id, "setMaxLines", Math.max(2, smallest.meaningLines));
+            }
+        } else if (isWide && height >= 130) {
+            views = new RemoteViews(context.getPackageName(), R.layout.widget_slash_word);
+            Bitmap title = slash.word(word.word, width - 122, plate, 38);
+            views.setImageViewBitmap(R.id.widget_word, title);
+            float slab = height - 8 - Math.max(44, slash.toDp(title.getHeight())) - 4 - (hasQuiz ? 56 : 0) - 14;
+            WidgetSlash.Fit fit = slash.fit(word.ipa(), meaning, word.example, width - 24 - 32, slab - 20);
+            setSlabText(views, R.id.widget_meaning, meaning, fit.meaning, true);
+            views.setInt(R.id.widget_meaning, "setMaxLines", fit.meaningLines);
+            setSlabText(views, R.id.widget_phonetic, word.ipa(), fit.ipa, fit.showIpa);
+            views.setTextColor(R.id.widget_phonetic, slash.ink);
+            setSlabText(views, R.id.widget_example, word.example, fit.example, fit.showExample);
+            bindCard(context, strings, views, prefs);
+            bindListen(context, strings, views, word, fit.showExample);
+            views.setViewVisibility(R.id.widget_footer, hasQuiz ? View.VISIBLE : View.GONE);
+            if (hasQuiz) {
+                bindFooter(context, views, prefs);
+                Bitmap button = slash.button(strings.getString(R.string.widget_quiz), width * 0.5f, 48);
+                views.setImageViewBitmap(R.id.widget_btn_quiz, button);
+                WidgetSlash.Fit alert = slash.fit("", alertText(prefs), "", width - 24 - 8 - slash.toDp(button.getWidth()) - 34, 40);
+                views.setTextViewTextSize(R.id.widget_alert, TypedValue.COMPLEX_UNIT_PX, Math.min(alert.meaning, slash.px(18)));
+                views.setContentDescription(R.id.widget_btn_quiz, strings.getString(R.string.widget_quiz));
+            }
+        } else if (height >= 110) {
+            views = new RemoteViews(context.getPackageName(), R.layout.widget_slash_small);
+            Bitmap title = slash.word(word.word, width - 24, plate, 32);
+            views.setImageViewBitmap(R.id.widget_word, title);
+            WidgetSlash.Fit fit = slash.fit("", meaning, "", width - 24 - 48 - 18, height - 6 - slash.toDp(title.getHeight()) - 4 - 12 - 8);
+            setSlabText(views, R.id.widget_meaning, meaning, fit.meaning, true);
+            views.setInt(R.id.widget_meaning, "setMaxLines", fit.meaningLines);
+            bindCard(context, strings, views, prefs);
+        } else {
+            views = new RemoteViews(context.getPackageName(), R.layout.widget_slash_strip);
+            boolean hasNext = width >= 150; // the word comes first where only one of them fits
+            float room = width - 20 - 12 - (hasNext ? 44 : 0);
+            Bitmap title = slash.word(word.word, isWide ? room * 0.5f : room, height - 8, 30);
+            views.setImageViewBitmap(R.id.widget_word, title);
+            views.setViewVisibility(R.id.widget_action_next, hasNext ? View.VISIBLE : View.GONE);
+            WidgetSlash.Fit fit = slash.fit("", meaning, "", room - slash.toDp(title.getWidth()) - 26, height - 20);
+            setSlabText(views, R.id.widget_meaning, meaning, Math.min(fit.meaning, slash.px(18)), isWide);
+            views.setInt(R.id.widget_meaning, "setMaxLines", fit.meaningLines);
+            bindCard(context, strings, views, prefs);
+        }
+        views.setImageViewBitmap(android.R.id.background, slash.field(width, height));
+        views.setContentDescription(R.id.widget_word, word.word);
         return views;
+    }
+
+    private static void setSlabText(RemoteViews views, int id, String text, float sizePx, boolean isShown) {
+        views.setViewVisibility(id, isShown ? View.VISIBLE : View.GONE);
+        views.setTextViewText(id, text);
+        views.setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_PX, sizePx);
     }
 
     @Override
@@ -993,9 +718,13 @@ public class SingularityWidgetProvider extends AppWidgetProvider {
             updateAllWidgets(context);
         } else if (ACTION_SELECT_TAB.equals(action)) {
             int tabIndex = intent.getIntExtra("tab_index", 0);
-            if (tabIndex < 0 || tabIndex > 3) tabIndex = 0;
             SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-            prefs.edit().putInt(PREF_ACTIVE_TAB, tabIndex).apply();
+            SharedPreferences.Editor editor = prefs.edit().putInt(PREF_ACTIVE_TAB, tabIndex);
+            if (tabIndex == TAB_QUIZ && prefs.getInt(PREF_QUIZ_SELECTED, -1) != -1) {
+                // Coming back to the quiz starts on a fresh question, not the one already answered
+                editor.putInt(PREF_QUIZ_INDEX, prefs.getInt(PREF_QUIZ_INDEX, 0) + 1).putInt(PREF_QUIZ_SELECTED, -1);
+            }
+            editor.apply();
             updateAllWidgets(context);
         } else if (ACTION_ANSWER_QUIZ.equals(action)) {
             int opt = intent.getIntExtra("option_index", -1);
@@ -1003,7 +732,7 @@ public class SingularityWidgetProvider extends AppWidgetProvider {
             int currentSelected = prefs.getInt(PREF_QUIZ_SELECTED, -1);
             if (currentSelected == -1 && opt >= 0 && opt <= 2) {
                 int quizIdx = prefs.getInt(PREF_QUIZ_INDEX, 0);
-                int correctSlot = Math.abs(quizIdx * 7 + 1) % 3;
+                int correctSlot = correctSlot(quizIdx);
                 int score = prefs.getInt(PREF_QUIZ_SCORE, 0);
                 int pending = prefs.getInt(PREF_QUIZ_PENDING_SCORE, 0);
                 if (opt == correctSlot) {
@@ -1025,35 +754,10 @@ public class SingularityWidgetProvider extends AppWidgetProvider {
                 .putInt(PREF_QUIZ_SELECTED, -1)
                 .apply();
             updateAllWidgets(context);
-        } else if (ACTION_TOGGLE_RECALL.equals(action)) {
-            SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-            boolean currentMasked = prefs.getBoolean(PREF_RECALL_MASKED, false);
-            prefs.edit().putBoolean(PREF_RECALL_MASKED, !currentMasked).apply();
-            updateAllWidgets(context);
         } else if (ACTION_SPEAK_WORD.equals(action)) {
             final PendingResult pendingResult = goAsync();
             String wordToSpeak = intent.getStringExtra("word_to_speak");
-            if (wordToSpeak == null || wordToSpeak.trim().isEmpty()) {
-                SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-                int index = prefs.getInt(PREF_WORD_INDEX, 0);
-                wordToSpeak = getWordCard(prefs, index).word;
-            }
-            if (wordToSpeak != null) {
-                wordToSpeak = wordToSpeak.replace("“", "").replace("”", "").replace("\"", "").trim();
-            }
             WidgetTtsManager.speak(context, wordToSpeak, pendingResult);
-        } else if (ACTION_SPEAK_SENTENCE.equals(action)) {
-            final PendingResult pendingResult = goAsync();
-            String sentenceToSpeak = intent.getStringExtra("sentence_to_speak");
-            if (sentenceToSpeak == null || sentenceToSpeak.trim().isEmpty()) {
-                SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
-                int index = prefs.getInt(PREF_WORD_INDEX, 0);
-                sentenceToSpeak = getWordCard(prefs, index).example;
-            }
-            if (sentenceToSpeak != null) {
-                sentenceToSpeak = sentenceToSpeak.replace("“", "").replace("”", "").replace("\"", "").trim();
-            }
-            WidgetTtsManager.speak(context, sentenceToSpeak, pendingResult);
         }
     }
 

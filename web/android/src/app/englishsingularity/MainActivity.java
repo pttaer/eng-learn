@@ -10,6 +10,9 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.SystemClock;
+import android.speech.RecognitionListener;
+import android.speech.RecognizerIntent;
+import android.speech.SpeechRecognizer;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
 import android.util.Log;
@@ -38,10 +41,18 @@ public class MainActivity extends Activity {
     private static final String TAG = "ES-WEB";
     private static final int FILE_REQUEST = 1001;
     private static final int SAVE_REQUEST = 1002;
+    private static final int MODEL_REQUEST = 1003;
     private static final int PERMISSION_REQUEST_NOTIFICATIONS = 102;
     private static final int PERMISSION_REQUEST_AUDIO = 103;
+    private static final int PERMISSION_REQUEST_SPEECH = 104;
 
     private WebView webView;
+    private OwlModel owlModel;
+
+    // Speech input: used on the main thread only
+    private SpeechRecognizer recognizer;
+    private String listeningId;
+    private String listeningLang;
     private ValueCallback<Uri[]> filePathCallback;
     private PermissionRequest pendingAudioPermissionRequest;
     private long lastBackPressMs = 0L;
@@ -83,6 +94,10 @@ public class MainActivity extends Activity {
                 }
                 if (obj.has("locale")) {
                     editor.putString("app_locale", obj.optString("locale", "en"));
+                }
+                if (obj.has("skin")) {
+                    editor.putString(SingularityWidgetProvider.PREF_SKIN, obj.optString("skin"));
+                    editor.putString(SingularityWidgetProvider.PREF_ACCENT, obj.optString("accent"));
                 }
                 if (obj.has("level")) {
                     editor.putInt(SingularityWidgetProvider.PREF_LEVEL, obj.optInt("level", 1));
@@ -247,6 +262,38 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void stopSpeak() {
             stopNativeSpeak();
+        }
+
+        @JavascriptInterface
+        public boolean isSpeechInputAvailable() {
+            return SpeechRecognizer.isRecognitionAvailable(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public void startListening(final String lang, final String id) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    stopRecognizer();
+                    listeningId = id;
+                    listeningLang = lang;
+                    if (checkSelfPermission("android.permission.RECORD_AUDIO") == PackageManager.PERMISSION_GRANTED) {
+                        startRecognizer();
+                    } else {
+                        requestPermissions(new String[]{"android.permission.RECORD_AUDIO"}, PERMISSION_REQUEST_SPEECH);
+                    }
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void stopListening() {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    stopRecognizer();
+                }
+            });
         }
 
         @JavascriptInterface
@@ -518,6 +565,85 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** Tells the page what was heard. type: partial, final or error (denied, silent, failed). */
+    private void notifySpeech(String type, String text) {
+        if (webView == null || listeningId == null) return;
+        String js = "try{window.__onNativeSpeech&&window.__onNativeSpeech("
+            + org.json.JSONObject.quote(listeningId) + "," + org.json.JSONObject.quote(type) + ","
+            + org.json.JSONObject.quote(text) + ");}catch(e){}";
+        if (!"partial".equals(type)) listeningId = null;
+        webView.evaluateJavascript(js, null);
+    }
+
+    private void stopRecognizer() {
+        listeningId = null;
+        if (recognizer == null) return;
+        try {
+            recognizer.destroy();
+        } catch (Exception ignored) {}
+        recognizer = null;
+    }
+
+    private static String firstResult(Bundle results) {
+        java.util.ArrayList<String> heard = results == null ? null
+            : results.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+        return heard == null || heard.isEmpty() || heard.get(0) == null ? "" : heard.get(0);
+    }
+
+    private void startRecognizer() {
+        final SpeechRecognizer current;
+        try {
+            current = SpeechRecognizer.createSpeechRecognizer(this);
+        } catch (Exception e) {
+            Log.e(TAG, "Speech recognizer unavailable", e);
+            notifySpeech("error", "failed");
+            return;
+        }
+        recognizer = current;
+        current.setRecognitionListener(new RecognitionListener() {
+            // A recognizer that was replaced can still report
+            private boolean stale() { return recognizer != current; }
+
+            @Override public void onPartialResults(Bundle partial) {
+                String text = firstResult(partial);
+                if (!stale() && !text.isEmpty()) notifySpeech("partial", text);
+            }
+
+            @Override public void onResults(Bundle results) {
+                if (stale()) return;
+                String text = firstResult(results);
+                if (text.isEmpty()) notifySpeech("error", "silent");
+                else notifySpeech("final", text);
+            }
+
+            @Override public void onError(int error) {
+                if (stale()) return;
+                boolean silent = error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT;
+                boolean denied = error == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS;
+                Log.d(TAG, "Speech recognition error " + error);
+                notifySpeech("error", denied ? "denied" : silent ? "silent" : "failed");
+            }
+
+            @Override public void onReadyForSpeech(Bundle params) {}
+            @Override public void onBeginningOfSpeech() {}
+            @Override public void onRmsChanged(float rms) {}
+            @Override public void onBufferReceived(byte[] buffer) {}
+            @Override public void onEndOfSpeech() {}
+            @Override public void onEvent(int type, Bundle params) {}
+        });
+        Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, listeningLang);
+        intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
+        intent.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true);
+        try {
+            current.startListening(intent);
+        } catch (Exception e) {
+            Log.e(TAG, "Speech recognition did not start", e);
+            notifySpeech("error", "failed");
+        }
+    }
+
     private void stopNativeSpeak() {
         synchronized (ttsLock) {
             activeUtteranceId = null;
@@ -556,6 +682,28 @@ public class MainActivity extends Activity {
 
         // Bridge to receive streak & vocabulary telemetry from the web app
         webView.addJavascriptInterface(new WidgetBridge(), "AndroidWidgetBridge");
+        owlModel = new OwlModel(this, new OwlModel.Host() {
+            @Override
+            public void send(String id, String type, String text) {
+                final String js = "try{window.__onOwlModel&&window.__onOwlModel(" + org.json.JSONObject.quote(id) + ","
+                    + org.json.JSONObject.quote(type) + "," + org.json.JSONObject.quote(text) + ");}catch(e){}";
+                runOnUiThread(() -> { if (webView != null) webView.evaluateJavascript(js, null); });
+            }
+
+            @Override
+            public void pickFile() {
+                Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                pick.addCategory(Intent.CATEGORY_OPENABLE);
+                pick.setType("*/*");
+                try {
+                    startActivityForResult(pick, MODEL_REQUEST);
+                } catch (Exception e) {
+                    Log.e(TAG, "No file picker", e);
+                    send("import", "error", "failed");
+                }
+            }
+        });
+        webView.addJavascriptInterface(owlModel, "AndroidOwlModel");
 
         // Keep every navigation inside the WebView (asset pages link to each other)
         webView.setWebViewClient(new WebViewClient() {
@@ -755,6 +903,9 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == MODEL_REQUEST && resultCode == RESULT_OK && data != null) {
+            owlModel.importFrom(data.getData());
+        }
         if (requestCode == SAVE_REQUEST) {
             finishBackup(resultCode == RESULT_OK && data != null ? data.getData() : null);
         }
@@ -816,6 +967,11 @@ public class MainActivity extends Activity {
             } else {
                 Log.d(TAG, "POST_NOTIFICATIONS denied by user");
             }
+        } else if (requestCode == PERMISSION_REQUEST_SPEECH) {
+            // The learner may have closed the talk while the question was open
+            if (listeningId == null) return;
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) startRecognizer();
+            else notifySpeech("error", "denied");
         } else if (requestCode == PERMISSION_REQUEST_AUDIO) {
             if (pendingAudioPermissionRequest != null) {
                 if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
@@ -831,6 +987,11 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
+        // Also runs while Android asks for the microphone, before a recognizer exists
+        if (recognizer != null) {
+            notifySpeech("error", "silent");
+            stopRecognizer();
+        }
         if (webView != null) webView.onPause();
         NotificationHelper.scheduleInactivityReminder(this);
     }
@@ -854,7 +1015,15 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onStop() {
+        super.onStop();
+        if (owlModel != null) owlModel.onHidden();
+    }
+
+    @Override
     protected void onDestroy() {
+        stopRecognizer();
+        if (owlModel != null) owlModel.onDestroy();
         synchronized (ttsLock) {
             activeUtteranceId = null;
             pendingText = null;

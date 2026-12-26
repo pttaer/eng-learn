@@ -10,6 +10,8 @@ import { SRSEngine } from './srs-engine';
 import { I18n, LOCALE_EVENT } from './i18n';
 import { NotificationCatalog } from './notification-catalog';
 import { getDiscoveryTier } from './progressive-guide';
+import { getAppSkin } from './app-skin';
+import { AccentThemeManager } from './accent-theme';
 import collocationsData from '../assets/data/collocations.json';
 import lexiconData from '../assets/data/lexicon-dictionary.json';
 import { wordForCard } from './saved-words';
@@ -51,6 +53,9 @@ export interface WidgetPayload {
   notification_hook?: string;
   notification_tip?: string;
   locale?: string;
+  /** Visual style and accent colour, so the widget looks like the app */
+  skin?: string;
+  accent?: string;
   level?: number;
   cefr_level?: string;
   guide_tier?: 1 | 2 | 3;
@@ -70,7 +75,7 @@ const FALLBACK_WORDS: WidgetCustomWord[] = [
     word: 'Ephemeral',
     phonetic: '/ɪˈfem.ər.əl/ • adj',
     definition: 'Lasting for only a short period of time; fleeting or transient.',
-    vietnamese: 'phù du, ngắn ngủi, sớm nở tối tàn',
+    vietnamese: 'ngắn ngủi, chóng qua',
     example: '"Fame in the digital era is intensely ephemeral, vanishing as swiftly as it emerges."',
     tags: 'Collocations: ephemeral nature, ephemeral pleasure  •  Synonyms: transient, fleeting'
   },
@@ -78,7 +83,7 @@ const FALLBACK_WORDS: WidgetCustomWord[] = [
     word: 'Ubiquitous',
     phonetic: '/juːˈbɪk.wɪ.təs/ • adj',
     definition: 'Present, appearing, or found everywhere simultaneously.',
-    vietnamese: 'phổ biến khắp nơi, đâu đâu cũng thấy',
+    vietnamese: 'có ở khắp nơi',
     example: '"Mobile devices have become ubiquitous in daily modern life."',
     tags: 'Collocations: ubiquitous presence, ubiquitous influence  •  Synonyms: omnipresent, pervasive'
   },
@@ -86,7 +91,7 @@ const FALLBACK_WORDS: WidgetCustomWord[] = [
     word: 'Paradigm',
     phonetic: '/ˈpær.ə.daɪm/ • n',
     definition: 'A typical example, pattern, model, or conceptual framework.',
-    vietnamese: 'mô hình, khuôn mẫu chuẩn mực',
+    vietnamese: 'mô hình, khuôn mẫu',
     example: '"The shift marked an entirely new paradigm in economic thought."',
     tags: 'Collocations: paradigm shift, dominant paradigm  •  Synonyms: archetype, model, standard'
   },
@@ -94,7 +99,7 @@ const FALLBACK_WORDS: WidgetCustomWord[] = [
     word: 'Salient',
     phonetic: '/ˈseɪ.li.ənt/ • adj',
     definition: 'Most noticeable, prominent, or of pivotal importance.',
-    vietnamese: 'nổi bật, then chốt, đáng chú ý nhất',
+    vietnamese: 'nổi bật nhất, đáng chú ý nhất',
     example: '"She highlighted the salient features of the academic proposal."',
     tags: 'Collocations: salient point, salient feature  •  Synonyms: prominent, conspicuous, pivotal'
   },
@@ -102,7 +107,7 @@ const FALLBACK_WORDS: WidgetCustomWord[] = [
     word: 'Mitigate',
     phonetic: '/ˈmɪt.ɪ.ɡeɪt/ • v',
     definition: 'Make less severe, serious, painful, or damaging.',
-    vietnamese: 'làm giảm nhẹ, xoa dịu, giảm thiểu tác hại',
+    vietnamese: 'làm nhẹ bớt, giảm bớt',
     example: '"Stringent safeguards mitigate systemic failure risk."',
     tags: 'Collocations: mitigate risk, mitigate impact  •  Synonyms: alleviate, attenuate, reduce'
   },
@@ -110,7 +115,7 @@ const FALLBACK_WORDS: WidgetCustomWord[] = [
     word: 'Juxtapose',
     phonetic: '/ˌdʒʌk.stəˈpəʊz/ • v',
     definition: 'Place close together for contrasting effect.',
-    vietnamese: 'đặt cạnh nhau để làm nổi bật tương phản',
+    vietnamese: 'đặt cạnh nhau để so sánh',
     example: '"The essay juxtaposes urban decay with modern technology."',
     tags: 'Collocations: juxtapose with, starkly juxtaposed  •  Synonyms: compare, contrast, collate'
   },
@@ -118,7 +123,7 @@ const FALLBACK_WORDS: WidgetCustomWord[] = [
     word: 'Plausible',
     phonetic: '/ˈplɔː.zə.bəl/ • adj',
     definition: 'Reasonable or probable; having an appearance of truth.',
-    vietnamese: 'hợp lý, đáng tin cậy, có thể xảy ra',
+    vietnamese: 'nghe hợp lý, có thể đúng',
     example: '"The investigator offered a plausible explanation for the anomaly."',
     tags: 'Collocations: plausible explanation, highly plausible  •  Synonyms: credible, believable'
   },
@@ -126,7 +131,7 @@ const FALLBACK_WORDS: WidgetCustomWord[] = [
     word: 'Exacerbate',
     phonetic: '/ɪɡˈzæs.ə.beɪt/ • v',
     definition: 'Make a problem, bad situation, or negative feeling worse.',
-    vietnamese: 'làm trầm trọng thêm, làm xấu đi tình hình',
+    vietnamese: 'làm cho tệ hơn',
     example: '"Budget cutbacks will exacerbate the existing labor shortage."',
     tags: 'Collocations: exacerbate tension, exacerbate crisis  •  Synonyms: aggravate, worsen'
   },
@@ -134,7 +139,7 @@ const FALLBACK_WORDS: WidgetCustomWord[] = [
     word: 'Proponent',
     phonetic: '/prəˈpəʊ.nənt/ • n',
     definition: 'A person who advocates a theory, proposal, or course of action.',
-    vietnamese: 'người ủng hộ tích cực, người đề xướng',
+    vietnamese: 'người ủng hộ',
     example: '"He was an articulate proponent of sustainable clean energy."',
     tags: 'Collocations: leading proponent, vocal proponent  •  Synonyms: advocate, champion'
   },
@@ -142,7 +147,7 @@ const FALLBACK_WORDS: WidgetCustomWord[] = [
     word: 'Pragmatic',
     phonetic: '/præɡˈmæt.ɪk/ • adj',
     definition: 'Dealing with things sensibly and realistically based on practical results.',
-    vietnamese: 'thực tế, thực dụng, trọng tính khả thi',
+    vietnamese: 'thực tế, thực dụng',
     example: '"They adopted a pragmatic approach to resolve the complex dilemma."',
     tags: 'CEFR: C1  •  Collocations: pragmatic approach, pragmatic solution'
   }
@@ -529,6 +534,8 @@ export class WidgetBridge {
         progress: hook,
         notification_hook: hook,
         locale: isVi ? 'vi' : 'en',
+        skin: getAppSkin(),
+        accent: AccentThemeManager.getTheme(),
         level,
         cefr_level: cefrLevel,
         guide_tier: guideTier,

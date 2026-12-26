@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Large size, quiz: the word and three meanings. The answer shows on the options themselves -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:orientation="vertical"
+    android:paddingStart="16dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="6dp"
+    android:paddingBottom="14dp">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <TextView
+            android:id="@+id/widget_word"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:autoSizeMaxTextSize="24sp"
+            android:autoSizeMinTextSize="10dp"
+            android:autoSizeTextType="uniform"
+            android:gravity="center_vertical|start"
+            android:includeFontPadding="false"
+            android:maxLines="2"
+            android:text="Mitigate"
+            android:textColor="@color/widget_text_primary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+        <ImageView
+            android:id="@+id/widget_quiz_close"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/widget_quiz_close"
+            android:padding="10dp"
+            android:src="@drawable/widget_ic_close" />
+        <ImageView
+            android:id="@+id/widget_action_next"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/widget_next_question"
+            android:padding="10dp"
+            android:src="@drawable/widget_ic_next" />
+    </LinearLayout>
+    <TextView
+        android:id="@+id/widget_quiz_opt_1"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="10dp"
+        android:layout_weight="1"
+        android:background="@drawable/widget_btn_bg"
+        android:drawablePadding="8dp"
+        android:ellipsize="end"
+        android:gravity="center_vertical|start"
+        android:maxLines="2"
+        android:paddingStart="14dp"
+        android:paddingEnd="12dp"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="14sp" />
+    <TextView
+        android:id="@+id/widget_quiz_opt_2"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginEnd="10dp"
+        android:layout_weight="1"
+        android:background="@drawable/widget_btn_bg"
+        android:drawablePadding="8dp"
+        android:ellipsize="end"
+        android:gravity="center_vertical|start"
+        android:maxLines="2"
+        android:paddingStart="14dp"
+        android:paddingEnd="12dp"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="14sp" />
+    <TextView
+        android:id="@+id/widget_quiz_opt_3"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginEnd="10dp"
+        android:layout_weight="1"
+        android:background="@drawable/widget_btn_bg"
+        android:drawablePadding="8dp"
+        android:ellipsize="end"
+        android:gravity="center_vertical|start"
+        android:maxLines="2"
+        android:paddingStart="14dp"
+        android:paddingEnd="12dp"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="14sp" />
+</LinearLayout>

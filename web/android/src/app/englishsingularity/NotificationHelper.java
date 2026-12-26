@@ -361,9 +361,9 @@ public class NotificationHelper {
                 long firstLaunch = prefs.getLong("first_launch_time", now);
                 if (now - firstLaunch < 2 * 60 * 60 * 1000L) {
                     scheduleNotificationWithCode(context, ALARM_REQ_DAY0_TRIAGE,
-                        isVi ? "⚡ 2 phút kích hoạt phản xạ!" : "⚡ 2-Minute Habit Kickstarter!",
-                        isVi ? "Chỉ cần 60 giây ôn nhanh 1 cụm từ để khởi động hành trình học tập."
-                             : "Just 60 seconds to learn 1 useful collocation today. Tap to try!",
+                        isVi ? "Bạn có một phút không?" : "Got a minute?",
+                        isVi ? "Học thử một cụm từ tiếng Anh nhé."
+                             : "Try learning one English phrase.",
                         "#collocations", firstLaunch + 2 * 60 * 60 * 1000L, KIND_EXIT);
                 }
             }
@@ -378,13 +378,13 @@ public class NotificationHelper {
             String title;
             String body;
             if (hour < 11) {
-                title = isVi ? "☀️ Cà phê sáng cùng 5 từ vựng" : "☀️ Morning Espresso Vocabulary";
-                body = isVi ? "Khởi động trước khi bận rộn: 5 từ trong 2 phút."
-                            : "Prime your brain before the rush. 5 high-yield words in 2 minutes.";
+                title = isVi ? "Sáng nay học 5 từ nhé" : "5 words this morning";
+                body = isVi ? "Mất vài phút, trước khi bạn bắt đầu bận."
+                            : "It takes a few minutes, before your day gets busy.";
             } else if (hour < 17) {
-                title = isVi ? "🍱 Đổi gió giờ trưa với 3 từ mới" : "🍱 Quick Lunchtime Brain Reset";
-                body = isVi ? "Lướt nhẹ 3 cụm từ hay trong giờ nghỉ."
-                            : "Give your screen time a purposeful twist. 3 rapid-fire collocations.";
+                title = isVi ? "Giờ nghỉ trưa, học 3 cụm từ nhé" : "3 phrases at lunch?";
+                body = isVi ? "Lướt vài thẻ rồi nghỉ tiếp."
+                            : "Go through a few cards, then get back to your break.";
             } else {
                 title = isVi ? "Đến giờ học tiếng Anh rồi" : "Time for today's English";
                 body = isVi ? "Vài phút ôn tập là đủ cho hôm nay." : "A few minutes of review is enough for today.";
@@ -396,9 +396,9 @@ public class NotificationHelper {
                 // Before quiet hours, and at least an hour away from an evening reminder
                 boolean eveningReminder = hour >= 19 && hour < 21;
                 scheduleNotificationWithCode(context, ALARM_REQ_CIRCADIAN_EVENING,
-                    isVi ? ("🔥 Đừng để mất chuỗi " + streak + " ngày!") : ("🔥 Don’t lose your " + streak + "-day streak!"),
-                    isVi ? "Chỉ 1 phút ôn nhanh để giữ vững chuỗi học của bạn."
-                         : "1 quick quiz keeps your streak going.",
+                    isVi ? ("🔥 Giữ chuỗi " + streak + " ngày nhé") : ("🔥 Keep your " + streak + "-day streak"),
+                    isVi ? "Ôn vài thẻ tối nay là giữ được chuỗi."
+                         : "Review a few cards tonight to keep it going.",
                     "#habits", eveningReminder ? nextTime(21, 45) : nextTime(20, 30), KIND_STREAK);
             } else {
                 cancelAlarm(context, ALARM_REQ_CIRCADIAN_EVENING);
@@ -448,40 +448,40 @@ public class NotificationHelper {
                 if (streak > 1) {
                     switch (pick) {
                         case 0:
-                            title = "Streak Protection: 🔥 Giữ trọn chuỗi " + streak + " ngày!";
-                            body = "Đừng để ngọn lửa học tập bị tắt. 3 phút ôn tập hôm nay để bảo vệ chuỗi ngày rực rỡ!";
+                            title = "Giữ chuỗi " + streak + " ngày nhé";
+                            body = "Làm một bài trước nửa đêm là giữ được chuỗi.";
                             break;
                         case 1:
-                            title = "Khiên bảo vệ (" + streak + " Ngày): 🛡️ Kích hoạt ngay";
-                            body = "Đừng đánh mất chuỗi " + streak + " ngày rực rỡ! Dành 3 phút ôn luyện để giữ đà.";
+                            title = "Bạn đã học " + streak + " ngày liên tiếp";
+                            body = "Làm một bài để sang ngày thứ " + (streak + 1) + ".";
                             break;
                         case 2:
-                            title = "Kiên trì phi thường: 👑 Top 5% (" + streak + " ngày)!";
-                            body = "Bạn thuộc nhóm giữ chuỗi bền bỉ nhất. Hoàn thành 1 bài tập trước nửa đêm nhé!";
+                            title = "Hôm nay bận quá à?";
+                            body = "Ôn vài thẻ thôi cũng giữ được chuỗi " + streak + " ngày.";
                             break;
                         default:
-                            title = "Đồng hồ đếm ngược: ⏳ Giữ chuỗi " + streak + " ngày!";
-                            body = "Chỉ còn vài tiếng nữa là hết ngày! Bảo vệ kỷ lục học tập của bạn nào!";
+                            title = "Chuỗi " + streak + " ngày sẽ mất sau nửa đêm";
+                            body = "Một bài ngắn là đủ.";
                             break;
                     }
                 } else {
                     switch (pick) {
                         case 0:
-                            title = "Trí nhớ Ebbinghaus: 🧠 90% từ vựng sẽ phai sau 48h!";
-                            body = "2 phút ôn nhanh các thẻ nhớ spaced repetition để khắc sâu vào trí nhớ dài hạn.";
+                            title = "Đến giờ ôn từ rồi";
+                            body = "Bạn làm trước vài thẻ cũng được.";
                             break;
                         case 1:
-                            title = "Cà phê cùng tiếng Anh: ☕ 3 phút mỗi ngày";
-                            body = "Nạp 1 cụm từ C2 mỗi ngày để phản xạ tự nhiên như người bản xứ!";
+                            title = "Học một cụm từ mới nhé?";
+                            body = "Mở app, chọn một thẻ và đặt một câu với cụm từ đó.";
                             break;
                         case 2:
-                            title = "Luyện viết Franklin: ✍️ Viết hay hơn";
-                            body = "Chép và phân tích 1 câu mẫu để bài viết trôi chảy hơn!";
+                            title = "Chép lại một câu hay";
+                            body = "Đọc câu mẫu, ẩn đi rồi viết lại theo trí nhớ.";
                             route = "#write";
                             break;
                         default:
-                            title = "Luyện nói 4-3-2: 🎙️ Tự tin Speaking";
-                            body = "4 phút luyện nói để bớt ngập ngừng hôm nay!";
+                            title = "Luyện nói 4-3-2";
+                            body = "Nói về một chủ đề ba lần, mỗi lần ngắn hơn, để bớt ngập ngừng.";
                             route = "#speak";
                             break;
                     }
@@ -490,40 +490,40 @@ public class NotificationHelper {
                 if (streak > 1) {
                     switch (pick) {
                         case 0:
-                            title = "Streak Protection: 🔥 Defend your " + streak + "-day streak!";
-                            body = "Don't let today break your streak. 1 quick 3-minute session keeps the fire blazing!";
+                            title = "Keep your " + streak + "-day streak";
+                            body = "One exercise before midnight keeps it going.";
                             break;
                         case 1:
-                            title = "Streak Shield (" + streak + " Days): 🛡️ Activated";
-                            body = "Don't break your " + streak + "-day streak. Spend 3 quick minutes to secure momentum!";
+                            title = "You have studied " + streak + " days in a row";
+                            body = "Do one exercise to reach day " + (streak + 1) + ".";
                             break;
                         case 2:
-                            title = "Legendary Grit (" + streak + " Days): 👑 Top 5%!";
-                            body = "You're in the top 5% keeping an unbroken chain. Keep the fire burning today!";
+                            title = "Busy day?";
+                            body = "Reviewing a few cards is enough to keep your " + streak + "-day streak.";
                             break;
                         default:
-                            title = "Clock is ticking: ⏳ Save your " + streak + "-day streak!";
-                            body = "Keep the chain unbroken before midnight. Your future fluent self will thank you!";
+                            title = "Your " + streak + "-day streak ends at midnight";
+                            body = "One short exercise is enough.";
                             break;
                     }
                 } else {
                     switch (pick) {
                         case 0:
-                            title = "Ebbinghaus Recall: 🧠 90% of memory fades in 48h!";
-                            body = "2 minutes of spaced repetition recall locks your vocabulary into permanent memory.";
+                            title = "Time to review your words";
+                            body = "Doing just a few cards is fine too.";
                             break;
                         case 1:
-                            title = "Coffee Break English: ☕ 3-Minute Micro-Drill";
-                            body = "Micro-learning compounds fast. Pick up 1 sharp C2 expression today!";
+                            title = "Learn one new phrase?";
+                            body = "Open the app, pick a card and make a sentence with it.";
                             break;
                         case 2:
-                            title = "Franklin Copywork: Elevate Writing";
-                            body = "Reconstruct 1 rhetorical model sentence today to elevate essay variety!";
+                            title = "Copy a good sentence";
+                            body = "Read the model, hide it, then write it again from memory.";
                             route = "#write";
                             break;
                         default:
-                            title = "Speaking 4-3-2: AI Fluency Drill";
-                            body = "Practice 4 minutes of speech delivery to eliminate hesitation!";
+                            title = "4-3-2 speaking";
+                            body = "Talk about one topic three times, with less time each round, to pause less.";
                             route = "#speak";
                             break;
                     }

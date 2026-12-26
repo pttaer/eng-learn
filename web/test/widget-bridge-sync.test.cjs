@@ -66,6 +66,8 @@ test('WidgetBridge syncs cefr_level, guide_tier, reviews_count and serves starte
       },
     },
     './saved-words': { wordForCard: () => null },
+    './app-skin': { getAppSkin: () => 'slash' },
+    './accent-theme': { AccentThemeManager: { getTheme: () => 'rose' } },
     './srs-engine': {
       SRSEngine: { getDueCount: () => 0 },
     },
@@ -96,6 +98,8 @@ test('WidgetBridge syncs cefr_level, guide_tier, reviews_count and serves starte
   assert.equal(updates[0].cefr_level, 'A1');
   assert.equal(updates[0].guide_tier, 1);
   assert.equal(updates[0].reviews_count, 0);
+  assert.equal(updates[0].skin, 'slash', 'The widget must know which style the app uses');
+  assert.equal(updates[0].accent, 'rose');
   assert.equal(updates[0].word, 'Adapt', 'Tier 1 A1 should default to starter pool rather than C2 Ephemeral');
 
   // Switch to Tier 3 C2 and dispatch level-changed event
@@ -133,10 +137,38 @@ test('Android widget provider and MainActivity support 4-tab hub routes and dyna
     'utf8'
   );
 
-  for (const field of ['PREF_CEFR_LEVEL', 'PREF_GUIDE_TIER', 'PREF_REVIEWS_COUNT', 'ACTION_OPEN_SKILLS', 'ACTION_OPEN_WORDS', 'ACTION_OPEN_ME']) {
+  for (const field of ['PREF_SKIN', 'PREF_ACCENT', 'PREF_CEFR_LEVEL', 'PREF_GUIDE_TIER', 'PREF_REVIEWS_COUNT', 'ACTION_OPEN_SKILLS', 'ACTION_OPEN_WORDS', 'ACTION_OPEN_ME']) {
     assert.ok(mainAct.includes(field), `MainActivity.java missing ${field}`);
     assert.ok(widgetProv.includes(field), `SingularityWidgetProvider.java missing ${field}`);
   }
   assert.ok(mainAct.includes('#skills') && mainAct.includes('#words') && mainAct.includes('#me'));
-  assert.ok(widgetProv.includes('widget_quiz_badge_cefr'), 'Quiz badge CEFR must update dynamically');
+  assert.match(widgetProv, /isNewLearner \? ACTION_OPEN_TREE : ACTION_OPEN_VOCAB/, 'New learners must land on Today, others on their words');
+
+  // Every size keeps to the word: no tabs, badges or launchers creeping back in
+  const layouts = path.join(WEB, 'android', 'res', 'layout');
+  const maxControls = {
+    singularity_strip: 1, singularity_small: 1, singularity_medium: 2, singularity_expanded: 4, singularity_quiz: 5,
+    slash_strip: 1, slash_small: 1, slash_word: 4, slash_quiz: 5,
+  };
+  for (const [name, max] of Object.entries(maxControls)) {
+    const xml = fs.readFileSync(path.join(layouts, `widget_${name}.xml`), 'utf8');
+    // Home screens refuse other classes (a plain <View> too) and show "Couldn't add widget"
+    const classes = [...new Set([...xml.matchAll(/<([A-Z]\w*)/g)].map(m => m[1]))];
+    assert.deepEqual(classes.filter(c => !['LinearLayout', 'FrameLayout', 'TextView', 'ImageView'].includes(c)), [], `${name} widget uses a class Android will not show`);
+    const controls = xml.match(/@\+id\/widget_(action|btn|alert|tab|tile|quiz)\w*/g) || [];
+    assert.ok(controls.length <= max, `${name} widget has ${controls.length} controls, at most ${max}: ${controls.join(', ')}`);
+  }
+});
+
+test('The Slash widget uses the same accent colours as the Slash style in the app', () => {
+  const java = fs.readFileSync(path.join(WEB, 'android', 'src', 'app', 'englishsingularity', 'WidgetSlash.java'), 'utf8');
+  const css = fs.readFileSync(path.join(SRC, 'assets', 'styles', 'skin-slash.css'), 'utf8');
+  const pick = (block, name) => block.match(new RegExp(`--${name}: (#[0-9a-f]+)`))[1];
+  const full = (hex) => (hex.length === 4 ? hex.replace(/[0-9a-f]/g, '$&$&') : hex).slice(1);
+  const base = css.match(/html\[data-skin="slash"\] \{([^}]+)\}/)[1];
+  assert.ok(java.includes(`default: field = 0xff${full(pick(base, 'slash'))}; ink = 0xff${full(pick(base, 'slash-ink'))};`));
+  for (const accent of ['gold', 'rose', 'emerald', 'cyan', 'violet']) {
+    const block = css.match(new RegExp(`data-accent-theme="${accent}"\\] \\{([^}]+)\\}`))[1];
+    assert.ok(java.includes(`case "${accent}": field = 0xff${full(pick(block, 'slash'))}; ink = 0xff${full(pick(block, 'slash-ink'))};`), accent);
+  }
 });

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget colours, dark, from the Halo style in skins.css -->
+<resources>
+    <color name="widget_surface">#0b0b14</color>
+    <color name="widget_fill">#17172a</color>
+    <color name="widget_text_primary">#f6f6fb</color>
+    <color name="widget_text_secondary">#c9c9d8</color>
+    <color name="widget_text_muted">#b4b4c6</color>
+    <color name="widget_accent">#a5b4fc</color>
+    <color name="widget_good">#6ee7b7</color>
+    <color name="widget_good_fill">#0b3b30</color>
+    <color name="widget_bad">#fca5a5</color>
+    <color name="widget_bad_fill">#451a1f</color>
+</resources>

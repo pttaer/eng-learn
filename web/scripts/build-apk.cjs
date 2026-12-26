@@ -8,6 +8,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { spawnSync, execFileSync } = require('child_process');
+const { prepareLlama } = require('./android-llama.cjs');
 
 const WEB = path.join(__dirname, '..');
 const ANDROID_SRC = path.join(WEB, 'android');
@@ -21,8 +22,19 @@ const MANIFEST = path.join(ANDROID_SRC, isIelts ? 'AndroidManifest-ielts.xml' : 
 const APK = path.join(OUT, `${APP_LABEL}-debug.apk`);
 
 const SDK = process.env.ANDROID_HOME || path.join(os.homedir(), 'AppData', 'Local', 'Android', 'Sdk');
-const BT = path.join(SDK, 'build-tools', '35.0.0');
-const PLATFORM_JAR = path.join(SDK, 'platforms', 'android-35', 'android.jar');
+// Prefer the pinned SDK version; fall back to the newest one installed on this machine
+function sdkDir(kind, wanted) {
+  const root = path.join(SDK, kind);
+  if (fs.existsSync(path.join(root, wanted))) return path.join(root, wanted);
+  const newest = (fs.existsSync(root) ? fs.readdirSync(root) : [])
+    .filter(d => /^(android-)?\d+(\.\d+)*$/.test(d))
+    .sort((x, y) => x.localeCompare(y, 'en', { numeric: true })).pop();
+  if (!newest) throw new Error(`No Android ${kind} found in ${root}`);
+  console.log(`[APK] ${kind} ${wanted} is not installed, using ${newest}`);
+  return path.join(root, newest);
+}
+const BT = sdkDir('build-tools', '35.0.0');
+const PLATFORM_JAR = path.join(sdkDir('platforms', 'android-35'), 'android.jar');
 const STUDIO_JBR = 'C:\\Program Files\\Android\\Android Studio\\jbr';
 const JDK = fs.existsSync(STUDIO_JBR) ? STUDIO_JBR : process.env.JAVA_HOME;
 const JAVA = path.join(JDK, 'bin', 'java.exe');
@@ -87,6 +99,7 @@ function isApkFresh() {
     path.join(WEB, 'index.html'),
     path.join(WEB, 'vite.config.ts'),
     path.join(__dirname, 'build-phone.cjs'),
+    path.join(__dirname, 'android-llama.cjs'),
     __filename
   ];
   const newestIn = Math.max(...inputs.map(getLatestMtime));
@@ -158,7 +171,7 @@ run(AAPT2, [
   '--version-code', String(VERSION_CODE),
   '--version-name', VERSION_NAME,
   '--enable-sparse-encoding',
-  '--enable-compact-entries',
+  ...(parseInt(path.basename(BT), 10) >= 34 ? ['--enable-compact-entries'] : []),
   '--java', dirs.gen,
   compiledRes,
 ]);
@@ -185,11 +198,25 @@ if (fs.existsSync(cachedDex) && fs.statSync(cachedDex).mtimeMs > javaMtime && !p
   fs.copyFileSync(dexFile, cachedDex);
 }
 
+// 7b. The engine for Cô Cú's AI model. It is 64-bit ARM only; the empty files keep the app installable elsewhere
+const nativeDir = path.join(BUILD, 'native');
+if (!isIelts) {
+  let llama = null;
+  try { llama = prepareLlama(); } catch (e) { console.warn(`[APK] WARNING: built without the AI engine (${e.message})`); }
+  if (llama) {
+    fs.cpSync(llama, path.join(nativeDir, 'lib', 'arm64-v8a'), { recursive: true, filter: f => !f.endsWith('done') });
+    for (const abi of ['armeabi-v7a', 'x86', 'x86_64']) {
+      fs.mkdirSync(path.join(nativeDir, 'lib', abi));
+      fs.writeFileSync(path.join(nativeDir, 'lib', abi, 'libnone.so'), '');
+    }
+  }
+}
+
 // 8. Assemble the APK with maximum Deflate compression (level 9) before zipalign,
 // while keeping classes.dex and uncompressed assets stored (ZIP_STORED) as Android expects
 const py = `
 import sys, zipfile, os
-apk, dex = sys.argv[1], sys.argv[2]
+apk, dex, native = sys.argv[1:4]
 temp_apk = apk + '.tmp'
 with zipfile.ZipFile(apk, 'r') as zin, zipfile.ZipFile(temp_apk, 'w') as zout:
     for item in zin.infolist():
@@ -204,13 +231,17 @@ with zipfile.ZipFile(apk, 'r') as zin, zipfile.ZipFile(temp_apk, 'w') as zout:
             zi = zipfile.ZipInfo(item.filename, item.date_time)
             zi.compress_type = zipfile.ZIP_DEFLATED
             zout.writestr(zi, data, compresslevel=9)
+    for folder, _, files in os.walk(native):
+        for f in sorted(files):
+            full = os.path.join(folder, f)
+            zout.write(full, os.path.relpath(full, native).replace(os.sep, '/'), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
     # classes.dex must be STORED (uncompressed) for Android installer runtime mmap
     zout.write(dex, 'classes.dex', compress_type=zipfile.ZIP_STORED)
 os.replace(temp_apk, apk)
 print('assembled APK with deflate level 9 and stored classes.dex')
 `;
 const PYTHON = fs.existsSync('D:\\Python\\python.exe') ? 'D:\\Python\\python.exe' : (spawnSync('py', ['--version']).status === 0 ? 'py' : 'python');
-const pyRun = spawnSync(PYTHON, ['-', linked, dexFile], { input: py, encoding: 'utf8' });
+const pyRun = spawnSync(PYTHON, ['-', linked, dexFile, nativeDir], { input: py, encoding: 'utf8' });
 if (pyRun.status !== 0) throw new Error('python assembly failed: ' + (pyRun.stderr || pyRun.stdout));
 
 // 9. Align, then sign with the existing debug key (zipalign must run before signing)

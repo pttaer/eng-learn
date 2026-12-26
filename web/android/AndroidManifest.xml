@@ -16,10 +16,15 @@
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>
+        <!-- Finding the phone's speech recogniser, for talking with the owl -->
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
     </queries>
 
     <application
         android:allowBackup="true"
+        android:extractNativeLibs="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:theme="@style/AppTheme">
@@ -72,8 +77,6 @@
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="app.englishsingularity.ACTION_NEXT_WORD" />
                 <action android:name="app.englishsingularity.ACTION_SPEAK_WORD" />
-                <action android:name="app.englishsingularity.ACTION_SPEAK_SENTENCE" />
-                <action android:name="app.englishsingularity.ACTION_TOGGLE_RECALL" />
                 <action android:name="app.englishsingularity.ACTION_SELECT_TAB" />
                 <action android:name="app.englishsingularity.ACTION_ANSWER_QUIZ" />
                 <action android:name="app.englishsingularity.ACTION_NEXT_QUIZ" />
