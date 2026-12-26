@@ -207,8 +207,8 @@ const REMEDIATION_BANK: RemediationDrill[] = [
     prompt: 'Fix the subject-verb agreement for the 3rd person singular subject:',
     faultySentence: 'Every morning, my sister cook breakfast for the entire family.',
     expectedCorrection: 'Every morning, my sister cooks breakfast for the entire family.',
-    vietnameseExplanation: 'Chủ ngữ "my sister" là ngôi thứ 3 số ít (she), động từ bắt buộc phải thêm "-s": cook -> cooks.',
-    contrastiveAnalysis: 'Tiếng Việt không chia động từ, nhưng tiếng Anh bắt buộc phải có âm gió /-s/ hoặc /-z/ ở ngôi thứ ba số ít.'
+    vietnameseExplanation: '"My sister" là ngôi thứ ba số ít (she), nên động từ thêm "-s": cook → cooks.',
+    contrastiveAnalysis: 'Động từ tiếng Việt không đổi dạng. Tiếng Anh thêm "-s" khi chủ ngữ là he, she, it, và phải đọc ra âm /s/ hoặc /z/ đó.'
   },
   {
     id: 'rem-article-1',
@@ -217,8 +217,8 @@ const REMEDIATION_BANK: RemediationDrill[] = [
     prompt: 'Add the missing indefinite article before the profession noun:',
     faultySentence: 'After graduating from university, her brother became software engineer.',
     expectedCorrection: 'After graduating from university, her brother became a software engineer.',
-    vietnameseExplanation: 'Trước danh từ đếm được số ít chỉ nghề nghiệp (software engineer, teacher...), bắt buộc phải dùng mạo từ "a/an": became a software engineer.',
-    contrastiveAnalysis: 'Tiếng Việt nói "trở thành kỹ sư" không cần mạo từ, nhưng tiếng Anh bắt buộc phải có mạo từ "a/an" trước danh từ đếm được số ít.'
+    vietnameseExplanation: 'Danh từ chỉ nghề nghiệp ở số ít cần "a" hoặc "an" đứng trước: became a software engineer.',
+    contrastiveAnalysis: 'Tiếng Việt nói "trở thành kỹ sư", không cần từ nào ở giữa. Tiếng Anh thì phải có "a" hoặc "an".'
   },
   {
     id: 'rem-tense-conflation-1',
@@ -227,8 +227,8 @@ const REMEDIATION_BANK: RemediationDrill[] = [
     prompt: 'Correct the tense error with the definite past time adverbial:',
     faultySentence: 'The clinical team has completed the patient trials two weeks ago.',
     expectedCorrection: 'The clinical team completed the patient trials two weeks ago.',
-    vietnameseExplanation: 'Khi có mốc thời gian xác định trong quá khứ ("two weeks ago"), bắt buộc dùng thì Quá khứ đơn (completed), không dùng Hiện tại hoàn thành (has completed).',
-    contrastiveAnalysis: 'Tiếng Việt dùng từ "đã" cho cả hai trường hợp ("đã hoàn thành hai tuần trước"), nhưng tiếng Anh phân biệt rạch ròi: thời điểm quá khứ xác định phải dùng Past Simple.'
+    vietnameseExplanation: 'Có "two weeks ago" là đã biết rõ lúc nào, nên dùng quá khứ đơn (completed), không dùng "has completed".',
+    contrastiveAnalysis: 'Tiếng Việt dùng "đã" cho cả hai trường hợp. Tiếng Anh thì khác: có mốc thời gian cụ thể trong quá khứ thì dùng quá khứ đơn.'
   },
   {
     id: 'rem-prep-calque-1',
@@ -237,8 +237,8 @@ const REMEDIATION_BANK: RemediationDrill[] = [
     prompt: 'Correct the preposition error in the board meeting sentence:',
     faultySentence: 'The committee met yesterday to discuss about the budget deficit.',
     expectedCorrection: 'The committee met yesterday to discuss the budget deficit.',
-    vietnameseExplanation: 'Động từ "discuss" là ngoại động từ trực tiếp (transitive verb), đi thẳng với tân ngữ, KHÔNG thêm "about".',
-    contrastiveAnalysis: 'Tiếng Việt nói "thảo luận VỀ một vấn đề", nhưng tiếng Anh là "discuss something", không có "about".'
+    vietnameseExplanation: '"Discuss" đi thẳng với danh từ, không thêm "about".',
+    contrastiveAnalysis: 'Tiếng Việt nói "thảo luận VỀ một vấn đề", nên nhiều người thêm "about" theo thói quen.'
   },
   {
     id: 'rem-zero-copula-1',
@@ -247,8 +247,8 @@ const REMEDIATION_BANK: RemediationDrill[] = [
     prompt: 'Insert the required auxiliary verb before the predicative adjective:',
     faultySentence: 'The scientific evidence very compelling to the international researchers.',
     expectedCorrection: 'The scientific evidence is very compelling to the international researchers.',
-    vietnameseExplanation: 'Tính từ "compelling" cần động từ to be "is" đứng trước làm vị ngữ.',
-    contrastiveAnalysis: 'Trong tiếng Việt, tính từ tự làm vị ngữ ("Chứng cứ rất thuyết phục"), nhưng tiếng Anh bắt buộc phải có "to be".'
+    vietnameseExplanation: 'Trước tính từ "compelling" cần có "is".',
+    contrastiveAnalysis: 'Tiếng Việt nói "Chứng cứ rất thuyết phục" là đủ câu. Tiếng Anh phải có "is" hoặc "are" trước tính từ.'
   },
   {
     id: 'rem-dual-conj-1',
@@ -257,8 +257,8 @@ const REMEDIATION_BANK: RemediationDrill[] = [
     prompt: 'Remove the redundant coordinating conjunction:',
     faultySentence: 'Although the weather was extremely harsh, but the climbers reached the summit.',
     expectedCorrection: 'Although the weather was extremely harsh, the climbers reached the summit.',
-    vietnameseExplanation: 'Đã có "Although" ở mệnh đề phụ thì mệnh đề chính KHÔNG được có "but".',
-    contrastiveAnalysis: 'Tiếng Việt có thói quen dùng "Mặc dù... nhưng...", nhưng tiếng Anh chỉ được giữ một liên từ duy nhất.'
+    vietnameseExplanation: 'Đã có "Although" thì vế sau không dùng "but".',
+    contrastiveAnalysis: 'Tiếng Việt quen nói "Mặc dù... nhưng...". Tiếng Anh chỉ giữ một trong hai từ.'
   },
   {
     id: 'rem-existential-1',
@@ -267,8 +267,8 @@ const REMEDIATION_BANK: RemediationDrill[] = [
     prompt: 'Correct the existential clause error:',
     faultySentence: 'In the international research lab have six specialized electron microscopes.',
     expectedCorrection: 'In the international research lab, there are six specialized electron microscopes.',
-    vietnameseExplanation: 'Để diễn tả "có cái gì ở đâu", tiếng Anh dùng "There is / There are", không dùng động từ sở hữu "have".',
-    contrastiveAnalysis: 'Tiếng Việt dùng từ "có" cho cả sở hữu và tồn tại, nhưng tiếng Anh phân biệt rạch ròi giữa "have" và "there is/are".'
+    vietnameseExplanation: 'Để nói ở đâu có cái gì, tiếng Anh dùng "There is" hoặc "There are", không dùng "have".',
+    contrastiveAnalysis: 'Tiếng Việt dùng "có" cho cả "tôi có tiền" lẫn "ở đây có nhiều người". Tiếng Anh tách ra: "have" và "there is/are".'
   },
   {
     id: 'rem-mass-count-1',
@@ -277,8 +277,8 @@ const REMEDIATION_BANK: RemediationDrill[] = [
     prompt: 'Correct the plural noun form of the uncountable noun:',
     faultySentence: 'The whistleblower provided critical informations regarding the offshore transactions.',
     expectedCorrection: 'The whistleblower provided critical information regarding the offshore transactions.',
-    vietnameseExplanation: '"Information" là danh từ không đếm được (uncountable), không bao giờ có đuôi số nhiều "-s".',
-    contrastiveAnalysis: 'Tiếng Việt đếm "nhiều thông tin", nhưng tiếng Anh coi "information" là khối lượng trừu tượng (mass noun).'
+    vietnameseExplanation: '"Information" không đếm được, nên không thêm "-s".',
+    contrastiveAnalysis: 'Tiếng Việt nói "nhiều thông tin" nên dễ tưởng là đếm được. Tiếng Anh coi "information" như "nước" hay "cát".'
   },
   {
     id: 'rem-polysemy-1',
@@ -287,8 +287,8 @@ const REMEDIATION_BANK: RemediationDrill[] = [
     prompt: 'Correct the mechanical translation of "mở điện":',
     faultySentence: 'Before leaving the conference room, please open the air-conditioner.',
     expectedCorrection: 'Before leaving the conference room, please turn on the air-conditioner.',
-    vietnameseExplanation: 'Thiết bị điện tử (air-conditioner, light, fan) dùng "turn on / switch on", không dùng "open" (chỉ dùng cho cửa, nắp hộp, mắt).',
-    contrastiveAnalysis: 'Tiếng Việt dùng từ "mở" cho cả mở cửa lẫn bật điện, nhưng tiếng Anh phân biệt rạch ròi cơ học và mạch điện.'
+    vietnameseExplanation: 'Với máy lạnh, đèn, quạt, bạn dùng "turn on" hoặc "switch on". "Open" dùng cho cửa, nắp hộp, mắt.',
+    contrastiveAnalysis: 'Tiếng Việt "mở cửa" và "mở đèn" chung một từ. Tiếng Anh dùng hai từ khác nhau.'
   },
   {
     id: 'rem-cram-cliche-1',
@@ -297,8 +297,8 @@ const REMEDIATION_BANK: RemediationDrill[] = [
     prompt: 'Replace the cram-school cliché with an active academic verb:',
     faultySentence: 'Digital infrastructure plays an indispensable role in economic resilience.',
     expectedCorrection: 'Digital infrastructure underpins economic resilience.',
-    vietnameseExplanation: 'Thay thế cụm từ rườm rà "plays an indispensable role in" bằng động từ học thuật cô đọng "underpins" hoặc "is fundamental to".',
-    contrastiveAnalysis: 'Lò luyện thi thường nhồi nhét cấu trúc dài dòng để đếm chữ, trong khi văn viết học thuật tốt đánh giá cao tính súc tích và động từ mạnh.'
+    vietnameseExplanation: 'Thay "plays an indispensable role in" bằng "underpins" hoặc "is fundamental to" cho gọn.',
+    contrastiveAnalysis: 'Cụm dài này hay được dạy trong lò luyện thi để câu trông dài hơn. Bài viết học thuật tốt thì ngắn gọn và dùng động từ rõ nghĩa.'
   },
   {
     id: 'rem-bluntness-1',
@@ -307,8 +307,8 @@ const REMEDIATION_BANK: RemediationDrill[] = [
     prompt: 'Soften the blunt imperative into a professional request:',
     faultySentence: 'I want you to send me the quarterly financial audit report immediately.',
     expectedCorrection: 'Could you please forward the quarterly financial audit report when you have a moment?',
-    vietnameseExplanation: 'Trong giao tiếp chuyên nghiệp, tránh dùng "I want you to" (mang tính ra lệnh). Dùng cấu trúc giảm nhẹ "Could you please..." hoặc "Would you mind...".',
-    contrastiveAnalysis: 'Tiếng Việt dùng từ xưng hô tôn trọng để tỏ ý lễ phép, nhưng tiếng Anh bắt buộc phải dùng động từ tình thái (modal softening).'
+    vietnameseExplanation: 'Trong công việc, "I want you to" nghe như ra lệnh. Bạn dùng "Could you please..." hoặc "Would you mind...".',
+    contrastiveAnalysis: 'Tiếng Việt tỏ ý lễ phép bằng cách xưng hô (em, anh, ạ). Tiếng Anh thì dùng "could" hoặc "would".'
   }
 ];
 

@@ -322,7 +322,7 @@ export class LexiconDrawer {
             <span class="lexicon-drawer-cefr" id="lexicon-drawer-cefr">C2</span>
           </div>
         </div>
-        <button type="button" class="lexicon-drawer-close" id="lexicon-drawer-close" aria-label="${t('lexicon.close', undefined, 'Close')}" title="${t('common.close', undefined, 'Close')} (Esc)">
+        <button type="button" class="lexicon-drawer-close" id="lexicon-drawer-close" aria-label="${t('lexicon.close', undefined, 'Close')}" title="${t('common.close', undefined, 'Close')}">
           ✕
         </button>
       </div>

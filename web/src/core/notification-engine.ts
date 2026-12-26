@@ -633,8 +633,8 @@ export class NotificationEngine {
     const actionLabel = !actionRoute
       ? ''
       : actionRoute === '#mistakes'
-        ? (I18n.getLocale() === 'vi' ? 'PHỤC THÙ NGAY →' : 'REDEEM ERROR →')
-        : (I18n.getLocale() === 'vi' ? 'LUYỆN TẬP NGAY →' : 'TAP TO DRILL →');
+        ? (I18n.getLocale() === 'vi' ? 'Sửa lỗi này →' : 'REDEEM ERROR →')
+        : (I18n.getLocale() === 'vi' ? 'Luyện ngay →' : 'TAP TO DRILL →');
 
     toast.innerHTML = `
       <img src="${DEFAULT_ICON}" alt="Notification Icon" style="width: 28px; height: 28px; border-radius: 4px; flex-shrink: 0;" />

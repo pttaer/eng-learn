@@ -56,24 +56,27 @@ it('Verifies rich variety of creative notifications for both English and Vietnam
   const code = fs.readFileSync(file, 'utf8');
 
   // Verify memory curve (Ebbinghaus) hooks in both languages
-  assert(code.includes('90% từ vựng sẽ phai nhạt sau 48h'), 'Must include Vietnamese 48h memory curve hook');
-  assert(code.includes('90% of memory fades in 48h'), 'Must include English 48h memory curve hook');
+  assert(code.includes('Ôn lại trước khi quên nhé'), 'Must include Vietnamese review reminder');
+  assert(code.includes('Review before you forget'), 'Must include English review reminder');
 
   // Verify flashcard blitz hooks
-  assert(code.includes('Thử thách phản xạ'), 'Must include Vietnamese blitz hook');
-  assert(code.includes('Flashcard Recall Blitz') || code.includes('Flashcard Blitz'), 'Must include English blitz hook');
+  assert(code.includes('Bạn còn nhớ những từ này không?'), 'Must include Vietnamese recall question');
+  assert(code.includes('Do you still remember these words?'), 'Must include English recall question');
 
   // Verify streak defense & gamification hooks
-  assert(code.includes('Báo động! Chuỗi'), 'Must include Vietnamese streak alarm hook');
-  assert(code.includes('Danger!'), 'Must include English streak alarm hook');
-  assert(code.includes('Khiên bảo vệ chuỗi') || code.includes('Khiên Chuỗi'), 'Must include Vietnamese streak shield hook');
-  assert(code.includes('Streak Shield'), 'Must include English streak shield hook');
+  assert(code.includes('ngày sẽ mất sau nửa đêm'), 'Must include Vietnamese streak deadline');
+  assert(code.includes('streak ends at midnight'), 'Must include English streak deadline');
+  assert(code.includes('là giữ được chuỗi'), 'Must say in Vietnamese how to keep the streak');
+  assert(code.includes('keeps it going'), 'Must say in English how to keep the streak');
+
+  // No invented statistics or threats
+  assert(!/90%|top 5%|Harvard|gấp 3 lần|Báo động|nơ-ron/i.test(code), 'Notifications must not use invented statistics or alarms');
 
   // Verify curiosity & coffee-break micro-learning hooks
-  assert(code.includes('3 phút cà phê cùng tiếng Anh'), 'Must include Vietnamese coffee break hook');
-  assert(code.includes('3-Minute Coffee Break English'), 'Must include English coffee break hook');
-  assert(code.includes('Phòng luyện viết Franklin'), 'Must include Franklin copywork hook in VI');
-  assert(code.includes('Franklin Copywork'), 'Must include Franklin copywork hook in EN');
+  assert(code.includes('Học một cụm từ mới nhé?'), 'Must include Vietnamese new phrase reminder');
+  assert(code.includes('Learn one new phrase?'), 'Must include English new phrase reminder');
+  assert(code.includes('Chép lại một câu hay'), 'Must include copywork reminder in VI');
+  assert(code.includes('Copy a good sentence'), 'Must include copywork reminder in EN');
 });
 
 // -----------------------------------------------------------------------------
@@ -149,12 +152,12 @@ it('Verifies AndroidManifest.xml declares POST_NOTIFICATIONS and NotificationRec
 // -----------------------------------------------------------------------------
 // 7. Expanded Widget Header Hook Integration
 // -----------------------------------------------------------------------------
-it('Verifies SingularityWidgetProvider.java displays notification hook on widget header', () => {
+it('Verifies SingularityWidgetProvider.java shows the notification hook on the large widget', () => {
   const widgetFile = path.join(__dirname, '../android/src/app/englishsingularity/SingularityWidgetProvider.java');
   const code = fs.readFileSync(widgetFile, 'utf8');
 
   assert(code.includes('notification_hook'), 'SingularityWidgetProvider must read notification_hook from preferences');
-  assert(code.includes('widget_badge_cefr'), 'SingularityWidgetProvider must update widget_badge_cefr with dynamic notification hook');
+  assert(code.includes('setTextViewText(R.id.widget_alert, alertText(prefs))') && /String alertText\([^)]*\) \{\s*return prefs\.getString\("notification_hook"/.test(code), 'SingularityWidgetProvider must show notification_hook in widget_alert');
 });
 
 // -----------------------------------------------------------------------------
@@ -166,9 +169,9 @@ it('Verifies NotificationCatalog declares getWidgetCuriosityTip and handles Mist
   const catCode = fs.readFileSync(catFile, 'utf8');
 
   assert(catCode.includes('getWidgetCuriosityTip'), 'Must declare getWidgetCuriosityTip static method');
-  assert(catCode.includes('Phục thù lỗi sai'), 'Must include Vietnamese Mistake Vault hook');
+  assert(catCode.includes('Kho lỗi sai'), 'Must include Vietnamese Mistake Vault hook');
   assert(catCode.includes('Mistake Vault:'), 'Must include English Mistake Vault hook');
-  assert(catCode.includes('inflict damage'), 'Must include native collocation secret hook in both EN and VI');
+  assert(catCode.includes('cause damage'), 'Must include native collocation secret hook in both EN and VI');
   assert(catCode.includes('insurmountable obstacle'), 'Must include C2 upgrade hook in both EN and VI');
 });
 
@@ -179,11 +182,6 @@ it('Verifies widget-bridge and Android provider sync dynamic curiosity tips and 
   const bridgeFile = path.join(__dirname, '../src/core/widget-bridge.ts');
   const bridgeCode = fs.readFileSync(bridgeFile, 'utf8');
   assert(bridgeCode.includes('notification_tip'), 'WidgetBridge must declare and populate notification_tip in payload');
-
-  const providerFile = path.join(__dirname, '../android/src/app/englishsingularity/SingularityWidgetProvider.java');
-  const providerCode = fs.readFileSync(providerFile, 'utf8');
-  assert(providerCode.includes('notification_tip'), 'SingularityWidgetProvider must read notification_tip preference');
-  assert(providerCode.includes('displayBadge'), 'SingularityWidgetProvider must fall back to tip if hook is empty');
 
   const mainActivityFile = path.join(__dirname, '../android/src/app/englishsingularity/MainActivity.java');
   const maCode = fs.readFileSync(mainActivityFile, 'utf8');

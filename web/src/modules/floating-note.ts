@@ -35,18 +35,14 @@ function createDefaultNote(): NoteItem {
   const isVi = I18n.getLocale() === 'vi';
   return {
     id: 'default-welcome-note',
-    title: isVi ? 'Sổ tay ghi chú học tập' : 'Study Notes',
+    title: isVi ? 'Ghi chú của bạn' : 'Study Notes',
     content: isVi
-      ? `Sổ tay ghi chú học tập
+      ? `Bạn ghi gì ở đây cũng được. Ghi chú tự lưu trên máy này.
 
-- Kéo thả linh hoạt: Di chuyển biểu tượng sổ tay đến vị trí thuận tiện.
-- Mẫu ghi chú nhanh: Dàn ý, từ vựng trọng tâm và kế hoạch học.
-- Tự động lưu: Mọi ghi chú được lưu ngay trên thiết bị.
-
-Checklist mẫu:
-[ ] Ôn tập cấu trúc đảo ngữ & câu chẻ
-[ ] Viết dàn ý bài chủ đề Education
-[ ] Ghi lại 3 cụm Collocations hôm nay`
+Ví dụ:
+[ ] Ôn lại câu đảo ngữ
+[ ] Viết dàn ý một bài ngắn
+[ ] Ghi lại 3 cụm từ học hôm nay`
       : `Quick study scratchpad
 
 - Drag anywhere to tuck the notes pill out of your way.
@@ -310,7 +306,7 @@ export class FloatingNote {
     this.bubbleEl.className = 'floating-note-bubble interactive';
     this.bubbleEl.id = 'floating-note-bubble';
     this.bubbleEl.setAttribute('aria-label', t('note.bubble_aria', undefined, 'Open Quick Notes'));
-    this.bubbleEl.setAttribute('title', t('note.bubble_title', undefined, 'Quick Notes (Drag anywhere, click to open, Alt+N)'));
+    this.bubbleEl.setAttribute('title', t('note.bubble_title', undefined, 'Quick Notes (Drag anywhere, tap to open)'));
 
     this.bubbleEl.innerHTML = `
       <span class="bubble-grip" aria-hidden="true">${icon('grip', 13)}</span>
@@ -342,7 +338,7 @@ export class FloatingNote {
           <button type="button" class="floating-note-btn btn-icon-only" id="fn-btn-maximize" title="${t('note.toggle_size', undefined, 'Toggle Size')}" aria-label="${t('note.toggle_size', undefined, 'Toggle Size')}">
             ${icon('maximize', 13)}
           </button>
-          <button type="button" class="floating-note-btn btn-icon-only" id="fn-btn-minimize" title="${t('note.minimize', undefined, 'Minimize (Esc)')}" aria-label="${t('note.minimize', undefined, 'Minimize (Esc)')}">
+          <button type="button" class="floating-note-btn btn-icon-only" id="fn-btn-minimize" title="${t('note.minimize', undefined, 'Minimize')}" aria-label="${t('note.minimize', undefined, 'Minimize')}">
             ${icon('minimize', 13)}
           </button>
           <button type="button" class="floating-note-btn btn-icon-only btn-turn-off" id="fn-btn-turn-off" title="${t('note.turn_off_title', undefined, 'Turn off floating note (re-enable in Settings)')}" aria-label="${t('note.turn_off', undefined, 'Turn off floating note')}">

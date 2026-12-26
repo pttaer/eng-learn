@@ -229,8 +229,7 @@ export class ZenMode {
     pill.innerHTML = `
       <span class="zen-pill-icon" aria-hidden="true">☯</span>
       <span class="zen-pill-label">${t('zen.mode_title', undefined, 'Zen Mode')}</span>
-      <kbd class="zen-pill-kbd">Esc</kbd>
-      <button type="button" class="zen-pill-exit" aria-label="${t('reading.exit_zen_tooltip', undefined, 'Exit Zen Mode (Esc)')}" title="${t('reading.exit_zen_tooltip', undefined, 'Exit Zen Mode (Esc)')}">✕</button>
+      <button type="button" class="zen-pill-exit" aria-label="${t('reading.exit_zen_tooltip', undefined, 'Exit Zen Mode')}" title="${t('reading.exit_zen_tooltip', undefined, 'Exit Zen Mode')}">✕</button>
     `;
 
     const hotzone = document.createElement('div');

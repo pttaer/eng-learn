@@ -35,7 +35,7 @@ assert.ok(i18nSrc.includes("'tenses.drill_short': 'Drill'"), 'i18n EN must defin
 assert.ok(i18nSrc.includes("'tenses.drill_short': 'Luyện'"), 'i18n VI must define tenses.drill_short');
 assert.ok(i18nSrc.includes("'tenses.gauntlet_short': 'Practice'"), 'i18n EN must define tenses.gauntlet_short');
 assert.ok(i18nSrc.includes("'tenses.gauntlet_short': 'Luyện tập'"), 'i18n VI must define tenses.gauntlet_short');
-assert.ok(i18nSrc.includes("'tenses.codex_short': 'Codex'"), 'i18n EN must define tenses.codex_short');
+assert.ok(i18nSrc.includes("'tenses.codex_short': 'Guide'"), 'i18n EN must define tenses.codex_short');
 assert.ok(i18nSrc.includes("'tenses.codex_short': 'Cẩm nang'"), 'i18n VI must define tenses.codex_short');
 console.log('✓ i18n.ts contains both English and Vietnamese translations for short toggles and HUD');
 
