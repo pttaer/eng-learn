@@ -24,7 +24,7 @@ function loadTs(filePath, deps = {}) {
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 /** mode: 'loading' never starts, 'broken' fails to load, 'ok' plays and ends. */
-function setup(mode, { clips = true } = {}) {
+function setup(mode, { clips = true, clipFor = text => (clips ? `./audio/${text}.ogg` : null) } = {}) {
   const spoken = [];
   const audios = [];
   global.window = global;
@@ -62,7 +62,7 @@ function setup(mode, { clips = true } = {}) {
     '../utils/storage': { StorageManager: { toggleSoundMute: () => true, isSoundMuted: () => false } },
     './haptic-engine': { HapticEngine: {} },
     './acoustic-haptics': { AcousticHaptics: { setMuted() {} } },
-    './kokoro-audio-manifest': { getKokoroAudioUrl: text => (clips ? `./audio/${text}.ogg` : null) },
+    './kokoro-audio-manifest': { getKokoroAudioUrl: clipFor },
   });
   const { DialoguePlayer } = loadTs(path.join(CORE, 'dialogue-player.ts'), {
     './audio-synthesizer': { AudioSynthesizer },
@@ -124,10 +124,49 @@ test('mute and voice volume reach a clip that is already playing', () => {
   AudioSynthesizer.stopSpeech();
 });
 
+test('joined texts play one clip after another, and only when all of them are recorded', async () => {
+  const recorded = ['Sure. Take a seat.', 'Is it "urgent?"'];
+  const clipFor = text => (recorded.includes(text) ? text : null);
+  const full = setup('ok', { clipFor });
+  await new Promise(resolve => full.AudioSynthesizer.speak('Sure. Take a seat. Is it "urgent?"', { onEnd: resolve }));
+  assert.deepEqual(full.audios.map(a => a.url), recorded);
+  assert.deepEqual(full.spoken, []);
+
+  const partial = setup('ok', { clipFor });
+  await new Promise(resolve => partial.AudioSynthesizer.speak('Sure. Take a seat. Not recorded.', { onEnd: resolve }));
+  assert.equal(partial.audios.length, 0);
+  assert.equal(partial.spoken.length, 1);
+});
+
+test('stopping between joined clips plays nothing more', async () => {
+  const { AudioSynthesizer, audios } = setup('loading', { clipFor: text => (/^\w+\.$/.test(text) ? text : null) });
+  AudioSynthesizer.speak('One. Two.');
+  AudioSynthesizer.stopSpeech();
+  await wait(20);
+  assert.equal(audios.length, 1);
+});
+
+test('an accent sample uses the clip of that accent, or the phone voice when there is none', async () => {
+  const { AudioSynthesizer, audios, spoken } = setup('ok', { clipFor: text => (text === 'uk-rp: Hi there' ? text : null) });
+  await new Promise(resolve => AudioSynthesizer.speak('Hi there', { accent: 'uk-rp', onEnd: resolve }));
+  await new Promise(resolve => AudioSynthesizer.speak('Hi there', { accent: 'australian', onEnd: resolve }));
+  assert.deepEqual(audios.map(a => a.url), ['uk-rp: Hi there']);
+  assert.equal(spoken.length, 1);
+});
+
 test('the shipped clips and the manifest list the same files', () => {
   const listed = [...fs.readFileSync(MANIFEST, 'utf8').matchAll(/"([0-9a-f]{12})"/g)].map(m => `${m[1]}.ogg`).sort();
   const shipped = fs.readdirSync(path.join(WEB, 'public', 'audio')).filter(f => f.endsWith('.ogg')).sort();
   assert.deepEqual(shipped, listed);
+});
+
+test('every text the app reads aloud has a clip', () => {
+  const { getKokoroAudioUrl } = loadTs(MANIFEST);
+  const { listSpokenTexts } = require('../scripts/list-spoken-texts.cjs');
+  const vocabulary = JSON.parse(fs.readFileSync(path.join(WEB, 'src', 'assets', 'data', 'vocabulary.json'), 'utf8'));
+  const keys = [...listSpokenTexts().map(x => x.key), ...vocabulary.flatMap(v => [v.wordOrChunk, v.contextSentence || v.wordOrChunk])];
+  const missing = [...new Set(keys.filter(key => !getKokoroAudioUrl(key)))];
+  assert.equal(missing.length, 0, `${missing.length} texts have no clip, for example: ${missing.slice(0, 5).join(' | ')}`);
 });
 
 test('every listening line has a clip', () => {

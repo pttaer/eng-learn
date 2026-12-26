@@ -381,7 +381,7 @@ export class AcousticEngine {
       this.currentExemplarAudio = new Audio(audioUrlOrText);
       if (onEnded) this.currentExemplarAudio.onended = onEnded;
       this.currentExemplarAudio.play().catch(() => {});
-    } else if (AudioSynthesizer.isSpeechSupported()) {
+    } else {
       AudioSynthesizer.speak(audioUrlOrText, {
         lang: 'en-US',
         rate: 0.95,

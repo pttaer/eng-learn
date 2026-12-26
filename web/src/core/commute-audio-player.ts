@@ -278,11 +278,6 @@ export class CommuteAudioPlayer {
   private static speakUtterance(text: string, run: number, onEnd: () => void): void {
     if (run !== this.runId) return;
 
-    if (!AudioSynthesizer.isSpeechSupported()) {
-      onEnd();
-      return;
-    }
-
     AudioSynthesizer.speak(text, {
       lang: 'en-US',
       rate: this.speechRate,
