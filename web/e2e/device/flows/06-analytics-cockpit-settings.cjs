@@ -64,8 +64,10 @@ module.exports = async function runFlow06(ctx) {
     await ctx.navigateHash('#settings');
     await sleep(500);
     const beforeTheme = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
-    await ctx.clickSelector('.btn-cefr-pill[data-cefr="B2"]', 250);
-    await ctx.clickSelector('.btn-xp-goal[data-goal="100"], .btn-xp-goal:nth-child(2)', 250);
+    await ctx.clickSelector('.btn-pick-cefr', 250);
+    await ctx.clickSelector('.ui-sheet-item:nth-child(4)', 250); // A1, A2, B1, B2
+    await ctx.clickSelector('.btn-pick-xp', 250);
+    await ctx.clickSelector('.ui-sheet-item:nth-child(2)', 250);
     await ctx.clickSelector('.btn-toggle-theme, [data-action="toggle-theme"]', 300);
     const afterTheme = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
 
@@ -74,7 +76,7 @@ module.exports = async function runFlow06(ctx) {
     await sleep(500);
     const persisted = await page.evaluate(() => ({
       theme: document.documentElement.getAttribute('data-theme'),
-      b2Active: document.querySelector('.btn-cefr-pill[data-cefr="B2"]')?.classList.contains('active') || false,
+      b2Active: document.querySelector('.btn-pick-cefr .set-row-value')?.textContent === 'B2',
     }));
     const probe = await ctx.probeLayoutAndTokens();
 

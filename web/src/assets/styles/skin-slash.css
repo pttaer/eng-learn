@@ -170,6 +170,8 @@ html[data-skin="slash"] .ui-accordion { background: none !important; border: 0 !
 /* The open section takes the colour, like the picked tab. Its rows stay flat */
 html[data-skin="slash"] .ui-accordion.is-open .ui-accordion-trigger::before { background: var(--slash); }
 html[data-skin="slash"] .ui-accordion.is-open .ui-accordion-trigger * { color: var(--slash-on); }
+html[data-skin="slash"] .set-switch { border-radius: 0; transform: skewX(-12deg); }
+html[data-skin="slash"] .set-switch::before { border-radius: 0; }
 html[data-skin="slash"] .ios-profile-badge { border: 0 !important; border-radius: 0 !important; background: var(--slash) !important; color: var(--slash-on) !important; font-family: var(--slash-type); font-style: italic; clip-path: polygon(12% 0, 100% 8%, 90% 100%, 0 90%); }
 html[data-skin="slash"] :is(.ios-profile-rank, .ui-accordion-title) { font-family: var(--slash-type); font-size: 19px !important; font-weight: 800; font-style: italic; }
 

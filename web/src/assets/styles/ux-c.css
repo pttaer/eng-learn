@@ -5,26 +5,6 @@
    ========================================================================== */
 
 /* 1. Global Lexicon Table Flexible Standard (No Horizontal Scroll, Flexible & Responsive) */
-.lexicon-table-scroll-wrapper {
-  width: 100% !important;
-  max-width: 100% !important;
-  overflow-x: visible !important;
-}
-
-.lexicon-table {
-  min-width: 0 !important;
-  max-width: 100% !important;
-  width: 100% !important;
-  table-layout: auto !important;
-}
-
-.lexicon-table th,
-.lexicon-table td {
-  white-space: normal !important;
-  overflow-wrap: break-word !important;
-  word-break: break-word !important;
-  padding: 8px 10px !important;
-}
 
 /* Canonical Button Radius Standard handled in hud-base.css */
 
@@ -306,7 +286,6 @@
   }
 
   /* Hero cards that only repeat the back-bar title */
-  .settings-hero-banner,
   .mission-control-bar .mission-header-row,
   .mission-control-bar {
     display: none !important;
@@ -358,27 +337,6 @@
     min-width: 0 !important;
   }
 
-  .lexicon-table-container {
-    width: 100% !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-    min-width: 0 !important;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-  }
-
-  .lexicon-table-scroll-wrapper {
-    width: 100% !important;
-    max-width: 100% !important;
-    max-height: none !important;
-    box-sizing: border-box !important;
-    min-width: 0 !important;
-    overflow-x: visible !important;
-    overflow-y: visible !important;
-  }
-
   .mediation-dossier-shell,
   .mediation-workbench-panel,
   .mediation-feedback-console {
@@ -387,57 +345,10 @@
     overflow: visible !important;
   }
 
-  .lexicon-table {
-    display: block !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    border: none !important;
-  }
-
-  .lexicon-table thead {
-    display: none !important;
-  }
-
-  .lexicon-table tbody {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 8px !important;
-    width: 100% !important;
-  }
-
-  .lexicon-table tr {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    gap: 8px !important;
-    padding: 12px 14px !important;
-    background: var(--bg-surface, #11151f) !important;
-    border: 1px solid var(--border-hairline) !important;
-    border-radius: var(--radius-squircle-md, 16px) !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-  }
-
-  .lexicon-table tr .hud-btn {
-    border: none !important;
-    background: var(--bg-surface-sunk, rgba(255, 255, 255, 0.06)) !important;
-    border-radius: var(--radius-btn, 10px) !important;
-  }
-
-  .lexicon-table tr .btn-drill-row {
-    background: var(--accent-gold) !important;
-    color: var(--bg-canvas) !important;
-    font-weight: 700 !important;
-    border: none !important;
-    border-radius: var(--radius-btn, 10px) !important;
-  }
-
-  .lexicon-table td {
-    border: none !important;
-    padding: 2px 4px !important;
-    white-space: normal !important;
-    word-break: break-word !important;
+  /* The score grows with its content instead of spilling over the panel's edge */
+  .mediation-workbench-panel,
+  .mediation-feedback-console {
+    flex: none !important;
   }
 
   .vocab-level-selector,
@@ -638,10 +549,6 @@
     display: none !important;
   }
 
-  .dossier-workspace:has(.dossier-card-slot) .lexicon-badge-summary {
-    display: none !important;
-  }
-
   .dossier-workspace:has(.dossier-card-slot) .dossier-status-pill {
     display: none !important;
   }
@@ -706,10 +613,7 @@
     margin-bottom: 0 !important;
   }
 
-  /* Hide keyboard shortcut badges on touchscreens to prevent button squishing */
-  .kbd-badge {
-    display: none !important;
-  }
+
 
   .card-bottom-dock,
   .card-action-dock,
@@ -762,30 +666,6 @@
   }
 
   /* Apple Vocabulary Mobile Clean Spacing */
-  .vocab-apple-header {
-    gap: 8px !important;
-    padding: 0 4px !important;
-  }
-
-  .vocab-segmented-control {
-    overflow-x: auto !important;
-    scrollbar-width: none !important;
-  }
-
-  .vocab-segmented-control::-webkit-scrollbar {
-    display: none !important;
-  }
-
-  .vocab-seg-btn {
-    font-size: 12px !important;
-    padding: 6px 8px !important;
-    min-height: 44px !important;
-  }
-
-  .vocab-apple-nav {
-    margin-top: 8px !important;
-    padding: 0 4px !important;
-  }
 
   .vocab-hints-pill {
     display: none !important;
@@ -1703,13 +1583,6 @@
     display: none !important;
   }
 
-  .collocations-mode-header {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 8px !important;
-    margin: 0 !important;
-  }
-
   /* Universal canonical card padding and geometry (16px canonical, 12px radius, zero margin) */
   .analytics-card,
   .streak-freeze-card,
@@ -1885,8 +1758,8 @@
 
   .completion-receipt-card.multi-skill-intro-modal .btn-primary {
     border: 0 !important;
-    background: var(--accent-gold, #a5b4fc) !important;
-    color: var(--bg-canvas, #080a0f) !important;
+    background: var(--cta-bg) !important;
+    color: var(--cta-fg) !important;
     font-weight: 700 !important;
   }
 
@@ -1922,11 +1795,7 @@
     margin-left: 0 !important;
   }
 
-  .quiz-footer-strip .quiz-hotkeys-hint {
-    text-align: center !important;
-    font-size: var(--text-2xs) !important;
-    color: var(--ink-muted) !important;
-  }
+
 }
 
 /* 15. Blitz intro: clean start from top without doubled bottom dock clearance */
@@ -2001,7 +1870,6 @@
     text-align: left !important;
   }
 
-  .listening-header-row .telemetry-label,
   .mission-phase-badge {
     white-space: normal !important;
     line-height: 1.25 !important;
@@ -2034,67 +1902,9 @@
     word-break: break-word !important;
   }
 
-  /* Settings dossier button text wrapping & softer breathing room */
-  .settings-dossier .hud-btn {
-    white-space: normal !important;
-    text-align: left !important;
-    line-height: 1.35 !important;
-    word-break: break-word !important;
-    padding: 11px 14px !important;
-  }
-
   /* Hide secondary Vietnamese subtitle in tense badge row to preserve single-line layout */
   .tense-vn-title {
     display: none !important;
-  }
-
-  /* Listening mode tabs on mobile: collapse prefix/suffix to prevent overlap, full width */
-  .listening-mode-cluster {
-    display: flex !important;
-    width: 100% !important;
-    gap: 6px !important;
-    overflow: hidden !important;
-  }
-
-  .listening-mode-cluster .mode-tab {
-    flex: 1 1 0 !important;
-    min-width: 0 !important;
-    min-height: var(--touch-target-min, 44px) !important;
-    padding: 8px 10px !important;
-    font-size: var(--font-kicker, 11px) !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 6px !important;
-    text-align: center !important;
-    white-space: nowrap !important;
-    border-radius: var(--radius-btn, 10px) !important;
-    box-sizing: border-box !important;
-  }
-
-  .listening-mode-cluster .mode-tab .tab-label {
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    white-space: nowrap !important;
-    text-align: center !important;
-  }
-
-  .listening-mode-cluster .tab-label-prefix,
-  .listening-mode-cluster .tab-label-suffix {
-    display: none !important;
-  }
-
-  .listening-header-row {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 6px !important;
-  }
-
-  .listening-header-row .telemetry-label {
-    font-size: var(--text-2xs) !important;
-    letter-spacing: 0.05em !important;
   }
 
   /* Responsive SVG graphs */
@@ -2145,11 +1955,6 @@
 }
 
 /* Keyboard-only hints are hidden on touch screens */
-@media (pointer: coarse) {
-  .kbd-only {
-    display: none !important;
-  }
-}
 
 /* Tenses choices keep their written case: the distractor "I has" must read as written */
 .hud-btn.tenses-choice-btn {
@@ -2167,7 +1972,6 @@
     min-width: var(--touch-target-min) !important;
   }
 
-  .vocab-seg-btn,
   .vocab-nav-btn {
     min-height: var(--touch-target-min) !important;
   }
@@ -2489,28 +2293,6 @@ html[data-cognitive-mode="cockpit"] .gentle-only {
   }
 
   /* Collocations SRS / Lexicon mode switcher side-by-side with 50/50 uniform distribution */
-  .collocations-mode-header .view-mode-toggle {
-    display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important;
-    width: 100% !important;
-    gap: 8px !important;
-  }
-
-  .collocations-mode-header .view-toggle-btn {
-    width: 100% !important;
-    min-width: 0 !important;
-    min-height: var(--touch-target-min, 44px) !important;
-    padding: 8px 10px !important;
-    border-radius: var(--radius-btn, 10px) !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 6px !important;
-    text-align: center !important;
-    white-space: normal !important;
-    font-size: var(--font-kicker, 11px) !important;
-    box-sizing: border-box !important;
-  }
 
   /* Habit tracker day picker smooth scrolling peek */
   .day-picker-track {
@@ -2781,9 +2563,6 @@ html[data-cognitive-mode="cockpit"] .gentle-only {
   }
 
   /* Zero-scroll mobile compaction for single-task dossiers (#colloc, #listen, #tenses) */
-  .dossier-collocations .collocations-hero-banner,
-  .dossier-listening .listening-hero-banner,
-  .dossier-listening .listening-header-row,
   .dossier-grammar .tenses-hero-banner {
     display: none !important;
   }
@@ -2794,7 +2573,6 @@ html[data-cognitive-mode="cockpit"] .gentle-only {
     gap: var(--gap-group, 8px) !important;
   }
 
-  .dossier-collocations .collocations-mode-header,
   .dossier-collocations .dossier-control-bar,
   .dossier-listening .dossier-control-bar,
   .dossier-grammar .dossier-control-bar {

@@ -16,7 +16,7 @@ function loadAppSkin() {
   return mod.exports;
 }
 
-test('the style button cycles through every style and unknown values fall back to halo', () => {
+test('every style can be picked and unknown values fall back to halo', () => {
   const store = new Map();
   const attrs = {};
   global.localStorage = {
@@ -25,16 +25,15 @@ test('the style button cycles through every style and unknown values fall back t
   };
   global.document = { documentElement: { setAttribute: (k, v) => { attrs[k] = v; } } };
 
-  const { getAppSkin, nextAppSkin, setAppSkin } = loadAppSkin();
+  const { APP_SKINS, getAppSkin, setAppSkin } = loadAppSkin();
   assert.equal(getAppSkin(), 'halo');
 
-  const seen = [];
-  for (let i = 0; i < 3; i++) {
-    setAppSkin(nextAppSkin());
-    assert.equal(attrs['data-skin'], getAppSkin());
-    seen.push(getAppSkin());
+  assert.deepEqual([...APP_SKINS], ['halo', 'metro', 'slash']);
+  for (const skin of APP_SKINS) {
+    setAppSkin(skin);
+    assert.equal(attrs['data-skin'], skin);
+    assert.equal(getAppSkin(), skin);
   }
-  assert.deepEqual(seen, ['metro', 'slash', 'halo']);
 
   store.set('eng_skin', 'removed-style');
   assert.equal(getAppSkin(), 'halo');

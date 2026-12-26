@@ -165,9 +165,9 @@ it('Verifies Soundscape controls & dual volume sliders live cleanly in settings-
   const code = fs.readFileSync(settingsFile, 'utf8');
 
   // Sliders and select markup in SettingsDossier
-  assert(code.includes('id="settings-sfx-slider"'), 'SettingsDossier must contain #settings-sfx-slider');
-  assert(code.includes('id="settings-music-slider"'), 'SettingsDossier must contain #settings-music-slider');
-  assert(code.includes('id="settings-soundscape-select"'), 'SettingsDossier must contain #settings-soundscape-select');
+  assert(code.includes("'settings-sfx-slider'"), 'SettingsDossier must contain #settings-sfx-slider');
+  assert(code.includes("'settings-music-slider'"), 'SettingsDossier must contain #settings-music-slider');
+  assert(code.includes("'settings-soundscape-select'"), 'SettingsDossier must contain #settings-soundscape-select');
 
   // Event bindings
   assert(code.includes('AudioSynthesizer.setMasterVolume'), 'sfx slider must bind to AudioSynthesizer.setMasterVolume');
