@@ -2,6 +2,7 @@ import { Cefr, CEFR_ORDER, CEFR_LABELS, cefrIndex } from '../core/cefr';
 import { SkillId, ALL_SKILLS, SkillProfile, StorageManager } from '../utils/storage';
 import { icon, IconName } from '../utils/icons';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
+import { sameText } from '../core/answer-checker';
 import diagnosticDataRaw from '../assets/data/diagnostic-questions.json';
 import { feedback } from '../core/feedback';
 import { t } from '../core/i18n';
@@ -103,7 +104,7 @@ const CURATED_LISTENING_QUESTIONS: DiagnosticQuestionItem[] = [
     ],
     answer: 0,
     explanation: "In natural speech, unstressed function words 'to' and 'are' reduce to weak forms. Content and stressed words retain their full pronunciation.",
-    vietnamese: "Khi nói chuyện tự nhiên, các từ chức năng như 'to' và 'are' thường đọc lướt ở dạng yếu (weak form), nhường trọng âm cho các từ mang nghĩa chính."
+    vietnamese: "Khi nói tự nhiên, những từ như 'to' và 'are' thường đọc nhẹ và lướt. Trọng âm rơi vào các từ mang nghĩa chính."
   },
   {
     id: 'diag-a2-listen',
@@ -123,7 +124,7 @@ const CURATED_LISTENING_QUESTIONS: DiagnosticQuestionItem[] = [
     ],
     answer: 1,
     explanation: "'Could you' demonstrates palatal assimilation where the final /d/ and initial /j/ combine into /dʒ/, a common feature in rapid English speech.",
-    vietnamese: "'Could you' là hiện tượng đồng hóa âm (palatal assimilation): âm /d/ cuối gặp âm /j/ đầu từ sau sẽ hòa thành /dʒ/."
+    vietnamese: "Trong 'Could you', âm /d/ ở cuối gặp âm /j/ ở đầu từ sau và nhập lại thành /dʒ/."
   },
   {
     id: 'diag-b1-listen',
@@ -143,7 +144,7 @@ const CURATED_LISTENING_QUESTIONS: DiagnosticQuestionItem[] = [
     ],
     answer: 0,
     explanation: "In fast speech, 'looking at it' links together into [lʊkɪŋæt̚ɪt], carrying consonants into the next vowels without pauses between words.",
-    vietnamese: "Khi nói nhanh, cụm 'looking at it' được nối âm liền mạch [lʊkɪŋæt̚ɪt], không bị ngắt quãng giữa các từ."
+    vietnamese: "Khi nói nhanh, 'looking at it' được đọc liền thành [lʊkɪŋæt̚ɪt], không ngắt giữa các từ."
   },
   {
     id: 'diag-b2-listen',
@@ -163,7 +164,7 @@ const CURATED_LISTENING_QUESTIONS: DiagnosticQuestionItem[] = [
     ],
     answer: 2,
     explanation: "In rapid speech, the final /t/ in 'most' is deleted when followed by another stop /k/ in 'creators', creating the abbreviated [moʊs kriˈeɪtəz].",
-    vietnamese: "Trong ngữ lưu nhanh, âm /t/ cuối từ 'most' được lược bỏ khi đứng liền trước phụ âm tắc /k/ của 'creators'."
+    vietnamese: "Khi nói nhanh, âm /t/ ở cuối 'most' bị bỏ vì đứng ngay trước âm /k/ của 'creators'."
   },
   {
     id: 'diag-c1-listen',
@@ -183,7 +184,7 @@ const CURATED_LISTENING_QUESTIONS: DiagnosticQuestionItem[] = [
     ],
     answer: 1,
     explanation: "The phrase 'in an era' shows characteristic vowel linking where unstressed vowels flow together in rapid connected speech without clear word breaks.",
-    vietnamese: "Cụm 'in an era' nối liền các nguyên âm không nhấn với nhau, tạo thành luồng âm thanh mượt mà không ngắt quãng."
+    vietnamese: "Trong 'in an era', các từ được đọc liền nhau, không ngắt ở giữa."
   },
   {
     id: 'diag-c2-listen',
@@ -203,7 +204,7 @@ const CURATED_LISTENING_QUESTIONS: DiagnosticQuestionItem[] = [
     ],
     answer: 3,
     explanation: 'Fast natural speech drops or leaves final stops unreleased, reduces unstressed vowels, and stretches stressed words for emphasis.',
-    vietnamese: "Người bản xứ khi nói nhanh thường nuốt âm tắc cuối (unreleased stop), giảm nhẹ các nguyên âm không mang trọng âm và nhấn mạnh vào từ quan trọng."
+    vietnamese: 'Khi nói nhanh, người bản xứ thường không bật phụ âm cuối, đọc lướt nguyên âm không có trọng âm và nhấn vào từ quan trọng.'
   }
 ];
 
@@ -292,10 +293,8 @@ export class ListeningPromptComponent {
   }
 
   public verifyGap(userText: string): boolean {
-    const cleanUser = userText.trim().toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/[^a-z0-9']/g, '');
     const target = this.question.gapTarget || this.question.options[this.question.answer];
-    const cleanTarget = target.trim().toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/[^a-z0-9']/g, '');
-    const isCorrect = cleanUser.length > 0 && cleanUser === cleanTarget;
+    const isCorrect = sameText(userText, target);
 
     const inputEl = this.element.querySelector('.listening-gap-input') as HTMLInputElement | null;
     const feedbackEl = this.element.querySelector('.listening-gap-feedback') as HTMLElement | null;
@@ -611,7 +610,7 @@ export class MultiSkillQuizModal {
 
       <div class="dlg-actions action-stack modal-actions">
         <!-- Primary Button: Start -->
-        <button class="hud-btn btn-primary quiz-start-btn apple-press" style="width: 100%; justify-content: center; min-height: 46px; font-weight: 700; background: var(--accent-gold, #a5b4fc); color: var(--bg-canvas, #080a0f); border: 0 !important; border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
+        <button class="hud-btn btn-primary quiz-start-btn apple-press" style="width: 100%; justify-content: center; min-height: 46px; font-weight: 700; background: var(--cta-bg); color: var(--cta-fg); border: 0 !important; border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
           ${icon('play', 14)} <span>${t('quiz.start_diagnostic_cta', undefined, 'Start · 15 questions')}</span>
         </button>
 
@@ -700,6 +699,8 @@ export class MultiSkillQuizModal {
     }
 
     const isListening = stageDef.skillId === 'listening';
+    // A sentence to complete belongs with the question; a reading passage stays on the plain surface
+    const shortContext = Boolean(q.context) && q.context!.length <= 140;
 
     this.card(`
       <!-- Stepper Header -->
@@ -741,11 +742,12 @@ export class MultiSkillQuizModal {
         ${t(`quiz.stage_brief_${stageDef.skillId}`, undefined, stageDef.briefing)}
       </div>
 
-      <div style="font-size: var(--font-h3); font-weight: 700; margin-bottom: var(--space-8); line-height: 1.4;">
-        ${this.escape(q.prompt)}
+      <div class="ask-field ask-field-inset" style="font-size: var(--font-h3); font-weight: 700; margin-bottom: var(--space-8); line-height: 1.4;">
+        <div>${this.escape(q.prompt)}</div>
+        ${shortContext ? `<div class="quiz-context-box" style="font-size: var(--font-h4); font-weight: 500; line-height: 1.5;">${this.escape(q.context!)}</div>` : ''}
       </div>
 
-      ${q.context ? `
+      ${q.context && !shortContext ? `
         <div class="quiz-context-box" style="font-size: var(--font-h4); line-height: 1.5; color: var(--ink-secondary); padding: 10px 14px; background: var(--bg-surface-sunk); border-left: 3px solid var(--accent-gold); border-radius: 4px; margin-bottom: var(--space-16);">
           ${this.escape(q.context)}
         </div>
@@ -769,8 +771,7 @@ export class MultiSkillQuizModal {
       </div>
 
       <!-- Action Strip -->
-      <div class="quiz-footer-strip" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; font-size: var(--font-kicker); color: var(--ink-muted); width: 100%; flex-wrap: wrap;">
-        <span class="quiz-hotkeys-hint" style="line-height: 1.4;">${t('quiz.hotkeys_hint', undefined, 'Hotkeys: 1 - 4 to select · Esc to exit')}</span>
+      <div class="quiz-footer-strip" style="display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 20px; font-size: var(--font-kicker); color: var(--ink-muted); width: 100%; flex-wrap: wrap;">
         <div style="display: flex; gap: 8px; align-items: center;">
           <button type="button" class="hud-btn quiz-exit-btn apple-press" style="min-height: 44px; padding: 8px 14px; font-size: var(--font-kicker); border-radius: var(--radius-btn, 10px);">
             ${t('common.exit', undefined, 'Exit')}
@@ -975,7 +976,7 @@ export class MultiSkillQuizModal {
 
         <!-- Pinned Sticky Footer CTA -->
         <footer class="multi-skill-footer">
-          <button type="button" class="hud-btn btn-apply-profile" style="width: 100%; min-height: 44px; justify-content: center; font-weight: 700; background: var(--accent-gold, #a5b4fc); color: var(--bg-canvas, #080a0f); border: none; border-radius: var(--radius-btn, 10px);">
+          <button type="button" class="hud-btn btn-apply-profile" style="width: 100%; min-height: 44px; justify-content: center; font-weight: 700; background: var(--cta-bg); color: var(--cta-fg); border: none; border-radius: var(--radius-btn, 10px);">
             ${icon('zap', 14)} ${t('quiz.apply_profile', undefined, 'Apply Levels & Calibrate App')}
           </button>
           <div style="display: flex; gap: 8px; width: 100%;">

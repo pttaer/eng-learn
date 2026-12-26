@@ -6,7 +6,7 @@ import { Cefr } from './cefr';
 import { getLocale, t } from './i18n';
 import { escapeHtml } from '../utils/html';
 import { L1VietnameseDiagnosticEngine } from './l1-vietnamese-diagnostic';
-import { SemanticParaphraseEvaluator } from './semantic-paraphrase-evaluator';
+import { checkSentence } from './answer-checker';
 import { AdversaryRegistry } from './adversary/adversary-registry';
 import { ProgressionEngine } from './progression-engine';
 import { illustration } from '../utils/illustrations';
@@ -164,7 +164,7 @@ export class MistakeVault {
       <div class="vault-hero-l1-card" style="margin-bottom: 16px; padding: 16px; background: var(--bg-surface-sunk); border: none; border-radius: var(--radius-squircle-md, 16px);">
         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
           <span style="font-size: var(--font-kicker); font-weight: 700; color: var(--accent-gold); letter-spacing: 0.08em; text-transform: uppercase;">${t('vault.hero_kicker', undefined, 'VIETNAMESE L1 TRAP BREAKER')}</span>
-          <span style="font-size: 11px; font-weight: 700; background: rgba(202, 138, 4, 0.2); color: var(--accent-gold); padding: 2px 8px; border-radius: var(--radius-pill, 9999px); white-space: nowrap; flex-shrink: 0;">${t('vault.classic_traps_count', { count: trapCount }, `${trapCount} BẪY KINH ĐIỂN`)}</span>
+          <span style="font-size: 11px; font-weight: 700; background: var(--accent-gold-soft); color: var(--accent-gold); padding: 2px 8px; border-radius: var(--radius-pill, 9999px); white-space: nowrap; flex-shrink: 0;">${t('vault.classic_traps_count', { count: trapCount }, `${trapCount} BẪY KINH ĐIỂN`)}</span>
         </div>
         <h3 style="margin: 0 0 6px 0; font-size: 15px; font-weight: 700; color: var(--ink-primary); line-height: 1.3;">
           ${t('vault.hero_title', undefined, 'Tiêu diệt thói quen dịch thô tiếng Việt (The Escape Path)')}
@@ -172,7 +172,7 @@ export class MistakeVault {
         <p style="font-size: var(--font-body-compact); color: var(--ink-secondary); margin: 0 0 12px 0; line-height: 1.45;">
           ${t('vault.hero_desc', { count: trapCount }, 'Khắc phục 11 bẫy chuyển di: discuss about, although... but, there have, informations, open light, plays indispensable role...')}
         </p>
-        <button type="button" class="vault-btn-primary btn-start-l1-loop" style="width: 100%; justify-content: center; background: var(--accent-gold, #ca8a04); color: var(--bg-canvas); font-weight: 700; border: none; border-radius: var(--radius-btn, 10px); min-height: 44px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; touch-action: manipulation;">
+        <button type="button" class="vault-btn-primary btn-start-l1-loop" style="width: 100%; justify-content: center; background: var(--cta-bg); color: var(--cta-fg); font-weight: 700; border: none; border-radius: var(--radius-btn, 10px); min-height: 44px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; touch-action: manipulation;">
           ${icon('zap', 18)} ${t('vault.start_l1_loop', undefined, 'Chém bẫy phản xạ ngay (60s) →')}
         </button>
       </div>
@@ -281,8 +281,8 @@ export class MistakeVault {
       </div>
 
       <div class="vault-drill-card">
-        <div class="drill-instructions">${drill.instructions}</div>
-        <div class="drill-prompt-box">
+        <div class="ask-field ask-field-inset">
+          <div class="drill-instructions">${drill.instructions}</div>
           <div class="drill-prompt-text" style="white-space: pre-line;">${escapeHtml(drill.prompt)}</div>
         </div>
 
@@ -432,7 +432,7 @@ export class MistakeVault {
           <p style="color: var(--ink-muted); margin-bottom: 24px; font-size: var(--font-body-compact); line-height: 1.45;">
             ${t('vault.remediation_complete_desc', undefined, 'Phản xạ ngôn ngữ của bạn đã được hiệu chỉnh: loại bỏ hoàn toàn các lỗi dịch thô discuss about, although... but, there have.')}
           </p>
-          <button type="button" class="vault-btn-primary btn-back-home" style="border-radius: var(--radius-btn, 10px); min-height: 44px; padding: 10px 24px; font-weight: 700; background: var(--accent-gold); color: var(--bg-canvas); border: none; cursor: pointer;">
+          <button type="button" class="vault-btn-primary btn-back-home" style="border-radius: var(--radius-btn, 10px); min-height: 44px; padding: 10px 24px; font-weight: 700; background: var(--cta-bg); color: var(--cta-fg); border: none; cursor: pointer;">
             ${t('vault.back_to_vault', undefined, '← Về Mistake Vault')}
           </button>
         </div>
@@ -459,7 +459,7 @@ export class MistakeVault {
       </div>
 
       <div class="vault-drill-card" style="padding: 16px;">
-        <div class="drill-instructions" style="margin-bottom: 12px; font-weight: 600; color: var(--ink-primary);">${drill.prompt}</div>
+        <div class="ask-field ask-field-inset"><div class="drill-prompt-text">${drill.prompt}</div></div>
 
         <!-- 1-Thumb One-Touch Choice Options -->
         <div class="drill-options-grid" style="margin-bottom: 14px; display: grid; gap: 8px;">
@@ -478,10 +478,10 @@ export class MistakeVault {
 
         <!-- Optional keyboard text input for desktop learners -->
         <details style="margin-top: 8px; margin-bottom: 12px;">
-          <summary style="font-size: 12px; color: var(--ink-muted); cursor: pointer; padding: 4px 0;">${t('vault.keyboard_mode_summary', undefined, 'Or type correction yourself (Keyboard mode)...')}</summary>
+          <summary style="font-size: 12px; color: var(--ink-muted); cursor: pointer; padding: 4px 0;">${t('vault.keyboard_mode_summary', undefined, 'Or type correction yourself...')}</summary>
           <div class="drill-input-group" style="display: flex; gap: 8px; margin-top: 8px;">
             <input type="text" class="vault-text-input l1-input" aria-label="${t('vault.input_l1_aria', undefined, 'Type the natural English correction')}" placeholder="${t('vault.input_l1_placeholder', undefined, 'Type the natural English sentence...')}" style="min-height: 44px; flex: 1; padding: 0 12px; border-radius: var(--radius-btn, 10px); background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--ink-primary);" />
-            <button type="button" class="vault-btn-submit btn-verify-l1" style="min-height: 44px; border-radius: var(--radius-btn, 10px); padding: 0 16px; background: var(--accent-gold); color: var(--bg-canvas); font-weight: 700; border: none; cursor: pointer;">${icon('check', 16)} ${t('common.verify', undefined, 'Check')}</button>
+            <button type="button" class="vault-btn-submit btn-verify-l1" style="min-height: 44px; border-radius: var(--radius-btn, 10px); padding: 0 16px; background: var(--cta-bg); color: var(--cta-fg); font-weight: 700; border: none; cursor: pointer;">${icon('check', 16)} ${t('common.verify', undefined, 'Check')}</button>
           </div>
         </details>
 
@@ -511,27 +511,21 @@ export class MistakeVault {
     let missed = false;
     const handleEvaluation = (userAnswer: string) => {
       if (solved) return;
+      const { verdict } = checkSentence(userAnswer, drill.expectedCorrection, { prompt: drill.faultySentence });
+
+      // A different sentence without this mistake is not the trap, so say so instead of marking it wrong
+      if (verdict === 'other' && !L1VietnameseDiagnosticEngine.analyzeSentence(userAnswer).some(f => f.type === drill.type)) {
+        if (feedbackMount) {
+          feedbackMount.innerHTML = `<div style="padding: 12px; background: var(--bg-surface-sunk); border-left: 3px solid var(--accent-gold); color: var(--ink-primary); font-size: var(--font-body-compact); line-height: 1.45;">${t('vault.l1_other_sentence')}</div>`;
+        }
+        return;
+      }
+
       const rootCause = container.querySelector<HTMLElement>('.l1-root-cause');
       rootCause?.removeAttribute('hidden');
       requestAnimationFrame(() => rootCause?.scrollIntoView({ block: 'nearest' }));
-      const normalizeInput = (str: string) => str
-        .toLowerCase()
-        .replace(/[’‘]/g, "'")
-        .replace(/[“”]/g, '"')
-        .replace(/[.,!?;:]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
 
-      const normTyped = normalizeInput(userAnswer);
-      const normTarget = normalizeInput(drill.expectedCorrection);
-
-      // Defensively accept exact match or semantically equivalent paraphrase with L1 error resolved
-      const isExact = normTyped === normTarget;
-      const isParaphrase = !isExact &&
-        SemanticParaphraseEvaluator.evaluate(drill.expectedCorrection, userAnswer).isAcceptableParaphrase &&
-        !L1VietnameseDiagnosticEngine.analyzeSentence(userAnswer).some(f => f.type === drill.type);
-
-      if (isExact || isParaphrase) {
+      if (verdict === 'right' || verdict === 'spelling') {
         AudioSynthesizer.play('chime');
         HapticEngine.trigger('success');
         solved = true;

@@ -5,7 +5,7 @@ import { StorageManager } from '../utils/storage';
 import { ProgressionEngine } from '../core/progression-engine';
 import { UndoManager } from '../core/undo-manager';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
-import { computeDiffTokens, ProofreadDiffToken } from './writing-dossier';
+import { CheckResult, DiffPart, checkSentence, wordDiff } from '../core/answer-checker';
 import grammarData from '../assets/data/grammar.json';
 import { Cefr, srsTier } from '../core/cefr';
 import { defaultLevel } from '../core/level-filter';
@@ -23,22 +23,6 @@ const SESSION_SIZE = 10;
 const prettyMode = (m: string): string => t(`grammar.mode_${m.toLowerCase()}`, undefined,
   m.split('_').map(w => w.charAt(0) + w.slice(1).toLowerCase()).join(' '));
 
-/** Same sentence once case, punctuation and common short forms are set aside. */
-function sameSentence(a: string, b: string): boolean {
-  const plain = (text: string) => text
-    .toLowerCase()
-    .replace(/[’‘]/g, "'")
-    .replace(/\bcan't\b/g, 'can not').replace(/\bcannot\b/g, 'can not').replace(/\bwon't\b/g, 'will not')
-    .replace(/n't\b/g, ' not').replace(/'ll\b/g, ' will').replace(/'re\b/g, ' are').replace(/'ve\b/g, ' have').replace(/\bi'm\b/g, 'i am')
-    .replace(/\b(it|he|she|that|there|what|where|who)'s\b/g, '$1 is')
-    .replace(/[^a-z0-9' ]+/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-  // "I'd" is "I would" or "I had", so either full form counts
-  const readings = (text: string) => [plain(text).replace(/'d\b/g, ' would'), plain(text).replace(/'d\b/g, ' had')];
-  return readings(a).some(form => readings(b).includes(form));
-}
-
 export interface GrammarItem {
   id: string;
   mode: GrammarMode;
@@ -52,6 +36,8 @@ export interface GrammarItem {
   formula: string;
   analysis: string;
   exemplarContext: string;
+  /** Other right rewrites, besides targetTransformation. */
+  accept?: string[];
 }
 
 export class GrammarDossier {
@@ -250,23 +236,27 @@ export class GrammarDossier {
 
 
     // FRONT: Prompt sentence, Cue, Formula Bar, and Interactive Transformation Console (ENG-60)
+    const askEl = document.createElement('div');
+    askEl.innerHTML = `
+      <div class="grammar-task">${t('grammar.task', undefined, 'Rewrite this sentence. Follow the tip.')}</div>
+      <div class="card-main-text">
+        "${item.promptSentence}"
+      </div>
+    `;
     const frontEl = document.createElement('div');
     frontEl.className = 'grammar-front-content';
     frontEl.innerHTML = `
-      <div class="card-prompt-label">${item.title}</div>
-      <div class="card-main-text" style="font-family: var(--font-sans); font-size: var(--font-learn-prompt, clamp(17px, 2.5vw, 20px)); line-height: var(--font-learn-prompt-line, 1.55); font-weight: 600; max-width: 68ch; margin: 10px 0; letter-spacing: -0.01em;">
-        "${item.promptSentence}"
-      </div>
       <div class="card-sub-text" style="font-family: var(--font-mono); font-size: var(--font-body-compact); margin-bottom: 8px;">
         ${t('grammar.cue_label', undefined, 'Tip:')} ${item.grammaticalCue}
       </div>
-      <div class="grammar-formula-bar" style="margin-bottom: 12px;">
-        ${t('grammar.formula_step', undefined, 'STEP-BY-STEP SYNTACTIC FORMULA')}: ${item.formula}
-      </div>
+      <details class="view-more">
+        <summary>${t('grammar.formula_step', undefined, 'Formula')}</summary>
+        <div class="grammar-formula-bar">${item.formula}</div>
+      </details>
 
       <!-- Interactive Syntactic Transformation Console (ENG-60) -->
       <div class="grammar-transform-console">
-        <label for="grammar-transform-input" class="telemetry-label" style="display: block; margin-bottom: 6px;">
+        <label for="grammar-transform-input" class="sr-only">
           ${t('grammar.active_input', undefined, 'SYNTACTIC TRANSFORMATION (OPTIONAL BEFORE FLIP)')}
         </label>
         <div class="grammar-input-row">
@@ -288,18 +278,19 @@ export class GrammarDossier {
     `;
 
     // BACK: Target Resolution, Repair Diff, Vietnamese Callout, Rhetorical Analysis
+    const answerEl = document.createElement('div');
+    answerEl.innerHTML = `
+      <div class="card-prompt-label">${item.title}</div>
+      <div class="card-main-text">
+        "${item.targetTransformation}"
+      </div>
+    `;
     const backEl = document.createElement('div');
     backEl.className = 'grammar-back-content';
 
-    const diffTokens = computeDiffTokens(item.promptSentence, item.targetTransformation);
-    const repairDiffHtml = this.formatRepairDiffHtml(diffTokens);
+    const repairDiffHtml = this.formatDiffHtml(wordDiff(item.promptSentence, item.targetTransformation));
 
     backEl.innerHTML = `
-      <div class="card-prompt-label">${t('grammar.target_resolution', undefined, 'TARGET RESOLUTION')} // ${item.title.toUpperCase()}</div>
-      <div class="card-main-text" style="font-family: var(--font-sans); font-size: var(--font-learn-prompt, clamp(17px, 2.5vw, 20px)); line-height: var(--font-learn-prompt-line, 1.55); font-weight: 700; max-width: 68ch; margin: 10px 0; letter-spacing: -0.01em;">
-        "${item.targetTransformation}"
-      </div>
-
       <!-- Syntactic Repair Diff -->
       <div class="grammar-repair-diff-box">
         <div class="telemetry-label" style="margin-bottom: 4px;">${t('grammar.repair_diff_title', undefined, 'SYNTACTIC REPAIR DIFF: BASELINE → TRANSFORMED')}</div>
@@ -338,10 +329,12 @@ export class GrammarDossier {
       id: item.id,
       position: { current: this.currentIndex + 1, total: this.currentList.length },
       front: {
+        ask: askEl,
         customContent: frontEl,
         mainText: item.promptSentence
       },
       back: {
+        ask: answerEl,
         customContent: backEl
       },
       onRate: (rating: 'again' | 'good') => {
@@ -368,57 +361,33 @@ export class GrammarDossier {
     const runVerify = () => {
       if (!transformInput || !diffFeedback) return;
       const userText = transformInput.value.trim();
-      const targetText = item.targetTransformation.trim();
 
       if (userText.length === 0) {
         diffFeedback.className = 'grammar-diff-feedback grammar-diff-preview match-mismatch';
-        diffFeedback.innerHTML = `<span class="diff-token-delete" style="padding: 4px 8px;">${t('grammar.enter_before_verify', undefined, 'Please type your rewritten sentence before checking.')}</span>`;
+        diffFeedback.innerHTML = `<span>${t('grammar.enter_before_verify', undefined, 'Please type your rewritten sentence before checking.')}</span>`;
         AudioSynthesizer.play('alarm');
         transformInput.focus();
         return;
       }
 
-      const cleanUser = userText.replace(/[’‘]/g, "'").replace(/[“”]/g, '"');
-      const cleanTarget = targetText.replace(/[’‘]/g, "'").replace(/[“”]/g, '"');
+      const result = checkSentence(userText, item.targetTransformation, { prompt: item.promptSentence, accept: item.accept });
+      const isSuccess = result.verdict === 'right' || result.verdict === 'spelling';
+      // Marking every word of an unrelated or untouched sentence teaches nothing
+      const showDiff = result.verdict === 'close' || result.verdict === 'spelling';
 
-      const diffTokens = computeDiffTokens(cleanUser, cleanTarget);
-      let matchCount = 0;
-      for (const token of diffTokens) {
-        if (token.type === 'match') {
-          matchCount += token.value.length;
-        }
-      }
-      const maxLen = Math.max(cleanTarget.length, cleanUser.length);
-      const accuracyPct = maxLen === 0 ? 100 : Math.round((matchCount / maxLen) * 100);
-      const isCaseInsensitiveExact = cleanUser.toLowerCase() === cleanTarget.toLowerCase() ||
-        cleanUser.toLowerCase().replace(/[.,!?;:]$/, '') === cleanTarget.toLowerCase().replace(/[.,!?;:]$/, '');
-      // One missing "-s" is the point of many cards, so close is not enough
-      const isSuccess = isCaseInsensitiveExact || sameSentence(cleanUser, cleanTarget);
-
-      const diffHtml = this.formatInlineDiffHtml(diffTokens);
-
+      diffFeedback.className = `grammar-diff-feedback grammar-diff-preview ${isSuccess ? 'match-success' : 'match-mismatch'}`;
+      diffFeedback.innerHTML = `
+        <div class="diff-result-header">${this.feedbackText(result, item)}</div>
+        ${showDiff ? `<div class="diff-tokens-stream">${this.formatDiffHtml(result.diff)}</div>` : ''}
+      `;
+      diffFeedback.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       if (isSuccess) {
-        diffFeedback.className = 'grammar-diff-feedback grammar-diff-preview match-success';
-        diffFeedback.innerHTML = `
-          <div class="diff-result-header" style="color: var(--good); font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
-            ${icon('zap', 14)} ${t('grammar.answer_right')}
-          </div>
-          <div class="diff-tokens-stream">${diffHtml}</div>
-        `;
         AudioSynthesizer.play('absorb');
+        const card = this.currentCardHandle;
         setTimeout(() => {
-          if (this.currentCardHandle && !this.currentCardHandle.isFlipped()) {
-            this.currentCardHandle.flip();
-          }
-        }, 750);
+          if (card === this.currentCardHandle && card && !card.isFlipped()) card.flip();
+        }, result.verdict === 'spelling' ? 2200 : 750);
       } else {
-        diffFeedback.className = 'grammar-diff-feedback grammar-diff-preview match-mismatch';
-        diffFeedback.innerHTML = `
-          <div class="diff-result-header" style="color: var(--warning); font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
-            ${t('grammar.answer_close', { pct: accuracyPct })}
-          </div>
-          <div class="diff-tokens-stream">${diffHtml}</div>
-        `;
         AudioSynthesizer.play('alarm');
       }
     };
@@ -442,39 +411,33 @@ export class GrammarDossier {
     });
   }
 
-  public formatInlineDiffHtml(tokens: ProofreadDiffToken[]): string {
-    return this.formatRepairDiffHtml(tokens);
+  /** Says what is wrong and what to do next. */
+  private feedbackText(result: CheckResult, item: GrammarItem): string {
+    switch (result.verdict) {
+      case 'right':
+        return t('grammar.answer_right');
+      case 'spelling':
+        return t('grammar.answer_spelling', { typed: this.escapeHtml(result.typo?.typed ?? ''), correct: this.escapeHtml(result.typo?.correct ?? '') });
+      case 'unchanged':
+        return t('grammar.answer_unchanged');
+      case 'other': {
+        const used = result.structures[0];
+        const praise = used ? `${t('grammar.structure_used', { name: t(`grammar.structure_${used}`) })} ` : '';
+        return praise + t('grammar.answer_other', { prompt: this.escapeHtml(item.promptSentence) });
+      }
+      default:
+        return t('grammar.answer_close');
+    }
   }
 
-  private formatRepairDiffHtml(tokens: ProofreadDiffToken[]): string {
-    if (tokens.length === 0) return '';
-    let html = '';
-    let currentType = tokens[0].type;
-    let currentVal = '';
-
-    const flushChunk = () => {
-      if (!currentVal) return;
-      const escaped = this.escapeHtml(currentVal);
-      if (currentType === 'match') {
-        html += `<span class="diff-token-match">${escaped}</span>`;
-      } else if (currentType === 'delete') {
-        html += `<span class="diff-token-delete" title="${t('grammar.diff_omission_title', undefined, 'Missing or original word')}">[del: ${escaped}]</span>`;
-      } else {
-        html += `<span class="diff-token-insert" title="${t('grammar.diff_insert_title', undefined, 'Added or corrected word')}">[ins: ${escaped}]</span>`;
-      }
-    };
-
-    for (const token of tokens) {
-      if (token.type === currentType) {
-        currentVal += token.value;
-      } else {
-        flushChunk();
-        currentType = token.type;
-        currentVal = token.value;
-      }
-    }
-    flushChunk();
-    return html;
+  private formatDiffHtml(parts: DiffPart[]): string {
+    return parts.map(part => {
+      const text = this.escapeHtml(part.text);
+      if (part.type === 'same') return `<span class="diff-token-match">${text}</span>`;
+      return part.type === 'remove'
+        ? `<del class="diff-token-delete"><span class="sr-only">${t('grammar.diff_remove')} </span>${text}</del>`
+        : `<ins class="diff-token-insert"><span class="sr-only">${t('grammar.diff_add')} </span>${text}</ins>`;
+    }).join(' ');
   }
 
   private escapeHtml(str: string): string {

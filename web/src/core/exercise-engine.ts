@@ -4,6 +4,7 @@
  */
 
 import { AudioSynthesizer } from './audio-synthesizer';
+import { checkGap } from './answer-checker';
 import { Cefr } from './cefr';
 
 export type DrillSkill = 'grammar' | 'vocabulary' | 'listening' | 'pronunciation' | 'reading' | 'writing';
@@ -89,8 +90,7 @@ export function isItemCorrect(item: DrillItem, response: DrillResponse): boolean
       return typeof response === 'number' && response === item.answer;
     case 'gap': {
       if (typeof response !== 'string') return false;
-      const given = normaliseAnswer(response);
-      return item.answers.some(a => normaliseAnswer(a) === given);
+      return checkGap(response, item.answers, item.prompt);
     }
     case 'truefalse':
       return typeof response === 'boolean' && response === item.answer;

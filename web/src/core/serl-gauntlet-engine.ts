@@ -26,7 +26,7 @@ export type ErrorCategory =
   | 'EXAM_STRATEGY';
 
 import { t } from './i18n';
-import { normaliseAnswer } from './exercise-engine';
+import { checkSentence, sameText } from './answer-checker';
 
 export type RehabStage = 'spot' | 'repair' | 'transfer';
 
@@ -338,15 +338,10 @@ export class SerlGauntletEngine {
     }
 
     const currentDrill = this.generateMicroDrill(record);
-    const normalizedInput = normaliseAnswer(answer);
-    const normalizedExpected = normaliseAnswer(currentDrill.expectedAnswer);
-
-    // A typo is fine when writing a whole sentence, unless it brings the learner's own mistake back
-    const typos = this.editDistance(normalizedInput, normalizedExpected);
-    const isCorrect = typos === 0 ||
+    // When a whole sentence is written from memory, a slip in a word already on screen is fine. A wrong ending is not.
+    const isCorrect = sameText(answer, currentDrill.expectedAnswer) ||
       (currentDrill.stage === 'transfer' &&
-        typos / Math.max(normalizedInput.length, normalizedExpected.length) <= 0.1 &&
-        typos < this.editDistance(normalizedInput, normaliseAnswer(record.learnerInput)));
+        ['right', 'spelling'].includes(checkSentence(answer, currentDrill.expectedAnswer, { prompt: `${record.prompt} ${record.learnerInput}` }).verdict));
 
     const now = Date.now();
     const prevStreak = record.rehabStreak;
@@ -524,18 +519,5 @@ export class SerlGauntletEngine {
   /** Typing a full sentence on a phone needs longer than typing one word. */
   private static typingTime(baseSec: number, answer: string): number {
     return Math.max(baseSec, 12 + Math.ceil(answer.length * 0.6));
-  }
-
-  /** Number of single-letter changes between two texts. */
-  private static editDistance(a: string, b: string): number {
-    let row = Array.from({ length: b.length + 1 }, (_, i) => i);
-    for (let i = 1; i <= a.length; i++) {
-      const next = [i];
-      for (let j = 1; j <= b.length; j++) {
-        next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-      }
-      row = next;
-    }
-    return row[b.length];
   }
 }

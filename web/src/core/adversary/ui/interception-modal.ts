@@ -4,7 +4,7 @@ import { MutationEngine, AdversaryChallenge } from '../mutation-engine';
 import { AmbushController } from '../ambush-controller';
 import { AdversaryRegistry } from '../adversary-registry';
 import { AcousticHaptics } from '../../acoustic-haptics';
-import { normaliseAnswer } from '../../exercise-engine';
+import { sameText } from '../../answer-checker';
 import { t } from '../../i18n';
 import { backStack } from '../../back-stack';
 
@@ -104,7 +104,7 @@ export class InterceptionModal {
     card.querySelector('#interception-form')?.addEventListener('submit', (e) => {
       e.preventDefault();
       const answer = input?.value || '';
-      const isCorrect = normaliseAnswer(answer) === normaliseAnswer(challenge.expectedAnswer);
+      const isCorrect = sameText(answer, challenge.expectedAnswer);
       this.finish(isCorrect, bottleneck, challenge, onComplete);
     });
 
