@@ -198,7 +198,10 @@ export function renderEmailBuilder(): HTMLElement {
         showActions();
       };
       setDraft('');
-      UndoManager.register(t('mediation.draft_cleared', undefined, 'Draft cleared'), () => setDraft(cleared));
+      UndoManager.register(t('mediation.draft_cleared', undefined, 'Draft cleared'), () => {
+        // Anything written since stays, after the text that comes back
+        setDraft(draft.trim() ? `${cleared.trimEnd()}\n${draft}` : cleared);
+      });
       return;
     }
   });

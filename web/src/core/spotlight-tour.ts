@@ -176,10 +176,7 @@ export class SpotlightTour {
     this.currentStepIndex = 0;
     this.active = true;
     this.overlay.classList.add('open');
-    backStack.push('spotlight-tour', () => {
-      this.close();
-      return true;
-    });
+    this.listenForBack();
 
     // Attach keyboard listener
     this.boundKeyHandler = (e: KeyboardEvent) => this.handleKeyDown(e);
@@ -201,6 +198,15 @@ export class SpotlightTour {
 
     AudioSynthesizer.play('tour-step');
     this.showFirstStep();
+  }
+
+  /** Changing screens forgets every Back handler, and the tour moves to Today as it starts, so the app calls this again then. */
+  public static listenForBack(): void {
+    if (!this.active) return;
+    backStack.push('spotlight-tour', () => {
+      this.close();
+      return true;
+    });
   }
 
   /** Opening from another screen: wait for the tabs to be drawn before pointing at them. */

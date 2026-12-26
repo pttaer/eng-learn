@@ -811,9 +811,12 @@ export class MediationDossier {
                 Drafts.clear(draftId);
                 if (removed.trim()) {
                   UndoManager.register(t('mediation.draft_cleared', undefined, 'Draft cleared'), () => {
-                    Drafts.save(draftId, removed);
+                    // Anything written since stays, after the text that comes back
+                    const since = Drafts.get(draftId);
+                    const restored = since.trim() ? `${removed.trimEnd()}\n${since}` : removed;
+                    Drafts.save(draftId, restored);
                     if (textarea.isConnected) {
-                      textarea.value = removed;
+                      textarea.value = restored;
                       textarea.dispatchEvent(new Event('input'));
                     }
                   });

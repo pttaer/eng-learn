@@ -104,3 +104,16 @@ test('drag-to-change pickers stay out: scrolling a page must never change the le
     assert.doesNotMatch(fs.readFileSync(path.join(__dirname, '../src', f), 'utf8'), /attachWheelScrub/, f);
   }
 });
+
+test('app tour: Back still closes it after the move to Today cleared the Back handlers', () => {
+  const app = loadApp({ createElement: fakeElement });
+  const { SpotlightTour } = app.load('core/spotlight-tour.ts');
+  const { backStack } = app.load('core/back-stack.ts');
+  SpotlightTour.listenForBack();
+  assert.equal(backStack.size, 0, 'a closed tour does not listen');
+  SpotlightTour.active = true;
+  backStack.clear();
+  SpotlightTour.listenForBack();
+  assert.equal(backStack.handleBack(), true);
+  assert.equal(SpotlightTour.active, false);
+});

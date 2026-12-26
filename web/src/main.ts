@@ -430,6 +430,7 @@ class App {
       }
     }
     backStack.clear();
+    SpotlightTour.listenForBack();
     this.headerHud.updateTelemetry(route);
     const cutFrom = this.shownRoute;
     this.shownRoute = route;
