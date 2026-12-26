@@ -8,20 +8,17 @@
  */
 
 import bookLoverRaw from '../assets/illustrations/book-lover_m9n3.svg?raw';
-import completedRaw from '../assets/illustrations/completed_vjc6.svg?raw';
 import conversationRaw from '../assets/illustrations/conversation_15p8.svg?raw';
 import essayWritingRaw from '../assets/illustrations/essay-writing_nlru.svg?raw';
 import examPrepRaw from '../assets/illustrations/exam-prep_nmly.svg?raw';
 import knowledgeRaw from '../assets/illustrations/knowledge_0ty5.svg?raw';
-import learningRaw from '../assets/illustrations/learning_qt7d.svg?raw';
-import noDataRaw from '../assets/illustrations/no-data_ig65.svg?raw';
 import personalSettingsRaw from '../assets/illustrations/personal-settings_8xv3.svg?raw';
 import podcastListenerRaw from '../assets/illustrations/podcast-listener_dpel.svg?raw';
 import readySetGoRaw from '../assets/illustrations/ready-set-go_wr4s.svg?raw';
 import sortingThoughtsRaw from '../assets/illustrations/sorting-thoughts_b0kt.svg?raw';
-import specialOccasionRaw from '../assets/illustrations/special-occasion_ffh6.svg?raw';
 import thinkingModeRaw from '../assets/illustrations/thinking-mode_7czd.svg?raw';
 import toTheStarsRaw from '../assets/illustrations/to-the-stars_tz9v.svg?raw';
+import { owl, OwlMood } from './owl';
 
 export type IllustrationKey =
   | 'book-lover'
@@ -61,20 +58,24 @@ export type IllustrationAlias =
 
 export type IllustrationName = IllustrationKey | IllustrationAlias;
 
-const ILLUSTRATIONS: Record<IllustrationKey, string> = {
+/** Moments the mascot takes over from the stock drawings. */
+const OWL_ART = {
+  'completed': 'happy',
+  'special-occasion': 'love',
+  'learning': 'wink',
+  'no-data': 'sleepy',
+} as const satisfies Partial<Record<IllustrationKey, OwlMood>>;
+
+const ILLUSTRATIONS: Record<Exclude<IllustrationKey, keyof typeof OWL_ART>, string> = {
   'book-lover': bookLoverRaw,
-  'completed': completedRaw,
   'conversation': conversationRaw,
   'essay-writing': essayWritingRaw,
   'exam-prep': examPrepRaw,
   'knowledge': knowledgeRaw,
-  'learning': learningRaw,
-  'no-data': noDataRaw,
   'personal-settings': personalSettingsRaw,
   'podcast-listener': podcastListenerRaw,
   'ready-set-go': readySetGoRaw,
   'sorting-thoughts': sortingThoughtsRaw,
-  'special-occasion': specialOccasionRaw,
   'thinking-mode': thinkingModeRaw,
   'to-the-stars': toTheStarsRaw,
 };
@@ -104,6 +105,8 @@ export interface IllustrationOptions {
   className?: string;
   ariaLabel?: string;
   style?: string;
+  /** Only for the moments drawn with the mascot. */
+  mood?: OwlMood;
 }
 
 export function illustration(name: IllustrationName, options: IllustrationOptions = {}): string {
@@ -111,10 +114,13 @@ export function illustration(name: IllustrationName, options: IllustrationOption
     ? ALIASES[name as IllustrationAlias]
     : (name as IllustrationKey);
 
-  const raw = ILLUSTRATIONS[key];
+  const size = options.size || 'card';
+  if (key in OWL_ART) {
+    return owl({ mood: options.mood ?? OWL_ART[key as keyof typeof OWL_ART], className: `owl-art size-${size}`, label: options.ariaLabel });
+  }
+  const raw = ILLUSTRATIONS[key as keyof typeof ILLUSTRATIONS];
   if (!raw) return '';
 
-  const size = options.size || 'card';
   const extraClass = options.className ? ` ${options.className}` : '';
   const styleAttr = options.style ? ` style="${options.style}"` : '';
   const a11yAttr = options.ariaLabel
@@ -127,6 +133,6 @@ export function illustration(name: IllustrationName, options: IllustrationOption
   // Inject classes and accessibility attributes into the root <svg> tag
   return cleaned.replace(
     /^<svg\b/,
-    `<svg class="app-illustration size-${size}${extraClass}"${a11yAttr}${styleAttr}`
+    `<svg class="app-illustration size-${size}${extraClass}" data-art="${key}"${a11yAttr}${styleAttr}`
   );
 }

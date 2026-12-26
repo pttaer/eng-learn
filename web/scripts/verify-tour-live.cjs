@@ -120,8 +120,8 @@ async function check(browser, cfg) {
     assert.strictEqual(await page.evaluate(() => window.SpotlightTour.isOpen()), false, `${name}: "Not now" does not start the tour`);
   } else {
     await page.evaluate(() => document.querySelectorAll('.ui-sheet-item')[0].click());
-    // A new learner has only Today and Me; the other tabs open later
-    await followTour(page, ['today', 'me'], `${name}-new`);
+    // A new learner has only Today, Miss Owl and Me; the other tabs open later
+    await followTour(page, ['today', 'tutor', 'me'], `${name}-new`);
   }
 
   await page.reload({ waitUntil: 'load' });
@@ -136,7 +136,7 @@ async function check(browser, cfg) {
   await page.reload({ waitUntil: 'load' });
   await page.waitForSelector('.btn-rerun-tour', { timeout: 10000 });
   await page.evaluate(() => document.querySelector('.btn-rerun-tour').click());
-  await followTour(page, ['today', 'skills', 'words', 'me'], `${name}-all`);
+  await followTour(page, ['today', 'skills', 'tutor', 'words', 'me'], `${name}-all`);
 
   assert.deepStrictEqual(errors, [], `${name}: page errors`);
   await context.close();

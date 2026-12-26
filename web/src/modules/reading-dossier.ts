@@ -1282,25 +1282,15 @@ export class ReadingDossier {
     const cardMount = slot.querySelector('.mining-card-mount');
     if (!cardMount) return;
 
-    const srsState = StorageManager.getCardState(item.id);
-    let statusBadge: 'NEW' | 'REVIEW' | 'MASTERED' = 'NEW';
-    if (srsState) {
-      statusBadge = srsState.repetitions >= 3 ? 'MASTERED' : 'REVIEW';
-    }
 
     this.currentCardHandle = AtomicCard.create({
       id: item.id,
-      pillar: 'READ',
-      category: `${t('reading.word_card', undefined, 'WORD')} · ${item.partOfSpeech.toUpperCase()}`,
-      indexStr: `${this.miningCardIndex + 1} / ${miningCards.length}`,
-      statusBadge,
+      position: { current: this.miningCardIndex + 1, total: miningCards.length },
       front: {
-        promptLabel: t('reading.word_card_prompt', undefined, 'WHAT DOES IT MEAN HERE?'),
         mainText: item.targetWord,
         subText: `"${item.contextSentence}"`
       },
       back: {
-        promptLabel: t('reading.word_card_answer', undefined, 'MEANING & ORIGIN'),
         definition: item.definition,
         vietnamese: item.vietnamese,
         example: item.contextSentence,

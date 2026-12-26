@@ -379,10 +379,6 @@ export class ListeningDossier {
 
     const item = this.passages[this.currentIndex];
     const srsState = StorageManager.getCardState(item.id);
-    let statusBadge: 'NEW' | 'REVIEW' | 'MASTERED' = 'NEW';
-    if (srsState) {
-      statusBadge = srsState.repetitions >= 3 ? 'MASTERED' : 'REVIEW';
-    }
 
     const mode = this.shownMode;
     const frontEl = mode === 'cloze'
@@ -395,18 +391,13 @@ export class ListeningDossier {
 
     const cardHandle = AtomicCard.create({
       id: item.id,
-      pillar: 'LISTEN',
-      category: this.modeLabel(mode),
-      indexStr: `${String(this.currentIndex + 1).padStart(2, '0')} / ${String(this.passages.length).padStart(2, '0')}`,
-      statusBadge,
-      hideFrontRating: true,
+      position: { current: this.currentIndex + 1, total: this.passages.length },
       front: {
         customContent: frontEl,
         mainText: item.title
       },
       back: {
-        customContent: backEl,
-        mainText: item.audioText
+        customContent: backEl
       },
       audioText: item.audioText,
       onSpeak: () => this.playPassage(item, this.playbackSpeed),

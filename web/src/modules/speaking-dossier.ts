@@ -660,10 +660,6 @@ export class SpeakingDossier {
 
     const item = this.items[this.currentIndex];
     const srsState = StorageManager.getCardState(item.id);
-    let statusBadge: 'NEW' | 'REVIEW' | 'MASTERED' = 'NEW';
-    if (srsState) {
-      statusBadge = srsState.repetitions >= 3 ? 'MASTERED' : 'REVIEW';
-    }
 
     // Configure collocation spotter with current prompt targets
     const rawCollocs = item.collocations.split(/[,;]/).map((s) => s.trim()).filter(Boolean);
@@ -681,18 +677,13 @@ export class SpeakingDossier {
 
     const cardHandle = AtomicCard.create({
       id: item.id,
-      pillar: 'SPEAK',
-      category: '4-3-2',
-      indexStr: `${String(this.currentIndex + 1).padStart(2, '0')} / ${this.items.length}`,
-      statusBadge,
-      hideFrontRating: true,
+      position: { current: this.currentIndex + 1, total: this.items.length },
       front: {
         customContent: frontEl,
         mainText: item.prompt
       },
       back: {
-        customContent: backEl,
-        mainText: item.collocations
+        customContent: backEl
       },
       audioText: item.prompt,
       onRate: (rating) => {

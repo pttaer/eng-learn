@@ -3,6 +3,7 @@ import { Cefr, CEFR_ORDER } from './cefr';
 import { CognitiveScaffoldingEngine } from './cognitive-scaffolding-mode';
 import { AudioSynthesizer } from './audio-synthesizer';
 import { icon } from '../utils/icons';
+import { renderGuideScreen } from './guide-screen';
 import { t } from './i18n';
 import { openBottomSheet } from './mobile-ui-kit';
 import { attachWheelScrub } from './gesture-kit';
@@ -550,13 +551,6 @@ export function renderContextualTip(featureId: GuideFeatureId, forceShow = false
   const body = t(spec.bodyKey, undefined, spec.defaultBody);
   const gotItLabel = t('guide.got_it', undefined, 'Got it');
 
-  const overlay = document.createElement('div');
-  overlay.className = 'ios-hub-help-overlay ios-advisor-popup';
-  overlay.setAttribute('role', 'dialog');
-  // Non-blocking hint card: the screen behind stays usable (see .ios-advisor-popup CSS)
-  overlay.setAttribute('aria-modal', 'false');
-  overlay.setAttribute('aria-label', title);
-
   const baHtml = spec.beforeAfter
     ? `
       <div class="ios-before-after">
@@ -566,82 +560,8 @@ export function renderContextualTip(featureId: GuideFeatureId, forceShow = false
     `
     : '';
 
-  overlay.innerHTML = `
-    <div class="ios-hub-help-card">
-      <div class="ios-hub-help-head">
-        <div class="ios-advisor-title-wrap">
-          <span class="ios-advisor-icon" aria-hidden="true">${icon('lightbulb', 16)}</span>
-          <h2 class="ios-hub-help-title">${title}</h2>
-        </div>
-        <button type="button" class="ios-hub-help-close" aria-label="${gotItLabel}">${icon('x', 18)}</button>
-      </div>
-      <div class="modal-scroll-body">
-        <p class="ios-hub-help-intro">${body}</p>
-        ${baHtml}
-      </div>
-      <button type="button" class="ios-hub-help-ok">${gotItLabel}</button>
-    </div>
-  `;
-
-  let scrollArmed = false;
-  let armTimer: ReturnType<typeof setTimeout> | null = null;
-
-  const detachAutoDismiss = () => {
-    if (armTimer) {
-      clearTimeout(armTimer);
-      armTimer = null;
-    }
-    document.removeEventListener('scroll', onOutsideScroll, true);
-    window.removeEventListener('hashchange', onRouteChange);
-  };
-
-  // Any dismissal counts as seen; otherwise the tip returns on every launch
-  const close = () => {
-    detachAutoDismiss();
-    markTipSeen(featureId);
-    overlay.remove();
-  };
-
-  const onOutsideScroll = (e: Event) => {
-    if (!scrollArmed) return;
-    if (!overlay.isConnected) {
-      detachAutoDismiss();
-      return;
-    }
-    const target = e.target as Node | null;
-    if (target && overlay.contains(target)) return;
-    close();
-  };
-
-  const onRouteChange = () => {
-    detachAutoDismiss();
-    overlay.remove();
-  };
-
-  armTimer = setTimeout(() => {
-    scrollArmed = true;
-    armTimer = null;
-  }, 180);
-
-  document.addEventListener('scroll', onOutsideScroll, true);
-  window.addEventListener('hashchange', onRouteChange);
-
-  overlay.addEventListener('click', (e) => {
-    if (e.target === overlay) {
-      AudioSynthesizer.play('click');
-      close();
-    }
-  });
-  overlay.querySelector('.ios-hub-help-close')?.addEventListener('click', () => {
-    AudioSynthesizer.play('click');
-    close();
-  });
-  overlay.querySelector('.ios-hub-help-ok')?.addEventListener('click', () => {
-    AudioSynthesizer.play('click');
-    close();
-  });
-
-  return overlay;
+  // Any way of closing it counts as seen; otherwise the tip returns on every launch
+  return renderGuideScreen({ title, body, extraHtml: baHtml, okLabel: gotItLabel, onClose: () => markTipSeen(featureId) });
 }
 
 /**

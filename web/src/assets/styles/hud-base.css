@@ -5225,26 +5225,64 @@ button.deck-badge {
     transition: none;
   }
 }
-/* Contextual tips are hints, not gates: no backdrop, card docked above the bottom nav, screen stays tappable */
-.ios-hub-help-overlay.ios-advisor-popup {
-  inset: auto 0 calc(var(--bottom-nav-height, 60px) + env(safe-area-inset-bottom, 0px) + 8px) 0;
-  align-items: flex-end;
-  padding: 0 12px;
-  background: transparent;
+/* A page where Cô Cú explains a screen: the owl on a colour field, a few lines of text, one answer */
+.tip-screen.ios-hub-help-overlay {
+  --tip-field: color-mix(in srgb, var(--accent-gold) 24%, var(--bg-canvas));
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 0;
+  background: var(--bg-canvas);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  pointer-events: none;
+  color: var(--ink-primary);
 }
-
-.ios-advisor-popup .ios-hub-help-card {
-  pointer-events: auto;
-  max-width: none;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+.tip-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; }
+/* Takes whatever height the text leaves, so short tips still fill the screen */
+.tip-art {
+  flex: 1 0 auto;
+  min-height: 190px;
+  display: grid;
+  place-items: center;
+  padding: calc(env(safe-area-inset-top, 0px) + 24px) 16px 40px;
+  background: var(--tip-field);
 }
+.tip-art .owl { width: min(52vw, 208px); }
+.tip-text { flex-shrink: 0; width: 100%; max-width: 560px; margin: 0 auto; padding: 24px 20px 8px; box-sizing: border-box; overflow-wrap: break-word; }
+.tip-text .ios-hub-help-title { font-size: 30px; line-height: 1.2; font-weight: 800; letter-spacing: -0.01em; text-transform: none; text-wrap: balance; }
+.tip-text .ios-hub-help-intro { margin-top: 12px; font-size: 17px; line-height: 1.5; }
+.tip-text .ios-before-after { margin-top: 20px; padding: 0; gap: 14px; background: none; }
+.tip-text .ios-ba-row { flex-direction: column; gap: 2px; font-size: 16px; line-height: 1.45; }
+.tip-text .ios-ba-row.is-before { color: var(--ink-muted); }
+.tip-text .ios-ba-row.is-after { font-size: 18px; font-weight: 600; }
+.tip-text .ios-ba-tag { font-family: var(--font-sans); font-size: 14px; font-weight: 600; text-transform: none; }
+.tip-text .ios-ba-row.is-after .ios-ba-tag { color: var(--ink-good); }
+.tip-actions { flex-shrink: 0; width: 100%; max-width: 560px; margin: 0 auto; box-sizing: border-box; padding: 12px 20px calc(env(safe-area-inset-bottom, 0px) + 16px); display: flex; flex-direction: column; gap: 4px; }
+.tip-actions .ios-hub-help-ok { min-height: 54px; font-size: 17px; }
+.tip-later { min-height: 48px; border: 0; background: none; color: var(--ink-secondary); font: 600 16px var(--font-sans); cursor: pointer; }
+.tip-actions button:focus-visible { outline: 3px solid var(--focus-ring-inner); outline-offset: 2px; }
 
-.ios-advisor-popup .ios-hub-help-title {
-  text-transform: none;
-  letter-spacing: normal;
+/* The learner's accent at full strength, whatever tint the theme uses for text */
+@supports (color: oklch(from red l c h)) {
+  .tip-screen.ios-hub-help-overlay { --tip-field: oklch(from var(--accent-gold) 0.5 max(c, 0.19) h); }
+}
+.tip-screen:focus { outline: none; }
+@media (max-height: 700px) {
+  .tip-art { min-height: 150px; padding-bottom: 32px; }
+  .tip-art .owl { width: 132px; }
+  .tip-text { padding-top: 16px; }
+}
+html[data-skin="metro"] .tip-screen.ios-hub-help-overlay { --tip-field: #1447e6; }
+html[data-skin="slash"] .tip-screen.ios-hub-help-overlay { --tip-field: var(--slash-dots), var(--slash); }
+html[data-skin="slash"] .tip-art { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 34px), 0 100%); }
+html[data-skin="slash"] .tip-text .ios-hub-help-title { font-family: var(--slash-type); font-style: italic; }
+
+/* The owl drops in, then the text follows */
+@keyframes tip-owl { from { transform: translateY(-40px) rotate(-6deg); opacity: 0; } }
+@keyframes tip-text { from { transform: translateY(16px); opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="reduce"]) .tip-art .owl { animation: tip-owl 420ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  html:not([data-motion="reduce"]) .tip-text { animation: tip-text 320ms 120ms cubic-bezier(0.16, 1, 0.3, 1) both; }
 }
 
 .hud-brand-compact {

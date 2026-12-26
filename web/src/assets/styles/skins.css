@@ -15,9 +15,9 @@ html[data-skin] {
 html[data-skin] #nebula-bg-canvas { display: none !important; }
 html[data-skin] body,
 html[data-skin] #app { background: var(--bg-canvas) !important; }
-html[data-skin] .card-stimulus-text { font-size: clamp(24px, 9vw, 38px) !important; line-height: 1.15 !important; overflow-wrap: anywhere; }
-html[data-skin] .card-stimulus-text:is(.is-long, :has(*)) { font-size: 22px !important; line-height: 1.35 !important; }
-html[data-skin] :is(.card-prompt-label, .telemetry-label, .telemetry-badge, .ios-section-kicker) { text-transform: none !important; letter-spacing: 0 !important; }
+html[data-skin] .card-stimulus-text { font-size: clamp(20px, calc((100cqi - 40px) / var(--longest-word, 8) / 0.64), 48px) !important; line-height: 1.15 !important; overflow-wrap: anywhere; }
+html[data-skin] .ask-field .card-stimulus-text { font-size: 26px !important; }
+html[data-skin] :is(.card-prompt-label, .telemetry-label, .ios-section-kicker) { text-transform: none !important; letter-spacing: 0 !important; }
 html[data-skin] .ios-row-title { font-size: 19px; font-weight: 600; }
 html[data-skin] .ios-row-subtitle { display: block; -webkit-line-clamp: none; overflow: visible; }
 html[data-skin] .workout-banner {
@@ -72,7 +72,8 @@ html[data-skin="halo"] .ios-grouped-list { background: none; border: 0; box-shad
 html[data-skin="halo"] .ios-grouped-row { background: none; border: 0; padding-left: 0; padding-right: 0; }
 html[data-skin="halo"] .ios-row-icon { width: 46px; height: 46px; border-radius: 50%; background: none; border: 3px solid var(--ring-track); color: var(--ink-primary); }
 html[data-skin="halo"] .card-face { border-color: transparent !important; box-shadow: none !important; background: var(--bg-canvas) !important; }
-html[data-skin="halo"] .card-face-front .card-stimulus-text { font-weight: 400 !important; letter-spacing: -0.02em; text-align: center; padding: 48px 0; }
+html[data-skin="halo"] .card-face-front .card-stimulus-text { font-weight: 400 !important; letter-spacing: -0.02em; text-align: center; }
+html[data-skin="halo"] .card-face-front .card-context-text { max-width: none; text-align: center; }
 html[data-skin="halo"] .card-face-front .card-prompt-label { text-align: center; }
 
 /* ---------- B: Metro ---------- */
@@ -130,12 +131,11 @@ html[data-skin="metro"] .ios-row-icon { width: 46px; height: 46px; border: 0; bo
 html[data-skin="metro"] .hud-bottom-nav { background: var(--bg-canvas) !important; border-top: 2px solid var(--ink-primary) !important; }
 /* Solid colour only on plain recall prompts; a prompt with its own controls keeps the normal surface */
 html[data-skin="metro"] .card-face { border-top: 8px solid var(--sign) !important; }
-html[data-skin="metro"] .card-face-front:not(:has(:is(input, textarea, select, canvas, .drill-option, .btn-play-audio))) { background: var(--sign) !important; border-color: var(--sign) !important; --ink-primary: #fff; --ink-secondary: #fff; --ink-muted: #fff; --accent-gold: #fff !important; --bg-surface-sunk: var(--sign-sunk); --bg-sunk: var(--sign-sunk); --bg-surface-elevated: var(--sign-sunk); --border-subtle: rgba(255, 255, 255, 0.35); }
-html[data-skin="metro"] .card-face-front:not(:has(:is(input, textarea, select, canvas, .drill-option, .btn-play-audio))) :is(.card-prompt-label, .telemetry-badge, .card-badge-status, .card-stimulus-text, .card-context-text, .card-ipa-text, .card-index-counter, .card-audio-btn) { color: #fff !important; }
-html[data-skin="metro"] .card-face-front:not(:has(:is(input, textarea, select, canvas, .drill-option, .btn-play-audio))) .card-badge-status { background: var(--sign-sunk) !important; }
-html[data-skin="metro"] .card-face-front:not(:has(:is(input, textarea, select, canvas, .drill-option, .btn-play-audio))) .card-stimulus-text { font-weight: 800 !important; letter-spacing: -0.03em; padding: 40px 0 16px; }
-html[data-skin="metro"] .card-face-front:not(:has(:is(input, textarea, select, canvas, .drill-option, .btn-play-audio))) .card-reveal-btn { background: #fff; color: #0b0b0c; }
-html[data-skin="metro"] .card-face-back .btn-rate-good { background: var(--ink-primary); color: var(--bg-canvas); }
+html[data-skin="metro"] .card-face-front:not(:has(.ask-field)) { background: var(--sign) !important; border-color: var(--sign) !important; --ink-primary: #fff; --ink-secondary: #fff; --ink-muted: #fff; --accent-gold: #fff !important; --bg-surface-sunk: var(--sign-sunk); --bg-sunk: var(--sign-sunk); --bg-surface-elevated: var(--sign-sunk); --border-subtle: rgba(255, 255, 255, 0.35); }
+html[data-skin="metro"] .card-face-front:not(:has(.ask-field)) :is(.card-prompt-label, .card-badge-status, .card-stimulus-text, .card-context-text, .card-ipa-text, .card-index-counter, .card-audio-btn) { color: #fff !important; }
+html[data-skin="metro"] .card-face-front:not(:has(.ask-field)) .card-badge-status { background: var(--sign-sunk) !important; }
+html[data-skin="metro"] .card-face-front:not(:has(.ask-field)) .card-stimulus-text { font-weight: 800 !important; letter-spacing: -0.03em; }
+html[data-skin="metro"] .card-face-front:not(:has(.ask-field)) .card-reveal-btn { background: #fff; color: #0b0b0c; }
 html[data-skin="halo"]:is(:not([data-accent-theme]), [data-accent-theme="indigo"]) { --cta-bg: #fff !important; --cta-bg-hover: #e4e6ff; --cta-fg: #000 !important; }
 html[data-skin="halo"][data-theme="light"]:is(:not([data-accent-theme]), [data-accent-theme="indigo"]) { --cta-bg: #0a0a14 !important; --cta-bg-hover: #26263a; --cta-fg: #fff !important; }
 html[data-skin="metro"]:is(:not([data-accent-theme]), [data-accent-theme="indigo"]) { --cta-bg: #1447e6 !important; --cta-bg-hover: #0f38ba; --cta-fg: #fff !important; }
@@ -153,3 +153,22 @@ html[data-skin] { --accent-blue: #a3a6ff; }
 html[data-skin][data-theme="light"] { --good: #047857 !important; --accent-teal: #0f766e; --accent-blue: #4f46e5; }
 html[data-skin] .axis-pill-item small { opacity: 1 !important; }
 html[data-skin][data-theme="light"] .tense-family-badge { color: var(--ink-primary) !important; }
+
+/* ---------- Colour field: the question stays in colour before and after answering ---------- */
+html[data-skin="metro"] { --field: var(--sign); --field-on: #fff; --field-sunk: var(--sign-sunk); --field-paint: var(--sign); }
+html[data-skin="slash"] { --field: var(--slash); --field-on: var(--slash-on); --field-sunk: var(--slash-deep); --field-paint: var(--slash-dots), var(--slash); }
+html:is([data-skin="metro"], [data-skin="slash"]) .ask-field {
+  --ink-primary: var(--field-on); --ink-secondary: var(--field-on); --ink-muted: var(--field-on);
+  --accent-gold: var(--field-on) !important; --accent-cyan: var(--field-on) !important; --focus-ring-inner: var(--field-on) !important;
+  --bg-surface-sunk: var(--field-sunk); --border-hairline: color-mix(in srgb, var(--field-on) 40%, transparent);
+  margin: calc(-1 * var(--field-pad, 16px)) calc(-1 * var(--field-pad, 16px)) 0;
+  padding: var(--field-pad, 16px);
+  background: var(--field-paint);
+  color: var(--field-on);
+}
+html:is([data-skin="metro"], [data-skin="slash"]) .ask-field:not(:first-child) { margin-top: 0; }
+/* A field that is not flush with the edges of a card */
+html:is([data-skin="metro"], [data-skin="slash"]) .ask-field-inset { --field-pad: 14px; margin: 0; }
+html[data-skin="metro"] .ask-field-inset { border-radius: var(--radius); }
+html:is([data-skin="metro"], [data-skin="slash"]) .ask-field :is(.hud-badge, .card-badge-status, .card-audio-btn, .btn-speak-prompt) { background: var(--field-sunk) !important; color: var(--field-on) !important; border-color: transparent !important; }
+html:is([data-skin="metro"], [data-skin="slash"]) :is(.tenses-card-question, .blitz-prompt-card):has(> .ask-field) { --field-pad: 14px; padding: 14px !important; overflow: hidden; }

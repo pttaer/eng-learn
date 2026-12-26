@@ -23,9 +23,17 @@ export type RouteId =
   | 'escape'
   | 'sounds'
   | 'email'
+  | 'tutor'
   | 'settings';
 
-export type HubTabId = 'tree' | 'skills' | 'words' | 'me';
+/** The bottom tabs, left to right. */
+export const HUB_ORDER = ['tree', 'skills', 'tutor', 'words', 'me'] as const;
+export type HubTabId = typeof HUB_ORDER[number];
+
+export function isHub(route: RouteId | null): route is HubTabId {
+  return HUB_ORDER.includes(route as HubTabId);
+}
+
 export type ParentHubId = Exclude<HubTabId, 'tree'>;
 
 const PARENT_HUB_MAP: Record<RouteId, ParentHubId | null> = {
@@ -43,6 +51,7 @@ const PARENT_HUB_MAP: Record<RouteId, ParentHubId | null> = {
   escape: 'skills',
   sounds: 'skills',
   email: 'skills',
+  tutor: null,
   vocab: 'words',
   colloc: 'words',
   grammar: 'words',
@@ -55,7 +64,8 @@ const PARENT_HUB_MAP: Record<RouteId, ParentHubId | null> = {
 
 /** Whether a primary hub tab is unlocked in the current discovery tier. */
 export function isHubUnlocked(hub: HubTabId): boolean {
-  if (hub === 'tree' || hub === 'me') return true;
+  // Miss Owl is there from the first launch: she teaches from prepared lessons until there is an AI model
+  if (hub === 'tree' || hub === 'tutor' || hub === 'me') return true;
   if (hub === 'words') return isPackUnlocked('words');
   if (hub === 'skills') return isPackUnlocked('skills') || isPackUnlocked('labs');
   return false;
@@ -108,7 +118,7 @@ export class Router {
       'vocab', 'colloc', 'grammar', 'tenses',
       'habits', 'singularity', 'blitz', 'mediate',
       'analytics', 'drills', 'escape',
-      'sounds', 'email', 'settings',
+      'sounds', 'email', 'tutor', 'settings',
     ];
 
     const aliases: Record<string, RouteId> = {
@@ -192,7 +202,7 @@ export class Router {
     this.currentRoute = route;
     if (route === 'tree') {
       this.routeStack = ['tree'];
-    } else if (route === 'skills' || route === 'words' || route === 'me') {
+    } else if (isHub(route)) {
       this.routeStack = ['tree', route];
     } else if (this.routeStack[this.routeStack.length - 1] !== route) {
       this.routeStack.push(route);

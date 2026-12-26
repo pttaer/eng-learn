@@ -129,19 +129,14 @@
   font-size: var(--text-xs);
 }
 
-.card-meta-left,
-.header-left {
+.card-meta-left {
   display: flex;
   align-items: center;
   gap: var(--space-8);
 }
 
-.dossier-vocabulary .card-index-counter {
-  display: none;
-}
 
-.card-badge-status,
-.card-status-badge {
+.card-badge-status {
   padding: 3px 8px;
   font-size: var(--text-2xs);
   border: none !important;
@@ -153,13 +148,6 @@
   letter-spacing: 0.05em;
   white-space: nowrap;
   flex-shrink: 0;
-}
-
-.card-meta-right,
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: var(--space-12);
 }
 
 .card-audio-btn,
@@ -470,8 +458,7 @@
     padding-bottom: 8px;
   }
 
-  .card-meta-left,
-  .header-left {
+  .card-meta-left {
     display: flex;
     align-items: center;
     gap: 6px;
@@ -481,20 +468,8 @@
     overflow: hidden;
   }
 
-  .card-meta-left .telemetry-badge {
-    font-size: var(--font-kicker, 11px);
-    white-space: normal;
-    line-height: 1.25;
-    min-width: 0;
-    flex: 0 1 auto;
-  }
 
-  .dossier-vocabulary .card-index-counter {
-    display: none;
-  }
-
-.card-badge-status,
-  .card-status-badge {
+.card-badge-status {
     font-size: var(--font-kicker);
     padding: 2px 6px;
     border: none !important;
@@ -503,23 +478,11 @@
     flex-shrink: 0;
   }
 
-  .card-meta-right,
-  .header-right {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex: 0 0 auto;
-    margin-left: auto;
-  }
-
   .card-index-counter {
     font-size: 11px;
     white-space: nowrap;
   }
 
-  .dossier-vocabulary .card-index-counter {
-    display: none;
-  }
 
   .card-audio-btn,
   .btn-audio-speak {
@@ -531,11 +494,6 @@
     white-space: nowrap;
     gap: 4px;
     flex-shrink: 0;
-  }
-
-  .card-audio-btn .audio-label,
-  .btn-audio-speak .audio-label {
-    display: none;
   }
 
   .card-bottom-dock,
@@ -708,4 +666,91 @@
     padding: 12px 0;
     background: var(--bg-card);
   }
+}
+
+/* The question (or the answer in one line) at the top of a card. Metro and Slash paint it, see skins.css */
+.ask-field {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.ask-field .card-main-text:not(.card-stimulus-text) {
+  font-size: var(--font-learn-prompt, clamp(17px, 2.5vw, 20px));
+  line-height: 1.45;
+}
+
+/* How far along the session is, shared by both faces */
+.card-header-bar {
+  gap: var(--space-12);
+  border-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.card-progress {
+  flex: 1;
+  color: var(--ink-primary);
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: color-mix(in srgb, currentColor 28%, transparent);
+}
+
+.card-progress i {
+  display: block;
+  height: 100%;
+  background: currentColor;
+}
+
+.card-index-counter {
+  font-variant-numeric: tabular-nums;
+}
+
+.card-header-bar .card-audio-btn {
+  margin-block: -6px;
+}
+
+/* A single word or phrase: the card takes the whole screen, so the buttons sit under the thumb */
+.dossier-workspace > .dossier-card-slot:has(.is-recall),
+.dossier-card-slot:has(.is-recall) > .atomic-card-perspective-wrapper,
+.dossier-workspace > .dossier-card-slot .is-recall {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 0 auto !important;
+  align-items: stretch !important;
+}
+
+.dossier-workspace > .dossier-card-slot .is-recall > .atomic-card-inner {
+  flex: 1 0 auto;
+  grid-auto-rows: 1fr;
+}
+
+.is-recall .card-face-front .card-stimulus-text {
+  text-wrap: balance;
+}
+
+.is-recall .card-face-front .card-context-text {
+  margin-top: var(--space-16);
+  font-size: var(--font-body);
+}
+
+.is-recall .card-face-back .card-body {
+  justify-content: flex-start;
+}
+
+.card-vietnamese-box.card-vietnamese-text,
+.card-definition-box.card-definition-text,
+.card-example-box.card-example-text {
+  margin: 0 0 var(--space-12);
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.card-vietnamese-box.card-vietnamese-text {
+  font-size: var(--font-h2);
+  font-weight: 700;
+  line-height: 1.35;
 }

@@ -51,24 +51,25 @@ assert.ok(
 );
 assert.ok(
   !hudSrc.includes('btn-mobile-menu-drawer'),
-  'Duplicate hamburger .btn-mobile-menu-drawer must remain removed in 4-tab iOS layout'
+  'Duplicate hamburger .btn-mobile-menu-drawer must remain removed in the tab layout'
 );
 console.log('✓ 4. Touch target minimums (>=44x44px and 48px touch zone) verified.');
 
-// 5. Bottom Navigation Bar HTML & 4 Primary Direct Tabs
+// 5. Bottom Navigation Bar HTML & 5 Primary Direct Tabs
 assert.ok(hudSrc.includes('class="hud-bottom-nav"'), 'HeaderHUD.render() must include .hud-bottom-nav element');
 assert.ok(hudSrc.includes('class="hud-desktop-nav"'), 'HeaderHUD.render() must include .hud-desktop-nav element');
 assert.ok(hudSrc.includes('bnav-tree'), 'Missing [ Today ] primary bottom tab');
 assert.ok(hudSrc.includes('bnav-skills'), 'Missing [ Skills ] primary bottom tab');
+assert.ok(hudSrc.includes('bnav-tutor'), 'Missing [ Miss Owl ] primary bottom tab');
 assert.ok(hudSrc.includes('bnav-words'), 'Missing [ Words ] primary bottom tab');
 assert.ok(hudSrc.includes('bnav-me'), 'Missing [ Me ] primary bottom tab');
 
-// Verify all 4 buttons have aria-label
-['bnav-tree', 'bnav-skills', 'bnav-words', 'bnav-me'].forEach(cls => {
+// Verify all 5 buttons have aria-label
+['bnav-tree', 'bnav-skills', 'bnav-tutor', 'bnav-words', 'bnav-me'].forEach(cls => {
   const match = hudSrc.match(new RegExp(`<button[^>]*class="[^"]*${cls}[^"]*"[^>]*aria-label="([^"]+)"`));
   assert.ok(match && match[1], `Bottom nav button .${cls} must possess an explicit aria-label`);
 });
-console.log('✓ 5. 4 Primary direct tabs (Today, Skills, Words, Me) with ARIA labels verified.');
+console.log('✓ 5. 5 Primary direct tabs (Today, Skills, Miss Owl, Words, Me) with ARIA labels verified.');
 
 // 6. Direct Navigation Handlers & Removed Legacy Modals
 assert.ok(hudSrc.includes('.bnav-btn') && hudSrc.includes('.hud-nav-tab'), 'Missing direct navigation handlers for mobile & desktop tabs');

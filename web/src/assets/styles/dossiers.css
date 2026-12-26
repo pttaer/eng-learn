@@ -8241,3 +8241,85 @@ html[data-motion="reduce"] .mediation-dossier-shell * {
 .settings-card .hud-status-badge {
   border: none !important;
 }
+
+/* Looking a phrase up: search, topic, list. Tap a phrase to practise it */
+.lookup-bar {
+  display: flex;
+  gap: var(--space-8);
+  width: 100%;
+}
+
+.lookup-bar .dossier-search-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+}
+
+.lookup-topic {
+  flex: none;
+  width: 48px;
+  min-height: 48px;
+  padding: 0;
+  justify-content: center;
+}
+
+.lookup-list {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lookup-row {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.lookup-row > button {
+  min-height: 60px;
+  border: 0;
+  background: none;
+  color: var(--ink-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.lookup-row .btn-drill-row {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
+  text-align: left;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.lookup-row .btn-drill-row :is(strong, span) {
+  display: block;
+}
+
+.lookup-row .btn-drill-row span {
+  color: var(--ink-secondary);
+}
+
+.lookup-row .btn-speak-colloc {
+  flex: none;
+  width: 48px;
+  color: var(--ink-secondary);
+}
+
+.lookup-row > button:focus-visible {
+  outline: 2px solid var(--focus-ring-inner);
+  outline-offset: -2px;
+}
+
+.lookup-more {
+  width: 100%;
+  min-height: 48px;
+  margin-top: var(--space-12);
+  justify-content: center;
+}
+
+.ios-title-action[hidden] {
+  display: none;
+}

@@ -259,11 +259,15 @@ const { ConstellationEngine } = constellationEngineMod;
 
 const skillTreeViewMod = load('modules/skill-tree-view.ts', {
   '../core/app-skin': load('core/app-skin.ts'),
+  './owl-talk-screen': { openOwlTalk() {} },
+  './owl-company-peek': { owlComesAlong() {} },
+  '../core/model-link': { hasOwlModel: () => false },
+  '../utils/owl': load('utils/owl.ts', { './html': load('utils/html.ts') }),
   '../utils/icons': iconsMod,
   animejs: () => {},
   '../core/skill-tree-data': treeDataMod,
   '../core/skill-tree-engine': treeEngineMod,
-  '../core/router': {},
+  '../core/router': { isHubUnlocked: () => false },
   '../core/audio-synthesizer': { AudioSynthesizer: { play: () => {} } },
   '../core/i18n': { t: (k, p, d) => d || k, I18n: { getLocale: () => 'en', onLocaleChange: () => () => {} } },
   '../core/progressive-guide': {

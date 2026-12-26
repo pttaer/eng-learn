@@ -20,6 +20,11 @@ export function levelDistance(itemLevel: Cefr, learnerLevel: Cefr): number {
   return gap <= 0 ? -gap : gap + CEFR_ORDER.length;
 }
 
+/** At most one level above the learner: hard enough to grow, not so hard that it scares them off. */
+export function isWithinReach(itemLevel: Cefr, learnerLevel: Cefr): boolean {
+  return CEFR_ORDER.indexOf(itemLevel) <= CEFR_ORDER.indexOf(learnerLevel) + 1;
+}
+
 /**
  * Orders items for a learner: own level first, then easier, then harder ones.
  * Inside a level the groups take turns, so one topic does not fill a whole session.

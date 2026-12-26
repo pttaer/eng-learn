@@ -1,3 +1,4 @@
+import type { TitleAction } from '../core/mobile-ui-kit';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { backStack } from '../core/back-stack';
 import { t } from '../core/i18n';
@@ -40,6 +41,7 @@ interface HubRowSpec {
 const PARENT_LABELS: Record<HubTabId, { key: string; fallback: string }> = {
   tree: { key: 'nav.today', fallback: 'Today' },
   skills: { key: 'nav.skills', fallback: 'Skills' },
+  tutor: { key: 'tutor.name', fallback: 'Miss Owl' },
   words: { key: 'nav.words', fallback: 'Words' },
   me: { key: 'nav.me', fallback: 'Me' },
 };
@@ -86,6 +88,22 @@ export function renderIosBackBar(
   }
 
   return bar;
+}
+
+/** Put a screen's secondary job next to the help button in the title bar. */
+export function addTitleAction(bar: HTMLElement | null, action: TitleAction | null): void {
+  const trailing = bar?.querySelector('.ios-back-trailing');
+  if (!trailing || !action) return;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'ios-help-replay-btn ios-title-action';
+  btn.setAttribute('aria-label', action.label);
+  btn.innerHTML = icon(action.icon, 20);
+  btn.addEventListener('click', () => {
+    AudioSynthesizer.play('click');
+    action.onTap();
+  });
+  trailing.prepend(btn);
 }
 
 function buildRowsHtml(rows: HubRowSpec[]): string {
@@ -164,6 +182,20 @@ function bindHubMenuAction(container: HTMLElement, onNavigate?: (route: RouteId)
       else window.location.hash = `#${route}`;
     });
   });
+}
+
+/** Title bar for a tab whose content is a dossier, not a hub list. */
+export function renderHubHeader(title: string): HTMLElement {
+  const header = document.createElement('header');
+  header.className = 'ios-hub-header';
+  header.innerHTML = `
+    <div class="ios-hub-title-row">
+      <h1 class="ios-hub-title">${title}</h1>
+      ${renderHubHeaderActions()}
+    </div>
+  `;
+  bindHubMenuAction(header);
+  return header;
 }
 
 abstract class BaseHubView {

@@ -3,18 +3,20 @@ import { OnboardingCheckin } from './modules/onboarding-checkin';
 import { MultiSkillQuizModal } from './modules/multi-skill-quiz-modal';
 import { icon } from './utils/icons';
 import { illustration } from './utils/illustrations';
+import { scoreMood } from './utils/owl';
 import { AudioSynthesizer } from './core/audio-synthesizer';
 import { AcousticHaptics } from './core/acoustic-haptics';
 import { CursorTracker } from './core/cursor-tracker';
 import { PerspectiveCanvas } from './core/perspective-canvas';
 import { applyAppSkin } from './core/app-skin';
 import { AccentThemeManager } from './core/accent-theme';
-import { Router, RouteId, HubTabId, getParentHub, isHubUnlocked } from './core/router';
+import { Router, RouteId, HubTabId, HUB_ORDER, getParentHub, isHub, isHubUnlocked } from './core/router';
 import { backStack } from './core/back-stack';
 import { MotionEngine } from './core/motion-engine';
+import { SlashMotion } from './core/slash-motion';
 import { HeaderHUD, getRouteName } from './modules/header-hud';
 import { CornerCompass } from './modules/corner-compass';
-import { SkillsHubView, WordsHubView, MeHubView, renderIosBackBar } from './modules/ios-hubs';
+import { SkillsHubView, WordsHubView, MeHubView, renderHubHeader, renderIosBackBar, addTitleAction } from './modules/ios-hubs';
 import {
   GuideFeatureId,
   checkAndFormatTierUnlock,
@@ -115,29 +117,28 @@ class App {
   constructor() {
     this.workspaceMount = document.getElementById('workspace-mount')!;
     attachElasticScroll(this.workspaceMount);
-    const hubOrder: HubTabId[] = ['tree', 'skills', 'words', 'me'];
     attachTabSwipe(this.workspaceMount, {
       canSwipe: () => {
         const cur = this.router.getCurrentRoute();
-        return (cur === 'tree' || cur === 'skills' || cur === 'words' || cur === 'me') &&
+        return isHub(cur) &&
           !(cur === 'tree' && this.skillTreeView.getViewMode() === '3d');
       },
       onNextTab: () => {
         const cur = this.router.getCurrentRoute() as HubTabId;
-        const idx = hubOrder.indexOf(cur);
-        for (let i = idx + 1; i < hubOrder.length; i++) {
-          if (isHubUnlocked(hubOrder[i])) {
-            this.router.navigate(hubOrder[i]);
+        const idx = HUB_ORDER.indexOf(cur);
+        for (let i = idx + 1; i < HUB_ORDER.length; i++) {
+          if (isHubUnlocked(HUB_ORDER[i])) {
+            this.router.navigate(HUB_ORDER[i]);
             return;
           }
         }
       },
       onPrevTab: () => {
         const cur = this.router.getCurrentRoute() as HubTabId;
-        const idx = hubOrder.indexOf(cur);
+        const idx = HUB_ORDER.indexOf(cur);
         for (let i = idx - 1; i >= 0; i--) {
-          if (isHubUnlocked(hubOrder[i])) {
-            this.router.navigate(hubOrder[i]);
+          if (isHubUnlocked(HUB_ORDER[i])) {
+            this.router.navigate(HUB_ORDER[i]);
             return;
           }
         }
@@ -372,6 +373,8 @@ class App {
     });
   }
 
+  private shownRoute: RouteId | null = null;
+
   private async handleRouteChange(route: RouteId): Promise<void> {
     const seq = ++this.navSeq;
     AudioSynthesizer.play('whoosh');
@@ -408,6 +411,11 @@ class App {
     }
     backStack.clear();
     this.headerHud.updateTelemetry(route);
+    const cutFrom = this.shownRoute;
+    this.shownRoute = route;
+    await SlashMotion.cut(cutFrom, route);
+    // A newer navigation started while the blades were closing
+    if (seq !== this.navSeq) return;
     this.workspaceMount.innerHTML = '';
     this.workspaceMount.classList.remove('tree-mode');
     this.workspaceMount.classList.remove('cockpit-mode');
@@ -417,14 +425,14 @@ class App {
     this.workspaceMount.scrollTop = 0;
     this.workspaceMount.scrollLeft = 0;
 
-    // Suppress floating CornerCompass in favor of 4-tab iOS Hubs + Back Bar
+    // Suppress floating CornerCompass in favor of tab hubs + Back Bar
     this.cornerCompass.setVisible(false);
     this.perspectiveCanvas.setVisible(false);
 
     if (route === 'singularity') {
       this.workspaceMount.classList.add('tree-mode');
       const prev = this.router.getPreviousRoute();
-      const backHub: HubTabId = (prev === 'tree' || prev === 'skills' || prev === 'words' || prev === 'me') ? prev : 'tree';
+      const backHub: HubTabId = isHub(prev) ? prev : 'tree';
       this.workspaceMount.appendChild(
         renderIosBackBar(backHub, getRouteName('singularity'), () => this.router.goBack())
       );
@@ -461,11 +469,12 @@ class App {
         }
         : undefined;
       const prevRoute = this.router.getPreviousRoute();
-      const backHub: HubTabId = (prevRoute === 'tree' || prevRoute === 'skills' || prevRoute === 'words' || prevRoute === 'me')
-        ? prevRoute
-        : parentHub;
+      const backHub: HubTabId = isHub(prevRoute) ? prevRoute : parentHub;
       this.workspaceMount.appendChild(
-        renderIosBackBar(backHub, getRouteName(route), () => this.router.goBack(), toggleTip)
+        renderIosBackBar(backHub, getRouteName(route), () => {
+          // A screen with its own inner step (such as a lookup list) goes back one step first
+          if (!this.activeDossierHandle?.handleBack?.()) this.router.goBack();
+        }, toggleTip)
       );
     }
 
@@ -474,8 +483,7 @@ class App {
       if (tipPopup) document.body.appendChild(tipPopup);
     }
 
-    const hubOrderList: HubTabId[] = ['tree', 'skills', 'words', 'me'];
-    const targetHubIdx = hubOrderList.indexOf(route as HubTabId);
+    const targetHubIdx = HUB_ORDER.indexOf(route as HubTabId);
     const slideClass = (targetHubIdx !== -1 && this.lastHubIndex !== null && targetHubIdx !== this.lastHubIndex)
       ? (targetHubIdx > this.lastHubIndex ? 'tab-enter-right' : 'tab-enter-left')
       : null;
@@ -527,7 +535,9 @@ class App {
         // A newer navigation started while this chunk was loading
         if (seq !== this.navSeq) return;
         spec.prepare?.(instance);
-        this.workspaceMount.appendChild(instance.render());
+        if (route === 'tutor') mountHub(renderHubHeader(t('tutor.name', undefined, 'Miss Owl')));
+        mountHub(instance.render());
+        addTitleAction(this.workspaceMount.querySelector('.ios-back-bar'), instance.titleAction?.() ?? null);
         this.activeDossierHandle = instance;
         break;
       }
@@ -535,7 +545,7 @@ class App {
 
     I18n.localizeDom(this.workspaceMount);
     ScrollAffordance.scan(this.workspaceMount);
-    MotionEngine.fadeSlideIn(this.workspaceMount, 'up');
+    if (!SlashMotion.enter(this.workspaceMount)) MotionEngine.fadeSlideIn(this.workspaceMount, 'up');
   }
 
   private bindKeyboardShortcuts(): void {
@@ -610,7 +620,7 @@ class App {
       <div class="completion-receipt-card">
         <div class="modal-scroll-body">
           <div class="app-illustration-wrap" style="margin-bottom: var(--space-12, 12px);">
-            ${illustration('completed', { size: 'card', ariaLabel: t('completion.directive_complete', undefined, 'SESSION COMPLETE') })}
+            ${illustration('completed', { size: 'card', mood: scoreMood(meta?.accuracyPct), ariaLabel: t('completion.directive_complete', undefined, 'SESSION COMPLETE') })}
           </div>
           <div class="telemetry-label" style="margin-bottom: 8px;">${StorageManager.getUserName() ? t('completion.directive_complete_named', { name: escapeHtml(StorageManager.getUserName().toUpperCase()) }, `GREAT JOB, ${escapeHtml(StorageManager.getUserName().toUpperCase())}!`) : t('completion.directive_complete', undefined, 'SESSION COMPLETE')}</div>
           <h2 style="font-family: var(--font-mono); font-size: var(--font-h2); font-weight: 700; margin-bottom: 16px;">
@@ -726,6 +736,7 @@ class App {
     closeBtn?.addEventListener('click', closeModal);
 
     document.body.appendChild(modal);
+    SlashMotion.finish(modal);
   }
 }
 

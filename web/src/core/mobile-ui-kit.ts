@@ -1,4 +1,6 @@
+import type { IconName } from '../utils/icons';
 import { AudioSynthesizer } from './audio-synthesizer';
+import { backStack } from './back-stack';
 import { t } from './i18n';
 import { icon } from '../utils/icons';
 
@@ -18,6 +20,13 @@ export interface BottomSheetOptions {
   items?: SheetOption[];
   content?: HTMLElement;
   onClose?: () => void;
+}
+
+/** A screen's one secondary job, offered as an icon in the title bar. */
+export interface TitleAction {
+  icon: IconName;
+  label: string;
+  onTap: () => void;
 }
 
 let activeSheetClose: (() => void) | null = null;
@@ -76,6 +85,7 @@ export function openBottomSheet(opts: BottomSheetOptions): () => void {
 
   const close = () => {
     window.removeEventListener('keydown', onKey);
+    backStack.remove('ui-sheet');
     backdrop.remove();
     if (activeSheetClose === close) activeSheetClose = null;
     opts.onClose?.();
@@ -154,6 +164,11 @@ export function openBottomSheet(opts: BottomSheetOptions): () => void {
     }
   });
   window.addEventListener('keydown', onKey);
+  // Back closes the sheet, not the screen under it
+  backStack.push('ui-sheet', () => {
+    close();
+    return true;
+  });
 
   activeSheetClose = close;
   document.body.appendChild(backdrop);

@@ -52,6 +52,7 @@ module.exports = async function runFlow04(ctx) {
   await ctx.runCheck(FLOW, 'F04-02', 'Collocations search, speak, drill mode & UI health', 'logic-flaw', async () => {
     await ctx.navigateHash('#colloc');
     await sleep(500);
+    await ctx.clickSelector('.ios-title-action', 300);
     await ctx.typeSelector('.dossier-search-input', 'make');
     await sleep(250);
     await ctx.clickSelector('.btn-speak-colloc', 200);

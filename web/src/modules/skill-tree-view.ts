@@ -11,9 +11,12 @@ const NODE_BRANCH_META: Record<string, { name: string; icon: string }> = {
 
 import { getAppSkin } from '../core/app-skin';
 import { icon } from '../utils/icons';
+import { getTutorTone, owl, OwlMood } from '../utils/owl';
+import { owlComesAlong } from './owl-company-peek';
+import { openOwlTalk } from './owl-talk-screen';
 import { SKILL_BRANCHES } from '../core/skill-tree-data';
 import { SkillTreeEngine } from '../core/skill-tree-engine';
-import { RouteId } from '../core/router';
+import { RouteId, isHubUnlocked } from '../core/router';
 import { backStack } from '../core/back-stack';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { MotionEngine } from '../core/motion-engine';
@@ -107,6 +110,7 @@ export class SkillTreeView {
         <div class="starter-banner-mount"></div>
         <!-- 1. Unified Command Header & Today's Short Workout -->
         ${this.renderWorkoutBanner()}
+        ${this.renderOwlNote()}
 
         <!-- View Switcher Toggle: [ Star Map ] | [ Skill Deck ] -->
         ${this.renderViewSwitcher()}
@@ -390,6 +394,33 @@ export class SkillTreeView {
         ${rest.length ? `<p class="today-rest">${t('tree.then', { list: rest.join(', ') }, `Then: ${rest.join(', ')}`)}</p>` : ''}
         ${cta}
       </section>`;
+  }
+
+  /** Cô Cú comments on today's progress, in the voice the learner picked in her tab. Tapping her opens the next task and she comes along; talking is its own button until the day is done. */
+  private renderOwlNote(): string {
+    const { tasks, left } = this.getWorkout();
+    const stage = left === 0 ? 'done' : left === tasks.length ? 'start' : 'going';
+    const tone = getTutorTone() ?? 'gentle';
+    const faces: Record<typeof tone, Record<typeof stage, OwlMood>> = {
+      gentle: { start: 'kiss', going: 'cheer', done: 'hug' },
+      snark: { start: 'pout', going: 'unimpressed', done: 'shy' },
+    };
+    const canTalk = isHubUnlocked('tutor');
+    // With nothing left to open and no model to talk to, she just praises: not a button
+    const main = left > 0 || canTalk ? 'button' : 'div';
+    return `
+      <div class="owl-note">
+        <${main} ${main === 'button' ? 'type="button" ' : ''}class="owl-note-main ${left > 0 ? 'is-next' : canTalk ? 'is-talk' : ''}">
+        ${owl({ mood: faces[tone][stage] })}
+        <span class="owl-note-text">
+          <strong>${t('tutor.name', undefined, 'Miss Owl')}</strong>
+          <span>${t(`mascot.${stage}_${tone}`, { n: left })}</span>
+          ${left > 0 || !canTalk ? '' : `<span class="owl-note-cta">${t('talk.open')}</span>`}
+        </span>
+        ${left > 0 ? icon('chevronRight', 20) : ''}
+        </${main}>
+        ${left > 0 && canTalk ? `<button type="button" class="owl-note-chat is-talk">${t('talk.only')}</button>` : ''}
+      </div>`;
   }
 
   private formatNodeLabel(title: string): [string, string] {
@@ -683,12 +714,16 @@ export class SkillTreeView {
       }
     });
 
-    this.container.querySelector('.btn-continue-workout')?.addEventListener('click', () => {
+    this.container.querySelector('.owl-note .is-talk')?.addEventListener('click', () => openOwlTalk());
+
+    this.container.querySelectorAll('.btn-continue-workout, .owl-note .is-next').forEach(btn => btn.addEventListener('click', () => {
       AudioSynthesizer.play('click');
       if (this.onNavigate) {
-        this.onNavigate(this.getWorkout().next); // first unfinished drill
+        const { next, left } = this.getWorkout(); // first unfinished drill
+        if (btn.classList.contains('is-next')) owlComesAlong(next, left);
+        this.onNavigate(next);
       }
-    });
+    }));
 
     // Today's stops open their own drill
     this.container.querySelectorAll('.today-stop-btn').forEach(chip => {

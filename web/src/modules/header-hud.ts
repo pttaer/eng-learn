@@ -1,8 +1,9 @@
+import { onPhoneModelChange } from '../core/model-link';
 import { I18n, t } from '../core/i18n';
 import { AcousticHaptics } from '../core/acoustic-haptics';
 import { Cefr, CEFR_ORDER, CEFR_LABELS } from '../core/cefr';
 import { icon } from '../utils/icons';
-import { getParentHub, HubTabId, isHubUnlocked, RouteId } from '../core/router';
+import { getParentHub, HubTabId, isHub, isHubUnlocked, RouteId } from '../core/router';
 import { ProfileSyncEngine } from '../core/profile-sync-engine';
 import { StorageManager } from '../utils/storage';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
@@ -45,22 +46,20 @@ const ROUTE_NAMES: Record<string, string> = {
   escape: 'ESCAPE PATH',
   sounds: 'SOUNDS & ACCENTS',
   email: 'EMAIL BUILDER',
+  tutor: 'MISS OWL',
   settings: 'SETTINGS',
   skills: 'SKILLS',
   words: 'WORDS & GRAMMAR',
   me: 'PROFILE & PROGRESS'
 };
 
-type BnavTab = 'today' | 'skills' | 'words' | 'me';
+type BnavTab = 'today' | Exclude<HubTabId, 'tree'>;
 
 function resolveTab(route: RouteId): BnavTab {
   if (route === 'tree' || route === 'singularity') return 'today';
-  if (route === 'skills' || route === 'words' || route === 'me') {
-    return isHubUnlocked(route) ? route : 'today';
-  }
-  const parent: HubTabId | null = getParentHub(route);
-  if (parent === 'skills' || parent === 'words' || parent === 'me') return parent;
-  return 'today';
+  if (isHub(route)) return isHubUnlocked(route) ? route : 'today';
+  const parent = getParentHub(route);
+  return parent && parent !== 'tree' ? parent : 'today';
 }
 
 export class HeaderHUD {
@@ -139,6 +138,7 @@ export class HeaderHUD {
       this.updateZenButtonState(active);
     });
 
+    onPhoneModelChange(type => { if (type === 'done') this.render(); });
     window.addEventListener('eng:guide-changed', () => {
       this.paintedIndex = null;
       if (!this.contextualActions || this.contextualActions.length === 0) {
@@ -165,6 +165,7 @@ export class HeaderHUD {
       this.currentRoute === 'singularity';
     this.element.classList.toggle('hud-header--subview', !showBrandHeader);
     const showWords = isPackUnlocked('words');
+    const showTutor = isHubUnlocked('tutor');
     const showSkills = isPackUnlocked('skills') || isPackUnlocked('labs');
 
     this.element.innerHTML = `
@@ -182,6 +183,11 @@ export class HeaderHUD {
         ${showSkills ? `
         <button type="button" class="hud-nav-tab ${tab === 'skills' ? 'is-active' : ''}" data-route="skills">
           ${icon('book', 16, { variant: tab === 'skills' ? 'solid' : 'outline' })} <span>${t('nav.skills', undefined, 'Skills')}</span>
+        </button>
+        ` : ''}
+        ${showTutor ? `
+        <button type="button" class="hud-nav-tab ${tab === 'tutor' ? 'is-active' : ''}" data-route="tutor">
+          ${icon('owl', 16)} <span>${t('tutor.name', undefined, 'Miss Owl')}</span>
         </button>
         ` : ''}
         ${showWords ? `
@@ -214,6 +220,12 @@ export class HeaderHUD {
         <button class="bnav-btn bnav-skills ${tab === 'skills' ? 'is-active btn-route-active' : ''}" data-route="skills" aria-label="${t('nav.skills', undefined, 'Skills')}" title="${t('nav.skills', undefined, 'Skills')}">
           <span class="bnav-icon">${icon('book', 20, { variant: tab === 'skills' ? 'solid' : 'outline' })}</span>
           <span class="bnav-label">${t('nav.skills', undefined, 'Skills')}</span>
+        </button>
+        ` : ''}
+        ${showTutor ? `
+        <button class="bnav-btn bnav-tutor ${tab === 'tutor' ? 'is-active btn-route-active' : ''}" data-route="tutor" aria-label="${t('tutor.name', undefined, 'Miss Owl')}" title="${t('tutor.name', undefined, 'Miss Owl')}">
+          <span class="bnav-icon">${icon('owl', 20)}</span>
+          <span class="bnav-label">${t('tutor.name', undefined, 'Miss Owl')}</span>
         </button>
         ` : ''}
         ${showWords ? `
@@ -534,7 +546,7 @@ export class HeaderHUD {
         </div>
         <div class="apple-modal-footer" style="display: flex; flex-direction: row !important; gap: 10px; width: 100%;">
           <button type="button" class="apple-bottom-close-btn btn-modal-close" style="flex: 1 1 0; min-width: 0; width: auto !important;">${t('common.cancel', undefined, 'Cancel')}</button>
-          <button type="button" class="hud-btn btn-modal-done" style="flex: 1; justify-content: center; min-height: 44px; font-weight: 700; border: none; background: var(--accent-gold, #a5b4fc); color: var(--bg-canvas); border-radius: var(--radius-btn, 10px);">${t('common.done', undefined, 'Done')}</button>
+          <button type="button" class="hud-btn btn-modal-done" style="flex: 1; justify-content: center; min-height: 44px; font-weight: 700; border: none; background: var(--cta-bg); color: var(--cta-fg); border-radius: var(--radius-btn, 10px);">${t('common.done', undefined, 'Done')}</button>
         </div>
       </div>
     `;
@@ -790,7 +802,7 @@ export class HeaderHUD {
             <div style="font-size: var(--font-h4); line-height: 1.6; color: var(--ink-primary); margin-bottom: 8px; white-space: pre-line;">${options.message}</div>
           </div>
           <div class="action-stack" style="display: flex; flex-direction: column; gap: 12px; width: 100%; margin-top: 12px;">
-            <button type="button" class="hud-btn btn-confirm-cancel apple-press" style="width: 100%; min-height: 46px; justify-content: center; padding: 12px; font-weight: 700; background: var(--accent-gold, #f59e0b); color: var(--bg-canvas); border: 1px solid var(--accent-gold, #f59e0b); border-radius: var(--radius-btn, 10px);">
+            <button type="button" class="hud-btn btn-confirm-cancel apple-press" style="width: 100%; min-height: 46px; justify-content: center; padding: 12px; font-weight: 700; background: var(--cta-bg); color: var(--cta-fg); border: 1px solid var(--accent-gold, #f59e0b); border-radius: var(--radius-btn, 10px);">
               ${cancelLabel}
             </button>
             <button type="button" class="hud-btn btn-confirm-proceed apple-press" style="width: 100%; min-height: 46px; justify-content: center; padding: 12px; font-weight: 600; color: var(--urgent, #ef4444); border: none; border-radius: var(--radius-btn, 10px); background: rgba(239, 68, 68, 0.08);">

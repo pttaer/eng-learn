@@ -4,7 +4,11 @@ import { resolve } from 'path';
 const phonePage = process.env.PHONE_PAGE;
 const appTarget = process.env.APP_TARGET; // 'singularity' | 'ielts' | undefined
 
-const shared = { root: '.', base: './', json: { stringify: true } };
+const shared = {
+  root: '.', base: './', json: { stringify: true },
+  // Set by scripts/owl-model.cjs while developing with an AI model on this computer
+  define: { __OWL_SERVER__: JSON.stringify(process.env.OWL_SERVER ?? '') },
+};
 
 const inputMap: Record<string, string> = {
   singularity: resolve(__dirname, 'index.html'),

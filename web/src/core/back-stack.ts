@@ -14,7 +14,8 @@ class BackStackManager {
   private routeBackHandler: (() => boolean) | null = null;
   private canRouteBackCheck: (() => boolean) | null = null;
   private isHandlingPopstate = false;
-  private sentinelHash: string | null = null;
+  /** The screen the app is on. Set from the start, so the first move forward is not read as Back. */
+  private sentinelHash: string | null = typeof window === 'undefined' ? null : window.location?.hash ?? null;
 
   private isAndroidNative(): boolean {
     if (typeof window === 'undefined') return false;

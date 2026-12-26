@@ -247,13 +247,7 @@ export class GrammarDossier {
 
     const item = this.currentList[this.currentIndex];
 
-    const srsState = StorageManager.getCardState(item.id);
-    let statusBadge: 'NEW' | 'REVIEW' | 'MASTERED' = 'NEW';
-    if (srsState) {
-      statusBadge = srsState.repetitions >= 3 ? 'MASTERED' : 'REVIEW';
-    }
 
-    const categoryLabel = `${prettyMode(item.mode)} · ${item.cefrLevel}`;
 
     // FRONT: Prompt sentence, Cue, Formula Bar, and Interactive Transformation Console (ENG-60)
     const frontEl = document.createElement('div');
@@ -342,18 +336,13 @@ export class GrammarDossier {
 
     this.currentCardHandle = AtomicCard.create({
       id: item.id,
-      pillar: 'GRAMMAR',
-      category: categoryLabel,
-      indexStr: `${this.currentIndex + 1} / ${this.currentList.length}`,
-      statusBadge,
-      hideFrontRating: true,
+      position: { current: this.currentIndex + 1, total: this.currentList.length },
       front: {
         customContent: frontEl,
         mainText: item.promptSentence
       },
       back: {
-        customContent: backEl,
-        mainText: item.targetTransformation
+        customContent: backEl
       },
       onRate: (rating: 'again' | 'good') => {
         this.handleRate(item.id, rating, srsTier(item.cefrLevel));

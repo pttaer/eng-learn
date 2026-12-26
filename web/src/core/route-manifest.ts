@@ -13,7 +13,7 @@ import type { RouteId } from './router';
 
 export type DossierKey =
   | 'read' | 'write' | 'listen' | 'speak' | 'vocab' | 'colloc' | 'grammar'
-  | 'habits' | 'blitz' | 'mediate' | 'drills' | 'analytics' | 'settings';
+  | 'habits' | 'blitz' | 'mediate' | 'drills' | 'analytics' | 'settings' | 'tutor';
 
 /**
  * Paid once, when a whole batch is finished. Quests, today's workout and the streak count each answer instead:
@@ -89,6 +89,9 @@ export const DOSSIERS: Record<DossierKey, DossierEntry> = {
     load: () => import('../modules/settings-dossier').then(m => m.SettingsDossier),
     windowName: 'SettingsDossier',
   },
+  tutor: {
+    load: () => import('../modules/ai-tutor-dossier').then(m => m.AiTutorDossier),
+  },
 };
 
 export interface RouteEntry {
@@ -119,4 +122,5 @@ export const DOSSIER_ROUTES: Partial<Record<RouteId, RouteEntry>> = {
   email: { dossier: 'drills', prepare: lab('email') },
   analytics: { dossier: 'analytics' },
   settings: { dossier: 'settings' },
+  tutor: { dossier: 'tutor' },
 };

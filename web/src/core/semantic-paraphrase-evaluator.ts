@@ -318,7 +318,11 @@ export class SemanticParaphraseEvaluator {
       );
     }
 
-    const isAcceptableParaphrase = conceptCoveragePct >= 70 && overallScore >= 68;
+    // The same words can say the opposite, or give another figure
+    const negated = (text: string) => /\b(not|never|no|none|nobody|nothing|neither|nor|without|hardly|cannot)\b|n't\b/i.test(text);
+    const figures = (text: string) => (text.match(/\d+(?:[.,]\d+)?/g) ?? []).sort().join(' ');
+    const sameFacts = negated(normOrig) === negated(normCand) && figures(normOrig) === figures(normCand);
+    const isAcceptableParaphrase = sameFacts && conceptCoveragePct >= 70 && overallScore >= 68;
 
     // Generate actionable feedback
     const actionableFeedback: string[] = [];

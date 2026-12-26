@@ -5,7 +5,8 @@ const ts = require('typescript');
 
 const SRC = path.join(__dirname, '..', '..', 'src');
 
-function loadApp({ storage = {} } = {}) {
+/** `createElement` lets a test stand in for the elements that a module builds itself. */
+function loadApp({ storage = {}, createElement } = {}) {
   const store = new Map(Object.entries(storage).map(([k, v]) => [k, typeof v === 'string' ? v : JSON.stringify(v)]));
   const localStorage = {
     getItem: (k) => (store.has(k) ? store.get(k) : null),
@@ -29,6 +30,7 @@ function loadApp({ storage = {} } = {}) {
     documentElement: { dataset: {}, style: { setProperty() {} }, setAttribute() {}, lang: 'en' },
     addEventListener() {}, removeEventListener() {}, querySelector: () => null, querySelectorAll: () => [],
     visibilityState: 'visible',
+    ...(createElement && { createElement, body: createElement(), activeElement: null, contains: () => false }),
   };
   const cache = new Map();
 

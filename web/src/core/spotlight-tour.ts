@@ -30,6 +30,12 @@ export const TOUR_STEPS: TourStep[] = [
     desc: 'Reading, listening, writing and speaking, whenever you want extra practice.'
   },
   {
+    id: 'tutor',
+    target: '.bnav-tutor, .hud-nav-tab[data-route="tutor"]',
+    title: 'Miss Owl: ask and practise',
+    desc: 'Show her a sentence, ask about English, or try a short conversation.'
+  },
+  {
     id: 'words',
     target: '.bnav-words, .hud-nav-tab[data-route="words"]',
     title: 'Words: review what you learn',

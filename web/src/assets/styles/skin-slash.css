@@ -55,7 +55,7 @@ html[data-skin="slash"][data-contrast="high"][data-theme="light"] { --slab: #fff
 html[data-skin="slash"][data-contrast="high"] .ios-grouped-row { outline: 1px solid var(--ink-primary); }
 
 /* ---------- Colour band behind the top of the hub screens ---------- */
-html[data-skin="slash"]:has(.ios-hub-shell, .ios-back-bar, .today-slash) #app {
+html[data-skin="slash"]:has(.ios-hub-header, .ios-back-bar, .today-slash) #app {
   background: linear-gradient(var(--slash), var(--slash)) 0 0 / 100% calc(env(safe-area-inset-top, 0px) + 12px) no-repeat var(--bg-canvas) !important;
 }
 /* Never clip or isolate the header: the fixed bottom bar lives inside it */
@@ -147,16 +147,79 @@ html[data-skin="slash"] .ios-back-label { font-family: var(--slash-type); font-s
 html[data-skin="slash"] .ios-back-bar button:focus-visible { outline-color: var(--slash-on); }
 
 /* Plain recall prompts get the full colour; a prompt with its own controls keeps the flat surface */
-html[data-skin="slash"] .card-face-front:not(:has(:is(input, textarea, select, canvas, .drill-option, .btn-play-audio))) { background: var(--slash-dots), var(--slash) !important; border-color: var(--slash) !important; --ink-primary: var(--slash-on); --ink-secondary: var(--slash-on); --ink-muted: var(--slash-on); --accent-gold: var(--slash-on) !important; --bg-surface-sunk: var(--slash-deep); --bg-sunk: var(--slash-deep); --bg-surface-elevated: var(--slash-deep); --border-subtle: color-mix(in srgb, var(--slash-on) 40%, transparent); }
-html[data-skin="slash"] .card-face-front:not(:has(:is(input, textarea, select, canvas, .drill-option, .btn-play-audio))) :is(.card-prompt-label, .telemetry-badge, .card-badge-status, .card-stimulus-text, .card-context-text, .card-ipa-text, .card-index-counter, .card-audio-btn) { color: var(--slash-on) !important; }
-html[data-skin="slash"] .card-face-front:not(:has(:is(input, textarea, select, canvas, .drill-option, .btn-play-audio))) .card-badge-status { background: #000 !important; color: #fff !important; }
-html[data-skin="slash"] .card-face-front:not(:has(:is(input, textarea, select, canvas, .drill-option, .btn-play-audio))) .card-stimulus-text { font-family: var(--slash-type); font-weight: 800 !important; font-style: italic; letter-spacing: -0.03em; padding: 40px 0 16px; }
-html[data-skin="slash"] .card-face-front:not(:has(:is(input, textarea, select, canvas, .drill-option, .btn-play-audio))) .card-reveal-btn { background: #fff !important; color: #000 !important; }
+html[data-skin="slash"] .card-face-front:not(:has(.ask-field)) { background: var(--slash-dots), var(--slash) !important; border-color: var(--slash) !important; --ink-primary: var(--slash-on); --ink-secondary: var(--slash-on); --ink-muted: var(--slash-on); --accent-gold: var(--slash-on) !important; --bg-surface-sunk: var(--slash-deep); --bg-sunk: var(--slash-deep); --bg-surface-elevated: var(--slash-deep); --border-subtle: color-mix(in srgb, var(--slash-on) 40%, transparent); }
+html[data-skin="slash"] .card-face-front:not(:has(.ask-field)) :is(.card-prompt-label, .card-badge-status, .card-stimulus-text, .card-context-text, .card-ipa-text, .card-index-counter, .card-audio-btn) { color: var(--slash-on) !important; }
+html[data-skin="slash"] .card-face-front:not(:has(.ask-field)) .card-badge-status { background: #000 !important; color: #fff !important; }
+html[data-skin="slash"] .card-face-front:not(:has(.ask-field)) .card-stimulus-text { font-family: var(--slash-type); font-weight: 800 !important; font-style: italic; letter-spacing: -0.03em; }
+html[data-skin="slash"] .card-face-front:not(:has(.ask-field)) .card-reveal-btn { background: #fff !important; color: #000 !important; }
 
-/* ---------- Motion: one short diagonal cut on entry ---------- */
-@keyframes slash-band { from { transform: translateX(-100%); } to { transform: none; } }
-@keyframes slash-burst { from { transform: scale(0.3) rotate(-50deg); } to { transform: scale(0.95); } }
+/* ---------- Leftovers of the older rounded, glowing look ---------- */
+html[data-skin="slash"] :is(.card-face, .calm-reader, .analytics-card, .blitz-ready-card, .blitz-mechanic-card, .mission-card, .mediation-source-panel, .source-document-scroll, .mediation-mobile-toggle-bar, .tenses-card-question, .tenses-telemetry-cluster, .tense-signal-callout, .copywork-card, .axis-pill-item, .card-swipe-hint, .speaking-oscilloscope-container, .hud-select) { border-radius: var(--radius) !important; box-shadow: none !important; }
+html[data-skin="slash"] :is(.morph-chip, .reading-genre-pill, .blitz-glow-badge, .blitz-high-score-badge, .band-pill) { border-radius: var(--radius-sm) !important; box-shadow: none !important; }
+html[data-skin="slash"] .btn-proceed-type { box-shadow: none !important; }
+html[data-skin="slash"] :is(.lexicon-drawer, .mistake-vault-card, .vault-modal-card) { border-radius: 0 !important; }
+html[data-skin="slash"] :is(.blitz-glow-badge, .vault-stat-card.is-accent, .tense-signal-callout) { background: var(--accent-gold-soft) !important; border-color: var(--slash-ink) !important; color: var(--slash-ink) !important; }
+html[data-skin="slash"] :is(.blitz-start-btn, .quiz-start-btn, .vault-btn-primary) { background: var(--slash) !important; border-color: var(--slash) !important; color: var(--slash-on) !important; }
+html[data-skin="slash"] .ios-hub-streak-pill { border-radius: 0 !important; border: 0 !important; clip-path: polygon(6% 0, 100% 6%, 94% 100%, 0 94%); }
+
+/* Slanted slabs for Profile and Settings, like the other lists */
+html[data-skin="slash"] :is(.ios-profile-hero, .ios-rail-tile, .ui-accordion-trigger) { position: relative; isolation: isolate; background: none !important; border: 0 !important; box-shadow: none !important; }
+html[data-skin="slash"] :is(.ios-profile-hero, .ios-rail-tile, .ui-accordion-trigger)::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--slab); clip-path: polygon(0 0, 100% 4%, 98.5% 100%, 1% 96%); }
+html[data-skin="slash"] :is(.ios-rail-tile:nth-child(even), .ui-accordion:nth-child(even) .ui-accordion-trigger)::before { clip-path: polygon(1.5% 4%, 99% 0, 100% 96%, 0 100%); }
+html[data-skin="slash"] .ui-accordion { background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; overflow: visible; }
+/* The open section takes the colour, like the picked tab. Its rows stay flat */
+html[data-skin="slash"] .ui-accordion.is-open .ui-accordion-trigger::before { background: var(--slash); }
+html[data-skin="slash"] .ui-accordion.is-open .ui-accordion-trigger * { color: var(--slash-on); }
+html[data-skin="slash"] .ios-profile-badge { border: 0 !important; border-radius: 0 !important; background: var(--slash) !important; color: var(--slash-on) !important; font-family: var(--slash-type); font-style: italic; clip-path: polygon(12% 0, 100% 8%, 90% 100%, 0 90%); }
+html[data-skin="slash"] :is(.ios-profile-rank, .ui-accordion-title) { font-family: var(--slash-type); font-size: 19px !important; font-weight: 800; font-style: italic; }
+
+/* One colour on the skill chart instead of six */
+html[data-skin="slash"] .radar-card svg text[font-weight="700"] { fill: var(--ink-primary); }
+html[data-skin="slash"] .radar-card svg circle[stroke-width="1.5"] { fill: var(--slash-ink); }
+html[data-skin="slash"] .axis-pill-item span { color: var(--ink-primary) !important; }
+
+/* The device drawings do not fit here. The owl does. */
+html[data-skin="slash"] .app-illustration { display: none; }
+
+/* ---------- Layers drawn by core/slash-motion.ts ---------- */
+.slash-edge, .slash-stamp { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+/* Screen change: the new screen wipes over the old one along a slanted edge with one thin coloured line.
+   Brightness goes straight from the old screen to the new one, with no full-screen colour in between. */
+.slash-edge { z-index: 9000; view-transition-name: slash-edge; }
+.slash-edge i { position: absolute; inset: 0; background: var(--slash-ink); clip-path: polygon(0 0, 8px 0, calc(-30% + 8px) 100%, -30% 100%); animation: slash-edge-forward 300ms cubic-bezier(0.3, 0, 0.1, 1) both; }
+html[data-cut="back"] .slash-edge i { animation-name: slash-edge-back; }
+html[data-cut] .hud-bottom-nav { view-transition-name: slash-nav; }
+html[data-cut]::view-transition { pointer-events: none; }
+html[data-cut]::view-transition-group(*) { animation: none; }
+html[data-cut]::view-transition-image-pair(*) { isolation: auto; }
+html[data-cut]::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+html[data-cut]::view-transition-new(root) { mix-blend-mode: normal; animation: slash-wipe-forward 300ms cubic-bezier(0.3, 0, 0.1, 1) both; }
+html[data-cut="back"]::view-transition-new(root) { animation-name: slash-wipe-back; }
+html[data-cut]::view-transition-old(slash-nav) { display: none; }
+html[data-cut]::view-transition-new(slash-nav), html[data-cut]::view-transition-new(slash-edge) { animation: none; mix-blend-mode: normal; }
+@keyframes slash-wipe-forward { from { clip-path: polygon(130% 0, 230% 0, 230% 100%, 100% 100%); } to { clip-path: polygon(0 0, 230% 0, 230% 100%, -30% 100%); } }
+@keyframes slash-wipe-back { from { clip-path: polygon(-130% 0, 0 0, -30% 100%, -130% 100%); } to { clip-path: polygon(-130% 0, 130% 0, 100% 100%, -130% 100%); } }
+@keyframes slash-edge-forward { from { transform: translateX(130%); } 80% { opacity: 1; } to { transform: none; opacity: 0; } }
+@keyframes slash-edge-back { from { transform: none; } 80% { opacity: 1; } to { transform: translateX(130%); opacity: 0; } }
+.slash-stamp { z-index: 8000; display: grid; place-items: center; }
+.slash-stamp > * { grid-area: 1 / 1; }
+.slash-stamp i { width: 130vw; height: 76px; background: var(--slash); border-block: 4px solid #000; rotate: -6deg; }
+.slash-stamp.is-again i { background: #000; border-color: var(--slash); }
+.slash-stamp b { max-width: 90vw; padding: 4px 22px 8px; color: var(--slash-on); font-family: var(--slash-type); font-size: 36px; font-weight: 800; font-style: italic; line-height: 1.2; letter-spacing: -0.03em; text-align: center; opacity: 0; }
+.slash-stamp.is-again b { color: #fff; }
+.slash-rays { position: absolute; left: 50%; top: 50%; width: 220vmax; height: 220vmax; margin: -110vmax 0 0 -110vmax; pointer-events: none; background: repeating-conic-gradient(var(--slash) 0 12deg, var(--slash-deep) 12deg 24deg); }
+html[data-skin="slash"] .completion-modal-overlay > .completion-receipt-card { position: relative; }
+
+/* The cut replaces the plain sideways slide between tabs */
+html[data-skin="slash"] :is(.tab-enter-right, .tab-enter-left) { animation: none; }
+
+/* The picked tab snaps in at an angle */
+@keyframes slash-tab { from { transform: translateY(100%) rotate(-14deg) scale(0.6); } to { transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
-  html[data-skin="slash"]:not([data-motion="reduce"]) :is(.ios-hub-header, .today-slash, .ios-back-bar)::before { animation: slash-band 260ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
-  html[data-skin="slash"]:not([data-motion="reduce"]) .today-burst::after { animation: slash-burst 380ms cubic-bezier(0.34, 1.56, 0.64, 1) 80ms backwards; }
+  html[data-skin="slash"]:not([data-motion="reduce"]) .bnav-btn.is-active::before { animation: slash-tab 260ms cubic-bezier(0.34, 1.56, 0.64, 1); }
 }
+
+/* The field ends on the same slant as the title bar */
+html[data-skin="slash"] .ask-field { padding-bottom: calc(var(--field-pad, 16px) + 10px); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), 0 100%); }
+html[data-skin="slash"] .ask-field .card-badge-status { background: #000 !important; color: #fff !important; }
+html[data-skin="slash"] .ask-field .card-stimulus-text { font-family: var(--slash-type); font-weight: 800; font-style: italic; letter-spacing: -0.03em; }

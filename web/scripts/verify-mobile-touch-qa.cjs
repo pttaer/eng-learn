@@ -192,7 +192,7 @@ async function runMobileTouchQA() {
       });
       assert.ok(bottomNavStats.exists, 'Bottom navigation bar must exist in DOM');
       assert.ok(bottomNavStats.display === 'flex', `Bottom nav must be display: flex on mobile (got ${bottomNavStats.display})`);
-      assert.strictEqual(bottomNavStats.buttonCount, 4, 'Bottom nav must have exactly 4 thumb actions (Today, Skills, Words, Me)');
+      assert.strictEqual(bottomNavStats.buttonCount, 5, 'Bottom nav must have exactly 5 thumb actions (Today, Skills, Miss Owl, Words, Me)');
 
       for (const btn of bottomNavStats.buttons) {
         assert.ok(
@@ -200,7 +200,7 @@ async function runMobileTouchQA() {
           `Bottom nav button ${btn.ariaLabel} must meet >= 44x44px touch target (got ${btn.width}x${btn.height}px)`
         );
       }
-      console.log(`  [PASS] Fixed Mobile Bottom Navigation verified: 4 thumb actions, all >= 44x44px touch targets.`);
+      console.log(`  [PASS] Fixed Mobile Bottom Navigation verified: 5 thumb actions, all >= 44x44px touch targets.`);
 
       // 4. Direct Tab -> iOS Hub -> Pushed Detail Back Bar Touch Targets (>= 44px)
       await page.click('.bnav-skills');
@@ -254,6 +254,14 @@ async function runMobileTouchQA() {
       console.log(`  [PASS] Mobile Constellation streamlined: Today CTA (${deckModeStats.ctaHeight}px) + Skill Areas (${deckModeStats.areasHeight}px) >= 44px.`);
 
       // Toggle to Star Map via the segmented switcher
+      // Scroll to the end as a learner would, or the click can land on the tab bar above it
+      const mapReachable = await page.$eval('.constellation-view-switcher [data-view-mode="map"]', el => {
+        el.scrollIntoView({ block: 'end' });
+        for (let box = el.parentElement; box; box = box.parentElement) box.scrollTop = box.scrollHeight;
+        const r = el.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+      });
+      assert.ok(mapReachable, 'Star Map button must clear the tab bar when scrolled to the end');
       await page.click('.constellation-view-switcher [data-view-mode="map"]');
       await page.waitForFunction(() => document.querySelector('.constellation-container'), { timeout: 3000 });
       const mapModeActive = await page.evaluate(() => Boolean(document.querySelector('.constellation-container')));

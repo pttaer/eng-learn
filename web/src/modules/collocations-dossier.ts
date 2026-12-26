@@ -9,12 +9,11 @@ import { StorageManager } from '../utils/storage';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { MotionEngine } from '../core/motion-engine';
 import { SkillTreeEngine } from '../core/skill-tree-engine';
-import { ScrollAffordance } from '../core/scroll-affordance';
 import { HeaderHUD } from './header-hud';
 import collocationsData from '../assets/data/collocations.json';
 import { t } from '../core/i18n';
-import { openBottomSheet } from '../core/mobile-ui-kit';
-import { attachTapContent } from '../core/gesture-kit';
+import { openBottomSheet, TitleAction } from '../core/mobile-ui-kit';
+import { backStack } from '../core/back-stack';
 import { illustration } from '../utils/illustrations';
 
 export interface CollocationItem {
@@ -27,19 +26,28 @@ export interface CollocationItem {
   cefrLevel: Cefr;
 }
 
+const PAGE_SIZE = 50;
+/** Cards in one run, from the daily review or from the lookup list */
+const SESSION_SIZE = 20;
+const CATEGORIES = ['CONVERSATION', 'EVERYDAY', 'BUSINESS', 'ACADEMIC', 'IDIOMS'];
+const categoryName = (category: string): string =>
+  category === 'ALL' ? t('category.all_categories') : t(`category.${category.toLowerCase()}`);
+
 export type CollocationViewMode = 'drill' | 'dictionary';
 
 export class CollocationsDossier {
   private container: HTMLElement;
   private currentList: CollocationItem[] = [];
   private currentIndex: number = 0;
-  private activeCategory: string = 'DUE';
-  private activeLevel: Cefr | 'ALL';
+  private activeCategory: string = 'ALL';
   private searchQuery: string = '';
   private currentCardHandle: any = null;
   private viewMode: CollocationViewMode = 'drill';
-  private currentPage: number = 1;
-  private pageSize: number = 50;
+  private shownRows: number = PAGE_SIZE;
+  /** Phrases remembered in this run; they leave the list, so they are counted here */
+  private sessionDone: number = 0;
+  /** The cards on screen were chosen in the lookup list, so Back returns there */
+  private fromLookup: boolean = false;
   /** Due cards change while the learner is elsewhere, so each visit builds the due list again. */
   private isStale: boolean = false;
   public onBatchComplete?: () => void;
@@ -47,10 +55,7 @@ export class CollocationsDossier {
   constructor() {
     this.container = document.createElement('div');
     this.container.className = 'dossier-workspace dossier-collocations interactive';
-    this.activeLevel = 'ALL';
-    const dueCount = SRSEngine.getDueCards(collocationsData as CollocationItem[], StorageManager.loadState().cardStates, 1).length;
-    this.activeCategory = dueCount > 0 ? 'DUE' : 'ALL';
-    this.filterCards();
+    this.showDue();
     window.addEventListener('learner-level-change', () => {
       // Collocations are frequency & topic-based: never hide baseline collocations when learner level changes
       if (this.container.isConnected) this.render();
@@ -73,316 +78,177 @@ export class CollocationsDossier {
       .replace(/'/g, '&#039;');
   }
 
-  /** The due queue only applies while not searching: a search looks through every phrase. */
-  private isDueQueue(): boolean {
-    return this.viewMode === 'drill' && this.activeCategory === 'DUE' && this.searchQuery.trim() === '';
-  }
-
-  private filterCards(): void {
+  private filterCards(firstId?: string): void {
     this.isStale = false;
-    // Practice follows the learner's level; the dictionary keeps its fixed order
-    const rawDeck = this.viewMode === 'drill'
-      ? orderForLearner(collocationsData as CollocationItem[], StorageManager.getSkillLevel('vocab'), item => item.category)
-      : collocationsData as CollocationItem[];
-    let list: CollocationItem[] = [];
+    const q = this.searchQuery.trim().toLowerCase();
+    const matches = (collocationsData as CollocationItem[]).filter(item =>
+      (this.activeCategory === 'ALL' || item.category === this.activeCategory) &&
+      (item.phrase.toLowerCase().includes(q) || item.vietnamese.toLowerCase().includes(q))
+    );
 
-    if (this.isDueQueue()) {
-      // Due reviews span every level: raising or lowering the level never hides a scheduled card
-      const states = StorageManager.loadState().cardStates;
-      list = SRSEngine.getDueCards(rawDeck, states, 20);
+    if (this.viewMode === 'drill') {
+      // One short run: due cards first (at any level), then new ones at the learner's level
+      const deck = SRSEngine.studyOrder(
+        orderForLearner(matches, StorageManager.getSkillLevel('vocab'), item => item.category),
+        StorageManager.loadState().cardStates
+      );
+      const first = deck.filter(item => item.id === firstId);
+      this.currentList = [...first, ...deck.filter(item => item.id !== firstId)].slice(0, SESSION_SIZE);
     } else {
-      list = rawDeck.filter(item =>
-        (this.activeLevel === 'ALL' || item.cefrLevel === this.activeLevel) &&
-        (this.activeCategory === 'ALL' || this.activeCategory === 'DUE' || item.category === this.activeCategory)
-      );
+      this.currentList = matches; // the lookup list keeps its fixed order
     }
-
-    if (this.searchQuery.trim().length > 0) {
-      const q = this.searchQuery.trim().toLowerCase();
-      list = list.filter(item =>
-        item.phrase.toLowerCase().includes(q) ||
-        item.vietnamese.toLowerCase().includes(q)
-      );
-    }
-
-    this.currentList = list;
     this.currentIndex = 0;
-    this.currentPage = 1;
+    this.sessionDone = 0;
+    this.shownRows = PAGE_SIZE;
   }
 
   public render(): HTMLElement {
-    if (this.isStale && this.isDueQueue()) this.filterCards();
-    const total = (collocationsData as CollocationItem[]).length;
-    
-    const isMobile = typeof window !== 'undefined' && (window.innerWidth <= 768 || (typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 768px)').matches));
-    const placeholderText = isMobile
-      ? (t('placeholder.search_collocations_mobile', undefined, 'Tìm kiếm cụm từ...') || t('placeholder.search_collocations').replace(/\s*\(Ctrl\+K\)/i, ''))
-      : t('placeholder.search_collocations');
-
-    this.container.innerHTML = `
-      <div class="collocations-mode-header">
-        <div class="view-mode-toggle">
-          <button class="hud-btn view-toggle-btn ${this.viewMode === 'drill' ? 'active' : ''}" data-view="drill">${icon('zap')} ${t('colloc.active_srs')}</button>
-          <button class="hud-btn view-toggle-btn ${this.viewMode === 'dictionary' ? 'active' : ''}" data-view="dictionary">${icon('book')} ${t('colloc.full_lexicon', { total: total.toLocaleString() })}</button>
-        </div>
-        ${this.viewMode === 'dictionary' ? `
-          <div class="lexicon-badge-summary" style="text-align: left; margin: 4px 0 0 0;">
-            <span class="telemetry-value" style="text-align: left;">${
-              this.currentList.length !== total
-                ? t('colloc.filtered_count', { shown: this.currentList.length.toLocaleString(), total: total.toLocaleString() }, `${this.currentList.length.toLocaleString()} / ${total.toLocaleString()} matches`)
-                : t('colloc.total_count', { total: total.toLocaleString() })
-            }</span>
-          </div>
-        ` : ''}
-      </div>
-
-      <div class="dossier-control-bar">
-        <div class="collocations-category-tabs">
-          <button type="button" class="ui-filter-pill btn-colloc-filter-pill">
-            <span>${t('common.filter', undefined, 'Filter')}: ${this.activeCategory === 'DUE' ? t('colloc.srs_due') : this.activeCategory === 'ALL' ? t('category.all_categories') : t(`category.${this.activeCategory.toLowerCase()}`)} ▾</span>
-          </button>
-        </div>
-        <div class="control-row">
-        <div class="dossier-search-wrapper">
-          <input type="search" aria-label="${t('colloc.search_aria', undefined, 'Search collocations')}" class="dossier-search-input" placeholder="${this.escapeHtml(placeholderText)}" value="${this.escapeHtml(this.searchQuery)}" />
-        </div>
-        </div>
-      </div>
-
-      ${this.viewMode === 'drill' ? this.getDrillHtml() : this.getDictionaryHtml()}
-    `;
-
-    this.bindEvents();
+    // Every visit starts on the due cards
+    if (this.isStale) this.showDue();
     if (this.viewMode === 'drill') {
+      this.container.innerHTML = `<div class="dossier-card-slot"></div>`;
       this.renderCurrentCard();
-      attachTapContent(this.container, '.card-main-text', {
-        onTap: (el) => {
-          const txt = el.textContent?.trim();
-          if (txt) AudioSynthesizer.speak(txt);
-        },
-      });
     } else {
-      this.bindDictionaryTableEvents();
+      this.renderLookup();
     }
-    ScrollAffordance.scan(this.container);
+    this.syncBack();
     return this.container;
   }
 
-  private getDrillHtml(): string {
-    return `
-      <div class="dossier-card-slot"></div>
-    `;
+  private position(): { current: number; total: number } {
+    return { current: this.sessionDone + this.currentIndex + 1, total: this.sessionDone + this.currentList.length };
   }
 
-  private getDictionaryHtml(): string {
-    const totalItems = this.currentList.length;
-    const totalPages = Math.max(1, Math.ceil(totalItems / this.pageSize));
-    if (this.currentPage > totalPages) this.currentPage = totalPages;
-    const startIndex = (this.currentPage - 1) * this.pageSize;
-    const pageItems = this.currentList.slice(startIndex, startIndex + this.pageSize);
-    const endIndex = Math.min(startIndex + pageItems.length, totalItems);
+  private showDue(): void {
+    this.viewMode = 'drill';
+    this.fromLookup = false;
+    this.searchQuery = '';
+    this.activeCategory = 'ALL';
+    this.filterCards();
+  }
 
-    return `
-      <div class="lexicon-table-container">
-        <div class="lexicon-table-header-info">
-          <span class="telemetry-label" style="white-space: nowrap;">${t('colloc.archive_entries', { total: totalItems })}</span>
-          <span class="telemetry-label" style="white-space: nowrap;">· ${totalItems > 0 ? startIndex + 1 : 0}–${endIndex} / ${totalItems}</span>
-        </div>
-        <div class="lexicon-table-scroll-wrapper">
-          <table class="lexicon-table">
-            <thead>
-              <tr>
-                <th style="width: 60px; text-align: center;">#</th>
-                <th>${t('colloc.collocation_phrase')}</th>
-                <th style="width: 110px;">${t('colloc.th_category', undefined, 'CATEGORY')}</th>
-                <th>${t('colloc.vietnamese_header')}</th>
-                <th style="width: 80px; text-align: center;">${t('colloc.th_audio', undefined, 'AUDIO')}</th>
-                <th style="width: 110px; text-align: center;">${t('colloc.th_srs_status', undefined, 'SRS STATUS')}</th>
-                <th style="width: 80px; text-align: center;">${t('colloc.th_practice', undefined, 'PRACTICE')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${pageItems.length === 0 ? `
-                <tr>
-                  <td colspan="7" class="lexicon-empty-cell">
-                    <div class="app-illustration-wrap" style="margin-bottom: var(--space-8, 8px);">
-                      ${illustration('no-data', { size: 'empty', ariaLabel: t('colloc.empty_records', undefined, 'Zero records match query') })}
-                    </div>
-                    <div class="telemetry-label">${t('colloc.empty_records', undefined, 'Zero records match query')}</div>
-                    <p>${t('colloc.empty_desc', undefined, 'No collocation entries found matching the filter criteria.')}</p>
-                  </td>
-                </tr>
-              ` : pageItems.map(item => {
-                const srsState = StorageManager.getCardState(item.id);
-                let statusBadge: 'NEW' | 'REVIEW' | 'MASTERED' = 'NEW';
-                if (srsState) {
-                  statusBadge = srsState.repetitions >= 3 ? 'MASTERED' : 'REVIEW';
-                }
-                return `
-                  <tr class="lexicon-row" data-id="${item.id}">
-                    <td class="lexicon-col-index">${String(item.index).padStart(4, '0')}</td>
-                    <td class="lexicon-col-phrase"><strong>${this.escapeHtml(item.phrase)}</strong></td>
-                    <td class="lexicon-col-cat"><span class="colloc-cat-badge cat-${item.category.toLowerCase()}">${t(`category.${item.category.toLowerCase()}`)}</span></td>
-                    <td class="lexicon-col-vn">${this.escapeHtml(item.vietnamese)}${item.example ? `<div class="colloc-example">${this.escapeHtml(item.example)}</div>` : ''}</td>
-                    <td class="lexicon-col-audio">
-                      <button class="hud-btn btn-speak-colloc" data-phrase="${this.escapeHtml(item.phrase)}" title="${t('colloc.listen_title', { phrase: item.phrase }, `Listen to pronunciation [${item.phrase}]`)}" aria-label="${t('action.pronounce', undefined, 'Listen to pronunciation')}">${icon('volume')}</button>
-                    </td>
-                    <td class="lexicon-col-status">
-                      <span class="colloc-status-badge status-${statusBadge.toLowerCase()}">${t('card.status_' + statusBadge.toLowerCase(), undefined, statusBadge)}</span>
-                    </td>
-                    <td class="lexicon-col-drill">
-                      <button class="hud-btn btn-drill-row" data-id="${item.id}" title="${t('action.practice')}">${t('colloc.drill_btn')}</button>
-                    </td>
-                  </tr>
-                `;
-              }).join('')}
-            </tbody>
-          </table>
-        </div>
-        <div class="lexicon-pagination-bar">
-          <button class="hud-btn page-btn-prev" ${this.currentPage <= 1 ? 'disabled' : ''}>${icon('arrowLeft')} ${t('colloc.prev_50')}</button>
-          <span class="telemetry-value page-indicator">${t('colloc.page_info', { current: this.currentPage, total: totalPages })} (${totalItems > 0 ? startIndex + 1 : 0}–${endIndex} / ${totalItems})</span>
-          <button class="hud-btn page-btn-next" ${this.currentPage >= totalPages ? 'disabled' : ''}>${t('colloc.next_50')} ${icon('arrowRight')}</button>
-        </div>
+  private openLookup(): void {
+    if (this.viewMode === 'dictionary') return;
+    this.viewMode = 'dictionary';
+    this.filterCards();
+    this.render();
+  }
+
+  /** Shown in the title bar: looking a phrase up. */
+  public titleAction(): TitleAction {
+    return { icon: 'search', label: t('colloc.lookup'), onTap: () => this.openLookup() };
+  }
+
+  /** One step back inside this screen: topic cards -> lookup list -> due cards. */
+  public handleBack(): boolean {
+    if (this.viewMode === 'dictionary') this.showDue();
+    else if (this.fromLookup) {
+      this.fromLookup = false;
+      this.viewMode = 'dictionary';
+      this.filterCards();
+    } else return false;
+    this.render();
+    return true;
+  }
+
+  private syncBack(): void {
+    if (this.viewMode === 'dictionary' || this.fromLookup) backStack.push('colloc-lookup', () => this.handleBack());
+    else backStack.remove('colloc-lookup');
+    const action = document.querySelector<HTMLElement>('.ios-title-action');
+    if (action) action.hidden = this.viewMode === 'dictionary';
+  }
+
+  private renderLookup(): void {
+    const total = (collocationsData as CollocationItem[]).length.toLocaleString();
+    const hasTopic = this.activeCategory !== 'ALL';
+    this.container.innerHTML = `
+      <div class="lookup-bar">
+        <input type="search" class="dossier-search-input" aria-label="${t('colloc.search_aria', undefined, 'Search collocations')}" placeholder="${t('colloc.search_count', { total })}" value="${this.escapeHtml(this.searchQuery)}" />
+        <button type="button" class="hud-btn lookup-topic${hasTopic ? ' active' : ''}" aria-label="${t('common.filter', undefined, 'Filter')}: ${categoryName(this.activeCategory)}">${icon('sliders', 20)}</button>
       </div>
+      ${hasTopic ? `<button type="button" class="ui-primary-cta lookup-practise">${t('colloc.practise_topic', { topic: categoryName(this.activeCategory) })}</button>` : ''}
+      <ul class="lookup-list"></ul>
     `;
-  }
+    this.renderRows();
+    MotionEngine.riseIn(this.container.querySelectorAll('.lookup-row'), 12);
 
-  private bindEvents(): void {
-    // View mode toggle buttons
-    const viewButtons = this.container.querySelectorAll('.view-toggle-btn');
-    viewButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const mode = (btn as HTMLElement).dataset.view as CollocationViewMode;
-        if (mode && mode !== this.viewMode) {
-          this.viewMode = mode;
-          if (this.viewMode === 'dictionary' && this.activeCategory === 'DUE') {
-            this.activeCategory = 'ALL';
-          }
-          this.filterCards();
-          this.render();
-        }
-      });
+    this.container.querySelector<HTMLInputElement>('.dossier-search-input')?.addEventListener('input', (e) => {
+      this.searchQuery = (e.target as HTMLInputElement).value;
+      this.filterCards();
+      this.renderRows();
     });
-
-    // Category tabs
-    this.container.querySelector('.btn-colloc-filter-pill')?.addEventListener('click', () => {
+    this.container.querySelector('.lookup-topic')?.addEventListener('click', () => {
       AudioSynthesizer.play('click');
-      const cats = [
-        ...(this.viewMode === 'drill' ? [{ id: 'DUE', label: t('colloc.srs_due') }] : []),
-        { id: 'ALL', label: t('category.all_categories') },
-        { id: 'CONVERSATION', label: t('category.conversation') },
-        { id: 'EVERYDAY', label: t('category.everyday') },
-        { id: 'BUSINESS', label: t('category.business') },
-        { id: 'ACADEMIC', label: t('category.academic') },
-        { id: 'IDIOMS', label: t('category.idioms') },
-      ];
       openBottomSheet({
         title: t('common.filter', undefined, 'Filter'),
-        items: cats.map(c => ({
-          id: c.id,
-          label: c.label,
-          active: this.activeCategory === c.id,
+        items: ['ALL', ...CATEGORIES].map(id => ({
+          id,
+          label: categoryName(id),
+          active: this.activeCategory === id,
           onSelect: () => {
-            this.activeCategory = c.id;
+            this.activeCategory = id;
             this.filterCards();
             this.render();
           },
         })),
       });
     });
-
-    // Search input
-    const searchInput = this.container.querySelector('.dossier-search-input') as HTMLInputElement;
-    searchInput?.addEventListener('input', (e) => {
-      this.searchQuery = (e.target as HTMLInputElement).value;
-      this.filterCards();
-      if (this.viewMode === 'drill') {
-        this.renderCurrentCard();
-      } else {
-        this.updateDictionaryView();
-      }
-    });
-  }
-
-  private updateDictionaryView(): void {
-    const total = (collocationsData as CollocationItem[]).length;
-    const summaryVal = this.container.querySelector('.lexicon-badge-summary .telemetry-value');
-    if (summaryVal) {
-      summaryVal.textContent = this.currentList.length !== total
-        ? t('colloc.filtered_count', { shown: this.currentList.length.toLocaleString(), total: total.toLocaleString() }, `${this.currentList.length.toLocaleString()} / ${total.toLocaleString()} matches`)
-        : t('colloc.total_count', { total: total.toLocaleString() });
-    }
-    const tableContainer = this.container.querySelector('.lexicon-table-container');
-    if (!tableContainer) return;
-
-    const temp = document.createElement('div');
-    temp.innerHTML = this.getDictionaryHtml();
-    const newContainer = temp.firstElementChild as HTMLElement;
-    if (newContainer) {
-      tableContainer.replaceWith(newContainer);
-      this.bindDictionaryTableEvents();
-    }
-  }
-
-  private bindDictionaryTableEvents(): void {
-    MotionEngine.riseIn(this.container.querySelectorAll('.lexicon-row'), 12);
-    const prevBtn = this.container.querySelector('.page-btn-prev');
-    const nextBtn = this.container.querySelector('.page-btn-next');
-
-    prevBtn?.addEventListener('click', () => {
-      if (this.currentPage > 1) {
-        this.currentPage--;
-        this.updateDictionaryView();
-      }
-    });
-
-    nextBtn?.addEventListener('click', () => {
-      const totalPages = Math.max(1, Math.ceil(this.currentList.length / this.pageSize));
-      if (this.currentPage < totalPages) {
-        this.currentPage++;
-        this.updateDictionaryView();
-      }
-    });
-
-    // Audio speak buttons
-    const speakBtns = this.container.querySelectorAll('.btn-speak-colloc');
-    speakBtns.forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const phrase = (btn as HTMLElement).dataset.phrase;
-        if (phrase) {
-          this.playAudio(phrase);
-        }
-      });
-    });
-
-    // Drill row buttons
-    const drillBtns = this.container.querySelectorAll('.btn-drill-row');
-    drillBtns.forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const cardId = (btn as HTMLElement).dataset.id;
-        if (cardId) {
-          this.jumpToDrill(cardId);
-        }
-      });
-    });
-  }
-
-  private jumpToDrill(cardId: string): void {
-    this.viewMode = 'drill';
-    const foundIndex = this.currentList.findIndex(item => item.id === cardId);
-    if (foundIndex >= 0) {
-      this.currentIndex = foundIndex;
-    } else {
-      this.activeCategory = 'ALL';
+    this.container.querySelector('.lookup-practise')?.addEventListener('click', () => {
       this.searchQuery = '';
-      this.filterCards();
-      const idx = this.currentList.findIndex(item => item.id === cardId);
-      this.currentIndex = idx >= 0 ? idx : 0;
+      this.startFromLookup();
+    });
+    // Rows are replaced on every search, so the list itself listens
+    this.container.querySelector('.lookup-list')?.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement;
+      const speak = target.closest<HTMLElement>('.btn-speak-colloc');
+      const open = target.closest<HTMLElement>('.btn-drill-row');
+      if (speak) this.playAudio(speak.dataset.phrase!);
+      else if (open) this.startFromLookup(open.dataset.id);
+      else if (target.closest('.lookup-more')) {
+        const firstNew = this.shownRows;
+        this.shownRows += PAGE_SIZE;
+        this.renderRows();
+        this.container.querySelectorAll<HTMLElement>('.btn-drill-row')[firstNew]?.focus({ preventScroll: true });
+      }
+    });
+  }
+
+  private renderRows(): void {
+    const list = this.container.querySelector('.lookup-list');
+    if (!list) return;
+    if (this.currentList.length === 0) {
+      list.innerHTML = `<li class="empty-state-notice">${this.emptyHtml()}</li>`;
+      return;
     }
+    list.innerHTML = this.currentList.slice(0, this.shownRows).map(item => `
+      <li class="lookup-row">
+        <button type="button" class="btn-drill-row" data-id="${item.id}">
+          <strong>${this.escapeHtml(item.phrase)}</strong>
+          <span>${this.escapeHtml(item.vietnamese)}</span>
+        </button>
+        <button type="button" class="btn-speak-colloc" data-phrase="${this.escapeHtml(item.phrase)}" aria-label="${t('colloc.listen_title', { phrase: this.escapeHtml(item.phrase) })}">${icon('volume', 20)}</button>
+      </li>
+    `).join('') + (this.currentList.length > this.shownRows
+      ? `<li><button type="button" class="hud-btn lookup-more">${t('colloc.show_more')}</button></li>`
+      : '');
+  }
+
+  private emptyHtml(): string {
+    return `
+      <div class="app-illustration-wrap" style="margin-bottom: var(--space-8, 8px);">
+        ${illustration('no-data', { size: 'empty', ariaLabel: t('colloc.empty_records', undefined, 'Zero records match query') })}
+      </div>
+      <p>${t('colloc.empty_desc', undefined, 'No collocation entries found matching the filter criteria.')}</p>
+    `;
+  }
+
+  /** Practise one run from the list, starting with the phrase that was tapped. */
+  private startFromLookup(cardId?: string): void {
+    this.viewMode = 'drill';
+    this.fromLookup = true;
+    this.filterCards(cardId);
     this.render();
+    window.scrollTo(0, 0);
   }
 
   private navigateCard(delta: number): void {
@@ -392,10 +258,6 @@ export class CollocationsDossier {
     }
     this.currentIndex = (this.currentIndex + delta + this.currentList.length) % this.currentList.length;
     this.renderCurrentCard();
-    const counter = this.container.querySelector('.card-counter');
-    if (counter) {
-      counter.textContent = t('colloc.counter', { current: this.currentIndex + 1, total: Math.max(1, this.currentList.length) }, `VAULT ${this.currentIndex + 1} / ${Math.max(1, this.currentList.length)}`);
-    }
   }
 
   private renderCurrentCard(): void {
@@ -405,40 +267,23 @@ export class CollocationsDossier {
 
     if (this.currentList.length === 0) {
       slot.innerHTML = `
-        <div class="empty-state-notice">
-          <div class="app-illustration-wrap" style="margin-bottom: var(--space-8, 8px);">
-            ${illustration('no-data', { size: 'empty', ariaLabel: t('colloc.empty_records', undefined, 'Zero records match query') })}
-          </div>
-          <div class="telemetry-label">${t('colloc.empty_records', undefined, 'Zero records match query')}</div>
-          <p>${t('colloc.empty_desc', undefined, 'No collocation entries found matching the filter criteria.')}</p>
-        </div>
+        <div class="empty-state-notice">${this.emptyHtml()}</div>
       `;
       return;
     }
 
     const item = this.currentList[this.currentIndex];
-    const srsState = StorageManager.getCardState(item.id);
-    let statusBadge: 'NEW' | 'REVIEW' | 'MASTERED' = 'NEW';
-    if (srsState) {
-      statusBadge = srsState.repetitions >= 3 ? 'MASTERED' : 'REVIEW';
-    }
 
     this.currentCardHandle = AtomicCard.create({
       id: item.id,
-      pillar: 'COLLOC',
-      category: `${t(`category.${item.category.toLowerCase()}`)} · ${item.cefrLevel}`,
-      indexStr: `${this.currentIndex + 1} / ${this.currentList.length}`,
-      statusBadge,
-      hideFrontRating: true,
+      position: this.position(),
       front: {
-        promptLabel: t('colloc.prompt_label', undefined, 'COLLOCATION // RECALL MEANING'),
         mainText: item.phrase
       },
       back: {
-        promptLabel: t('colloc.meaning_label', undefined, 'TARGET MEANING & USAGE'),
         vietnamese: item.vietnamese,
         example: item.example ? `“${this.escapeHtml(item.example)}”` : undefined,
-        subText: t(`category.${item.category.toLowerCase()}`)
+        subText: `${categoryName(item.category)} · ${item.cefrLevel}`
       },
       audioText: item.phrase,
       onRate: (rating: 'again' | 'good') => {
@@ -461,16 +306,18 @@ export class CollocationsDossier {
 
     const prevList = this.currentList;
     const prevIndex = this.currentIndex;
+    const prevDone = this.sessionDone;
     UndoManager.register(t('colloc.rated_undo', undefined, 'Collocation rated'), () => {
       StorageManager.undoReview(cardId, srsState);
       if (this.isStale || !this.container.isConnected || this.viewMode !== 'drill') return;
       this.currentList = prevList;
       this.currentIndex = prevIndex;
+      this.sessionDone = prevDone;
       this.navigateCard(0);
     });
 
     const item = this.currentList.find(i => i.id === cardId);
-    const levelToAdvance = (item?.cefrLevel as Cefr) || (this.activeLevel !== 'ALL' ? this.activeLevel : StorageManager.getSkillLevel('vocab'));
+    const levelToAdvance = (item?.cefrLevel as Cefr) || StorageManager.getSkillLevel('vocab');
 
     if (rating === 'good') {
       SkillTreeEngine.advanceBranchMastery('collocations', levelToAdvance, 5);
@@ -483,52 +330,32 @@ export class CollocationsDossier {
       return;
     }
 
-    // A due card leaves the queue once remembered; the batch ends when none are left
-    if (this.isDueQueue()) {
-      this.currentList = this.currentList.filter(i => i.id !== cardId);
-      if (this.currentList.length === 0) {
-        UndoManager.dismiss();
-        this.filterCards();
-        this.navigateCard(0);
-        if (this.onBatchComplete) {
-          SkillTreeEngine.advanceBranchMastery('collocations', levelToAdvance, 5);
-          this.onBatchComplete();
-        }
-        return;
-      }
+    // A card leaves the run once remembered; the run ends when none are left
+    this.currentList = this.currentList.filter(i => i.id !== cardId);
+    this.sessionDone += 1;
+    if (this.currentIndex >= this.currentList.length) this.currentIndex = 0;
+    if (this.currentList.length === 0) {
+      UndoManager.dismiss();
+      this.filterCards(); // the next run
       this.navigateCard(0);
+      if (this.onBatchComplete) {
+        SkillTreeEngine.advanceBranchMastery('collocations', levelToAdvance, 5);
+        this.onBatchComplete();
+      }
       return;
     }
-
-    // Auto advance to next card
-    this.navigateCard(1);
+    this.navigateCard(0);
   }
 
   public focusSearch(): void {
+    this.openLookup();
     const input = this.container.querySelector('.dossier-search-input') as HTMLInputElement;
     input?.focus();
     input?.select();
   }
 
   public handleGlobalKey(key: string): boolean {
-    if (this.viewMode === 'dictionary') {
-      if (key === 'ArrowRight' || key === 'PageDown') {
-        const totalPages = Math.max(1, Math.ceil(this.currentList.length / this.pageSize));
-        if (this.currentPage < totalPages) {
-          this.currentPage++;
-          this.updateDictionaryView();
-          return true;
-        }
-      }
-      if (key === 'ArrowLeft' || key === 'PageUp') {
-        if (this.currentPage > 1) {
-          this.currentPage--;
-          this.updateDictionaryView();
-          return true;
-        }
-      }
-      return false;
-    }
+    if (this.viewMode === 'dictionary') return false;
 
     if (key === 'ArrowRight' || key === 'l') {
       this.navigateCard(1);

@@ -36,8 +36,9 @@ function loadGuideModule({ reviews = 0, streak = 0, cockpit = false } = {}) {
     '../utils/icons': { icon: () => '' },
     './back-stack': { backStack: { push: () => {}, remove: () => {} } },
     './i18n': { t: (_k, _p, fallback) => fallback || _k },
-    './mobile-ui-kit': { openBottomSheet: () => () => {} },
+    './guide-screen': { renderGuideScreen: () => null },
     './gesture-kit': { attachWheelScrub: () => {} },
+    './mobile-ui-kit': { openBottomSheet: () => () => {} },
   };
 
   const mod = { exports: {} };

@@ -1,4 +1,5 @@
 import { AtomicCard } from '../core/atomic-card';
+import { openBottomSheet, TitleAction } from '../core/mobile-ui-kit';
 import { SRSEngine } from '../core/srs-engine';
 import { ProgressionEngine } from '../core/progression-engine';
 import { SkillTreeEngine } from '../core/skill-tree-engine';
@@ -113,63 +114,41 @@ export class VocabularyDossier {
   }
 
   /** Position within the whole session, counting the cards already remembered. */
-  private progress(): { current: number; total: number; pct: number } {
+  private progress(): { current: number; total: number } {
     const total = Math.max(1, this.sessionDone + this.currentList.length);
     const current = Math.min(total, this.sessionDone + this.currentIndex + 1);
-    return { current, total, pct: Math.round((this.sessionDone / total) * 100) };
+    return { current, total };
   }
 
   public render(): HTMLElement {
     if (this.isStale) this.filterDeck();
-    const modes = this.modesAtLevel();
-    const { current, total: totalCount, pct: progressPct } = this.progress();
-
-    this.container.innerHTML = `
-      <div class="vocab-apple-header">
-        ${modes.length > 1 ? `
-        <!-- Segmented Mode Control -->
-        <div class="vocab-segmented-control" role="tablist" aria-label="${t('vocab.title')}">
-          ${modes.map(m => `
-            <button class="vocab-seg-btn mode-tab ${this.activeMode === m ? 'is-active' : ''}" data-mode="${m}" role="tab" aria-selected="${this.activeMode === m}">
-              ${getModeLabel(m)}
-            </button>
-          `).join('')}
-        </div>
-        ` : ''}
-
-        <!-- Progress Strip -->
-        <div class="vocab-meta-bar">
-          <div class="vocab-progress-badge">
-            <span class="vocab-count-indicator"><strong class="card-counter">${t('vocab.card_counter', { current, total: totalCount })}</strong></span><span class="vocab-counter-divider" style="opacity: 0.4; margin: 0 6px;">·</span><span class="streak-counter">${t('vocab.reviewed_count', { count: this.reviewCountInRun })}</span>
-          </div>
-        </div>
-
-        <!-- Hairline Progress Bar -->
-        <div class="vocab-progress-track" role="progressbar" aria-valuenow="${progressPct}" aria-valuemin="0" aria-valuemax="100">
-          <div class="vocab-progress-fill" style="width: ${progressPct}%;"></div>
-        </div>
-      </div>
-
-      <!-- Flashcard Slot -->
-      <div class="dossier-card-slot"></div>
-    `;
-
-    this.bindEvents();
+    this.container.innerHTML = `<div class="dossier-card-slot"></div>`;
     this.renderCurrentCard();
     return this.container;
   }
 
-  private bindEvents(): void {
-    // Mode tabs
-    const modeTabs = this.container.querySelectorAll('.mode-tab');
-    modeTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        this.activeMode = (tab as HTMLElement).dataset.mode as VocabMode;
-        AudioSynthesizer.play('click');
-        this.filterDeck();
-        this.render();
-      });
-    });
+  /** Shown in the title bar: the word sets of this level. */
+  public titleAction(): TitleAction | null {
+    const modes = this.modesAtLevel();
+    if (modes.length < 2) return null;
+    const label = t('vocab.choose_set');
+    return {
+      icon: 'layers',
+      label,
+      onTap: () => openBottomSheet({
+        title: label,
+        items: modes.map(m => ({
+          id: m,
+          label: getModeLabel(m),
+          active: this.activeMode === m,
+          onSelect: () => {
+            this.activeMode = m;
+            this.filterDeck();
+            this.render();
+          }
+        }))
+      })
+    };
   }
 
   private navigateCard(delta: number): void {
@@ -178,24 +157,6 @@ export class VocabularyDossier {
     this.activeRemindCard = null; // Clear surprise status on manual step
     this.currentIndex = (this.currentIndex + delta + this.currentList.length) % this.currentList.length;
     this.renderCurrentCard();
-    this.updateProgressCounters();
-  }
-
-  private updateProgressCounters(): void {
-    const { current, total, pct } = this.progress();
-    const counter = this.container.querySelector('.card-counter');
-    if (counter) {
-      counter.textContent = t('vocab.card_counter', { current, total });
-    }
-    const streakEl = this.container.querySelector('.streak-counter');
-    if (streakEl) {
-      streakEl.textContent = t('vocab.reviewed_count', { count: this.reviewCountInRun });
-    }
-    const fill = this.container.querySelector('.vocab-progress-fill') as HTMLElement | null;
-    if (fill) {
-      fill.style.width = `${pct}%`;
-      fill.parentElement?.setAttribute('aria-valuenow', String(pct));
-    }
   }
 
   private escapeHtml(raw: any): string {
@@ -223,18 +184,7 @@ export class VocabularyDossier {
     }
 
     const item = this.activeRemindCard || this.currentList[this.currentIndex];
-    const isRemind = !!this.activeRemindCard;
 
-    const srsState = StorageManager.getCardState(item.id);
-    let statusBadge: 'NEW' | 'REVIEW' | 'MASTERED' = 'NEW';
-    if (srsState) {
-      statusBadge = srsState.repetitions >= 3 ? 'MASTERED' : 'REVIEW';
-    }
-
-    let categoryLabel = `${getModeLabel(item.mode)} · ${item.cefrLevel}`;
-    if (isRemind) {
-      categoryLabel = t('vocab.surprise_remind');
-    }
 
     const b = item.breakdown || {};
     const asList = (value: unknown): string[] =>
@@ -277,18 +227,12 @@ export class VocabularyDossier {
 
     this.currentCardHandle = AtomicCard.create({
       id: item.id,
-      pillar: 'VOCAB',
-      category: categoryLabel,
-      indexStr: `${this.progress().current} / ${this.progress().total}`,
-      statusBadge,
-      hideFrontRating: true,
+      position: this.progress(),
       front: {
-        promptLabel: isRemind ? t('vocab.engram_check', undefined, 'RETRIEVAL ENGRAM CHECK') : t('vocab.prompt_label', undefined, 'CHALLENGE · RECALL & DECONSTRUCT'),
         mainText: item.wordOrChunk,
         subText: item.contextSentence
       },
       back: {
-        promptLabel: t('vocab.semantic_matrix', undefined, 'SEMANTIC MATRIX & MORPHOLOGY'),
         definition: item.definition,
         vietnamese: item.vietnamese,
         subText: backSubText,
@@ -326,7 +270,6 @@ export class VocabularyDossier {
       this.sessionDone = prevDone;
       this.activeRemindCard = prevRemind;
       this.renderCurrentCard();
-      this.updateProgressCounters();
     });
 
     this.reviewCountInRun += 1;
@@ -340,7 +283,6 @@ export class VocabularyDossier {
     if (rating === 'again' && !this.activeRemindCard) {
       this.currentList = SRSEngine.requeue(this.currentList, this.currentIndex);
       this.renderCurrentCard();
-      this.updateProgressCounters();
       return;
     }
 
@@ -379,14 +321,12 @@ export class VocabularyDossier {
           this.activeRemindCard = remindCandidate;
           AudioSynthesizer.play('remind-drop');
           this.renderCurrentCard();
-          this.updateProgressCounters();
           return;
         }
       }
     }
 
     this.renderCurrentCard();
-    this.updateProgressCounters();
   }
 
   public handleGlobalKey(key: string): boolean {

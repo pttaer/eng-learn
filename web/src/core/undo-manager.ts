@@ -71,15 +71,15 @@ class UndoManagerSingleton {
     if (!this.containerEl) {
       this.containerEl = document.createElement('div');
       this.containerEl.className = 'apple-toast-undo';
+      this.containerEl.setAttribute('role', 'status');
       document.body.appendChild(this.containerEl);
     }
 
     this.containerEl.innerHTML = `
       <div class="apple-toast-content">
         <span class="apple-toast-text">${escapeHtml(message)}</span>
-        <button type="button" class="apple-toast-btn" aria-label="${t('common.undo_action', undefined, 'Undo action')}">
-          <span>${t('common.undo', undefined, 'Undo')}</span>
-          <kbd>Z</kbd>
+        <button type="button" class="apple-toast-btn" aria-keyshortcuts="Z" aria-label="${t('common.undo_action', undefined, 'Undo action')}">
+          ${t('common.undo', undefined, 'Undo')}
         </button>
       </div>
       <div class="apple-toast-progress" style="animation-duration: ${timeoutMs}ms"></div>

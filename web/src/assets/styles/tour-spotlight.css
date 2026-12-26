@@ -455,9 +455,9 @@
 .tour-card-btn.primary,
 .tour-btn-next,
 .tour-card-actions .ctrl-primary {
-  background: var(--accent-gold);
-  border-color: var(--accent-gold);
-  color: var(--bg-canvas, #080a0f);
+  background: var(--cta-bg);
+  border-color: var(--cta-bg);
+  color: var(--cta-fg);
   font-weight: 700;
   box-shadow: 0 2px 8px color-mix(in srgb, var(--accent-gold) 35%, transparent);
 }

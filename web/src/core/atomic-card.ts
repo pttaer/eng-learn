@@ -1,3 +1,4 @@
+import { SlashMotion } from './slash-motion';
 import { icon } from '../utils/icons';
 import { AudioSynthesizer } from './audio-synthesizer';
 import { HapticEngine } from './haptic-engine';
@@ -6,35 +7,28 @@ import { t } from './i18n';
 
 export interface AtomicCardConfig {
   id: string;
-  pillar: string;
-  category: string;
-  indexStr: string;
-  statusBadge: 'NEW' | 'REVIEW' | 'MASTERED';
+  /** Place of this card in the session, counted from 1 */
+  position: { current: number; total: number };
   front: {
-    promptLabel?: string;
     mainText?: string;
     subText?: string;
-    phoneticText?: string;
-    pacingHint?: string;
+    /** The question of a custom front; shown in the colour field above customContent */
+    ask?: HTMLElement;
     customContent?: HTMLElement;
   };
   back: {
-    promptLabel?: string;
-    mainText?: string;
     subText?: string;
-    explanation?: string;
-    formula?: string;
     ipa?: string;
     definition?: string;
     vietnamese?: string;
     example?: string;
-    morphology?: string;
+    /** Shown in the colour field above the answer; without it the field repeats front.mainText */
+    ask?: HTMLElement;
     customContent?: HTMLElement;
   };
   audioText?: string;
   /** Replaces the default reading of audioText, e.g. for dialogues with several voices */
   onSpeak?: () => void;
-  hideFrontRating?: boolean;
   onRate?: (rating: 'again' | 'good') => void;
   onFlip?: (isFlipped: boolean) => void;
 }
@@ -60,7 +54,10 @@ export class AtomicCard {
     container.id = `card-${config.id}`;
     container.setAttribute('role', 'region');
     container.setAttribute('aria-roledescription', 'flashcard');
-    container.setAttribute('aria-label', `${config.pillar} Drill: ${config.category} ${config.indexStr}`);
+    const { current, total } = config.position;
+    container.setAttribute('aria-label', t('vocab.card_counter', { current, total }));
+    // A bare word or phrase fills the screen; prompts with their own controls keep their natural height
+    if (!config.front.customContent) container.classList.add('is-recall');
     container.tabIndex = 0;
 
     const flipper = document.createElement('div');
@@ -108,6 +105,7 @@ export class AtomicCard {
         AcousticHaptics.tap();
         AudioSynthesizer.play('click');
       }
+      SlashMotion.stamp(rating === 'good' ? t('card.remembered', undefined, 'Got it') : t('card.again', undefined, 'Again'), rating);
       if (config.onRate) {
         config.onRate(rating);
       }
@@ -120,31 +118,22 @@ export class AtomicCard {
     faceFront.className = 'card-face card-face-front face-front';
     faceFront.setAttribute('aria-hidden', 'false');
 
-    const statusLabel = config.statusBadge === 'NEW' 
-      ? t('card.status_new', undefined, 'NEW')
-      : (config.statusBadge === 'REVIEW' ? t('card.status_review', undefined, 'REVIEW') : t('card.status_mastered', undefined, 'MASTERED'));
-
-    // Header Zone
-    const frontHeader = document.createElement('div');
-    frontHeader.className = 'card-header-bar card-header-hud';
-    frontHeader.innerHTML = `
-      <div class="card-meta-left header-left">
-        <span class="telemetry-badge">${t('card.pillar.' + config.pillar.toLowerCase(), undefined, config.pillar)} · ${t('card.cat.' + config.category.toLowerCase().replace(/[^a-z0-9]+/g, '_'), undefined, config.category)}</span>
-        <span class="card-badge-status card-status-badge">${statusLabel}</span>
-      </div>
-      <div class="card-meta-right header-right">
-        <span class="card-index-counter">${config.indexStr}</span>
-        ${config.audioText ? `<button type="button" class="card-audio-btn btn-audio-speak" aria-label="${t('card.audio_aria', undefined, 'Listen to pronunciation of prompt')}" title="${t('card.audio_title', undefined, 'Listen (P)')}">${icon('volume')} <span class="audio-label">${t('card.audio', undefined, 'AUDIO')}</span></button>` : ''}
-      </div>
-    `;
-
-    if (config.audioText) {
-      const audioBtn = frontHeader.querySelector('.card-audio-btn') as HTMLButtonElement;
-      audioBtn?.addEventListener('click', (e) => {
+    // One header for both faces: how far along, and the sound
+    const buildHeader = (): HTMLElement => {
+      const header = document.createElement('div');
+      header.className = 'card-header-bar card-header-hud';
+      header.innerHTML = `
+        <span class="card-progress" aria-hidden="true"><i style="width: ${Math.round(((current - 1) / Math.max(1, total)) * 100)}%"></i></span>
+        <span class="card-index-counter">${current}/${total}</span>
+        ${config.audioText ? `<button type="button" class="card-audio-btn btn-audio-speak" aria-label="${t('card.audio_aria', undefined, 'Listen to pronunciation of prompt')}">${icon('volume')}</button>` : ''}
+      `;
+      header.querySelector('.card-audio-btn')?.addEventListener('click', (e) => {
         e.stopPropagation();
         config.onSpeak ? config.onSpeak() : speakText(config.audioText!);
       });
-    }
+      return header;
+    };
+    const frontHeader = buildHeader();
 
     // Body Content Zone
     const frontBody = document.createElement('div');
@@ -152,11 +141,12 @@ export class AtomicCard {
     if (config.front.customContent) {
       frontBody.appendChild(config.front.customContent);
     } else {
+      const mainText = config.front.mainText || '';
+      // The longest word decides the size, so a long one shrinks instead of breaking
+      const longest = Math.max(1, ...mainText.replace(/<[^>]*>/g, '').split(/\s+/).map(w => w.length));
       frontBody.innerHTML = `
-        <div class="card-prompt-label">${config.front.promptLabel || t('card.challenge_prompt', undefined, 'CHALLENGE // PROMPT')}</div>
-        <div class="card-main-text card-stimulus-text">${config.front.mainText || ''}</div>
+        <div class="card-main-text card-stimulus-text" style="--longest-word: ${longest}">${mainText}</div>
         ${config.front.subText ? `<div class="card-sub-text card-context-text">${config.front.subText}</div>` : ''}
-        ${config.front.phoneticText ? `<div class="card-ipa-text card-phonetic-text">${config.front.phoneticText}</div>` : ''}
       `;
     }
 
@@ -171,6 +161,14 @@ export class AtomicCard {
       doFlip();
     });
 
+    const askField = (header: HTMLElement, ask: HTMLElement): HTMLElement => {
+      const field = document.createElement('div');
+      field.className = 'ask-field';
+      field.append(header, ask);
+      ask.addEventListener('click', () => doFlip());
+      return field;
+    };
+
     // Body click flips card (unless user clicked on interactive elements)
     frontBody.addEventListener('click', (e) => {
       const target = e.target as HTMLElement;
@@ -178,7 +176,7 @@ export class AtomicCard {
       doFlip();
     });
 
-    faceFront.appendChild(frontHeader);
+    faceFront.appendChild(config.front.ask ? askField(frontHeader, config.front.ask) : frontHeader);
     faceFront.appendChild(frontBody);
     faceFront.appendChild(frontDock);
 
@@ -190,89 +188,27 @@ export class AtomicCard {
     faceBack.className = 'card-face card-face-back face-back';
     faceBack.setAttribute('aria-hidden', 'true');
 
-    const backHeader = document.createElement('div');
-    backHeader.className = 'card-header-bar card-header-hud';
-    backHeader.innerHTML = `
-      <div class="card-meta-left header-left">
-        <span class="telemetry-badge">${t('card.pillar.' + config.pillar.toLowerCase(), undefined, config.pillar)} · ${t('card.resolution', undefined, 'RESOLUTION')}</span>
-      </div>
-      <div class="card-meta-right header-right">
-        <span class="card-index-counter">${config.indexStr}</span>
-        ${config.audioText ? `<button type="button" class="card-audio-btn btn-audio-speak" aria-label="${t('card.audio_aria', undefined, 'Listen to pronunciation of prompt')}" title="${t('card.audio_title', undefined, 'Listen (P)')}">${icon('volume')} <span class="audio-label">${t('card.audio', undefined, 'AUDIO')}</span></button>` : ''}
-      </div>
-    `;
+    const backHeader = buildHeader();
 
-    if (config.audioText) {
-      const audioBtn = backHeader.querySelector('.card-audio-btn') as HTMLButtonElement;
-      audioBtn?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        config.onSpeak ? config.onSpeak() : speakText(config.audioText!);
-      });
-    }
+    // The answer side keeps what was asked in view
+    const recallAsk = document.createElement('div');
+    recallAsk.innerHTML = `
+      ${config.front.mainText ? `<div class="card-main-text${config.front.customContent ? '' : ' card-stimulus-text'}">${config.front.mainText}</div>` : ''}
+      ${config.back.ipa ? `<div class="card-ipa-text card-phonetic-text">${config.back.ipa}</div>` : ''}
+    `;
 
     const backBody = document.createElement('div');
     backBody.className = 'card-body card-content-slot';
     if (config.back.customContent) {
       backBody.appendChild(config.back.customContent);
     } else {
-      const hasStructured = Boolean(config.back.definition || config.back.vietnamese || config.back.example);
-      let backHtml = `<div class="card-prompt-label">${config.back.promptLabel || t('card.resolution_translation', undefined, 'RESOLUTION // TRANSLATION')}</div>`;
-
-      if (hasStructured) {
-        if (config.back.ipa) {
-          backHtml += `<div class="card-ipa-text card-phonetic-text">${config.back.ipa}</div>`;
-        }
-        if (config.back.definition) {
-          backHtml += `
-            <div class="card-definition-box">
-              <span class="telemetry-label">${t('card.definition', undefined, 'DEFINITION')}</span>
-              <p class="card-definition-text">${config.back.definition}</p>
-            </div>
-          `;
-        }
-        if (config.back.vietnamese) {
-          backHtml += `
-            <div class="card-vietnamese-box">
-              <span class="telemetry-label">${t('feedback.vietnamese_translation', undefined, 'VIETNAMESE EQUIVALENT')}</span>
-              <p class="card-vietnamese-text">${config.back.vietnamese}</p>
-            </div>
-          `;
-        }
-        if (config.back.example) {
-          backHtml += `
-            <div class="card-example-box">
-              <span class="telemetry-label">${t('card.example', undefined, 'CONTEXT EXAMPLE')}</span>
-              <p class="card-example-text">${config.back.example}</p>
-            </div>
-          `;
-        }
-        if (config.back.explanation) {
-          backHtml += `<div class="card-explanation">${config.back.explanation}</div>`;
-        }
-        if (config.back.subText) {
-          backHtml += `<div class="card-sub-text card-morphology-box">${config.back.subText}</div>`;
-        }
-      } else {
-        const raw = config.back.mainText || '';
-        const vnMatch = raw.split(/\n\n(?=(?:Vietnamese|Tiếng Việt|🇻🇳):?)/i);
-        if (vnMatch.length > 1) {
-          backHtml += `
-            <div class="card-definition-box">
-              <p class="card-definition-text">${vnMatch[0]}</p>
-            </div>
-            <div class="card-vietnamese-box">
-              <p class="card-vietnamese-text">${vnMatch.slice(1).join('\n\n')}</p>
-            </div>
-          `;
-        } else {
-          backHtml += `<div class="card-main-text card-resolution-text">${raw}</div>`;
-        }
-        if (config.back.ipa) backHtml += `<div class="card-ipa-text">${config.back.ipa}</div>`;
-        if (config.back.explanation) backHtml += `<div class="card-explanation">${config.back.explanation}</div>`;
-        if (config.back.subText) backHtml += `<div class="card-sub-text card-morphology-box">${config.back.subText}</div>`;
-      }
-
-      backBody.innerHTML = backHtml;
+      const { definition, vietnamese, example, subText } = config.back;
+      backBody.innerHTML = `
+        ${vietnamese ? `<p class="card-vietnamese-box card-vietnamese-text">${vietnamese}</p>` : ''}
+        ${definition ? `<p class="card-definition-box card-definition-text">${definition}</p>` : ''}
+        ${example ? `<p class="card-example-box card-example-text">${example}</p>` : ''}
+        ${subText ? `<div class="card-sub-text card-morphology-box">${subText}</div>` : ''}
+      `;
     }
 
     const backDock = document.createElement('div');
@@ -310,7 +246,7 @@ export class AtomicCard {
       doFlip();
     });
 
-    faceBack.appendChild(backHeader);
+    faceBack.appendChild(askField(backHeader, config.back.ask ?? recallAsk));
     faceBack.appendChild(backBody);
     faceBack.appendChild(backDock);
 
@@ -533,6 +469,7 @@ export class AtomicCard {
     container.addEventListener('click', suppressClickAfterDrag, true);
     container.addEventListener('keydown', onCardKeyDown);
 
+    SlashMotion.dealCard(wrapper);
     return {
       element: wrapper,
       flip: doFlip,
