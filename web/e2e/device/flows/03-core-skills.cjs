@@ -88,10 +88,12 @@ module.exports = async function runFlow03(ctx) {
     await ctx.navigateHash('#listen');
     await sleep(500);
     await ctx.clickSelector('.btn-play-audio', 250);
-    await ctx.clickSelector('.mode-tab[data-mode="cloze"]', 350);
-    const clozeActive = await page.evaluate(() => Boolean(document.querySelector('.btn-cloze-play')));
-    await ctx.clickSelector('.btn-speed[data-speed="0.8"]', 200);
-    const speedActive = await page.evaluate(() => document.querySelector('.btn-speed[data-speed="0.8"]')?.classList.contains('active-speed'));
+    await ctx.clickSelector('.btn-listen-mode-pill', 350);
+    await ctx.clickSelector('.ui-sheet-item:nth-of-type(3)', 350);
+    const clozeActive = await page.evaluate(() => Boolean(document.querySelector('.cloze-gap-input')));
+    await ctx.clickSelector('.btn-listen-speed', 350);
+    await ctx.clickSelector('.ui-sheet-item:nth-of-type(1)', 200);
+    const speedActive = await page.evaluate(() => document.querySelector('.btn-listen-speed')?.textContent === '0.8x');
     await ctx.clickSelector('.btn-cloze-hint', 200);
     await ctx.clickSelector('.btn-cloze-reset', 200);
     const probe = await ctx.probeLayoutAndTokens();
@@ -143,8 +145,7 @@ module.exports = async function runFlow03(ctx) {
       hasAndroidTTS: typeof window.AndroidTTS !== 'undefined',
       hasSpeechSynth: typeof window.speechSynthesis !== 'undefined',
     }));
-    await ctx.clickSelector('.btn-play-audio, .btn-cloze-play', 300);
-    await ctx.clickSelector('.btn-speed[data-speed="1.2"], .btn-speed', 200);
+    await ctx.clickSelector('.btn-play-audio', 300);
     await ctx.navigateHash('#speak');
     await sleep(350);
     await ctx.clickSelector('.btn-play-model, .btn-speak-sample, .dossier-speaking button', 300);

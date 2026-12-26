@@ -1,12 +1,10 @@
 import { StorageManager } from '../utils/storage';
-import { icon } from '../utils/icons';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { MotionEngine } from '../core/motion-engine';
 import { ScrollAffordance } from '../core/scroll-affordance';
 import { Cefr } from '../core/cefr';
 import habitsData from '../assets/data/habits.json';
 import { t, getLocale } from '../core/i18n';
-import { illustration } from '../utils/illustrations';
 import { attachHorizontalSwipe } from '../core/gesture-kit';
 
 export interface HabitDay {
@@ -68,42 +66,16 @@ export class MissionLog {
 
   public render(): HTMLElement {
     this.container.innerHTML = `
-      <!-- Habits Roadmap Hero Banner -->
-      <div class="app-hero-banner habits-hero-banner" style="margin-bottom: var(--space-12, 12px);">
-        <div class="app-hero-banner-content">
-          <span class="telemetry-label" style="color: var(--accent-gold); font-size: var(--font-kicker); font-weight: 700;">
-            ${t('habits.kicker', undefined, 'HABITS · LEARNING ROADMAP')}
-          </span>
-          <h2 style="margin: 0; font-size: var(--font-h3, 16px); font-weight: 700; color: var(--ink-primary); line-height: 1.3;">
-            ${t('habits.hero_title', undefined, 'Daily Practice & Habit Missions')}
-          </h2>
-          <div style="font-size: var(--font-kicker); color: var(--ink-secondary); display: flex; gap: 8px; flex-wrap: wrap;">
-            <span>${t('habits.level_label', undefined, 'LEVEL:')} ${this.activeLevel}</span>
-            <span>•</span>
-            <span class="active-day-indicator">${t('habits.day_indicator', { current: this.activeDayIndex + 1, total: 30 }, `DAY ${this.activeDayIndex + 1} / 30`)}</span>
-          </div>
-        </div>
-        <div class="app-hero-banner-art">
-          ${illustration('to-the-stars', { size: 'banner', ariaLabel: t('habits.kicker', undefined, 'Habits Roadmap') })}
-        </div>
-      </div>
-
       <div class="mission-log-main">
         <!-- Day Picker Bar -->
         <div class="day-picker-track"></div>
         <!-- Active Day Card Slot -->
         <div class="mission-day-card-slot"></div>
       </div>
-      <div class="dossier-nav-bar">
-        <button type="button" class="hud-btn nav-btn-prev-day">${icon('arrowLeft')} ${t('habits.prev_day', undefined, 'Prev Day')}</button>
-        <span class="telemetry-value active-day-indicator">${t('habits.day_indicator', { current: this.activeDayIndex + 1, total: 30 }, `DAY ${this.activeDayIndex + 1} / 30`)}</span>
-        <button type="button" class="hud-btn nav-btn-next-day">${t('habits.next_day', undefined, 'Next Day')} ${icon('arrowRight')}</button>
-      </div>
     `;
 
     this.renderDayPicker();
     this.renderActiveDayCard();
-    this.bindEvents();
 
     const daySlot = this.container.querySelector('.mission-day-card-slot') as HTMLElement | null;
     if (daySlot) {
@@ -177,21 +149,17 @@ export class MissionLog {
 
     const phaseKey = `habits.phase_week_${day.week}`;
     const localizedPhase = t(phaseKey, undefined, day.phase);
-    const weekText = t('habits.week_phase', { week: String(day.week).padStart(2, '0'), phase: localizedPhase }, `WEEK 0${day.week} · ${localizedPhase}`);
 
     slot.innerHTML = `
       <div class="mission-card">
         <div class="card-header-bar">
           <div class="card-meta-left" style="display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 auto;">
-            <span class="mission-phase-badge" style="min-width: 0;">${weekText}</span>
-            <span class="card-badge-status ${progress.completed ? 'badge-completed' : ''}">
-              ${progress.completed ? t('habits.status_completed', undefined, 'COMPLETED ✓') : t('habits.status_in_progress', undefined, 'IN PROGRESS')}
-            </span>
+            <span class="mission-phase-badge" style="min-width: 0;">${t('habits.day_indicator', { current: day.day, total: this.days.length }, `DAY ${day.day} / 30`)} · ${localizedPhase}</span>
+            ${progress.completed ? `<span class="card-badge-status badge-completed">${t('habits.status_completed', undefined, 'COMPLETED ✓')}</span>` : ''}
           </div>
         </div>
 
         <div class="mission-body">
-          <div class="card-prompt-label">${t('habits.daily_objective', undefined, 'DAILY OBJECTIVE')}</div>
           <div class="card-main-text" style="font-size: var(--font-h3); margin-bottom: 16px;">
             ${t('habits.day_title_' + day.day, undefined, day.title)}
           </div>
@@ -209,11 +177,7 @@ export class MissionLog {
           </div>
         </div>
 
-        <div class="card-bottom-dock">
-          <div class="mission-completion-stat">
-            <span class="telemetry-label">${t('habits.progress_label', undefined, 'PROGRESS:')}</span>
-            <span class="telemetry-value">${progress.completedTasks.length} / ${tasks.length} ${t('habits.tasks_label', undefined, 'TASKS')}</span>
-          </div>
+        <div class="card-bottom-dock" ${progress.completed ? '' : 'hidden'}>
           <div class="mission-actions">
             ${progress.completed ? `<span style="font-family: var(--font-mono); font-size: var(--font-kicker); font-weight: 700;">${t('habits.streak_registered', undefined, 'STREAK RECORDED ✓')}</span>` : ''}
           </div>
@@ -256,32 +220,7 @@ export class MissionLog {
       });
     });
 
-    const prev = this.container.querySelector<HTMLButtonElement>('.nav-btn-prev-day');
-    const next = this.container.querySelector<HTMLButtonElement>('.nav-btn-next-day');
-    if (prev) prev.disabled = this.activeDayIndex === 0;
-    if (next) next.disabled = this.activeDayIndex >= this.days.length - 1;
 
-    for (const indicator of this.container.querySelectorAll('.active-day-indicator')) {
-      indicator.textContent = t('habits.day_indicator', { current: this.activeDayIndex + 1, total: 30 }, `DAY ${this.activeDayIndex + 1} / 30`);
-    }
-  }
-
-  private bindEvents(): void {
-    this.container.querySelector('.nav-btn-prev-day')?.addEventListener('click', () => {
-      if (this.activeDayIndex > 0) {
-        this.activeDayIndex -= 1;
-        this.renderDayPicker();
-        this.renderActiveDayCard();
-      }
-    });
-
-    this.container.querySelector('.nav-btn-next-day')?.addEventListener('click', () => {
-      if (this.activeDayIndex < this.days.length - 1) {
-        this.activeDayIndex += 1;
-        this.renderDayPicker();
-        this.renderActiveDayCard();
-      }
-    });
   }
 
   public handleGlobalKey(key: string): boolean {

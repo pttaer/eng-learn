@@ -6,6 +6,7 @@
  * 3. De-Slop Studio (Anti-Template Paraphrase)
  */
 
+import { showFromTop } from '../utils/scroll-top';
 import {
   EscapePathEngine,
   ESCAPE_SPOTTING_BANK,
@@ -17,6 +18,7 @@ import { openBottomSheet } from '../core/mobile-ui-kit';
 import { attachSwipeCard } from '../core/gesture-kit';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { t } from '../core/i18n';
+import { Drafts } from '../utils/drafts';
 
 type EscapeMode = 'radar' | 'jigsaw' | 'deslop';
 
@@ -42,37 +44,20 @@ export function renderEscapePathPanel(): HTMLElement {
                 : t('escape.tab_deslop', { done: progress.paraphraseCompleted.length, total: ESCAPE_PARAPHRASE_BANK.length }, `3. Naturalness Studio (${progress.paraphraseCompleted.length}/${ESCAPE_PARAPHRASE_BANK.length})`);
   }
 
-  /** Shows a finished exercise in the header without redrawing the exercise and its feedback. */
+  /** Saves a finished exercise without redrawing it and its feedback. */
   function complete(kind: 'spotting' | 'jigsaw' | 'paraphrase', id: string, xp: number): void {
     EscapePathEngine.markCompleted(kind, id, xp);
-    const label = root.querySelector('.escape-mode-label');
-    const total = root.querySelector('.escape-xp');
-    if (label) label.textContent = modeLabel();
-    if (total) total.textContent = `XP: ${EscapePathEngine.getProgress().totalScore}`;
+    // The reason sits under the exercise: bring it on screen once it is drawn
+    requestAnimationFrame(() => root.querySelector('.radar-feedback-card, .jigsaw-feedback-card, .deslop-feedback-card')?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
   }
 
   function draw(): void {
     const progress = EscapePathEngine.getProgress();
-
     root.innerHTML = `
       <section class="escape-panel-card">
-        <div class="escape-head-row">
-          <div>
-            <span class="drill-kicker">${t('escape.kicker_cognitive', undefined, 'THE ESCAPE PATH')}</span>
-            <h3 class="escape-title">${t('escape.deprogramming_title', undefined, 'Breaking Mechanical Writing Habits')}</h3>
-          </div>
-          <div class="escape-telemetry-badge">
-            <span class="drill-mono escape-xp">XP: ${progress.totalScore}</span>
-          </div>
-        </div>
-
-        <p class="drill-note">
-          ${t('escape.intro_desc', undefined, 'Vietnamese learners often translate word-for-word from habit. The Escape Path helps break those habits through error spotting, natural chunk building, and rewriting.')}
-        </p>
-
         <div class="escape-mode-bar">
           <button type="button" class="ui-filter-pill btn-escape-mode-pill" style="width: 100%; justify-content: space-between;">
-            <span class="escape-mode-label">${modeLabel()}</span>
+            <span class="escape-mode-label">${modeLabel().replace(/\s*\([^)]*\)$/, '')}</span>
             <span>▾</span>
           </button>
         </div>
@@ -91,19 +76,19 @@ export function renderEscapePathPanel(): HTMLElement {
             id: 'radar',
             label: t('escape.tab_radar', { done: progress.spottingCompleted.length, total: ESCAPE_SPOTTING_BANK.length }, `1. Calque Radar (${progress.spottingCompleted.length}/${ESCAPE_SPOTTING_BANK.length})`),
             active: currentMode === 'radar',
-            onSelect: () => { currentMode = 'radar'; draw(); },
+            onSelect: () => { currentMode = 'radar'; draw(); showFromTop(root); },
           },
           {
             id: 'jigsaw',
             label: t('escape.tab_jigsaw', { done: progress.jigsawCompleted.length, total: ESCAPE_JIGSAW_BANK.length }, `2. Chunk Jigsaw (${progress.jigsawCompleted.length}/${ESCAPE_JIGSAW_BANK.length})`),
             active: currentMode === 'jigsaw',
-            onSelect: () => { currentMode = 'jigsaw'; draw(); },
+            onSelect: () => { currentMode = 'jigsaw'; draw(); showFromTop(root); },
           },
           {
             id: 'deslop',
             label: t('escape.tab_deslop', { done: progress.paraphraseCompleted.length, total: ESCAPE_PARAPHRASE_BANK.length }, `3. Naturalness Studio (${progress.paraphraseCompleted.length}/${ESCAPE_PARAPHRASE_BANK.length})`),
             active: currentMode === 'deslop',
-            onSelect: () => { currentMode = 'deslop'; draw(); },
+            onSelect: () => { currentMode = 'deslop'; draw(); showFromTop(root); },
           },
         ],
       });
@@ -138,12 +123,8 @@ export function renderEscapePathPanel(): HTMLElement {
 
     container.innerHTML = `
       <div class="escape-exercise-card">
-        <div class="escape-item-meta">
-          <span class="drill-kicker">${t('escape.stage1_kicker', { current: spottingIndex + 1, total: ESCAPE_SPOTTING_BANK.length }, `STAGE 1: SPOT THE TRAP · DRILL ${spottingIndex + 1} OF ${ESCAPE_SPOTTING_BANK.length}`)}</span>
-          <span class="drill-mono cefr-chip">${item.cefr}</span>
-        </div>
-        <h4 class="escape-item-title">${item.title}</h4>
-        <p class="escape-prompt-guide">${item.contextPrompt}</p>
+        <p class="escape-counter">${t('escape.counter', { current: spottingIndex + 1, total: ESCAPE_SPOTTING_BANK.length })}</p>
+        <p class="escape-prompt-guide">${t('escape.task_radar')}</p>
 
         <div class="token-cloud-box">
           ${item.tokens.map((tok, idx) => `
@@ -194,11 +175,13 @@ export function renderEscapePathPanel(): HTMLElement {
       AcousticHaptics.tap();
       spottingIndex = Math.max(0, spottingIndex - 1);
       draw();
+      showFromTop(root);
     });
     container.querySelector('.next-btn')?.addEventListener('click', () => {
       AcousticHaptics.tap();
       spottingIndex = Math.min(ESCAPE_SPOTTING_BANK.length - 1, spottingIndex + 1);
       draw();
+      showFromTop(root);
     });
   }
 
@@ -220,11 +203,7 @@ export function renderEscapePathPanel(): HTMLElement {
 
     container.innerHTML = `
       <div class="escape-exercise-card">
-        <div class="escape-item-meta">
-          <span class="drill-kicker">${t('escape.stage2_meta', { current: jigsawIndex + 1, total: ESCAPE_JIGSAW_BANK.length }, `STAGE 2: PHRASE ORDER · PUZZLE ${jigsawIndex + 1} OF ${ESCAPE_JIGSAW_BANK.length}`)}</span>
-          <span class="drill-mono cefr-chip">${item.cefr}</span>
-        </div>
-        <h4 class="escape-item-title">${item.title}</h4>
+        <p class="escape-counter">${t('escape.counter', { current: jigsawIndex + 1, total: ESCAPE_JIGSAW_BANK.length })}</p>
         <p class="escape-goal-text"><strong>${t('escape.intent_label', undefined, 'Meaning to express:')}</strong> ${item.communicativeGoal}</p>
 
         <div class="assembly-slot-box ${assembledTiles.length > 0 ? 'has-tiles' : ''}">
@@ -323,6 +302,7 @@ export function renderEscapePathPanel(): HTMLElement {
       availableTiles = [];
       assembledTiles = [];
       draw();
+      showFromTop(root);
     });
     container.querySelector('.next-btn')?.addEventListener('click', () => {
       AcousticHaptics.tap();
@@ -330,6 +310,7 @@ export function renderEscapePathPanel(): HTMLElement {
       availableTiles = [];
       assembledTiles = [];
       draw();
+      showFromTop(root);
     });
   }
 
@@ -339,11 +320,7 @@ export function renderEscapePathPanel(): HTMLElement {
 
     container.innerHTML = `
       <div class="escape-exercise-card">
-        <div class="escape-item-meta">
-          <span class="drill-kicker">${t('escape.stage3_meta', { current: paraphraseIndex + 1, total: ESCAPE_PARAPHRASE_BANK.length }, `STAGE 3: REWRITE · CLEAN EXPRESSION ${paraphraseIndex + 1} OF ${ESCAPE_PARAPHRASE_BANK.length}`)}</span>
-          <span class="drill-mono cefr-chip">${item.cefr}</span>
-        </div>
-        <h4 class="escape-item-title">${item.title}</h4>
+        <p class="escape-counter">${t('escape.counter', { current: paraphraseIndex + 1, total: ESCAPE_PARAPHRASE_BANK.length })}</p>
 
         <div class="bloated-sentence-box">
           <span class="kicker-muted">${t('escape.bloated_label', undefined, 'WORDY TEMPLATE SENTENCE (B1-B2):')}</span>
@@ -381,6 +358,11 @@ export function renderEscapePathPanel(): HTMLElement {
     const textarea = container.querySelector('#deslop-textarea') as HTMLTextAreaElement;
     const feedback = container.querySelector('.deslop-feedback-card') as HTMLElement;
 
+    // Moving to another sentence or screen keeps what was written
+    const draftId = `escape_${item.id}`;
+    textarea.value = Drafts.get(draftId);
+    textarea.addEventListener('input', () => Drafts.save(draftId, textarea.value));
+
     container.querySelector('.evaluate-deslop-btn')?.addEventListener('click', () => {
       const result = EscapePathEngine.evaluateParaphrase(textarea.value, item);
       if (result.passed) {
@@ -417,11 +399,13 @@ export function renderEscapePathPanel(): HTMLElement {
       AcousticHaptics.tap();
       paraphraseIndex = Math.max(0, paraphraseIndex - 1);
       draw();
+      showFromTop(root);
     });
     container.querySelector('.next-btn')?.addEventListener('click', () => {
       AcousticHaptics.tap();
       paraphraseIndex = Math.min(ESCAPE_PARAPHRASE_BANK.length - 1, paraphraseIndex + 1);
       draw();
+      showFromTop(root);
     });
   }
 

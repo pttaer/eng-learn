@@ -80,7 +80,7 @@ it('Verifies main.ts routes #blitz to BlitzDossier with clean teardown', () => {
   const manifest = fs.readFileSync(path.join(__dirname, '..', 'src/core/route-manifest.ts'), 'utf8');
   assert(manifest.includes("import('../modules/blitz-dossier')"), "route manifest must lazy-load BlitzDossier");
   assert(manifest.includes("blitz: { dossier: 'blitz' }"), "route manifest must map 'blitz' route");
-  assert(code.includes("this.workspaceMount.appendChild(instance.render())"), "main.ts must render the resolved dossier into workspaceMount");
+  assert(code.includes("mountHub(instance.render())"), "main.ts must render the resolved dossier into workspaceMount");
   assert(code.includes("teardown()"), "main.ts must tear down the active dossier");
 });
 

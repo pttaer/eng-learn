@@ -1194,118 +1194,12 @@ html[data-motion="reduce"] .dossier-workspace {
    ========================================================================== */
 
 /* Apple-Inspired Minimalist Vocabulary Dossier */
-.vocab-apple-header {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-10, 10px);
-  width: 100%;
-  max-width: 760px;
-  margin: 0 auto;
-  box-sizing: border-box;
-}
-
-.vocab-segmented-control {
-  display: flex;
-  background: rgba(255, 255, 255, 0.06);
-  padding: 3px;
-  border-radius: var(--radius-md, 10px);
-  border: none;
-  gap: 3px;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.vocab-seg-btn {
-  flex: 1;
-  min-height: 36px;
-  padding: 6px 10px;
-  font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
-  font-size: var(--text-xs, 12px);
-  font-weight: 600;
-  color: var(--ink-secondary, #94a3b8);
-  background: transparent;
-  border: none;
-  border-radius: var(--radius-btn, 10px);
-  cursor: pointer;
-  transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  text-align: center;
-  white-space: nowrap;
-}
-
-@media (max-width: 768px),
-(pointer: coarse) {
-  .vocab-seg-btn {
-    min-height: var(--touch-target-min, 44px);
-  }
-}
-
-@media (hover: hover){
-
-.vocab-seg-btn:hover {
-  color: var(--ink-primary, #ffffff);
-}
-}
-
-.vocab-seg-btn.is-active {
-  background: var(--bg-surface-elevated);
-  color: var(--ink-primary);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-  font-weight: 700;
-}
-
-.vocab-meta-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  width: 100%;
-  flex-wrap: wrap;
-}
 
 .vocab-level-chips {
   display: flex;
   align-items: center;
   gap: 5px;
   flex-wrap: wrap;
-}
-
-.vocab-progress-badge {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: var(--font-kicker, 11px);
-  font-family: var(--font-mono, monospace);
-  color: var(--ink-secondary, #94a3b8);
-  background: rgba(255, 255, 255, 0.04);
-  padding: 4px 10px;
-  border-radius: 14px;
-  border: none;
-}
-
-.vocab-count-indicator strong {
-  color: var(--accent-gold, #f59e0b);
-}
-
-.vocab-counter-divider {
-  opacity: 0.4;
-  margin: 0 4px;
-  color: var(--ink-secondary, #94a3b8);
-}
-
-.vocab-progress-track {
-  width: 100%;
-  height: 4px;
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 2px;
-  overflow: hidden;
-  position: relative;
-}
-
-.vocab-progress-fill {
-  height: 100%;
-  background: var(--accent-gold, #a5b4fc);
-  border-radius: 2px;
-  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Morphological Breakdown & Semantic Matrix Box */
@@ -1391,17 +1285,6 @@ html[data-motion="reduce"] .dossier-workspace {
   .morph-chips {
     margin-top: 0;
   }
-}
-
-.vocab-apple-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  max-width: 760px;
-  margin: 12px auto 0 auto;
-  box-sizing: border-box;
 }
 
 .vocab-nav-btn {
@@ -1723,7 +1606,13 @@ html[data-motion="reduce"] .dossier-workspace {
   word-break: break-word;
 }
 
+.grammar-task { margin-top: 10px; color: var(--ink-primary); font-size: var(--font-body-compact); font-weight: 600; }
+.diff-result-header { color: var(--ink-primary); font-weight: 600; line-height: 1.5; }
+.diff-result-header + .diff-tokens-stream { margin-top: 8px; line-height: 1.9; }
+.evaluation-note { margin: 12px 0; color: var(--ink-secondary); font-size: var(--font-body-compact); line-height: 1.5; }
+
 /* Proofreading Diff Tokens */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .diff-token-match {
   color: var(--ink-primary);
 }
@@ -1742,6 +1631,7 @@ html[data-motion="reduce"] .dossier-workspace {
 }
 
 .diff-token-insert {
+  text-decoration: none;
   background: var(--good-soft);
   color: var(--good);
   border-bottom: 2px solid var(--good);
@@ -2263,8 +2153,8 @@ html[data-motion="reduce"] .dossier-workspace {
 @media (hover: hover){
 
 .grammar-verify-btn:hover {
-  background: var(--accent-gold);
-  color: var(--bg-canvas);
+  background: var(--cta-bg);
+  color: var(--cta-fg);
   transform: translateY(-1px);
 }
 }
@@ -2487,16 +2377,6 @@ html[data-motion="reduce"] .dossier-workspace {
    Soft-Paper Palette: #fafaf9 canvas, #111111 deep charcoal ink, periwinkle accent
    ========================================================================== */
 
-.collocations-mode-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding-bottom: var(--space-8);
-  border-bottom: 1px solid var(--border-hairline);
-  gap: var(--space-12);
-}
-
 .view-mode-toggle {
   display: flex;
   align-items: center;
@@ -2539,154 +2419,94 @@ html[data-motion="reduce"] .dossier-workspace {
   stroke: currentColor;
 }
 
-.lexicon-badge-summary {
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  letter-spacing: 0.05em;
-  color: var(--ink-muted);
-}
-
 /* Dictionary Table View */
-.lexicon-table-container {
-  width: 100%;
+
+.listening-player {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-12);
-  background: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
-  padding: var(--space-16);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+  gap: var(--space-8);
+  margin-bottom: var(--space-16);
 }
 
-.lexicon-table-header-info {
-  display: flex;
+.listening-player .btn-play-audio {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  color: var(--ink-muted);
-  border-bottom: 1px solid var(--border-hairline);
-  padding-bottom: var(--space-8);
+  justify-content: center;
+  gap: var(--space-8);
 }
 
-.lexicon-table-scroll-wrapper {
-  width: 100%;
-  overflow-x: auto;
-  border: none;
-  border-radius: var(--radius-squircle-sm, 10px);
-  max-height: 640px;
-  overflow-y: auto;
+.listening-player .btn-listen-speed {
+  flex: none;
+  min-width: 64px;
+  justify-content: center;
 }
 
-.lexicon-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  line-height: 1.5;
-  text-align: left;
+/* The front has its own play button; the answer side keeps the one in the header */
+.dossier-listening .card-face-front .card-audio-btn {
+  display: none;
 }
 
-.lexicon-table thead {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  background: var(--bg-canvas);
-}
-
-.lexicon-table th {
-  padding: 10px 14px;
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  font-weight: 600;
-  color: var(--ink-secondary);
-  border-bottom: 2px solid var(--border-solid);
-  letter-spacing: 0.05em;
-  white-space: nowrap;
-}
-
-.lexicon-table td {
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--border-hairline);
-  color: var(--ink-primary);
-  vertical-align: middle;
-}
-
-.lexicon-row {
-  transition: background-color var(--duration-micro);
-}
-
-@media (hover: hover){
-
-.lexicon-row:hover {
-  background-color: color-mix(in srgb, var(--accent-gold) 6%, transparent);
-}
-}
-
-.lexicon-col-index {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--ink-muted);
-  text-align: center;
-}
-
-.lexicon-col-phrase {
-  font-weight: 600;
-  color: var(--ink-primary);
-}
-
-.colloc-cat-badge {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: var(--font-kicker);
-  font-weight: 600;
-  padding: 2px 6px;
-  border-radius: 2px;
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-canvas);
-  color: var(--ink-secondary);
-  white-space: nowrap;
-}
-
-.colloc-cat-badge.cat-business {
-  border-color: color-mix(in srgb, var(--accent-gold) 40%, transparent);
-  color: #a16207;
-}
-
-.colloc-cat-badge.cat-academic {
-  border-color: rgba(37, 99, 235, 0.3);
-  color: #2563eb;
-}
-
-.listening-quiz-title {
+.listening-transcript {
   font-size: var(--font-body);
-  font-weight: 600;
-  margin-bottom: 8px;
+  line-height: 1.6;
   color: var(--ink-primary);
 }
 
-.listening-quiz-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 12px;
+.listening-turn {
+  display: block;
 }
 
-.listening-quiz-actions button {
+.listening-transcript .listening-turn + .listening-turn {
+  margin-top: var(--space-6);
+}
+
+.listening-cloze-tools {
+  display: flex;
+  gap: var(--space-8);
+  margin-top: var(--space-12);
+}
+
+.listening-cloze-tools button {
   min-height: var(--touch-target-min, 44px);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
 }
 
-.listening-quiz-actions .btn-play-audio {
-  flex: 1 1 100%;
+.listening-front [hidden],
+.listening-back [hidden] {
+  display: none !important;
 }
 
-.listening-quiz-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+.listening-yours,
+.listening-sounds {
+  margin-top: var(--space-16);
+  line-height: 1.6;
+  color: var(--ink-primary);
+}
+
+.listening-yours p,
+.listening-sounds p {
+  margin: var(--space-6) 0 0;
+  overflow-wrap: anywhere;
+}
+
+.listening-sounds summary {
+  display: list-item;
+  align-content: center;
+  min-height: var(--touch-target-min, 44px);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* The transcript gives the answers away, so it is offered after the last question */
+.card-face-front:has(.listening-quiz:not(.is-done)) .card-bottom-dock {
+  display: none;
+}
+
+.listening-quiz .drill-prompt:focus {
+  outline: none;
 }
 
 .listening-quiz-item {
@@ -2769,26 +2589,6 @@ html[data-motion="reduce"] .dossier-workspace {
   margin-bottom: 6px;
 }
 
-.colloc-cat-badge.cat-conversation {
-  border-color: rgba(13, 148, 136, 0.35);
-  color: #0f766e;
-}
-
-.colloc-cat-badge.cat-idioms {
-  border-color: rgba(147, 51, 234, 0.3);
-  color: #7c3aed;
-}
-
-.lexicon-col-vn {
-  color: var(--ink-secondary);
-}
-
-.lexicon-col-audio,
-.lexicon-col-drill,
-.lexicon-col-status {
-  text-align: center;
-}
-
 .btn-speak-colloc {
   background: var(--bg-surface-sunk);
   border: none;
@@ -2813,31 +2613,6 @@ html[data-motion="reduce"] .dossier-workspace {
 }
 }
 
-.colloc-status-badge {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: var(--font-kicker);
-  font-weight: 600;
-  padding: 2px 6px;
-  border-radius: 2px;
-  text-transform: uppercase;
-}
-
-.colloc-status-badge.status-new {
-  background: rgba(17, 17, 17, 0.05);
-  color: var(--ink-muted);
-}
-
-.colloc-status-badge.status-review {
-  background: color-mix(in srgb, var(--accent-gold) 15%, transparent);
-  color: #b45309;
-}
-
-.colloc-status-badge.status-mastered {
-  background: rgba(16, 185, 129, 0.15);
-  color: #047857;
-}
-
 .btn-drill-row {
   font-family: var(--font-mono);
   font-size: var(--font-kicker);
@@ -2856,48 +2631,6 @@ html[data-motion="reduce"] .dossier-workspace {
   color: var(--bg-canvas);
   border-color: var(--ink-primary);
 }
-}
-
-.lexicon-pagination-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: var(--space-8);
-  border-top: 1px solid var(--border-hairline);
-  flex-wrap: wrap;
-  gap: var(--space-8, 8px);
-}
-
-.lexicon-pagination-bar .page-indicator {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--ink-secondary);
-}
-
-@media (max-width: 768px) {
-  .lexicon-pagination-bar {
-    justify-content: center;
-    flex-wrap: wrap !important;
-    gap: 8px !important;
-  }
-
-  .lexicon-pagination-bar .page-indicator {
-    order: -1;
-    width: 100%;
-    text-align: center;
-  }
-
-  .lexicon-pagination-bar .hud-btn {
-    flex: 1;
-    min-width: 100px;
-    justify-content: center;
-  }
-}
-
-.lexicon-empty-cell {
-  text-align: center;
-  padding: var(--space-32) !important;
-  color: var(--ink-muted);
 }
 
 /* ==========================================================================
@@ -2938,10 +2671,6 @@ html[data-motion="reduce"] .dossier-workspace {
 
 /* Phones: wrap control rows instead of clipping them, keep icons and search usable */
 @media (max-width: 768px) {
-  .collocations-mode-header {
-    flex-wrap: wrap;
-    gap: 8px;
-  }
 
   .view-mode-toggle .view-toggle-btn {
     flex: 1 1 0;
@@ -3643,8 +3372,8 @@ html[data-motion="reduce"] .dossier-workspace {
   font-size: var(--text-sm, 14px);
   font-weight: 700;
   letter-spacing: 0.05em;
-  background: var(--accent-gold, #ca8a04);
-  color: var(--ink-inverted, #080a0f);
+  background: var(--cta-bg);
+  color: var(--cta-fg);
   border: none;
   border-radius: var(--radius-btn, 10px);
   cursor: pointer;
@@ -3654,7 +3383,7 @@ html[data-motion="reduce"] .dossier-workspace {
 @media (hover: hover){
 
 .lexicon-srs-btn:hover:not(:disabled) {
-  background: #eab308;
+  background: var(--cta-bg-hover, var(--cta-bg));
   box-shadow: none;
 }
 }
@@ -3932,7 +3661,7 @@ html[data-motion="reduce"] .dossier-workspace {
 
 .blitz-mechanics-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 12px;
   width: 100%;
   margin: 8px 0;
@@ -3968,8 +3697,7 @@ html[data-motion="reduce"] .dossier-workspace {
   color: var(--ink-muted, #71717a);
 }
 
-.mechanic-detail kbd,
-.blitz-hotkey-hint kbd {
+.mechanic-detail kbd {
   font-family: var(--font-mono, monospace);
   font-size: var(--font-kicker);
   background: rgba(255, 255, 255, 0.08);
@@ -3991,8 +3719,8 @@ html[data-motion="reduce"] .dossier-workspace {
   min-height: 48px;
   width: 100%;
   max-width: 340px;
-  background: var(--accent-gold, #ca8a04);
-  color: var(--bg-canvas);
+  background: var(--cta-bg);
+  color: var(--cta-fg);
   font-family: var(--font-sans);
   font-size: var(--font-body);
   font-weight: 700;
@@ -4013,11 +3741,7 @@ html[data-motion="reduce"] .dossier-workspace {
 }
 }
 
-.blitz-hotkey-hint {
-  font-family: var(--font-mono, monospace);
-  font-size: var(--font-kicker);
-  color: var(--ink-muted, #71717a);
-}
+
 
 /* 2. Active Arena Cockpit */
 .blitz-arena-shell {
@@ -4331,13 +4055,7 @@ html[data-motion="reduce"] .dossier-workspace {
   transform: translateY(0);
 }
 
-.choice-key-tag {
-  font-family: var(--font-mono, monospace);
-  font-size: var(--font-kicker);
-  font-weight: 700;
-  color: var(--ink-muted, #71717a);
-  letter-spacing: 0.05em;
-}
+
 
 .choice-text {
   font-family: var(--font-sans, system-ui);
@@ -4494,15 +4212,15 @@ html[data-motion="reduce"] .dossier-workspace {
 }
 
 .btn-restart-blitz {
-  background: var(--accent-gold, #ca8a04);
-  color: var(--ink-inverted, #080a0f);
+  background: var(--cta-bg);
+  color: var(--cta-fg);
   border: none;
 }
 
 @media (hover: hover){
 
 .btn-restart-blitz:hover {
-  background: #eab308;
+  background: var(--cta-bg-hover, var(--cta-bg));
   transform: translateY(-2px);
   box-shadow: none;
 }
@@ -4604,14 +4322,6 @@ html[data-motion="reduce"] .dossier-workspace {
   }
 }
 
-.colloc-example {
-  margin-top: 4px;
-  font-style: italic;
-  font-size: var(--font-body-compact);
-  color: var(--ink-muted);
-  overflow-wrap: anywhere;
-}
-
 /* In-app Motion setting (Settings -> Motion) for Init 17/18 surfaces; the OS flag alone does not disable motion */
 html[data-motion="reduce"] {
 
@@ -4701,16 +4411,6 @@ html[data-motion="reduce"] {
    Pillar 03: Active Cloze Transcription Mode in Listening Dossier (ENG-63)
    ========================================================================== */
 
-.listening-header-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  margin-bottom: var(--space-8);
-  gap: var(--space-8);
-  flex-wrap: wrap;
-}
-
 .listening-mode-cluster {
   display: flex;
   width: 100%;
@@ -4718,73 +4418,10 @@ html[data-motion="reduce"] {
   margin-bottom: var(--space-8);
 }
 
-.listening-mode-cluster .mode-tab {
-  flex: 1 1 0;
-  min-width: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-6);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  padding: 8px 12px;
-  border-radius: var(--radius-btn, 10px);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
-  color: var(--ink-secondary);
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.listening-mode-cluster .mode-tab .tab-label {
-  display: inline-flex;
-  align-items: center;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-@media (hover: hover){
-
-.listening-mode-cluster .mode-tab:hover {
-  border-color: var(--accent-gold);
-  color: var(--ink-primary);
-}
-}
-
-.listening-mode-cluster .mode-tab.active {
-  background: var(--btn-active-bg, rgba(165, 180, 252, 0.16));
-  color: var(--btn-active-fg, #f8fafc);
-  border-color: var(--btn-active-border, rgba(165, 180, 252, 0.48));
-  font-weight: 700;
-}
-
 .listening-cloze-console {
   display: flex;
   flex-direction: column;
   width: 100%;
-}
-
-.cloze-player-strip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--space-8);
-  padding: var(--space-8) var(--space-12);
-  background: var(--bg-surface-sunk);
-  border: 1px solid var(--border-hairline);
-  border-radius: 6px;
-  margin-bottom: var(--space-12);
-}
-
-.speed-control-group {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
 }
 
 .btn-speed {
@@ -4815,15 +4452,9 @@ html[data-motion="reduce"] {
 }
 
 .cloze-transcript-container {
-  font-family: var(--font-sans);
   font-size: var(--font-h3);
   line-height: 2.1;
-  padding: var(--space-16);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
-  border-radius: 6px;
   color: var(--ink-primary);
-  margin-bottom: var(--space-12);
   user-select: text;
 }
 
@@ -4885,15 +4516,9 @@ html[data-motion="reduce"] {
 }
 
 .cloze-completion-banner {
-  margin-top: var(--space-12);
-  padding: var(--space-8) var(--space-12);
-  background: var(--good-soft);
-  border: 1px solid var(--good);
-  border-radius: 6px;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
+  margin: var(--space-12) 0 0;
+  font-weight: 700;
   color: var(--ink-good);
-  text-align: center;
 }
 
 .cloze-target-chip {
@@ -5384,9 +5009,7 @@ html[data-motion="reduce"] {
     border: 0 !important;
   }
 
-  .quiz-hotkeys-hint {
-    display: none !important;
-  }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -6414,8 +6037,8 @@ html[data-motion="reduce"] {
 .btn-evaluate-resolution {
   grid-column: 1 / -1;
   width: 100%;
-  background: var(--accent-cyan) !important;
-  color: var(--ink-inverted, #080a0f) !important;
+  background: var(--cta-bg) !important;
+  color: var(--cta-fg) !important;
   border: none !important;
   font-weight: 700 !important;
   min-height: 44px;
@@ -8161,8 +7784,16 @@ html[data-motion="reduce"] .mediation-dossier-shell * {
 }
 
 .listening-transcribe-box {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-12);
   border: none !important;
+  border-radius: var(--radius-squircle-sm, 10px);
   background: var(--bg-surface-sunk) !important;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: max(16px, var(--font-body));
+  resize: none;
 }
 
 .matrix-item {
@@ -8205,7 +7836,7 @@ html[data-motion="reduce"] .mediation-dossier-shell * {
   box-shadow: var(--shadow-card);
 }
 
-/* Lexicon Drawer example actions & Settings range touch ergonomics */
+/* Lexicon Drawer example actions */
 .lexicon-example-btn {
   min-height: var(--touch-target-min, 44px);
   min-width: var(--touch-target-min, 44px);
@@ -8230,16 +7861,6 @@ html[data-motion="reduce"] .mediation-dossier-shell * {
   background: var(--bg-card-hover);
   border-color: var(--border-subtle);
 }
-}
-
-.settings-card input[type="range"] {
-  min-height: var(--touch-target-min, 44px) !important;
-  height: var(--touch-target-min, 44px) !important;
-  accent-color: var(--accent-gold);
-}
-
-.settings-card .hud-status-badge {
-  border: none !important;
 }
 
 /* Looking a phrase up: search, topic, list. Tap a phrase to practise it */

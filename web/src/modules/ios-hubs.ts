@@ -1,3 +1,4 @@
+import { isEscapeWithinReach } from '../core/level-filter';
 import type { TitleAction } from '../core/mobile-ui-kit';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { backStack } from '../core/back-stack';
@@ -163,9 +164,9 @@ function renderHubHeaderActions(extraHtml = ''): string {
   const streak = ProgressionEngine.getState().streak || 0;
   return `
     <div class="ios-hub-header-actions">
-      <span class="ios-hub-streak-pill" title="${t('nav.daily_streak', undefined, 'Daily Streak')}: ${streak}d">
+      ${streak > 0 ? `<span class="ios-hub-streak-pill" title="${t('nav.daily_streak', undefined, 'Daily Streak')}: ${streak}d">
         ${icon('flame', 13)} ${streak}d
-      </span>
+      </span>` : ''}
       ${extraHtml}
       <button type="button" class="ios-hub-menu-btn btn-hud-drawer-menu" aria-label="${t('nav.open_menu', undefined, 'Open menu')}" title="${t('nav.open_menu', undefined, 'Open menu')}">
         ${icon('menu', 18)}
@@ -304,7 +305,7 @@ export class SkillsHubView extends BaseHubView {
         title: t('hub.lab_drills_title', undefined, 'Cambridge Drills'),
         subtitle: t('hub.lab_drills_desc', undefined, '36 short sets across all skills'),
       },
-      {
+      ...(isEscapeWithinReach() ? [{
         id: 'escape',
         featureId: 'escape',
         iconName: 'languages',
@@ -312,7 +313,7 @@ export class SkillsHubView extends BaseHubView {
         route: 'escape',
         title: t('hub.lab_escape_title', undefined, 'Escape Path'),
         subtitle: t('hub.lab_escape_desc', undefined, 'Fix literal VN-English habits'),
-      },
+      } as HubRowSpec] : []),
       {
         id: 'sounds',
         featureId: 'sounds',
@@ -520,8 +521,8 @@ export class WordsHubView extends BaseHubView {
       </header>
       <div class="ios-words-telemetry" aria-label="${t('hub.words_title', undefined, 'Words')}">
         <span class="ios-words-stat">${t('nav.level', undefined, 'Level')} <strong>${cefr}</strong></span>
-        <span class="ios-words-sep" aria-hidden="true">·</span>
-        <span class="ios-words-stat"><strong>${reviewed}</strong> ${t('completion.total_reviews', undefined, 'Reviews')}</span>
+        ${reviewed > 0 ? `<span class="ios-words-sep" aria-hidden="true">·</span>
+        <span class="ios-words-stat"><strong>${reviewed}</strong> ${t('completion.total_reviews', undefined, 'Reviews')}</span>` : ''}
       </div>
     `;
 
@@ -566,7 +567,6 @@ export class MeHubView extends BaseHubView {
   }
 
   public render(): HTMLElement {
-    const levelInfo = ProgressionEngine.getLevelInfo();
     const state = ProgressionEngine.getState();
     const cefr = StorageManager.getLearnerLevel() || 'B2';
 
@@ -647,9 +647,8 @@ export class MeHubView extends BaseHubView {
       <button type="button" class="ios-profile-hero" aria-label="${t('nav.rpg_progression', undefined, 'Level & Quests')}">
         <div class="ios-profile-badge">${cefr}</div>
         <div class="ios-profile-meta">
-          <div class="ios-profile-rank">${t('nav.level', undefined, 'Level')} ${levelInfo.level} · ${levelInfo.xp} XP</div>
-          <div class="ios-profile-sub">${t('hub.streak_summary', { days: state.streak }, `${state.streak}-day streak`)}</div>
-          <div class="ios-profile-sub">${t('hub.daily_goal_progress', { xp: state.xpToday || 0, goal: getDailyGoalXp() }, `Today: ${state.xpToday || 0} / ${getDailyGoalXp()} XP`)}</div>
+          <div class="ios-profile-rank">${t('hub.daily_goal_progress', { xp: state.xpToday || 0, goal: getDailyGoalXp() }, `Today: ${state.xpToday || 0} / ${getDailyGoalXp()} XP`)}</div>
+          <div class="ios-profile-sub">${t('nav.rpg_progression', undefined, 'Level & Quests')}</div>
         </div>
         <span class="ios-row-chev" aria-hidden="true">${icon('chevronRight', 16)}</span>
       </button>

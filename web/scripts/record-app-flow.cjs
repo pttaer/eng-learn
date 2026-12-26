@@ -1263,15 +1263,14 @@ async function runHumanJourney(page, baseUrl, results, shotsDir) {
     const opened = await clickFirstMatch(page, ['[data-row-id="colloc"]']);
     if (!opened) return { note: 'colloc_row=missing', warn: true };
     await wait(550);
-    await clickByText(page, 'button', 'Browse All|Full Lexicon|Tra cứu|Từ điển|Toàn bộ');
+    await clickFirstMatch(page, ['.ios-title-action']);
     await wait(600);
     const typed = await humanType(page, '.dossier-search-input', 'pay', 110);
     await wait(750);
-    const countMatch = await page.evaluate(() => {
-      const m = (document.body.innerText || '').match(/(\d+)\s*[-–]\s*(\d+)\s*\/\s*(\d+)/);
-      return m ? Number(m[2]) : (document.querySelectorAll('.lexicon-item, .collocation-card').length || 0);
-    });
+    const countMatch = await page.evaluate(() => document.querySelectorAll('.lookup-row').length);
     await scrollToBottom(page, { returnToTop: false, swipeMs: 480, pauseMs: 350, safetyCap: 1500 });
+    await tapBackBar(page); // lookup list -> review
+    await wait(500);
     const back = await tapBackBar(page);
     return { note: `typed=${typed},matches=${countMatch},back=${back}`, warn: !typed || countMatch === 0 || !back };
   });

@@ -1,5 +1,6 @@
+import { showFromTop } from '../utils/scroll-top';
 import { Cefr } from '../core/cefr';
-import { defaultLevel, levelRowHtml, bindLevelChips } from '../core/level-filter';
+import { defaultLevel, bindLevelChips } from '../core/level-filter';
 import { icon } from '../utils/icons';
 import { AtomicCard } from '../core/atomic-card';
 import { SRSEngine } from '../core/srs-engine';
@@ -130,7 +131,7 @@ const CURATED_LEXICAL_DICTIONARY: Record<string, VocabItemInfo> = {
     partOfSpeech: 'noun phrase',
     ipa: '/ˌep.ɪˈstiː.mɪk ˈkɒm.ənz/',
     definition: 'The shared societal ecosystem of verifiable knowledge, mutual factual agreement, and trusted communication channels.',
-    vietnamese: 'Không gian tri thức chung; hệ sinh thái thông tin và niềm tin xã hội có thể kiểm chứng.',
+    vietnamese: 'vốn hiểu biết chung; những nguồn thông tin mà cả xã hội cùng tin và cùng kiểm chứng được',
     collocations: ['preserve the epistemic commons', 'degrade the epistemic commons', 'structural crisis of the epistemic commons'],
     etymology: 'Greek episteme (knowledge) + English commons (shared resource held in collective trust).'
   },
@@ -139,7 +140,7 @@ const CURATED_LEXICAL_DICTIONARY: Record<string, VocabItemInfo> = {
     partOfSpeech: 'noun phrase',
     ipa: '/juːˈbɪk.wɪ.təs prəˌlɪf.əˈreɪ.ʃən/',
     definition: 'Extremely rapid, widespread reproduction or multiplication of something in virtually every sphere.',
-    vietnamese: 'Sự sinh sôi, lan tràn khắp mọi nơi với tốc độ chóng mặt.',
+    vietnamese: 'sự lan tràn khắp nơi',
     collocations: ['ubiquitous proliferation of synthetic media', 'halt ubiquitous proliferation'],
     etymology: 'Latin ubique (everywhere) + proles (offspring) + ferre (to bear).'
   },
@@ -148,7 +149,7 @@ const CURATED_LEXICAL_DICTIONARY: Record<string, VocabItemInfo> = {
     partOfSpeech: 'noun phrase',
     ipa: '/pəˈsep.tʃu.əl hjʊəˈrɪs.tɪk/',
     definition: 'An intuitive mental shortcut based on direct sensory observation (e.g. \"seeing is believing\") used to form judgments quickly.',
-    vietnamese: 'Nguyên tắc phỏng đoán tri giác; đường tắt nhận thức dựa trên mắt thấy tai nghe.',
+    vietnamese: 'cách đoán nhanh dựa vào những gì mắt thấy, tai nghe',
     collocations: ['rely on perceptual heuristic', 'implicit perceptual heuristic', 'cognitive heuristic'],
     etymology: 'Latin perceptio (gathering) + Greek heuriskein (to find/discover).'
   },
@@ -157,7 +158,7 @@ const CURATED_LEXICAL_DICTIONARY: Record<string, VocabItemInfo> = {
     partOfSpeech: 'noun phrase',
     ipa: '/ˈfæk.tʃu.əl vəˈræs.ə.ti/',
     definition: 'Conformity to empirical facts; the objective truthfulness and verifiable accuracy of documented evidence.',
-    vietnamese: 'Tính xác thực khách quan của dữ kiện; độ tin cậy của sự thật.',
+    vietnamese: 'độ chính xác của thông tin, có đúng sự thật hay không',
     collocations: ['anchor upon factual veracity', 'verify factual veracity', 'ascertain veracity'],
     etymology: 'Latin verax (truthful) from verus (true).'
   },
@@ -166,7 +167,7 @@ const CURATED_LEXICAL_DICTIONARY: Record<string, VocabItemInfo> = {
     partOfSpeech: 'noun phrase',
     ipa: '/pəˈnɪʃ.əs ˈkɒn.sɪ.kwəns/',
     definition: 'A destructive, highly damaging outcome that unfolds subtly, gradually, or imperceptibly.',
-    vietnamese: 'Hậu quả hiểm độc, nguy hại ngấm ngầm tàn phá về lâu dài.',
+    vietnamese: 'hậu quả rất có hại, thường gây hại dần dần',
     collocations: ['pernicious consequence', 'unintended pernicious effect', 'suffer pernicious consequences'],
     etymology: 'Latin perniciosus (destructive) from per- (completely) + necis (violent death).'
   },
@@ -175,7 +176,7 @@ const CURATED_LEXICAL_DICTIONARY: Record<string, VocabItemInfo> = {
     partOfSpeech: 'idiomatic noun phrase',
     ipa: '/ˈlaɪ.əz ˈdɪv.ɪ.dend/',
     definition: 'The cynical benefit gained by guilty actors who can dismiss real, incriminating evidence by claiming it was artificially fabricated.',
-    vietnamese: 'Lợi tức của kẻ dối trá; việc lợi dụng tin giả để phủ nhận bằng chứng xác thực về tội lỗi của mình.',
+    vietnamese: 'cái lợi của kẻ nói dối: vì tin giả quá nhiều, họ có thể chối cả bằng chứng thật',
     collocations: ['exploit the liar’s dividend', 'weaponize the liar’s dividend', 'legal defense of the liar’s dividend'],
     etymology: 'Coined by legal scholars Chesney and Citron in algorithmic media studies.'
   },
@@ -184,7 +185,7 @@ const CURATED_LEXICAL_DICTIONARY: Record<string, VocabItemInfo> = {
     partOfSpeech: 'noun phrase',
     ipa: '/ˈkʌl.pə.bəl ˈæk.tərz/',
     definition: 'Individuals, organizations, or entities deserving blame, moral condemnation, or legal sanction for wrongful deeds.',
-    vietnamese: 'Những cá nhân hoặc tổ chức có tội, chịu trách nhiệm pháp lý/đạo đức.',
+    vietnamese: 'những người hoặc tổ chức có lỗi, phải chịu trách nhiệm',
     collocations: ['hold culpable actors accountable', 'shield culpable actors', 'identify culpable actors'],
     etymology: 'Latin culpare (to blame) from culpa (fault/guilt).'
   },
@@ -193,7 +194,7 @@ const CURATED_LEXICAL_DICTIONARY: Record<string, VocabItemInfo> = {
     partOfSpeech: 'noun phrase',
     ipa: '/ˌkrɪp.təˈɡræf.ɪk ˈprɒv.ən.əns/',
     definition: 'Verifiable historical origin of digital data authenticated by mathematical cryptography and hardware signatures.',
-    vietnamese: 'Nguồn gốc xuất xứ mật mã học; việc chứng thực tính nguyên bản bằng chữ ký số phần cứng.',
+    vietnamese: 'nguồn gốc được xác nhận bằng chữ ký số, cho biết nội dung là thật và do ai tạo ra',
     collocations: ['cryptographic provenance standards', 'hardware-anchored provenance', 'verify provenance'],
     etymology: 'Greek kryptos (hidden) + graphein (to write) + French provenir (to come forth).'
   },
@@ -202,7 +203,7 @@ const CURATED_LEXICAL_DICTIONARY: Record<string, VocabItemInfo> = {
     partOfSpeech: 'verbal phrase',
     ipa: '/ˈɒb.vi.eɪt kənˈsen.səs riˈæl.ə.ti/',
     definition: 'To completely preclude or make impossible any shared collective recognition of factual truth across society.',
-    vietnamese: 'Triệt tiêu/vô hiệu hóa khả năng đồng thuận về thực tại khách quan.',
+    vietnamese: 'khiến mọi người không còn đồng ý với nhau được điều gì là thật',
     collocations: ['obviate consensus reality', 'obviate the possibility of consensus'],
     etymology: 'Latin obviare (to prevent) + consensus (agreement).'
   },
@@ -213,7 +214,7 @@ const CURATED_LEXICAL_DICTIONARY: Record<string, VocabItemInfo> = {
     partOfSpeech: 'noun phrase',
     ipa: '/njʊəˈrɒn.əl riːˈsaɪ.klɪŋ/',
     definition: 'The neurobiological repurposing of evolutionary brain pathways (e.g. visual object recognition) to process written language.',
-    vietnamese: 'Sự tái sử dụng nơ-ron thần kinh; giả thuyết não bộ thích ứng mạch thị giác để nhận diện chữ viết.',
+    vietnamese: 'giả thuyết cho rằng não dùng lại vùng nhận diện hình ảnh để đọc chữ',
     collocations: ['theory of neuronal recycling', 'Dehaene’s neuronal recycling', 'cortical recycling'],
     etymology: 'Greek neuron (nerve) + English recycling.'
   },
@@ -222,7 +223,7 @@ const CURATED_LEXICAL_DICTIONARY: Record<string, VocabItemInfo> = {
     partOfSpeech: 'noun phrase',
     ipa: '/ˈkɒɡ.nɪ.tɪv ˈbænd.wɪtθ/',
     definition: 'The finite computational capacity of human working memory available for simultaneous reasoning and comprehension.',
-    vietnamese: 'Băng thông nhận thức; dung lượng giới hạn của trí óc trong việc xử lý thông tin tại một thời điểm.',
+    vietnamese: 'lượng thông tin não xử lý được cùng một lúc',
     collocations: ['exhaust cognitive bandwidth', 'conserve cognitive bandwidth', 'bandwidth depletion'],
     etymology: 'Latin cognoscere (to know) + bandwidth (signal channel width).'
   },
@@ -231,7 +232,7 @@ const CURATED_LEXICAL_DICTIONARY: Record<string, VocabItemInfo> = {
     partOfSpeech: 'noun',
     ipa: '/ˌsʌb.voʊ.kəl.aɪˈzeɪ.ʃən/',
     definition: 'The internal acoustic simulation or silent pronunciation of words while reading.',
-    vietnamese: 'Hiện tượng phát âm thầm khi đọc; lời nói thầm trong óc.',
+    vietnamese: 'đọc thầm trong đầu, như tự nói với mình từng chữ',
     collocations: ['suppress subvocalization', 'rate of subvocalization', 'inner subvocalization'],
     etymology: 'Latin sub (under) + vocalis (voice).'
   },
@@ -240,7 +241,7 @@ const CURATED_LEXICAL_DICTIONARY: Record<string, VocabItemInfo> = {
     partOfSpeech: 'noun phrase',
     ipa: '/ˌfəʊ.nəˈlɒdʒ.ɪ.kəl ˈskæf.əl.dɪŋ/',
     definition: 'Internal sound-based cognitive framework that reinforces letter perception and aids grammatical processing.',
-    vietnamese: 'Giàn giáo ngữ âm học; sự hỗ trợ của âm thanh trong đầu giúp hiểu cấu trúc câu.',
+    vietnamese: 'sự hỗ trợ của âm thanh trong đầu, giúp hiểu cấu trúc câu',
     collocations: ['phonological scaffolding', 'acoustic scaffolding in reading'],
     etymology: 'Greek phone (voice/sound) + Old French eschafaud (platform).'
   },
@@ -249,7 +250,7 @@ const CURATED_LEXICAL_DICTIONARY: Record<string, VocabItemInfo> = {
     partOfSpeech: 'noun phrase',
     ipa: '/ɪnˈvɒl.ən.tər.i əˈkuː.stɪk ˌsɪm.jʊˈleɪ.ʃən/',
     definition: 'The spontaneous neural generation of voice intonation and spoken cadence while silently reading text.',
-    vietnamese: 'Sự mô phỏng âm thanh vô thức; tiếng đọc thầm tự động vang lên trong não.',
+    vietnamese: 'việc não tự "nghe" thấy âm của chữ đang đọc, dù mình không cố ý',
     collocations: ['involuntary acoustic simulation', 'trigger acoustic simulation'],
     etymology: 'Latin involuntarius + Greek akoustikos (hearing) + simulare (to imitate).'
   },
@@ -258,7 +259,7 @@ const CURATED_LEXICAL_DICTIONARY: Record<string, VocabItemInfo> = {
     partOfSpeech: 'noun phrase',
     ipa: '/haɪ ˈɔː.dər ˈɪn.fər.əns/',
     definition: 'Sophisticated cognitive deductions regarding implicit premises, underlying rhetorical intent, and logical coherence.',
-    vietnamese: 'Suy luận bậc cao; khả năng đọc giữa các dòng chữ và phát hiện dụng ý tu từ.',
+    vietnamese: 'suy luận ở mức cao: hiểu cả ý không nói ra và mục đích của người viết',
     collocations: ['draw high-order inferences', 'facilitate high-order inference'],
     etymology: 'Latin inferre (to bring in/deduce).'
   },
@@ -267,7 +268,7 @@ const CURATED_LEXICAL_DICTIONARY: Record<string, VocabItemInfo> = {
     partOfSpeech: 'noun phrase',
     ipa: '/ˈɪn.pʊt haɪˈpɒθ.ə.sɪs/',
     definition: 'Stephen Krashen’s foundational SLA principle that learners acquire language most efficiently through comprehensible input at the i+1 level.',
-    vietnamese: 'Giả thuyết thụ đắc đầu vào (Krashen); tiếp nhận ngôn ngữ vượt một nấc so với trình độ hiện tại (i+1).',
+    vietnamese: 'giả thuyết đầu vào của Krashen: ta học ngôn ngữ khi nghe, đọc nội dung khó hơn trình độ hiện tại một chút (i+1)',
     collocations: ['Krashen’s input hypothesis', 'comprehensible input hypothesis'],
     etymology: 'English input + Greek hypothesis (foundation/supposition).'
   },
@@ -276,7 +277,7 @@ const CURATED_LEXICAL_DICTIONARY: Record<string, VocabItemInfo> = {
     partOfSpeech: 'noun phrase',
     ipa: '/rɪˈtriː.və.bəl ˈen.ɡræmz/',
     definition: 'Physical neurochemical memory traces consolidated in synapses that can be reliably recalled under deliberate retrieval cues.',
-    vietnamese: 'Vết hằn ký ức có thể truy xuất; các dấu vết thần kinh được củng cố trong não.',
+    vietnamese: 'dấu vết ký ức trong não mà ta có thể nhớ lại được',
     collocations: ['consolidate retrievable engrams', 'encode retrievable engrams'],
     etymology: 'French retrouver (to find again) + Greek engramma (something written in).'
   },
@@ -287,7 +288,7 @@ const CURATED_LEXICAL_DICTIONARY: Record<string, VocabItemInfo> = {
     partOfSpeech: 'verb participle phrase',
     ipa: '/kənˈfleɪ.tɪd wɪð/',
     definition: 'Mistakenly combined or treated as interchangeable with an entirely different concept.',
-    vietnamese: 'Bị đánh đồng với; bị gộp nhầm lẫn thành một.',
+    vietnamese: 'bị coi nhầm là một với',
     collocations: ['conflated with', 'often conflated with', 'conflate distinction'],
     etymology: 'Latin conflare (to blow together/fuse).'
   },
@@ -296,7 +297,7 @@ const CURATED_LEXICAL_DICTIONARY: Record<string, VocabItemInfo> = {
     partOfSpeech: 'noun phrase',
     ipa: '/ɪnˈsɪd.i.əs saɪd ɪˈfekt/',
     definition: 'A subtle, treacherous byproduct that causes cumulative impairment without initial alarm.',
-    vietnamese: 'Tác dụng phụ ngấm ngầm; tác hại âm ỉ và khó nhận biết ban đầu.',
+    vietnamese: 'tác dụng phụ âm thầm, lúc đầu khó nhận ra',
     collocations: ['insidious side effect', 'insidious consequences of multitasking'],
     etymology: 'Latin insidiosus (treacherous/deceitful) from insidere (to sit in ambush).'
   },
@@ -305,7 +306,7 @@ const CURATED_LEXICAL_DICTIONARY: Record<string, VocabItemInfo> = {
     partOfSpeech: 'noun phrase',
     ipa: '/ˈkɒɡ.nɪ.tɪv ˈθruː.pʊt/',
     definition: 'The rate and clarity at which the intellect processes, synthesizes, and outputs complex solutions.',
-    vietnamese: 'Lưu lượng xử lý nhận thức; hiệu năng tư duy chiều sâu trong một đơn vị thời gian.',
+    vietnamese: 'lượng thông tin não xử lý được trong một khoảng thời gian',
     collocations: ['maximize cognitive throughput', 'impair cognitive throughput'],
     etymology: 'Latin cognoscere + English through + put.'
   },
@@ -314,7 +315,7 @@ const CURATED_LEXICAL_DICTIONARY: Record<string, VocabItemInfo> = {
     partOfSpeech: 'noun phrase',
     ipa: '/əˈten.ʃən ˈrez.ɪ.dʒuː/',
     definition: 'Sophie Leroy’s psychological phenomenon where mental focus remains tethered to a previous task after switching to a new one.',
-    vietnamese: 'Cặn dư chú ý; phần năng lượng tâm trí vẫn vương vấn ở công việc trước làm giảm hiệu quả việc sau.',
+    vietnamese: 'phần chú ý còn vướng ở việc trước, khiến ta khó tập trung vào việc sau',
     collocations: ['accumulate attention residue', 'eliminate attention residue'],
     etymology: 'Latin attendere (to stretch toward) + residuum (that which remains).'
   },
@@ -323,7 +324,7 @@ const CURATED_LEXICAL_DICTIONARY: Record<string, VocabItemInfo> = {
     partOfSpeech: 'noun phrase',
     ipa: '/sɪnˈtæk.tɪk ɪˈmɜː.ʃən/',
     definition: 'Complete mental absorption in the nuanced architecture of subordinate clauses and complex propositions.',
-    vietnamese: 'Sự đắm chìm cú pháp; tập trung cao độ vào kết cấu ngữ pháp phức hợp.',
+    vietnamese: 'sự tập trung sâu vào cấu trúc của những câu phức tạp',
     collocations: ['syntactic immersion', 'require syntactic immersion'],
     etymology: 'Greek syntaxis (arrangement) + Latin immergere (to plunge into).'
   },
@@ -332,7 +333,7 @@ const CURATED_LEXICAL_DICTIONARY: Record<string, VocabItemInfo> = {
     partOfSpeech: 'noun phrase',
     ipa: '/ˈkɒɡ.nɪ.tɪv ɔːˈtɒn.ə.mi/',
     definition: 'The independent self-governance of one’s conscious focus, shielded from algorithmic interruptions and notification loops.',
-    vietnamese: 'Quyền tự chủ nhận thức; quyền tự quyết tâm trí không bị thuật toán thao túng.',
+    vietnamese: 'khả năng tự suy nghĩ và quyết định, không để thuật toán dẫn dắt',
     collocations: ['defend cognitive autonomy', 'surrender cognitive autonomy'],
     etymology: 'Greek autonomos (having its own laws) from autos (self) + nomos (law).'
   },
@@ -341,7 +342,7 @@ const CURATED_LEXICAL_DICTIONARY: Record<string, VocabItemInfo> = {
     partOfSpeech: 'noun phrase',
     ipa: '/ləʊ ˈen.trə.pi ˈsæŋk.tʃu.ər.iz/',
     definition: 'Calm, highly orderly physical and mental environments with minimal chaotic noise or unexpected intrusions.',
-    vietnamese: 'Những vùng trú ẩn trật tự tĩnh tại; không gian ít hỗn loạn thuận lợi cho tư duy sâu.',
+    vietnamese: 'những nơi yên tĩnh, ít xáo trộn, giúp suy nghĩ sâu',
     collocations: ['retreat to low-entropy sanctuaries', 'design low-entropy sanctuaries'],
     etymology: 'Greek entropia (transformation) + Latin sanctuarium (holy place).'
   }
@@ -437,30 +438,11 @@ export class ReadingDossier {
       return this.container;
     }
 
-    const article = this.articles[this.currentArticleIndex];
     const mm = String(Math.floor(this.skimSecondsRemaining / 60)).padStart(2, '0');
     const ss = String(this.skimSecondsRemaining % 60).padStart(2, '0');
 
     this.container.innerHTML = `
-      <div class="dossier-control-bar reading-topbar">
-        <button type="button" class="reading-article-pill" aria-label="${t('reading.articles', undefined, 'Articles')}">
-          <span class="reading-article-pill-label">${t('reading.article_n', { n: this.currentArticleIndex + 1 }, `Article ${this.currentArticleIndex + 1}`)}/${this.articles.length}</span>
-          <span class="reading-article-pill-sep">·</span>
-          <span class="reading-article-pill-time">${this.formatReadingTime(article.readingTime, true)}</span>
-          <span class="reading-article-pill-caret" aria-hidden="true">▾</span>
-        </button>
-        <div class="reading-topbar-actions">
-          ${this.currentPass === 1 ? `
-            <button type="button" class="reading-skim-chip btn-toggle-timer ${this.isSkimTimerRunning ? 'is-running' : ''}" title="${t('reading.start_timer', undefined, 'Start 60s Skim Timer')}" aria-label="${t('reading.start_timer', undefined, 'Start 60s Skim Timer')}">
-              <span aria-hidden="true">⏱</span>
-              <span class="timer-display-text val-time" role="timer" aria-live="polite" aria-atomic="true">${mm}:${ss}</span>
-            </button>
-          ` : ''}
-          ${levelRowHtml(this.allArticles, this.activeLevel)}
-          <div class="reading-overflow-slot"></div>
-        </div>
-      </div>
-
+      <div class="reading-topbar">
       <nav class="reading-pass-pills reading-pass-stepper" role="tablist" aria-label="${t('reading.reading_passes', undefined, 'Reading passes')}">
         ${READING_PASS_CONFIGS.map(cfg => `
           <button
@@ -477,30 +459,17 @@ export class ReadingDossier {
           </button>
         `).join('')}
       </nav>
+      ${this.currentPass === 1 ? `
+        <button type="button" class="reading-skim-chip btn-toggle-timer ${this.isSkimTimerRunning ? 'is-running' : ''}" ${this.isSkimTimerRunning || this.skimSecondsRemaining < 60 ? '' : 'hidden'} title="${t('reading.start_timer', undefined, 'Start 60s Skim Timer')}" aria-label="${t('reading.start_timer', undefined, 'Start 60s Skim Timer')}">
+          <span aria-hidden="true">⏱</span>
+          <span class="timer-display-text val-time" role="timer" aria-atomic="true">${mm}:${ss}</span>
+        </button>
+      ` : ''}
+      <div class="reading-overflow-slot"></div>
+      </div>
 
       <div class="reading-content-slot" id="reading-pass-panel" role="tabpanel" aria-labelledby="reading-pass-tab-${this.currentPass}"></div>
     `;
-
-    this.container.querySelector('.reading-article-pill')?.addEventListener('click', () => {
-      AudioSynthesizer.play('click');
-      openBottomSheet({
-        title: t('reading.articles', undefined, 'Articles'),
-        items: this.articles.map((art, idx) => ({
-          id: `art-${idx}`,
-          label: `${idx + 1}. ${art.title}`,
-          subtitle: `${art.genre} · ${this.formatReadingTime(art.readingTime)}`,
-          active: idx === this.currentArticleIndex,
-          onSelect: () => {
-            this.clearSkimTimer();
-            this.currentArticleIndex = idx;
-            this.miningCardIndex = 0;
-            this.currentPass = 1;
-            this.activeVocabDrawerWord = null;
-            this.render();
-          },
-        })),
-      });
-    });
 
     const panelSlot = this.container.querySelector('.reading-content-slot') as HTMLElement | null;
     if (panelSlot) {
@@ -513,39 +482,23 @@ export class ReadingDossier {
     const overflowSlot = this.container.querySelector('.reading-overflow-slot');
     if (overflowSlot) {
       overflowSlot.appendChild(
-        renderOverflowButton(t('reading.reading_passes', undefined, 'Reading Controls'), [
+        renderOverflowButton(t('reading.options'), [
           {
             id: 'mode-extensive',
             label: t('reading.mode_extensive', undefined, 'Switch to Extensive Reader'),
             onSelect: () => { this.readingMode = 'extensive'; this.render(); },
           },
-          ...this.articles.map((art, idx) => ({
-            id: `art-${idx}`,
-            label: `Art 0${idx + 1}: ${art.title}`,
-            active: idx === this.currentArticleIndex,
-            onSelect: () => {
-              this.clearSkimTimer();
-              this.currentArticleIndex = idx;
-              this.currentPass = 1;
-              this.render();
-            },
-          })),
-          ...READING_PASS_CONFIGS.map(cfg => ({
-            id: `pass-${cfg.pass}`,
-            label: getReadingPassBadge(cfg.pass),
-            active: cfg.pass === this.currentPass,
-            onSelect: () => { this.switchPass(cfg.pass); },
-          })),
-          {
+          ...(this.articles.length > 1 ? [{
+            id: 'change-article',
+            label: t('reading.change_article'),
+            onSelect: () => this.openArticleSheet(),
+          }] : []),
+          ...(this.currentPass !== 1 ? [] : [{
             id: 'toggle-skim',
-            label: this.isSkimTimerRunning ? t('reading.pause_timer', undefined, '⏸ Pause 60s Skim') : t('reading.start_skim', undefined, '⏱ Start 60s Skim'),
+            label: t('reading.start_skim', undefined, '▶ 60-second skim'),
             onSelect: () => {
-              const btn = this.container.querySelector('.btn-toggle-timer') as HTMLElement | null;
-              if (btn) btn.click();
-              else {
-                this.isSkimTimerRunning = !this.isSkimTimerRunning;
-                this.renderCurrentPass();
-              }
+              // Once it runs, the chip beside the menu pauses it
+              if (!this.isSkimTimerRunning) this.container.querySelector<HTMLElement>('.btn-toggle-timer')?.click();
             },
           },
           {
@@ -553,9 +506,9 @@ export class ReadingDossier {
             label: this.isFocusModeActive ? t('reading.unblur_detail', undefined, 'Unblur Detail') : t('reading.focus_headings', undefined, 'Focus Headings'),
             onSelect: () => {
               this.isFocusModeActive = !this.isFocusModeActive;
-              this.renderCurrentPass();
+              this.render();
             },
-          },
+          }]),
         ])
       );
     }
@@ -565,6 +518,27 @@ export class ReadingDossier {
     this.renderCurrentPass();
     this.revealActivePass();
     return this.container;
+  }
+
+  private openArticleSheet(): void {
+    openBottomSheet({
+      title: t('reading.articles', undefined, 'Articles'),
+      items: this.articles.map((art, idx) => ({
+        id: `art-${idx}`,
+        label: `${idx + 1}. ${art.title}`,
+        subtitle: `${art.genre} · ${this.formatReadingTime(art.readingTime)}`,
+        active: idx === this.currentArticleIndex,
+        onSelect: () => {
+          this.clearSkimTimer();
+          this.currentArticleIndex = idx;
+          this.miningCardIndex = 0;
+          this.currentPass = 1;
+          this.activeVocabDrawerWord = null;
+          this.render();
+          showFromTop(this.container);
+        },
+      })),
+    });
   }
 
   private bindModeEvents(): void {
@@ -590,6 +564,7 @@ export class ReadingDossier {
     this.activeVocabDrawerWord = null;
     AudioSynthesizer.play('click');
     this.render();
+    showFromTop(this.container);
     if (focusTab) {
       const targetTab = this.container.querySelector(`.stepper-step[data-pass="${pass}"]`) as HTMLElement | null;
       targetTab?.focus();
@@ -860,7 +835,7 @@ export class ReadingDossier {
       targetWord: term,
       partOfSpeech: 'lexical target',
       definition: 'Contextual C1/C2 collocation highlighted in this article.',
-      vietnamese: 'Từ vựng/cụm từ trọng tâm cần nắm trong văn cảnh bài đọc.',
+      vietnamese: 'Một từ hoặc cụm từ quan trọng trong bài đọc này.',
       collocations: [term],
       etymology: 'Contextual reading anchor.'
     };
@@ -1021,8 +996,9 @@ export class ReadingDossier {
         <article class="calm-reader reading-text-pane">
           <header class="reading-header">
             <div class="reading-meta-row">
-              <span class="reading-genre-pill">${this.escapeHtml(article.genre)}</span>
-              <span class="reading-meta-dot">${t('reading.words_short', { count: article.wordCount }, `${article.wordCount} words`)} · ${this.formatReadingTime(article.readingTime)}</span>
+              <button type="button" class="reading-article-pill" aria-label="${t('reading.change_article')}">
+                ${t('reading.article_n', { n: this.currentArticleIndex + 1 }, `Article ${this.currentArticleIndex + 1}`)}/${this.articles.length} · ${this.formatReadingTime(article.readingTime, true)} <span aria-hidden="true">▾</span>
+              </button>
             </div>
             <h2 class="reading-article-title">${this.escapeHtml(article.title)}</h2>
           </header>
@@ -1121,6 +1097,11 @@ export class ReadingDossier {
       });
     });
 
+    slot.querySelector('.reading-article-pill')?.addEventListener('click', () => {
+      AudioSynthesizer.play('click');
+      this.openArticleSheet();
+    });
+
     // Timer controls (mounted in .reading-topbar)
     const toggleTimerBtn = this.container.querySelector('.btn-toggle-timer');
     const toggleFocusBtn = slot.querySelector('.btn-toggle-focus');
@@ -1148,6 +1129,12 @@ export class ReadingDossier {
         toggleTimerBtn.classList.remove('is-running');
       } else {
         this.isSkimTimerRunning = true;
+        // After running out, the next tap starts a new minute
+        if (this.skimSecondsRemaining <= 0) {
+          this.skimSecondsRemaining = 60;
+          if (timerText) timerText.textContent = '01:00';
+        }
+        toggleTimerBtn.removeAttribute('hidden');
         toggleTimerBtn.classList.remove('is-completed');
         toggleTimerBtn.classList.add('is-running');
         this.skimTimerInterval = setInterval(() => {
@@ -1180,10 +1167,7 @@ export class ReadingDossier {
     });
 
     proceedBtn?.addEventListener('click', () => {
-      this.clearSkimTimer();
-      this.currentPass = 2;
-      AudioSynthesizer.play('click');
-      this.render();
+      this.switchPass(2);
     });
   }
 
@@ -1247,9 +1231,7 @@ export class ReadingDossier {
     `;
 
     slot.querySelector('.btn-proceed-next')?.addEventListener('click', () => {
-      this.currentPass = 3;
-      AudioSynthesizer.play('click');
-      this.render();
+      this.switchPass(3);
     });
   }
 
@@ -1306,9 +1288,7 @@ export class ReadingDossier {
     cardMount.appendChild(this.currentCardHandle.element);
 
     slot.querySelector('.btn-proceed-next')?.addEventListener('click', () => {
-      this.currentPass = 4;
-      AudioSynthesizer.play('click');
-      this.render();
+      this.switchPass(4);
     });
   }
 
@@ -1364,7 +1344,7 @@ export class ReadingDossier {
             ${synthesis.reconstructionPrompt || 'Close this dossier. In your notebook or writing buffer, reconstruct the central thesis of the article in exactly 3 complex sentences utilizing at least 3 of the mined vocabulary items.'}
           </p>
           <div style="margin-top: 16px;">
-            <button class="hud-btn btn-finish-reading" style="width: 100%; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 10px 20px; font-weight: 700; background: var(--accent-gold); color: var(--bg-canvas); border: none; border-radius: var(--radius-btn, 10px); box-shadow: var(--shadow-glow);">
+            <button class="hud-btn btn-finish-reading" style="width: 100%; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 10px 20px; font-weight: 700; background: var(--cta-bg); color: var(--cta-fg); border: none; border-radius: var(--radius-btn, 10px); box-shadow: var(--shadow-glow);">
               ${t('reading.btn_complete_pass', undefined, 'Complete Intensive Pass & Log to Record')}
             </button>
           </div>

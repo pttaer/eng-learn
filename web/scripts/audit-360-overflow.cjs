@@ -79,6 +79,7 @@ async function audit() {
     '#escape',
     '#sounds',
     '#email',
+    '#tutor',
     '#settings'
   ];
 

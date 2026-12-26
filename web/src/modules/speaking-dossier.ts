@@ -22,10 +22,11 @@ import {
   RoleplayMessage,
   RoleplayScenario
 } from '../core/conversation-partner-engine';
+import { SPEAKING_PROMPT_VI } from '../core/speaking-prompt-vi';
 import drillsData from '../assets/data/drills.json';
 import { Formants, TakeFrame, VowelTake, measureFormants, measureTake, rmsOf } from '../core/vowel-formants';
 import { ArticulatoryBiomechanics } from '../core/articulatory-biomechanics';
-import { t } from '../core/i18n';
+import { getLocale, t } from '../core/i18n';
 import { openBottomSheet } from '../core/mobile-ui-kit';
 import { attachHoldButton } from '../core/gesture-kit';
 import { illustration } from '../utils/illustrations';
@@ -81,7 +82,11 @@ interface PairTake {
   url?: string;
 }
 
+/** False when the microphone was off, so nothing was measured. */
+const hasVoice = (perf: RoundPerformance): boolean => (perf.analysis?.audioBlob?.size ?? 0) > 0;
+
 export class SpeakingDossier {
+  private micPending = false;
   private container: HTMLElement;
   private allItems: SpeakingItem[] = [];
   private items: SpeakingItem[] = [];
@@ -665,9 +670,10 @@ export class SpeakingDossier {
     const rawCollocs = item.collocations.split(/[,;]/).map((s) => s.trim()).filter(Boolean);
     this.collocationSpotter.setTargetCollocations(rawCollocs);
 
-    // Front: Prompt, 15s Mental Anchor, 4-3-2 Circular HUD, Radar Strip & Dual-Trace Canvas
+    // Front: the topic, then the timer, then the result of the take
     const frontEl = document.createElement('div');
     frontEl.className = 'speaking-front';
+    this.askEl = document.createElement('div');
     this.updateFrontContent(frontEl, item);
 
     // Back: 3-Round Compression Matrix, Prosody Targets & Scoring
@@ -679,6 +685,7 @@ export class SpeakingDossier {
       id: item.id,
       position: { current: this.currentIndex + 1, total: this.items.length },
       front: {
+        ask: this.askEl,
         customContent: frontEl,
         mainText: item.prompt
       },
@@ -712,93 +719,88 @@ export class SpeakingDossier {
     }
   }
 
+  /** The card's question; its label changes with the round */
+  private askEl: HTMLElement = document.createElement('div');
+
+  /** One job at a time: before a take only the topic and Start, then the timer, then the result. */
   private updateFrontContent(frontEl: HTMLElement, item: SpeakingItem): void {
     const allocated = this.formatTime(this.rounds[this.currentRoundIdx]);
-    const targetStatus = this.collocationSpotter.getStatus();
     const perf = this.roundsPerformance[this.currentRoundIdx];
+    const done = this.hasCompletedTake && Boolean(perf);
+    const paused = !this.isTimerRunning && !done && this.secondsRemaining < this.rounds[this.currentRoundIdx];
+    const help = getLocale() === 'vi' ? SPEAKING_PROMPT_VI[item.id] : undefined;
 
-    frontEl.innerHTML = `
+    this.askEl.innerHTML = `
       <div class="card-prompt-label">
         ${t('speaking.drill_round', { round: this.currentRoundIdx + 1, time: allocated })}
       </div>
 
-      <div class="card-main-text" style="font-size: var(--font-body); font-weight: 600; line-height: 1.4; margin-bottom: 8px;">
-        "${item.prompt}"
+      <div class="card-main-text">
+        ${item.prompt}
       </div>
+      ${help ? `<p class="speaking-prompt-help">${help}</p>` : ''}
+    `;
 
-      <!-- 15s Mental Anchor -->
-      <div style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-secondary); margin-bottom: 10px; border: none; border-left: 3px solid var(--accent-gold); padding: 8px 12px; background: var(--bg-surface-sunk); border-radius: 0 var(--radius-btn, 10px) var(--radius-btn, 10px) 0; line-height: 1.45;">
-        <strong style="color: var(--accent-gold);">${t('speaking.mental_anchor', undefined, '15S MENTAL ANCHOR:')}</strong> ${item.anchor}
-      </div>
+    const ideas = `
+      <div class="speaking-ideas">
+        <strong>${t('speaking.mental_anchor', undefined, 'You could say:')}</strong>
+        <ol>${item.anchor.split('→').map(idea => `<li>${idea.trim()}</li>`).join('')}</ol>
+      </div>`;
+    const phrases = this.collocationSpotter.getStatus();
+    const phrasesPill = phrases.length === 0 ? '' : `
+      <button type="button" class="ui-filter-pill btn-radar-sheet">
+        <span>${t('speaking.target_phrases', undefined, 'Target Phrases')} (${phrases.filter(s => s.spotted).length}/${phrases.length})</span>
+        <span>▾</span>
+      </button>`;
+    const voice = (label: string): string => `
+      <div class="speaking-oscilloscope-container">
+        <div class="oscilloscope-header"><span>${label}</span></div>
+        <canvas class="speaking-waveform-canvas" width="480" height="72"></canvas>
+      </div>`;
 
-      <!-- Collocation Voice Radar Strip -->
-      <div style="margin-bottom: 8px;">
-        <div style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-muted); margin-bottom: 4px;">
-          ${t('speaking.target_colloc_radar', undefined, '[TARGET COLLOCATIONS // ACOUSTIC RADAR]')}
-        </div>
-        <div class="collocation-radar-strip">
-          <button type="button" class="ui-filter-pill btn-radar-sheet" style="width: 100%; justify-content: space-between;">
-            <span>${t('speaking.target_phrases', undefined, 'Target Phrases')} (${targetStatus.filter(s => s.spotted).length}/${targetStatus.length})</span>
-            <span>▾</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Circular Timer HUD & Waveform Area -->
-      <div class="speaking-hud-strip" style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border-hairline); padding-top: 8px; gap: 14px; flex-wrap: wrap;">
-        <div style="display: flex; flex-direction: row; align-items: center; gap: 12px;">
-          <div style="position: relative; width: 64px; height: 64px;">
-            <svg viewBox="0 0 36 36" style="width: 100%; height: 100%; transform: rotate(-90deg);" aria-hidden="true">
+    if (done && perf) {
+      const heard = hasVoice(perf);
+      const lastRound = this.currentRoundIdx >= this.rounds.length - 1;
+      frontEl.innerHTML = `
+        <div class="post-take-strip">
+          ${heard ? `<div class="post-take-metrics">
+            <span>${t('speaking.th_time_spoken', undefined, 'Time spoken')}: <strong>${Math.round(perf.actualSeconds)}s</strong> / ${perf.allocatedSeconds}s</span>
+            <span>${t('speaking.pauses', undefined, 'Pauses')}: <strong>${Math.round(perf.silenceRatio * 100)}%</strong></span>
+            ${perf.totalCollocations ? `<span>${t('speaking.target_phrases', undefined, 'Target Phrases')}: <strong>${perf.spottedCollocations}/${perf.totalCollocations}</strong></span>` : ''}
+          </div>` : `<p class="speaking-no-voice" role="status">${t('speaking.mic_needed')}</p>`}
+          ${lastRound
+            ? `<button type="button" class="ui-primary-cta btn-view-matrix">${t('speaking.view_matrix', undefined, 'Compare the 3 rounds')} ${icon('arrowRight')}</button>`
+            : `<button type="button" class="ui-primary-cta btn-advance-round">${t('speaking.advance_round', { round: this.currentRoundIdx + 2, time: this.formatTime(this.rounds[this.currentRoundIdx + 1]) })} ${icon('arrowRight')}</button>`}
+          <div class="post-take-actions">
+            ${heard ? `<button type="button" class="hud-btn btn-play-take">${t('speaking.play_take', undefined, '▶ Your Take')}</button>` : ''}
+            <button type="button" class="hud-btn btn-play-exemplar">${t('speaking.play_exemplar', undefined, '▶ Exemplar')}</button>
+          </div>
+          ${phrasesPill}
+          ${perf.analysis?.pitchSamples.some(p => p > 0) ? voice(t('speaking.student_pitch_profile', undefined, 'Your voice')) : ''}
+        </div>`;
+    } else if (this.isTimerRunning || paused) {
+      frontEl.innerHTML = `
+        ${ideas}
+        <div class="speaking-hud-strip">
+          <div class="speaking-timer">
+            <svg viewBox="0 0 36 36" aria-hidden="true">
               <path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                 fill="none" stroke="var(--border-subtle)" stroke-width="2.5" />
               <path class="timer-progress-ring" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                 fill="none" stroke="var(--accent-gold)" stroke-width="2.5" stroke-dasharray="100, 100" />
             </svg>
-            <div class="timer-display-text" role="timer" aria-live="polite" aria-atomic="true" aria-label="${t('speaking.countdown_timer_aria', undefined, 'Speaking take countdown timer')}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: var(--font-body-compact); font-weight: 700;">
-              ${this.formatTime(this.secondsRemaining)}
-            </div>
+            <div class="timer-display-text" role="timer" aria-live="polite" aria-atomic="true" aria-label="${t('speaking.countdown_timer_aria', undefined, 'Speaking take countdown timer')}">${this.formatTime(this.secondsRemaining)}</div>
           </div>
-          <div style="display: flex; gap: 8px; margin-top: 6px;">
-            <button type="button" class="ui-primary-cta btn-timer-toggle" aria-label="${t('speaking.timer_toggle_aria', undefined, 'Start or pause timer')}" title="${t('speaking.timer_toggle_aria', undefined, 'Start or pause timer')}" style="min-height: 44px; padding: 8px 16px;">${this.isTimerRunning ? t('speaking.pause_btn', undefined, '⏸ Pause') : t('speaking.start_btn', undefined, '▶ Start')}</button>
-            ${this.isTimerRunning ? `<button type="button" class="hud-btn btn-take-complete" aria-label="${t('speaking.stop_take_aria', undefined, 'Stop and finish take')}" title="${t('speaking.stop_take_aria', undefined, 'Stop and finish take')}" style="padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); font-size: var(--font-kicker); display: inline-flex; align-items: center;">${t('speaking.stop_btn', undefined, '⏹ Stop')}</button>` : ''}
-          </div>
+          <button type="button" class="hud-btn btn-timer-toggle" aria-label="${t('speaking.timer_toggle_aria', undefined, 'Start or pause timer')}">${this.isTimerRunning ? t('speaking.pause_btn', undefined, '⏸ Pause') : t('speaking.start_btn', undefined, '▶ Start')}</button>
+          <button type="button" class="ui-primary-cta btn-take-complete" aria-label="${t('speaking.stop_take_aria', undefined, 'Stop and finish take')}">${t('speaking.stop_btn', undefined, '⏹ Stop')}</button>
         </div>
-
-        <!-- Dual-Trace Oscilloscope Canvas -->
-        <div class="speaking-oscilloscope-container" style="flex: 1; min-width: 240px; margin-top: 0;">
-          <div class="oscilloscope-header">
-            <span>${t('speaking.track1_benchmark', undefined, 'TRACK 1: NATIVE BENCHMARK F₀')}</span>
-            <span>${this.isTimerRunning ? t('speaking.live_mic_take', undefined, 'LIVE MIC TAKE') : (this.latestAnalysis ? t('speaking.student_pitch_profile', undefined, 'STUDENT PITCH PROFILE') : t('speaking.student_take_idle', undefined, 'STUDENT TAKE IDLE'))}</span>
-          </div>
-          <canvas class="speaking-waveform-canvas" width="480" height="72" style="max-width: 100%; height: auto; display: block;"></canvas>
-        </div>
-      </div>
-
-      <!-- Post-Take Review Strip -->
-      ${this.hasCompletedTake && perf ? `
-        <div class="post-take-strip" style="display: flex; flex-direction: column; gap: 10px;">
-          <div class="post-take-metrics" style="display: flex; flex-wrap: wrap; gap: 8px;">
-            <span>TAKE ${this.currentRoundIdx + 1}: <strong>${Math.round(perf.actualSeconds)}s</strong> / ${perf.allocatedSeconds}s</span>
-            <span>SILENCE: <strong>${Math.round(perf.silenceRatio * 100)}%</strong></span>
-            <span>COLLOC: <strong>${perf.spottedCollocations}/${perf.totalCollocations}</strong></span>
-          </div>
-          <div class="post-take-actions" style="display: flex; flex-wrap: wrap; gap: 8px;">
-            <button type="button" class="hud-btn btn-play-exemplar" style="font-size: var(--font-kicker); padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center;">${t('speaking.play_exemplar', undefined, '▶ Exemplar')}</button>
-            <button type="button" class="hud-btn btn-play-take" style="font-size: var(--font-kicker); padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center;">${t('speaking.play_take', undefined, '▶ Your Take')}</button>
-            <button type="button" class="hud-btn btn-stop-audio" style="font-size: var(--font-kicker); padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center;">${t('speaking.stop_btn', undefined, '⏹ Stop')}</button>
-            ${this.currentRoundIdx < 2 ? `
-              <button type="button" class="hud-btn btn-advance-round" style="font-size: var(--font-kicker); padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center; background: var(--accent-gold); color: var(--bg-canvas); font-weight: 700; border: none;">
-                ${t('speaking.advance_round', { round: this.currentRoundIdx + 2, time: this.formatTime(this.rounds[this.currentRoundIdx + 1]) })} ${icon('arrowRight')}
-              </button>
-            ` : `
-              <button type="button" class="hud-btn btn-view-matrix" style="font-size: var(--font-kicker); padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center; background: var(--accent-gold); color: var(--bg-canvas); font-weight: 700; border: none;">
-                ${t('speaking.view_matrix', undefined, 'View 3-Round Compression Matrix')} ${icon('arrowRight')}
-              </button>
-            `}
-          </div>
-        </div>
-      ` : ''}
-    `;
+        ${phrasesPill}`;
+      this.updateTimerDisplay(frontEl);
+    } else {
+      frontEl.innerHTML = `
+        ${ideas}
+        <button type="button" class="ui-primary-cta btn-timer-toggle">${t('speaking.start_btn', undefined, '▶ Start')}</button>`;
+    }
 
     this.bindFrontEvents(frontEl, item);
   }
@@ -827,6 +829,7 @@ export class SpeakingDossier {
     });
 
     // 2. Timer Toggle / Hold-to-Speak Morphing CTA
+
     const timerBtn = frontEl.querySelector('.btn-timer-toggle') as HTMLElement | null;
     if (timerBtn) {
       timerBtn.addEventListener('click', (e) => e.stopPropagation());
@@ -866,12 +869,6 @@ export class SpeakingDossier {
       this.acousticEngine.playTake(() => {
         AudioSynthesizer.play('click');
       });
-    });
-
-    frontEl.querySelector('.btn-stop-audio')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      AudioSynthesizer.play('click');
-      this.stopPlayback();
     });
 
     // 5. Advance Round or Flip to Back Face
@@ -918,7 +915,7 @@ export class SpeakingDossier {
       const allocated = this.formatTime(this.rounds[rIdx]);
       const isRound3 = rIdx === 2;
       if (perf) {
-        const silencePct = Math.round(perf.silenceRatio * 100);
+        const silencePct = hasVoice(perf) ? Math.round(perf.silenceRatio * 100) : '--';
         const tag = isRound3 ? ` <span style="font-size: var(--font-kicker); opacity: 0.8;">${t('speaking.peak_fluency_tag', undefined, '(Fastest)')}</span>` : '';
         return `
                   <tr class="${isRound3 ? 'highlight-fluency' : ''}">
@@ -990,13 +987,18 @@ export class SpeakingDossier {
       this.isTimerRunning = true;
       this.hasCompletedTake = false;
 
-      if (!this.acousticEngine.resumeRecording()) this.acousticEngine.startRecording().catch(() => { });
+      if (!this.acousticEngine.resumeRecording()) {
+        // The clock waits while the phone asks for the microphone
+        this.micPending = true;
+        this.acousticEngine.startRecording().catch(() => { }).finally(() => { this.micPending = false; });
+      }
       this.collocationSpotter.startListening(() => {
         AudioSynthesizer.play('absorb');
         this.updateRadarChipDisplays(frontEl);
       });
 
       this.timerInterval = setInterval(() => {
+        if (this.micPending) return;
         if (this.secondsRemaining > 0) {
           this.secondsRemaining -= 1;
           this.updateTimerDisplay(frontEl);
@@ -1047,7 +1049,7 @@ export class SpeakingDossier {
     this.roundsPerformance[this.currentRoundIdx] = performance;
 
     // Advance Constellation Skill Tree node for speaking
-    SkillTreeEngine.advanceBranchMastery('speaking', this.activeLevel, 5);
+    if (hasVoice(performance)) SkillTreeEngine.advanceBranchMastery('speaking', this.activeLevel, 5);
 
     // Refresh front and back views with new take data
     this.updateFrontContent(frontEl, item);
@@ -1163,8 +1165,7 @@ export class SpeakingDossier {
 
     const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
     const gridColor = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)';
-    const track1Color = isDark ? '#a5b4fc' : '#5b5bd6';
-    const track2Color = isDark ? '#34d399' : '#059669';
+    const voiceColor = isDark ? '#34d399' : '#059669';
 
     // Center divider & measurement grid
     ctx.strokeStyle = gridColor;
@@ -1178,31 +1179,11 @@ export class SpeakingDossier {
     }
     ctx.stroke();
 
-    // TRACK 1: Native Benchmark Intonation (Top Half: 0 to halfH)
+    // The learner's own voice: live while recording, then the pitch of the finished take
     ctx.save();
-    ctx.strokeStyle = track1Color;
-    ctx.lineWidth = 1.5;
-    ctx.setLineDash([3, 3]);
-    ctx.beginPath();
-    const track1Mid = halfH * 0.55;
-    for (let x = 0; x < w; x += 3) {
-      const t = x / w;
-      const peak = Math.exp(-Math.pow((t - 0.38) / 0.18, 2)) * 14;
-      const declination = (1 - t * 0.4) * 4;
-      const microMod = Math.sin(t * Math.PI * 8) * 2;
-      const y = track1Mid - (peak + declination + microMod);
-      if (x === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-    ctx.restore();
-
-    // TRACK 2: Student Take (Bottom Half: halfH to h)
-    ctx.save();
-    ctx.strokeStyle = track2Color;
+    ctx.strokeStyle = voiceColor;
     ctx.lineWidth = 1.5;
     ctx.beginPath();
-    const track2Mid = halfH + halfH * 0.5;
 
     if (this.isTimerRunning && this.acousticEngine.isRecording) {
       // Realtime live microphone oscilloscope
@@ -1212,7 +1193,7 @@ export class SpeakingDossier {
       let x = 0;
       for (let i = 0; i < buffer.length; i++) {
         const v = buffer[i];
-        const y = track2Mid + v * (halfH * 0.45);
+        const y = halfH + v * (halfH * 0.9);
         if (i === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
         x += sliceWidth;
@@ -1229,7 +1210,7 @@ export class SpeakingDossier {
         const x = i * step;
         if (p > 0) {
           const norm = Math.max(0, Math.min(1, (p - 80) / 320));
-          const y = (h - 6) - norm * (halfH * 0.82);
+          const y = (h - 6) - norm * (h - 12);
           if (!started) {
             ctx.moveTo(x, y);
             started = true;
@@ -1243,8 +1224,8 @@ export class SpeakingDossier {
       ctx.stroke();
     } else {
       // Idle baseline
-      ctx.moveTo(0, track2Mid);
-      ctx.lineTo(w, track2Mid);
+      ctx.moveTo(0, halfH);
+      ctx.lineTo(w, halfH);
       ctx.stroke();
     }
     ctx.restore();

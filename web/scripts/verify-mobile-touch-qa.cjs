@@ -232,6 +232,8 @@ async function runMobileTouchQA() {
       await page.waitForSelector('.ios-hub-shell', { timeout: 3000 });
       await page.click('.bnav-tree');
       await page.waitForSelector('.constellation-view-switcher', { timeout: 3000 });
+      // On the list, the other views sit behind one tap
+      await page.click('.today-map-more summary');
       console.log(`  [PASS] Direct iOS Hub -> Push -> < Back verified: ${hubStats.rowCount} grouped rows + back button all >= 44px.`);
 
       // 5. Mobile Constellation View Switcher: Auto-Default to Skill Deck & Toggle via Sheet

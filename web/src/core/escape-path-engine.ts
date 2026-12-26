@@ -114,7 +114,7 @@ export const ESCAPE_SPOTTING_BANK: ContrastiveSpottingItem[] = [
       { text: 'pedestrian', isFault: false },
       { text: 'boulevards.', isFault: false }
     ],
-    contrastiveL1Rationale: 'Tiếng Việt dùng "Ở khu trung tâm có nhiều phố đi bộ" (chủ ngữ nơi chốn + có). Tiếng Anh bắt buộc dùng dummy pronoun "There are", không dùng động từ sở hữu "has".'
+    contrastiveL1Rationale: 'Tiếng Việt nói "Ở khu trung tâm có nhiều phố đi bộ". Để nói ở đâu có cái gì, tiếng Anh dùng "There are", không dùng "has".'
   },
   {
     id: 'spot-dual-conj-02',
@@ -138,7 +138,7 @@ export const ESCAPE_SPOTTING_BANK: ContrastiveSpottingItem[] = [
       { text: 'precision', isFault: false },
       { text: 'decayed.', isFault: false }
     ],
-    contrastiveL1Rationale: 'Cặp liên từ tương hỗ tiếng Việt "Mặc dù... nhưng..." bị cấm trong tiếng Anh. Chỉ dùng duy nhất một liên từ cho một mối quan hệ logic.'
+    contrastiveL1Rationale: 'Tiếng Việt nói "Mặc dù... nhưng...". Tiếng Anh chỉ dùng một trong hai từ: "although" hoặc "but".'
   },
   {
     id: 'spot-polysemy-open-03',
@@ -161,7 +161,7 @@ export const ESCAPE_SPOTTING_BANK: ContrastiveSpottingItem[] = [
       { text: 'projector', isFault: false },
       { text: 'immediately.', isFault: false }
     ],
-    contrastiveL1Rationale: 'Tiếng Việt dùng từ "mở" cho cả mở cửa và bật máy chiếu. Tiếng Anh phân biệt rõ "open" (cơ học) vs "turn on / power on" (điện tử).'
+    contrastiveL1Rationale: 'Tiếng Việt "mở" được cả cửa lẫn máy chiếu. Tiếng Anh dùng "open" cho cửa, hộp, sách; còn máy móc, đèn đóm thì dùng "turn on".'
   },
   {
     id: 'spot-zero-copula-04',
@@ -186,7 +186,7 @@ export const ESCAPE_SPOTTING_BANK: ContrastiveSpottingItem[] = [
       { text: 'market', isFault: false },
       { text: 'conditions.', isFault: false }
     ],
-    contrastiveL1Rationale: 'Tiếng Việt cho phép tính từ trực tiếp làm vị ngữ ("Đề xuất rất khả thi"). Tiếng Anh bắt buộc phải có trợ động từ to-be: "The amendment IS very feasible".'
+    contrastiveL1Rationale: 'Tiếng Việt nói "Đề xuất rất khả thi" là đủ câu. Tiếng Anh cần thêm "is" trước tính từ: "The amendment IS very feasible".'
   },
   {
     id: 'spot-preposition-discuss-05',
@@ -210,7 +210,7 @@ export const ESCAPE_SPOTTING_BANK: ContrastiveSpottingItem[] = [
       { text: 'revenue', isFault: false },
       { text: 'discrepancy.', isFault: false }
     ],
-    contrastiveL1Rationale: 'Tiếng Việt nói "thảo luận VỀ vấn đề", nhưng tiếng Anh "discuss" là ngoại động từ trực tiếp, không bao giờ có "about".'
+    contrastiveL1Rationale: 'Tiếng Việt nói "thảo luận VỀ vấn đề", nhưng "discuss" đi thẳng với danh từ, không cần "about".'
   },
   {
     id: 'spot-mass-noun-06',
@@ -233,7 +233,7 @@ export const ESCAPE_SPOTTING_BANK: ContrastiveSpottingItem[] = [
       { text: 'the', isFault: false },
       { text: 'database.', isFault: false }
     ],
-    contrastiveL1Rationale: 'Tiếng Việt đếm "nhiều thông tin", nhưng tiếng Anh coi "information" là khối lượng trừu tượng không đếm được, không có số nhiều -s.'
+    contrastiveL1Rationale: 'Tiếng Việt nói "nhiều thông tin", nhưng "information" không đếm được nên không thêm "-s".'
   }
 ];
 
@@ -255,7 +255,7 @@ export const ESCAPE_JIGSAW_BANK: ChunkJigsawItem[] = [
       'in low-income has'
     ],
     grammaticalFrameNote: 'Collocation frame: [ Subject ] + [ places acute strain on ] + [ Noun Phrase ]',
-    vietnameseContrast: 'Tránh dịch từng chữ "Lạm phát làm cho cuộc sống rất khó khăn", dùng cụm collocation chuẩn: "places acute strain on".'
+    vietnameseContrast: 'Đừng dịch từng chữ "Lạm phát làm cho cuộc sống rất khó khăn". Cách nói tự nhiên hơn là "places acute strain on".'
   },
   {
     id: 'jigsaw-underpin-02',
@@ -274,7 +274,7 @@ export const ESCAPE_JIGSAW_BANK: ChunkJigsawItem[] = [
       'because makes good'
     ],
     grammaticalFrameNote: 'Direct active verb: [ X underpins Y ] replaces the 5-word cram cliché "plays an indispensable role in".',
-    vietnameseContrast: 'Động từ mạnh "underpins" thay thế hoàn toàn cho lối học vẹt "plays an indispensable role in".'
+    vietnameseContrast: 'Một động từ "underpins" nói đủ ý của cả cụm "plays an indispensable role in", vốn bị dùng quá nhiều.'
   },
   {
     id: 'jigsaw-concession-03',
@@ -293,7 +293,7 @@ export const ESCAPE_JIGSAW_BANK: ChunkJigsawItem[] = [
       'although has many cost'
     ],
     grammaticalFrameNote: 'Complex concession: [ While Clause ], [ Subject + entails + Object ] (no "but").',
-    vietnameseContrast: 'Không dùng cặp "While... but...", và dùng "entails substantial capital expenditure" thay cho "needs much money".'
+    vietnameseContrast: 'Không dùng "While" chung với "but". "Needs much money" nên đổi thành "entails substantial capital expenditure".'
   },
   {
     id: 'jigsaw-existential-04',
@@ -312,7 +312,7 @@ export const ESCAPE_JIGSAW_BANK: ChunkJigsawItem[] = [
       'tech hubs are very have'
     ],
     grammaticalFrameNote: 'Existential nominalization: [ There is a marked influx of X into Y ]',
-    vietnameseContrast: 'Xóa bỏ lối dịch "Ở các tỉnh có nhiều kỹ sư", thay bằng "There is a marked influx of...".'
+    vietnameseContrast: 'Đừng dịch thẳng "Ở các tỉnh có nhiều kỹ sư". Câu này viết là "There is a marked influx of...".'
   }
 ];
 
@@ -328,7 +328,7 @@ export const ESCAPE_PARAPHRASE_BANK: AntiTemplateParaphraseItem[] = [
     exemplaryRewrite: 'The internet underpins virtually every aspect of contemporary life.',
     forbiddenPhrases: ['plays an indispensable role', 'in this day and age', 'daily lives of people'],
     requiredConcepts: ['internet', 'underpins', 'life'],
-    vietnameseAnalysis: 'Cắt bỏ 23 từ rườm rà xuống còn 9 từ sắc sảo. Thay thế cụm từ đệm rỗng bằng động từ nòng cốt "underpins".'
+    vietnameseAnalysis: 'Câu gốc 23 từ, câu mới còn 9 từ. Động từ "underpins" thay cho cả cụm dài.'
   },
   {
     id: 'deslop-coin-02',
@@ -341,7 +341,7 @@ export const ESCAPE_PARAPHRASE_BANK: AntiTemplateParaphraseItem[] = [
     exemplaryRewrite: 'Ultimately, remote working models entail complex structural trade-offs.',
     forbiddenPhrases: ['every coin has two sides', 'taking all the aforementioned', 'when it comes to'],
     requiredConcepts: ['remote', 'trade-offs'],
-    vietnameseAnalysis: 'Loại bỏ thành ngữ sáo rỗng thường thấy ở band 5.5, nâng cấp thành thuật ngữ kinh tế - xã hội chính xác "trade-offs".'
+    vietnameseAnalysis: '"Every coin has two sides" bị dùng quá nhiều. "Trade-offs" nói đúng ý hơn: được cái này thì mất cái kia.'
   },
   {
     id: 'deslop-debate-03',
@@ -354,7 +354,7 @@ export const ESCAPE_PARAPHRASE_BANK: AntiTemplateParaphraseItem[] = [
     exemplaryRewrite: 'The potential automation of educational instruction remains deeply contentious.',
     forbiddenPhrases: ['sparked a heated debate', 'whether', 'scientists and society'],
     requiredConcepts: ['automation', 'contentious'],
-    vietnameseAnalysis: 'Chuyển hóa câu mở đầu khuôn mẫu thành câu tuyên bố học thuật khách quan, trang trọng.'
+    vietnameseAnalysis: 'Câu mở đầu theo khuôn được đổi thành một câu nêu thẳng ý, giọng trang trọng.'
   },
   {
     id: 'deslop-horizon-04',
@@ -367,7 +367,7 @@ export const ESCAPE_PARAPHRASE_BANK: AntiTemplateParaphraseItem[] = [
     exemplaryRewrite: 'Overseas education deepens cultural fluency and academic perspectives.',
     forbiddenPhrases: ['widen their horizon', 'broaden their knowledge'],
     requiredConcepts: ['education', 'perspectives'],
-    vietnameseAnalysis: 'Xóa bỏ cặp thành ngữ sinh đôi rỗng tuếch, thay bằng danh từ thực chất: "cultural fluency and academic perspectives".'
+    vietnameseAnalysis: 'Cặp từ sáo được bỏ đi, thay bằng điều cụ thể: "cultural fluency and academic perspectives".'
   }
 ];
 
@@ -530,7 +530,7 @@ export const GHOST_WORDS_BANK: GhostWordDemaskingItem[] = [
         explanation: 'Triple consonant-to-vowel catenation creates a single acoustic wave: "pi-ki-tup".'
       }
     ],
-    pedagogicalTip: 'Người Việt có thói quen phát âm từng từ rời rạc. Khi người bản xứ nói lướt, phụ âm cuối nối thẳng vào nguyên âm sau khiến não bộ tưởng nhầm là từ vựng lạ.'
+    pedagogicalTip: 'Người Việt hay đọc rời từng từ. Người bản xứ nói nhanh thì nối phụ âm cuối vào nguyên âm đầu của từ sau, nên từ quen nghe cũng thành lạ.'
   },
   {
     id: 'ghost-elision-02',
@@ -563,7 +563,7 @@ export const GHOST_WORDS_BANK: GhostWordDemaskingItem[] = [
         explanation: 'The final /t/ disappears completely before /n/.'
       }
     ],
-    pedagogicalTip: 'Khi âm /t/ hoặc /d/ đứng giữa hai phụ âm, người bản xứ gần như nuốt hoàn toàn. Đừng tìm kiếm âm bật /t/ khi nghe cụm "next door" hay "last night".'
+    pedagogicalTip: 'Khi /t/ hoặc /d/ nằm giữa hai phụ âm, người bản xứ gần như bỏ luôn âm đó. Nghe "next door" hay "last night", bạn đừng chờ tiếng /t/.'
   },
   {
     id: 'ghost-weakform-can-03',
@@ -588,7 +588,7 @@ export const GHOST_WORDS_BANK: GhostWordDemaskingItem[] = [
         explanation: 'Negative "can\'t" is stressed with full long vowel (~180ms, high pitch), even though /t/ is omitted!'
       }
     ],
-    pedagogicalTip: 'Đừng đợi nghe âm đuôi /t/ để biết là phủ định. Người bản xứ phân biệt: "can" = ngắn, lướt, giảm âm schwa /kən/; "can\'t" = dài, nhấn mạnh, nguyên âm căng.'
+    pedagogicalTip: "Đừng chờ âm /t/ ở cuối để biết là phủ định. \"Can\" đọc ngắn và lướt, thành /kən/. \"Can't\" đọc dài hơn và được nhấn."
   }
 ];
 

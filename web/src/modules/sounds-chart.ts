@@ -46,10 +46,12 @@ export function renderSoundsPanel(): HTMLElement {
   }).join('');
 
   root.innerHTML = `
-    <p class="drill-note">${t('sounds.intro_note', undefined, 'Tap a symbol to see mouth position tips (jaw, tongue, lips) and hear example words.')}</p>
-    <p class="drill-note sounds-progress" role="status">${t('sounds.progress', { n: 0, total: WORDS_PER_PRACTICE })}</p>
+    <details class="view-more sounds-picker">
+      <summary>${t('sounds.pick_other')}</summary>
+      ${groups}
+    </details>
     <div class="sound-detail" aria-live="polite"></div>
-    ${groups}`;
+    <p class="drill-note sounds-progress" role="status"></p>`;
 
   const detail = root.querySelector('.sound-detail') as HTMLElement;
   let playingTimer: number | null = null;
@@ -89,8 +91,8 @@ export function renderSoundsPanel(): HTMLElement {
     let biomechanicHtml = '';
     if (bioProfile) {
       biomechanicHtml = `
-        <div class="biomechanic-card">
-          <div class="biomechanic-title">${t('sounds.guide_title', undefined, 'PRONUNCIATION GUIDE')}</div>
+        <details class="view-more biomechanic-card">
+          <summary>${t('sounds.guide_title', undefined, 'Pronunciation guide')}</summary>
           <div class="biomechanic-rows">
             <div class="biomechanic-row"><strong>${t('sounds.jaw_aperture', { mm: bioProfile.jawApertureMm }, `Jaw Opening (~${bioProfile.jawApertureMm}mm):`)}</strong> <span>${esc(bioProfile.jawInstruction)}</span></div>
             <div class="biomechanic-row"><strong>${t('sounds.tongue_place', undefined, 'Tongue Position:')}</strong> <span>${esc(bioProfile.tonguePosition)}</span></div>
@@ -111,7 +113,7 @@ export function renderSoundsPanel(): HTMLElement {
             <div class="biomechanic-pitch-label">${t('sounds.pitch_contour', undefined, 'Sentence Stress Pitch (Falling Tone):')}</div>
             ${ArticulatoryBiomechanics.generatePitchContourSvg('fall', 240, 42)}
           </div>
-        </div>
+        </details>
       `;
     }
 
@@ -158,6 +160,7 @@ export function renderSoundsPanel(): HTMLElement {
       playWordChip(target.dataset.word);
       return;
     }
+    (root.querySelector('.sounds-picker') as HTMLDetailsElement).open = false;
     selectSymbol(target.dataset.sound as string, true, true);
   });
 

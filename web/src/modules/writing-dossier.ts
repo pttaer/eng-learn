@@ -1,5 +1,6 @@
+import { showFromTop } from '../utils/scroll-top';
 import { Cefr } from '../core/cefr';
-import { defaultLevel, levelRowHtml, bindLevelChips } from '../core/level-filter';
+import { defaultLevel, bindLevelChips } from '../core/level-filter';
 import { icon } from '../utils/icons';
 import { SRSEngine } from '../core/srs-engine';
 import { StorageManager } from '../utils/storage';
@@ -199,11 +200,6 @@ export class WritingDossier {
       <div class="copywork-studio" style="width: 100%; max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-16); padding-bottom: calc(var(--safe-bottom-dock, 84px) + env(safe-area-inset-bottom, 0px) + 24px);">
         <!-- Top Studio Bar -->
         <div class="dossier-control-bar" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-hairline); padding-bottom: 12px;">
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
-            <span class="telemetry-label" style="color: var(--accent-gold); font-weight: 700;">${t('writing.franklin_copywork')}</span>
-            <span class="hud-status-badge register-badge" style="border: none !important; background: var(--bg-surface-sunk, rgba(255, 255, 255, 0.06)) !important;" title="${t('writing.register_label', undefined, 'REGISTER:')} ${item.register}">${t('writing.register_label', undefined, 'REGISTER:')} ${item.register.split('/')[0].trim()}</span>
-            ${levelRowHtml(this.allItems, this.activeLevel)}
-          </div>
           <div class="step-indicator copywork-stepper-grid" role="tablist" aria-label="${t('writing.copywork_steps_aria', undefined, 'Copywork steps')}">
             <button type="button" role="tab" aria-selected="${this.currentStep === 'analyze'}" data-step="analyze" class="step-item ${this.currentStep === 'analyze' ? 'active-step' : ''}">${t('writing.step1_analyze')}</button>
             <button type="button" role="tab" aria-selected="${this.currentStep === 'type'}" data-step="type" class="step-item ${this.currentStep === 'type' ? 'active-step' : ''}">${t('writing.step2_type')}</button>
@@ -256,11 +252,6 @@ export class WritingDossier {
       case 'analyze':
         return `
           <div class="copywork-card" style="background: var(--bg-surface); border: 1px solid var(--border-hairline); padding: 16px; border-radius: 12px; box-shadow: var(--shadow-card);">
-            <div class="copywork-header-row">
-              <span class="telemetry-label" style="color: var(--accent-gold); font-weight: 700;">${t('writing.step1_heading')}</span>
-              <button class="hud-btn btn-speak-model" style="padding: 8px 14px; min-height: 44px; display: inline-flex; align-items: center; font-size: var(--font-kicker); border-radius: var(--radius-btn, 10px);" title="${t('writing.listen_model_title', undefined, 'Listen to Native Pronunciation')}">${icon('volume')} ${t('writing.play_model')}</button>
-            </div>
-
             <div class="writing-question">
               <span class="telemetry-label">${t('writing.question_label')}</span>
               <p>${item.question}</p>
@@ -268,9 +259,12 @@ export class WritingDossier {
 
             <div class="model-sentence-display" style="font-size: var(--font-h2); line-height: 1.6; font-weight: 500; color: var(--ink-primary); max-width: 68ch; margin: 16px 0 20px 0; border-left: 3px solid var(--accent-gold); padding-left: 16px;">
               "${item.masterSentence}"
+              <button type="button" class="hud-btn btn-speak-model" aria-label="${t('writing.listen_model_title', undefined, 'Listen to Native Pronunciation')}">${icon('volume')}</button>
             </div>
 
-            <!-- MEAL Structural Decomposition -->
+            <details class="view-more">
+              <summary>${t('writing.outline_more')}</summary>
+              <p class="writing-register">${t('writing.register_label', undefined, 'Register:')} ${item.register}</p>
             <div class="meal-blueprint-box" style="border: none; padding: 16px 16px 24px 16px; background: var(--bg-surface-sunk); border-radius: var(--radius-squircle-sm, 10px); margin-bottom: 20px;">
               <div class="telemetry-label" style="margin-bottom: 10px;">${t('writing.meal_scaffolding')}</div>
               <div style="display: grid; grid-template-columns: 32px 1fr; gap: 8px 12px; font-size: var(--font-body-compact); line-height: 1.5;">
@@ -284,8 +278,9 @@ export class WritingDossier {
             <div style="font-size: var(--font-body-compact); color: var(--ink-muted); margin-bottom: 24px; line-height: 1.5;">
               <strong>${t('writing.rhetorical_commentary')}</strong> ${item.stylistic}
             </div>
+            </details>
 
-            <button class="hud-btn btn-proceed-type" style="width: 100%; justify-content: center; background: var(--accent-gold); color: var(--bg-canvas); padding: 14px 0; font-size: var(--font-h4); font-weight: 700; border: none; cursor: pointer; border-radius: var(--radius-btn, 10px); box-shadow: var(--shadow-glow);">
+            <button class="hud-btn btn-proceed-type" style="width: 100%; justify-content: center; background: var(--cta-bg); color: var(--cta-fg); padding: 14px 0; font-size: var(--font-h4); font-weight: 700; border: none; cursor: pointer; border-radius: var(--radius-btn, 10px); box-shadow: var(--shadow-glow);">
               ${t('writing.memorized_start')} ${icon('arrowRight')}
             </button>
           </div>
@@ -295,7 +290,6 @@ export class WritingDossier {
         return `
           <div class="copywork-card" style="background: var(--bg-surface); border: 1px solid var(--border-hairline); padding: 16px; border-radius: 12px; box-shadow: var(--shadow-card);">
             <div class="copywork-header-row">
-              <span class="telemetry-label" style="color: var(--accent-gold); font-weight: 700;">${t('writing.step2_title', undefined, 'STEP 2 · RECONSTRUCT FROM MEMORY')}</span>
               <button class="hud-btn btn-peek-model" style="padding: 8px 14px; min-height: 44px; display: inline-flex; align-items: center; font-size: var(--font-kicker); border-radius: var(--radius-btn, 10px); border: none; background: var(--bg-surface-sunk);">${icon('eye')} ${t('writing.peek_model', undefined, 'Peek Model (2s)')}</button>
             </div>
 
@@ -303,9 +297,7 @@ export class WritingDossier {
               "${item.masterSentence}"
             </div>
 
-            <div style="font-size: var(--font-h4); margin-bottom: 12px; color: var(--ink-secondary);">
-              ${t('writing.topic_label', undefined, 'Topic:')} <strong>${item.title}</strong>
-            </div>
+            <p class="writing-recall-question">${item.question}</p>
 
             <textarea
               class="copywork-input"
@@ -315,13 +307,8 @@ export class WritingDossier {
               style="width: 100%; font-family: var(--font-sans); font-size: max(16px, var(--font-h3)); line-height: 1.65; padding: 16px; border: 1px solid transparent; border-radius: var(--radius-squircle-sm, 10px); box-sizing: border-box; resize: vertical; background: var(--bg-surface-sunk); color: var(--ink-primary);"
             >${escapeHtml(this.typedContent)}</textarea>
 
-            <div class="typing-telemetry-bar" style="display: flex; justify-content: space-between; align-items: center; margin: 12px 0 20px 0; font-family: var(--font-mono); font-size: var(--font-body-compact); color: var(--ink-muted);">
-              <span id="char-word-counter">${t('writing.counter_init', undefined, '0 CHARS | 0 WORDS')}</span>
-              <span id="elapsed-timer">${t('writing.timer_init', undefined, 'TIME: 00:00')}</span>
-            </div>
-
             <div class="copywork-empty-error" role="alert" style="display: none; font-size: 13px; color: var(--status-warning, #fbbf24); margin-bottom: 10px;"></div>
-            <button class="hud-btn btn-evaluate-type" style="width: 100%; justify-content: center; background: var(--accent-gold); color: var(--bg-canvas); padding: 14px 0; font-size: var(--font-h4); font-weight: 700; border: none; cursor: pointer; border-radius: var(--radius-btn, 10px); box-shadow: var(--shadow-glow);">
+            <button class="hud-btn btn-evaluate-type" style="width: 100%; justify-content: center; background: var(--cta-bg); color: var(--cta-fg); padding: 14px 0; font-size: var(--font-h4); font-weight: 700; border: none; cursor: pointer; border-radius: var(--radius-btn, 10px); box-shadow: var(--shadow-glow);">
               ${t('writing.evaluate_reconstruction', undefined, 'Evaluate Reconstruction')} ${icon('arrowRight')}
             </button>
           </div>
@@ -336,11 +323,6 @@ export class WritingDossier {
 
         return `
           <div class="copywork-card" style="background: var(--bg-surface); border: 1px solid var(--border-hairline); padding: 16px; border-radius: 12px; box-shadow: var(--shadow-card);">
-            <div class="copywork-header-row">
-              <span class="telemetry-label" style="color: var(--accent-gold); font-weight: 700;">${t('writing.step3_title', undefined, 'STEP 3 · MYERS-HIRSCHBERG SPLIT-DIFF')}</span>
-              <span class="telemetry-value" style="color: ${accuracyColor}; font-size: var(--font-body); font-weight: 700;">${t('writing.accuracy_label', undefined, 'ACCURACY:')} ${metrics.accuracyPct}%</span>
-            </div>
-
             <!-- Fluency Metrics Bar -->
             <div class="copywork-metrics-grid">
               <div>
@@ -388,25 +370,9 @@ export class WritingDossier {
                 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
                   <span class="telemetry-label" style="color: var(--accent-gold); font-weight: 700;">${t('writing.semantic_paraphrase_eval', undefined, 'SEMANTIC PARAPHRASE EVALUATION')}</span>
                   <span class="hud-status-badge" style="background: ${semantic.isAcceptableParaphrase ? 'var(--good-soft)' : 'var(--warning-soft)'}; color: ${semantic.isAcceptableParaphrase ? 'var(--good)' : 'var(--warning)'}; border: none; white-space: nowrap;">
-                    ${semantic.isAcceptableParaphrase ? t('writing.valid_paraphrase', undefined, '✓ VALID PARAPHRASE') : t('writing.syntactic_variation', undefined, 'SYNTACTIC VARIATION')}
+                    ${semantic.isAcceptableParaphrase ? t('writing.ideas_complete') : t('writing.ideas_missing')}
                   </span>
                 </div>
-                <span style="font-family: var(--font-mono); font-size: var(--font-body-compact); font-weight: 700; color: ${semantic.isAcceptableParaphrase ? 'var(--ink-good)' : 'var(--accent-gold)'};">
-                  ${t('writing.overall_score', { score: semantic.overallScore }, `OVERALL: ${semantic.overallScore}%`)}
-                </span>
-              </div>
-
-              <!-- Multi-dimensional scoring bars -->
-              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-bottom: 12px; font-size: var(--font-kicker);">
-                ${[
-            [t('writing.concept_recall', undefined, 'Concept Recall'), `${semantic.conceptCoveragePct}%`, 'var(--ink-primary)'],
-            [t('writing.syntactic_level', undefined, 'Syntactic Level'), `${semantic.syntacticSophisticationScore}%`, 'var(--ink-primary)'],
-            [t('writing.collocation_bonus', undefined, 'Collocation Bonus'), `+${semantic.collocationBonus} pts`, 'var(--ink-good)']
-          ].map(([label, val, col]) => `
-                  <div style="padding: 6px 10px; background: rgba(255,255,255,0.03); border-radius: var(--radius-squircle-sm, 10px);">
-                    <div style="color: var(--ink-muted);">${label}</div>
-                    <div style="font-weight: 700; color: ${col}; font-size: var(--font-body-compact);">${val}</div>
-                  </div>`).join('')}
               </div>
 
               <!-- Synonyms & Syntactic shifts badges -->
@@ -417,16 +383,10 @@ export class WritingDossier {
                 </div>
               ` : ''}
 
-              ${semantic.detectedSyntacticShifts.length > 0 ? `
-                <div style="margin-bottom: 8px; font-size: var(--font-kicker); color: var(--ink-muted);">
-                  <strong style="color: var(--accent-gold);">${t('writing.syntactic_transformations', undefined, 'Syntactic Transformations:')}</strong>
-                  ${semantic.detectedSyntacticShifts.map(s => `<span class="hud-status-badge" style="margin-left: 4px; padding: 2px 8px; border: none; background: var(--good-soft); color: var(--ink-good);">${s}</span>`).join('')}
-                </div>
-              ` : ''}
-
               <!-- Actionable guidance -->
               <div style="margin-top: 8px; font-size: var(--font-body-compact); line-height: 1.45; color: var(--ink-secondary);">
-                ${semantic.actionableFeedback.map(fb => `<div>${fb}</div>`).join('')}
+                ${semantic.missingKeyConcepts.length > 0 ? `<div>${t('writing.missing_ideas', { words: semantic.missingKeyConcepts.slice(0, 5).join(', ') })}</div>` : ''}
+                <div>${t('writing.ideas_only_note')}</div>
               </div>
             </div>
 
@@ -532,7 +492,7 @@ export class WritingDossier {
         this.currentIndex--;
         this.currentStep = 'analyze';
         this.typedContent = '';
-        this.render();
+        this.render(); showFromTop(this.container);
       }
     });
 
@@ -542,7 +502,7 @@ export class WritingDossier {
         this.currentIndex++;
         this.currentStep = 'analyze';
         this.typedContent = '';
-        this.render();
+        this.render(); showFromTop(this.container);
       }
     });
 
@@ -555,12 +515,12 @@ export class WritingDossier {
         if (nextStep === 'type') {
           this.typedContent ||= Drafts.get(this.draftId());
           this.elapsedSeconds = 0;
-          this.render();
+          this.render(); showFromTop(this.container);
           this.startTypingTimer();
           (this.container.querySelector('.copywork-input') as HTMLTextAreaElement | null)?.focus();
         } else {
           this.clearTimer();
-          this.render();
+          this.render(); showFromTop(this.container);
         }
       });
     });
@@ -595,7 +555,7 @@ export class WritingDossier {
       this.currentStep = 'type';
       this.typedContent = Drafts.get(this.draftId());
       this.elapsedSeconds = 0;
-      this.render();
+      this.render(); showFromTop(this.container);
       this.startTypingTimer();
       const textarea = this.container.querySelector('.copywork-input') as HTMLTextAreaElement | null;
       textarea?.focus();
@@ -654,7 +614,7 @@ export class WritingDossier {
       AudioSynthesizer.play('click');
       this.clearTimer();
       this.currentStep = 'diff';
-      this.render();
+      this.render(); showFromTop(this.container);
     });
 
     // Step 3: SRS Rating buttons
@@ -683,7 +643,7 @@ export class WritingDossier {
         }
         this.currentStep = 'analyze';
         this.typedContent = '';
-        this.render();
+        this.render(); showFromTop(this.container);
         if (finished) this.onBatchComplete?.();
       });
     });

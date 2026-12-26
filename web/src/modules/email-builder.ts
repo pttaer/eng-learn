@@ -55,6 +55,14 @@ function fallbackCopy(text: string): void {
   document.body.removeChild(ta);
 }
 
+const taskOf = (s: Scenario): string => t(`email.task_${s.id}`, undefined, s.goal);
+
+/** Copying and clearing make sense only once something is written. */
+function showActions(): void {
+  const actions = document.querySelector<HTMLElement>('.email-builder .drill-actions');
+  if (actions) actions.hidden = !draft.trim();
+}
+
 export function renderEmailBuilder(): HTMLElement {
   const root = document.createElement('div');
   root.className = 'email-builder';
@@ -62,25 +70,22 @@ export function renderEmailBuilder(): HTMLElement {
   const register = REGISTERS[registerIndex];
 
   root.innerHTML = `
-    <p class="drill-note">${t('email.goal_label', undefined, 'Goal')}: ${esc(scenario.goal)} • ${t('email.to_label', undefined, 'To')}: ${esc(scenario.recipient)}</p>
-    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-      <button type="button" class="ui-filter-pill btn-email-scenario-pill" style="flex: 1; min-width: 180px; justify-content: space-between;">
-        <span>${esc(scenario.title)}</span>
-        <span>▾</span>
-      </button>
-      <button type="button" class="ui-filter-pill btn-email-phrases-pill">
-        <span>${t('email.phrase_tiles', undefined, 'Phrases')} (${data.tiles.length}) ▾</span>
-      </button>
-    </div>
+    <button type="button" class="ui-filter-pill btn-email-scenario-pill">
+      <span>${esc(taskOf(scenario))}</span>
+      <span aria-hidden="true">▾</span>
+    </button>
     <div class="email-register">
-      <label class="drill-kicker" for="email-register-slider">${t('email.tone_label', undefined, 'Tone')}: <span class="drill-mono" data-register-label>${getRegisterLabel(register)}</span></label>
+      <label class="sr-only" for="email-register-slider">${t('email.tone_label', undefined, 'Tone')}: <span class="drill-mono" data-register-label>${getRegisterLabel(register)}</span></label>
       <input type="range" id="email-register-slider" class="email-slider" min="0" max="2" step="1" value="${registerIndex}" aria-valuetext="${getRegisterLabel(register)}">
-      <div class="email-register-scale drill-mono"><span>${t('email.reg_informal', undefined, 'Informal')}</span><span>${t('email.reg_neutral', undefined, 'Neutral')}</span><span>${t('email.reg_formal', undefined, 'Formal')}</span></div>
+      <div class="email-register-scale" aria-hidden="true">${REGISTERS.map(r => `<span data-scale="${r}" class="${r === register ? 'is-on' : ''}">${getRegisterLabel(r)}</span>`).join('')}</div>
     </div>
     <pre class="email-sample" data-sample>${esc(scenario.registers[register])}</pre>
-    <label class="drill-kicker" for="email-draft">${t('email.your_draft', undefined, 'Your draft')}</label>
+    <div class="email-draft-head">
+      <label class="drill-kicker" for="email-draft">${t('email.your_draft', undefined, 'Your draft')}</label>
+      <button type="button" class="ui-filter-pill btn-email-phrases-pill">${t('email.phrase_tiles', undefined, 'Phrases')} <span aria-hidden="true">▾</span></button>
+    </div>
     <textarea id="email-draft" class="email-draft" rows="6" placeholder="${t('email.placeholder', undefined, 'Tap Phrases to build your email')}">${esc(draft)}</textarea>
-    <div class="drill-actions" style="display: flex; flex-direction: row; gap: 8px; align-items: center; flex-wrap: wrap;">
+    <div class="drill-actions" ${draft.trim() ? '' : 'hidden'} style="display: flex; flex-direction: row; gap: 8px; align-items: center; flex-wrap: wrap;">
       <button type="button" class="ui-primary-cta" data-copy style="flex: 1; min-height: 44px;">
         <span class="copy-icon" aria-hidden="true" style="display: inline-flex;">${icon('copy', 16)}</span>
         <span class="copy-label">${t('email.copy_draft', undefined, 'Copy draft')}</span>
@@ -95,8 +100,8 @@ export function renderEmailBuilder(): HTMLElement {
       title: t('email.scenario_chips_aria', undefined, 'Select scenario'),
       items: data.scenarios.map((s, i) => ({
         id: s.id,
-        label: s.title,
-        subtitle: `${s.recipient} · ${s.goal}`,
+        label: taskOf(s),
+        subtitle: s.title,
         active: i === scenarioIndex,
         onSelect: () => {
           scenarioIndex = i;
@@ -120,6 +125,7 @@ export function renderEmailBuilder(): HTMLElement {
           if (area) {
             area.value = draft;
             area.focus();
+            showActions();
           }
         },
       })),
@@ -189,6 +195,7 @@ export function renderEmailBuilder(): HTMLElement {
         draft = text;
         const area = document.querySelector<HTMLTextAreaElement>('#email-draft');
         if (area) area.value = text;
+        showActions();
       };
       setDraft('');
       UndoManager.register(t('mediation.draft_cleared', undefined, 'Draft cleared'), () => setDraft(cleared));
@@ -200,12 +207,14 @@ export function renderEmailBuilder(): HTMLElement {
     const target = e.target as HTMLElement;
     if (target.id === 'email-draft') {
       draft = (target as HTMLTextAreaElement).value;
+      showActions();
     } else if (target.id === 'email-register-slider') {
       // Update in place so the slider keeps focus while dragging.
       registerIndex = Number((target as HTMLInputElement).value);
       const register = REGISTERS[registerIndex];
       (target as HTMLInputElement).setAttribute('aria-valuetext', getRegisterLabel(register));
       (root.querySelector('[data-register-label]') as HTMLElement).textContent = getRegisterLabel(register);
+      root.querySelectorAll<HTMLElement>('[data-scale]').forEach(s => s.classList.toggle('is-on', s.dataset.scale === register));
       (root.querySelector('[data-sample]') as HTMLElement).textContent = data.scenarios[scenarioIndex].registers[register];
     }
   });

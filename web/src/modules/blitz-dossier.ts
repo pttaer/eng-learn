@@ -26,6 +26,7 @@ import { StorageManager } from '../utils/storage';
 import { recordCompletedSession } from '../core/progressive-guide';
 import { HeaderHUD } from './header-hud';
 import { illustration } from '../utils/illustrations';
+import { scoreMood } from '../utils/owl';
 
 /** Verbs whose collocations are worth blanking; phrases starting with a noun or adjective are skipped. */
 const BLANKABLE_VERBS = new Set(['make', 'take', 'have', 'do', 'get', 'give', 'keep', 'pay', 'break', 'catch', 'set', 'run', 'hold', 'reach', 'draw', 'gain', 'raise', 'bear', 'bring', 'meet', 'lose', 'miss', 'tell', 'say', 'play', 'strike', 'cut', 'save', 'spend', 'waste', 'follow', 'pose', 'conduct', 'carry', 'attract', 'commit', 'launch', 'exert', 'render']);
@@ -220,40 +221,19 @@ export class BlitzDossier {
           ${illustration('ready-set-go', { size: 'card', ariaLabel: t('blitz.subtitle') })}
         </div>
 
-        <div class="blitz-badge-cluster">
-          <span class="blitz-glow-badge">${icon('zap', 12)} ${t('blitz.rapid_recall', undefined, 'Rapid Recall Drill')}</span>
-          <span class="blitz-high-score-badge">${t('blitz.best_score', undefined, 'Best Score:')} <strong>${this.highScore.toLocaleString()}</strong></span>
-        </div>
-
-        <h1 class="blitz-ready-title" id="blitz-ready-title">${t('blitz.subtitle')}</h1>
+        <h1 class="sr-only" id="blitz-ready-title">${t('blitz.subtitle')}</h1>
         <p class="blitz-ready-desc">
-          ${t('blitz.ready_desc', undefined, 'Test your lexical fluency with a timed rapid-recall session. 60 seconds of high-frequency collocation and advanced vocabulary practice. Chain correct answers to build your streak multiplier!')}
+          ${t('blitz.ready_desc')}
         </p>
+        <p class="blitz-ready-rule">${t('blitz.mechanic_streak_desc')}</p>
+        ${this.highScore > 0 ? `<p class="blitz-ready-rule">${t('blitz.best_score', undefined, 'Best Score:')} <strong>${this.highScore.toLocaleString()}</strong></p>` : ''}
 
         <div class="blitz-ready-actions">
           <button type="button" class="hud-btn blitz-start-btn" id="blitz-start-btn" aria-label="${t('blitz.start_aria', undefined, 'Start 60-Second Blitz Drill')}">
             ${icon('zap')} ${t('blitz.start')}
           </button>
-          <span class="blitz-hotkey-hint">${t('blitz.launch_hint', undefined, 'Press Space or Enter to Launch')}</span>
         </div>
 
-        <div class="blitz-mechanics-grid">
-          <div class="blitz-mechanic-card">
-            <div class="mechanic-icon">${icon('clock', 22)}</div>
-            <div class="mechanic-title">${t('blitz.clock_60s', undefined, '60s Clock')}</div>
-            <div class="mechanic-detail">${t('blitz.mechanic_clock_desc', undefined, 'Non-stop rapid-fire decision timer. Clock ticks down continuously.')}</div>
-          </div>
-          <div class="blitz-mechanic-card">
-            <div class="mechanic-icon">${icon('flame', 22)}</div>
-            <div class="mechanic-title">${t('blitz.streak_multipliers', undefined, 'Streak Multipliers')}</div>
-            <div class="mechanic-detail">${t('blitz.mechanic_streak_desc', undefined, '5 Streak = 2x • 10 Streak = 3x • 15+ Streak = 4x Max Surge.')}</div>
-          </div>
-          <div class="blitz-mechanic-card mechanic-hotkeys">
-            <div class="mechanic-icon">${icon('keyboard', 22)}</div>
-            <div class="mechanic-title">${t('blitz.instant_hotkeys', undefined, 'Instant Hotkeys')}</div>
-            <div class="mechanic-detail">${t('blitz.hotkeys_detail', undefined, 'Press [1] or [←] for Left • [2] or [→] for Right.')}</div>
-          </div>
-        </div>
       </div>
     `;
 
@@ -330,8 +310,10 @@ export class BlitzDossier {
 
     return `
       <div class="blitz-prompt-card">
-        <div class="prompt-category-badge">${p.promptTitle}</div>
-        <div class="prompt-stem-text">${p.stem}</div>
+        <div class="ask-field">
+          <div class="prompt-category-badge">${p.promptTitle}</div>
+          <div class="prompt-stem-text">${p.stem}</div>
+        </div>
 
         <div class="blitz-choices-grid">
           <button
@@ -340,7 +322,6 @@ export class BlitzDossier {
             data-choice="0"
             aria-label="${this.escapeHtml(p.optionA)}"
           >
-            <span class="choice-key-tag">[1] ←</span>
             <span class="choice-text">${this.escapeHtml(p.optionA)}</span>
           </button>
 
@@ -350,7 +331,6 @@ export class BlitzDossier {
             data-choice="1"
             aria-label="${this.escapeHtml(p.optionB)}"
           >
-            <span class="choice-key-tag">[2] →</span>
             <span class="choice-text">${this.escapeHtml(p.optionB)}</span>
           </button>
         </div>
@@ -381,7 +361,7 @@ export class BlitzDossier {
     this.container.innerHTML = `
       <div class="blitz-summary-card" role="dialog" aria-labelledby="blitz-summary-title">
         <div class="app-illustration-wrap" style="margin-bottom: var(--space-12, 12px);">
-          ${illustration(stats.isNewHighScore ? 'special-occasion' : 'completed', { size: 'card', ariaLabel: stats.isNewHighScore ? t('blitz.new_high_score', undefined, 'NEW ALL-TIME HIGH SCORE!') : t('blitz.sprint_complete', undefined, 'SPRINT COMPLETE') })}
+          ${illustration(stats.isNewHighScore ? 'special-occasion' : 'completed', { size: 'card', mood: stats.isNewHighScore ? 'love' : scoreMood(stats.accuracy), ariaLabel: stats.isNewHighScore ? t('blitz.new_high_score', undefined, 'NEW ALL-TIME HIGH SCORE!') : t('blitz.sprint_complete', undefined, 'SPRINT COMPLETE') })}
         </div>
 
         <div class="summary-badge-strip">

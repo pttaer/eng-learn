@@ -6,6 +6,7 @@
 
 ## UI Quality Gates & Adaptive Design
 - **UI Safety & Layout Standard:** Follow [`.agents/rules/canonical-spacing.md`](file:///e:/Eng/.agents/rules/canonical-spacing.md), [`web/src/assets/styles/variables.css`](file:///e:/Eng/web/src/assets/styles/variables.css), and [`docs/TYPOGRAPHY_SPACING_RULES.md`](file:///e:/Eng/docs/TYPOGRAPHY_SPACING_RULES.md).
+- **Minimal by Default:** Each screen serves one task. Keep an element only if the learner needs it for that task right now. Remove labels that repeat the title, status that changes no action, and controls that restate the default; move secondary jobs one tap away without losing them. Some screens are hard to simplify, but there is always a way.
 - **Dynamic Task-Fit:** Design each screen for its mobile task using `variables.css` tokens instead of forcing every view into one rigid card template.
 - **Zero-Defect Floor (Non-Negotiable):**
   - Zero horizontal overflow at `360px`, `375px`, and `200%` text scaling; no `contain: size` on content slots; embedded flex hosts use `width: 100%; max-width: 100%; min-width: 0;`.

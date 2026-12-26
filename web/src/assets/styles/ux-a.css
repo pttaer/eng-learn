@@ -5,8 +5,7 @@
 
 .dossier-reading .stepper-step,
 .dossier-reading .hud-btn,
-.dossier-reading .reading-meta-telemetry .telemetry-value,
-.dossier-reading .lexicon-table th {
+.dossier-reading .reading-meta-telemetry .telemetry-value {
   white-space: normal;
   overflow-wrap: anywhere;
 }

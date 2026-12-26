@@ -5,6 +5,7 @@
  * a 12-question diagnostic gauntlet covering every single tense.
  */
 
+import { showFromTop } from '../utils/scroll-top';
 import { StorageManager } from '../utils/storage';
 import { icon } from '../utils/icons';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
@@ -50,10 +51,13 @@ export interface TenseQuestion {
 
 export type TensesViewMode = 'drill' | 'reference' | 'gauntlet';
 
+/** Enough to talk about now, yesterday and tomorrow. */
+const BASIC_TENSES = ['present-simple', 'present-continuous', 'past-simple', 'future-simple'];
+
 export class TensesDossier {
   private container: HTMLElement;
   private viewMode: TensesViewMode = 'drill';
-  private activeFamily: 'ALL' | 'PRESENT' | 'PAST' | 'FUTURE' = 'ALL';
+  private activeFamily: 'ALL' | 'BASIC' | 'PRESENT' | 'PAST' | 'FUTURE' = 'ALL';
   private selectedTenseId: 'ALL' | string = 'ALL';
   
   private allQuestions: TenseQuestion[] = [];
@@ -84,18 +88,30 @@ export class TensesDossier {
     this.container = document.createElement('div');
     this.container.className = 'dossier-workspace dossier-tenses interactive';
     this.allQuestions = (tensesData as any).questions || [];
-    this.filterPool();
-    this.pickNextRandomQuestion();
+    this.startAtLevel();
+    window.addEventListener('eng:level-changed', () => this.startAtLevel());
     window.addEventListener('eng:locale-changed', () => {
       if (this.container.isConnected) this.render();
     });
   }
 
+  /** Beginners start with the few tenses they need first; every tense stays one tap away. */
+  private startAtLevel(): void {
+    this.activeFamily = ['A1', 'A2'].includes(StorageManager.getSkillLevel('grammar')) ? 'BASIC' : 'ALL';
+    this.selectedTenseId = 'ALL';
+    this.hasAnswered = false;
+    this.selectedChoiceIndex = -1;
+    this.filterPool();
+    this.pickNextRandomQuestion();
+  }
+
+  private inFamily(tenseId: string, family: string): boolean {
+    if (this.activeFamily === 'BASIC') return BASIC_TENSES.includes(tenseId);
+    return this.activeFamily === 'ALL' || family === this.activeFamily;
+  }
+
   private filterPool(): void {
-    let pool = this.allQuestions;
-    if (this.activeFamily !== 'ALL') {
-      pool = pool.filter(q => q.family === this.activeFamily);
-    }
+    let pool = this.allQuestions.filter(q => this.inFamily(q.tenseId, q.family));
     if (this.selectedTenseId !== 'ALL') {
       pool = pool.filter(q => q.tenseId === this.selectedTenseId);
     }
@@ -186,7 +202,7 @@ export class TensesDossier {
 
       <div class="tenses-mode-header" style="display: flex; gap: 8px; flex-wrap: wrap;">
         <button type="button" class="ui-filter-pill btn-tenses-mode-pill">
-          <span>${this.viewMode === 'drill' ? t('tenses.drill_short', undefined, 'Drill') : this.viewMode === 'gauntlet' ? t('tenses.gauntlet_short', undefined, 'Practice') : t('tenses.codex_short', undefined, 'Codex')}${this.viewMode !== 'gauntlet' ? ` · ${this.activeFamily === 'ALL' ? t('tenses.all_tenses') : this.activeFamily === 'PRESENT' ? t('tenses.present') : this.activeFamily === 'PAST' ? t('tenses.past') : t('tenses.future')}` : ''} ▾</span>
+          <span>${this.viewMode === 'drill' ? t('tenses.drill_short', undefined, 'Drill') : this.viewMode === 'gauntlet' ? t('tenses.gauntlet_short', undefined, 'Practice') : t('tenses.codex_short', undefined, 'Codex')}${this.viewMode !== 'gauntlet' ? ` · ${this.activeFamily === 'ALL' ? t('tenses.all_tenses') : this.activeFamily === 'BASIC' ? t('tenses.basic') : this.activeFamily === 'PRESENT' ? t('tenses.present') : this.activeFamily === 'PAST' ? t('tenses.past') : t('tenses.future')}` : ''} ▾</span>
         </button>
       </div>
 
@@ -197,14 +213,14 @@ export class TensesDossier {
             <select id="tense-select" class="tenses-select-input">
               <option value="ALL" ${this.selectedTenseId === 'ALL' ? 'selected' : ''}>${t('tenses.all_in_family')}</option>
               ${(tensesData as any).tenses
-                .filter((t: TenseMetadata) => this.activeFamily === 'ALL' || t.family === this.activeFamily)
+                .filter((t: TenseMetadata) => this.inFamily(t.id, t.family))
                 .map((t: TenseMetadata) => `<option value="${t.id}" ${this.selectedTenseId === t.id ? 'selected' : ''}>${t.name} (${t.vietnameseName})</option>`)
                 .join('')}
             </select>
           </div>
         </div>
 
-        ${this.viewMode === 'drill' ? `
+        ${this.viewMode === 'drill' && this.totalAttempted > 0 ? `
           <div class="tenses-telemetry-cluster">
             <div class="telemetry-desktop-items">
               <div class="telemetry-item">
@@ -275,6 +291,7 @@ export class TensesDossier {
     return `
       <div class="tenses-drill-container">
         <div class="tenses-card-question">
+          <div class="ask-field">
           <div class="tenses-badge-row">
             ${this.showsTense() ? `<span class="hud-badge tense-family-badge family-${q.family.toLowerCase()}">${q.family}</span>` : ''}
             ${this.showsTense() ? `<span class="telemetry-value tense-title-tag" title="${this.escapeHtml(q.tenseName + (vnName ? ' · ' + vnName : ''))}"><span class="tense-en-title">${q.tenseName}</span>${vnName ? ` <span class="tense-vn-title">· ${vnName}</span>` : ''}</span>` : this.tenseHiddenTag()}
@@ -285,6 +302,7 @@ export class TensesDossier {
 
           <div class="tenses-prompt-sentence">
             ${this.formatPromptWithBlank(q.prompt)}
+          </div>
           </div>
 
           ${q.signal ? `
@@ -323,17 +341,17 @@ export class TensesDossier {
             <div class="tenses-explanation-drawer ${this.isCorrect ? 'result-success' : 'result-failure'}">
               <div class="explanation-header">
                 <strong>${this.isCorrect ? '✓ ' + t('feedback.correct') : '✗ ' + t('feedback.try_again')}</strong>
-                <span class="correct-answer-callout">${t('action.show_answer')}: <u>${this.escapeHtml(this.currentShuffledOptions[this.currentCorrectIndex])}</u></span>
+                ${this.isCorrect ? '' : `<span class="correct-answer-callout">${t('action.show_answer')}: <u>${this.escapeHtml(this.currentShuffledOptions[this.currentCorrectIndex])}</u></span>`}
               </div>
               <div class="explanation-body">
                 <p class="explanation-en"><strong>${t('tenses.rule_label', undefined, 'Rule:')}</strong> ${this.escapeHtml(q.explanation)}</p>
                 ${q.vietnameseExplanation ? `
-                  <p class="explanation-vn"><strong>${t('feedback.vietnamese_translation')}:</strong> ${this.escapeHtml(q.vietnameseExplanation)}</p>
+                  <p class="explanation-vn"><strong>${t('tenses.explained_vi')}:</strong> ${this.escapeHtml(q.vietnameseExplanation)}</p>
                 ` : ''}
               </div>
               <div class="explanation-actions">
-                <button class="hud-btn btn-next-random-question" style="background: var(--accent-gold); color: var(--bg-canvas); font-weight: 700; padding: 10px 20px;">
-                  ${icon('dice', 14)} ${t('action.next')} (Enter / Space)
+                <button class="hud-btn btn-next-random-question" style="background: var(--cta-bg); color: var(--cta-fg); font-weight: 700; padding: 10px 20px;">
+                  ${icon('dice', 14)} ${t('action.next')}
                 </button>
               </div>
             </div>
@@ -376,6 +394,7 @@ export class TensesDossier {
             </div>
           </div>
 
+          <div class="ask-field">
           <div class="tenses-badge-row">
             ${this.showsTense() ? `<span class="hud-badge tense-family-badge family-${q.family.toLowerCase()}">${q.family}</span>` : ''}
             ${this.showsTense() ? `<span class="telemetry-value tense-title-tag">${q.tenseName}</span>` : this.tenseHiddenTag()}
@@ -386,6 +405,7 @@ export class TensesDossier {
 
           <div class="tenses-prompt-sentence">
             ${this.formatPromptWithBlank(q.prompt)}
+          </div>
           </div>
 
           ${q.signal ? `
@@ -424,7 +444,7 @@ export class TensesDossier {
             <div class="tenses-explanation-drawer ${this.isCorrect ? 'result-success' : 'result-failure'}">
               <div class="explanation-header">
                 <strong>${this.isCorrect ? t('tenses.feedback_correct', undefined, '✓ WELL DONE!') : t('tenses.feedback_incorrect', undefined, '✗ INCORRECT')}</strong>
-                <span class="correct-answer-callout">${t('tenses.correct_ans_label', undefined, 'Đáp án đúng:')} <u>${this.escapeHtml(this.currentShuffledOptions[this.currentCorrectIndex])}</u></span>
+                ${this.isCorrect ? '' : `<span class="correct-answer-callout">${t('tenses.correct_ans_label', undefined, 'Đáp án đúng:')} <u>${this.escapeHtml(this.currentShuffledOptions[this.currentCorrectIndex])}</u></span>`}
               </div>
               <div class="explanation-body">
                 <p class="explanation-en"><strong>${t('tenses.rule_label', undefined, 'Rule:')}</strong> ${this.escapeHtml(q.explanation)}</p>
@@ -433,7 +453,7 @@ export class TensesDossier {
                 ` : ''}
               </div>
               <div class="explanation-actions">
-                <button class="hud-btn btn-next-gauntlet-question" style="background: var(--accent-gold); color: var(--bg-canvas); font-weight: 700; padding: 10px 20px;">
+                <button class="hud-btn btn-next-gauntlet-question" style="background: var(--cta-bg); color: var(--cta-fg); font-weight: 700; padding: 10px 20px;">
                   ${this.gauntletIndex < 11 ? t('tenses.btn_next_q', { next: this.gauntletIndex + 2, total: 12 }, `NEXT QUESTION (${this.gauntletIndex + 2}/12) →`) : t('tenses.btn_finish_scorecard', undefined, 'FINISH & VIEW SCORECARD') + ' ' + icon('target', 14)}
                 </button>
               </div>
@@ -494,7 +514,7 @@ export class TensesDossier {
           </div>
 
           <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-            <button class="hud-btn btn-restart-gauntlet" style="background: var(--accent-gold); color: var(--bg-canvas); font-weight: 700; padding: 12px 24px; display: inline-flex; align-items: center; gap: 8px;">
+            <button class="hud-btn btn-restart-gauntlet" style="background: var(--cta-bg); color: var(--cta-fg); font-weight: 700; padding: 12px 24px; display: inline-flex; align-items: center; gap: 8px;">
               ${icon('target', 14)} ${t('tenses.retake_gauntlet', undefined, 'RE-TAKE 12-TENSE GAUNTLET')}
             </button>
             <button class="hud-btn btn-go-codex" style="padding: 12px 24px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">
@@ -512,7 +532,7 @@ export class TensesDossier {
   private renderReferenceView(): string {
     const isVi = getLocale() === 'vi';
     const tenses = (tensesData as any).tenses.filter((item: TenseMetadata) =>
-      this.activeFamily === 'ALL' || item.family === this.activeFamily
+      this.inFamily(item.id, item.family)
     );
 
     return `
@@ -621,6 +641,7 @@ export class TensesDossier {
     }
 
     withPreservedScroll(this.container, () => this.render());
+    this.container.querySelector('.tenses-explanation-drawer')?.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
 
   private advanceGauntlet(): void {
@@ -635,6 +656,7 @@ export class TensesDossier {
       this.setupQuestion(this.currentQuestion);
     }
     this.render();
+    showFromTop(this.container);
   }
 
   private bindEvents(): void {
@@ -643,7 +665,8 @@ export class TensesDossier {
     // Mode & family picker sheet
     this.container.querySelector('.btn-tenses-mode-pill')?.addEventListener('click', () => {
       AudioSynthesizer.play('click');
-      const families: Array<{ id: 'ALL' | 'PRESENT' | 'PAST' | 'FUTURE'; label: string }> = [
+      const families: Array<{ id: 'ALL' | 'BASIC' | 'PRESENT' | 'PAST' | 'FUTURE'; label: string }> = [
+        { id: 'BASIC', label: t('tenses.basic') },
         { id: 'ALL', label: t('tenses.all_tenses') },
         { id: 'PRESENT', label: t('tenses.present') },
         { id: 'PAST', label: t('tenses.past') },
@@ -721,6 +744,7 @@ export class TensesDossier {
         AudioSynthesizer.play('click');
         this.pickNextRandomQuestion();
         this.render();
+        showFromTop(this.container);
       });
 
       // Next gauntlet question button
@@ -749,6 +773,7 @@ export class TensesDossier {
         this.viewMode = 'drill';
         this.pickNextRandomQuestion();
         this.render();
+        showFromTop(this.container);
       });
     }
 

@@ -46,6 +46,9 @@ export const RADAR_AXES: AxisDefinition[] = [
   { id: 'mediation', label: 'MEDIATION', sublabel: 'Tone & Paraphrasing', skillId: 'writing', color: 'var(--accent-teal, #14b8a6)' }
 ];
 
+/** Middle of the band pctToCefr() gives each level, for a skill the tree has no branch for. */
+const LEVEL_PCT: Record<Cefr, number> = { A1: 15, A2: 32, B1: 47, B2: 62, C1: 77, C2: 92 };
+
 export class AnalyticsDossier {
   private container: HTMLElement;
   private activeDrill: RehabMicroDrill | null = null;
@@ -82,11 +85,25 @@ export class AnalyticsDossier {
 
   private renderDashboard(): void {
     const masteries = this.calculateBranchMasteries();
+    const known = Object.values(masteries);
+    const missing = getRadarAxes().filter(axis => masteries[axis.id] === undefined).map(axis => axis.label);
     const radarSvg = AnalyticsDossier.generateRadarSvg(masteries, 320);
     const state = StorageManager.loadState();
     const forecast = forecastStudy(state.studyHistory, countRemembered(state.cardStates));
     const serlStats = SerlGauntletEngine.getStats();
     const dueErrors = SerlGauntletEngine.getActiveRecords();
+    const hasMistakes = serlStats.totalActive + serlStats.totalLapses + serlStats.totalGraduated > 0;
+
+    // Nothing to report yet: say so once and lead to the first lesson
+    if (known.length === 0 && forecast.now === 0 && forecast.past.length < 2 && !hasMistakes) {
+      this.container.innerHTML = `
+        <div class="analytics-card radar-card analytics-start">
+          <p>${t('analytics.no_data_yet', undefined, 'Finish a few lessons and your strengths will show here.')}</p>
+          <a class="ui-primary-cta" href="#tree">${t('analytics.start_first')}</a>
+        </div>
+      `;
+      return;
+    }
 
     this.container.innerHTML = `
       <div class="analytics-dashboard-grid">
@@ -98,37 +115,37 @@ export class AnalyticsDossier {
           <div class="analytics-card radar-card" style="background: var(--bg-surface, #0f172a); border: 1px solid var(--border-hairline); border-radius: 12px; padding: 16px;">
             <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
               <div>
-                <span class="badge-sub" style="font-size: var(--font-kicker); font-weight: 700; letter-spacing: 0.08em; color: var(--cyan, #38bdf8); text-transform: uppercase;">${t('analytics.spectrum_header')}</span>
                 <h2 style="margin: 2px 0 0; font-size: var(--font-h3); font-weight: 700;">${t('analytics.competency_radar')}</h2>
               </div>
-              <div class="band-pill" style="background: var(--accent-gold-soft); border: none; padding: 4px 12px; border-radius: var(--radius-pill, 9999px); font-size: var(--font-body-compact); font-weight: 700; color: var(--accent-gold); white-space: nowrap; flex-shrink: 0;">
-                ${SkillTreeEngine.hasRecordedProgress() ? t('analytics.measured_label', undefined, 'Measured') : t('analytics.estimated_label', undefined, 'Estimated')} ${this.pctToCefr(Math.round(Object.values(masteries).reduce((a, b) => a + b, 0) / Math.max(1, Object.values(masteries).length)))}
-              </div>
+              ${known.length === 0 ? '' : `<div class="band-pill" style="background: var(--accent-gold-soft); border: none; padding: 4px 12px; border-radius: var(--radius-pill, 9999px); font-size: var(--font-body-compact); font-weight: 700; color: var(--accent-gold); white-space: nowrap; flex-shrink: 0;">
+                ${SkillTreeEngine.hasRecordedProgress() ? t('analytics.measured_label', undefined, 'Measured') : t('analytics.estimated_label', undefined, 'Estimated')} ${this.pctToCefr(Math.round(known.reduce((a, b) => a + b, 0) / known.length))}
+              </div>`}
             </div>
 
-            <div class="radar-container" style="display: flex; justify-content: center; align-items: center; padding: 8px 0;">
+            ${known.length === 0 ? `<p style="margin: 0; font-size: var(--font-body); line-height: 1.5; color: var(--ink-secondary);">${t('analytics.no_data_yet', undefined, 'Finish a few lessons and your strengths will show here.')}</p>` : `${known.length < 3 ? '' : `<div class="radar-container" style="display: flex; justify-content: center; align-items: center; padding: 8px 0;">
               ${radarSvg}
-            </div>
+            </div>`}`}
 
             <!-- Axis Readout Badges -->
-            <div class="radar-axis-readouts" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; margin-top: 14px; border-top: 1px solid var(--border-hairline, rgba(255,255,255,0.08)); padding-top: 12px;">
-              ${getRadarAxes().map(axis => {
-      const val = masteries[axis.id] || 0;
+            ${known.length === 0 ? '' : `<div class="radar-axis-readouts" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; margin-top: 14px; border-top: 1px solid var(--border-hairline, rgba(255,255,255,0.08)); padding-top: 12px;">
+              ${getRadarAxes().filter(axis => masteries[axis.id] !== undefined).map(axis => {
+      const val = masteries[axis.id];
       return `
                   <div class="axis-pill-item" style="display: flex; flex-direction: column; gap: 6px; background: var(--bg-surface-sunk); padding: 6px 8px; border-radius: 8px;">
                     <span style="font-size: var(--font-kicker); color: var(--ink-muted, #94a3b8); font-weight: 600; letter-spacing: 0; overflow-wrap: normal; word-break: normal;">${axis.label}</span>
-                    <span style="font-size: var(--font-body-compact); font-weight: 700; color: ${axis.color};">${val}% <small style="font-size: var(--font-kicker); opacity: 0.7;">(${this.pctToCefr(val)})</small></span>
+                    <span style="font-size: var(--font-body-compact); font-weight: 700; color: ${axis.color};">${val === undefined ? `<span style="font-weight: 500; color: var(--ink-secondary);">${t('analytics.no_data', undefined, 'No data yet')}</span>` : `${val}% <small style="font-size: var(--font-kicker); opacity: 0.7;">(${this.pctToCefr(val)})</small>`}</span>
                   </div>
                 `;
     }).join('')}
             </div>
+            ${missing.length ? `<p class="analytics-missing">${t('analytics.no_data', undefined, 'No data yet')}: ${missing.join(', ')}</p>` : ''}`}
           </div>
 
           <div class="analytics-card trajectory-card" style="background: var(--bg-surface, #0f172a); border: 1px solid var(--border-hairline); border-radius: 12px; padding: 16px;">
             <h3 style="margin: 0 0 8px; font-size: var(--font-h4); font-weight: 700;">${t('analytics.forecast_title', undefined, 'Cards you remember')}</h3>
             <p class="forecast-summary" style="margin: 0 0 12px; font-size: var(--font-body-compact); line-height: 1.5; color: var(--ink-primary);">${this.forecastSummary(forecast)}</p>
             ${forecast.past.length > 1 ? AnalyticsDossier.generateForecastSvg(forecast) : ''}
-            <p style="margin: 10px 0 0; font-size: var(--font-kicker); line-height: 1.5; color: var(--ink-secondary);">${t('analytics.forecast_note', undefined, 'A card counts when you got it right at your last review. Your level is measured by the skill check.')}</p>
+            ${forecast.now > 0 ? `<p style="margin: 10px 0 0; font-size: var(--font-kicker); line-height: 1.5; color: var(--ink-secondary);">${t('analytics.forecast_note', undefined, 'A card counts when you got it right at your last review. Your level is measured by the skill check.')}</p>` : ''}
           </div>
 
         </div>
@@ -140,14 +157,11 @@ export class AnalyticsDossier {
             
             <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px;">
               <div>
-                <span class="badge-sub" style="font-size: var(--font-kicker); font-weight: 700; letter-spacing: 0.08em; color: var(--accent-purple, #a855f7); text-transform: uppercase;">${t('analytics.serl_engine', undefined, 'SERL 2.0 ADAPTIVE ENGINE')}</span>
                 <h2 style="margin: 2px 0 0; font-size: var(--font-h3); font-weight: 700;">${t('analytics.error_rehab_title', undefined, 'Error Rehabilitation Gauntlet')}</h2>
-              </div>
-              <div class="serl-count-badge" style="background: var(--accent-gold-soft); border: none; color: var(--accent-gold); padding: 4px 10px; border-radius: var(--radius-pill, 9999px); font-size: var(--font-kicker); font-weight: 700; white-space: nowrap; flex-shrink: 0;">
-                ${t('analytics.serl_count_badge', { due: serlStats.totalDue, active: serlStats.totalActive }, `${serlStats.totalDue} DUE / ${serlStats.totalActive} ACTIVE`)}
               </div>
             </div>
 
+            ${hasMistakes ? `
             <p style="font-size: var(--font-body-compact); color: var(--ink-secondary, #cbd5e1); margin: 0 0 14px; line-height: 1.5;">
               ${t('analytics.serl_desc')}
             </p>
@@ -167,6 +181,7 @@ export class AnalyticsDossier {
                 <div style="font-size: var(--font-body); font-weight: 700; color: var(--ink-good);">${serlStats.totalGraduated}</div>
               </div>
             </div>
+            ` : ''}
 
             <!-- Active Micro-Drill Container or Queue List -->
             <div id="serl-drill-mount" style="flex: 1; display: flex; flex-direction: column;">
@@ -200,15 +215,7 @@ export class AnalyticsDossier {
     }
 
     if (dueErrors.length === 0) {
-      return `
-        <div class="serl-empty-state" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border: 1px solid var(--border-hairline); border-radius: var(--radius-btn, 10px); padding: 30px 20px;">
-          <div style="color: var(--ink-good); margin-bottom: 10px;">${icon('check', 32)}</div>
-          <h4 style="margin: 0 0 6px; font-size: var(--font-h4); font-weight: 700;">${t('analytics.queue_clear', undefined, 'Rehabilitation Queue Clear')}</h4>
-          <p style="margin: 0 0 16px; font-size: var(--font-body-compact); color: var(--ink-muted, #94a3b8); max-width: 280px;">
-            ${t('analytics.queue_clear_desc', undefined, 'Nothing to review right now. Mistakes you make in practice will show up here.')}
-          </p>
-        </div>
-      `;
+      return `<p class="serl-empty-state">${t('analytics.queue_clear_desc', undefined, 'Nothing to review right now. Mistakes you make in practice will show up here.')}</p>`;
     }
 
     return `
@@ -361,8 +368,12 @@ export class AnalyticsDossier {
     }, 1600);
   }
 
+  /** Only skills with real evidence: practice in that skill, or the skill check. The rest are left out. */
   private calculateBranchMasteries(): Record<string, number> {
     const masteries: Record<string, number> = {};
+    const state = StorageManager.loadState() as any;
+    const practised = Object.keys(state.treeProgress || {});
+    const checked = (state.skillProfileHistory || []).length > 0;
     const axes = getRadarAxes();
     for (const axis of axes) {
       const branchId = axis.id as any;
@@ -375,7 +386,9 @@ export class AnalyticsDossier {
           count++;
         }
       }
-      masteries[axis.id] = count > 0 ? Math.round(branchSum / count) : 40;
+      const hasEvidence = checked || allNodes.some(n => n.branchId === branchId && practised.includes(n.id));
+      if (!hasEvidence) continue;
+      masteries[axis.id] = count > 0 ? Math.round(branchSum / count) : LEVEL_PCT[StorageManager.getSkillLevel(axis.skillId)];
     }
     return masteries;
   }
@@ -446,7 +459,7 @@ export class AnalyticsDossier {
     for (let i = 0; i < totalAxes; i++) {
       const theta = (2 * Math.PI * i) / totalAxes - Math.PI / 2;
       const axis = axes[i];
-      const val = Math.max(10, Math.min(100, masteries[axis.id] ?? 0));
+      const val = axis.id in masteries ? Math.max(10, Math.min(100, masteries[axis.id])) : 0;
       const r = R * (val / 100);
       const px = cx + r * Math.cos(theta);
       const py = cy + r * Math.sin(theta);

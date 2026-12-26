@@ -31,6 +31,9 @@ import { PlacementQuiz } from './placement-quiz';
 import { withPreservedScroll } from '../core/preserve-scroll';
 
 
+/** Rough length of one daily task, shown before the learner has done any. */
+const TASK_MINUTES: Partial<Record<RouteId, number>> = { sounds: 3, colloc: 3, vocab: 3, drills: 3, speak: 4, listen: 4, grammar: 4, read: 5, write: 5, mediate: 5 };
+
 export class SkillTreeView {
   private container: HTMLElement;
   private nebulaCanvas: NebulaCanvas | null = null;
@@ -69,6 +72,8 @@ export class SkillTreeView {
   }
 
   public render(): HTMLElement {
+    // The Star Map and the 3D core belong to the older space look; the slash style only has the list
+    if (getAppSkin() === 'slash') this.viewMode = 'deck';
     if (this.viewMode === '3d') {
       if (this.nebulaCanvas) {
         this.nebulaCanvas.destroy();
@@ -104,6 +109,8 @@ export class SkillTreeView {
     }
 
     this.on3DModeChange?.(false);
+    // On the list the other two views are extras; in them this is the way back
+    const switcher = this.renderViewSwitcher();
 
     this.container.innerHTML = `
       <div class="skill-tree-shell ${this.viewMode === 'deck' ? 'view-mode-deck' : 'view-mode-map'}" style="width: 100%; height: 100%; margin: 0 auto; display: flex; flex-direction: column; justify-content: ${this.viewMode === 'deck' ? 'flex-start' : 'space-between'}; box-sizing: border-box;">
@@ -112,12 +119,12 @@ export class SkillTreeView {
         ${this.renderWorkoutBanner()}
         ${this.renderOwlNote()}
 
-        <!-- View Switcher Toggle: [ Star Map ] | [ Skill Deck ] -->
-        ${this.renderViewSwitcher()}
+        ${this.viewMode === 'deck' ? '' : switcher}
 
         ${this.viewMode === 'deck' ? `
           <!-- Mobile Skill Deck Carousel / List -->
           ${this.renderMobileSkillDeck()}
+          ${switcher ? `<details class="view-more today-map-more"><summary>${t('tree.see_map')}</summary>${switcher}</details>` : ''}
         ` : `
           <!-- 2. Skyrim-Style Rotating Constellation Star Map -->
           <div class="constellation-container skyrim-constellation-stage" style="position: relative; width: 100%; flex: 1 1 auto; min-height: 460px; margin-top: 6px; margin-bottom: 12px; background: radial-gradient(circle at 50% 25%, color-mix(in srgb, var(--accent-gold) 10%, transparent), transparent 72%), var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow-card);">
@@ -228,18 +235,22 @@ export class SkillTreeView {
     const profile = StorageManager.getOnboardingProfile();
     if (profile && profile.goals.length > 0) {
       const cardTarget = profile.pace === 'light' ? 5 : profile.pace === 'steady' ? 8 : 12;
+      const beginner = level === 'A1' || level === 'A2';
+      const speakTask = { route: 'speak' as RouteId, ok: done.speaking >= 1, label: t('tree.goal_task_speak', undefined, '1 Guided Speaking Take') };
+      const sounds = { route: 'sounds' as RouteId, ok: ProgressionEngine.activityToday('sounds') >= 1, label: t('tree.goal_task_sounds', undefined, '1 Sound & Pronunciation Drill') };
+      const phrases = { route: 'colloc' as RouteId, ok: done.colloc >= cardTarget, label: `${Math.min(done.colloc, cardTarget)}/${cardTarget} ${t('tree.task_colloc_reviewed', undefined, 'Collocations Reviewed')}` };
       const goalTaskMap: Record<string, Array<{ route: RouteId; ok: boolean; label: string }>> = {
-        speaking: [
-          { route: 'speak' as RouteId, ok: done.speaking >= 1, label: t('tree.goal_task_speak', undefined, '1 Guided Speaking Take') },
-          { route: 'sounds' as RouteId, ok: ProgressionEngine.activityToday('sounds') >= 1, label: t('tree.goal_task_sounds', undefined, '1 Sound & Pronunciation Drill') },
-        ],
+        // Beginners warm up with sounds and phrases before they have to speak on their own
+        speaking: beginner ? [sounds, phrases, speakTask] : [speakTask, sounds],
         listening: [
           { route: 'listen' as RouteId, ok: done.listen >= 1, label: t('tree.goal_task_listen', undefined, '1 Natural Listening Pass') },
-          { route: 'mediate' as RouteId, ok: ProgressionEngine.activityToday('mediation') >= 1, label: t('tree.goal_task_mediate', undefined, '1 Active Comprehension') },
+          beginner
+            ? { route: 'drills' as RouteId, ok: ProgressionEngine.activityToday('drill') >= 1, label: t('tree.goal_task_drill', undefined, '1 short exercise') }
+            : { route: 'mediate' as RouteId, ok: ProgressionEngine.activityToday('mediation') >= 1, label: t('tree.goal_task_mediate', undefined, '1 Active Comprehension') },
         ],
         vocab: [
           { route: 'vocab' as RouteId, ok: done.vocab >= cardTarget, label: `${Math.min(done.vocab, cardTarget)}/${cardTarget} ${t('tree.task_vocab_cards', undefined, 'Vocabulary Cards')}` },
-          { route: 'colloc' as RouteId, ok: done.colloc >= cardTarget, label: `${Math.min(done.colloc, cardTarget)}/${cardTarget} ${t('tree.task_colloc_reviewed', undefined, 'Collocations Reviewed')}` },
+          phrases,
         ],
         reading_writing: [
           { route: 'read' as RouteId, ok: done.reading >= 1, label: t('tree.goal_task_read', undefined, '1 Focused Reading Pass') },
@@ -258,11 +269,7 @@ export class SkillTreeView {
         }
       }
       if (personalized.length < 3 && !seenRoutes.has('colloc')) {
-        personalized.push({
-          route: 'colloc' as RouteId,
-          ok: done.colloc >= cardTarget,
-          label: `${Math.min(done.colloc, cardTarget)}/${cardTarget} ${t('tree.task_colloc_reviewed', undefined, 'Collocations Reviewed')}`,
-        });
+        personalized.push(phrases);
       }
       return {
         level,
@@ -324,6 +331,9 @@ export class SkillTreeView {
         <span>${t('tree.today_cta', undefined, "Start today's workout")}</span> ${icon('arrowRight')}
       </button>`;
 
+    // Before the first finished task, a big 0 says nothing: name the lesson and how short it is
+    const firstDay = done === 0 && current >= 0 && Object.keys(StorageManager.loadState().cardStates).length === 0;
+
     if (getAppSkin() === 'slash') {
       return `
       <section class="workout-banner today-slash">
@@ -332,7 +342,7 @@ export class SkillTreeView {
             <h1>${t('nav.today', undefined, 'Today')}</h1>
             <p class="today-slash-meta">${level}${streak > 0 ? ` · ${streakText}` : ''}</p>
           </div>
-          <div class="today-burst" role="img" aria-label="${done} ${t('tree.of_tasks', { n: total }, `of ${total} tasks`)}"><strong>${done}/${total}</strong></div>
+          ${firstDay ? '' : `<div class="today-burst" role="img" aria-label="${done} ${t('tree.of_tasks', { n: total }, `of ${total} tasks`)}"><strong>${done}/${total}</strong></div>`}
         </div>
         <ol class="today-cards">
           ${tasks.map((task, i) => `
@@ -379,6 +389,17 @@ export class SkillTreeView {
     }, 0) / total;
     const ring = 2 * Math.PI * 128;
     const rest = tasks.filter((task, i) => !task.ok && i !== current).map(task => task.label);
+    if (firstDay) {
+      return `
+      <section class="workout-banner today-halo is-first-day">
+        <div class="today-halo-head"><h1>${t('nav.today', undefined, 'Today')}</h1><span>${level}</span></div>
+        <p class="today-first-label">${t('tree.up_next', undefined, 'Up next')}</p>
+        <p class="today-next">${tasks[current].label}</p>
+        <p class="today-first-time">${t('tree.about_minutes', { n: TASK_MINUTES[tasks[current].route] ?? 4 }, 'About {n} minutes')}</p>
+        ${cta}
+        ${rest.length ? `<p class="today-rest">${t('tree.then', { list: rest.join(', ') }, `Then: ${rest.join(', ')}`)}</p>` : ''}
+      </section>`;
+    }
     return `
       <section class="workout-banner today-halo">
         <div class="today-halo-head"><h1>${t('nav.today', undefined, 'Today')}</h1><span>${level}${streak > 0 ? ` · ${streakText}` : ''}</span></div>
@@ -595,7 +616,7 @@ export class SkillTreeView {
   }
 
   private renderViewSwitcher(): string {
-    if (getDiscoveryTier() === 1) return '';
+    if (getDiscoveryTier() === 1 || getAppSkin() === 'slash') return '';
     const modes: Array<{ id: 'deck' | 'map' | '3d'; label: string }> = [
       { id: 'deck', label: t('tree.skill_grid', undefined, 'List view') },
       { id: 'map', label: t('tree.star_map', undefined, 'Star Map') },
@@ -664,6 +685,8 @@ export class SkillTreeView {
       });
     });
 
+    this.container.querySelector('.owl-note .is-talk')?.addEventListener('click', () => openOwlTalk());
+
     // Enter Dossier 48px CTA buttons in mobile skill deck
     this.container.querySelectorAll('.btn-enter-dossier').forEach(btn => {
       btn.addEventListener('click', (e) => {
@@ -713,8 +736,6 @@ export class SkillTreeView {
         this.onNavigate('blitz');
       }
     });
-
-    this.container.querySelector('.owl-note .is-talk')?.addEventListener('click', () => openOwlTalk());
 
     this.container.querySelectorAll('.btn-continue-workout, .owl-note .is-next').forEach(btn => btn.addEventListener('click', () => {
       AudioSynthesizer.play('click');

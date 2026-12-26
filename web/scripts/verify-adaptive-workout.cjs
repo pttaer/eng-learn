@@ -173,12 +173,12 @@ const treeCode = fs.readFileSync(path.join(__dirname, '..', 'src', 'modules', 's
 assert(treeCode.includes('StorageManager.getLearnerLevel()'), 'skill-tree-view.ts must query learner level');
 assert(/(case 'A1':|\bA1: \[)/.test(treeCode), 'skill-tree-view.ts must handle A1 tier');
 assert(/(case 'B2':|\bB2: \[)/.test(treeCode), 'skill-tree-view.ts must handle B2 tier');
-assert(treeCode.includes('btn-continue-workout') && treeCode.includes('this.getWorkout().next'), 'the Today button must open the first unfinished task');
+assert(treeCode.includes('btn-continue-workout') && /const \{ next\b[^}]*\} = this\.getWorkout\(\)/.test(treeCode), 'the Today button must open the first unfinished task');
 assert(treeCode.includes('today-stop-btn') && treeCode.includes('dataset.route'), 'Today stops must open their own task');
 
 const missionCode = fs.readFileSync(path.join(__dirname, '..', 'src', 'modules', 'mission-log.ts'), 'utf8');
 assert(missionCode.includes('tasksByLevel'), 'mission-log.ts must support tasksByLevel');
-assert(missionCode.includes("t('habits.level_label'"), 'mission-log.ts must show the active level');
+assert(/levelMap\w*\[currentLevel\]|levelMap\?\.\[currentLevel\]/.test(missionCode), 'mission-log.ts must pick the tasks of the active level');
 assert(missionCode.includes('activeLevel'), 'mission-log.ts must maintain active level state');
 console.log('  ✓ Source code integrations verified in skill-tree-view.ts and mission-log.ts');
 

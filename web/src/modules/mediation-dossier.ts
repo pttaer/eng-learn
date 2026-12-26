@@ -14,7 +14,9 @@
  * - WCAG 2.2 AAA accessibility, >=44px hitboxes, coaxial focus rings
  */
 
+import { showFromTop } from '../utils/scroll-top';
 import { Cefr } from '../core/cefr';
+import { isWithinReach, levelDistance } from '../core/level-filter';
 import { icon } from '../utils/icons';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { StorageManager } from '../utils/storage';
@@ -25,7 +27,6 @@ import { ScrollAffordance } from '../core/scroll-affordance';
 import { t } from '../core/i18n';
 import { backStack } from '../core/back-stack';
 import { renderOverflowButton } from '../core/mobile-ui-kit';
-import { attachAutoEvaluate } from '../core/gesture-kit';
 
 export type MediationMode = 'TEXT_STREAMLINE' | 'DATA_EXPLAIN' | 'PRAGMATIC_REPAIR' | 'SPEED_BLITZ';
 
@@ -94,7 +95,7 @@ export const MEDIATION_SCENARIOS: MediationScenario[] = [
       'enforcing strict monotonic lock ordering'
     ],
     exemplarModel: `A database locking deadlock caused a 35-minute checkout outage affecting 14,200 customer transactions in EU-West. SRE teams rebooted the cluster to restore full service by 04:47 UTC, with zero data or transaction loss. A software patch fixing lock ordering has been deployed to permanently prevent recurrence.`,
-    vietnameseExplanation: 'Bản tóm tắt điều hành (Executive Summary) yêu cầu lược bỏ các thuật ngữ chuyên sâu không cần thiết (WAL replicas, shard rebalancing, thread pool), giữ lại 4 dữ kiện sống còn: Nguyên nhân cốt lõi (database lock), Thời gian & phạm vi gián đoạn (35 phút, 14.200 giao dịch), Tình trạng dữ liệu (0 mất mát), và Biện pháp khắc phục vĩnh viễn (software patch).',
+    vietnameseExplanation: 'Sếp cần biết chuyện gì xảy ra, không cần biết chi tiết kỹ thuật. Vì vậy bài bỏ WAL replicas, shard rebalancing, thread pool và giữ 4 ý: nguyên nhân (database lock), thời gian và số giao dịch bị ảnh hưởng (35 phút, 14.200 giao dịch), không mất dữ liệu, và cách sửa lâu dài (software patch).',
     pragmaticRules: {
       discouragedPhrases: ['obviously', 'as you know', 'devs screwed up', 'terrible failure'],
       recommendedPhrases: ['restored full service', 'permanently prevent', 'zero data loss', 'mitigated'],
@@ -122,7 +123,7 @@ export const MEDIATION_SCENARIOS: MediationScenario[] = [
       'routing traffic through secondary fallback rail'
     ],
     exemplarModel: `API response times experienced a temporary surge on October 9th, jumping to 1,840ms due to third-party payment gateway throttling. The technical team routed traffic through secondary providers, allowing performance to steadily improve before fully stabilizing at nominal baseline levels (125ms) by October 11th.`,
-    vietnameseExplanation: 'Giải thích biểu đồ/dữ liệu số liệu cho đối tác kinh doanh: sử dụng các động từ chỉ xu hướng tự nhiên (experienced a temporary surge, steadily improve, fully stabilizing) và giải thích nguyên nhân khách quan một cách chuyên nghiệp.',
+    vietnameseExplanation: 'Khi giải thích số liệu cho đối tác, bài dùng các cụm chỉ xu hướng như "experienced a temporary surge", "steadily improve", "fully stabilizing", rồi nói rõ vì sao số liệu thay đổi.',
     pragmaticRules: {
       discouragedPhrases: ['huge disaster', 'system crashed completely', 'our fault'],
       recommendedPhrases: ['experienced a temporary surge', 'nominal baseline levels', 'steadily improved'],
@@ -136,7 +137,7 @@ export const MEDIATION_SCENARIOS: MediationScenario[] = [
     title: 'De-escalating Heated Pull Request Review Comment',
     recipient: 'Senior Colleague / Lead Architect',
     channel: 'GitHub Pull Request Inline Comment',
-    goal: 'Transform this blunt, confrontational code review comment into a constructive, polite query (30-50 words) using Brown & Levinson negative face softeners.',
+    goal: 'This comment sounds rude. Say the same thing politely in 30-50 words, as a question or a suggestion.',
     sourceType: 'chat',
     sourceText: `You completely wrote this wrong. Your query is going to crash the production database under high load because you didn't add any index. Delete this whole function and rewrite it properly like I told you last week.`,
     targetWordRange: [28, 52],
@@ -146,7 +147,7 @@ export const MEDIATION_SCENARIOS: MediationScenario[] = [
       'Delete this whole function and rewrite it properly'
     ],
     exemplarModel: `Thanks for working on this! I was wondering if we might need an index here to protect database performance under heavy production load. Could we perhaps consider refactoring this query along the approach we discussed last week?`,
-    vietnameseExplanation: 'Chuyển hóa nhận xét gay gắt thành lời góp ý xây dựng theo nguyên tắc Brown & Levinson: Dùng quá khứ phân từ/khiêm tốn (I was wondering if), câu hỏi thay vì mệnh lệnh (Could we perhaps consider), và downtoner làm mềm áp lực (perhaps, might).',
+    vietnameseExplanation: 'Lời chê gay gắt được đổi thành lời góp ý: mở đầu nhẹ nhàng (I was wondering if), hỏi thay vì ra lệnh (Could we perhaps consider), và thêm "perhaps", "might" cho bớt nặng.',
     pragmaticRules: {
       discouragedPhrases: ['wrong', 'delete this', 'as i told you', 'crash'],
       recommendedPhrases: ['i was wondering if', 'could we perhaps', 'consider', 'thanks for'],
@@ -170,7 +171,7 @@ export const MEDIATION_SCENARIOS: MediationScenario[] = [
       'today\'s session scheduled for 2:00 PM has been moved to Conference Room 4A'
     ],
     exemplarModel: `Hi Elena, today's product demo has moved to Room 4A at 2:30 PM. Please remember to bring your company laptop and security badge!`,
-    vietnameseExplanation: 'Truyền đạt thông tin cụ thể (Relaying specific info): Lọc đúng 3 yếu tố Elena cần (Phòng mới 4A, Giờ mới 2:30 PM, Đồ cần mang: laptop + thẻ nhân viên). Bỏ qua chi tiết bảo trì máy lạnh hay tiệc bánh sandwich.',
+    vietnameseExplanation: 'Elena chỉ cần 3 điều: phòng mới (4A), giờ mới (2:30 PM) và đồ cần mang (laptop, thẻ nhân viên). Chuyện sửa máy lạnh hay bánh sandwich thì bỏ qua.',
     pragmaticRules: {
       discouragedPhrases: ['you must read the whole memo', 'maintenance'],
       recommendedPhrases: ['moved to', 'at 2:30', 'remember to bring'],
@@ -195,7 +196,7 @@ export const MEDIATION_SCENARIOS: MediationScenario[] = [
       'Send the signed change order ASAP'
     ],
     exemplarModel: `Just to follow up on our previous correspondence, this specific capability falls outside the current contract tier outlined in Section 12. We would be delighted to expand your scope via an addendum; please let us know if you would like to discuss next steps.`,
-    vietnameseExplanation: 'Chữa lành các cụm từ thụ động gây hấn (passive-aggressive): Thay "Per my last email" bằng "Just to follow up", bỏ "you clearly didn\'t read", thay "ASAP" bằng lời mời thảo luận nhã nhặn.',
+    vietnameseExplanation: "Những câu nghe như đang trách móc được đổi lại: \"Per my last email\" thành \"Just to follow up\", bỏ \"you clearly didn't read\", và \"ASAP\" thành một lời mời trao đổi.",
     pragmaticRules: {
       discouragedPhrases: ['per my previous email', 'clearly didn\'t read', 'actually checked', 'asap'],
       recommendedPhrases: ['just to follow up', 'falls outside', 'delighted to', 'please let us know'],
@@ -203,6 +204,12 @@ export const MEDIATION_SCENARIOS: MediationScenario[] = [
     }
   }
 ];
+
+/** One sentence in the learner's language: who to write to, what for, and how long. */
+const taskOf = (s: MediationScenario): string => t(`mediation.task_${s.id}`, undefined, s.goal);
+
+/** The length the task asks for. Marking allows a few words more or fewer (targetWordRange). */
+const askedLength = (s: MediationScenario): string => /(\d+-\d+)(?= words?)/.exec(s.goal)?.[1] ?? s.targetWordRange.join('-');
 
 export class MediationDossier {
   private container: HTMLElement;
@@ -226,21 +233,26 @@ export class MediationDossier {
     this.container.setAttribute('aria-label', t('mediation.workbench_aria', undefined, 'CEFR Split-Screen Mediation Workbench'));
 
     this.initScenarios();
+    window.addEventListener('eng:level-changed', () => this.initScenarios());
   }
 
+  /** Opens on the kind of task that has the closest text to the learner's level. */
   private initScenarios(): void {
-    const learnerLevel = StorageManager.getLearnerLevel();
-    this.currentLevel = learnerLevel || 'C1';
+    this.currentLevel = StorageManager.getLearnerLevel() || 'C1';
+    this.currentMode = this.closestFirst(MEDIATION_SCENARIOS)[0].mode;
     this.filterScenarios();
   }
 
+  /** Texts far above the learner stay out unless there is nothing else to show. */
+  private closestFirst(scenarios: MediationScenario[]): MediationScenario[] {
+    const level = this.currentLevel;
+    const near = scenarios.filter(s => isWithinReach(s.level, level));
+    return [...(near.length ? near : scenarios)].sort((a, b) => levelDistance(a.level, level) - levelDistance(b.level, level));
+  }
+
   private filterScenarios(): void {
-    // Filter by mode and optionally level
-    let filtered = MEDIATION_SCENARIOS.filter(s => s.mode === this.currentMode);
-    if (filtered.length === 0) {
-      filtered = MEDIATION_SCENARIOS;
-    }
-    this.currentScenarios = filtered;
+    const inMode = MEDIATION_SCENARIOS.filter(s => s.mode === this.currentMode);
+    this.currentScenarios = this.closestFirst(inMode.length ? inMode : MEDIATION_SCENARIOS);
     this.currentScenarioIndex = 0;
     this.lastEvaluation = null;
   }
@@ -278,50 +290,24 @@ export class MediationDossier {
       <main class="mediation-split-grid ${this.activeMobileTab === 'source' ? 'show-source-mobile' : 'show-workbench-mobile'}">
         
         <!-- Left Pane: Authentic Source Dossier (45%) -->
-        <section class="mediation-source-panel" aria-label="${t('mediation.source_panel_aria', undefined, 'Source Document Dossier')}">
-          <div class="panel-header-strip">
-            <div class="badge-cluster">
-              <span class="hud-status-badge badge-tier">${scenario.level}</span>
-              <span class="hud-status-badge badge-recipient" title="${t('mediation.target_recipient_title', undefined, 'Target Recipient Persona')}">👤 ${scenario.recipient}</span>
-              <span class="hud-status-badge badge-channel" title="${t('mediation.target_channel_title', undefined, 'Target Communication Channel')}">💬 ${scenario.channel}</span>
-            </div>
-            <span class="target-envelope-pill">${t('mediation.target_words', { min: scenario.targetWordRange[0], max: scenario.targetWordRange[1] }, `TARGET: ${scenario.targetWordRange[0]}-${scenario.targetWordRange[1]} WORDS`)}</span>
-          </div>
-
-          <div class="panel-goal-banner">
-            <span class="goal-icon">${icon('target', 14)}</span>
-            <span class="goal-text"><strong>${t('mediation.goal_label', undefined, 'GOAL:')}</strong> ${scenario.goal}</span>
-          </div>
+        <section class="mediation-source-panel" data-level="${scenario.level}" aria-label="${t('mediation.source_panel_aria', undefined, 'Source Document Dossier')}">
+          <p class="mediation-task">${taskOf(scenario)}</p>
 
           <div class="source-document-scroll" tabindex="0" role="region" aria-label="${t('mediation.source_content_aria', undefined, 'Authentic Source Content')}">
-            <div class="source-document-header">
-              <span class="doc-title">${scenario.title}</span>
-              <span class="doc-meta">${t('mediation.source_length', { count: this.countWords(scenario.sourceText) }, `[Source Length: ${this.countWords(scenario.sourceText)} words]`)}</span>
-            </div>
             <div class="source-document-body ${scenario.sourceType}">
               ${this.formatSourceText(scenario.sourceText, scenario.sourceType)}
             </div>
           </div>
 
-          <div class="source-telemetry-footer">
-            <div class="anchor-tags-wrapper">
-              <span class="anchor-label">${t('mediation.key_concepts', undefined, 'KEY CONCEPTS TO MEDIATE:')}</span>
-              <div class="anchor-chips-row">
-                ${scenario.keyAnchors.map(a => `<span class="anchor-chip" title="${t('mediation.key_concept_title', undefined, 'Key concept')}">${a}</span>`).join('')}
-              </div>
-            </div>
-          </div>
+          <button type="button" class="ui-primary-cta btn-start-writing">${t('mediation.start_writing')}</button>
         </section>
 
         <!-- Right Pane: Active Mediation Composition Console (55%) -->
         <section class="mediation-workbench-panel" aria-label="${t('mediation.console_aria', undefined, 'Active Mediation Console')}">
           <div class="workbench-header-strip">
-            <div class="workbench-title-group">
-              <span class="telemetry-label">${t('mediation.active_comp', undefined, 'Active Mediation Composition')}</span>
-              <span class="telemetry-sub">${t('mediation.synthesize_hint', undefined, 'Synthesize and adapt for recipient without copying verbatim text')}</span>
-            </div>
+            <p class="mediation-task">${taskOf(scenario)}</p>
             <div class="word-count-badge" id="live-word-count-badge">
-              ${t('mediation.live_word_count', { current: 0, target: scenario.targetWordRange[1] }, `0 / ${scenario.targetWordRange[1]} words`)}
+              ${t('mediation.live_word_count', { current: 0, target: askedLength(scenario) })}
             </div>
           </div>
 
@@ -335,16 +321,21 @@ export class MediationDossier {
             ></textarea>
           </div>
 
+          <details class="view-more">
+            <summary>${t('mediation.ideas_more')}</summary>
+            <div class="anchor-chips-row">
+              ${scenario.keyAnchors.map(a => `<span class="anchor-chip">${a}</span>`).join('')}
+            </div>
+          </details>
+
           <div class="workbench-actions-bar">
-            <button class="ui-primary-cta btn-evaluate-resolution" id="btn-evaluate" title="${t('mediation.eval_title', undefined, 'Evaluate Resolution against CEFR Mediation Rubric (Ctrl+Enter)')}">
+            <button class="ui-primary-cta btn-evaluate-resolution" id="btn-evaluate" title="${t('mediation.eval_title', undefined, 'Evaluate Resolution against CEFR Mediation Rubric')}">
               ${icon('zap', 14)} <span class="btn-text">${t('mediation.evaluate_btn', undefined, 'Evaluate Response')}</span>
             </button>
           </div>
 
           <!-- Live Diff & 4-Pillar Evaluation Console -->
-          <div class="mediation-feedback-console" id="mediation-feedback-console" aria-live="polite" tabindex="0">
-            ${this.renderInitialFeedbackPlaceholder()}
-          </div>
+          <div class="mediation-feedback-console" id="mediation-feedback-console" aria-live="polite" tabindex="0"></div>
         </section>
 
       </main>
@@ -358,6 +349,7 @@ export class MediationDossier {
   private goToScenario(step: number): void {
     this.currentScenarioIndex += step;
     this.activeMobileTab = 'source';
+    showFromTop(this.container);
   }
 
   private getCurrentScenario(): MediationScenario | null {
@@ -389,18 +381,6 @@ export class MediationDossier {
       .replace(/'/g, '&#039;');
   }
 
-  private renderInitialFeedbackPlaceholder(): string {
-    return `
-      <div class="feedback-placeholder-state">
-        <div class="placeholder-icon">${icon('target', 24)}</div>
-        <div class="placeholder-title">${t('mediation.awaiting_eval', undefined, 'Awaiting Evaluation')}</div>
-        <p class="placeholder-text">
-          ${t('mediation.eval_prompt_hint', undefined, 'Write your response above and <span class="desktop-only">press <kbd>Ctrl+Enter</kbd> or </span>tap <strong>Evaluate</strong> to see your feedback.')}
-        </p>
-      </div>
-    `;
-  }
-
   private bindEvents(): void {
     // Mode tabs
     const modeTabs = this.container.querySelectorAll('.mediation-category-selector .mode-tab');
@@ -420,6 +400,12 @@ export class MediationDossier {
     if (modeTrack) {
       ScrollAffordance.attach(modeTrack);
     }
+
+    this.container.querySelector('.btn-start-writing')?.addEventListener('click', () => {
+      this.container.querySelector<HTMLElement>('.mobile-toggle-btn[data-pane="workbench"]')?.click();
+      showFromTop(this.container);
+      this.container.querySelector<HTMLTextAreaElement>('#mediation-textarea')?.focus({ preventScroll: true });
+    });
 
     // Mobile pane toggle buttons
     const mobileBtns = this.container.querySelectorAll('.mobile-toggle-btn');
@@ -473,7 +459,7 @@ export class MediationDossier {
       const count = this.countWords(text);
       const scenario = this.getCurrentScenario();
       if (wordBadge && scenario) {
-        wordBadge.textContent = t('mediation.live_word_count', { current: count, target: scenario.targetWordRange[1] }, `${count} / ${scenario.targetWordRange[1]} words`);
+        wordBadge.textContent = t('mediation.live_word_count', { current: count, target: askedLength(scenario) });
         const [minW, maxW] = scenario.targetWordRange;
         if (count >= minW && count <= maxW) {
           wordBadge.className = 'word-count-badge in-range';
@@ -492,7 +478,7 @@ export class MediationDossier {
       }
     });
 
-    // Restore an unfinished draft before auto-evaluate attaches, so it does not start grading by itself
+    // Restore an unfinished draft
     const savedDraft = Drafts.get(draftId);
     if (textarea && savedDraft) {
       textarea.value = savedDraft;
@@ -511,17 +497,6 @@ export class MediationDossier {
     this.container.querySelector('#btn-evaluate')?.addEventListener('click', () => {
       this.evaluateDraft();
     });
-
-    const actionsBar = this.container.querySelector('.workbench-actions-bar') as HTMLElement | null;
-    if (textarea && actionsBar) {
-      attachAutoEvaluate(textarea, {
-        delayMs: 1500,
-        minChars: 12,
-        barHost: actionsBar,
-        cancelLabel: t('common.cancel_auto_eval', undefined, 'Auto-evaluating... Tap to cancel'),
-        onTrigger: () => this.evaluateDraft(),
-      });
-    }
 
     const overflowSlot = this.container.querySelector('.mediation-overflow-slot');
     if (overflowSlot) {
@@ -559,9 +534,9 @@ export class MediationDossier {
                     }
                   });
                 }
-                if (wordBadge) wordBadge.textContent = t('mediation.words_zero_counter', { max: this.getCurrentScenario()?.targetWordRange[1] || 0 }, `0 / ${this.getCurrentScenario()?.targetWordRange[1] || 0} WORDS`);
+                textarea.dispatchEvent(new Event('input'));
                 const feedbackEl = this.container.querySelector('#mediation-feedback-console');
-                if (feedbackEl) feedbackEl.innerHTML = this.renderInitialFeedbackPlaceholder();
+                if (feedbackEl) feedbackEl.innerHTML = '';
                 textarea.focus();
               }
             },
@@ -617,6 +592,7 @@ export class MediationDossier {
     const evaluation = this.computeEvaluation(userText, scenario);
     this.lastEvaluation = evaluation;
     this.renderEvaluationFeedback(evaluation, scenario);
+    this.container.querySelector('#mediation-feedback-console')?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 
     if (evaluation.isPassed) {
       AudioSynthesizer.play('absorb');
@@ -734,7 +710,11 @@ export class MediationDossier {
     ];
     const awardedCefr: Cefr = cefrBands.find(([min]) => compositeScore >= min)?.[1] ?? 'A2';
 
-    const isPassed = compositeScore >= 70 && verbatimPenalties.length === 0;
+    // A list of keywords has almost no small words; real sentences are full of them
+    const tokens = lowerUserText.match(/[a-z']+/g) ?? [];
+    const smallWords = tokens.filter(w => /^(a|an|the|and|or|but|so|to|of|in|on|at|for|with|by|from|is|are|was|were|be|been|has|have|had|will|we|it|this|that|they|our|as)$/.test(w)).length;
+    const readsAsSentences = smallWords / Math.max(1, tokens.length) >= 0.2;
+    const isPassed = compositeScore >= 70 && scoreFidelity >= 60 && readsAsSentences && verbatimPenalties.length === 0;
 
     // Token-level Myers Diff against Exemplar Model
     const diffTokens = this.computeWordDiff(scenario.exemplarModel, userText);
@@ -828,7 +808,6 @@ export class MediationDossier {
           <div class="verdict-group">
             <span class="verdict-icon">${evalResult.isPassed ? '✓' : '⚠'}</span>
             <span class="verdict-title">${evalResult.isPassed ? t('mediation.criteria_met', undefined, 'Mediation Criteria Met') : t('mediation.revision_recommended', undefined, 'Revision Recommended')}</span>
-            <span class="hud-status-badge cefr-award-badge">${evalResult.awardedCefr} BAND</span>
           </div>
           <div class="composite-score-box">
             <span class="score-number">${evalResult.compositeScore}</span>
@@ -859,6 +838,8 @@ export class MediationDossier {
             <span class="metric-desc">${t('mediation.tone_netiquette', undefined, 'Tone & Netiquette')}</span>
           </div>
         </div>
+
+        <p class="evaluation-note">${t('mediation.scoring_note')}</p>
 
         <!-- Pragmatic Linter Warning / Praise -->
         ${evalResult.pragmaticFlags.length > 0 ? `
