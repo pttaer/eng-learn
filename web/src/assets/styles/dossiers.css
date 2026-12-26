@@ -2438,9 +2438,10 @@ html[data-motion="reduce"] .dossier-workspace {
   z-index: 1;
   display: flex;
   gap: var(--space-8);
-  margin: -8px -4px var(--space-8); /* 4px each side covers the focus ring of a gap below it */
-  padding: 8px 4px;
+  margin: -8px 0 var(--space-8);
+  padding: 8px 0;
   background: var(--bg-card);
+  box-shadow: -4px 0 var(--bg-card), 4px 0 var(--bg-card); /* covers the focus ring of a gap below it */
 }
 
 /* A gap or button that takes focus stops below the player and above the tab bar */
