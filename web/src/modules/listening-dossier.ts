@@ -393,6 +393,8 @@ export class ListeningDossier {
 
     const askEl = document.createElement('div');
     askEl.innerHTML = `<div class="card-main-text">${this.escapeHTML(item.title)}</div>`;
+    // Registered before the card's own listener, so a tap on the title does not turn the card either
+    askEl.addEventListener('click', e => e.stopImmediatePropagation());
 
     const backEl = this.renderBackContent(item);
 
@@ -409,6 +411,9 @@ export class ListeningDossier {
       },
       audioText: item.audioText,
       onSpeak: () => this.playPassage(item),
+      onFlip: (flipped) => {
+        if (flipped) showFromTop(this.container);
+      },
       onRate: (rating) => {
         this.stopAudio();
         this.dictations.delete(item.id);
@@ -428,6 +433,7 @@ export class ListeningDossier {
         const finished = this.currentIndex >= this.passages.length;
         if (finished) this.applyLevel();
         this.renderCurrentCard();
+        showFromTop(this.container);
         if (finished) this.onBatchComplete?.();
       }
     });
@@ -554,6 +560,9 @@ export class ListeningDossier {
           this.quizAnswers.set(`${item.id}:${index}`, i);
           AudioSynthesizer.play(i === question.answer ? 'absorb' : 'click');
           paint();
+          // The answer and the next step open below the options, often under the edge of a small screen
+          const nextStep = isLast ? frontEl.closest('.card-face')?.querySelector('.card-bottom-dock') : next;
+          nextStep?.scrollIntoView({ block: 'nearest' });
         });
       });
       next.addEventListener('click', () => {

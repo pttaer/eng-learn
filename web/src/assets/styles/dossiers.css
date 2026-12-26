@@ -2421,10 +2421,40 @@ html[data-motion="reduce"] .dossier-workspace {
 
 /* Dictionary Table View */
 
+/* A card body that scrolls by itself would hold the sticky player, so on this side only the page scrolls */
+.dossier-listening .card-face-front .card-body {
+  overflow: visible;
+  padding-block: 0 !important; /* atomic-card.css sets its bottom padding with !important */
+}
+
+.listening-front {
+  padding-block: var(--space-16) var(--space-12);
+}
+
+/* The player stays at the top of the screen while a long conversation scrolls under it */
 .listening-player {
+  position: sticky;
+  top: -8px; /* the page's own top padding, which the sticky edge already counts */
+  z-index: 1;
   display: flex;
   gap: var(--space-8);
-  margin-bottom: var(--space-16);
+  margin: -8px -4px var(--space-8); /* 4px each side covers the focus ring of a gap below it */
+  padding: 8px 4px;
+  background: var(--bg-card);
+}
+
+/* A gap or button that takes focus stops below the player and above the tab bar */
+#workspace-mount:has(.listening-front) {
+  scroll-padding-block: 88px calc(var(--safe-bottom-dock, 84px) + 12px);
+}
+
+/* Long words at large text sizes stay inside the card */
+.listening-front .cloze-gap-slot {
+  max-width: calc(100% - 8px);
+}
+
+.listening-front .cloze-gap-input {
+  min-width: 0;
 }
 
 .listening-player .btn-play-audio {
@@ -2463,6 +2493,7 @@ html[data-motion="reduce"] .dossier-workspace {
 
 .listening-cloze-tools {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-8);
   margin-top: var(--space-12);
 }
@@ -2502,7 +2533,7 @@ html[data-motion="reduce"] .dossier-workspace {
 
 /* The transcript gives the answers away, so it is offered after the last question */
 .card-face-front:has(.listening-quiz:not(.is-done)) .card-bottom-dock {
-  display: none;
+  display: none !important; /* ux-c.css shows docks with !important on phones */
 }
 
 .listening-quiz .drill-prompt:focus {
