@@ -9,7 +9,7 @@
 export type Verdict =
   | 'empty'
   | 'right'
-  /** Right, apart from a slip in a word that was already printed in the question. */
+  /** Right, apart from a slip in a word that was already printed in the question. A slip that makes another word is 'close'. */
   | 'spelling'
   /** The question typed again. */
   | 'unchanged'
@@ -133,6 +133,89 @@ function onlyEndingDiffers(a: string, b: string): boolean {
   return same >= short.length - 1;
 }
 
+/**
+ * Everyday words one letter away from a word in our exercises ("came" for "come", "then" for "than"), with irregular
+ * verb forms and a few wrong ones ("brang", "wifes"). Typing one of these is a wrong word, not a slip of the finger.
+ * Rare words ("abut" for "about") and British or American spellings of the same word are left out on purpose.
+ */
+const OTHER_WORDS = new Set(`
+aback able aboard abuses advise afoot ages ahead aid aiding aids air alight alights alike alive all along aloud alter amiss among and anew ants any
+apart applies arch arise arised arisen arising arm arose art asleep ate await awaiting awake awoke back backs bail bails bait baiting bake baking bald
+balk ball ballet band bang bank bans barely baring bark barn barrow base bases batch bath batter bays beach beached bead beak beam beams bean bear
+beard bears beast beat beaten beater beating became become been beet began begin begun being bell bellow belt bench bend bent best bets bids bike bill
+bind bit bite bitter black blacks bland blank blast bleach bleak bled bleed blew bling block blow blower blown boat bold bond bone bones bong book
+booked booking books boom booms boot booted booth boots bore bores boring borne bother bought bound bout bower bowls brace brain brained braised brake
+brand brang brawn breach bread break bred breed bridge bright bring broads broils broke brook brooks broom broth brought brung buck budge build built
+bull bummer bunch bunk buoy burn burrow burst bury bushes bust busts butter buy buys cable cafe cage cages cake cakes calf call caller calling calmed
+came cane canes cape capes card care cared cares carried cart carter carts case cases cast caste casted cat catch catching cater caught cause cave
+caved caves cease cell cent certainty chair changer chanted charged charmer charter chase chat cheat cheep choked choking choose chop chopping chose
+clams clan claps clarity clashed clashes clauses claws clay cleanly clearing click cling cloak clone close cloud clove cloves clown clung coast coat
+code coding coke cold cole colt combing come concept cone contact contract contrast convert cook cooked cooking cooks cooled cooling cope coping cord
+cords core cork corks corn cost cots could counties coup cove cover cower crates creak creases creep crept crest crook crooked cropped crowing crown
+crushed crying cull culled cure curry curse curved dads dame dames damn dark darn dart dashed date dated dating dawn dead deal deals dealt dear dearly
+dears decay deck decks decrees deed deer deft defuse dent deport derive desk despise dice dies dig dime dine diner ding dirt dish disks dive dived
+diver dives diving dock doer does doing doll done donor doodle doom dope doping dose doses dots dove doves down drain drained draining drank draught
+draw drawn dread drew drink drip dripped drive driven driver drooped drove drown drunk drying dual duck duel dug dull dune dust dwell dying each ear
+earn earned earning ears ease easing east eat eater eight eights election end envoy est ether even ever every excise excised exited exiting fable fade
+fail failing fainted fair fake fakes fall fame fames fang farm farther fast fat fate fear fears feast feat feather fed fee feed feel feet fell fellow
+felt fend fever fiend fiends fight fights file filed fill filling find fine fined fins fire fired firm fish fist fitness five flail fled flee flew
+flights fling float flock flood flour flower flung fly flying foam foil foils fold fond font food foot foray ford fore forgave forget forgive forgot
+fork forked forks form fort fought found four fours foxes frail freak freeze fridge fright fringe from frost frown froze frying fudge fuel full fund
+fur fused fuses fusing gable gain gained gaining gale game games gang gape gate gather gaunt gave gaze gear gears geese gene get gift give giver gives
+giving gland glass glasses glean gleaning glove gloved gloves glowing goad goat gods goes going gold gong good goof goose gore gores got gown gowns
+grade grain grandpa grape grate grave graze greet grew grind grip groom ground grow growling grown gruel guilt gull gust guts gutting had hail hale
+hall halted halve hand hang hard harden hare hark harm has hash haste hat hatch hatching hate hating hatred haul haunt have having haze hazy head
+heady heals heap heaps hear heard hears hearth heat heated heath heather heating heave heaving heck heel height heir held hell hem hen herd here hey
+hid hide hiding hike hill hind hire hired his hither hive hives hoard hold hole home homing hone honey hood hoof hook hooked hooking hooks hoot hop
+hope hopping hops horn horse hose host hostel hostels hound hour hours hove hovel hover hull hunch hung hunt hunts huts ice ill inner jack jacks jade
+jail jest jets jingle jive jogs joke joys just keel keels keen keep kept kick kill kind kinds kiss kissed kneel knelt knew knifes knight know known
+labs lace laces lack lacy lads lady lags laid lain lair lake lakes lame land lane laps laser lashed lass last latch late later lather latter launch
+lawn laws lay layer layers laying lead leading leaking lean leaning leant leaping leapt learns lease leases least leather leave leaving led leek leeks
+left lend lent less lest lets letter letting lever lice lick licks lids lie lied lies life lifes lift light like liked likes liking lime limes line
+lined lines lining lint list listed lit live lively liver lives livid load loads loaves lobe lobes lock locked locking locks loft lone lonely loner
+long look looked looking looks loom looming looms looped looping loops loose loosing loot looting loots lord lore lorry lose loser loses lost lots
+louse lout love loved lover loves loving lucks lumber lung lurch lure lust lusted lute lynch made maid mail mails main make making male mall man mane
+manger mans mar march marching mare mark marsh mart mash mashed mashing masked masking masks mass massage mast mat match matching mate mating maze
+mead mean means meant meat meats medals meet mellow melt melting men mend mens mere mess met metals mice might mild mill mime min mince mind mine
+mingle mins miss mist misted mister misused mixed moaning mobs mode mole molest molt monkey mood moor mope moped moss most motel motels moth mother
+mould mound mourning mouse mouth mouths move moved mover moves mowed mower much mulch munch musing must myth nail name near nearly neat neck nerd nest
+nets never new newer newt next nice nick night nights nine none nook noose nope norm nose noting nought now nudge null oar oat oath oils oily old
+olive one onside onto ore other otter ought ounce our ours oven over overcame overcome own owns oxen pace pack packet packs pact pages paid pail pain
+pained painted pair palace pall pan pans pants parch parity parry parson part past paste pasted patch patching patent patents path patty paused pave
+paved paves paving pawn pay payer paying pays peace peach peak pear pears peck peek peeks peel pen pend perk pest pets pews piazza pick pike pill
+pillage pimple pine pity placing plaid plains plane planed planes plans planted plate plays plight ploy pointed poise poke pong poodle poor pope pore
+pork port pose post pound pour pours power praise praised pray prayer praying prays premise presented press price pride prides priding primacy prime
+prince princes printed prise prize prizes prom prone proof propped protect provably pull punch punt pure purse quilt quite race rack racket racks
+rafter rages raid raided raiding rail railing rain rained raining raise raised raising rake rakes raking rally ran rang rank rant ranted rants rate
+rather rating rave raved raves raving rays reach reaching read reads rear rears reed reek reel refuge refute rein relay relays rely rend rent repay
+repost resort respite rest retail retort reuse rewarding rewind rice ridding ride rider ridge riding rids rife rift right rights rind ring rinse
+rinsing rip ripe rise rising risking rite river road roam roams roars robs rode rods rook rooks root rope rose round rouse rove roves rower rowing
+ruin ruined ruining run rune rung rust sable sack sacks safe safes sage sages said sail sake sale sales sally salmon same sample sand sane sang sank
+sat satay save saving saw sawing say saying says scare scent scored seam seams sear sears season seat seating see seed seek seeks seen seep seeping
+sell send sent sets setting seven sever sew sewn shade shake shale shall shame shank shape shard shave shaved shaving shear sheen sheep shift shine
+ship shipping ships shire shirt shoes shone shook shoot shooter shop shopped shops shore short shot shots should shout show shown shows shrank shrink
+shrunk siding sift sighed sight sights silk sill simile simmer sine sing singe singed sink sinner sit skill skim skirt slate slaves slay slays sleep
+slept slick slid slide slight slim sling slop slow slower slung smart smarts smell smoke smother smoulder snare sneak snored snort snow soap sock
+soften soils sold sole some song soot sop sore sorrow sorry sort sought sound sour sours sow sown spare sparing spark spat speak specially speck sped
+speed spend spent spike spill spin spit spoke spore sport sprang spring sprung spun spying stable staged stains stake staked stakes staking stalk
+stalking stall stand stank stare stared stares staring starling starred starring stars starting startled starved stated stats steak steal steam steams
+steep stent step stepped stick stiff sting stink stirs stoke stole stoned stood stop stopping stops stormed stow stowed strain straining stray strayed
+strays strike string strip strive stronger strove struck strung stuck stuff stung stunk sturdy submit such suck sued sundry sung sunk surged swam
+swarm swatch sway swear sweep sweeping swell swept swill swim swing swish swollen sword swore sworn swum swung tack tacks tail take taking tale tales
+talk talked talker talking tall tame tames taming tan tang tank tans tape tapes taping tart task tasks taste tasted taught taunt taxes taxing teach
+teached tear tears teat teen teeth tell ten tend tent tenth term terms test text than thank that thee their them theme then there these they thick
+thicken thicket thin think thirsty thirty this thorough those though thought three threes threw throw thrown thus tick tide tided tiding tied tiered
+tight tights tile till tiller timed tingle tip tire tissues tithe toad toads toddy toes toffee token told toll tome tone tong tons took tooth top tore
+torn tour tours tower town toying trace trailing trails train trained training tram trams trap trashed tread treason treat tree treks tress tried
+trough tune tuned twain twang twine tying udder understand understood uses vain vans vary vase vast veer vegan vend vent very vest vice vine vise void
+wade wades wading waft wager wail wailing wait waiter waiting waits wake waken wakes waking walk walking wall walled wand want wanting war ward wards
+ware wares warmed warns warped wart warts wash wasted wasting watch watching water watt wave waved waver waves waving way ways weak weal wealth wear
+wears weave weaving wedging weed weeding weeds weep weeps weight well went wept were west wets wetter whale what wheat when where which while whine
+white whiting who whole whose wick widow width wife wifes will willow win wince wind wine winner wire wired wise wish wished wishing wit witch with
+wives woke woman women won wood wording words wordy wore world worm worms worn worry would wound wove wrest wright wring write writhing writing
+written wrote wrought wrung yard yards yarns yawn year yearly yearn yearning yearns yeast yell yelp yelps yes yoke yore your yours zest zone zoom
+`.trim().split(/\s+/));
+
 /** Word-by-word comparison. Case and punctuation never show up as something to fix. */
 export function wordDiff(typed: string, target: string): DiffPart[] {
   const words = (s: string) => s.trim().split(/\s+/).filter(w => plainText(w) !== '');
@@ -211,7 +294,7 @@ export function checkSentence(typed: string, model: string, { prompt = '', accep
 
   if (prompt && sameText(answer, prompt)) return result('unchanged');
 
-  // One slip in a word that the question itself spells out
+  // One slip in a word that the question itself spells out; a slip that makes another word is a mistake
   const given = new Set(prompt ? words(prompt) : []);
   const [a, b] = [words(answer), words(target)];
   if (a.length === b.length) {
@@ -219,7 +302,7 @@ export function checkSentence(typed: string, model: string, { prompt = '', accep
     if (off.length === 1) {
       const [wrong, right] = off[0];
       if (right.length >= 4 && given.has(right) && !given.has(wrong) && editDistance(wrong, right) === 1 && !onlyEndingDiffers(wrong, right)) {
-        return result('spelling', { typo: { typed: wrong, correct: right } });
+        return OTHER_WORDS.has(wrong) ? result('close') : result('spelling', { typo: { typed: wrong, correct: right } });
       }
     }
   }
