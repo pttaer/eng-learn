@@ -17,10 +17,13 @@ import { AcousticHaptics } from '../core/acoustic-haptics';
 import { openBottomSheet } from '../core/mobile-ui-kit';
 import { attachSwipeCard } from '../core/gesture-kit';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
-import { t } from '../core/i18n';
+import { getLocale, t } from '../core/i18n';
 import { Drafts } from '../utils/drafts';
 
 type EscapeMode = 'radar' | 'jigsaw' | 'deslop';
+
+/** The reason in the language the app is in. */
+const reason = (en = '', vi = ''): string => (getLocale() === 'vi' && vi) || en;
 
 export function renderEscapePathPanel(): HTMLElement {
   const root = document.createElement('div');
@@ -160,7 +163,7 @@ export function renderEscapePathPanel(): HTMLElement {
           feedbackCard.style.display = 'block';
           feedbackCard.innerHTML = `
             <div class="feedback-badge-good">${t('escape.trap_neutralized', undefined, '✓ L1 TRANSFER TRAP FIXED')}</div>
-            <p class="radar-explanation-text"><strong>${t('escape.why_wrong', undefined, 'Why this sounds unnatural:')}</strong> ${tok.faultExplanation}</p>
+            <p class="radar-explanation-text"><strong>${t('escape.why_wrong', undefined, 'Why this sounds unnatural:')}</strong> ${reason(tok.faultExplanation, tok.faultExplanationVi)}</p>
             <p class="radar-explanation-vn"><strong>${t('escape.l1_nature_label', undefined, 'L1 Error Nature:')}</strong> ${item.contrastiveL1Rationale}</p>
           `;
         } else {
@@ -229,7 +232,7 @@ export function renderEscapePathPanel(): HTMLElement {
 
         <div class="jigsaw-feedback-card" style="display: ${isDone ? 'block' : 'none'};">
           <div class="feedback-badge-good">${t('escape.sequence_valid', undefined, '✓ NATURAL ENGLISH PHRASING')}</div>
-          <p class="jigsaw-note-text"><strong>${t('escape.frame_note', undefined, 'Structure Note:')}</strong> ${item.grammaticalFrameNote}</p>
+          <p class="jigsaw-note-text"><strong>${t('escape.frame_note', undefined, 'Structure Note:')}</strong> ${reason(item.grammaticalFrameNote, item.grammaticalFrameNoteVi)}</p>
           <p class="jigsaw-vn-text"><strong>${t('escape.l1_escape_label', undefined, 'L1 Contrast:')}</strong> ${item.vietnameseContrast}</p>
         </div>
 
@@ -282,7 +285,7 @@ export function renderEscapePathPanel(): HTMLElement {
         feedback.style.display = 'block';
         feedback.innerHTML = `
           <div class="feedback-badge-good">${t('escape.sequence_valid', undefined, '✓ NATURAL ENGLISH PHRASING')}</div>
-          <p class="jigsaw-note-text"><strong>${t('escape.frame_note', undefined, 'Structure Note:')}</strong> ${item.grammaticalFrameNote}</p>
+          <p class="jigsaw-note-text"><strong>${t('escape.frame_note', undefined, 'Structure Note:')}</strong> ${reason(item.grammaticalFrameNote, item.grammaticalFrameNoteVi)}</p>
           <p class="jigsaw-vn-text"><strong>${t('escape.l1_escape_label', undefined, 'L1 Contrast:')}</strong> ${item.vietnameseContrast}</p>
         `;
       } else {

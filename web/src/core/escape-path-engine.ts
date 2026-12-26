@@ -18,6 +18,7 @@ export interface ContrastiveToken {
   text: string;
   isFault: boolean;
   faultExplanation?: string;
+  faultExplanationVi?: string;
   replacement?: string;
 }
 
@@ -40,6 +41,7 @@ export interface ChunkJigsawItem {
   correctOrder: string[];
   distractors: string[];
   grammaticalFrameNote: string;
+  grammaticalFrameNoteVi: string;
   vietnameseContrast: string;
 }
 
@@ -108,6 +110,7 @@ export const ESCAPE_SPOTTING_BANK: ContrastiveSpottingItem[] = [
         text: 'has',
         isFault: true,
         faultExplanation: 'Locations cannot possess entities. Vietnamese "có" must be translated as "there are", not "has".',
+        faultExplanationVi: 'Chủ ngữ của "has" phải là người hoặc vật sở hữu thứ gì đó. "In the central business district" chỉ là cụm chỉ nơi chốn nên không đi với "has" được.',
         replacement: 'there are'
       },
       { text: 'multiple', isFault: false },
@@ -132,6 +135,7 @@ export const ESCAPE_SPOTTING_BANK: ContrastiveSpottingItem[] = [
         text: 'but',
         isFault: true,
         faultExplanation: 'Subordinating "Although" already establishes the contrast. Coordinating "but" is strictly forbidden.',
+        faultExplanationVi: '"Although" ở đầu câu đã nói rõ hai vế trái ngược nhau. Thêm "but" là nói ý đó hai lần, nên bạn bỏ "but" đi.',
         replacement: ''
       },
       { text: 'the', isFault: false },
@@ -155,6 +159,7 @@ export const ESCAPE_SPOTTING_BANK: ContrastiveSpottingItem[] = [
         text: 'open',
         isFault: true,
         faultExplanation: 'Physical containers or doors "open"; electrical circuits are "turned on" or "switched on".',
+        faultExplanationVi: '"Open the projector" nghe như mở nắp máy chiếu ra. Muốn máy chạy thì nói "turn on" hoặc "switch on".',
         replacement: 'turn on'
       },
       { text: 'the', isFault: false },
@@ -178,6 +183,7 @@ export const ESCAPE_SPOTTING_BANK: ContrastiveSpottingItem[] = [
         text: 'very',
         isFault: true,
         faultExplanation: 'Vietnamese adjectives act as verbal predicates ("rất khả thi"), but English adjectives require the copula "is".',
+        faultExplanationVi: 'Câu này chưa có động từ. "Feasible" là tính từ, không đứng ngay sau chủ ngữ được, nên trước "very" phải có "is".',
         replacement: 'is very'
       },
       { text: 'feasible', isFault: false },
@@ -204,6 +210,7 @@ export const ESCAPE_SPOTTING_BANK: ContrastiveSpottingItem[] = [
         text: 'about',
         isFault: true,
         faultExplanation: '"Discuss" is a direct transitive verb taking an immediate object. Do not translate "về" as "about".',
+        faultExplanationVi: '"Discuss" đã có sẵn nghĩa "bàn về", nên thêm "about" là thừa. Bạn nói "discuss the problem", giống như "talk about the problem".',
         replacement: ''
       },
       { text: 'the', isFault: false },
@@ -227,6 +234,7 @@ export const ESCAPE_SPOTTING_BANK: ContrastiveSpottingItem[] = [
         text: 'informations',
         isFault: true,
         faultExplanation: '"Information" is strictly an uncountable mass noun in English; never add plural -s.',
+        faultExplanationVi: '"Information" luôn giữ nguyên dạng này, dù nói về một hay nhiều điều. Muốn đếm thì nói "a piece of information", "two pieces of information".',
         replacement: 'information'
       },
       { text: 'from', isFault: false },
@@ -255,6 +263,7 @@ export const ESCAPE_JIGSAW_BANK: ChunkJigsawItem[] = [
       'in low-income has'
     ],
     grammaticalFrameNote: 'Collocation frame: [ Subject ] + [ places acute strain on ] + [ Noun Phrase ]',
+    grammaticalFrameNoteVi: 'Mẫu câu: [ điều gây khó khăn ] + "places acute strain on" + [ người hoặc nơi phải chịu ]. Cụm này luôn đi với "on".',
     vietnameseContrast: 'Đừng dịch từng chữ "Lạm phát làm cho cuộc sống rất khó khăn". Cách nói tự nhiên hơn là "places acute strain on".'
   },
   {
@@ -274,6 +283,7 @@ export const ESCAPE_JIGSAW_BANK: ChunkJigsawItem[] = [
       'because makes good'
     ],
     grammaticalFrameNote: 'Direct active verb: [ X underpins Y ] replaces the 5-word cram cliché "plays an indispensable role in".',
+    grammaticalFrameNoteVi: 'Mẫu câu: [ X ] + "underpins" + [ Y ], nghĩa là X làm nền cho Y. Sau "underpins" là danh từ ngay, không cần giới từ.',
     vietnameseContrast: 'Một động từ "underpins" nói đủ ý của cả cụm "plays an indispensable role in", vốn bị dùng quá nhiều.'
   },
   {
@@ -293,6 +303,7 @@ export const ESCAPE_JIGSAW_BANK: ChunkJigsawItem[] = [
       'although has many cost'
     ],
     grammaticalFrameNote: 'Complex concession: [ While Clause ], [ Subject + entails + Object ] (no "but").',
+    grammaticalFrameNoteVi: 'Mẫu câu: "While" + [ điều bạn công nhận ], + [ chủ ngữ ] + "entails" + [ điều kéo theo ]. Hai vế chỉ cách nhau bằng dấu phẩy.',
     vietnameseContrast: 'Không dùng "While" chung với "but". "Needs much money" nên đổi thành "entails substantial capital expenditure".'
   },
   {
@@ -312,6 +323,7 @@ export const ESCAPE_JIGSAW_BANK: ChunkJigsawItem[] = [
       'tech hubs are very have'
     ],
     grammaticalFrameNote: 'Existential nominalization: [ There is a marked influx of X into Y ]',
+    grammaticalFrameNoteVi: 'Mẫu câu: "There is a marked influx of" + [ ai ] + "into" + [ nơi đến ]. "Influx" là danh từ, nghĩa là rất nhiều người cùng đổ về một nơi.',
     vietnameseContrast: 'Đừng dịch thẳng "Ở các tỉnh có nhiều kỹ sư". Câu này viết là "There is a marked influx of...".'
   }
 ];

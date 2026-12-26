@@ -24,7 +24,7 @@ import { Drafts } from '../utils/drafts';
 import { UndoManager } from '../core/undo-manager';
 import { ProgressionEngine } from '../core/progression-engine';
 import { ScrollAffordance } from '../core/scroll-affordance';
-import { t } from '../core/i18n';
+import { getLocale, t } from '../core/i18n';
 import { backStack } from '../core/back-stack';
 import { renderOverflowButton } from '../core/mobile-ui-kit';
 
@@ -38,6 +38,8 @@ export interface MediationScenario {
   recipient: string;
   channel: string;
   goal: string;
+  /** The same task in Vietnamese, for texts without a mediation.task_ key. */
+  goalVi?: string;
   sourceText: string;
   sourceType: 'text' | 'table' | 'chat';
   targetWordRange: [number, number];
@@ -76,6 +78,288 @@ export interface MediationEvaluation {
 
 // Built-in curated pedagogical scenarios covering A2 to C2 across all 4 modes
 export const MEDIATION_SCENARIOS: MediationScenario[] = [
+  // Everyday situations come first, so a learner opens on one: family, shop, doctor, travel, school, neighbours
+  {
+    id: 'med-data-a2-01',
+    mode: 'DATA_EXPLAIN',
+    level: 'A2',
+    title: 'A Birthday Cake on Sunday',
+    recipient: 'Ben (Your Flatmate)',
+    channel: 'Text Message',
+    goal: 'Your flatmate Ben wants to buy a chocolate cake on Sunday. Tell him when the shop is open, how much the cake is and how to pay. Write 20-35 words.',
+    goalVi: 'Ben ở cùng nhà với bạn, muốn mua bánh sô-cô-la vào Chủ nhật. Nhắn cho Ben: tiệm mở cửa lúc nào, bánh giá bao nhiêu và trả tiền bằng gì. Viết 20-35 từ.',
+    sourceType: 'table',
+    sourceText: `GREEN STREET CAKE SHOP
+- Monday to Friday: 7:00 - 18:00
+- Saturday: 8:00 - 16:00
+- Sunday: 9:00 - 13:00
+- Fruit cake: 15 pounds
+- Chocolate cake: 12 pounds
+- Cards only. We do not take cash.
+- Closed on public holidays`,
+    targetWordRange: [18, 38],
+    keyAnchors: ['open', 'Sunday', 'chocolate', '12 pounds', 'card'],
+    forbiddenVerbatimChunks: [
+      'Sunday: 9:00 - 13:00',
+      'Cards only. We do not take cash'
+    ],
+    exemplarModel: `Hi Ben! The cake shop is open from 9 to 1 on Sunday. The chocolate cake is 12 pounds. Remember to bring your card, because they don't take cash.`,
+    vietnameseExplanation: 'Ben chỉ đi mua bánh vào Chủ nhật, nên bài chỉ giữ giờ mở cửa hôm đó, giá bánh sô-cô-la và chuyện phải trả bằng thẻ. Giờ các ngày khác và giá bánh trái cây thì bỏ qua.',
+    pragmaticRules: {
+      discouragedPhrases: ['you must', 'public holidays', 'fruit cake'],
+      recommendedPhrases: ['is open from', 'remember to bring', 'because'],
+      feedbackTip: 'Give only the facts Ben needs for Sunday, in short friendly sentences.'
+    }
+  },
+  {
+    id: 'med-prag-a2-01',
+    mode: 'PRAGMATIC_REPAIR',
+    level: 'A2',
+    title: 'A Kinder Message to Your Sister',
+    recipient: 'Mai (Your Sister)',
+    channel: 'Text Message',
+    goal: 'This message to your sister sounds angry. Write it again in a kind way: say what happened and ask her to ask you first. Write 20-35 words.',
+    goalVi: 'Tin nhắn này gửi cho em gái nghe giận dữ quá. Viết lại cho nhẹ nhàng: kể chuyện gì đã xảy ra và nhờ em lần sau hỏi trước. Viết 20-35 từ.',
+    sourceType: 'chat',
+    sourceText: `You took my bike again! You never ask me. You are so selfish. I was late for school because of you. Don't touch my things!`,
+    targetWordRange: [18, 38],
+    keyAnchors: ['bike', 'late', 'school', 'ask', 'please'],
+    forbiddenVerbatimChunks: [
+      'You never ask me',
+      'You are so selfish',
+      'late for school because of you'
+    ],
+    exemplarModel: `Hi Mai, I needed my bike this morning, but it wasn't there, so I was late for school. Next time, could you please ask me first? Thank you!`,
+    vietnameseExplanation: 'Bài kể chuyện đã xảy ra với mình (I needed my bike, I was late) thay vì trách em (You never ask). Lời ra lệnh "Don\'t touch my things!" đổi thành lời nhờ: "could you please ask me first?".',
+    pragmaticRules: {
+      discouragedPhrases: ['selfish', 'you never', 'don\'t touch', 'because of you'],
+      recommendedPhrases: ['next time', 'could you please', 'thank you'],
+      feedbackTip: 'Start with what happened to you, then ask with "could you please".'
+    }
+  },
+  {
+    id: 'med-blitz-a2-01',
+    mode: 'SPEED_BLITZ',
+    level: 'A2',
+    title: 'Aunt Lan Is Coming Early',
+    recipient: 'Your Dad',
+    channel: 'Text Message',
+    goal: 'Aunt Lan left this phone message. Text your dad: which day, what time, where she arrives and what she needs. Write 20-35 words.',
+    goalVi: 'Dì Lan để lại lời nhắn này. Nhắn cho bố: dì đến ngày nào, mấy giờ, ở đâu và dì cần gì. Viết 20-35 từ.',
+    sourceType: 'chat',
+    sourceText: `Hello dear, it's Aunt Lan. I have some news about Saturday. The 10 o'clock bus was full, so I am taking an earlier one. It gets to the station at 9:15, not at 12. I have two big bags, so I cannot walk to your house. Can somebody meet me with the car? Don't cook lunch for me. I will bring spring rolls!`,
+    targetWordRange: [18, 38],
+    keyAnchors: ['Saturday', '9:15', 'station', 'bags', 'car'],
+    forbiddenVerbatimChunks: [
+      'I am taking an earlier one',
+      'I have two big bags, so I cannot walk to your house',
+      'Can somebody meet me with the car'
+    ],
+    exemplarModel: `Hi Dad, Aunt Lan is coming early on Saturday. Her bus gets to the station at 9:15. She has two big bags, so can you meet her with the car?`,
+    vietnameseExplanation: 'Bố cần biết đi đón lúc nào, ở đâu và vì sao phải mang xe, nên bài giữ thứ Bảy, 9:15, bến xe và hai túi to. Chuyện xe kín chỗ hay món chả giò thì để dì kể sau.',
+    pragmaticRules: {
+      discouragedPhrases: ['you must', 'spring rolls', 'was full'],
+      recommendedPhrases: ['is coming early', 'gets to the station', 'can you meet her'],
+      feedbackTip: 'Change "I" to "she" and put the time and place first.'
+    }
+  },
+  {
+    id: 'med-stream-b1-01',
+    mode: 'TEXT_STREAMLINE',
+    level: 'B1',
+    title: 'What the Doctor Said About Mum',
+    recipient: 'Your Brother',
+    channel: 'Text Message',
+    goal: 'Your brother is looking after your mother this week. Tell him what the doctor says: what is wrong, how she takes the tablets and when to phone the clinic. Write 30-50 words.',
+    goalVi: 'Tuần này anh trai bạn chăm mẹ. Nhắn cho anh những điều bác sĩ dặn: mẹ bị gì, uống thuốc thế nào và khi nào cần gọi phòng khám. Viết 30-50 từ.',
+    sourceType: 'text',
+    sourceText: `Dear Mrs Hoa, Thank you for visiting the clinic today. You have a chest infection, but it is not serious and you do not need to go to hospital. Please take one tablet three times a day, after meals, for seven days. It is important to finish all the tablets, even if you feel better after a few days. Drink plenty of water and rest at home this week. If you still have a high temperature after three days, please phone the clinic on 555 0142. We are open from Monday to Saturday, and the car park is behind the building.`,
+    targetWordRange: [28, 52],
+    keyAnchors: ['infection', 'tablet', 'times a day', 'meals', 'temperature', 'clinic'],
+    forbiddenVerbatimChunks: [
+      'you do not need to go to hospital',
+      'It is important to finish all the tablets, even if you feel better',
+      'If you still have a high temperature after three days, please phone the clinic'
+    ],
+    exemplarModel: `Mum has a chest infection, but it isn't serious. She needs to take one tablet three times a day after meals for a week, even if she feels better. If her temperature is still high after three days, please call the clinic on 555 0142.`,
+    vietnameseExplanation: 'Anh trai cần biết phải làm gì, nên bài giữ bệnh của mẹ, cách uống thuốc, lúc nào phải gọi phòng khám và số điện thoại. "You" trong thư đổi thành "she". Giờ mở cửa và chỗ đậu xe thì bỏ.',
+    pragmaticRules: {
+      discouragedPhrases: ['don\'t worry about anything', 'car park', 'dear mrs hoa'],
+      recommendedPhrases: ['it isn\'t serious', 'she needs to', 'please call'],
+      feedbackTip: 'Give the instructions exactly, but in the words you would use with your family.'
+    }
+  },
+  {
+    id: 'med-data-b1-01',
+    mode: 'DATA_EXPLAIN',
+    level: 'B1',
+    title: 'Which Train to the Beach?',
+    recipient: 'Tom (Your Friend)',
+    channel: 'Text Message',
+    goal: 'You and Tom are going to the beach on Saturday. He wants a cheap train and hates getting up early. Compare the trains, suggest one and say why. Write 30-50 words.',
+    goalVi: 'Thứ Bảy bạn và Tom đi biển. Tom muốn đi tàu rẻ và ghét dậy sớm. So sánh các chuyến tàu, gợi ý một chuyến và nói vì sao. Viết 30-50 từ.',
+    sourceType: 'table',
+    sourceText: `SATURDAY TRAINS TO THE BEACH
+- 7:10: 2 hours, direct, 18 pounds
+- 9:30: 3 hours, one change, 11 pounds
+- 11:45: 2 hours, direct, 25 pounds
+- Last train home: 20:00
+- No bikes on Saturdays`,
+    targetWordRange: [28, 52],
+    keyAnchors: ['train', '9:30', 'cheap', 'change', 'hours', 'direct'],
+    forbiddenVerbatimChunks: [
+      '3 hours, one change, 11 pounds',
+      '2 hours, direct, 18 pounds',
+      '2 hours, direct, 25 pounds'
+    ],
+    exemplarModel: `I think we should take the 9:30 train. It's the cheapest at 11 pounds, and we don't have to get up early. It takes three hours and we have to change once, but the direct trains cost a lot more. What do you think?`,
+    vietnameseExplanation: 'Bài không đọc lại cả bảng mà chọn chuyến hợp với Tom rồi nói lý do: rẻ nhất, không phải dậy sớm. Bài cũng nói thật điểm chưa hay (đi lâu hơn, phải đổi tàu) và hỏi lại ý Tom.',
+    pragmaticRules: {
+      discouragedPhrases: ['you have to', 'no bikes', 'the table shows'],
+      recommendedPhrases: ['i think we should', 'the cheapest', 'what do you think'],
+      feedbackTip: 'Suggest one train and give the reason; mention one weak point so Tom can decide.'
+    }
+  },
+  {
+    id: 'med-blitz-b1-01',
+    mode: 'SPEED_BLITZ',
+    level: 'B1',
+    title: 'A Phone Message from School',
+    recipient: 'Your Father (Nam\'s Grandfather)',
+    channel: 'Text Message',
+    goal: 'Your son\'s teacher left this message, but you are at work. Write to your father: what happened to Nam, how he is and what to do. Write 30-50 words.',
+    goalVi: 'Cô giáo của con trai bạn để lại lời nhắn này, mà bạn đang đi làm. Nhắn cho bố của bạn: Nam bị sao, giờ thế nào và cần làm gì. Viết 30-50 từ.',
+    sourceType: 'chat',
+    sourceText: `Good morning, this is Ms Carter from Hill Street School. I'm calling about your son, Nam. He fell in the playground at break time and hurt his wrist. The school nurse has put some ice on it and he is feeling calmer now, but it is still swollen, so we think a doctor should look at it. Could someone collect him before 12 o'clock? Please come to the main office and bring some identification. He can do his maths test next week, so there is no need to worry about that.`,
+    targetWordRange: [28, 52],
+    keyAnchors: ['fell', 'wrist', 'doctor', 'school', '12', 'office'],
+    forbiddenVerbatimChunks: [
+      'has put some ice on it and he is feeling calmer now',
+      'it is still swollen, so we think a doctor should look at it',
+      'Please come to the main office and bring some identification'
+    ],
+    exemplarModel: `Hi Dad, Nam fell at school and hurt his wrist. He's calm now, but he needs to see a doctor. Could you pick him up from the main office before 12? Please take your ID with you. Thank you so much!`,
+    vietnameseExplanation: 'Ông cần biết cháu bị sao và mình phải làm gì, nên bài nói chuyện đã xảy ra trước, rồi nhờ đón trước 12 giờ ở văn phòng trường và mang giấy tờ. Bài kiểm tra toán thì chưa cần nhắc tới.',
+    pragmaticRules: {
+      discouragedPhrases: ['you must', 'maths test', 'terrible accident'],
+      recommendedPhrases: ['could you pick him up', 'he\'s calm now', 'thank you so much'],
+      feedbackTip: 'Say what happened and that he is calm before you ask for help.'
+    }
+  },
+  {
+    id: 'med-stream-b2-01',
+    mode: 'TEXT_STREAMLINE',
+    level: 'B2',
+    title: 'The School Trip Letter in Short',
+    recipient: 'Anna (Another Parent)',
+    channel: 'Text Message',
+    goal: 'Anna lost this letter and has no time to read it all. Tell her about the trip, what she must hand in and by when, and what her son Leo needs on the day. Write 45-65 words.',
+    goalVi: 'Anna làm mất lá thư này và không có thời gian đọc hết. Nhắn cho chị ấy: chuyến đi thế nào, phải nộp gì, hạn đến khi nào và con trai chị, bé Leo, cần mang gì. Viết 45-65 từ.',
+    sourceType: 'text',
+    sourceText: `Dear parents and carers, We are delighted to inform you that Year 6 will be visiting the Maritime Museum on Thursday 14 May as part of their history project. Coaches will depart from the school gate promptly at 8:15 a.m., and pupils who arrive late will unfortunately have to remain at school. We expect to return at around 4:30 p.m., depending on traffic. The cost of 16 pounds covers transport and entry but does not include food, so every child should bring a packed lunch and a refillable water bottle. Glass containers and electronic games are not permitted. The signed consent form and the payment must reach the school office no later than Friday 8 May; without them, your child will not be able to take part. Families who find the cost difficult are welcome to speak to the office in confidence. The museum was founded in 1937 and houses more than two million objects.`,
+    targetWordRange: [42, 68],
+    keyAnchors: ['museum', '14 May', '8:15', 'form', '8 May', 'lunch'],
+    forbiddenVerbatimChunks: [
+      'We are delighted to inform you that Year 6 will be visiting',
+      'Coaches will depart from the school gate promptly',
+      'pupils who arrive late will unfortunately have to remain at school',
+      'must reach the school office no later than'
+    ],
+    exemplarModel: `Hi Anna, Year 6 are going to the Maritime Museum on Thursday 14 May. You need to hand in the signed form and 16 pounds by Friday 8 May, or Leo can't go. The coach leaves at 8:15 sharp, so don't be late! He'll need a packed lunch and some water. They should be back around 4:30.`,
+    vietnameseExplanation: 'Thư nhà trường dài và trang trọng, còn tin nhắn cho bạn bè thì ngắn: "depart promptly" thành "leaves at 8:15 sharp", "no later than" thành "by". Hai ngày dễ nhầm được tách rõ: hạn nộp 8/5 và ngày đi 14/5.',
+    pragmaticRules: {
+      discouragedPhrases: ['we are delighted to inform you', 'consent', 'not permitted'],
+      recommendedPhrases: ['you need to hand in', 'he\'ll need', 'should be back'],
+      feedbackTip: 'Put the deadline and the trip date in separate sentences so they are not confused.'
+    }
+  },
+  {
+    id: 'med-prag-b2-01',
+    mode: 'PRAGMATIC_REPAIR',
+    level: 'B2',
+    title: 'A Note to the Neighbours Upstairs',
+    recipient: 'The Neighbours Upstairs',
+    channel: 'Note Under the Door',
+    goal: 'You wrote this note while you were angry. Rewrite it so that it is friendly but firm: describe the problem, explain how it affects you and suggest a solution. Write 45-65 words.',
+    goalVi: 'Bạn viết mẩu giấy này lúc đang giận. Viết lại cho hàng xóm tầng trên, thân thiện mà vẫn rõ ràng: vấn đề là gì, bạn bị ảnh hưởng ra sao và nên giải quyết thế nào. Viết 45-65 từ.',
+    sourceType: 'chat',
+    sourceText: `Your music is unbearable and you obviously don't care about anybody else in this building. Last night it went on until two in the morning, for the third time this month, and I have to get up at 5 for work. Normal people turn it down after 11. If this happens once more, I'm calling the landlord and you'll regret it.`,
+    targetWordRange: [42, 68],
+    keyAnchors: ['music', 'night', 'work', 'turn it down', '11'],
+    forbiddenVerbatimChunks: [
+      'you obviously don\'t care about anybody else',
+      'Normal people turn it down after 11',
+      'I\'m calling the landlord'
+    ],
+    exemplarModel: `Hi, I live in the flat below yours. I just wanted to mention that your music was on until two last night, for the third time this month. I get up at 5 for work, so I've been finding it hard to sleep. Could we agree to turn it down after 11? I'd really appreciate it.`,
+    vietnameseExplanation: 'Bài vẫn nói thẳng vấn đề và giờ giấc, nhưng không chê người ta và không dọa. "Normal people turn it down" thành lời đề nghị "Could we agree to...", còn "I\'ve been finding it hard to sleep" giúp hàng xóm hiểu vì sao bạn nhờ.',
+    pragmaticRules: {
+      discouragedPhrases: ['obviously', 'normal people', 'you\'ll regret it', 'unbearable'],
+      recommendedPhrases: ['i just wanted to mention', 'could we agree', 'i\'d really appreciate it'],
+      feedbackTip: 'Describe the noise and its effect on you, then offer a time you can both accept.'
+    }
+  },
+  {
+    id: 'med-data-c1-01',
+    mode: 'DATA_EXPLAIN',
+    level: 'C1',
+    title: 'Mum\'s Blood Pressure, Explained to Your Brother',
+    recipient: 'Your Brother (Living Abroad)',
+    channel: 'Family Email',
+    goal: 'Your brother lives abroad and is worried about your mother. Explain these readings to him: the overall trend, why week 4 was different, and what is still uncertain. Write 55-75 words.',
+    goalVi: 'Anh trai bạn sống ở nước ngoài và đang lo cho mẹ. Giải thích các số đo này cho anh: nhìn chung thay đổi ra sao, vì sao tuần 4 khác đi và điều gì còn chưa chắc. Viết 55-75 từ.',
+    sourceType: 'table',
+    sourceText: `MUM'S BLOOD PRESSURE, MORNINGS
+Doctor's target: below 135/85
+- Week 1, before new tablets: 158/96
+- Week 2, on new tablets: 151/93
+- Week 3: 139/87
+- Week 4: 148/91 (away, two doses missed)
+- Week 5: 133/83
+- Side effects: slight dizziness in week 2, gone by week 3
+- Next check-up: 3 June`,
+    targetWordRange: [52, 78],
+    keyAnchors: ['blood pressure', 'tablets', 'target', 'week 4', 'missed', 'check-up'],
+    forbiddenVerbatimChunks: [
+      'Week 1, before new tablets: 158/96',
+      '148/91 (away, two doses missed)',
+      'slight dizziness in week 2, gone by week 3'
+    ],
+    exemplarModel: `Mum's blood pressure has come down considerably since she started the new tablets, from 158/96 to 133/83, which is just inside the doctor's target. It did go up briefly in week 4, most likely because she missed two doses while she was away. One good week doesn't prove that the problem is solved, so let's wait for her check-up on 3 June, but the signs are encouraging.`,
+    vietnameseExplanation: 'Bài nói xu hướng chung trước rồi mới tới tuần 4, nên anh trai đọc xong thấy yên tâm chứ không hoang mang. "Most likely" và "doesn\'t prove" cho thấy đây là suy đoán của người nhà, còn kết luận thì chờ bác sĩ.',
+    pragmaticRules: {
+      discouragedPhrases: ['completely cured', 'nothing to worry about', 'dangerous'],
+      recommendedPhrases: ['has come down considerably', 'most likely because', 'the signs are encouraging'],
+      feedbackTip: 'Reassure with the overall trend, and hedge anything that only the doctor can confirm.'
+    }
+  },
+  {
+    id: 'med-blitz-c1-01',
+    mode: 'SPEED_BLITZ',
+    level: 'C1',
+    title: 'A Firm but Fair Complaint to a Shop',
+    recipient: 'The Shop Manager',
+    channel: 'Complaint Email',
+    goal: 'Your uncle is about to send this message to a shop. Rewrite it for the manager: calm and courteous, yet clear about the faults, the guarantee and the refund he wants. Write 45-65 words.',
+    goalVi: 'Chú của bạn sắp gửi tin này cho một cửa hàng. Viết lại cho người quản lý: bình tĩnh, lịch sự mà vẫn rõ lỗi của cửa hàng, chuyện bảo hành và số tiền chú muốn được trả lại. Viết 45-65 từ.',
+    sourceType: 'chat',
+    sourceText: `I've had it with your useless shop. I paid 640 pounds for a washing machine that packed up after nine days, your engineer failed to turn up twice, and now some clown on the phone tells me I have to pay for the repair myself. It's under guarantee! Give me my money back by Friday or I'll make sure nobody ever buys from you again.`,
+    targetWordRange: [42, 68],
+    keyAnchors: ['washing machine', 'engineer', 'repair', 'guarantee', 'refund', 'Friday'],
+    forbiddenVerbatimChunks: [
+      'I\'ve had it with your useless shop',
+      'your engineer failed to turn up twice',
+      'I\'ll make sure nobody ever buys from you again'
+    ],
+    exemplarModel: `I am writing about a washing machine I bought from you for 640 pounds, which broke down after nine days. Your engineer has since missed two appointments, and I have been told to pay for the repair, even though the machine is still under guarantee. I would therefore appreciate a full refund by Friday, and I look forward to your reply.`,
+    vietnameseExplanation: 'Bài kể sự việc theo thứ tự, có số liệu, và bỏ hết lời mắng với lời dọa. "Give me my money back" thành "I would therefore appreciate a full refund by Friday": lịch sự hơn mà vẫn đòi đúng thứ mình cần, đúng hạn.',
+    pragmaticRules: {
+      discouragedPhrases: ['useless', 'clown', 'give me my money back', 'nobody ever buys'],
+      recommendedPhrases: ['i am writing about', 'even though', 'i would therefore appreciate'],
+      feedbackTip: 'Let the facts carry the complaint; one clear request with a date is stronger than a threat.'
+    }
+  },
+  // Office and IT situations
   {
     id: 'med-stream-c1-01',
     mode: 'TEXT_STREAMLINE',
@@ -117,7 +401,7 @@ export const MEDIATION_SCENARIOS: MediationScenario[] = [
 - Oct 10 14:00: Gradual decline to 410ms after routing traffic through secondary fallback rail
 - Oct 11 08:00: Complete stabilization at 125ms (All payment rails operational)`,
     targetWordRange: [42, 68],
-    keyAnchors: ['latency', 'spike', 'payment gateway', 'fallback', 'stabilized', 'normal', '125ms'],
+    keyAnchors: ['response time', 'payment gateway', 'traffic', 'improve', '125 ms'],
     forbiddenVerbatimChunks: [
       'Sudden spike to 1,840ms (+1430% surge due to third-party payment gateway throttling)',
       'routing traffic through secondary fallback rail'
@@ -189,7 +473,7 @@ export const MEDIATION_SCENARIOS: MediationScenario[] = [
     sourceType: 'chat',
     sourceText: `Per my previous email which you clearly didn't read, we already explained that this feature isn't in your tier. If you actually checked page 12 of your contract you would see this. Send the signed change order ASAP if you want us to do anything.`,
     targetWordRange: [30, 56],
-    keyAnchors: ['recap', 'tier', 'contract', 'change order', 'pleased', 'discuss', 'scope'],
+    keyAnchors: ['tier', 'contract', 'scope', 'discuss', 'let us know'],
     forbiddenVerbatimChunks: [
       'Per my previous email which you clearly didn\'t read',
       'If you actually checked page 12 of your contract',
@@ -206,7 +490,7 @@ export const MEDIATION_SCENARIOS: MediationScenario[] = [
 ];
 
 /** One sentence in the learner's language: who to write to, what for, and how long. */
-const taskOf = (s: MediationScenario): string => t(`mediation.task_${s.id}`, undefined, s.goal);
+const taskOf = (s: MediationScenario): string => t(`mediation.task_${s.id}`, undefined, (getLocale() === 'vi' && s.goalVi) || s.goal);
 
 /** The length the task asks for. Marking allows a few words more or fewer (targetWordRange). */
 const askedLength = (s: MediationScenario): string => /(\d+-\d+)(?= words?)/.exec(s.goal)?.[1] ?? s.targetWordRange.join('-');
@@ -710,9 +994,10 @@ export class MediationDossier {
     ];
     const awardedCefr: Cefr = cefrBands.find(([min]) => compositeScore >= min)?.[1] ?? 'A2';
 
-    // A list of keywords has almost no small words; real sentences are full of them
+    // A list of keywords has almost no small words; real sentences are full of them.
+    // Everyday messages lean on I, you, my and she, so those count too.
     const tokens = lowerUserText.match(/[a-z']+/g) ?? [];
-    const smallWords = tokens.filter(w => /^(a|an|the|and|or|but|so|to|of|in|on|at|for|with|by|from|is|are|was|were|be|been|has|have|had|will|we|it|this|that|they|our|as)$/.test(w)).length;
+    const smallWords = tokens.filter(w => /^(a|an|the|and|or|but|so|to|of|in|on|at|for|with|by|from|is|are|was|were|be|been|has|have|had|will|we|it|this|that|they|our|as|i|you|he|she|me|my|your|his|her|him|them|their|can|if|not|through|before|after)$/.test(w)).length;
     const readsAsSentences = smallWords / Math.max(1, tokens.length) >= 0.2;
     const isPassed = compositeScore >= 70 && scoreFidelity >= 60 && readsAsSentences && verbatimPenalties.length === 0;
 
