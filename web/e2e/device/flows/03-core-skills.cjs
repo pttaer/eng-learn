@@ -11,9 +11,9 @@ module.exports = async function runFlow03(ctx) {
     await ctx.navigateHash('#read');
     await sleep(500);
     const initialTab = await page.evaluate(() => document.querySelector('.reading-pass1-layout')?.getAttribute('data-mobile-active') || 'none');
-    await ctx.clickSelector('.reading-mobile-tab-btn[data-tab="analysis"]', 250);
+    await ctx.clickSelector('.reading-tab-switch[data-tab="analysis"]', 250);
     const afterTab = await page.evaluate(() => document.querySelector('.reading-pass1-layout')?.getAttribute('data-mobile-active') || 'none');
-    await ctx.clickSelector('.reading-mobile-tab-btn[data-tab="text"]', 200);
+    await ctx.clickSelector('.reading-tab-switch[data-tab="text"]', 200);
     const wordTapped = await ctx.clickSelector('.reading-target-word', 300);
     const drawerOpen = await page.evaluate(() => Boolean(document.querySelector('.reading-vocab-drawer, .btn-vocab-speak')));
     if (drawerOpen) {
@@ -23,7 +23,8 @@ module.exports = async function runFlow03(ctx) {
     }
     const stillOnRead = await ctx.evalPage(() => window.location.hash === '#read');
     const beforeXp = await ctx.evalPage(() => localStorage.getItem('eng_progression_v1') || '');
-    // Advance through all 4 passes to trigger Completion Receipt modal
+    // Pass 2 starts from the exercises; then go on through all passes to the Completion Receipt
+    await ctx.clickSelector('.reading-tab-switch[data-tab="analysis"]', 250);
     let receiptShown = false;
     for (let i = 0; i < 6; i++) {
       if (await ctx.evalPage(() => Boolean(document.querySelector('.completion-modal-overlay')))) {

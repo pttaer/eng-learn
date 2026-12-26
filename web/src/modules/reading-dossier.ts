@@ -373,9 +373,20 @@ export class ReadingDossier {
     return this.mobileActiveTab;
   }
 
+  /** How far the learner had read, so looking back from the exercises lands on the same lines. */
+  private textScroll: { el: Element; top: number } | null = null;
+
   public setMobileActiveTab(tab: 'text' | 'analysis'): void {
+    if (tab === this.mobileActiveTab) return;
+    if (tab === 'analysis') {
+      let el: Element | null = this.container;
+      while (el && el.scrollTop <= 0) el = el.parentElement;
+      this.textScroll = el && { el, top: el.scrollTop };
+    }
     this.mobileActiveTab = tab;
     this.applyMobileTabState();
+    showFromTop(this.container);
+    if (tab === 'text' && this.textScroll) this.textScroll.el.scrollTop = this.textScroll.top;
   }
 
   public toggleMobileActiveTab(): void {
@@ -387,13 +398,6 @@ export class ReadingDossier {
     if (layout) {
       layout.setAttribute('data-mobile-active', this.mobileActiveTab);
     }
-
-    const mobileTabBtns = this.container.querySelectorAll('.reading-mobile-tab-btn');
-    mobileTabBtns.forEach(btn => {
-      const isCur = (btn as HTMLElement).dataset.tab === this.mobileActiveTab;
-      btn.classList.toggle('is-active', isCur);
-      btn.setAttribute('aria-selected', String(isCur));
-    });
   }
 
   private readingMode: 'intensive' | 'extensive' = 'intensive';
@@ -413,6 +417,7 @@ export class ReadingDossier {
     this.activeLevel = level;
     this.articles = this.allArticles.filter(a => a.cefrLevel === level);
     this.currentArticleIndex = 0;
+    this.mobileActiveTab = 'text';
     this.currentPass = 1;
     this.miningCardIndex = 0;
     this.extensiveReader.setLevel(level);
@@ -490,7 +495,7 @@ export class ReadingDossier {
           },
           ...(this.articles.length > 1 ? [{
             id: 'change-article',
-            label: t('reading.change_article'),
+            label: `${t('reading.change_article')} (${this.currentArticleIndex + 1}/${this.articles.length})`,
             onSelect: () => this.openArticleSheet(),
           }] : []),
           ...(this.currentPass !== 1 ? [] : [{
@@ -531,6 +536,7 @@ export class ReadingDossier {
         onSelect: () => {
           this.clearSkimTimer();
           this.currentArticleIndex = idx;
+          this.mobileActiveTab = 'text';
           this.miningCardIndex = 0;
           this.currentPass = 1;
           this.activeVocabDrawerWord = null;
@@ -561,6 +567,7 @@ export class ReadingDossier {
   public switchPass(pass: ReadingPass, focusTab: boolean = false): void {
     this.clearSkimTimer();
     this.currentPass = pass;
+    this.mobileActiveTab = 'text';
     this.activeVocabDrawerWord = null;
     AudioSynthesizer.play('click');
     this.render();
@@ -908,10 +915,9 @@ export class ReadingDossier {
     });
   }
 
-  private formatReadingTime(timeStr: string, compact: boolean = false): string {
+  private formatReadingTime(timeStr: string): string {
     if (!timeStr) return '';
-    const base = compact ? timeStr.replace(/\s*\([^)]*\)\s*$/, '').trim() : timeStr;
-    return base
+    return timeStr
       .replace(/^([\d.]+)\.0\b/, "$1")
       .replace(/\bmin\b/i, t('common.minute_short', undefined, 'min'))
       .replace(/\(Intensive\)/i, `(${t('reading.mode_intensive_label', undefined, 'Intensive')})`)
@@ -969,46 +975,19 @@ export class ReadingDossier {
     }).join('');
 
     slot.innerHTML = `
-      <!-- Mobile Segmented Split-Screen Tab Switcher (<= 768px) -->
-      <nav class="reading-mobile-tab-bar" role="tablist" aria-label="${t('reading.mobile_view_switcher_aria', undefined, 'Reading Mobile View Switcher')}">
-        <button
-          type="button"
-          class="reading-mobile-tab-btn ${this.mobileActiveTab === 'text' ? 'is-active' : ''}"
-          data-tab="text"
-          role="tab"
-          aria-selected="${this.mobileActiveTab === 'text'}"
-        >
-          ${icon('book', 14)} ${t('reading.tab_text', undefined, 'Reading Text')}
-        </button>
-        <button
-          type="button"
-          class="reading-mobile-tab-btn ${this.mobileActiveTab === 'analysis' ? 'is-active' : ''}"
-          data-tab="analysis"
-          role="tab"
-          aria-selected="${this.mobileActiveTab === 'analysis'}"
-        >
-          ${icon('search', 14)} ${t('reading.tab_analysis', undefined, 'Analysis & Exercises')}
-        </button>
-      </nav>
-
       <div class="reading-pass1-layout" data-mobile-active="${this.mobileActiveTab}">
         <!-- Calm Document Reader (Strict 68ch measure & relaxed 1.72 line-height) -->
         <article class="calm-reader reading-text-pane">
           <header class="reading-header">
-            <div class="reading-meta-row">
-              <button type="button" class="reading-article-pill" aria-label="${t('reading.change_article')}">
-                ${t('reading.article_n', { n: this.currentArticleIndex + 1 }, `Article ${this.currentArticleIndex + 1}`)}/${this.articles.length} · ${this.formatReadingTime(article.readingTime, true)} <span aria-hidden="true">▾</span>
-              </button>
-            </div>
             <h2 class="reading-article-title">${this.escapeHtml(article.title)}</h2>
           </header>
           <div class="reading-body ${this.isFocusModeActive ? 'skim-focused' : ''}">
             ${highlightedContent}
           </div>
 
-          <div class="pass-progression-bar">
-            <button type="button" class="hud-btn btn-proceed-next reading-proceed-btn">
-              ${t('reading.proceed_pass2', undefined, 'Proceed to Pass 2: Structure')} ${icon('arrowRight')}
+          <div class="reading-switch-bar">
+            <button type="button" class="hud-btn reading-proceed-btn reading-tab-switch" data-tab="analysis">
+              ${t('reading.tab_analysis', undefined, 'Notes & exercises')} ${icon('arrowRight')}
             </button>
           </div>
         </article>
@@ -1045,6 +1024,16 @@ export class ReadingDossier {
               `).join('')}
             </div>
           </div>
+
+          <button type="button" class="hud-btn btn-proceed-next reading-proceed-btn">
+            ${t('reading.proceed_pass2', undefined, 'Proceed to Pass 2: Structure')} ${icon('arrowRight')}
+          </button>
+
+          <div class="reading-switch-bar">
+            <button type="button" class="hud-btn reading-proceed-btn reading-tab-switch" data-tab="text">
+              ${icon('arrowLeft')} ${t('reading.tab_text', undefined, 'Text')}
+            </button>
+          </div>
         </aside>
       </div>
     `;
@@ -1060,8 +1049,7 @@ export class ReadingDossier {
       }
     }
 
-    // Mobile Segmented Tab Switcher Buttons
-    const mobileBtns = slot.querySelectorAll('.reading-mobile-tab-btn');
+    const mobileBtns = slot.querySelectorAll('.reading-tab-switch');
     mobileBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         const tab = (btn as HTMLElement).dataset.tab as 'text' | 'analysis';
@@ -1071,7 +1059,6 @@ export class ReadingDossier {
         }
       });
     });
-
 
     // Bind clickable vocabulary targets in reading text
     const vocabTargets = slot.querySelectorAll('.vocab-target');
@@ -1095,11 +1082,6 @@ export class ReadingDossier {
         const w = (btn as HTMLElement).dataset.word || '';
         if (w) this.openVocabDrawer(w);
       });
-    });
-
-    slot.querySelector('.reading-article-pill')?.addEventListener('click', () => {
-      AudioSynthesizer.play('click');
-      this.openArticleSheet();
     });
 
     // Timer controls (mounted in .reading-topbar)

@@ -31,9 +31,68 @@
 .email-builder .drill-actions[hidden],
 .mission-card .card-bottom-dock[hidden] { display: none !important; }
 
-.dossier-reading .reading-article-pill {
+/* Text and exercises are one tap apart from any line: the button stays above the bottom bar */
+.dossier-reading .reading-switch-bar {
+  position: sticky;
+  bottom: -16px; /* the scroller already pads for the nav plus 16px */
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+  background: inherit;
+}
+
+.dossier-reading .reading-sidebar-pane > .reading-switch-bar { background: var(--bg-canvas); }
+#app.zen-active .reading-switch-bar { position: static; }
+
+/* Narrower than the page, so the Notes disc in the right corner stays clear of it */
+.dossier-reading .reading-switch-bar .reading-tab-switch {
+  width: auto;
+  max-width: 100%;
   white-space: normal;
-  text-align: left;
+}
+
+/* Steps and menu on one row; ux-c.css stacks every control bar */
+.dossier-writing .copywork-studio .dossier-control-bar {
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+}
+
+.dossier-writing .copywork-stepper-grid {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-top: 0 !important;
+  border-top: 0 !important;
+}
+
+.dossier-writing .copywork-stepper-grid .step-item { padding-inline: 6px !important; }
+/* The row scrolls sideways, which would cut a ring drawn outside the button */
+.dossier-writing .copywork-stepper-grid .step-item:focus-visible { outline-offset: -2px !important; }
+
+.writing-overflow-slot,
+.grammar-overflow-slot {
+  display: flex;
+  flex: 0 0 auto;
+}
+
+.grammar-section-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.grammar-section-bar .ios-segmented-control { flex: 1 1 0; min-width: 0; }
+.grammar-overflow-slot:empty { display: none; }
+
+/* One sound, one page: only the buttons keep a frame */
+.sounds-panel .sound-detail,
+.sounds-panel .biomechanic-card,
+.sounds-panel .biomechanic-card[open] {
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
 }
 
 .dossier-writing .btn-speak-model {
@@ -101,25 +160,6 @@
 }
 
 .escape-footer-nav .drill-btn:disabled { opacity: 0.45; }
-
-/* Previous, position and next on one line, so changing prompt needs no scrolling */
-.dossier-writing .dossier-nav-bar {
-  flex-direction: row !important;
-  flex-wrap: wrap;
-  padding-top: 8px !important;
-}
-
-.dossier-writing .dossier-nav-bar > .hud-btn {
-  order: 0 !important;
-  flex: 0 1 auto !important;
-  width: auto !important;
-}
-
-.dossier-writing .dossier-nav-bar > .card-counter {
-  order: 0 !important;
-  flex: 0 1 auto !important;
-  width: auto !important;
-}
 
 .dossier-writing .copywork-stepper-grid,
 .dossier-writing .writing-question { margin-top: 0; }

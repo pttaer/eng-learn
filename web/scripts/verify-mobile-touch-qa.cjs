@@ -281,7 +281,7 @@ async function runMobileTouchQA() {
       // DOMAIN 2: READING DOSSIER (#read) MOBILE SPLIT-SCREEN TAB SWITCHER
       // =========================================================================
       await page.goto(`${TARGET_URL}#read`, { waitUntil: 'networkidle0', timeout: 15000 });
-      await page.waitForSelector('.reading-mobile-tab-bar', { timeout: 5000 });
+      await page.waitForSelector('.reading-tab-switch', { timeout: 5000 });
       const readTipOk = await page.$('.ios-advisor-popup .ios-hub-help-ok');
       if (readTipOk) {
         await readTipOk.click();
@@ -303,48 +303,50 @@ async function runMobileTouchQA() {
       );
       console.log(`  [PASS] Zero horizontal overflow verified on #read (${readOverflow.scrollWidth}px <= ${readOverflow.innerWidth}px).`);
 
-      // Tab switcher & Quick-Switch FAB touch target audit
+      // The text comes first; one button, in reach from any line, opens the exercises
       const readTabStats = await page.evaluate(() => {
-        const bar = document.querySelector('.reading-mobile-tab-bar');
-        const fab = document.querySelector('#reading-mobile-quick-switch');
         const layout = document.querySelector('.reading-pass1-layout');
-        const tabs = Array.from(bar ? bar.querySelectorAll('.reading-mobile-tab-btn') : []);
-        const tabBoxes = tabs.map(t => {
-          const rect = t.getBoundingClientRect();
-          return { tab: t.getAttribute('data-tab'), width: Math.round(rect.width), height: Math.round(rect.height) };
-        });
-        const fabRect = fab ? fab.getBoundingClientRect() : null;
+        const btn = document.querySelector('.reading-tab-switch[data-tab="analysis"]');
+        const nav = document.querySelector('.hud-bottom-nav');
+        const mount = document.querySelector('#workspace-mount');
+        const inReach = () => {
+          const r = btn.getBoundingClientRect();
+          return r.top >= 0 && r.bottom <= nav.getBoundingClientRect().top + 1;
+        };
+        const atTop = btn && nav ? inReach() : false;
+        mount.scrollTop = 120;
         return {
-          barVisible: bar ? window.getComputedStyle(bar).display === 'flex' : false,
           initialActive: layout ? layout.getAttribute('data-mobile-active') : null,
-          tabs: tabBoxes,
-          fab: fabRect ? { width: Math.round(fabRect.width), height: Math.round(fabRect.height) } : null
+          height: btn ? Math.round(btn.getBoundingClientRect().height) : 0,
+          atTop,
+          midText: btn && nav ? inReach() : false,
+          scrollTop: mount.scrollTop
         };
       });
-      assert.ok(readTabStats.barVisible, 'Reading mobile tab switcher must be visible (display: flex) on mobile');
-      assert.strictEqual(readTabStats.initialActive, 'text', 'Reading initial active tab must default to "text"');
-      for (const t of readTabStats.tabs) {
-        assert.ok(t.height >= 44, `Reading mobile tab button ${t.tab} must meet height >= 44px (got ${t.height}px)`);
-      }
-      // The floating Reading quick-switch FAB was removed on purpose; the sticky tab bar replaces it
-      assert.ok(!readTabStats.fab, 'Reading quick-switch FAB must be removed (tab bar covers it)');
+      assert.strictEqual(readTabStats.initialActive, 'text', 'Reading must open on the text');
+      assert.ok(readTabStats.height >= 44, `Reading exercises button must be >= 44px high (got ${readTabStats.height}px)`);
+
+      assert.ok(readTabStats.atTop && readTabStats.midText, 'Reading exercises button must be on screen above the bottom bar, at the top of the text and further down');
 
       // Test Tab Switch to Analysis
-      await page.click('.reading-mobile-tab-btn[data-tab="analysis"]');
+      await page.click('.reading-tab-switch[data-tab="analysis"]');
       const activeAfterTab = await page.evaluate(() => {
         const layout = document.querySelector('.reading-pass1-layout');
         return layout ? layout.getAttribute('data-mobile-active') : null;
       });
       assert.strictEqual(activeAfterTab, 'analysis', 'Clicking Analysis tab must set data-mobile-active="analysis"');
 
-      // Switch back to Text via the tab bar (the FAB was removed)
-      await page.click('.reading-mobile-tab-btn[data-tab="text"]');
+      const backHeight = await page.$eval('.reading-tab-switch[data-tab="text"]', b => Math.round(b.getBoundingClientRect().height));
+      assert.ok(backHeight >= 44, `Reading back-to-text button must be >= 44px high (got ${backHeight}px)`);
+      await page.click('.reading-tab-switch[data-tab="text"]');
       const activeAfterText = await page.evaluate(() => {
         const layout = document.querySelector('.reading-pass1-layout');
         return layout ? layout.getAttribute('data-mobile-active') : null;
       });
-      assert.strictEqual(activeAfterText, 'text', 'Clicking the Text tab must set data-mobile-active="text"');
-      console.log('  [PASS] Reading mobile segmented tab switcher verified (FAB removed).');
+      assert.strictEqual(activeAfterText, 'text', 'Going back to the text must set data-mobile-active="text"');
+      const backTop = await page.$eval('#workspace-mount', m => m.scrollTop);
+      assert.ok(Math.abs(backTop - readTabStats.scrollTop) <= 2, `Going back must land on the same lines (was ${readTabStats.scrollTop}, now ${backTop})`);
+      console.log('  [PASS] Reading text and exercises switch verified.');
 
       if (vpIndex === 0) {
         const ssReadPath = path.join(SCREENSHOTS_DIR, '02-iphone-se-read-split.png');

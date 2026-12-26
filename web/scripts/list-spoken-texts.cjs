@@ -110,7 +110,11 @@ function listSpokenTexts() {
     });
   });
 
-  json('grammar').forEach(g => add('grammar', US_F, g.targetTransformation));
+  json('grammar').forEach(g => {
+    add('grammar', US_F, g.targetTransformation);
+    // The sentence to repair is wrong on purpose, so the app does not read it
+    if (g.mode !== 'L1_CONTRASTIVE_REPAIR') add('grammar', US_F, g.promptSentence);
+  });
   const tenses = json('tenses-bank');
   tenses.tenses.forEach(x => add('tense', US_F, x.example));
   tenses.questions.forEach(q => {

@@ -43,7 +43,7 @@ const MAIN_ROUTES = [
   { id: 'words', areaId: 'FA-01', entry: 'index.html', hash: '#words', readySelector: '.ios-hub-shell', interactiveSelector: '.ios-grouped-row' },
   { id: 'me', areaId: 'FA-01', entry: 'index.html', hash: '#me', readySelector: '.ios-hub-shell', interactiveSelector: '.ios-grouped-row, .ios-profile-hero' },
   { id: 'singularity', areaId: 'FA-03', entry: 'index.html', hash: '#singularity', readySelector: '.skill-tree-view, #canvas-2d, #canvas-container', interactiveSelector: '.hud-header button, .hud-bottom-nav button' },
-  { id: 'read', areaId: 'FA-04', entry: 'index.html', hash: '#read', readySelector: '.dossier-reading', interactiveSelector: '.reading-mobile-tab-btn, .dossier-reading button' },
+  { id: 'read', areaId: 'FA-04', entry: 'index.html', hash: '#read', readySelector: '.dossier-reading', interactiveSelector: '.reading-tab-switch, .dossier-reading button' },
   { id: 'write', areaId: 'FA-05', entry: 'index.html', hash: '#write', readySelector: '.dossier-writing', interactiveSelector: '.btn-proceed-type, .btn-start-typing, .dossier-writing button, textarea' },
   { id: 'listen', areaId: 'FA-06', entry: 'index.html', hash: '#listen', readySelector: '.dossier-listening', interactiveSelector: '.dossier-listening button' },
   { id: 'speak', areaId: 'FA-06', entry: 'index.html', hash: '#speak', readySelector: '.dossier-speaking', interactiveSelector: '.dossier-speaking button' },

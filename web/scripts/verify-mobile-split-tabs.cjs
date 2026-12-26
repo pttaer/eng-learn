@@ -19,9 +19,6 @@ const cssContent = dossiersCss;
 
 console.log('1. Verifying CSS styling rules...');
 
-// Desktop hiding invariant
-assert(dossiersCss.includes('.reading-mobile-tab-bar'), 'dossiers.css must define the reading tab bar');
-
 // Check media query presence
 assert(dossiersCss.includes('@media (max-width: 768px)'), 'Must include @media (max-width: 768px) query');
 
@@ -29,7 +26,11 @@ assert(dossiersCss.includes('@media (max-width: 768px)'), 'Must include @media (
 assert(dossiersCss.includes('[data-mobile-active="text"]'), 'dossiers.css must handle data-mobile-active="text"');
 assert(dossiersCss.includes('[data-mobile-active="analysis"]'), 'dossiers.css must handle data-mobile-active="analysis"');
 
-console.log('  ✓ CSS rules verified: reading tab bar, mobile media query and data-mobile-active selectors present.\n');
+console.log('  ✓ CSS rules verified: mobile media query and data-mobile-active selectors present.\n');
+
+// The switch must stay in reach while a long text scrolls
+const minimalCss = fs.readFileSync(path.resolve(__dirname, '../src/assets/styles/minimal-views.css'), 'utf8');
+assert(/\.reading-switch-bar\s*\{[^}]*position:\s*sticky/.test(minimalCss), 'The text/exercises switch must have position: sticky');
 
 // 3. Verify source code structure in reading-dossier.ts
 console.log('3. Verifying ReadingDossier source structure...');
@@ -40,14 +41,14 @@ assert(readingContent.includes('getMobileActiveTab'), 'ReadingDossier must expos
 assert(readingContent.includes('setMobileActiveTab'), 'ReadingDossier must expose setMobileActiveTab()');
 assert(readingContent.includes('toggleMobileActiveTab'), 'ReadingDossier must expose toggleMobileActiveTab()');
 assert(readingContent.includes('applyMobileTabState'), 'ReadingDossier must implement applyMobileTabState()');
-assert(readingContent.includes('reading-mobile-tab-bar'), 'ReadingDossier template must contain reading-mobile-tab-bar');
-assert(!readingContent.includes('reading-mobile-quick-switch'), 'ReadingDossier quick-switch button must be removed (use sticky tab bar instead)');
+assert(readingContent.includes('reading-tab-switch" data-tab="analysis"'), 'The text must have a button to the exercises');
+assert(/reading-tab-switch[^"]*" data-tab="text"/.test(readingContent), 'The exercises must have a button back to the text');
+assert(!readingContent.includes('reading-mobile-tab-bar'), 'No tab bar above the text: the text comes first');
+assert.strictEqual(readingContent.split('class="reading-switch-bar"').length - 1, 2, 'Both the text and the exercises must keep their switch in the sticky bar');
+assert(!readingContent.includes('reading-mobile-quick-switch'), 'ReadingDossier quick-switch button must stay removed');
 assert(readingContent.includes('data-mobile-active'), 'ReadingDossier template must set data-mobile-active');
 
-// Verify CSS: tab bar must have position: sticky
-assert(/\.reading-mobile-tab-bar[^{]*\{[^}]*position:\s*sticky/.test(cssContent), 'ReadingDossier tab bar must have position: sticky');
-
-console.log('  ✓ ReadingDossier mobile tab bar with sticky positioning verified.\n');
+console.log('  ✓ ReadingDossier switches between text and exercises.\n');
 
 // 4. Simulated DOM behavior test (JSDOM-like headless validation)
 console.log('4. Testing programmatic tab switching state transitions...');

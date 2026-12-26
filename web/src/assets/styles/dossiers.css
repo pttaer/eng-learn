@@ -6515,65 +6515,12 @@ html[data-motion="reduce"] .mediation-dossier-shell * {
   transition: none !important;
 }
 
-/* Desktop default (> 768px): Hide mobile segmented tab bars & floating pills */
-.reading-mobile-tab-bar,
-.reading-mobile-quick-switch-fab {
-  display: none !important;
-}
-
 /* Mobile & Small Screen Adaptation (ENG-126) */
 @media (max-width: 768px) {
 
   /* Hide duplicate pagination in listening dossier on mobile */
   .dossier-listening .dossier-nav-bar {
     display: none !important;
-  }
-
-  /* Reading Dossier Mobile Tab Bar */
-  .reading-mobile-tab-bar {
-    display: flex !important;
-    position: sticky !important;
-    top: 0 !important;
-    z-index: var(--z-hud-base, 10) !important;
-    background: var(--bg-surface, #1e293b) !important;
-    border: none !important;
-    border-radius: 8px !important;
-    padding: 4px !important;
-    gap: 6px !important;
-    margin-bottom: 8px !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
-  }
-
-  .reading-mobile-tab-btn {
-    flex: 1 !important;
-    min-height: 44px !important;
-    padding: 8px 12px !important;
-    border-radius: var(--radius-btn, 10px) !important;
-    border: 1px solid transparent !important;
-    background: transparent !important;
-    color: var(--ink-secondary, #94a3b8) !important;
-    font-size: var(--font-body-compact) !important;
-    font-weight: 700 !important;
-    cursor: pointer !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 6px !important;
-    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease !important;
-  }
-
-  @media (hover: hover){
-
-  .reading-mobile-tab-btn:hover {
-    color: var(--ink-primary, #ffffff) !important;
-  }
-  }
-
-  .reading-mobile-tab-btn.is-active {
-    background: var(--bg-card, #253349) !important;
-    border: 1px solid transparent !important;
-    color: var(--ink-primary, #ffffff) !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35) !important;
   }
 
   /* Reading Skim Timer Bar Mobile iOS Widget Layout */

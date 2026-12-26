@@ -14,6 +14,7 @@ import drillsData from '../assets/data/drills.json';
 import { t } from '../core/i18n';
 import { SemanticParaphraseEvaluator } from '../core/semantic-paraphrase-evaluator';
 import { attachTapContent } from '../core/gesture-kit';
+import { renderOverflowButton } from '../core/mobile-ui-kit';
 
 export interface WritingItem {
   id: string;
@@ -205,6 +206,7 @@ export class WritingDossier {
             <button type="button" role="tab" aria-selected="${this.currentStep === 'type'}" data-step="type" class="step-item ${this.currentStep === 'type' ? 'active-step' : ''}">${t('writing.step2_type')}</button>
             <button type="button" role="tab" aria-selected="${this.currentStep === 'diff'}" data-step="diff" class="step-item ${this.currentStep === 'diff' ? 'active-step' : ''}">${t('writing.step3_evaluate')}</button>
           </div>
+          <div class="writing-overflow-slot"></div>
         </div>
 
         <!-- Dynamic Studio Content Pane -->
@@ -212,18 +214,15 @@ export class WritingDossier {
           ${this.renderStepContent(item)}
         </div>
 
-        <!-- Bottom Navigation & Counter -->
-        <div class="dossier-nav-bar" style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-hairline); padding-top: var(--space-16); width: 100%; max-width: none; box-sizing: border-box;">
-          <button class="hud-btn nav-btn-prev" ${this.currentIndex === 0 ? 'disabled' : ''}>${icon('arrowLeft')} ${t('writing.prev_prompt')}</button>
-          <span class="telemetry-value card-counter" style="font-family: var(--font-mono); font-size: var(--font-body-compact);">
-            ${t('writing.prompt_counter', { current: this.currentIndex + 1, total: this.items.length })}
-          </span>
-          <button class="hud-btn nav-btn-next" ${this.currentIndex === this.items.length - 1 ? 'disabled' : ''}>${t('writing.next_prompt')} ${icon('arrowRight')}</button>
-        </div>
       </div>
     `;
 
     this.bindEvents(item);
+
+    // With large text the steps scroll sideways: keep the current one in view
+    const steps = this.container.querySelector<HTMLElement>('.copywork-stepper-grid');
+    const step = steps?.querySelector<HTMLElement>('.active-step');
+    if (steps && step) steps.scrollLeft = step.offsetLeft - steps.offsetLeft;
 
     // Choreograph step entrance animation
     const copyworkCard = this.container.querySelector('.copywork-card') as HTMLElement | null;
@@ -253,7 +252,7 @@ export class WritingDossier {
         return `
           <div class="copywork-card" style="background: var(--bg-surface); border: 1px solid var(--border-hairline); padding: 16px; border-radius: 12px; box-shadow: var(--shadow-card);">
             <div class="writing-question">
-              <span class="telemetry-label">${t('writing.question_label')}</span>
+              <span class="telemetry-label">${t('writing.prompt_counter', { current: this.currentIndex + 1, total: this.items.length })}</span>
               <p>${item.question}</p>
             </div>
 
@@ -482,29 +481,24 @@ export class WritingDossier {
     return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
+  private goToPrompt(step: number): void {
+    this.clearTimer();
+    this.currentIndex += step;
+    this.currentStep = 'analyze';
+    this.typedContent = '';
+    this.render();
+    showFromTop(this.container);
+  }
+
   private bindEvents(item: WritingItem): void {
     bindLevelChips(this.container, level => this.setLevel(level));
 
-    // Navigation prev / next
-    this.container.querySelector('.nav-btn-prev')?.addEventListener('click', () => {
-      if (this.currentIndex > 0) {
-        this.clearTimer();
-        this.currentIndex--;
-        this.currentStep = 'analyze';
-        this.typedContent = '';
-        this.render(); showFromTop(this.container);
-      }
-    });
-
-    this.container.querySelector('.nav-btn-next')?.addEventListener('click', () => {
-      if (this.currentIndex < this.items.length - 1) {
-        this.clearTimer();
-        this.currentIndex++;
-        this.currentStep = 'analyze';
-        this.typedContent = '';
-        this.render(); showFromTop(this.container);
-      }
-    });
+    this.container.querySelector('.writing-overflow-slot')?.appendChild(
+      renderOverflowButton(t('writing.prompt_counter', { current: this.currentIndex + 1, total: this.items.length }), [
+        { id: 'next-prompt', label: t('writing.next_prompt'), disabled: this.currentIndex === this.items.length - 1, onSelect: () => this.goToPrompt(1) },
+        { id: 'prev-prompt', label: t('writing.prev_prompt'), disabled: this.currentIndex === 0, onSelect: () => this.goToPrompt(-1) },
+      ])
+    );
 
     this.container.querySelectorAll<HTMLButtonElement>('.copywork-stepper-grid [data-step]').forEach((tabBtn) => {
       tabBtn.addEventListener('click', () => {

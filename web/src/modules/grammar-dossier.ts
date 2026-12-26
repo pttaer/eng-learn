@@ -12,7 +12,7 @@ import { defaultLevel } from '../core/level-filter';
 import { SkillTreeEngine } from '../core/skill-tree-engine';
 import { feedback } from '../core/feedback';
 import { t } from '../core/i18n';
-import { openBottomSheet } from '../core/mobile-ui-kit';
+import { renderOverflowButton } from '../core/mobile-ui-kit';
 import { illustration } from '../utils/illustrations';
 import { TensesDossier } from './tenses-dossier';
 
@@ -124,6 +124,7 @@ export class GrammarDossier {
             ${t('grammar.section_tenses', undefined, '12 Tenses')}
           </button>
         </div>
+        <div class="grammar-overflow-slot"></div>
       </div>
     `;
   }
@@ -145,14 +146,6 @@ export class GrammarDossier {
 
     this.container.innerHTML = `
       ${this.sectionSwitcherHtml()}
-
-      <div class="dossier-control-bar">
-        <div class="grammar-mode-tabs">
-          <button type="button" class="ui-filter-pill btn-grammar-topic-pill">
-            <span>${prettyMode(this.activeMode)} ▾</span>
-          </button>
-        </div>
-      </div>
 
       <div class="dossier-card-slot"></div>
     `;
@@ -176,31 +169,33 @@ export class GrammarDossier {
   }
 
   private bindEvents(): void {
-    this.container.querySelector('.btn-grammar-topic-pill')?.addEventListener('click', () => {
-      AudioSynthesizer.play('click');
-      const modes = this.modesAtLevel();
-      const curItem = this.currentList[this.currentIndex];
-      openBottomSheet({
-        title: t('grammar.section_syntax', undefined, 'Syntax Topics & Audio'),
-        items: [
-          ...(curItem ? [{
-            id: 'listen-prompt',
-            label: `🔊 ${t('action.pronounce', undefined, 'Listen to pronunciation')}`,
-            onSelect: () => AudioSynthesizer.speak(curItem.targetTransformation),
-          }] : []),
-          ...modes.map(m => ({
-            id: m,
-            label: prettyMode(m),
-            active: this.activeMode === m,
-            onSelect: () => {
-              this.activeMode = m;
-              this.filterDeck();
-              this.render();
-            },
-          })),
-        ],
-      });
-    });
+    const current = () => this.currentList[this.currentIndex];
+    const answered = () => Boolean(this.currentCardHandle?.isFlipped());
+    this.container.querySelector('.grammar-overflow-slot')?.appendChild(
+      renderOverflowButton(t('grammar.section_syntax', undefined, 'Sentence patterns'), [
+        {
+          id: 'listen-prompt',
+          label: t('action.pronounce', undefined, 'Listen to pronunciation'),
+          // The sentence to repair is wrong on purpose, so it is not read out
+          get disabled() { return !answered() && current()?.mode === 'L1_CONTRASTIVE_REPAIR'; },
+          // Until the card is turned over, only the sentence on it: the new one is the answer
+          onSelect: () => {
+            const item = current();
+            if (item) AudioSynthesizer.speak(answered() ? item.targetTransformation : item.promptSentence);
+          },
+        },
+        ...this.modesAtLevel().map(m => ({
+          id: m,
+          label: prettyMode(m),
+          active: this.activeMode === m,
+          onSelect: () => {
+            this.activeMode = m;
+            this.filterDeck();
+            this.render();
+          },
+        })),
+      ])
+    );
   }
 
   private navigateCard(delta: number): void {

@@ -1537,35 +1537,6 @@
     display: none !important;
   }
 
-  /* Reading Dossier Segmented Mobile Tab Bar */
-  .reading-mobile-tab-bar {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: stretch !important;
-    padding: 4px !important;
-    gap: 8px !important;
-    margin: 0 0 8px 0 !important;
-    border-radius: var(--radius-btn, 10px) !important;
-  }
-
-  .reading-mobile-tab-btn {
-    flex: 1 1 0 !important;
-    padding: 6px 6px !important;
-    gap: 4px !important;
-    border-radius: var(--radius-btn, 10px) !important;
-    min-height: var(--touch-target-min, 44px) !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    text-align: center !important;
-    font-size: clamp(11px, 3vw, 13px) !important;
-    white-space: normal !important;
-    line-height: 1.25 !important;
-    box-sizing: border-box !important;
-  }
-
   .calm-reader {
     padding: 18px 16px !important;
     margin: 0 !important;
@@ -2652,46 +2623,6 @@ html[data-cognitive-mode="cockpit"] .gentle-only {
   width: 100% !important;
 }
 
-.dossier-reading .reading-article-pill {
-  min-height: 44px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
-  color: var(--ink-primary);
-  font-size: 13px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  flex: 0 1 auto;
-  min-width: 0;
-  max-width: 100%;
-  white-space: nowrap;
-  overflow: hidden;
-  cursor: pointer;
-}
-
-.dossier-reading .reading-article-pill-label {
-  flex-shrink: 0;
-}
-
-.dossier-reading .reading-article-pill-time {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.dossier-reading .reading-article-pill-caret {
-  flex-shrink: 0;
-}
-
-.dossier-reading .reading-article-pill-time,
-.dossier-reading .reading-article-pill-sep {
-  color: var(--ink-muted);
-  font-weight: 500;
-}
-
 .dossier-reading .reading-topbar-actions {
   display: inline-flex;
   align-items: center;
@@ -2760,14 +2691,6 @@ html[data-cognitive-mode="cockpit"] .gentle-only {
   background: color-mix(in srgb, var(--accent-gold) 16%, var(--bg-surface));
   border-color: color-mix(in srgb, var(--accent-gold) 55%, transparent);
   color: var(--ink-primary);
-}
-
-.dossier-reading .reading-meta-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 6px;
 }
 
 .dossier-reading .reading-genre-pill {

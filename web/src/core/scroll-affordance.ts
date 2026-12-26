@@ -118,7 +118,6 @@ export class ScrollAffordance {
   public static readonly CANDIDATES = [
     '.tenses-family-tabs',
     '.dossier-tabs',
-    '.reading-mobile-tab-bar',
     '.constellation-view-switcher',
     '.workout-tasks',
     '.listening-mode-cluster',

@@ -50,7 +50,7 @@ async function runTier4(ctx) {
       run: async (page) => {
         await navigateToRoute(page, baseUrl, 'index.html', '#read', { readySelector: '.dossier-reading' });
         const initialTab = await page.evaluate(() => document.querySelector('.reading-pass1-layout')?.getAttribute('data-mobile-active') || 'none');
-        await page.click('.reading-mobile-tab-btn[data-tab="analysis"]').catch(() => {});
+        await page.click('.reading-tab-switch[data-tab="analysis"]').catch(() => {});
         await new Promise((r) => setTimeout(r, 200));
         const switchedTab = await page.evaluate(() => ({
           active: document.querySelector('.reading-pass1-layout')?.getAttribute('data-mobile-active') || 'none',
