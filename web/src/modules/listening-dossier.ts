@@ -9,9 +9,9 @@ import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { DialoguePlayer, DialogueTurn } from '../core/dialogue-player';
 import listeningData from '../assets/data/listening.json';
 import { getLocale, t } from '../core/i18n';
-import { openBottomSheet, renderOverflowButton } from '../core/mobile-ui-kit';
-import { attachTapContent } from '../core/gesture-kit';
+import { openBottomSheet } from '../core/mobile-ui-kit';
 import { illustration } from '../utils/illustrations';
+import { showFromTop } from '../utils/scroll-top';
 
 export type ListeningMode = 'passive' | 'cloze' | 'quiz';
 
@@ -156,6 +156,11 @@ export class ListeningDossier {
   private userGapInputs: Map<number, string> = new Map();
   private quizAnswers: Map<string, number> = new Map();
   private completedPassages: Set<string> = new Set();
+  /** What the learner typed in "listen and write", shown next to the transcript */
+  private dictations: Map<string, string> = new Map();
+  private isPlaying: boolean = false;
+  // Every start or stop bumps this, so the end of an older reading changes nothing
+  private playRun: number = 0;
   /** Each visit builds a new session, so passages due again come first. */
   private isStale: boolean = false;
   public onBatchComplete?: () => void;
@@ -177,7 +182,7 @@ export class ListeningDossier {
   }
 
   private applyLevel(): void {
-    DialoguePlayer.stop();
+    this.stopAudio();
     // Conversations with questions come first; single sentences follow
     const atLevel = this.allPassages.filter(p => p.cefrLevel === this.activeLevel);
     const ordered = [...atLevel.filter(p => p.questions?.length), ...atLevel.filter(p => !p.questions?.length)];
@@ -187,7 +192,7 @@ export class ListeningDossier {
     this.userGapInputs.clear();
   }
 
-  /** Passages without questions fall back to free listening. */
+  /** Passages without questions are written down instead. */
   private get shownMode(): ListeningMode {
     const hasQuestions = Boolean(this.passages[this.currentIndex]?.questions?.length);
     return this.currentMode === 'quiz' && !hasQuestions ? 'passive' : this.currentMode;
@@ -198,16 +203,40 @@ export class ListeningDossier {
     return mode === 'cloze' ? t('listening.cloze_transcription') : t('listening.passive_passages');
   }
 
-  private playPassage(item: ListeningPassage, rate: number): void {
+  private playPassage(item: ListeningPassage): void {
+    this.stopAudio();
+    const run = this.playRun;
+    const onEnd = () => {
+      if (run === this.playRun) this.setPlaying(false);
+    };
+    this.setPlaying(true);
     if (item.turns?.length) {
-      DialoguePlayer.play(item.turns, rate);
+      DialoguePlayer.play(item.turns, this.playbackSpeed, onEnd);
     } else {
-      DialoguePlayer.stop();
-      AudioSynthesizer.speak(item.audioText, rate);
+      AudioSynthesizer.speak(item.audioText, { rate: this.playbackSpeed, onEnd, onError: onEnd });
     }
   }
 
+  private stopAudio(): void {
+    this.playRun += 1;
+    DialoguePlayer.stop();
+    this.setPlaying(false);
+  }
+
+  private setPlaying(playing: boolean): void {
+    this.isPlaying = playing;
+    const button = this.container.querySelector('.btn-play-audio');
+    if (button) button.innerHTML = this.playLabel();
+  }
+
+  private playLabel(): string {
+    return this.isPlaying
+      ? `${icon('stop', 18)}<span>${t('listening.stop')}</span>`
+      : `${icon('play', 18)}<span>${t('listening.play_audio')}</span>`;
+  }
+
   public setMode(mode: ListeningMode): void {
+    this.stopAudio();
     this.currentMode = mode;
     this.userGapInputs.clear();
     this.render();
@@ -219,16 +248,11 @@ export class ListeningDossier {
 
   public setPlaybackSpeed(speed: number): void {
     this.playbackSpeed = speed;
-    this.container.querySelectorAll('.btn-speed').forEach(btn => {
-      const s = parseFloat((btn as HTMLElement).dataset.speed || '1.0');
-      if (Math.abs(s - speed) < 0.01) {
-        btn.classList.add('active-speed');
-        btn.setAttribute('aria-pressed', 'true');
-      } else {
-        btn.classList.remove('active-speed');
-        btn.setAttribute('aria-pressed', 'false');
-      }
-    });
+    const button = this.container.querySelector('.btn-listen-speed');
+    if (button) {
+      button.textContent = `${speed}x`;
+      button.setAttribute('aria-label', `${t('listening.speed_label')}: ${speed}x`);
+    }
   }
 
   public getPlaybackSpeed(): number {
@@ -283,37 +307,9 @@ export class ListeningDossier {
   public render(): HTMLElement {
     if (this.isStale) this.applyLevel();
     this.container.innerHTML = `
-      <!-- Acoustic Studio Hero Banner -->
-      <div class="app-hero-banner listening-hero-banner" style="margin-bottom: var(--space-12, 12px);">
-        <div class="app-hero-banner-content">
-          <span class="telemetry-label" style="color: var(--accent-gold); font-size: var(--font-kicker); font-family: var(--font-mono); font-weight: 700;">
-            ${t('listening.title')} · ${t('listening.active_transcription')}
-          </span>
-          <h2 style="margin: 0; font-size: var(--font-h3, 16px); font-weight: 700; color: var(--ink-primary); line-height: 1.3;">
-            ${this.modeLabel(this.currentMode)}
-          </h2>
-          <div style="font-size: var(--font-kicker); color: var(--ink-secondary); display: flex; gap: 8px; flex-wrap: wrap;">
-            <span>CEFR ${this.activeLevel}</span>
-            <span>•</span>
-            <span>${this.currentMode === 'cloze' ? t('listening.active_cloze') : this.currentMode === 'quiz' ? t('listening.quiz_status') : t('listening.three_pass_protocol')}</span>
-          </div>
-        </div>
-        <div class="app-hero-banner-art">
-          ${illustration('podcast-listener', { size: 'banner', ariaLabel: t('listening.title') })}
-        </div>
-      </div>
-
       <div class="dossier-control-bar">
-        <div class="listening-header-row">
-          <span class="telemetry-label">${t('listening.active_transcription')}</span>
-          <div class="dossier-status-pill">
-            <span class="telemetry-value">${this.currentMode === 'cloze' ? t('listening.active_cloze') : this.currentMode === 'quiz' ? t('listening.quiz_status') : t('listening.three_pass_protocol')}</span>
-          </div>
-        </div>
         <div class="listening-mode-cluster">
-          <button type="button" class="ui-filter-pill btn-listen-mode-pill" aria-label="${t('listening.mode_cluster_aria', undefined, 'Listening Mode')}">
-            <span>${this.modeLabel(this.currentMode)} ▾</span>
-          </button>
+          <button type="button" class="ui-filter-pill btn-listen-mode-pill" aria-haspopup="dialog"></button>
         </div>
         ${levelRowHtml(this.allPassages, this.activeLevel)}
       </div>
@@ -381,11 +377,22 @@ export class ListeningDossier {
     const srsState = StorageManager.getCardState(item.id);
 
     const mode = this.shownMode;
+    const modePill = this.container.querySelector('.btn-listen-mode-pill');
+    if (modePill) {
+      modePill.textContent = `${this.modeLabel(mode)} ▾`;
+      modePill.setAttribute('aria-label', `${t('listening.mode_cluster_aria')}: ${this.modeLabel(mode)}`);
+    }
     const frontEl = mode === 'cloze'
       ? this.renderClozeFront(item)
       : mode === 'quiz'
         ? this.renderQuizFront(item)
         : this.renderPassiveFront(item);
+
+    // Only the button turns the card: a stray tap must not give the answer away
+    frontEl.addEventListener('click', e => e.stopPropagation());
+
+    const askEl = document.createElement('div');
+    askEl.innerHTML = `<div class="card-main-text">${this.escapeHTML(item.title)}</div>`;
 
     const backEl = this.renderBackContent(item);
 
@@ -393,6 +400,7 @@ export class ListeningDossier {
       id: item.id,
       position: { current: this.currentIndex + 1, total: this.passages.length },
       front: {
+        ask: askEl,
         customContent: frontEl,
         mainText: item.title
       },
@@ -400,9 +408,10 @@ export class ListeningDossier {
         customContent: backEl
       },
       audioText: item.audioText,
-      onSpeak: () => this.playPassage(item, this.playbackSpeed),
+      onSpeak: () => this.playPassage(item),
       onRate: (rating) => {
-        DialoguePlayer.stop();
+        this.stopAudio();
+        this.dictations.delete(item.id);
         const nextState = SRSEngine.rateCard(srsState, item.id, rating);
         StorageManager.setCardState(item.id, nextState);
         ProgressionEngine.recordActivity('listening', 1);
@@ -423,107 +432,107 @@ export class ListeningDossier {
       }
     });
 
+    if (mode === 'quiz') {
+      const reveal = cardHandle.element.querySelector('.card-reveal-btn');
+      if (reveal) reveal.textContent = t('listening.show_transcript');
+    }
+
     this.currentCardHandle = cardHandle;
     slot.appendChild(cardHandle.element);
+  }
+
+  /** The one sound control of every mode: play or stop, and how fast. */
+  private renderPlayer(item: ListeningPassage): HTMLElement {
+    const player = document.createElement('div');
+    player.className = 'listening-player';
+    player.innerHTML = `
+      <button type="button" class="ui-primary-cta btn-play-audio">${this.playLabel()}</button>
+      <button type="button" class="ui-filter-pill btn-listen-speed" aria-haspopup="dialog" aria-label="${t('listening.speed_label')}: ${this.playbackSpeed}x">${this.playbackSpeed}x</button>
+    `;
+    player.querySelector('.btn-play-audio')?.addEventListener('click', () => {
+      this.isPlaying ? this.stopAudio() : this.playPassage(item);
+    });
+    player.querySelector('.btn-listen-speed')?.addEventListener('click', () => {
+      const speeds: [number, string][] = [
+        [0.8, t('listening.speed_slow')],
+        [1.0, t('listening.speed_normal')],
+        [1.2, t('listening.speed_fast')],
+      ];
+      openBottomSheet({
+        title: t('listening.speed_label'),
+        items: speeds.map(([speed, label]) => ({
+          id: `speed-${speed}`,
+          label: `${label} (${speed}x)`,
+          active: this.playbackSpeed === speed,
+          onSelect: () => {
+            this.setPlaybackSpeed(speed);
+            if (this.isPlaying) this.playPassage(item);
+          },
+        })),
+      });
+    });
+    return player;
   }
 
   private renderPassiveFront(item: ListeningPassage): HTMLElement {
     const frontEl = document.createElement('div');
     frontEl.className = 'listening-front';
-    frontEl.innerHTML = `
-      <div class="card-prompt-label">${t('listening.pass_transcription', undefined, 'Pass 1 & 2 · Active Transcription')}</div>
-      <div style="font-family: var(--font-sans); font-size: var(--font-body); font-weight: 600; margin-bottom: 8px;">
-        ${t('listening.topic_label', undefined, 'Topic')}: ${item.title}
-      </div>
-      <div class="listen-passive-actions" style="display: flex; gap: 8px; margin-bottom: 12px; align-items: center;">
-        <button type="button" class="ui-primary-cta btn-play-audio" style="flex: 1;">${t('listening.play_normal', undefined, '▶ Play 1.0x')}</button>
-      </div>
-      <textarea class="listening-transcribe-box" aria-label="${t('listening.transcribe_aria', undefined, 'Transcribe spoken audio word-for-word')}" placeholder="${t('listening.transcribe_ph', undefined, 'Pass 2: Transcribe word-for-word here...')}" rows="3" style="width: 100%; font-family: var(--font-mono); font-size: max(16px, var(--font-body)); padding: 10px; border: none; background: var(--bg-surface-sunk); color: var(--ink-primary); border-radius: var(--radius-squircle-sm, 10px); resize: none; box-sizing: border-box;"></textarea>
-      <div style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-muted); margin-top: 6px;">
-        ${t('listening.flip_hint', undefined, 'Listen at least twice before flipping the card to reveal phonetic analysis.')}
-      </div>
-    `;
-
-    const speak = (rate: number) => {
-      this.playPassage(item, rate);
-    };
-
-    frontEl.querySelector('.btn-play-audio')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      speak(1.0);
+    const box = document.createElement('textarea');
+    box.className = 'listening-transcribe-box';
+    box.rows = 4;
+    box.setAttribute('aria-label', t('listening.transcribe_aria'));
+    box.placeholder = t('listening.transcribe_ph');
+    box.value = this.dictations.get(item.id) ?? '';
+    box.addEventListener('input', () => {
+      this.dictations.set(item.id, box.value);
+      this.paintDictation(item);
     });
-    attachTapContent(frontEl, '.card-prompt-label', {
-      onTap: () => speak(1.0),
-    });
-
-    const passiveActions = frontEl.querySelector('.listen-passive-actions');
-    if (passiveActions) {
-      passiveActions.appendChild(
-        renderOverflowButton(t('listening.play_slow', undefined, 'Audio Options'), [
-          {
-            id: 'play-slow',
-            label: t('listening.play_slow', undefined, '⏵ Play 0.8x'),
-            onSelect: () => speak(0.8),
-          },
-        ])
-      );
-    }
-
+    frontEl.append(this.renderPlayer(item), box);
     return frontEl;
+  }
+
+  private paintDictation(item: ListeningPassage): void {
+    const yours = this.container.querySelector<HTMLElement>('.listening-yours');
+    if (!yours) return;
+    const text = this.dictations.get(item.id)?.trim() ?? '';
+    yours.hidden = !text;
+    yours.querySelector('p')!.textContent = text;
   }
 
   private renderQuizFront(item: ListeningPassage): HTMLElement {
     const questions = item.questions ?? [];
     const frontEl = document.createElement('div');
     frontEl.className = 'listening-front listening-quiz';
-    frontEl.innerHTML = `
-      <div class="card-prompt-label">${t('listening.quiz_prompt')}</div>
-      <div class="listening-quiz-title">${this.escapeHTML(item.title)}</div>
-      <div class="listening-quiz-actions">
-        <button type="button" class="ui-primary-cta btn-play-audio">${t('listening.play_normal')}</button>
-        <button type="button" class="hud-btn btn-play-slow">${t('listening.play_slow')}</button>
-        <button type="button" class="hud-btn btn-play-stop">${t('listening.stop')}</button>
-      </div>
-      <ol class="listening-quiz-list"></ol>
-      <p class="listening-quiz-score" role="status"></p>
-    `;
+    const slot = document.createElement('div');
+    const scoreEl = document.createElement('p');
+    scoreEl.className = 'listening-quiz-score';
+    scoreEl.setAttribute('role', 'status');
+    frontEl.append(this.renderPlayer(item), slot, scoreEl);
 
-    const bindPlay = (selector: string, action: () => void) =>
-      frontEl.querySelector(selector)?.addEventListener('click', e => {
-        e.stopPropagation();
-        action();
-      });
-    bindPlay('.btn-play-audio', () => this.playPassage(item, 1.0));
-    bindPlay('.btn-play-slow', () => this.playPassage(item, 0.8));
-    bindPlay('.btn-play-stop', () => DialoguePlayer.stop());
-
-    const scoreEl = frontEl.querySelector('.listening-quiz-score') as HTMLElement;
     const answerOf = (index: number) => this.quizAnswers.get(`${item.id}:${index}`);
-    const paintScore = () => {
-      const answered = questions.filter((_, i) => answerOf(i) !== undefined).length;
-      const correct = questions.filter((question, i) => answerOf(i) === question.answer).length;
-      scoreEl.textContent = answered === questions.length
-        ? t('listening.quiz_done', { correct, total: questions.length })
-        : '';
-    };
 
-    const list = frontEl.querySelector('.listening-quiz-list') as HTMLElement;
-    questions.forEach((question, index) => {
-      const row = document.createElement('li');
+    // One question at a time, so the player, the question and its answer share one screen
+    const show = (index: number): void => {
+      const question = questions[index];
+      const isLast = index === questions.length - 1;
+      const row = document.createElement('div');
       row.className = 'drill-item listening-quiz-item';
       row.innerHTML = `
-        <p class="drill-prompt" id="lq-${item.id}-${index}">${this.escapeHTML(question.q)}</p>
+        <p class="drill-prompt" id="lq-${item.id}-${index}" tabindex="-1">${this.escapeHTML(question.q)}</p>
         <div class="drill-options" role="group" aria-labelledby="lq-${item.id}-${index}">
-          ${question.options.map((option, i) => `<button type="button" class="drill-option" data-option="${i}">${this.escapeHTML(option)}</button>`).join('')}
+          ${question.options.map(option => `<button type="button" class="drill-option">${this.escapeHTML(option)}</button>`).join('')}
         </div>
         <div class="drill-feedback" role="status" hidden></div>
+        <button type="button" class="ui-primary-cta btn-quiz-next" hidden>${t('listening.next_question')}</button>
       `;
+      const next = row.querySelector('.btn-quiz-next') as HTMLButtonElement;
+      const options = row.querySelectorAll<HTMLButtonElement>('.drill-option');
       const paint = () => {
         const chosen = answerOf(index);
         if (chosen === undefined) return;
         const right = chosen === question.answer;
         row.classList.add(right ? 'is-right' : 'is-wrong');
-        row.querySelectorAll<HTMLButtonElement>('.drill-option').forEach((button, i) => {
+        options.forEach((button, i) => {
           button.disabled = true;
           button.classList.toggle('is-selected', i === chosen);
         });
@@ -533,20 +542,30 @@ export class ListeningDossier {
           <strong>${right ? t('listening.quiz_right') : t('listening.quiz_wrong', { answer: this.escapeHTML(question.options[question.answer]) })}</strong>
           <span>${this.escapeHTML(getLocale() === 'vi' ? question.whyVi : question.why)}</span>
         `;
+        next.hidden = isLast;
+        if (isLast) {
+          const correct = questions.filter((q, i) => answerOf(i) === q.answer).length;
+          scoreEl.textContent = t('listening.quiz_done', { correct, total: questions.length });
+          frontEl.classList.add('is-done');
+        }
       };
-      row.querySelectorAll<HTMLButtonElement>('.drill-option').forEach((button, i) => {
-        button.addEventListener('click', e => {
-          e.stopPropagation();
+      options.forEach((button, i) => {
+        button.addEventListener('click', () => {
           this.quizAnswers.set(`${item.id}:${index}`, i);
           AudioSynthesizer.play(i === question.answer ? 'absorb' : 'click');
           paint();
-          paintScore();
         });
       });
+      next.addEventListener('click', () => {
+        show(index + 1);
+        showFromTop(frontEl);
+        slot.querySelector<HTMLElement>('.drill-prompt')?.focus({ preventScroll: true });
+      });
       paint();
-      list.appendChild(row);
-    });
-    paintScore();
+      slot.replaceChildren(row);
+    };
+    const open = questions.findIndex((_, i) => answerOf(i) === undefined);
+    show(open < 0 ? questions.length - 1 : open);
     return frontEl;
   }
 
@@ -555,62 +574,37 @@ export class ListeningDossier {
     frontEl.className = 'listening-front listening-cloze-console';
 
     const { tokens, totalGaps } = this.getClozeTokens(item);
-    const score = this.getClozeScore(item);
-    const isComplete = totalGaps > 0 && score.correct === totalGaps;
+    const isComplete = totalGaps > 0 && this.getClozeScore(item).correct === totalGaps;
 
     frontEl.innerHTML = `
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-        <div class="card-prompt-label">
-          ${t('listening.cloze_title', undefined, 'CLOZE TRANSCRIPTION')} // CEFR ${item.cefrLevel}
-        </div>
-        <div class="cloze-progress-badge" style="font-family: var(--font-mono); font-size: var(--font-kicker);">
-          ${t('listening.gaps_label', undefined, 'GAPS:')} <span class="cloze-correct-count" style="font-weight: 700; color: ${isComplete ? 'var(--good)' : 'var(--accent-gold)'};">${score.correct}</span> / <span class="cloze-total-count">${totalGaps}</span> (${score.percentage}%)
-        </div>
-      </div>
-
-      <div style="font-family: var(--font-sans); font-size: var(--font-body); font-weight: 600; margin-bottom: 12px; color: var(--ink-primary);">
-        ${t('listening.topic_label', undefined, 'Topic')}: ${item.title}
-      </div>
-
-      <!-- Audio Player Strip with Speed Controls -->
-      <div class="cloze-player-strip">
-        <div style="display: flex; align-items: center; gap: 6px;">
-          <button type="button" class="hud-btn btn-cloze-play" style="font-size: var(--font-kicker); padding: 8px 14px; min-height: 44px; border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center; font-weight: 700; background: var(--accent-gold); color: var(--bg-canvas); border: none;">
-            ${t('listening.play_audio', undefined, '▶ Play Audio')}
-          </button>
-        </div>
-        <div class="speed-control-group">
-          <span style="font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-muted); margin-right: 4px;">${t('listening.speed_label', undefined, 'SPEED:')}</span>
-          <button type="button" class="hud-btn btn-speed ${Math.abs(this.playbackSpeed - 0.8) < 0.01 ? 'active-speed' : ''}" data-speed="0.8" aria-pressed="${Math.abs(this.playbackSpeed - 0.8) < 0.01}">0.8x</button>
-          <button type="button" class="hud-btn btn-speed ${Math.abs(this.playbackSpeed - 1.0) < 0.01 ? 'active-speed' : ''}" data-speed="1.0" aria-pressed="${Math.abs(this.playbackSpeed - 1.0) < 0.01}">1.0x</button>
-          <button type="button" class="hud-btn btn-speed ${Math.abs(this.playbackSpeed - 1.2) < 0.01 ? 'active-speed' : ''}" data-speed="1.2" aria-pressed="${Math.abs(this.playbackSpeed - 1.2) < 0.01}">1.2x</button>
-        </div>
-      </div>
-
-      <!-- Masked Transcript Sentence Container -->
       <div class="cloze-transcript-container">
-        ${this.renderClozeSentenceHTML(tokens)}
+        ${this.renderByTurn(item, tokens, part => this.renderClozeSentenceHTML(part))}
       </div>
-
-      <!-- Hint & Reset Controls -->
-      <div style="display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: var(--font-kicker); color: var(--ink-muted);">
-        <div>
-          ${t('listening.transcribe_missing', undefined, 'Listen closely & transcribe the missing phonetic words.')}
-        </div>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button type="button" class="hud-btn btn-cloze-hint" style="font-size: var(--font-kicker); padding: 8px 12px; min-height: 44px; border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center;">${icon('lightbulb', 11)} ${t('listening.hint_btn', undefined, 'Hint')}</button>
-          <button type="button" class="hud-btn btn-cloze-reset" style="font-size: var(--font-kicker); padding: 8px 12px; min-height: 44px; border-radius: var(--radius-btn, 10px); display: inline-flex; align-items: center;">↺ ${t('listening.reset_btn', undefined, 'Reset')}</button>
-        </div>
-      </div>
-
-      <!-- Completion Celebration Banner -->
-      <div class="cloze-completion-banner" style="display: ${isComplete ? 'block' : 'none'};">
-        ${t('listening.all_gaps_correct', undefined, '☆ ALL GAPS CORRECT (100% ACCURACY)! Press Space or Flip to review IPA & connected speech.')}
+      <p class="cloze-completion-banner" role="status">${isComplete ? t('listening.all_gaps_correct') : ''}</p>
+      <div class="listening-cloze-tools">
+        <button type="button" class="hud-btn btn-cloze-hint">${icon('lightbulb', 16)} ${t('listening.hint_btn')}</button>
+        <button type="button" class="hud-btn btn-cloze-reset" ${this.userGapInputs.size ? '' : 'hidden'}>${t('listening.reset_btn')}</button>
       </div>
     `;
+    frontEl.prepend(this.renderPlayer(item));
 
-    this.bindClozeEvents(frontEl, item, tokens);
+    this.bindClozeEvents(frontEl, item);
     return frontEl;
+  }
+
+  /** Splits the words at each turn, so the learner sees who says what. */
+  private renderByTurn(item: ListeningPassage, tokens: ClozeToken[], render: (part: ClozeToken[]) => string): string {
+    if (!item.turns?.length) return render(tokens);
+    let start = 0;
+    return item.turns.map((turn, i, all) => {
+      const part = tokens.slice(start, start += turn.text.split(/\s+/).filter(Boolean).length);
+      return this.turnHTML(turn, all[i - 1], render(part));
+    }).join('');
+  }
+
+  private turnHTML(turn: DialogueTurn, previous: DialogueTurn | undefined, html: string): string {
+    const speaker = turn.speaker === previous?.speaker ? '' : `<strong>${this.escapeHTML(turn.speaker)}:</strong> `;
+    return `<span class="listening-turn">${speaker}${html}</span>`;
   }
 
   private renderClozeSentenceHTML(tokens: ClozeToken[]): string {
@@ -639,26 +633,11 @@ export class ListeningDossier {
     }).join(' ');
   }
 
-  private bindClozeEvents(frontEl: HTMLElement, item: ListeningPassage, tokens: ClozeToken[]): void {
-    // 1. Play audio at active speed
-    frontEl.querySelector('.btn-cloze-play')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      this.playPassage(item, this.playbackSpeed);
-    });
+  private bindClozeEvents(frontEl: HTMLElement, item: ListeningPassage): void {
+    const bannerEl = frontEl.querySelector('.cloze-completion-banner') as HTMLElement;
+    const resetBtn = frontEl.querySelector('.btn-cloze-reset') as HTMLElement;
 
-    // 2. Playback speed selection
-    frontEl.querySelectorAll('.btn-speed').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const speed = parseFloat((btn as HTMLElement).dataset.speed || '1.0');
-        if (!isNaN(speed)) {
-          this.setPlaybackSpeed(speed);
-          AudioSynthesizer.play('click');
-        }
-      });
-    });
-
-    // 3. Real-time typing evaluation on cloze gap inputs
+    // Real-time typing evaluation on cloze gap inputs
     const inputs = frontEl.querySelectorAll('.cloze-gap-input') as NodeListOf<HTMLInputElement>;
     inputs.forEach(input => {
       input.addEventListener('input', () => {
@@ -666,6 +645,7 @@ export class ListeningDossier {
         const target = cleanListeningWord(input.dataset.answer || '');
         const userVal = input.value;
         this.userGapInputs.set(gapIdx, userVal);
+        resetBtn.hidden = false;
 
         // Keystroke sound with slight pitch variance
         const pitchMod = 0.94 + Math.random() * 0.12;
@@ -700,35 +680,18 @@ export class ListeningDossier {
           input.classList.remove('is-correct', 'is-incorrect');
         }
 
-        // Update score indicators
         const score = this.getClozeScore(item);
-        const correctCountEl = frontEl.querySelector('.cloze-correct-count');
-        const badgeEl = frontEl.querySelector('.cloze-progress-badge');
-        const bannerEl = frontEl.querySelector('.cloze-completion-banner') as HTMLElement | null;
-
-        if (correctCountEl) {
-          correctCountEl.textContent = String(score.correct);
+        const allCorrect = score.total > 0 && score.correct === score.total;
+        if (allCorrect && !this.completedPassages.has(item.id)) {
+          this.completedPassages.add(item.id);
+          AudioSynthesizer.play('level-up');
+          AudioSynthesizer.play('streak-chime');
         }
-        if (badgeEl) {
-          badgeEl.innerHTML = `${t('listening.gaps_label', undefined, 'GAPS:')} <span class="cloze-correct-count" style="font-weight: 700; color: ${score.percentage === 100 ? 'var(--good)' : 'var(--accent-gold)'};">${score.correct}</span> / <span class="cloze-total-count">${score.total}</span> (${score.percentage}%)`;
-        }
-
-        if (score.percentage === 100 && score.total > 0) {
-          if (!this.completedPassages.has(item.id)) {
-            this.completedPassages.add(item.id);
-            AudioSynthesizer.play('level-up');
-            AudioSynthesizer.play('streak-chime');
-          }
-          if (bannerEl) {
-            bannerEl.style.display = 'block';
-          }
-        } else if (bannerEl) {
-          bannerEl.style.display = 'none';
-        }
+        bannerEl.textContent = allCorrect ? t('listening.all_gaps_correct') : '';
       });
     });
 
-    // 4. Hint button: fills in the first letter of the first incomplete gap
+    // Hint button: fills in the first letter of the first incomplete gap
     frontEl.querySelector('.btn-cloze-hint')?.addEventListener('click', (e) => {
       e.stopPropagation();
       for (const input of Array.from(inputs)) {
@@ -746,21 +709,16 @@ export class ListeningDossier {
       }
     });
 
-    // 5. Reset button: clears inputs for current passage
-    frontEl.querySelector('.btn-cloze-reset')?.addEventListener('click', (e) => {
-      e.stopPropagation();
+    // Reset button: clears inputs for current passage
+    resetBtn.addEventListener('click', () => {
       this.userGapInputs.clear();
       inputs.forEach(input => {
         input.value = '';
         input.classList.remove('is-correct', 'is-incorrect');
       });
       AudioSynthesizer.play('click');
-      const bannerEl = frontEl.querySelector('.cloze-completion-banner') as HTMLElement | null;
-      if (bannerEl) bannerEl.style.display = 'none';
-      const badgeEl = frontEl.querySelector('.cloze-progress-badge');
-      if (badgeEl) {
-        badgeEl.innerHTML = `${t('listening.gaps_label', undefined, 'GAPS:')} <span class="cloze-correct-count" style="font-weight: 700; color: var(--accent-gold);">0</span> / <span class="cloze-total-count">${tokens.filter(t => t.type === 'blank').length}</span> (0%)`;
-      }
+      bannerEl.textContent = '';
+      resetBtn.hidden = true;
     });
   }
 
@@ -769,36 +727,34 @@ export class ListeningDossier {
     backEl.className = 'listening-back';
 
     const transcriptHtml = this.shownMode === 'cloze'
-      ? this.renderHighlightedTranscript(item)
+      ? this.renderByTurn(item, this.getClozeTokens(item).tokens, part => this.renderHighlighted(part))
       : item.turns?.length
-        ? item.turns.map((turn, i, all) => `<span class="listening-turn">${turn.speaker === all[i - 1]?.speaker ? '' : `<strong>${this.escapeHTML(turn.speaker)}:</strong> `}${this.escapeHTML(turn.text)}</span>`).join('')
-        : `"${this.escapeHTML(item.audioText)}"`;
+        ? item.turns.map((turn, i, all) => this.turnHTML(turn, all[i - 1], this.escapeHTML(turn.text))).join('')
+        : this.escapeHTML(item.audioText);
 
+    const yours = this.dictations.get(item.id)?.trim() ?? '';
     backEl.innerHTML = `
-      <div class="card-prompt-label">${t('listening.pass3_title', undefined, 'Pass 3 · Phonetic Gap Analysis & Transcript')}</div>
-      <div class="card-main-text" style="font-size: var(--font-body); font-weight: 600; line-height: 1.6; margin-bottom: 10px;">
-        ${transcriptHtml}
+      <div class="listening-transcript">${transcriptHtml}</div>
+      <div class="listening-yours" ${this.shownMode === 'passive' && yours ? '' : 'hidden'}>
+        <strong>${t('listening.your_input')}</strong>
+        <p>${this.escapeHTML(yours)}</p>
       </div>
-      <div class="card-ipa-text" style="font-size: var(--font-kicker); margin-bottom: 8px; background: var(--bg-surface-sunk); color: var(--accent-gold); border: 1px solid var(--border-subtle); border-radius: var(--radius-squircle-sm, 10px); padding: 6px 10px; font-family: var(--font-mono);">
-        IPA: ${this.escapeHTML(item.ipa)}
-      </div>
-      <div style="font-family: var(--font-mono); font-size: var(--font-kicker); line-height: 1.4; border-top: 1px solid var(--border-hairline); padding-top: 6px;">
-        <strong>${t('listening.connected_speech_label', undefined, 'CONNECTED SPEECH PHENOMENA:')}</strong><br />
-        ${this.escapeHTML(item.traps)}
-      </div>
+      <details class="listening-sounds">
+        <summary>${t('listening.connected_speech_label')}</summary>
+        <p>${this.escapeHTML(item.traps)}</p>
+        <p>${this.escapeHTML(item.ipa)}</p>
+      </details>
     `;
+    // Opening the notes must not turn the card back
+    backEl.querySelector('.listening-sounds')?.addEventListener('click', e => e.stopPropagation());
 
     return backEl;
   }
 
-  private renderHighlightedTranscript(item: ListeningPassage): string {
-    const { tokens } = this.getClozeTokens(item);
-    return `"${tokens.map(token => {
-      if (token.type === 'blank') {
-        return `<strong class="cloze-target-chip" style="color: var(--accent-gold); text-decoration: underline;">${this.escapeHTML(token.text)}</strong>`;
-      }
-      return this.escapeHTML(token.text);
-    }).join(' ')}"`;
+  private renderHighlighted(tokens: ClozeToken[]): string {
+    return tokens.map(token => token.type === 'blank'
+      ? `<strong class="cloze-target-chip">${this.escapeHTML(token.text)}</strong>`
+      : this.escapeHTML(token.text)).join(' ');
   }
 
   private escapeHTML(str: string): string {
@@ -829,7 +785,7 @@ export class ListeningDossier {
   }
 
   public teardown(): void {
-    DialoguePlayer.stop();
+    this.stopAudio();
     this.currentCardHandle = null;
     this.userGapInputs.clear();
     this.isStale = true;

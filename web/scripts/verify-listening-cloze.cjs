@@ -37,7 +37,7 @@ assert(listeningTs.includes('listening-mode-cluster') || listeningTs.includes('m
 // 2. Assert playback speed controls contract
 assert(listeningTs.includes('setPlaybackSpeed') && listeningTs.includes('getPlaybackSpeed'), "ListeningDossier must provide speed control methods");
 assert(listeningTs.includes('0.8') && listeningTs.includes('1.0') && listeningTs.includes('1.2'), "ListeningDossier must support 0.8x, 1.0x, and 1.2x speed options");
-assert(listeningTs.includes('btn-speed'), "ListeningDossier must render speed buttons");
+assert(listeningTs.includes('btn-listen-speed'), "ListeningDossier must render the speed button");
 
 // 3. Assert real-time cloze token evaluation & keystroke sounds
 assert(listeningTs.includes('parseClozeTokens'), "listening-dossier.ts must export parseClozeTokens function");
@@ -57,9 +57,8 @@ console.log('  ✓ listening-dossier.ts fulfills all architectural contract inva
 console.log('\n--- Test Suite 2: CSS Stylesheet Completeness ---');
 
 assert(dossiersCss.includes('.listening-mode-cluster'), "dossiers.css must define .listening-mode-cluster");
-assert(dossiersCss.includes('.cloze-player-strip'), "dossiers.css must define .cloze-player-strip");
-assert(dossiersCss.includes('.btn-speed'), "dossiers.css must define .btn-speed");
-assert(dossiersCss.includes('.btn-speed.active-speed'), "dossiers.css must define .btn-speed.active-speed");
+assert(dossiersCss.includes('.listening-player'), "dossiers.css must define .listening-player");
+assert(dossiersCss.includes('.btn-listen-speed'), "dossiers.css must define .btn-listen-speed");
 assert(dossiersCss.includes('.cloze-transcript-container'), "dossiers.css must define .cloze-transcript-container");
 assert(dossiersCss.includes('.cloze-gap-input'), "dossiers.css must define .cloze-gap-input");
 assert(dossiersCss.includes('.cloze-gap-input.is-correct'), "dossiers.css must style correct cloze gap input");
