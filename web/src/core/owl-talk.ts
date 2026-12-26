@@ -7,7 +7,14 @@ import type { OwlMood } from '../utils/owl';
  * One-to-one talk with Cô Cú. Without an AI model she follows a script: she asks, looks for a few words in the
  * answer, reacts, and asks the next thing. Her reactions must therefore fit any answer she did not recognise.
  */
-export interface Line { en: string; vi: string }
+export interface Line {
+  en: string;
+  vi: string;
+  /** The lines this one was joined from. Each has its own recorded clip. */
+  parts?: Line[];
+  /** Something to answer or repeat: she always says it in English. */
+  english?: true;
+}
 
 interface Reaction { when: string[] | 'yes' | 'no'; say: Line; mood: OwlMood }
 interface Step { ask: Line; hints: string[]; reactions: Reaction[]; other: Line }
@@ -298,6 +305,8 @@ const FIX_INTRO: Record<TutorTone, Line> = {
   snark: l('Ouch, my ears. Say:', 'Ui, tai cô. Nói là:'),
 };
 const ENGLISH_PLEASE = l('In English, please! You can do it.', 'Nói tiếng Anh nha! Em làm được mà.');
+/** A model did not answer, so she goes on with her own questions. */
+export const TIRED = l('My head is tired. Let me ask you something easy.', 'Đầu cô hơi mệt. Để cô hỏi em câu dễ nha.');
 const AGAIN = l('Sure, once more.', 'Được, cô nói lại nè.');
 
 /** Things people say to her whatever the question was. */
@@ -351,10 +360,22 @@ export function fixCommonMistakes(sentence: string): string | null {
 
 const matches = (text: string, when: Reaction['when']): boolean =>
   (when === 'yes' ? YES : when === 'no' ? NO : when).some(k => mentions(text, k));
-const join = (...lines: Array<Line | undefined>): Line => {
+export const joinLines = (...lines: Array<Line | undefined>): Line => {
   const said = lines.filter((x): x is Line => !!x);
-  return { en: said.map(x => x.en).join(' '), vi: said.map(x => x.vi).join(' ') };
+  return { en: said.map(x => x.en).join(' '), vi: said.map(x => x.vi).join(' '), parts: said.flatMap(x => x.parts ?? [x]) };
 };
+export const inEnglish = (line: Line): Line => ({ ...line, english: true });
+
+/** What she says aloud. Mixed: reactions and explanations in Vietnamese, questions in English. */
+export function spokenParts(line: Line, mixed: boolean): Array<{ text: string; lang: 'en' | 'vi' }> {
+  return (line.parts ?? [line]).map(x => (mixed && !x.english && x.vi ? { text: x.vi, lang: 'vi' as const } : { text: x.en, lang: 'en' as const }));
+}
+
+/** Every line of the scripted talk that never changes, for the recorded clips. */
+export const talkLines = (): Line[] => [
+  ...[HELLO, BYE, FIX_INTRO].flatMap(x => Object.values(x)), ENGLISH_PLEASE, AGAIN, TIRED, ...ANYTIME.map(x => x.say),
+  ...TALK_TOPICS.flatMap(topic => topic.steps.flatMap(s => [inEnglish(s.ask), ...s.reactions.map(x => x.say), s.other])),
+];
 
 const TOPICS_KEY = 'eng_owl_topics';
 /** The topic she has not used for the longest time, so the same talk does not start every day. */
@@ -380,7 +401,7 @@ export class ScriptedPartner implements TalkPartner {
   open(): OwlTurn {
     const first = this.topic.steps[0];
     return {
-      line: join(this.greet ? HELLO[this.tone] : undefined, first.ask),
+      line: joinLines(this.greet ? HELLO[this.tone] : undefined, inEnglish(first.ask)),
       mood: this.tone === 'snark' ? 'unimpressed' : 'cheer',
       hints: first.hints,
       done: false,
@@ -389,7 +410,7 @@ export class ScriptedPartner implements TalkPartner {
 
   async answer(text: string): Promise<OwlTurn> {
     const step = this.topic.steps[this.step];
-    const stay = (line: Line, mood: OwlMood): OwlTurn => ({ line: join(line, step.ask), mood, hints: step.hints, done: false });
+    const stay = (line: Line, mood: OwlMood): OwlTurn => ({ line: joinLines(line, inEnglish(step.ask)), mood, hints: step.hints, done: false });
     if (VIETNAMESE.test(text) && !ENGLISH_WORD.test(text)) return stay(ENGLISH_PLEASE, 'surprised');
     if (['say again', 'again please', 'repeat', 'pardon', "don't understand", 'do not understand'].some(k => mentions(text, k))) return stay(AGAIN, 'wink');
 
@@ -399,9 +420,9 @@ export class ScriptedPartner implements TalkPartner {
     const next = this.topic.steps[++this.step];
     const intro = FIX_INTRO[this.tone];
     const shown = fixed && (/[.!?]$/.test(fixed) ? fixed : `${fixed}.`);
-    const correction = shown ? { en: `${intro.en} ${shown}`, vi: `${intro.vi} ${shown}` } : undefined;
+    const correction = shown ? joinLines(intro, { en: shown, vi: shown, english: true }) : undefined;
     return {
-      line: join(correction, reaction?.say ?? step.other, next?.ask ?? BYE[this.tone]),
+      line: joinLines(correction, reaction?.say ?? step.other, next ? inEnglish(next.ask) : BYE[this.tone]),
       // She says goodbye with a hug, or with a shy look when she plays tough
       mood: !next ? (this.tone === 'snark' ? 'shy' : 'hug') : fixed && this.tone === 'snark' ? 'unimpressed' : reaction?.mood ?? 'pleased',
       hints: next?.hints ?? [],
@@ -416,7 +437,7 @@ export class ModelPartner implements TalkPartner {
   private lines: ChatLine[] = [];
 
   constructor(private brain: TutorBrain, private tone: TutorTone, level: string) {
-    this.lines.push({ who: 'partner', text: join(HELLO[tone], TALK_TOPICS[0].steps[0].ask).en });
+    this.lines.push({ who: 'partner', text: joinLines(HELLO[tone], TALK_TOPICS[0].steps[0].ask).en });
     brain.startScene({
       id: 'owl-talk',
       cefrLevel: level,
@@ -433,7 +454,7 @@ export class ModelPartner implements TalkPartner {
   }
 
   open(): OwlTurn {
-    return { line: join(HELLO[this.tone], TALK_TOPICS[0].steps[0].ask), mood: 'happy', hints: TALK_TOPICS[0].steps[0].hints, done: false };
+    return { line: joinLines(HELLO[this.tone], inEnglish(TALK_TOPICS[0].steps[0].ask)), mood: 'happy', hints: TALK_TOPICS[0].steps[0].hints, done: false };
   }
 
   async answer(text: string, signal: AbortSignal, onText: (soFar: string) => void = () => {}): Promise<OwlTurn> {

@@ -2352,6 +2352,29 @@ export class AudioSynthesizer {
     }
   }
 
+  /**
+   * Recorded clips for a text: its own clip, or the clips of its sentences when the app joined several texts
+   * (a role-play reply plus a follow-up question, for example). Null unless the whole text is covered.
+   */
+  private static findClips(text: string, voice?: string): string[] | null {
+    const whole = (voice && getKokoroAudioUrl(`${voice}: ${text}`)) || getKokoroAudioUrl(text);
+    if (whole) return [whole];
+
+    const sentences = text.trim().replace(/\s+/g, ' ').replace(/([.!?]["'”’)]*) /g, '$1\n').split('\n');
+    if (sentences.length < 2 || sentences.length > 12) return null;
+    const urls: string[] = [];
+    let start = 0;
+    while (start < sentences.length) {
+      let end = sentences.length;
+      let url: string | null = null;
+      while (end > start && !(url = getKokoroAudioUrl(sentences.slice(start, end).join(' ')))) end -= 1;
+      if (!url) return null;
+      urls.push(url);
+      start = end;
+    }
+    return urls;
+  }
+
   private static clipVolume(): number {
     return this.getMuteState() ? 0 : Math.max(0, Math.min(1, this.getVoiceVolume()));
   }
@@ -2382,6 +2405,8 @@ export class AudioSynthesizer {
           rate?: number;
           pitch?: number;
           accent?: AccentCadenceType;
+          /** Whose recorded clip to use when the same text was recorded in several voices. */
+          clipVoice?: string;
           lang?: string;
           voice?: SpeechSynthesisVoice | null;
           onStart?: () => void;
@@ -2520,11 +2545,21 @@ export class AudioSynthesizer {
     };
 
     // Prefer bundled offline Kokoro Opus audio when available for this exact text
-    const kokoroUrl = getKokoroAudioUrl(text);
-    if (kokoroUrl) {
+    const options = typeof rateOrOptions === 'object' ? rateOrOptions : undefined;
+    const clipUrls = this.findClips(text, options?.clipVoice ?? maybeAccent ?? options?.accent);
+    if (clipUrls) {
       this.stopSpeech();
-      const started = this.playKokoroAudio(kokoroUrl, rate, onStartCb, onEndCb, speakWithFallbackEngine);
-      if (started) return;
+      const playFrom = (index: number): boolean => this.playKokoroAudio(
+        clipUrls[index],
+        rate,
+        index === 0 ? onStartCb : undefined,
+        () => {
+          if (index + 1 >= clipUrls.length) onEndCb?.();
+          else if (!playFrom(index + 1)) onEndCb?.();
+        },
+        speakWithFallbackEngine
+      );
+      if (playFrom(0)) return;
     }
 
     this.stopKokoroAudio();
@@ -2553,7 +2588,7 @@ export class AudioSynthesizer {
     this.stopSpeech();
 
     // On native Android TTS or when a pre-rendered Kokoro clip exists, play full text directly for natural prosody
-    if (this.getNativeTtsBridge() || getKokoroAudioUrl(text)) {
+    if (this.getNativeTtsBridge() || this.findClips(text, opts?.accent)) {
       this.speak(text, {
         accent: opts?.accent,
         rate: opts?.rate,

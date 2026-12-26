@@ -5,7 +5,7 @@ import { HapticEngine } from '../core/haptic-engine';
 import { getLocale, t } from '../core/i18n';
 import { warmPhoneModel } from '../core/model-link';
 import { AskPartner, FixPartner, ownMistakes, pickRound } from '../core/owl-practice';
-import { ModelPartner, nextTopic, OwlTurn, rememberTopic, ScriptedPartner, TALK_TOPICS, TalkPartner } from '../core/owl-talk';
+import { joinLines, ModelPartner, nextTopic, OwlTurn, rememberTopic, ScriptedPartner, spokenParts, TALK_TOPICS, TalkPartner, TIRED } from '../core/owl-talk';
 import { SerlGauntletEngine } from '../core/serl-gauntlet-engine';
 import { canListen, listenOnce, SpeechInputProblem } from '../core/speech-input';
 import { escapeHtml } from '../utils/html';
@@ -19,7 +19,6 @@ const MEANING_KEY = 'eng_owl_meaning';
 
 /** She likes being tapped; each tap in a row gets the next face. */
 const PETTED: OwlMood[] = ['shy', 'kiss', 'love', 'hug'];
-const TIRED = { en: 'My head is tired. Let me ask you something easy.', vi: 'Đầu cô hơi mệt. Để cô hỏi em câu dễ nha.' };
 
 /** talk: small talk. fix: she shows wrong sentences to put right. ask: common questions. Only talk uses an AI model. */
 export type OwlActivity = 'talk' | 'fix' | 'ask';
@@ -140,12 +139,21 @@ export function openOwlTalk(activity: OwlActivity = 'talk'): void {
     };
     setState('speaking');
     // Some phones never report the end of a sentence
-    mouthTimer = window.setTimeout(() => finish(), 3000 + turn.line.en.length * 110);
-    AudioSynthesizer.speak(turn.line.en, {
-      rate: 0.95,
-      onEnd: () => finish(),
-      onError: () => { finish(mute ? '' : t('talk.voice_none')); mute = true; },
-    });
+    const parts = spokenParts(turn.line, inVietnamese && showMeaning);
+    mouthTimer = window.setTimeout(() => finish(), 3000 + parts.reduce((sum, x) => sum + x.text.length, 0) * 110);
+    const sayFrom = (i: number): void => {
+      if (mine !== speech) return;
+      if (i === parts.length) return finish();
+      const { text, lang } = parts[i];
+      AudioSynthesizer.speak(text, {
+        rate: 0.95,
+        clipVoice: `owl-${lang}`,
+        lang: lang === 'vi' ? 'vi-VN' : undefined,
+        onEnd: () => sayFrom(i + 1),
+        onError: () => { finish(mute ? '' : t('talk.voice_none')); mute = true; },
+      });
+    };
+    sayFrom(0);
   };
   const paintMeaning = (): void => {
     const available = inVietnamese && turn.line.vi !== '';
@@ -233,7 +241,7 @@ export function openOwlTalk(activity: OwlActivity = 'talk'): void {
       // The model did not answer: she goes on with her own questions, and the talk does not end
       partner = script();
       const first = partner.open();
-      show({ ...first, line: { en: `${TIRED.en} ${first.line.en}`, vi: `${TIRED.vi} ${first.line.vi}` }, mood: 'sleepy' });
+      show({ ...first, line: joinLines(TIRED, first.line), mood: 'sleepy' });
     }
   };
   const listen = (byItself = false): void => {

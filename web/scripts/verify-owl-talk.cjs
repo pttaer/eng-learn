@@ -9,9 +9,25 @@ const { resolveBrowserExecutable } = require('../e2e/routes-manifest.cjs');
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
-/** The phone's voice and microphone, faked: each line "plays" for 300 ms, and tests decide what is heard. */
-function fakeSpeech(mic) {
+/** Her recorded lines by clip name, so a test can tell what a clip says. */
+const clips = (() => {
+  const app = loadApp();
+  const { talkLines } = app.load('core/owl-talk.ts');
+  const { practiceLines } = app.load('core/owl-practice.ts');
+  const { hashAudioText } = app.load('core/kokoro-audio-manifest.ts');
+  return Object.fromEntries([...talkLines(), ...practiceLines()].flatMap(x => [
+    [hashAudioText(`owl-en: ${x.en}`), x.en], [hashAudioText(`owl-vi: ${x.vi}`), x.vi]]));
+})();
+
+/** Her clips, the phone's voice and the microphone, faked: each line "plays" for 300 ms, and tests decide what is heard. */
+function fakeSpeech(mic, clips) {
   window.__said = [];
+  HTMLMediaElement.prototype.play = function () {
+    const text = clips[this.src.split('/').pop().split('.')[0]];
+    if (text) window.__said.push(text);
+    setTimeout(() => this.onplay?.({}), 0); setTimeout(() => this.onended?.({}), 300);
+    return Promise.resolve();
+  };
   const voice = { speaking: false, pending: false, paused: false, getVoices: () => [], addEventListener() {}, removeEventListener() {},
     cancel() {}, pause() {}, resume() {},
     speak(u) { window.__said.push(u.text); setTimeout(() => u.onstart?.({}), 0); setTimeout(() => u.onend?.({}), 300); } };
@@ -50,7 +66,7 @@ async function open(browser, base, { width = 375, height = 812, skin = 'halo', t
   browser.current = page;
   page.on('pageerror', e => page.errors.push(e.message));
   await page.setViewport({ width, height, isMobile: true, hasTouch: true });
-  await page.evaluateOnNewDocument(fakeSpeech, mic);
+  await page.evaluateOnNewDocument(fakeSpeech, mic, clips);
   if (phone) await page.evaluateOnNewDocument(fakePhoneModel);
   await page.evaluateOnNewDocument((skin, theme, locale, guide) => {
     const set = (k, v) => { if (localStorage.getItem(k) === null) localStorage.setItem(k, v); };
@@ -92,7 +108,12 @@ const checks = {
     const page = await open(b, base, { mic: false });
     await page.waitForFunction(() => window.__said.length > 0);
     await until(page, 'idle');
-    assert.equal((await page.evaluate(() => window.__said.join(' '))).replace(/\s+/g, ' '), await line(page), 'she says what is on the screen');
+    const said = await page.evaluate(() => window.__said);
+    const shown = `${await line(page)} ${await page.$eval('.owl-talk-meaning', e => e.textContent)}`;
+    assert.equal(said.length, 2, 'a greeting and a question');
+    assert.ok(said.every(x => shown.includes(x)), `she says what is on the screen: ${said.join(' | ')}`);
+    assert.match(said[0], /[à-ỹ]/i, 'she greets in Vietnamese while the meaning is shown');
+    assert.ok((await line(page)).endsWith(said[1]), 'and asks in English');
     for (let i = 0; i < 4; i++) {
       const before = await line(page);
       await page.tap('[data-hint]');

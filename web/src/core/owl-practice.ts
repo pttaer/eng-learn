@@ -3,7 +3,7 @@ import { markSentence, TutorTone } from './ai-tutor';
 import { Cefr, CEFR_ORDER } from './cefr';
 import type { Locale } from './i18n';
 import { isWithinReach } from './level-filter';
-import type { Line, OwlTurn, TalkPartner } from './owl-talk';
+import { inEnglish, joinLines, Line, OwlTurn, TalkPartner } from './owl-talk';
 import type { SerlErrorRecord } from './serl-gauntlet-engine';
 import { QUESTIONS, REPAIRS, Repair } from './tutor-bank';
 
@@ -15,7 +15,6 @@ const MAX_OWN = 3;
 const SEEN_KEY = 'eng_owl_fixed';
 
 const l = (en: string, vi: string): Line => ({ en, vi });
-const join = (a: Line, b: Line): Line => l(`${a.en} ${b.en}`, `${a.vi} ${b.vi}`);
 
 /** When each sentence was last put right. */
 function loadSeen(): Record<string, number> {
@@ -77,6 +76,25 @@ const SHOWN: Record<TutorTone, Line> = {
   snark: l('Fine, I will do it.', 'Thôi để cô làm cho.'),
 };
 const SAME = l('You have not changed anything yet.', 'Em chưa đổi chữ nào mà.');
+const GOOD: Record<TutorTone, Line> = {
+  gentle: l('I am so proud of you!', 'Cô tự hào về em lắm!'),
+  snark: l('I have nothing to say. How annoying.', 'Cô hết cái để chê rồi, bực ghê.'),
+};
+const HARD: Record<TutorTone, Line> = {
+  gentle: l('These are hard ones. We will try them again.', 'Mấy câu này khó mà. Mình gặp lại sau nha.'),
+  snark: l('They will come back, and so will I.', 'Mấy câu này sẽ quay lại, cô cũng vậy.'),
+};
+const scoreLine = (score: number, all: number): Line => l(`${score} out of ${all}.`, `Em sửa đúng ngay ${score}/${all} câu.`);
+const WHAT = l('What do you want to know?', 'Em thắc mắc chỗ nào?');
+
+/** Every line of the two exercises that never changes, for the recorded clips. */
+export const practiceLines = (): Line[] => [
+  ...Object.values(ASK_FIX).map(inEnglish), inEnglish(WHAT), SAME,
+  ...Object.values(YES).flat(), ...[SHOWN, GOOD, HARD].flatMap(x => Object.values(x)),
+  ...Array.from({ length: ROUND + 1 }, (_, score) => scoreLine(score, ROUND)),
+  ...REPAIRS.flatMap(x => [x.why, x.snark, hintFor(x.wrong, x.fixed)]),
+  ...QUESTIONS.map(x => x.a),
+];
 
 export class FixPartner implements TalkPartner {
   private at = 0;
@@ -92,7 +110,7 @@ export class FixPartner implements TalkPartner {
   open(): OwlTurn {
     this.tries = 0;
     return {
-      line: ASK_FIX[this.tone], mood: this.tone === 'snark' ? 'unimpressed' : 'curious', hints: [], done: false,
+      line: inEnglish(ASK_FIX[this.tone]), mood: this.tone === 'snark' ? 'unimpressed' : 'curious', hints: [], done: false,
       task: this.items[this.at].wrong, step: this.step,
     };
   }
@@ -108,7 +126,7 @@ export class FixPartner implements TalkPartner {
     if (++this.tries > 1) return this.reveal();
     const hint = hintFor(item.wrong, item.fixed);
     return {
-      line: verdict === 'unchanged' ? join(SAME, hint) : hint, mood: this.tone === 'snark' ? 'pout' : 'wink', hints: [], done: false,
+      line: verdict === 'unchanged' ? joinLines(SAME, hint) : hint, mood: this.tone === 'snark' ? 'pout' : 'wink', hints: [], done: false,
       task: text, step: this.step,
     };
   }
@@ -122,7 +140,7 @@ export class FixPartner implements TalkPartner {
   private explain(first: Line, mood: OwlTurn['mood']): OwlTurn {
     const item = this.items[this.at];
     return {
-      line: join(first, item.why), mood, hints: [], done: false,
+      line: joinLines(first, item.why), mood, hints: [], done: false,
       step: this.step, marked: { text: item.wrong, fixed: item.fixed }, pause: true,
     };
   }
@@ -131,10 +149,8 @@ export class FixPartner implements TalkPartner {
     if (++this.at < this.items.length) return this.open();
     const all = this.items.length;
     const good = this.score >= all - 1;
-    const said: Line = good
-      ? { gentle: l('I am so proud of you!', 'Cô tự hào về em lắm!'), snark: l('I have nothing to say. How annoying.', 'Cô hết cái để chê rồi, bực ghê.') }[this.tone]
-      : { gentle: l('These are hard ones. We will try them again.', 'Mấy câu này khó mà. Mình gặp lại sau nha.'), snark: l('They will come back, and so will I.', 'Mấy câu này sẽ quay lại, cô cũng vậy.') }[this.tone];
-    return { line: join(l(`${this.score} out of ${all}.`, `Em sửa đúng ngay ${this.score}/${all} câu.`), said), mood: good ? 'love' : 'hug', hints: [], done: true };
+    const said = (good ? GOOD : HARD)[this.tone];
+    return { line: joinLines(scoreLine(this.score, all), said), mood: good ? 'love' : 'hug', hints: [], done: true };
   }
 }
 
@@ -151,7 +167,7 @@ export class AskPartner implements TalkPartner {
   }
 
   open(): OwlTurn {
-    return { line: l('What do you want to know?', 'Em thắc mắc chỗ nào?'), mood: 'curious', done: false, ...this.choices() };
+    return { line: inEnglish(WHAT), mood: 'curious', done: false, ...this.choices() };
   }
 
   async answer(text: string): Promise<OwlTurn> {
