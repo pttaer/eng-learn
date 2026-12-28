@@ -56,10 +56,11 @@ test('WidgetBridge syncs cefr_level, guide_tier, reviews_count and serves starte
   const { WidgetBridge } = loadTs(path.join(SRC, 'core', 'widget-bridge.ts'), {
     './progression-engine': {
       ProgressionEngine: {
-        getInstance: () => ({ getState: () => ({ streak: 0, level: 1, quests: [] }) }),
+        getInstance: () => ({ getState: () => ({ streak: 0, level: 1 }) }),
         addXP: () => {},
       },
     },
+    './progress': { getToday: () => ({ tasks: [], left: 0 }) },
     '../utils/storage': {
       StorageManager: {
         loadState: () => mockState,

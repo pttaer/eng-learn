@@ -21,18 +21,19 @@ import { backStack } from '../core/back-stack';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { MotionEngine } from '../core/motion-engine';
 import { StorageManager } from '../utils/storage';
+import { getToday, TaskRoute } from '../core/progress';
 import { ProgressionEngine } from '../core/progression-engine';
+import { MistakeVault } from '../core/mistake-vault';
 import { NebulaCanvas } from '../core/perspective-canvas';
 import { ConstellationEngine } from './constellation-engine';
-import type { Cefr } from '../core/cefr';
 import { t } from '../core/i18n';
-import { getDiscoveryTier, renderWelcomeStarterBanner } from '../core/progressive-guide';
+import { getDiscoveryTier, renderWelcomeStarterBanner, unlockCoreTabsForToday } from '../core/progressive-guide';
 import { PlacementQuiz } from './placement-quiz';
 import { withPreservedScroll } from '../core/preserve-scroll';
 
 
 /** Rough length of one daily task, shown before the learner has done any. */
-const TASK_MINUTES: Partial<Record<RouteId, number>> = { sounds: 3, colloc: 3, vocab: 3, drills: 3, speak: 4, listen: 4, grammar: 4, read: 5, write: 5, mediate: 5 };
+const TASK_MINUTES: Partial<Record<TaskRoute, number>> = { mistakes: 2, sounds: 3, colloc: 3, vocab: 3, drills: 3, speak: 4, listen: 4, grammar: 4, read: 5, write: 5, mediate: 5 };
 
 export class SkillTreeView {
   private container: HTMLElement;
@@ -50,6 +51,10 @@ export class SkillTreeView {
       this.viewMode = 'deck';
     }
     window.addEventListener('learner-level-change', () => {
+      if (this.container.isConnected) this.render();
+    });
+    // The mistake sheet lies over this screen, so its tasks tick off underneath
+    ProgressionEngine.onProgressUpdate(() => {
       if (this.container.isConnected) this.render();
     });
     window.addEventListener('eng:guide-changed', () => {
@@ -213,96 +218,14 @@ export class SkillTreeView {
     return this.container;
   }
 
-  // Today's drills are counted from real review timestamps, dynamically scaled to learner's CEFR level.
   public getWorkout() {
-    const start = new Date().setHours(0, 0, 0, 0);
-    const done = { colloc: 0, writing: 0, speaking: 0, vocab: 0, grammar: 0, reading: 0, listen: 0 };
-    for (const [id, st] of Object.entries(StorageManager.loadState().cardStates)) {
-      if (!st || (st.lastReviewed ?? 0) < start) continue;
-      if (id.startsWith('colloc-')) done.colloc++;
-      else if (id.startsWith('writing-') || id.startsWith('write-')) done.writing++;
-      else if (id.startsWith('speaking-') || id.startsWith('speak-')) done.speaking++;
-      else if (id.startsWith('vocab-') || id.startsWith('saved-')) done.vocab++;
-      else if (id.startsWith('gram-')) done.grammar++;
-      else if (id.startsWith('read-') || id.startsWith('reading-') || id.startsWith('mine-')) done.reading++;
-      else if (id.startsWith('listen-') || id.startsWith('passage-')) done.listen++;
-    }
+    return getToday();
+  }
 
-    // Articles read to the end count too, not only word cards
-    done.reading += ProgressionEngine.activityToday('reading');
-
-    const level: Cefr = StorageManager.getLearnerLevel() || 'B2';
-    const profile = StorageManager.getOnboardingProfile();
-    if (profile && profile.goals.length > 0) {
-      const cardTarget = profile.pace === 'light' ? 5 : profile.pace === 'steady' ? 8 : 12;
-      const beginner = level === 'A1' || level === 'A2';
-      const speakTask = { route: 'speak' as RouteId, ok: done.speaking >= 1, label: t('tree.goal_task_speak', undefined, '1 Guided Speaking Take') };
-      const sounds = { route: 'sounds' as RouteId, ok: ProgressionEngine.activityToday('sounds') >= 1, label: t('tree.goal_task_sounds', undefined, '1 Sound & Pronunciation Drill') };
-      const phrases = { route: 'colloc' as RouteId, ok: done.colloc >= cardTarget, label: `${Math.min(done.colloc, cardTarget)}/${cardTarget} ${t('tree.task_colloc_reviewed', undefined, 'Collocations Reviewed')}` };
-      const goalTaskMap: Record<string, Array<{ route: RouteId; ok: boolean; label: string }>> = {
-        // Beginners warm up with sounds and phrases before they have to speak on their own
-        speaking: beginner ? [sounds, phrases, speakTask] : [speakTask, sounds],
-        listening: [
-          { route: 'listen' as RouteId, ok: done.listen >= 1, label: t('tree.goal_task_listen', undefined, '1 Natural Listening Pass') },
-          beginner
-            ? { route: 'drills' as RouteId, ok: ProgressionEngine.activityToday('drill') >= 1, label: t('tree.goal_task_drill', undefined, '1 short exercise') }
-            : { route: 'mediate' as RouteId, ok: ProgressionEngine.activityToday('mediation') >= 1, label: t('tree.goal_task_mediate', undefined, '1 Active Comprehension') },
-        ],
-        vocab: [
-          { route: 'vocab' as RouteId, ok: done.vocab >= cardTarget, label: `${Math.min(done.vocab, cardTarget)}/${cardTarget} ${t('tree.task_vocab_cards', undefined, 'Vocabulary Cards')}` },
-          phrases,
-        ],
-        reading_writing: [
-          { route: 'read' as RouteId, ok: done.reading >= 1, label: t('tree.goal_task_read', undefined, '1 Focused Reading Pass') },
-          { route: 'write' as RouteId, ok: done.writing >= 1, label: t('tree.goal_task_write', undefined, '1 Short Writing Practice') },
-        ],
-      };
-
-      const seenRoutes = new Set<RouteId>();
-      const personalized: Array<{ route: RouteId; ok: boolean; label: string }> = [];
-      for (const g of profile.goals) {
-        for (const item of goalTaskMap[g] ?? []) {
-          if (!seenRoutes.has(item.route) && personalized.length < 3) {
-            seenRoutes.add(item.route);
-            personalized.push(item);
-          }
-        }
-      }
-      if (personalized.length < 3 && !seenRoutes.has('colloc')) {
-        personalized.push(phrases);
-      }
-      return {
-        level,
-        personalized: true,
-        tasks: personalized,
-        left: personalized.filter(task => !task.ok).length,
-        next: personalized.find(task => !task.ok)?.route ?? ('tree' as RouteId),
-      };
-    }
-
-    const count = (route: 'vocab' | 'colloc', target: number) => ({
-      route: route as RouteId,
-      ok: done[route] >= target,
-      label: `${Math.min(done[route], target)}/${target} ${t(route === 'vocab' ? 'tree.task_vocab_cards' : 'tree.task_colloc_reviewed')}`,
-    });
-    const listen = { route: 'listen' as RouteId, ok: done.listen >= 1, label: t('tree.task_listen_one') };
-    const speak = { route: 'speak' as RouteId, ok: done.speaking >= 1, label: t('tree.task_speak_one') };
-    const grammar = { route: 'grammar' as RouteId, ok: done.grammar >= 1, label: t('tree.task_grammar_one') };
-    const read = { route: 'read' as RouteId, ok: done.reading >= 1, label: t('tree.task_read_one') };
-    const write = { route: 'write' as RouteId, ok: done.writing >= 1, label: t('tree.task_write_one') };
-
-    // Listening and speaking stay in every day; reading and writing grow with the level
-    const plans: Record<string, Array<{ route: RouteId; ok: boolean; label: string }>> = {
-      A1: [count('vocab', 8), listen, speak],
-      A2: [count('vocab', 8), count('colloc', 5), listen, speak],
-      B1: [count('vocab', 8), count('colloc', 8), grammar, listen, speak],
-      B2: [count('colloc', 10), listen, speak, read],
-      C1: [count('colloc', 12), read, speak, write],
-      C2: [count('colloc', 12), listen, speak, write],
-    };
-    const tasks = plans[level] ?? plans.C2;
-
-    return { level, personalized: false, tasks, left: tasks.filter(t => !t.ok).length, next: tasks.find(t => !t.ok)?.route ?? ('tree' as RouteId) };
+  /** Old mistakes open in a sheet over this screen; every other task has its own screen. */
+  private openTask(route: TaskRoute): void {
+    if (route === 'mistakes') MistakeVault.open();
+    else this.onNavigate?.(route);
   }
 
   public teardown(): void {
@@ -320,6 +243,9 @@ export class SkillTreeView {
 
   private renderWorkoutBanner(): string {
     const { tasks, left, level } = this.getWorkout();
+    if (tasks.length > 0 && left === 0) {
+      queueMicrotask(() => unlockCoreTabsForToday());
+    }
     const total = Math.max(1, tasks.length);
     const done = tasks.length - left;
     const current = tasks.findIndex(task => !task.ok);
@@ -384,8 +310,7 @@ export class SkillTreeView {
 
     // Partial credit: "4/10 cards" counts as 0.4 of a task
     const share = tasks.reduce((sum, task) => {
-      const m = /^(\d+)\/(\d+)/.exec(task.label);
-      return sum + (task.ok ? 1 : m ? Math.min(1, Number(m[1]) / Math.max(1, Number(m[2]))) : 0);
+      return sum + task.done / task.goal;
     }, 0) / total;
     const ring = 2 * Math.PI * 128;
     const rest = tasks.filter((task, i) => !task.ok && i !== current).map(task => task.label);
@@ -741,8 +666,8 @@ export class SkillTreeView {
       AudioSynthesizer.play('click');
       if (this.onNavigate) {
         const { next, left } = this.getWorkout(); // first unfinished drill
-        if (btn.classList.contains('is-next')) owlComesAlong(next, left);
-        this.onNavigate(next);
+        if (btn.classList.contains('is-next') && next !== 'mistakes') owlComesAlong(next, left);
+        this.openTask(next);
       }
     }));
 
@@ -750,10 +675,10 @@ export class SkillTreeView {
     this.container.querySelectorAll('.today-stop-btn').forEach(chip => {
       chip.addEventListener('click', (e) => {
         e.stopPropagation();
-        const route = (chip as HTMLElement).dataset.route as RouteId;
+        const route = (chip as HTMLElement).dataset.route as TaskRoute;
         if (route && this.onNavigate) {
           AudioSynthesizer.play('click');
-          this.onNavigate(route);
+          this.openTask(route);
         }
       });
     });

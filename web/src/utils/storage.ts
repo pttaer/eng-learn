@@ -101,7 +101,7 @@ export interface AppStorageState {
   };
   catProfiles?: Partial<Record<SkillId, CatAssessmentRecord>>;
   onboardingProfile?: OnboardingProfile;
-  /** Words saved by the learner that no built-in deck has, by card id. */
+  /** Words saved by the learner, by card id. Ids starting with 'saved-' are words no built-in deck has. */
   savedWords?: Record<string, SavedWord>;
   /** Cards remembered at the end of each study day, for the progress chart. */
   studyHistory?: StudyHistory;

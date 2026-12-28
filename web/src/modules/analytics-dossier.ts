@@ -2,17 +2,16 @@
  * Native SVG Learner Mastery Analytics Dashboard & SERL 2.0 Gauntlet Workbench
  * 
  * Features:
- * 1. 6-Axis CEFR Competency Radar (Reading, Writing, Listening, Speaking, Grammar, Mediation)
- *    rendered with native pure mathematical SVG <polygon> and concentric tiers (A1-C2).
+ * 1. 6-axis chart (Reading, Writing, Listening, Speaking, Grammar, Vocabulary) of the share of cards
+ *    remembered at the last review, drawn as a native SVG <polygon>. It is not a CEFR level.
  * 2. Cards remembered per day, and where the pace of the last two weeks leads in 30 days.
  * 3. Interactive SERL 2.0 Rehabilitation Micro-Drill Launcher.
  * 4. Zero third-party runtime charting dependencies (100% native SVG and CSS).
  */
 
-import { Cefr } from '../core/cefr';
+import { getSkillRecall, MIN_CARDS } from '../core/progress';
 import { SkillId, StorageManager } from '../utils/storage';
 import { FORECAST_DAYS, StudyForecast, countRemembered, forecastStudy } from '../core/study-history';
-import { SkillTreeEngine } from '../core/skill-tree-engine';
 import { SerlGauntletEngine, SerlErrorRecord, RehabMicroDrill } from '../core/serl-gauntlet-engine';
 import { icon } from '../utils/icons';
 import { escapeHtml } from '../utils/html';
@@ -33,7 +32,7 @@ export function getRadarAxes(): AxisDefinition[] {
     { id: 'listening', label: t('analytics.axis_listening', undefined, 'LISTENING'), sublabel: t('analytics.axis_listening_sub', undefined, 'Sounds & Comprehension'), skillId: 'listening', color: 'var(--accent-purple, #a855f7)' },
     { id: 'speaking', label: t('analytics.axis_speaking', undefined, 'SPEAKING'), sublabel: t('analytics.axis_speaking_sub', undefined, 'Rhythm & Fluency'), skillId: 'speaking', color: 'var(--good, #10b981)' },
     { id: 'grammar', label: t('analytics.axis_grammar', undefined, 'GRAMMAR'), sublabel: t('analytics.axis_grammar_sub', undefined, 'Sentence Structure'), skillId: 'grammar', color: 'var(--accent-blue, #6366f1)' },
-    { id: 'mediation', label: t('analytics.axis_mediation', undefined, 'MEDIATION'), sublabel: t('analytics.axis_mediation_sub', undefined, 'Tone & Paraphrasing'), skillId: 'writing', color: 'var(--accent-teal, #14b8a6)' }
+    { id: 'vocab', label: t('analytics.axis_vocab', undefined, 'VOCABULARY'), sublabel: t('analytics.axis_vocab_sub', undefined, 'Words & phrases'), skillId: 'vocab', color: 'var(--accent-crimson, #f43f5e)' }
   ];
 }
 
@@ -43,11 +42,8 @@ export const RADAR_AXES: AxisDefinition[] = [
   { id: 'listening', label: 'LISTENING', sublabel: 'Sounds & Comprehension', skillId: 'listening', color: 'var(--accent-purple, #a855f7)' },
   { id: 'speaking', label: 'SPEAKING', sublabel: 'Rhythm & Fluency', skillId: 'speaking', color: 'var(--good, #10b981)' },
   { id: 'grammar', label: 'GRAMMAR', sublabel: 'Sentence Structure', skillId: 'grammar', color: 'var(--accent-blue, #6366f1)' },
-  { id: 'mediation', label: 'MEDIATION', sublabel: 'Tone & Paraphrasing', skillId: 'writing', color: 'var(--accent-teal, #14b8a6)' }
+  { id: 'vocab', label: 'VOCABULARY', sublabel: 'Words & phrases', skillId: 'vocab', color: 'var(--accent-crimson, #f43f5e)' }
 ];
-
-/** Middle of the band pctToCefr() gives each level, for a skill the tree has no branch for. */
-const LEVEL_PCT: Record<Cefr, number> = { A1: 15, A2: 32, B1: 47, B2: 62, C1: 77, C2: 92 };
 
 export class AnalyticsDossier {
   private container: HTMLElement;
@@ -84,7 +80,12 @@ export class AnalyticsDossier {
   }
 
   private renderDashboard(): void {
-    const masteries = this.calculateBranchMasteries();
+    const recall = getSkillRecall(StorageManager.loadState().cardStates);
+    const masteries: Record<string, number> = {};
+    for (const axis of getRadarAxes()) {
+      const { pct } = recall[axis.skillId];
+      if (pct !== null) masteries[axis.id] = pct;
+    }
     const known = Object.values(masteries);
     const missing = getRadarAxes().filter(axis => masteries[axis.id] === undefined).map(axis => axis.label);
     const radarSvg = AnalyticsDossier.generateRadarSvg(masteries, 320);
@@ -117,9 +118,6 @@ export class AnalyticsDossier {
               <div>
                 <h2 style="margin: 2px 0 0; font-size: var(--font-h3); font-weight: 700;">${t('analytics.competency_radar')}</h2>
               </div>
-              ${known.length === 0 ? '' : `<div class="band-pill" style="background: var(--accent-gold-soft); border: none; padding: 4px 12px; border-radius: var(--radius-pill, 9999px); font-size: var(--font-body-compact); font-weight: 700; color: var(--accent-gold); white-space: nowrap; flex-shrink: 0;">
-                ${SkillTreeEngine.hasRecordedProgress() ? t('analytics.measured_label', undefined, 'Measured') : t('analytics.estimated_label', undefined, 'Estimated')} ${this.pctToCefr(Math.round(known.reduce((a, b) => a + b, 0) / known.length))}
-              </div>`}
             </div>
 
             ${known.length === 0 ? `<p style="margin: 0; font-size: var(--font-body); line-height: 1.5; color: var(--ink-secondary);">${t('analytics.no_data_yet', undefined, 'Finish a few lessons and your strengths will show here.')}</p>` : `${known.length < 3 ? '' : `<div class="radar-container" style="display: flex; justify-content: center; align-items: center; padding: 8px 0;">
@@ -129,16 +127,16 @@ export class AnalyticsDossier {
             <!-- Axis Readout Badges -->
             ${known.length === 0 ? '' : `<div class="radar-axis-readouts" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; margin-top: 14px; border-top: 1px solid var(--border-hairline, rgba(255,255,255,0.08)); padding-top: 12px;">
               ${getRadarAxes().filter(axis => masteries[axis.id] !== undefined).map(axis => {
-      const val = masteries[axis.id];
       return `
                   <div class="axis-pill-item" style="display: flex; flex-direction: column; gap: 6px; background: var(--bg-surface-sunk); padding: 6px 8px; border-radius: 8px;">
                     <span style="font-size: var(--font-kicker); color: var(--ink-muted, #94a3b8); font-weight: 600; letter-spacing: 0; overflow-wrap: normal; word-break: normal;">${axis.label}</span>
-                    <span style="font-size: var(--font-body-compact); font-weight: 700; color: ${axis.color};">${val === undefined ? `<span style="font-weight: 500; color: var(--ink-secondary);">${t('analytics.no_data', undefined, 'No data yet')}</span>` : `${val}% <small style="font-size: var(--font-kicker); opacity: 0.7;">(${this.pctToCefr(val)})</small>`}</span>
+                    <span style="font-size: var(--font-body-compact); font-weight: 700; color: ${axis.color};">${recall[axis.skillId].remembered}/${recall[axis.skillId].reviewed}</span>
                   </div>
                 `;
     }).join('')}
             </div>
-            ${missing.length ? `<p class="analytics-missing">${t('analytics.no_data', undefined, 'No data yet')}: ${missing.join(', ')}</p>` : ''}`}
+            <p class="analytics-missing">${t('analytics.recall_note', { n: MIN_CARDS })}</p>
+            ${missing.length ? `<p class="analytics-missing">${t('analytics.not_enough')}: ${missing.join(', ')}</p>` : ''}`}
           </div>
 
           <div class="analytics-card trajectory-card" style="background: var(--bg-surface, #0f172a); border: 1px solid var(--border-hairline); border-radius: 12px; padding: 16px;">
@@ -368,52 +366,18 @@ export class AnalyticsDossier {
     }, 1600);
   }
 
-  /** Only skills with real evidence: practice in that skill, or the skill check. The rest are left out. */
-  private calculateBranchMasteries(): Record<string, number> {
-    const masteries: Record<string, number> = {};
-    const state = StorageManager.loadState() as any;
-    const practised = Object.keys(state.treeProgress || {});
-    const checked = (state.skillProfileHistory || []).length > 0;
-    const axes = getRadarAxes();
-    for (const axis of axes) {
-      const branchId = axis.id as any;
-      let branchSum = 0;
-      let count = 0;
-      const allNodes = SkillTreeEngine.getAllNodes();
-      for (const node of allNodes) {
-        if (node.branchId === branchId) {
-          branchSum += SkillTreeEngine.getNodeMasteryPct(node.id);
-          count++;
-        }
-      }
-      const hasEvidence = checked || allNodes.some(n => n.branchId === branchId && practised.includes(n.id));
-      if (!hasEvidence) continue;
-      masteries[axis.id] = count > 0 ? Math.round(branchSum / count) : LEVEL_PCT[StorageManager.getSkillLevel(axis.skillId)];
-    }
-    return masteries;
-  }
-
-  private pctToCefr(pct: number): Cefr {
-    if (pct >= 85) return 'C2';
-    if (pct >= 70) return 'C1';
-    if (pct >= 55) return 'B2';
-    if (pct >= 40) return 'B1';
-    if (pct >= 25) return 'A2';
-    return 'A1';
-  }
-
   // =========================================================================
   // STATIC SVG GENERATORS (NATIVE MATHEMATICAL SVG, ZERO EXTERNAL LIBS)
   // =========================================================================
 
   /**
-   * Generates a 6-Axis CEFR Hexagonal Competency Radar SVG string
+   * Generates the 6-axis hexagonal chart of cards remembered, 0-100%
    */
   public static generateRadarSvg(masteries: Record<string, number>, size = 320): string {
     const cx = size / 2;
     const cy = size / 2;
     const R = size * 0.38;
-    const tiers = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+    const tiers = ['20%', '40%', '60%', '80%', '100%'];
     const axes = getRadarAxes();
     const totalAxes = axes.length; // 6
 
@@ -430,7 +394,7 @@ export class AnalyticsDossier {
         ringPoints.push(`${x.toFixed(1)},${y.toFixed(1)}`);
       }
       ringsHtml += `
-        <polygon points="${ringPoints.join(' ')}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="0.8" stroke-dasharray="2,3" />
+        <polygon points="${ringPoints.join(' ')}" fill="none" stroke="var(--border-subtle)" stroke-width="0.8" stroke-dasharray="2,3" />
         ${index < 2 ? '' : `<text x="${cx + 6}" y="${(cy - r + 3).toFixed(1)}" font-size="10" font-weight="600" fill="var(--ink-muted, #94a3b8)" stroke="var(--surface-card)" stroke-width="3" paint-order="stroke">${tier}</text>`}
       `;
     });
@@ -446,7 +410,7 @@ export class AnalyticsDossier {
       const axis = axes[i];
 
       spokesHtml += `
-        <line x1="${cx}" y1="${cy}" x2="${outerX.toFixed(1)}" y2="${outerY.toFixed(1)}" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+        <line x1="${cx}" y1="${cy}" x2="${outerX.toFixed(1)}" y2="${outerY.toFixed(1)}" stroke="var(--border-subtle)" stroke-width="1" />
         <text x="${labelX.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="700" fill="${axis.color}">
           ${axis.label}
         </text>
@@ -459,22 +423,13 @@ export class AnalyticsDossier {
     for (let i = 0; i < totalAxes; i++) {
       const theta = (2 * Math.PI * i) / totalAxes - Math.PI / 2;
       const axis = axes[i];
-      const val = axis.id in masteries ? Math.max(10, Math.min(100, masteries[axis.id])) : 0;
+      const val = masteries[axis.id];
+      if (val === undefined) continue; // not measured is not zero
       const r = R * (val / 100);
       const px = cx + r * Math.cos(theta);
       const py = cy + r * Math.sin(theta);
       masteryPoints.push(`${px.toFixed(1)},${py.toFixed(1)}`);
       dotsHtml.push(`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4" fill="${axis.color}" stroke="var(--bg-canvas, #080a0f)" stroke-width="1.5" />`);
-    }
-
-    // 4. Target Band 7.5 Polygon (Overlay at 75% uniform)
-    const targetPoints: string[] = [];
-    for (let i = 0; i < totalAxes; i++) {
-      const theta = (2 * Math.PI * i) / totalAxes - Math.PI / 2;
-      const r = R * 0.75;
-      const px = cx + r * Math.cos(theta);
-      const py = cy + r * Math.sin(theta);
-      targetPoints.push(`${px.toFixed(1)},${py.toFixed(1)}`);
     }
 
     return `
@@ -483,8 +438,6 @@ export class AnalyticsDossier {
           ${ringsHtml}
           ${spokesHtml}
         </g>
-        <!-- Target Band 7.5 Reference Polygon -->
-        <polygon points="${targetPoints.join(' ')}" fill="none" stroke="rgba(245, 158, 11, 0.4)" stroke-width="1.5" stroke-dasharray="4,4" />
         <!-- Actual Mastery Polygon -->
         <polygon points="${masteryPoints.join(' ')}" fill="var(--accent-gold-soft)" stroke="var(--accent-gold)" stroke-width="2.5" />
         <g class="radar-dots">

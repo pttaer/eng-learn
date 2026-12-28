@@ -22,26 +22,40 @@ test('both streaks agree after practising, whichever side is touched first', () 
   }
 });
 
-test('planner quests are translated by action, not by index', () => {
-  const app = loadApp();
-  const { questKey } = app.load('core/progression-engine.ts');
-  assert.equal(questKey('quest_goap_act_mistake_blitz_2'), 'quest.act_mistake_blitz');
-  assert.equal(questKey('srs_daily'), 'quest.srs_daily');
+const DAY = 86_400_000;
+const card = (id, ago, repetitions = 1) => ({ cardId: id, repetitions, interval: 1, easeFactor: 2.5, lastReviewed: Date.now() - ago, dueDate: Date.now() + DAY, totalReviews: 1, totalLapses: 0 });
+const learner = (cards, extra = {}) => loadApp({ storage: {
+  STARK_ENG_STATE: { version: 4, learnerLevel: 'A1', placementDone: true, cardStates: Object.fromEntries(cards.map(x => [x.cardId, x])) }, ...extra,
+} });
+
+test('today is counted from real reviews, and Undo takes a card back out', () => {
+  const app = learner([card('vocab-a1', 0), card('vocab-a2', 0), card('vocab-a3', 2 * DAY)]);
+  const { getToday } = app.load('core/progress.ts');
+  const { StorageManager } = app.load('utils/storage.ts');
+  assert.equal(getToday().tasks[0].done, 2);
+  StorageManager.undoReview('vocab-a2', undefined);
+  assert.equal(getToday().tasks[0].done, 1);
 });
 
-test('every planner quest can be completed by a category some screen records', () => {
-  const fs = require('node:fs');
-  const path = require('node:path');
-  const src = path.join(__dirname, '..', 'src');
-  const recorded = new Set();
-  const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).forEach((e) => {
-    const p = path.join(dir, e.name);
-    if (e.isDirectory()) return e.name === 'assets' ? undefined : walk(p);
-    if (!p.endsWith('.ts')) return;
-    for (const m of fs.readFileSync(p, 'utf8').matchAll(/recordActivity\('([a-z_]+)'|activity: \['([a-z_]+)'/g)) recorded.add(m[1] || m[2]);
-  });
-  walk(src);
-  for (const [quest, categories] of Object.entries({
-    mistake_blitz: ['mistake', 'serl'], weakness_drill: ['drill'], listening_traps: ['listening', 'sounds', 'speech'],
-  })) assert.ok(categories.some((c) => recorded.has(c)), `${quest}: nothing records ${categories.join('/')}`);
+test('study time changes how many cards a day asks for', () => {
+  const goal = (minutes) => learner([], { eng_daily_time_budget: String(minutes) }).load('core/progress.ts').getToday().tasks[0].goal;
+  assert.deepEqual([10, 15, 30, 60].map(goal), [3, 5, 8, 12]);
+});
+
+test('a skill is measured from its own cards, can go down, and stays unknown with too few', () => {
+  const cards = [1, 2, 3, 4, 5].map(i => card(`listen-${i}`, 0, i > 1 ? 1 : 0));
+  const { getSkillRecall, weakestSkill } = learner([...cards, card('gram-1', 0)]).load('core/progress.ts');
+  const recall = getSkillRecall();
+  assert.equal(recall.listening.pct, 80);
+  assert.equal(recall.grammar.pct, null);
+  assert.equal(recall.vocab.pct, null);
+  assert.equal(weakestSkill(), 'listening');
+});
+
+test('Miss Owl reports the same numbers as Today', () => {
+  const app = learner([card('listen-1', 0)]);
+  const { getToday, progressAnswer, learnerFacts } = app.load('core/progress.ts');
+  const { tasks, left } = getToday();
+  assert.match(progressAnswer().vi, new RegExp(`${tasks.length - left}/${tasks.length}`));
+  assert.ok(learnerFacts().includes(progressAnswer().en));
 });

@@ -12,7 +12,7 @@ const storageTs = fs.readFileSync(path.join(__dirname, '../src/utils/storage.ts'
 // 1. Hub title bar: streak pill in '🔥 <N>d' format, fed by ProgressionEngine
 const iosHubsTs = fs.readFileSync(path.join(__dirname, '../src/modules/ios-hubs.ts'), 'utf8');
 assert(iosHubsTs.includes('ios-hub-streak-pill'), 'ios-hubs.ts must render the streak pill');
-assert(iosHubsTs.includes("icon('flame'") && iosHubsTs.includes('${streak}d'), 'ios-hubs.ts must render streak as flame icon + "<N>d"');
+assert(iosHubsTs.includes("icon('flame'") && iosHubsTs.includes("t('widget.compact_streak'"), 'ios-hubs.ts must render streak as flame icon + localized days');
 assert(iosHubsTs.includes('ProgressionEngine.getState().streak'), 'ios-hubs.ts must derive streak from ProgressionEngine');
 console.log('✓ Suite 1: Streak pill (🔥 <N>d) verified in ios-hubs.ts');
 

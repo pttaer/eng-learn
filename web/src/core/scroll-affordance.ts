@@ -138,11 +138,17 @@ export class ScrollAffordance {
     '.ie-nav-tabs'
   ];
 
+  private static readonly CANDIDATES_SELECTOR = ScrollAffordance.CANDIDATES.join(',');
+
   public static scan(root: HTMLElement = document.body): void {
-    ScrollAffordance.CANDIDATES.forEach(sel => {
-      root.querySelectorAll<HTMLElement>(sel).forEach(el => {
+    const sel = ScrollAffordance.CANDIDATES_SELECTOR;
+    if (root.matches?.(sel) && root.dataset.hasScrollArrows !== 'true') {
+      ScrollAffordance.attach(root);
+    }
+    root.querySelectorAll<HTMLElement>(sel).forEach(el => {
+      if (el.dataset.hasScrollArrows !== 'true') {
         ScrollAffordance.attach(el);
-      });
+      }
     });
   }
 
@@ -154,16 +160,44 @@ export class ScrollAffordance {
     }
     ScrollAffordance.observerInitialized = true;
 
+    let scanRafId: number | null = null;
+    let scanFullBody = false;
+    const pendingRoots = new Set<HTMLElement>();
+
+    const flushScan = () => {
+      scanRafId = null;
+      if (scanFullBody) {
+        scanFullBody = false;
+        pendingRoots.clear();
+        ScrollAffordance.scan(document.body);
+        return;
+      }
+      const roots = Array.from(pendingRoots);
+      pendingRoots.clear();
+      for (const root of roots) {
+        if (!root.isConnected) continue;
+        // Skip roots already inside another queued root in this same frame
+        if (roots.some(other => other !== root && other.isConnected && other.contains(root))) continue;
+        ScrollAffordance.scan(root);
+      }
+    };
+
     const observer = new MutationObserver((mutations) => {
-      let shouldScan = false;
       for (const m of mutations) {
-        if (m.addedNodes.length > 0) {
-          shouldScan = true;
-          break;
+        for (let i = 0; i < m.addedNodes.length; i++) {
+          const node = m.addedNodes[i];
+          if (node.nodeType !== 1) continue;
+          if (!scanFullBody) {
+            pendingRoots.add(node as HTMLElement);
+            if (pendingRoots.size > 32) {
+              scanFullBody = true;
+              pendingRoots.clear();
+            }
+          }
         }
       }
-      if (shouldScan) {
-        requestAnimationFrame(() => ScrollAffordance.scan(document.body));
+      if ((scanFullBody || pendingRoots.size > 0) && scanRafId === null) {
+        scanRafId = requestAnimationFrame(flushScan);
       }
     });
 

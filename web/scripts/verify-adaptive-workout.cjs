@@ -168,11 +168,12 @@ assert(!formatted.includes('file:///E:/test'), 'formatTask link stripping failed
 assert(formatted.includes('bài này'), 'formatTask link text retention failed');
 console.log('  ✓ formatTask markdown cleaning verified');
 
-// 7. Verify source code integration in skill-tree-view.ts and mission-log.ts
+// 7. Verify source code integration in progress.ts, skill-tree-view.ts and mission-log.ts
+const progressCode = fs.readFileSync(path.join(__dirname, '..', 'src', 'core', 'progress.ts'), 'utf8');
 const treeCode = fs.readFileSync(path.join(__dirname, '..', 'src', 'modules', 'skill-tree-view.ts'), 'utf8');
-assert(treeCode.includes('StorageManager.getLearnerLevel()'), 'skill-tree-view.ts must query learner level');
-assert(/(case 'A1':|\bA1: \[)/.test(treeCode), 'skill-tree-view.ts must handle A1 tier');
-assert(/(case 'B2':|\bB2: \[)/.test(treeCode), 'skill-tree-view.ts must handle B2 tier');
+assert(progressCode.includes('StorageManager.getLearnerLevel()'), 'progress.ts must query learner level');
+assert(/(case 'A1':|\bA1: \[)/.test(progressCode), 'progress.ts must handle A1 tier');
+assert(/(case 'B2':|\bB2: \[)/.test(progressCode), 'progress.ts must handle B2 tier');
 assert(treeCode.includes('btn-continue-workout') && /const \{ next\b[^}]*\} = this\.getWorkout\(\)/.test(treeCode), 'the Today button must open the first unfinished task');
 assert(treeCode.includes('today-stop-btn') && treeCode.includes('dataset.route'), 'Today stops must open their own task');
 

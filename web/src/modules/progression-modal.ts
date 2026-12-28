@@ -1,13 +1,14 @@
 /**
  * RPG PROGRESSION MODAL
  * Glassmorphic HUD modal displaying player Level badge, XP bar to next rank,
- * streak flame counter, and 3 daily quest directives checklist.
+ * streak flame counter, and today's tasks.
  * Subscribes dynamically to ProgressionEngine for live reactive updates.
  */
 
 import { icon } from '../utils/icons';
 import { illustration } from '../utils/illustrations';
-import { ProgressionEngine, ProgressionState, LevelInfo, questKey } from '../core/progression-engine';
+import { ProgressionEngine, ProgressionState, LevelInfo } from '../core/progression-engine';
+import { getToday } from '../core/progress';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { achievementsHtml } from '../core/achievements-card';
 import { t } from '../core/i18n';
@@ -92,8 +93,9 @@ export class ProgressionModal {
   private updateCardContent(state: ProgressionState, info: LevelInfo): void {
     if (!this.overlay) return;
 
-    const completedQuests = state.quests.filter(q => q.completed).length;
-    const allCompleted = completedQuests === state.quests.length;
+    const { tasks, left } = getToday();
+    const completed = tasks.length - left;
+    const allCompleted = left === 0;
 
     this.overlay.innerHTML = `
       <div class="progression-modal-card" style="max-height: calc(100dvh - 32px); box-sizing: border-box;">
@@ -154,7 +156,7 @@ export class ProgressionModal {
               ${t('rpg.daily_quests', undefined, 'DAILY QUEST DIRECTIVES')}
             </div>
             <div class="progression-quests-status-badge ${allCompleted ? 'all-done' : ''}">
-              ${t('rpg.completed_status', { completed: completedQuests, total: state.quests.length }, `${completedQuests} / ${state.quests.length} COMPLETED`)}
+              ${t('rpg.completed_status', { completed, total: tasks.length }, `${completed} / ${tasks.length} COMPLETED`)}
             </div>
           </div>
 
@@ -165,31 +167,24 @@ export class ProgressionModal {
           ` : ''}
 
           <div class="progression-quest-list">
-            ${state.quests.map((quest) => {
-              const target = Number.isFinite(quest.target) && quest.target > 0 ? quest.target : 1;
-              const current = Number.isFinite(quest.current) ? quest.current : 0;
-              const pct = Math.min(100, Math.max(0, Math.round((current / target) * 100)));
-              return `
-                <div class="progression-quest-card ${quest.completed ? 'quest-completed' : ''}" data-quest-id="${quest.id}">
-                  <div class="quest-status-icon" aria-hidden="true">
-                    ${quest.completed ? '✓' : '○'}
-                  </div>
-                  <div class="quest-info">
-                    <div class="quest-title-row">
-                      <span class="quest-title">${t(questKey(quest.id) + '_title', undefined, quest.title)}</span>
-                      <span class="quest-reward-pill">+${quest.xpReward} XP</span>
-                    </div>
-                    <div class="quest-desc">${t(questKey(quest.id) + '_desc', undefined, quest.description)}</div>
-                    <div class="quest-progress-bar-row">
-                      <div class="quest-progress-track">
-                        <div class="quest-progress-fill" style="width: ${pct}%;"></div>
-                      </div>
-                      <span class="quest-progress-text font-mono">${quest.current}/${quest.target}</span>
-                    </div>
-                  </div>
+            ${tasks.map(task => `
+              <div class="progression-quest-card ${task.ok ? 'quest-completed' : ''}">
+                <div class="quest-status-icon" aria-hidden="true">
+                  ${task.ok ? '✓' : '○'}
                 </div>
-              `;
-            }).join('')}
+                <div class="quest-info">
+                  <div class="quest-title-row">
+                    <span class="quest-title">${task.label}</span>
+                  </div>
+                  ${task.goal > 1 ? `
+                  <div class="quest-progress-bar-row">
+                    <div class="quest-progress-track">
+                      <div class="quest-progress-fill" style="width: ${Math.round((task.done / task.goal) * 100)}%;"></div>
+                    </div>
+                  </div>` : ''}
+                </div>
+              </div>
+            `).join('')}
           </div>
         </div>
         </div>

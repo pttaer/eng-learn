@@ -34,17 +34,14 @@ assert.ok(engineSource.includes('eng_progression_v1'), 'ProgressionEngine must u
 // Verify Level Formula: Math.floor(Math.sqrt(xp / 100)) + 1
 assert.ok(engineSource.includes('Math.floor(Math.sqrt(') && engineSource.includes('/ 100)) + 1'), 'ProgressionEngine must implement Level formula floor(sqrt(xp / 100)) + 1');
 
-// Verify 3 Daily Quests
-assert.ok(engineSource.includes('DEFAULT_DAILY_QUESTS'), 'DEFAULT_DAILY_QUESTS must be defined');
-assert.ok(engineSource.includes('quest_srs_colloc'), 'Must include SRS/Collocations quest');
-assert.ok(engineSource.includes('quest_copywork'), 'Must include Franklin Copywork quest');
-assert.ok(engineSource.includes('quest_studio_drill'), 'Must include Studio Drill quest');
+// The sheet shows the same tasks as Today
+assert.ok(modalSource.includes('getToday()'), 'Modal must read its tasks from progress.ts');
 
 // Verify ProgressionModal structure
 assert.ok(modalSource.includes('progression-modal-overlay'), 'Modal must use progression-modal-overlay');
 assert.ok(modalSource.includes('progression-level-badge'), 'Modal must render progression-level-badge');
 assert.ok(modalSource.includes('progression-xp-fill'), 'Modal must render progression-xp-fill bar');
-assert.ok(modalSource.includes('progression-quest-list'), 'Modal must render quest list');
+assert.ok(modalSource.includes('progression-quest-list'), 'Modal must render the task list');
 assert.ok(modalSource.includes('btn-modal-close') || modalSource.includes('progression-btn-close'), 'Modal must include close button');
 
 // Verify Me Hub & HeaderHUD Progression Hook
@@ -135,44 +132,17 @@ let mockState = {
   streak: 0,
   lastActiveDate: '',
   lastQuestDate: '2026-10-01',
-  quests: [
-    { id: 'quest_srs_colloc', title: 'Lexicon & SRS Drill', description: 'Review 15 cards', current: 0, target: 15, xpReward: 50, completed: false, category: 'srs' },
-    { id: 'quest_copywork', title: 'Franklin Copywork', description: 'Complete 1 copywork', current: 0, target: 1, xpReward: 75, completed: false, category: 'copywork' },
-    { id: 'quest_studio_drill', title: 'Studio Drill', description: 'Complete 1 drill', current: 0, target: 1, xpReward: 75, completed: false, category: 'studio' }
-  ]
 };
 
-// Activity 1: SRS Reviews
-for (let i = 0; i < 15; i++) {
-  mockState.quests[0].current += 1;
-}
-assert.strictEqual(mockState.quests[0].current, 15, 'SRS Quest reached target 15');
-mockState.quests[0].completed = true;
-mockState.xp += mockState.quests[0].xpReward;
-assert.strictEqual(mockState.xp, 50, 'State gained 50 XP from quest 1');
-assert.strictEqual(calcLevel(mockState.xp), 1, 'Still Level 1 at 50 XP');
-
-// Activity 2: Copywork session
-mockState.quests[1].current += 1;
-mockState.quests[1].completed = true;
-mockState.xp += mockState.quests[1].xpReward;
-assert.strictEqual(mockState.xp, 125, 'State has 125 XP (50 + 75)');
+mockState.xp += 125;
 assert.strictEqual(calcLevel(mockState.xp), 2, 'Promoted to Level 2 at 125 XP!');
-
-// Activity 3: Studio session
-mockState.quests[2].current += 1;
-mockState.quests[2].completed = true;
-mockState.xp += mockState.quests[2].xpReward;
-assert.strictEqual(mockState.xp, 200, 'State has 200 XP');
-assert.strictEqual(mockState.quests.every(q => q.completed), true, 'All 3 quests completed');
 
 // Serialize and Deserialize check
 localStorage.setItem('eng_progression_v1', JSON.stringify(mockState));
 const stored = JSON.parse(localStorage.getItem('eng_progression_v1'));
-assert.strictEqual(stored.xp, 200, 'Stored XP is 200');
-assert.strictEqual(stored.quests.length, 3, 'Stored 3 quests');
+assert.strictEqual(stored.xp, 125, 'Stored XP is 125');
 
-console.log('✅ Progression state simulation, quest completion, and localStorage serialization verified.\n');
+console.log('✅ Progression state simulation and localStorage serialization verified.\n');
 
 console.log('================================================================');
 console.log('🎉 ALL ENG-44 PROGRESSION VERIFICATION TESTS PASSED (100% COMPLIANT)');

@@ -352,7 +352,6 @@ html[data-motion="reduce"] .dossier-workspace {
   transition: transform var(--duration-fast) var(--ease-snappy), box-shadow var(--duration-fast);
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  backdrop-filter: blur(12px);
 }
 
 @media (hover: hover){
@@ -3019,7 +3018,7 @@ html[data-motion="reduce"] .dossier-workspace {
 .quest-title {
   font-size: var(--font-body-compact);
   font-weight: 700;
-  color: #ffffff;
+  color: var(--ink-primary);
 }
 
 .quest-completed .quest-title {
@@ -3593,7 +3592,6 @@ html[data-motion="reduce"] .dossier-workspace {
   align-items: center;
   text-align: center;
   gap: 20px;
-  backdrop-filter: blur(16px);
   animation: blitzCardFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -3652,19 +3650,6 @@ html[data-motion="reduce"] .dossier-workspace {
   border: 1px solid #22c55e;
   padding: 4px 12px;
   border-radius: 4px;
-  animation: recordGlowPulse 1.8s infinite ease-in-out;
-}
-
-@keyframes recordGlowPulse {
-
-  0%,
-  100% {
-    box-shadow: none;
-  }
-
-  50% {
-    box-shadow: none;
-  }
 }
 
 .blitz-ready-title,

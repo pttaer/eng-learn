@@ -4,7 +4,8 @@
  * Communicates via window.AndroidWidgetBridge injected by MainActivity.java.
  */
 
-import { ProgressionEngine, questKey } from './progression-engine';
+import { getToday } from './progress';
+import { ProgressionEngine } from './progression-engine';
 import { StorageManager } from '../utils/storage';
 import { SRSEngine } from './srs-engine';
 import { I18n, LOCALE_EVENT } from './i18n';
@@ -12,9 +13,7 @@ import { NotificationCatalog } from './notification-catalog';
 import { getDiscoveryTier } from './progressive-guide';
 import { getAppSkin } from './app-skin';
 import { AccentThemeManager } from './accent-theme';
-import collocationsData from '../assets/data/collocations.json';
-import lexiconData from '../assets/data/lexicon-dictionary.json';
-import { wordForCard } from './saved-words';
+import { wordForCard, ensureDeckIndex } from './saved-words';
 
 declare global {
   interface Window {
@@ -65,7 +64,6 @@ export interface WidgetPayload {
   quests?: {
     title: string;
     completed: boolean;
-    xp: number;
     category: string;
   }[];
 }
@@ -236,17 +234,40 @@ const STARTER_WORDS: WidgetCustomWord[] = [
   }
 ];
 
-const COLLOC_MAP = new Map<string, any>();
-for (const item of (collocationsData as any[])) {
-  if (item && item.id) COLLOC_MAP.set(item.id, item);
-}
-
-const LEX_DICT = (lexiconData || {}) as Record<string, any>;
-
 export class WidgetBridge {
   private static instance: WidgetBridge | null = null;
   private lastSyncTime: number = 0;
   private lastWord?: WidgetCustomWord;
+  private collocationMap: Map<string, any> | null = null;
+  private lexiconDict: Record<string, any> | null = null;
+  private dataLoadPromise: Promise<void> | null = null;
+
+  private ensureDataLoaded(): void {
+    if (this.collocationMap && this.lexiconDict) return;
+    if (this.dataLoadPromise) return;
+    this.dataLoadPromise = Promise.all([
+      import('../assets/data/collocations.json'),
+      import('../assets/data/lexicon-dictionary.json'),
+      typeof ensureDeckIndex === 'function' ? ensureDeckIndex().catch(() => undefined) : Promise.resolve(),
+    ])
+      .then(([collocMod, lexMod]) => {
+        const map = new Map<string, any>();
+        const list = (collocMod as any).default ?? collocMod;
+        if (Array.isArray(list)) {
+          for (const item of list) {
+            if (item && item.id) map.set(item.id, item);
+          }
+        }
+        this.collocationMap = map;
+        this.lexiconDict = ((lexMod as any).default ?? lexMod ?? {}) as Record<string, any>;
+        this.lastSyncTime = 0;
+        this.sync(this.lastWord);
+      })
+      .catch((err) => {
+        this.dataLoadPromise = null;
+        console.warn('[WidgetBridge] Failed to load dictionary data:', err);
+      });
+  }
 
   public static getInstance(): WidgetBridge {
     if (!WidgetBridge.instance) {
@@ -360,10 +381,12 @@ export class WidgetBridge {
           return (a[1].repetitions || 0) - (b[1].repetitions || 0);
         });
 
+      const collocMap = this.collocationMap;
+      const lexDict = this.lexiconDict;
       for (const [cardId] of sortedCards) {
         if (queue.length >= 15) break;
-        if (COLLOC_MAP.has(cardId)) {
-          const c = COLLOC_MAP.get(cardId);
+        if (collocMap && collocMap.has(cardId)) {
+          const c = collocMap.get(cardId);
           const w = c.phrase || '';
           const vn = (c.vietnamese || '').trim();
           const def = (c.meaning || c.category || '').trim();
@@ -385,7 +408,7 @@ export class WidgetBridge {
         } else {
           // Vocabulary cards and saved words; other cards (grammar, listening) have no word
           const rawWord = (cardId.startsWith('lex-') ? cardId.slice(4).replace(/-/g, ' ') : wordForCard(cardId) ?? '').trim().toLowerCase();
-          const lexEntry = rawWord ? LEX_DICT[rawWord] ?? saved[cardId] : undefined;
+          const lexEntry = rawWord ? (lexDict ? lexDict[rawWord] : undefined) ?? saved[cardId] : undefined;
           if (lexEntry) {
             const w = lexEntry.word || rawWord;
             const def = (lexEntry.definition || '').trim();
@@ -470,30 +493,16 @@ export class WidgetBridge {
       let level = 1;
       let completedQuests = 0;
       let questsLeft = 3;
-      let questItems: { title: string; completed: boolean; xp: number; category: string }[] = [];
+      let questItems: { title: string; completed: boolean; category: string }[] = [];
 
       try {
         const prog = ProgressionEngine.getInstance().getState();
         streak = prog.streak;
         level = prog.level || 1;
-        completedQuests = prog.quests.filter(q => q.completed).length;
-        questsLeft = prog.quests.filter(q => !q.completed).length;
-        if (prog.quests && Array.isArray(prog.quests)) {
-          questItems = prog.quests.map(q => {
-            let localizedTitle = q.title;
-            try {
-              localizedTitle = I18n.t(`${questKey(q.id)}_title`, undefined, q.title);
-            } catch {
-              localizedTitle = q.title;
-            }
-            return {
-              title: localizedTitle,
-              completed: !!q.completed,
-              xp: q.xpReward || 50,
-              category: q.category || 'studio'
-            };
-          });
-        }
+        const { tasks, left } = getToday();
+        questsLeft = left;
+        completedQuests = tasks.length - left;
+        questItems = tasks.map(task => ({ title: task.label, completed: task.ok, category: task.route }));
       } catch {
         streak = StorageManager.getStreak();
       }
@@ -522,6 +531,10 @@ export class WidgetBridge {
       const reviewsCount = appState.totalCardsReviewed || 0;
       const guideTier = getDiscoveryTier();
       const useStarterPool = guideTier === 1 && (cefrLevel === 'A1' || cefrLevel === 'A2' || cefrLevel === 'B1');
+
+      if ((!this.collocationMap || !this.lexiconDict) && Object.keys(appState.cardStates || {}).length > 0) {
+        this.ensureDataLoaded();
+      }
 
       const personalizedQueue = this.getPersonalizedWordsQueue(isVi, useStarterPool);
       if (customWord && customWord.word) {

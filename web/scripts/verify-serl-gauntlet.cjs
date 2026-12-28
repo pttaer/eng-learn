@@ -157,7 +157,7 @@ console.log('✓ Lapse penalty verified: wrong answer resets streak to 0 and inc
 // 4. Native SVG 6-Axis CEFR Competency Radar Geometry
 console.log('\n--- 4. NATIVE SVG CEFR RADAR GEOMETRY & BOUNDS ---');
 
-const RADAR_AXES_TEST = ['reading', 'writing', 'listening', 'speaking', 'grammar', 'mediation'];
+const RADAR_AXES_TEST = ['reading', 'writing', 'listening', 'speaking', 'grammar', 'vocab'];
 assert.strictEqual(RADAR_AXES_TEST.length, 6, 'Must define exactly 6 radar axes');
 
 const size = 320;

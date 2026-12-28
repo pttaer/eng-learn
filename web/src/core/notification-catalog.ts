@@ -604,13 +604,14 @@ export class NotificationCatalog {
     }
 
     if (ctx.streak > 0 && ctx.questsLeft > 0) {
-      const done = ctx.completedQuests ?? (3 - ctx.questsLeft);
+      const done = ctx.completedQuests ?? 0;
+      const total = done + ctx.questsLeft;
       const streakHooksVi = [
-        `Chuỗi ${ctx.streak} ngày • ${done}/3`,
+        `Chuỗi ${ctx.streak} ngày • ${done}/${total}`,
         `Chuỗi ${ctx.streak} ngày • Còn ${ctx.questsLeft} mục`
       ];
       const streakHooksEn = [
-        `${ctx.streak}-day streak • ${done}/3`,
+        `${ctx.streak}-day streak • ${done}/${total}`,
         `${ctx.streak}-day streak • ${ctx.questsLeft} left`
       ];
       const list = isVi ? streakHooksVi : streakHooksEn;
@@ -624,11 +625,11 @@ export class NotificationCatalog {
     }
 
     const completedHooksVi = [
-      `✓ Xong 3/3 nhiệm vụ`,
+      `✓ Xong hết bài hôm nay`,
       `Chuỗi ${ctx.streak || 1} ngày • Xong hôm nay`
     ];
     const completedHooksEn = [
-      `✓ 3/3 quests done`,
+      `✓ All tasks done`,
       `${ctx.streak || 1}-day streak • Done today`
     ];
     const list = isVi ? completedHooksVi : completedHooksEn;

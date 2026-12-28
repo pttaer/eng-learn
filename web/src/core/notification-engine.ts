@@ -10,6 +10,7 @@
 
 import { SRSEngine, SRSCardState } from './srs-engine';
 import { StorageManager } from '../utils/storage';
+import { getToday } from './progress';
 import { ProgressionEngine, getTodayString } from './progression-engine';
 import { UsageTracker, localDayKey } from './usage-tracker';
 import { wordForCard } from './saved-words';
@@ -250,6 +251,14 @@ export class NotificationEngine {
     return false;
   }
 
+  /** In the app, on anything but a tab's first screen, or with a sheet or a chat open over it. */
+  private static isLearnerBusy(): boolean {
+    if (typeof document === 'undefined' || document.visibilityState !== 'visible') return false;
+    const route = window.location.hash.slice(1) || 'tree';
+    return !['tree', 'skills', 'words', 'me', 'tutor'].includes(route)
+      || [...document.querySelectorAll('[aria-modal="true"]')].some(el => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden');
+  }
+
   /**
    * Checks SRS due counts and daily streak status, dispatching an alert if appropriate.
    */
@@ -266,6 +275,9 @@ export class NotificationEngine {
       const native = await this.dispatch(own.title, { body: own.body, data: { route: own.route, type: 'daily_reminder' } });
       return { notified: true, reason: 'daily_reminder', dueCount: 0, streak: 0, mode: native ? 'native' : 'toast' };
     }
+
+    // The learner is in the middle of something: a review reminder would only cover it
+    if (this.isLearnerBusy()) return { notified: false, dueCount: 0, streak: 0, mode: 'none' };
 
     // 1. Calculate due items
     let dueCount = 0;
@@ -405,10 +417,10 @@ export class NotificationEngine {
     return { notified: false, dueCount: 0, streak, mode: 'none' };
   }
 
-  /** Quests not yet completed today, from the progression engine. */
+  /** Tasks not yet done in Today. */
   private static questsLeft(): number {
     try {
-      return ProgressionEngine.getState().quests.filter(q => !q.completed).length;
+      return getToday().left;
     } catch {
       return 0;
     }

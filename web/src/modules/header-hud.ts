@@ -127,7 +127,7 @@ export class HeaderHUD {
       }
       const streakPill = this.element.querySelector('.btn-streak-pill');
       if (streakPill) {
-        streakPill.innerHTML = `${icon('flame', 13)} ${progState.streak}d`;
+        streakPill.innerHTML = `${icon('flame', 13)} ${t('widget.compact_streak', { count: progState.streak })}`;
         streakPill.setAttribute('title', `${t('nav.daily_streak', undefined, 'Daily Streak')}: ${progState.streak} ${t('nav.days_lower', undefined, 'days')}. ${t('nav.view_workout', undefined, 'Click to view Daily Workout on Constellation Tree')}`);
         streakPill.setAttribute('aria-label', `${t('nav.daily_streak', undefined, 'Daily Streak')}: ${progState.streak} ${t('nav.days_lower', undefined, 'days')}`);
       }

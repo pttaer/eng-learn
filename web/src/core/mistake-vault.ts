@@ -5,6 +5,7 @@ import { icon } from '../utils/icons';
 import { Cefr } from './cefr';
 import { getLocale, t } from './i18n';
 import { escapeHtml } from '../utils/html';
+import { dayGroupsHtml, filterBarHtml, rememberDayToggle } from '../utils/day-groups';
 import { L1VietnameseDiagnosticEngine } from './l1-vietnamese-diagnostic';
 import { checkSentence } from './answer-checker';
 import { AdversaryRegistry } from './adversary/adversary-registry';
@@ -21,6 +22,9 @@ export class MistakeVault {
   private static timerInterval: number | null = null;
   private static remainingSeconds: number = 0;
   private static feedbackTimeout: number | null = null;
+  private static listFilter: 'all' | 'active' | 'graduated' = 'all';
+  /** Days of the mistake list opened or folded by hand. */
+  private static readonly openDays = new Map<string, boolean>();
   private static escHandler: ((e: KeyboardEvent) => void) | null = null;
 
   public static getPendingCount(): number {
@@ -215,19 +219,7 @@ export class MistakeVault {
       ${allRecords.length > 0 ? `
         <div class="vault-history-section" style="margin-top: 18px;">
           <h3 class="vault-section-title">${t('vault.active_registry', undefined, 'Active Error Registry')}</h3>
-          <div class="vault-records-list">
-            ${[...allRecords].sort((a, b) => (b.lastReviewedAt ?? b.createdAt) - (a.lastReviewedAt ?? a.createdAt)).slice(0, 15).map(r => `
-              <div class="vault-record-item ${r.status === 'graduated' ? 'is-graduated' : ''}">
-                <div class="record-meta">
-                  <span class="record-source">${escapeHtml(this.sourceLabel(r.sourceModule))}</span>
-                  <span class="record-streak">${t('vault.streak_label', { streak: r.rehabStreak }, `Streak: ${r.rehabStreak}/3`)}</span>
-                </div>
-                <div class="record-prompt">${escapeHtml(r.prompt)}</div>
-                <div class="record-expected">${t('vault.target_label', undefined, 'Target:')} <b>${escapeHtml(r.expectedOutput)}</b></div>
-                <div class="record-tip">${escapeHtml(this.explain(r))}</div>
-              </div>
-            `).join('')}
-          </div>
+          <div class="vault-records"></div>
         </div>
       ` : ''}
 
@@ -237,6 +229,8 @@ export class MistakeVault {
         </button>
       </div>
     `;
+
+    this.renderRecords(container);
 
     container.querySelectorAll('.vault-btn-close, .btn-modal-close').forEach(b => {
       b.addEventListener('click', () => this.close());
@@ -254,6 +248,44 @@ export class MistakeVault {
       HapticEngine.trigger('selection');
       this.startL1Remediation(container, 0);
     });
+  }
+
+  /** Every saved mistake by day last seen: all of them, only the open ones, or only the fixed ones. */
+  private static renderRecords(container: HTMLElement): void {
+    const slot = container.querySelector<HTMLElement>('.vault-records');
+    if (!slot) return;
+    const records = SerlGauntletEngine.getAllRecords();
+    const timeOf = (r: SerlErrorRecord) => r.lastReviewedAt ?? r.createdAt;
+    const mixed = records.some(r => r.status === 'graduated') && records.some(r => r.status !== 'graduated');
+    if (!mixed) this.listFilter = 'all';
+    const shown = records
+      .filter(r => this.listFilter === 'all' || (r.status === 'graduated') === (this.listFilter === 'graduated'))
+      .sort((a, b) => timeOf(b) - timeOf(a));
+    slot.innerHTML = `
+      ${mixed ? filterBarHtml([
+        { id: 'all', label: t('history.filter_all') },
+        { id: 'active', label: t('vault.pending_recovery') },
+        { id: 'graduated', label: t('vault.engrams_sealed') },
+      ], this.listFilter) : ''}
+      ${dayGroupsHtml(shown, timeOf, r => `
+        <div class="vault-record-item ${r.status === 'graduated' ? 'is-graduated' : ''}" role="listitem">
+          <div class="record-meta">
+            <span class="record-source">${escapeHtml(this.sourceLabel(r.sourceModule))}</span>
+            <span class="record-streak">${t('vault.streak_label', { streak: r.rehabStreak }, `Streak: ${r.rehabStreak}/3`)}</span>
+          </div>
+          <div class="record-prompt">${escapeHtml(r.prompt)}</div>
+          <div class="record-expected">${t('vault.target_label', undefined, 'Target:')} <b>${escapeHtml(r.expectedOutput)}</b></div>
+          <div class="record-tip">${escapeHtml(this.explain(r))}</div>
+        </div>`, this.openDays)}`;
+    slot.onclick = e => {
+      const target = e.target as HTMLElement;
+      if (rememberDayToggle(target, this.openDays)) return;
+      const picked = target.closest<HTMLElement>('[data-filter]')?.dataset.filter;
+      if (!picked) return;
+      this.listFilter = picked as typeof this.listFilter;
+      this.renderRecords(container);
+      slot.querySelector<HTMLElement>('.day-filter .is-active')?.focus({ preventScroll: true });
+    };
   }
 
   private static startBlitzDrill(container: HTMLElement): void {

@@ -5,15 +5,14 @@
  */
 
 import { icon } from '../utils/icons';
-import { cardIdForWord, saveWord, unsaveWord } from '../core/saved-words';
+import { cardIdForWord, ensureDeckIndex, saveWord, unsaveWord } from '../core/saved-words';
 import { StorageManager } from '../utils/storage';
 import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { UndoManager } from '../core/undo-manager';
 import { AcousticHaptics } from '../core/acoustic-haptics';
 import { HapticEngine } from '../core/haptic-engine';
-import vocabularyData from '../assets/data/vocabulary.json';
-import collocationsData from '../assets/data/collocations.json';
 import { t } from '../core/i18n';
+import { formatDate } from '../utils/day-groups';
 import { escapeHtml } from '../utils/html';
 import { backStack } from '../core/back-stack';
 
@@ -128,8 +127,19 @@ export class LexiconDrawer {
    */
   private ensureIndex(): Promise<void> {
     if (!this.indexReady) {
-      this.indexReady = import('../assets/data/lexicon-dictionary.json')
-        .then((lexicon) => this.buildDictionaryIndex(lexicon.default))
+      this.indexReady = Promise.all([
+        import('../assets/data/lexicon-dictionary.json'),
+        import('../assets/data/vocabulary.json'),
+        import('../assets/data/collocations.json'),
+        ensureDeckIndex(),
+      ])
+        .then(([lexicon, vocab, collocs]) => {
+          this.buildDictionaryIndex(
+            (lexicon as any).default ?? lexicon,
+            (vocab as any).default ?? vocab,
+            (collocs as any).default ?? collocs
+          );
+        })
         .catch(err => {
           this.indexReady = null;
           throw err;
@@ -141,7 +151,7 @@ export class LexiconDrawer {
   /**
    * Pre-indexes all lexicon, vocabulary, and collocation data for strict O(1) lookup.
    */
-  private buildDictionaryIndex(lexiconDictionaryData: any): void {
+  private buildDictionaryIndex(lexiconDictionaryData: any, vocabularyData: any, collocationsData: any): void {
     // 1. Ingest base lexicon dictionary
     if (lexiconDictionaryData && typeof lexiconDictionaryData === 'object') {
       if (Array.isArray(lexiconDictionaryData)) {
@@ -799,11 +809,10 @@ export class LexiconDrawer {
       this.srsBtn.classList.add('is-added');
       this.srsBtn.disabled = true;
 
-      const dueDate = new Date(existing.dueDate);
       const isDue = existing.dueDate <= Date.now() || existing.interval < 1;
       const statusText = isDue
         ? t('lexicon.status_due_today', { reps: existing.repetitions }, `Status: Due for review today (Reps: ${existing.repetitions})`)
-        : t('lexicon.status_next_review', { days: existing.interval, date: dueDate.toLocaleDateString() }, `Status: Next review in ${existing.interval}d (${dueDate.toLocaleDateString()})`);
+        : t('lexicon.status_next_review', { days: existing.interval, date: formatDate(existing.dueDate) }, `Status: Next review in ${existing.interval}d (${formatDate(existing.dueDate)})`);
       this.srsStatusEl.textContent = statusText;
     } else if (!entry.definition && !entry.vietnamese) {
       this.srsBtn.textContent = t('lexicon.cannot_save', undefined, 'No meaning to review yet');

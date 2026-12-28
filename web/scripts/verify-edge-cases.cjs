@@ -14,7 +14,7 @@ const day = n => {
 };
 const STATE = o => JSON.stringify({ version: 4, learnerLevel: 'B2', placementDone: true, soundMuted: true, ...o });
 const CARD = { cardId: 'colloc-1', dueDate: 1, repetitions: 1, interval: 1, easeFactor: 2.5, totalReviews: 1 };
-const PROG = o => JSON.stringify({ xp: 10, streak: 30, lastActiveDate: day(0), lastQuestDate: day(0), quests: [], ...o });
+const PROG = o => JSON.stringify({ xp: 10, streak: 30, lastActiveDate: day(0), lastQuestDate: day(0), ...o });
 const booted = () => !document.getElementById('boot');
 
 const CASES = {
@@ -53,17 +53,16 @@ const CASES = {
     seed: { eng_progression_v1: PROG({ lastActiveDate: day(-2) }) },
     run: p => p.evaluate(() => { ProgressionEngine.addXP(5); return ProgressionEngine.getState().streak === 31; })
   },
-  'quests roll over while the app stays open': {
+  'today starts again while the app stays open': {
     run: p => p.evaluate(() => {
-      const s = ProgressionEngine.getInstance().state;
-      s.quests.forEach(q => { q.completed = true; });
-      s.lastQuestDate = '2020-01-01';
-      return ProgressionEngine.getState().quests.every(q => !q.completed);
+      ProgressionEngine.recordActivity('sounds', 1);
+      ProgressionEngine.getInstance().state.lastQuestDate = '2020-01-01';
+      return ProgressionEngine.activityToday('sounds') === 0;
     })
   },
-  'a two-quest day survives a reload': {
-    seed: { eng_progression_v1: PROG({ quests: [1, 2].map(i => ({ id: 'q' + i, title: 't', description: '', current: 1, target: 1, xpReward: 5, completed: true, category: 'srs' })) }) },
-    run: p => p.evaluate(() => { const q = ProgressionEngine.getState().quests; return q.length === 2 && q[0].completed; })
+  'a save with old daily quests still loads': {
+    seed: { eng_progression_v1: PROG({ xp: 900, quests: [{ id: 'q1', title: 't', current: 1, target: 1, xpReward: 5, completed: true, category: 'srs' }] }) },
+    run: p => p.evaluate(() => ProgressionEngine.getState().xp === 900)
   },
   'notification switch reaches the engine': {
     run: p => p.evaluate(() => { StorageManager.setNotificationsEnabled(false); return NotificationEngine.isEnabled() === false; })

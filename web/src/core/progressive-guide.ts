@@ -53,6 +53,7 @@ interface GuideState {
   dismissedWelcome: boolean;
   unlockedPacks: DiscoveryPackId[];
   completedSessions: number;
+  activeDays: string[];
 }
 
 const GUIDE_STORAGE_KEY = 'eng_guide_state_v1';
@@ -108,6 +109,7 @@ const DEFAULT_STATE: GuideState = {
   dismissedWelcome: false,
   unlockedPacks: [],
   completedSessions: 0,
+  activeDays: [],
 };
 
 const FEATURE_PACK: Record<GuideFeatureId, DiscoveryPackId | 'core'> = {
@@ -142,6 +144,9 @@ function loadGuideState(): GuideState {
     const celebratedPacks = Array.isArray(parsed.celebratedPacks)
       ? parsed.celebratedPacks.filter((p: unknown): p is DiscoveryPackId => VALID_PACKS.includes(p as DiscoveryPackId))
       : [];
+    const activeDays = Array.isArray(parsed.activeDays)
+      ? parsed.activeDays.filter((d: unknown): d is string => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d))
+      : [];
     return {
       unlockAll: Boolean(parsed.unlockAll),
       seenTips: Array.isArray(parsed.seenTips) ? parsed.seenTips : [],
@@ -151,6 +156,7 @@ function loadGuideState(): GuideState {
       dismissedWelcome: Boolean(parsed.dismissedWelcome),
       unlockedPacks,
       completedSessions: typeof parsed.completedSessions === 'number' ? parsed.completedSessions : 0,
+      activeDays,
     };
   } catch {
     return { ...DEFAULT_STATE };
@@ -176,9 +182,13 @@ export function getUnlockedPacks(): DiscoveryPackId[] {
   const reviews = appState.totalCardsReviewed || 0;
   const streak = StorageManager.getStreak();
   const sessions = guide.completedSessions || 0;
+  const activeDaysCount = new Set<string>([
+    ...(guide.activeDays || []),
+    ...Object.keys(appState.studyHistory || {}),
+  ]).size;
 
-  // Beat 3 (Full Arsenal): auto-unlock Labs once habit is well established or for legacy Tier 3 users
-  if (streak >= 4 || reviews >= 40 || sessions >= 6 || guide.celebratedTier >= 3) {
+  // Beat 3 (Full Arsenal): auto-unlock Labs after 3 active days (non-consecutive OK), or for legacy/high-volume users
+  if (activeDaysCount >= 3 || streak >= 3 || reviews >= 40 || sessions >= 6 || guide.celebratedTier >= 3) {
     return [...VALID_PACKS];
   }
 
@@ -213,9 +223,47 @@ export function unlockPack(pack: DiscoveryPackId): void {
   emitGuideChanged();
 }
 
+/** Auto-unlock Tier 2 core tabs (Words + Skills) after completing 1 full Today workout. */
+export function unlockCoreTabsForToday(): boolean {
+  const guide = loadGuideState();
+  if (guide.unlockAll || CognitiveScaffoldingEngine.isCockpit()) return false;
+  let changed = false;
+  for (const pack of CORE_PACKS) {
+    if (!guide.unlockedPacks.includes(pack)) {
+      guide.unlockedPacks.push(pack);
+      changed = true;
+    }
+  }
+  if (!changed) return false;
+  guide.celebratedTier = Math.max(guide.celebratedTier, 2);
+  saveGuideState(guide);
+  emitGuideChanged();
+  return true;
+}
+
+function localDayKey(date = new Date()): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+/** Record a practice day (non-consecutive) toward Tier 3 unlock. */
+export function recordActiveDay(day: string = localDayKey()): void {
+  const guide = loadGuideState();
+  if (guide.activeDays.includes(day)) return;
+  guide.activeDays.push(day);
+  saveGuideState(guide);
+  emitGuideChanged();
+}
+
 export function recordCompletedSession(): void {
   const guide = loadGuideState();
   guide.completedSessions = (guide.completedSessions || 0) + 1;
+  const today = localDayKey();
+  if (!guide.activeDays.includes(today)) {
+    guide.activeDays.push(today);
+  }
   saveGuideState(guide);
 }
 
@@ -290,6 +338,7 @@ export function cycleDiscoveryTierForTest(): 1 | 2 | 3 {
     guide.celebratedPacks = [];
     guide.celebratedTier = 1;
     guide.completedSessions = 0;
+    guide.activeDays = [];
     const appState = StorageManager.loadState();
     appState.totalCardsReviewed = 0;
     if (appState.streak) appState.streak.currentStreak = 0;

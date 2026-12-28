@@ -1,9 +1,9 @@
-// scripts/verify-goap-adversary.cjs
+// scripts/verify-adversary.cjs
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 
-console.log('=== [TEST] Starting Verification of Cognitive Adversary & GOAP Planner ===');
+console.log('=== [TEST] Starting Verification of Cognitive Adversary ===');
 
 // Setup mock localStorage in Node.js environment
 global.localStorage = (() => {
@@ -53,19 +53,12 @@ function loadTsModule(filePath) {
 function testTask1Types() {
   console.log('\n[Task 1] Checking Core Domain Types...');
   const adversaryPath = path.resolve(__dirname, '../web/src/core/adversary/types.ts');
-  const goapPath = path.resolve(__dirname, '../web/src/core/goap/types.ts');
 
   assert.ok(fs.existsSync(adversaryPath), 'web/src/core/adversary/types.ts must exist');
-  assert.ok(fs.existsSync(goapPath), 'web/src/core/goap/types.ts must exist');
 
   const adversarySrc = fs.readFileSync(adversaryPath, 'utf8');
   assert.ok(adversarySrc.includes('export interface CognitiveBottleneck'), 'CognitiveBottleneck must be defined');
   assert.ok(adversarySrc.includes('export type BottleneckMutationStage'), 'BottleneckMutationStage must be defined');
-
-  const goapSrc = fs.readFileSync(goapPath, 'utf8');
-  assert.ok(goapSrc.includes('export interface LearnerWorldState'), 'LearnerWorldState must be defined');
-  assert.ok(goapSrc.includes('export interface GoapAction'), 'GoapAction must be defined');
-  assert.ok(goapSrc.includes('export interface GoapGoal'), 'GoapGoal must be defined');
 
   console.log('✓ Task 1: Type definitions verified successfully.');
 }
@@ -243,83 +236,8 @@ function testTask4AmbushController() {
   console.log('✓ Task 4: AmbushController cooldown & threat thresholds verified.');
 }
 
-function testTask5GoapPlanner() {
-  console.log('\n[Task 5] Checking GOAP Pedagogical Planner (A* Search)...');
-  const plannerPath = path.resolve(__dirname, '../web/src/core/goap/planner.ts');
-  const actionsPath = path.resolve(__dirname, '../web/src/core/goap/action-bank.ts');
-  const goalsPath = path.resolve(__dirname, '../web/src/core/goap/goal-arbiter.ts');
-
-  assert.ok(fs.existsSync(plannerPath), 'web/src/core/goap/planner.ts must exist');
-  assert.ok(fs.existsSync(actionsPath), 'web/src/core/goap/action-bank.ts must exist');
-  assert.ok(fs.existsSync(goalsPath), 'web/src/core/goap/goal-arbiter.ts must exist');
-
-  const { GoapPlanner } = loadTsModule(plannerPath);
-  const { DEFAULT_GOAP_ACTIONS } = loadTsModule(actionsPath);
-  const { GoalArbiter, GOAL_CLEAR_DEBT } = loadTsModule(goalsPath);
-
-  assert.ok(GoapPlanner, 'GoapPlanner must be exported');
-  assert.ok(DEFAULT_GOAP_ACTIONS.length > 0, 'Actions must be defined');
-
-  // Test: Start state with cognitive debt (activeBottlenecks=2, srsDue=15, time=20)
-  const startState = {
-    timeBudgetMin: 20,
-    hasAudioInput: true,
-    hasAudioOutput: true,
-    activeBottlenecksCount: 2,
-    srsDueCount: 15,
-    weakestSkill: 'listening',
-    cognitiveEnergy: 'fresh',
-    consecutiveErrors: 0,
-    dailyQuestsPending: 3,
-    isExamApproaching: false,
-    retentionRatePct: 80
-  };
-
-  const selectedGoal = GoalArbiter.selectGoal(startState);
-  assert.strictEqual(selectedGoal.id, GOAL_CLEAR_DEBT.id, 'Should prioritize Clear Debt goal when bottlenecks and SRS due exist');
-
-  const startMs = Date.now();
-  const plan = GoapPlanner.plan(startState, selectedGoal, DEFAULT_GOAP_ACTIONS);
-  const durationMs = Date.now() - startMs;
-
-  assert.ok(plan, 'A valid plan must be found');
-  assert.ok(plan.actions.length >= 2, 'Plan should contain at least 2 actions to clear both debts');
-  assert.ok(plan.totalDurationMin <= 20, 'Plan duration must not exceed time budget of 20m');
-  assert.ok(durationMs < 20, `A* Planner should execute in < 20ms (took ${durationMs}ms)`);
-
-  console.log(`✓ Task 5: GOAP A* Planner synthesized plan with ${plan.actions.length} actions in ${durationMs}ms.`);
-}
-
-function testTask6ProgressionIntegration() {
-  console.log('\n[Task 6] Checking Progression Engine & IELTS Roadmap Integration...');
-
-  // 1. Check IELTS Roadmap is dynamic
-  const pathViewFile = path.resolve(__dirname, '../web/src/ielts/views/path.ts');
-  const pathViewSrc = fs.readFileSync(pathViewFile, 'utf8');
-  assert.ok(
-    pathViewSrc.includes('const targetWeakest = weakestSkill(placement);'),
-    'IELTS path view must compute targetWeakest dynamically using weakestSkill(placement)'
-  );
-  assert.ok(
-    !pathViewSrc.includes('extendedRoadmap(weeks, FOCUS, done)'),
-    'IELTS path view must NOT hardcode FOCUS in extendedRoadmap'
-  );
-
-  // 2. Check Progression Engine uses dynamic GOAP quest generation
-  const progressionFile = path.resolve(__dirname, '../web/src/core/progression-engine.ts');
-  const progressionSrc = fs.readFileSync(progressionFile, 'utf8');
-  assert.ok(
-    progressionSrc.includes('generateDynamicQuests()'),
-    'ProgressionEngine must call generateDynamicQuests()'
-  );
-
-  console.log('✓ Task 6: IELTS Roadmap dynamic weakest skill & GOAP dynamic quest generation verified.');
-}
-
 testTask1Types();
 testTask2AdversaryRegistry();
 testTask3MutationEngine();
 testTask4AmbushController();
-testTask5GoapPlanner();
-testTask6ProgressionIntegration();
 console.log('\n=== All verified tests passed! ===');

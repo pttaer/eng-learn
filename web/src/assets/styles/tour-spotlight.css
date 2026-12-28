@@ -97,7 +97,6 @@
               box-shadow 0.15s ease;
   z-index: 1;
   transform: translateZ(0);
-  will-change: top, left, width, height;
 }
 
 @media (hover: hover) {
@@ -155,7 +154,6 @@
   transition: top 0.32s cubic-bezier(0.2, 0, 0, 1),
               left 0.32s cubic-bezier(0.2, 0, 0, 1);
   transform: translateZ(0);
-  will-change: top, left, transform;
 }
 
 /* Directional Bouncing Keyframe Triggers */
@@ -226,7 +224,6 @@
               left 0.32s cubic-bezier(0.2, 0, 0, 1);
   animation: tourCardPop 0.22s cubic-bezier(0.2, 0, 0, 1);
   transform: translateZ(0);
-  will-change: top, left;
   color: var(--ink-primary);
   font-family: var(--font-sans);
 }

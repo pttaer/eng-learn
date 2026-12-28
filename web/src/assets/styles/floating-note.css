@@ -134,11 +134,11 @@ body:has([aria-modal="true"]:not([aria-hidden="true"]):not([inert])) .floating-n
   border-radius: var(--radius-squircle-md, 16px);
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
   overflow: hidden;
-  will-change: transform, width, height;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), width 0.25s cubic-bezier(0.16, 1, 0.3, 1), height 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
 }
 
 .floating-note-window.is-dragging {
+  will-change: transform;
   transition: none !important;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75) !important;
 }

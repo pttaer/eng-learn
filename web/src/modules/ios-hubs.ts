@@ -21,6 +21,7 @@ import { SRSEngine } from '../core/srs-engine';
 import { FloatingNote } from './floating-note';
 import { MultiSkillQuizModal } from './multi-skill-quiz-modal';
 import { ProgressionModal } from './progression-modal';
+import { openSavedWords } from './saved-words-screen';
 import { SlideMenuDrawer } from './slide-menu-drawer';
 import { ScrollAffordance } from '../core/scroll-affordance';
 
@@ -164,8 +165,8 @@ function renderHubHeaderActions(extraHtml = ''): string {
   const streak = ProgressionEngine.getState().streak || 0;
   return `
     <div class="ios-hub-header-actions">
-      ${streak > 0 ? `<span class="ios-hub-streak-pill" title="${t('nav.daily_streak', undefined, 'Daily Streak')}: ${streak}d">
-        ${icon('flame', 13)} ${streak}d
+      ${streak > 0 ? `<span class="ios-hub-streak-pill" title="${t('nav.daily_streak', undefined, 'Daily Streak')}: ${t('widget.compact_streak', { count: streak })}">
+        ${icon('flame', 13)} ${t('widget.compact_streak', { count: streak })}
       </span>` : ''}
       ${extraHtml}
       <button type="button" class="ios-hub-menu-btn btn-hud-drawer-menu" aria-label="${t('nav.open_menu', undefined, 'Open menu')}" title="${t('nav.open_menu', undefined, 'Open menu')}">
@@ -454,6 +455,7 @@ export class WordsHubView extends BaseHubView {
     const vocabDue = SRSEngine.getDueCount(filterStates('vocab-'));
     const collocDue = SRSEngine.getDueCount(filterStates('colloc-'));
     const vaultPending = MistakeVault.getPendingCount();
+    const savedCount = Object.keys(st.savedWords ?? {}).length;
 
     const coreRows: HubRowSpec[] = [
       {
@@ -505,6 +507,17 @@ export class WordsHubView extends BaseHubView {
         subtitle: t('hub.words_vault_desc', undefined, 'Review items you missed recently'),
         valueText: vaultPending > 0 ? t('hub.pending_count', { count: vaultPending }, `${vaultPending} pending`) : undefined,
         action: () => MistakeVault.open(),
+      },
+      {
+        id: 'saved-words',
+        iconName: 'star',
+        tone: 'amber',
+        title: t('saved.title'),
+        subtitle: t('saved.desc'),
+        valueText: savedCount > 0 ? String(savedCount) : undefined,
+        action: () => openSavedWords(() => {
+          if (this.container.isConnected) this.render();
+        }),
       },
     ];
 

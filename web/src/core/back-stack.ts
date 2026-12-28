@@ -106,7 +106,7 @@ declare global {
   }
 }
 
-if (typeof window !== 'undefined') {
+if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
   window.__backStack = backStack;
   window.__handleNativeBack = () => backStack.handleBack();
   window.addEventListener('popstate', () => backStack.handlePopstate());

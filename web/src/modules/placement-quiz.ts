@@ -5,10 +5,6 @@ import { AcousticHaptics } from '../core/acoustic-haptics';
 import { t } from '../core/i18n';
 import { backStack } from '../core/back-stack';
 import { illustration } from '../utils/illustrations';
-import vocabularyData from '../assets/data/vocabulary.json';
-import collocationsData from '../assets/data/collocations.json';
-import diagnosticData from '../assets/data/diagnostic-questions.json';
-import readingData from '../assets/data/reading.json';
 
 /**
  * First-run placement: questions are asked level by level (A1 upward); the quiz stops at the first level with
@@ -16,7 +12,8 @@ import readingData from '../assets/data/reading.json';
  */
 export class PlacementQuiz {
   private overlay: HTMLElement;
-  private questions: PlacementQuestion[];
+  private questions: PlacementQuestion[] = [];
+  private questionsReady: Promise<void>;
   private index = 0;
   private correct: Partial<Record<Cefr, number>> = {};
   private asked: Partial<Record<Cefr, number>> = {};
@@ -42,13 +39,29 @@ export class PlacementQuiz {
   private constructor(onDone: () => void) {
     this.onDone = onDone;
     this.opener = document.activeElement as HTMLElement | null;
-    const articles = Array.isArray(readingData) ? readingData : (readingData as any).articles || [];
-    this.questions = buildQuestions(
-      vocabularyData as any[],
-      collocationsData as any[],
-      (diagnosticData as any[]).filter(q => q.skill === 'grammar'),
-      articles as any[]
-    );
+    // Load quiz datasets while the learner reads the intro card so they stay out of the entry bundle
+    this.questionsReady = Promise.all([
+      import('../assets/data/vocabulary.json'),
+      import('../assets/data/collocations.json'),
+      import('../assets/data/diagnostic-questions.json'),
+      import('../assets/data/reading.json'),
+    ])
+      .then(([vocabMod, collocMod, diagMod, readingMod]) => {
+        const vocab = ((vocabMod as any).default ?? vocabMod) as any[];
+        const collocs = ((collocMod as any).default ?? collocMod) as any[];
+        const diag = ((diagMod as any).default ?? diagMod) as any[];
+        const rawReading = (readingMod as any).default ?? readingMod;
+        const articles = Array.isArray(rawReading) ? rawReading : rawReading.articles || [];
+        this.questions = buildQuestions(
+          vocab,
+          collocs,
+          diag.filter(q => q.skill === 'grammar'),
+          articles as any[]
+        );
+      })
+      .catch((err) => {
+        console.warn('[PlacementQuiz] Failed to load quiz data:', err);
+      });
     this.overlay = document.createElement('div');
     this.overlay.className = 'completion-modal-overlay interactive';
     this.overlay.setAttribute('role', 'dialog');
@@ -96,7 +109,13 @@ export class PlacementQuiz {
         <button class="hud-btn placement-skip apple-press" style="width: 100%; justify-content: center; min-height: 44px; padding: 10px 0; border: none; background: var(--bg-surface-sunk, rgba(255, 255, 255, 0.04)); color: var(--ink-secondary); border-radius: var(--radius-btn, 10px);">${t('placement.skip_to_level', { level: StorageManager.getLearnerLevel() }, `Skip and stay at ${StorageManager.getLearnerLevel()}`)}</button>
       </div>
     `);
-    this.overlay.querySelector('.placement-start')?.addEventListener('click', () => this.renderQuestion());
+    this.overlay.querySelector('.placement-start')?.addEventListener('click', async () => {
+      const btn = this.overlay.querySelector<HTMLButtonElement>('.placement-start');
+      if (btn) btn.disabled = true;
+      await this.questionsReady;
+      if (PlacementQuiz.activeInstance !== this) return;
+      this.renderQuestion();
+    });
     this.overlay.querySelector('.placement-skip')?.addEventListener('click', () => this.skip());
   }
 

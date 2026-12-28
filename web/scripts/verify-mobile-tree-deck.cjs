@@ -288,7 +288,9 @@ const skillTreeViewMod = load('modules/skill-tree-view.ts', {
     }
   },
   '../utils/storage': storageMod,
-  '../core/progression-engine': { ProgressionEngine: { getState: () => ({ streak: 0 }), activityToday: () => 0 } },
+  '../core/progression-engine': { ProgressionEngine: { getState: () => ({ streak: 0 }), activityToday: () => 0, onProgressUpdate: () => () => {} } },
+  '../core/progress': { getToday: () => ({ level: 'B2', personalized: false, tasks: [{ route: 'colloc', label: '0/10 Collocations', done: 0, goal: 10, ok: false }], left: 1, next: 'colloc' }) },
+  '../core/mistake-vault': { MistakeVault: { open: () => {} } },
   '../core/perspective-canvas': { NebulaCanvas: class { destroy() {} } },
   './constellation-engine': constellationEngineMod,
   '../core/cefr': cefrMod,

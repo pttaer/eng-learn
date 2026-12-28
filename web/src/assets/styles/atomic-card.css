@@ -537,7 +537,6 @@
   --card-rotate-x: 0deg;
   --card-rotate-y: 0deg;
   transform-style: preserve-3d;
-  will-change: transform;
   transition: transform 0.12s ease-out, box-shadow 0.2s ease;
 }
 

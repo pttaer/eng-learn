@@ -40,11 +40,12 @@ test('damaged card numbers are repaired instead of spreading NaN', () => {
   for (const f of ['dueDate', 'easeFactor', 'interval', 'repetitions', 'totalReviews', 'totalLapses']) assert.ok(Number.isFinite(next[f]), f);
 });
 
-test('saving a word is not a review; undoing a review takes it back', () => {
+test('saving a word is not a review; undoing a review takes it back', async () => {
   const app = loadApp();
   const { StorageManager } = app.load('utils/storage.ts');
   const { SRSEngine } = app.load('core/srs-engine.ts');
-  const { saveWord } = app.load('core/saved-words.ts');
+  const { saveWord, ensureDeckIndex } = app.load('core/saved-words.ts');
+  await ensureDeckIndex();
   const id = saveWord({ word: 'analyze', definition: 'x', vietnamese: 'y' });
   assert.ok(id.startsWith('vocab-'), id);
   assert.equal(StorageManager.loadState().totalCardsReviewed, 0);
@@ -70,11 +71,12 @@ test('a word no deck has can be saved, shown, and removed', () => {
   assert.equal(s.savedVocabItems('A1').length, 0);
 });
 
-test('words saved by older builds move to a card the deck can show', () => {
+test('words saved by older builds move to a card the deck can show', async () => {
   const app = loadApp();
   const { StorageManager } = app.load('utils/storage.ts');
   const { SRSEngine } = app.load('core/srs-engine.ts');
   const s = app.load('core/saved-words.ts');
+  await s.ensureDeckIndex();
   StorageManager.addCardState('awl-1', { ...SRSEngine.createInitialState('awl-1', 1), totalReviews: 4 });
   StorageManager.addCardState('word-ext-analyze', SRSEngine.createInitialState('word-ext-analyze', 1));
   s.adoptLegacyWordCards();
