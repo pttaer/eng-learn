@@ -7,6 +7,8 @@ const { spawn } = require('child_process');
 
 const WEB = path.join(__dirname, '..');
 const OUT = path.join(WEB, 'release', 'phone');
+const PUBLIC_AUDIO = path.join(WEB, 'public', 'audio');
+const VITE_BIN = path.join(WEB, 'node_modules', 'vite', 'bin', 'vite.js');
 const PAGES = ['index.html'];
 
 const buildDir = page => path.join(WEB, 'release', 'phone-build', page.replace(/\.html$/, ''));
@@ -55,6 +57,7 @@ function getLatestMtime(target) {
     const full = path.join(target, entry.name);
     if (entry.isDirectory()) {
       if (['node_modules', 'dist', 'release', '.git'].includes(entry.name)) continue;
+      if (full === PUBLIC_AUDIO) continue;
       latest = Math.max(latest, getLatestMtime(full));
     } else {
       latest = Math.max(latest, fs.statSync(full).mtimeMs);
@@ -82,12 +85,12 @@ function isPhoneFresh() {
 
 function runVite(page) {
   return new Promise((resolve, reject) => {
-    const p = spawn('npx', ['vite', 'build'], {
+    const p = spawn(process.execPath, [VITE_BIN, 'build'], {
       cwd: WEB,
       stdio: 'inherit',
-      shell: true,
       env: { ...process.env, PHONE_PAGE: page }
     });
+    p.on('error', reject);
     p.on('close', code => (code === 0 ? resolve() : reject(new Error(`${page} vite build exited with ${code}`))));
   });
 }
