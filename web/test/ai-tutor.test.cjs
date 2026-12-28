@@ -48,7 +48,7 @@ test('the model answer is streamed, and a conversation never starts with the ass
     assert.equal(await brain.fix('She go home.', signal()), 'She goes home.');
     const lines = Array.from({ length: 10 }, (_, i) => ({ who: i % 2 ? 'learner' : 'partner', text: `line ${i}` }));
     await brain.reply(lines, () => {}, signal());
-    assert.deepEqual(sent[1].messages.map(m => m.role), ['system', 'user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user']);
+    assert.deepEqual(sent[1].messages.map(m => m.role), ['system', 'user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user']);
   } finally {
     globalThis.fetch = realFetch;
   }

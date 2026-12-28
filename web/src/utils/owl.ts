@@ -1,4 +1,6 @@
 import type { TutorTone } from '../core/ai-tutor';
+import { t } from '../core/i18n';
+import { MotionEngine } from '../core/motion-engine';
 import { escapeHtml } from './html';
 
 export const TONE_KEY = 'eng_tutor_tone';
@@ -6,6 +8,31 @@ export const TONE_KEY = 'eng_tutor_tone';
 export function getTutorTone(): TutorTone | null {
   const saved = localStorage.getItem(TONE_KEY);
   return saved === 'snark' || saved === 'gentle' ? saved : null;
+}
+
+/** Little lines about what she is up to while an answer is on its way. Ends by itself once something else is written there. */
+export function museIn(el: HTMLElement): void {
+  const lines = t('talk.thinking').split('|').sort(() => Math.random() - 0.5);
+  let at = 0;
+  const write = (): void => {
+    el.textContent = lines[at];
+    if (MotionEngine.isReducedMotion()) return;
+    // Each line hops up into place
+    el.animate?.([{ translate: '0 10px', opacity: 0 }, { translate: '0 -3px', opacity: 1, offset: 0.6 }, { translate: '0 0' }],
+      { duration: 380, easing: 'ease-out' });
+  };
+  write();
+  const timer = window.setInterval(() => {
+    if (!el.isConnected || el.textContent !== lines[at]) {
+      window.clearInterval(timer);
+      el.removeAttribute('aria-live');
+      return;
+    }
+    // A screen reader hears the first line only
+    el.setAttribute('aria-live', 'off');
+    at = (at + 1) % lines.length;
+    write();
+  }, 2800);
 }
 
 /** Cô Cú's faces. Every part is in the drawing; ai-tutor.css shows the ones each mood needs. */

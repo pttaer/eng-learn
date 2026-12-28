@@ -4,9 +4,14 @@
  */
 export type AskModel = (body: object, signal: AbortSignal) => AsyncGenerator<string>;
 
+/** Models the phone can download by itself. OwlModel.java holds their addresses. */
+export type DownloadableModel = 'e2b' | 'e4b';
+
 interface PhoneBridge {
   status(): string;
   choose(): void;
+  download?(which: DownloadableModel): void;
+  cancelDownload?(): void;
   remove(): void;
   warm(): void;
   ask(id: string, body: string): void;
@@ -96,6 +101,10 @@ export interface PhoneModel {
   bytes: number;
   /** Percentage while a file is being copied in, otherwise -1. */
   importing: number;
+  /** Percentage while downloading in the background, otherwise -1. */
+  downloading?: number;
+  downloadDone?: number;
+  downloadTotal?: number;
 }
 
 /** null where the app cannot run a model: in a browser, on iOS, and on Android phones before version 9 or without a 64-bit chip. */
@@ -110,10 +119,13 @@ export function phoneModel(): PhoneModel | null {
 /** Whether the learner can write or ask anything. Without a model Cô Cú teaches from her prepared lessons. */
 export const hasOwlModel = (): boolean => Boolean(phoneModel()?.name || computerModelServer());
 export const choosePhoneModel = (): void => win().AndroidOwlModel?.choose();
+export const canDownloadPhoneModel = (): boolean => typeof win().AndroidOwlModel?.download === 'function';
+export const downloadPhoneModel = (which: DownloadableModel): void => win().AndroidOwlModel?.download?.(which);
+export const cancelPhoneModelDownload = (): void => win().AndroidOwlModel?.cancelDownload?.();
 export const removePhoneModel = (): void => win().AndroidOwlModel?.remove();
 /** Loading takes a while, so start before the first question. Does nothing without a model on the phone. */
 export const warmPhoneModel = (): void => { if (phoneModel()?.name) win().AndroidOwlModel!.warm(); };
-/** type: progress (percentage), done, or error (space, not_model, failed). Returns how to stop listening. */
+/** type: progress (percentage), done, cancelled, or error (space, not_model, download_failed, failed). Returns how to stop listening. */
 export const onPhoneModelChange = (listener: Listener): (() => void) => on('import', listener);
 
 declare const __OWL_SERVER__: string;

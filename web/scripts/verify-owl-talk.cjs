@@ -15,15 +15,17 @@ const clips = (() => {
   const { talkLines } = app.load('core/owl-talk.ts');
   const { practiceLines } = app.load('core/owl-practice.ts');
   const { hashAudioText } = app.load('core/kokoro-audio-manifest.ts');
-  return Object.fromEntries([...talkLines(), ...practiceLines()].flatMap(x => [
-    [hashAudioText(`owl-en: ${x.en}`), x.en], [hashAudioText(`owl-vi: ${x.vi}`), x.vi]]));
+  return Object.fromEntries([...talkLines(), ...practiceLines()].flatMap(x => ['bright', 'warm', 'deep'].flatMap(id => [
+    [hashAudioText(`owl-${id}-en: ${x.en}`), `${x.en}`], [hashAudioText(`owl-${id}-vi: ${x.vi}`), `${x.vi}`]])));
 })();
 
 /** Her clips, the phone's voice and the microphone, faked: each line "plays" for 300 ms, and tests decide what is heard. */
 function fakeSpeech(mic, clips) {
   window.__said = [];
   HTMLMediaElement.prototype.play = function () {
-    const text = clips[this.src.split('/').pop().split('.')[0]];
+    const name = this.src.split('/').pop().split('.')[0];
+    const text = clips[name];
+    (window.__clips ??= []).push(name);
     if (text) window.__said.push(text);
     setTimeout(() => this.onplay?.({}), 0); setTimeout(() => this.onended?.({}), 300);
     return Promise.resolve();
@@ -40,13 +42,14 @@ function fakeSpeech(mic, clips) {
 
 /** The Android app's model runner, faked: a chosen file "copies" in two steps, then answers every question. */
 function fakePhoneModel() {
-  const m = window.__model = { name: '', importing: -1, asked: [], warmed: 0 };
+  const m = window.__model = { name: '', importing: -1, asked: [], warmed: 0, copyMs: 500 };
   const send = (...a) => window.__onOwlModel(...a);
   window.AndroidOwlModel = {
     status: () => JSON.stringify({ supported: true, name: m.name, bytes: 2620370976, importing: m.importing }),
+    download(which) { m.downloaded = which; },
     choose() {
       m.importing = 40; send('import', 'progress', '40');
-      setTimeout(() => { m.importing = -1; m.name = 'gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf'; send('import', 'done', ''); }, 500);
+      setTimeout(() => { m.importing = -1; m.name = 'gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf'; send('import', 'done', ''); }, m.copyMs);
     },
     remove() { m.name = ''; send('import', 'done', ''); },
     warm() { m.warmed++; },
@@ -60,7 +63,16 @@ function fakePhoneModel() {
   };
 }
 
-async function open(browser, base, { width = 375, height = 812, skin = 'halo', theme = 'dark', locale = 'vi', route = 'tutor', mic = true, zoom = 1, phone = false, tier = 3, activity = 'talk' } = {}) {
+/** The Android app's own voices, faked. */
+function fakeOwlVoice() {
+  window.__owl = [];
+  window.AndroidWidgetBridge = {
+    speakText(text) { window.__owl.push({ text, who: 'phone' }); }, stopSpeak() {}, hasOwlVoice: () => true, warmOwlVoice() {},
+    speakAsOwl(text, lang, rate, who, id) { window.__owl.push({ text, lang, who }); setTimeout(() => window.__onNativeTtsEvent?.(id, 'end'), 300); },
+  };
+}
+
+async function open(browser, base, { width = 375, height = 812, skin = 'halo', theme = 'dark', locale = 'vi', route = 'tutor', mic = true, zoom = 1, phone = false, ownVoice = false, tier = 3, activity = 'talk' } = {}) {
   const page = await (await browser.createBrowserContext()).newPage();
   page.errors = [];
   browser.current = page;
@@ -68,6 +80,7 @@ async function open(browser, base, { width = 375, height = 812, skin = 'halo', t
   await page.setViewport({ width, height, isMobile: true, hasTouch: true });
   await page.evaluateOnNewDocument(fakeSpeech, mic, clips);
   if (phone) await page.evaluateOnNewDocument(fakePhoneModel);
+  if (ownVoice) await page.evaluateOnNewDocument(fakeOwlVoice);
   await page.evaluateOnNewDocument((skin, theme, locale, guide) => {
     const set = (k, v) => { if (localStorage.getItem(k) === null) localStorage.setItem(k, v); };
     set('eng_theme', theme); set('eng_skin', skin); set('eng_locale', locale); set('eng_tutor_tone', 'gentle'); set('eng_tour_offered', 'true');
@@ -194,7 +207,7 @@ const checks = {
   },
   async 'each stage of the app shows what she can do then'(b, base) {
     const offers = p => p.$$eval('.owl-home [data-open]:not(.owl-tap)', all => all.map(e => e.dataset.open));
-    for (const [tier, tabs, want] of [[1, 3, ['talk']], [2, 4, ['talk', 'fix', 'ask']]]) {
+    for (const [tier, tabs, want] of [[1, 3, ['talk']], [2, 4, ['next', 'talk', 'fix', 'ask']]]) {
       const page = await open(b, base, { tier, activity: '' });
       assert.deepEqual(await offers(page), want, `tier ${tier}`);
       assert.equal((await page.$$('.hud-bottom-nav button')).length, tabs, `tier ${tier}: tabs`);
@@ -203,8 +216,77 @@ const checks = {
       assert.deepEqual(page.errors, []);
     }
     const page = await open(b, base, { phone: true });
-    assert.deepEqual(await offers(page), ['talk', 'fix', 'ask']);
+    assert.deepEqual(await offers(page), ['next', 'talk', 'fix', 'ask']);
     assert.ok(await page.$('.owl-offer'), 'the AI file is offered to a regular learner whose phone can run it');
+    return page;
+  },
+  async 'the voice picked in Settings says her lines, recorded or not'(b, base) {
+    const page = await open(b, base, { activity: null, width: 360, height: 740, ownVoice: true });
+    await page.evaluate(() => { location.hash = '#settings'; });
+    await page.waitForSelector('[data-accordion-id=owl] .ui-accordion-trigger');
+    await page.$eval('[data-accordion-id=owl] .ui-accordion-trigger', e => e.click());
+    await page.$eval('.settings-owl-voice-select', e => e.click());
+    await page.waitForFunction(() => [...document.querySelectorAll('button')].some(e => e.textContent.includes('Trầm rõ')));
+    await page.evaluate(() => [...document.querySelectorAll('button')].find(e => e.textContent.includes('Trầm rõ')).click());
+    assert.match(await page.$eval('.settings-owl-voice-select', e => e.textContent), /Trầm rõ/);
+    const app = loadApp();
+    const { hashAudioText } = app.load('core/kokoro-audio-manifest.ts');
+    assert.deepEqual(await page.evaluate(() => window.__clips), [hashAudioText(`owl-deep-vi: ${app.load('core/owl-voice.ts').OWL_SAMPLE.vi}`)], 'a sample is heard');
+    await page.evaluate(() => { window.__clips = []; location.hash = '#tutor'; });
+    await page.waitForSelector('.owl-home .owl-tap');
+    await page.$eval('.owl-home .owl-tap', e => e.click());
+    await page.waitForFunction(() => window.__clips.length > 1);
+    await until(page, 'idle');
+    const said = await page.evaluate(() => window.__said);
+    assert.deepEqual(await page.evaluate(() => window.__clips), [hashAudioText(`owl-deep-vi: ${said[0]}`), hashAudioText(`owl-deep-en: ${said[1]}`)], 'greeting and question in the picked voice');
+    assert.deepEqual(await page.evaluate(() => window.__owl), [], 'nothing recorded is made again');
+    await page.evaluate(() => { location.hash = '#settings'; });
+    await page.waitForSelector('.btn-toggle-mute');
+    await page.$eval('.btn-toggle-mute', e => e.click());
+    await page.evaluate(() => { location.hash = '#tutor'; });
+    await wait(500);
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForSelector('.owl-home .owl-tap');
+    await wait(800);
+    await page.$eval('.owl-home .owl-tap', e => e.click());
+    await page.waitForSelector('.owl-talk');
+    await until(page, 'idle');
+    assert.deepEqual(await page.evaluate(() => [...window.__owl, ...(window.__clips ?? [])]), [], 'silent while the sound is off');
+    return page;
+  },
+  async 'she reads each sentence as soon as the model has written it'(b, base) {
+    const page = await open(b, base, { phone: true, ownVoice: true });
+    await page.evaluate(() => {
+      window.__model.name = 'test.gguf';
+      window.__owl = [];
+      window.__made = [];
+      window.AndroidWidgetBridge.prepareAsOwl = (text, lang) => window.__made.push([text, lang]);
+      window.AndroidOwlModel.ask = (id, body) => {
+        const send = (...x) => window.__onOwlModel(id, ...x);
+        // The request that only gets the model ready
+        if (!body.includes('I very like it')) return void setTimeout(() => send('end', ''), 50);
+        ['Trước động từ ', 'em dùng "really" nhé. Câu đúng ', 'là "I really like it". ', 'What do ', 'you like?'].forEach((c, i) =>
+          setTimeout(() => send('line', `data: ${JSON.stringify({ choices: [{ delta: { content: c } }] })}`), 200 * (i + 1)));
+        setTimeout(() => { window.__heardWhileWriting = window.__owl.map(x => x.text); send('end', ''); }, 1300);
+      };
+      location.hash = '#settings';
+    });
+    await wait(300);
+    await page.evaluate(() => { location.hash = '#tutor'; });
+    await page.waitForSelector('.owl-home .owl-tap');
+    await wait(500);
+    await page.$eval('.owl-home .owl-tap', e => e.click());
+    await page.waitForSelector('.owl-talk');
+    await until(page, 'idle');
+    await page.evaluate(() => { window.__owl = []; });
+    await page.type('.owl-talk-input', 'I very like it');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => window.__heardWhileWriting, { timeout: 5000 });
+    assert.equal((await page.evaluate(() => window.__heardWhileWriting))[0], 'Trước động từ em dùng "really" nhé.', 'before the end of the answer');
+    await until(page, 'idle');
+    assert.deepEqual(await page.evaluate(() => window.__owl.map(x => [x.text, x.lang])), [
+      ['Trước động từ em dùng "really" nhé.', 'vi-VN'], ['Câu đúng là "I really like it".', 'vi-VN'], ['What do you like?', 'en-GB'],
+    ], 'every sentence once, mixed ones in one go');
     return page;
   },
   async 'put a round of sentences right'(b, base) {
@@ -254,6 +336,11 @@ const checks = {
     const bad = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth
       || [...document.querySelectorAll('.owl-model button')].some(e => e.getBoundingClientRect().height < 44));
     assert.equal(bad, false, 'the row fits a 360px phone');
+    for (const which of ['e2b', 'e4b']) {
+      await page.$eval(`.owl-model [data-model=${which}]`, e => e.click());
+      assert.equal(await page.evaluate(() => window.__model.downloaded), which, `${which} can be downloaded`);
+    }
+    await page.evaluate(() => { window.__model.copyMs = 1500; }); // Long enough to be seen on a busy computer
     await page.$eval('.owl-model [data-do=choose]', e => e.click());
     await page.waitForSelector('.owl-model progress');
     assert.ok(await page.$('.owl-home [data-open=talk]'), 'she keeps working while the file is copied');
@@ -261,22 +348,142 @@ const checks = {
     assert.equal(await page.$('.owl-offer'), null);
     await page.tap('.owl-home .owl-tap');
     await page.waitForSelector('.owl-talk');
-    assert.ok(await page.evaluate(() => window.__model.warmed) > 0, 'the model loads before the first answer');
+    assert.equal(await page.evaluate(() => window.__model.asked[0].max_tokens), 1, 'the model loads and reads ahead before the first answer');
     await page.type('.owl-talk-input', 'I cooked dinner');
     await page.keyboard.press('Enter');
     await page.waitForFunction(() => document.querySelector('.owl-talk-line').textContent === 'That sounds lovely. What did you cook?', { timeout: 5000 });
     await until(page, 'idle');
-    assert.equal(await page.evaluate(() => window.__model.asked[0].messages.at(-1).content), 'I cooked dinner');
+    assert.equal(await page.evaluate(() => window.__model.asked[1].messages.at(-1).content), 'I cooked dinner');
     await page.evaluate(() => { window.AndroidOwlModel.ask = id => setTimeout(() => window.__onOwlModel(id, 'error', 'out of memory'), 50); });
     await page.type('.owl-talk-input', 'I made soup');
     await page.keyboard.press('Enter');
     await page.waitForFunction(() => /^My head is tired\./.test(document.querySelector('.owl-talk-line').textContent), { timeout: 5000 });
     assert.ok(await page.$('[data-hint]'), 'her own questions take over');
     await page.keyboard.press('Escape');
-    await page.tap('.owl-home [data-open=desk]');
+    await page.$eval('.owl-home [data-open=desk]', e => e.click()); // a toast may lie over it for a few seconds
     await page.waitForSelector('.tutor-form');
     assert.equal(await page.evaluate(() => window.__handleNativeBack()), true);
     await page.waitForSelector('.owl-home');
+    return page;
+  },
+  async 'save talk history, view transcript, resume mid-topic, and delete with 2-tap confirm'(b, base) {
+    const page = await open(b, base, { width: 360, height: 800 });
+    await until(page, 'idle');
+    // Answer 2 steps including a common mistake so the transcript shows <del>/<ins>.
+    let before = await line(page);
+    await page.type('.owl-talk-input', 'I very like noodles');
+    await page.keyboard.press('Enter');
+    await settle(page, before);
+    before = await line(page);
+    await page.tap('[data-hint]');
+    await settle(page, before);
+    const resumedQuestion = await line(page);
+    const expectedStepQuestion = 'What did you learn today?';
+    assert.ok(resumedQuestion.endsWith(expectedStepQuestion), `step 3 question expected, got: ${resumedQuestion}`);
+
+    // Open history straight from the 1-on-1 talk bar.
+    await page.tap('.owl-talk-bar [data-do=history]');
+    await page.waitForSelector('.owl-history-item');
+    const meta = await page.$eval('.owl-history-item-meta', e => e.textContent);
+    assert.match(meta, /5/); // opening + 2*(learner + owl)
+    assert.equal(await page.$eval('.owl-history-item-title', e => e.textContent), 'I very like noodles');
+
+    // Open detail view and verify correction markup is preserved.
+    await page.tap('.owl-history-open');
+    await page.waitForSelector('.owl-history-detail');
+    assert.match(await page.$eval('.owl-history-thread', e => e.innerHTML), /<del>very<\/del>.*<ins>really<\/ins>|<del>very/);
+
+    // Back from detail returns to list, not straight out.
+    assert.equal(await page.evaluate(() => window.__handleNativeBack()), true);
+    await page.waitForSelector('.owl-history-list');
+
+    // Resume the session and confirm she continues right at step 3 without resetting.
+    await page.tap('.owl-history-open');
+    await page.waitForSelector('[data-do=resume]');
+    await page.tap('[data-do=resume]');
+    await page.waitForSelector('.owl-talk');
+    assert.equal(await line(page), expectedStepQuestion, 'resumed at the exact next question');
+    await page.tap('.owl-talk-bar [data-do=close]');
+    await page.waitForSelector('.owl-home [data-do=history]');
+
+    // Open history from Home and delete with 2-tap confirm.
+    await page.$eval('.owl-home [data-do=history]', e => e.click());
+    await page.waitForSelector('.owl-history-del');
+    await page.tap('.owl-history-del');
+    assert.ok(await page.$('.owl-history-del.is-armed'), 'first tap arms delete');
+    await page.tap('.owl-history-del');
+    await page.waitForSelector('.owl-history-empty');
+    return page;
+  },
+  async 'model keeps >7 turns, desk ask sends follow-up context, and talk history jumps to desk'(b, base) {
+    const page = await open(b, base, { width: 375, height: 812, phone: true });
+    // Activate the fake model directly so we can exercise multi-turn history right away.
+    await page.tap('.owl-offer summary');
+    await page.$eval('.owl-model [data-do=choose]', e => e.click());
+    await page.waitForSelector('.owl-home [data-open=desk]', { timeout: 5000 });
+
+    // Send 5 learner turns in 1-on-1 model talk (10+ total messages > old slice(-7)).
+    await page.tap('.owl-home .owl-tap');
+    await page.waitForSelector('.owl-talk');
+    for (let i = 1; i <= 5; i++) {
+      const before = await line(page);
+      await page.type('.owl-talk-input', `Message number ${i} about my dog`);
+      await page.keyboard.press('Enter');
+      await page.waitForFunction(() => document.querySelector('.owl-talk')?.dataset.state !== 'thinking', { timeout: 5000 });
+      await wait(700);
+      if (i === 1) assert.ok((await line(page)) !== before);
+    }
+    const lastSent = await page.evaluate(() => window.__model.asked.at(-1).messages.filter(m => m.role !== 'system'));
+    assert.ok(lastSent.length >= 9, `expected >7 history turns sent, got ${lastSent.length}`);
+    await page.tap('.owl-talk-bar [data-do=close]');
+    await page.waitForSelector('.owl-home [data-open=desk]');
+
+    // Open Desk Ask and verify follow-up sends prior Q&A history.
+    await page.$eval('.owl-home [data-open=desk]', e => e.click());
+    await page.waitForSelector('[data-mode=ask]');
+    await page.tap('[data-mode=ask]');
+    await page.type('.tutor-input', 'What is a noun?');
+    await page.tap('.tutor-send');
+    await page.waitForFunction(() => document.querySelectorAll('.tutor-turn.is-owl').length === 1 && document.querySelector('.tutor-send')?.getAttribute('aria-label') === 'Gửi', { timeout: 5000 });
+    await page.type('.tutor-input', 'Give me one example');
+    await page.tap('.tutor-send');
+    await page.waitForFunction(() => document.querySelectorAll('.tutor-turn.is-owl').length === 2 && document.querySelector('.tutor-send')?.getAttribute('aria-label') === 'Gửi', { timeout: 5000 });
+    const askSent = await page.evaluate(() => window.__model.asked.at(-1).messages.filter(m => m.role !== 'system'));
+    assert.equal(askSent.length, 3, 'ask follow-up sends previous learner + owl + new question');
+
+    // Jump into 1-on-1 talk, open history, and reopen the saved Desk Ask session straight into Desk.
+    await page.tap('.tutor-back');
+    await page.waitForSelector('.owl-home');
+    await page.tap('.owl-home .owl-tap');
+    await page.waitForSelector('.owl-talk');
+    await page.tap('.owl-talk-bar [data-do=history]');
+    await page.waitForSelector('.owl-history-item');
+    // Older days start folded; a day opened by hand stays open; the filter keeps one kind of chat.
+    await page.tap('.owl-history [data-do=back]');
+    await page.waitForFunction(() => !document.querySelector('.owl-history'));
+    await page.evaluate(() => {
+      const all = JSON.parse(localStorage.getItem('eng_owl_sessions_v1'));
+      const old = new Date(2026, 0, 5, 9, 30).getTime();
+      all.push({ ...all.find(s => s.kind === 'talk'), id: 'old-talk', title: 'Old talk', startedAt: old, updatedAt: old });
+      localStorage.setItem('eng_owl_sessions_v1', JSON.stringify(all));
+    });
+    await page.tap('.owl-talk-bar [data-do=history]');
+    await page.waitForSelector('.day-group');
+    const daysOpen = () => page.$$eval('.day-group', els => els.map(el => el.open));
+    assert.deepEqual(await daysOpen(), [true, false]);
+    assert.match(await page.$eval('.day-group:last-of-type summary', el => el.textContent), /5 tháng 1/);
+    await page.tap('.day-group:last-of-type summary');
+    assert.deepEqual(await daysOpen(), [true, true]);
+    if (process.env.HISTORY_SHOT) await page.screenshot({ path: process.env.HISTORY_SHOT });
+    await page.tap('[data-filter=talk]');
+    assert.deepEqual(await daysOpen(), [true, true]);
+    await page.tap('[data-filter=desk-ask]');
+    assert.equal(await page.$$eval('.owl-history-item', els => els.length), 1, 'only the Ask chat is left');
+    await page.$$eval('.owl-history-open', els => els.find(el => el.textContent.includes('What is a noun?')).click());
+    await page.waitForSelector('[data-do=resume]');
+    await page.tap('[data-do=resume]');
+    await page.waitForSelector('.tutor-thread');
+    assert.equal(await page.$$eval('.tutor-turn.is-learner', els => els.length), 2, 'desk ask thread restored');
     return page;
   },
 };
@@ -308,6 +515,64 @@ for (const view of [
       return out;
     });
     assert.deepEqual(bad, []);
+    return page;
+  };
+}
+for (const view of [
+  { width: 360, height: 800, skin: 'halo', theme: 'dark', locale: 'vi' },
+  { width: 360, height: 800, skin: 'slash', theme: 'light', locale: 'vi' },
+  { width: 375, height: 667, skin: 'metro', theme: 'dark', locale: 'en' },
+  { width: 360, height: 800, zoom: 2, locale: 'vi' },
+]) {
+  checks[`history layout ${view.width}x${view.height} ${view.skin ?? 'halo'} ${view.theme ?? 'dark'} ${view.locale}${view.zoom ? ' at 200% text' : ''}`] = async (b, base) => {
+    const page = await open(b, base, { ...view, activity: '' });
+    await page.evaluate(() => {
+      localStorage.setItem('eng_owl_sessions_v1', JSON.stringify([{
+        id: 'seed_1', kind: 'talk', mode: 'script', title: 'I very like noodles and rice every single morning',
+        topicId: 'day', step: 1, done: false, startedAt: Date.now() - 300000, updatedAt: Date.now() - 60000,
+        messages: [
+          { who: 'owl', text: 'How was your day?', vi: 'Hôm nay của em thế nào?', at: Date.now() - 300000 },
+          { who: 'learner', text: 'I very like noodles', fixed: 'I really like noodles', at: Date.now() - 200000 },
+          { who: 'owl', text: 'Yummy! What did you eat today?', vi: 'Ngon ghê! Hôm nay em ăn gì?', at: Date.now() - 100000 },
+        ],
+      }]));
+    });
+    await page.reload({ waitUntil: 'load' });
+    await page.waitForSelector('.owl-home [data-do=history]');
+    if (view.zoom) {
+      await page.evaluate(z => { window.__zoomText = root => {
+        const sizes = [...root.querySelectorAll('*')].map(el => [el, parseFloat(getComputedStyle(el).fontSize)]);
+        sizes.forEach(([el, px]) => el.style.setProperty('font-size', `${px * z}px`, 'important'));
+      }; }, view.zoom);
+    }
+    await page.$eval('.owl-home [data-do=history]', e => e.click());
+    await page.waitForSelector('.owl-history-item');
+    if (view.zoom) await page.evaluate(() => window.__zoomText(document.querySelector('.owl-history')));
+    const checkBox = async label => {
+      const bad = await page.evaluate(() => {
+        const root = document.querySelector('.owl-history');
+        const out = [];
+        if (root.scrollWidth > innerWidth || document.documentElement.scrollWidth > innerWidth) out.push('sideways scroll');
+        for (const el of root.querySelectorAll('button')) {
+          if (el.offsetParent === null) continue;
+          const r = el.getBoundingClientRect();
+          if (r.left < -0.5 || r.right > innerWidth + 0.5) out.push(`outside: ${el.className}`);
+          if (r.width < 44 || r.height < 44) out.push(`small: ${el.className} ${r.width}x${r.height}`);
+        }
+        return out;
+      });
+      assert.deepEqual(bad, [], label);
+    };
+    await checkBox('list');
+    await page.tap('.owl-history-open');
+    await page.waitForSelector('.owl-history-detail');
+    if (view.zoom) await page.evaluate(() => window.__zoomText(document.querySelector('.owl-history-detail')));
+    await checkBox('detail');
+    const footer = await page.$eval('.owl-history-footer', e => {
+      const r = e.getBoundingClientRect();
+      return { bottom: r.bottom, height: r.height };
+    });
+    assert.ok(footer.height >= 52 && footer.bottom <= view.height + 0.5, 'pinned footer visible');
     return page;
   };
 }

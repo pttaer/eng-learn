@@ -5,8 +5,10 @@
  */
 
 import { hasOwlModel } from '../core/model-link';
+import { OWL_SAMPLE, OWL_VOICES, owlVoice, setOwlVoice, speakAsOwl } from '../core/owl-voice';
 import { renderOwlModelRow } from './owl-model-row';
 import { DAILY_MINUTES, StorageManager, setPref } from '../utils/storage';
+import { formatDay, formatTime } from '../utils/day-groups';
 import { escapeHtml } from '../utils/html';
 import { ProfileSyncEngine } from '../core/profile-sync-engine';
 import { AudioSynthesizer, AccentCadenceType } from '../core/audio-synthesizer';
@@ -235,6 +237,16 @@ export class SettingsDossier {
         },
       };
     }
+    all['settings-owl-voice-select'] = {
+      label: t('settings.owl_voice'),
+      current: owlVoice(),
+      options: OWL_VOICES.map(id => ({ id, label: t(`settings.owl_voice_${id}`), subtitle: t(`settings.owl_voice_${id}_note`) })),
+      set: (id) => {
+        setOwlVoice(id);
+        const lang = I18n.getLocale() === 'vi' ? 'vi' : 'en';
+        speakAsOwl(OWL_SAMPLE[lang], lang);
+      },
+    };
     return all;
   }
 
@@ -435,7 +447,14 @@ export class SettingsDossier {
     }
     // Where a model is added, changed or removed; her tab offers it only to learners who know her
     const owlModel = renderOwlModelRow(() => this.draw());
-    if (owlModel) add('owl', t('settings.owl_title', undefined, 'Miss Owl (AI)'), owlModel);
+    const owlVoiceRow = choice('settings-owl-voice-select');
+    if (owlModel || owlVoiceRow) {
+      const rows = document.createElement('div');
+      rows.className = 'set-rows';
+      rows.innerHTML = owlVoiceRow;
+      if (owlModel) rows.appendChild(owlModel);
+      add('owl', t('settings.owl_title', undefined, 'Miss Owl (AI)'), rows);
+    }
 
     const foot = document.createElement('div');
     foot.className = 'set-foot';
@@ -472,7 +491,7 @@ export class SettingsDossier {
         ${action('btn-test-notif-schedule', t('settings.notif_btn_test_schedule', undefined, 'Send a test in 5 seconds'))}
         ${logs.length === 0 ? '' : `
           <ul class="set-log">${logs.map(log => `
-            <li>${escapeHtml(log.title)}<small>${escapeHtml(log.body || '')}</small><small>${new Date(log.timestamp).toLocaleTimeString()} · ${escapeHtml(log.route || '#collocations')} · ${escapeHtml(log.mode || 'native')}</small></li>`).join('')}
+            <li>${escapeHtml(log.title)}<small>${escapeHtml(log.body || '')}</small><small>${escapeHtml(`${formatDay(log.timestamp)} · ${formatTime(log.timestamp)}`)}</small></li>`).join('')}
           </ul>
           ${action('btn-clear-notif-logs', t('settings.notif_btn_clear_logs', undefined, 'Clear log'))}`}
       </details>`;

@@ -9,6 +9,7 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.OpenableColumns;
+import android.system.OsConstants;
 import android.util.Log;
 import android.webkit.JavascriptInterface;
 
@@ -21,9 +22,13 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.Arrays;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Runs the AI model behind Cô Cú on the phone. The learner brings any .gguf file; llama.cpp's server (packed in the
@@ -35,6 +40,8 @@ final class OwlModel {
         /** Calls window.__onOwlModel(id, type, text) in the page. */
         void send(String id, String type, String text);
         void pickFile();
+        /** The learner asked something, so there will soon be an answer to read aloud. */
+        void asked();
     }
 
     private static final String TAG = "OwlModel";
@@ -42,6 +49,17 @@ final class OwlModel {
     private static final long HIDDEN_MS = 60_000L;
     private static final long LOAD_MS = 4 * 60_000L;
     private static final long SPARE_BYTES = 300L << 20;
+    /** The models the page can offer for download. E4B needs far more memory. */
+    private enum Offer {
+        E2B(2_620_370_976L), E4B(4_215_695_776L);
+
+        final long bytes;
+        final String file = "gemma-4-" + name() + "-it-qat-UD-Q4_K_XL.gguf";
+        final String url = "https://huggingface.co/unsloth/gemma-4-" + name() + "-it-qat-GGUF/resolve/main/" + file;
+
+        Offer(long bytes) { this.bytes = bytes; }
+    }
+    private static final int MAX_REDIRECTS = 6;
 
     private final Context context;
     private final Host host;
@@ -52,6 +70,10 @@ final class OwlModel {
     private volatile Process server;
     private String serving;
     private volatile int importing = -1;
+    private volatile int downloading = -1;
+    private volatile long downloadDone = 0L;
+    private volatile long downloadTotal = 0L;
+    private volatile boolean cancelDownloadFlag = false;
     private final Runnable stopLater = this::stopServerIfFree;
 
     OwlModel(Context context, Host host) {
@@ -60,7 +82,7 @@ final class OwlModel {
     }
 
     // ---------- What the page can call ----------
-    /** {supported, name, bytes, importing}. name is empty without a model; importing is a percentage or -1. */
+    /** {supported, name, bytes, importing, downloading, downloadDone, downloadTotal}. */
     @JavascriptInterface
     public String status() {
         File model = model();
@@ -70,6 +92,9 @@ final class OwlModel {
                 .put("name", model == null ? "" : model.getName())
                 .put("bytes", model == null ? 0 : model.length())
                 .put("importing", importing)
+                .put("downloading", downloading)
+                .put("downloadDone", downloadDone)
+                .put("downloadTotal", downloadTotal)
                 .toString();
         } catch (JSONException e) {
             return "{\"supported\":false}";
@@ -78,7 +103,26 @@ final class OwlModel {
 
     @JavascriptInterface
     public void choose() {
-        if (importing < 0) main.post(host::pickFile);
+        if (importing < 0 && downloading < 0) main.post(host::pickFile);
+    }
+
+    /** Downloads "e2b" or "e4b" in the background so the learner can keep using the app. */
+    @JavascriptInterface
+    public void download(String which) {
+        final Offer offer = "e4b".equals(which) ? Offer.E4B : Offer.E2B;
+        if (downloading >= 0 || importing >= 0) return;
+        cancelDownloadFlag = false;
+        downloading = 0;
+        downloadDone = 0L;
+        downloadTotal = offer.bytes;
+        host.send("import", "progress", "0");
+        new Thread(() -> runDownload(offer), "owl-download").start();
+    }
+
+    /** Cancels an active background download and removes the partial file. */
+    @JavascriptInterface
+    public void cancelDownload() {
+        cancelDownloadFlag = true;
     }
 
     @JavascriptInterface
@@ -108,6 +152,7 @@ final class OwlModel {
     @JavascriptInterface
     public void ask(final String id, final String body) {
         wanted.put(id, true);
+        host.asked();
         new Thread(() -> {
             LocalSocket socket = null;
             String problem = null;
@@ -146,14 +191,137 @@ final class OwlModel {
     // ---------- What the activity calls ----------
     void onHidden() { rest(HIDDEN_MS); }
 
+    /** Android is short of memory. An answer on its way is still finished. */
+    void onLowMemory() { rest(0); }
+
     void onDestroy() {
         main.removeCallbacks(stopLater);
         new Thread(this::stopServer, "owl-stop").start();
     }
 
+    private void runDownload(Offer offer) {
+        String problem = "download_failed";
+        File dir = dir();
+        File part = new File(dir, offer.file + ".dl.part");
+        File ready = new File(dir, offer.file);
+        // An unfinished download of the other model would only take up space
+        for (File f : files()) if (f.getName().endsWith(".dl.part") && !f.equals(part)) f.delete();
+        HttpURLConnection conn = null;
+        try {
+            long existing = part.exists() ? part.length() : 0L;
+            long needed = Math.max(0L, offer.bytes - existing);
+            if (dir.getUsableSpace() < needed + SPARE_BYTES) {
+                problem = "space";
+                throw new IOException("Not enough space for download");
+            }
+            String currentUrl = offer.url;
+            int code = -1;
+            for (int hop = 0; hop <= MAX_REDIRECTS; hop++) {
+                conn = (HttpURLConnection) new URL(currentUrl).openConnection();
+                conn.setConnectTimeout(20_000);
+                conn.setReadTimeout(30_000);
+                conn.setInstanceFollowRedirects(false);
+                conn.setRequestProperty("User-Agent", "EnglishSingularity-Android/1.0");
+                if (existing > 0) conn.setRequestProperty("Range", "bytes=" + existing + "-");
+                conn.connect();
+                code = conn.getResponseCode();
+                if (code == HttpURLConnection.HTTP_MOVED_PERM || code == HttpURLConnection.HTTP_MOVED_TEMP
+                    || code == HttpURLConnection.HTTP_SEE_OTHER || code == 307 || code == 308) {
+                    String next = conn.getHeaderField("Location");
+                    conn.disconnect();
+                    conn = null;
+                    if (next == null || next.isEmpty()) throw new IOException("Redirect without Location");
+                    currentUrl = new URL(new URL(currentUrl), next).toString();
+                    continue;
+                }
+                break;
+            }
+            if (code == 416 && existing > 0) {
+                // Local .part is stale or already full length; verify GGUF header below
+                conn.disconnect();
+                conn = null;
+            } else if (code != HttpURLConnection.HTTP_OK && code != HttpURLConnection.HTTP_PARTIAL) {
+                throw new IOException("HTTP " + code);
+            }
+            boolean append = (code == HttpURLConnection.HTTP_PARTIAL && existing > 0);
+            if (!append) existing = 0L;
+            long contentLen = conn != null ? conn.getContentLengthLong() : -1L;
+            long total = contentLen > 0 ? existing + contentLen : offer.bytes;
+            downloadTotal = total;
+            downloadDone = existing;
+            int lastPct = total > 0 ? (int) Math.min(99, existing * 100 / total) : 0;
+            downloading = lastPct;
+            host.send("import", "progress", String.valueOf(lastPct));
+
+            if (conn != null) {
+                try (InputStream in = conn.getInputStream();
+                     OutputStream out = new FileOutputStream(part, append)) {
+                    byte[] buf = new byte[128 * 1024];
+                    long done = existing;
+                    long lastEmitMs = 0L;
+                    for (int n = in.read(buf); n >= 0; n = in.read(buf)) {
+                        if (cancelDownloadFlag) {
+                            problem = "cancelled";
+                            throw new IOException("Cancelled by user");
+                        }
+                        if (done == 0 && !(n >= 4 && buf[0] == 'G' && buf[1] == 'G' && buf[2] == 'U' && buf[3] == 'F')) {
+                            problem = "not_model";
+                            throw new IOException("Downloaded file is not GGUF");
+                        }
+                        out.write(buf, 0, n);
+                        done += n;
+                        downloadDone = done;
+                        int percent = total > 0 ? (int) Math.min(99, done * 100 / total) : 0;
+                        long now = System.currentTimeMillis();
+                        if (percent != lastPct || now - lastEmitMs >= 800L) {
+                            lastPct = percent;
+                            downloading = percent;
+                            lastEmitMs = now;
+                            host.send("import", "progress", String.valueOf(percent));
+                        }
+                    }
+                    if (done == 0 || (contentLen > 0 && done < total)) {
+                        throw new IOException("Incomplete download: " + done + " of " + total);
+                    }
+                }
+            }
+            if (!part.exists() || part.length() < 4) {
+                throw new IOException("Empty downloaded file");
+            }
+            try (FileInputStream check = new FileInputStream(part)) {
+                byte[] head = new byte[4];
+                if (check.read(head) != 4 || head[0] != 'G' || head[1] != 'G' || head[2] != 'U' || head[3] != 'F') {
+                    problem = "not_model";
+                    throw new IOException("Downloaded file is not GGUF");
+                }
+            }
+            stopServer();
+            for (File f : files()) if (!f.equals(part)) f.delete();
+            if (!part.renameTo(ready)) throw new IOException("Could not finalize downloaded model");
+            problem = null;
+        } catch (Exception e) {
+            Log.w(TAG, "Model download ended: " + problem, e);
+            if ("cancelled".equals(problem) || "not_model".equals(problem)) {
+                part.delete();
+            }
+            // On transient network error, keep .dl.part so next tap resumes via HTTP Range.
+        } finally {
+            if (conn != null) conn.disconnect();
+            downloading = -1;
+            downloadDone = 0L;
+            if (problem == null) {
+                host.send("import", "done", "");
+            } else if ("cancelled".equals(problem)) {
+                host.send("import", "cancelled", "");
+            } else {
+                host.send("import", "error", problem);
+            }
+        }
+    }
+
     /** Copies the chosen file into the app. The old model stays until the new one is complete. */
     void importFrom(final Uri uri) {
-        if (uri == null || importing >= 0) return;
+        if (uri == null || importing >= 0 || downloading >= 0) return;
         importing = 0;
         new Thread(() -> {
             String problem = "failed";
@@ -266,8 +434,10 @@ final class OwlModel {
             File log = new File(context.getCacheDir(), "owl-server.log");
             int threads = Math.max(2, Math.min(4, Runtime.getRuntime().availableProcessors() - 2));
             ProcessBuilder starter = new ProcessBuilder(program().getPath(), "-m", model.getPath(),
-                "--host", socketFile().getPath(), "-c", "2048", "-np", "1", "-t", String.valueOf(threads),
+                "--host", socketFile().getPath(), "-c", "4096", "-np", "1", "-t", String.valueOf(threads),
                 "--jinja", "--no-ui",
+                // A second copy of the model, laid out for speed, would hold 1.2 GB that Android cannot take back
+                "--no-repack", "-ub", "128",
                 "--cache-ram", "0"); // Otherwise old conversations may fill up to 8 GB of memory
             starter.environment().put("LD_LIBRARY_PATH", context.getApplicationInfo().nativeLibraryDir);
             starter.directory(context.getFilesDir());
@@ -307,6 +477,14 @@ final class OwlModel {
     private void rest(long ms) {
         main.removeCallbacks(stopLater);
         main.postDelayed(stopLater, ms);
+    }
+
+    /** Freezes the writing for a moment, so the voice gets the processor. */
+    void hold(boolean on) {
+        Process running = server;
+        if (running == null || !running.isAlive()) return;
+        Matcher pid = Pattern.compile("pid=(\\d+)").matcher(running.toString());
+        if (pid.find()) android.os.Process.sendSignal(Integer.parseInt(pid.group(1)), on ? OsConstants.SIGSTOP : OsConstants.SIGCONT);
     }
 
     private void stopServerIfFree() {

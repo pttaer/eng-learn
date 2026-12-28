@@ -40,6 +40,7 @@ import { ProgressionModal } from './modules/progression-modal';
 import { ZenMode } from './core/zen-mode';
 import { LexiconDrawer } from './modules/lexicon-drawer';
 import { FloatingNote } from './modules/floating-note';
+import { initOwlDownloadPill } from './modules/owl-download-pill';
 import { SerlGauntletEngine } from './core/serl-gauntlet-engine';
 import { HapticEngine } from './core/haptic-engine';
 import { CommuteAudioPlayer } from './core/commute-audio-player';
@@ -60,6 +61,7 @@ import { DOSSIERS, DOSSIER_ROUTES, DossierKey } from './core/route-manifest';
 import { AdversaryRegistry } from './core/adversary/adversary-registry';
 import { AmbushController } from './core/adversary/ambush-controller';
 import { InterceptionModal } from './core/adversary/ui/interception-modal';
+import { owlFollowsProgress } from './modules/owl-company-peek';
 
 // Expose engines to window for automated headless testing & telemetry inspection
 (window as any).AudioSynthesizer = AudioSynthesizer;
@@ -168,6 +170,11 @@ class App {
       FloatingNote.init();
     } catch (err) {
       console.error('[BOOT] Notes unavailable:', err);
+    }
+    try {
+      initOwlDownloadPill();
+    } catch (err) {
+      console.error('[BOOT] Owl download pill unavailable:', err);
     }
     CardTiltController.init();
 
@@ -782,6 +789,7 @@ document.addEventListener('DOMContentLoaded', () => {
   registerServiceWorker();
   NotificationEngine.schedulePeriodicCheck();
   UsageTracker.start();
+  owlFollowsProgress();
   syncAndroidWidget();
 
   window.addEventListener('eng:daily-goal-reached', (e) => {

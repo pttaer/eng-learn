@@ -4,14 +4,20 @@ import { HapticEngine } from '../core/haptic-engine';
 import { CEFR_ORDER } from '../core/cefr';
 import { BUILTIN_SCENARIOS, RoleplayScenario } from '../core/conversation-partner-engine';
 import { LOCALE_EVENT, getLocale, t } from '../core/i18n';
+import { warmPhoneModel } from '../core/model-link';
+import { createSessionId, listOwlSessions, OWL_SESSION_DELETED, OwlChatSession, saveOwlSession, sessionTitleFrom } from '../core/owl-history';
+import { getToday, learnerFacts, taskName } from '../core/progress';
+import { ProgressionEngine } from '../core/progression-engine';
 import { getDiscoveryTier } from '../core/progressive-guide';
 import { PRAISE, QUESTIONS, REPAIRS } from '../core/tutor-bank';
 import { escapeHtml } from '../utils/html';
 import { icon } from '../utils/icons';
 import { markedHtml } from '../utils/marked-html';
-import { TONE_KEY, getTutorTone, owl, OwlMood } from '../utils/owl';
+import { TONE_KEY, getTutorTone, museIn, owl, OwlMood } from '../utils/owl';
 import { StorageManager } from '../utils/storage';
+import { openOwlHistory } from './owl-history-screen';
 import { renderOwlModelRow } from './owl-model-row';
+import { openLesson } from './owl-company-peek';
 import { openOwlTalk, OwlActivity } from './owl-talk-screen';
 
 type Mode = 'talk' | 'fix' | 'ask';
@@ -34,6 +40,12 @@ export class AiTutorDossier {
   private atDesk = false;
   private mode: Mode = 'talk';
   private threads: Record<Mode, Turn[]> = { talk: [], fix: [], ask: [] };
+  private sessionMeta: Record<Mode, { id: string; startedAt: number }> = {
+    talk: { id: createSessionId(), startedAt: Date.now() },
+    fix: { id: createSessionId(), startedAt: Date.now() },
+    ask: { id: createSessionId(), startedAt: Date.now() },
+  };
+  private notice = '';
   private scene: RoleplayScenario;
   private busy: AbortController | null = null;
 
@@ -43,6 +55,9 @@ export class AiTutorDossier {
     this.scene = BUILTIN_SCENARIOS.find(s => s.cefrLevel === level) ?? BUILTIN_SCENARIOS[0];
     this.openScene(this.scene.id);
     window.addEventListener(LOCALE_EVENT, () => { if (this.root.isConnected) this.render(); });
+    window.addEventListener(OWL_SESSION_DELETED, e => this.forget((e as CustomEvent<string>).detail));
+    // The mistake sheet lies over this screen, so what she says must follow it
+    ProgressionEngine.onProgressUpdate(() => { if (this.root.isConnected && !this.atDesk) this.render(); });
   }
 
   private get tone(): TutorTone {
@@ -64,7 +79,7 @@ export class AiTutorDossier {
     this.drop();
     // A model can be added or removed while the app is open
     const hadBrain = this.brain !== null;
-    this.brain = createTutorBrain();
+    this.brain = createTutorBrain(learnerFacts);
     if (this.brain && !hadBrain) this.openScene(this.scene.id);
     this.root.setAttribute('role', 'region');
     this.root.setAttribute('aria-label', t('tutor.name'));
@@ -78,24 +93,39 @@ export class AiTutorDossier {
     this.atDesk = false;
     const tier = getDiscoveryTier();
     const more: Array<[string, string]> = [];
+    // She knows where the learner is today and leads there; on the first day she only introduces herself
+    const today = getToday();
+    const next = tier > 1 ? today.tasks.find(task => !task.ok) : undefined;
+    const stage = !next ? 'done' : today.left === today.tasks.length ? 'start' : 'going';
+    const says = tier === 1 ? t(`tutor.home_new_${this.tone}`)
+      : t(`tutor.today_${stage}_${this.tone}`, { done: today.tasks.length - today.left, total: today.tasks.length, next: next ? taskName(next.route) : '' });
+    if (next) more.push(['talk', t('talk.open')]);
     // One thing to do on the first day; the rest comes with the tabs that open later
     if (tier > 1) more.push(['fix', t('tutor.do_fix')], ['ask', t('tutor.do_ask')]);
     if (this.brain) more.push(['desk', t('tutor.do_desk')]);
+    const historyCount = listOwlSessions().length;
+    const historyLabel = historyCount ? `${t('history.open')} (${historyCount})` : t('history.open');
     this.root.innerHTML = `
       <div class="owl-home" data-mood="${this.tone === 'snark' ? 'unimpressed' : 'happy'}">
         <button type="button" class="owl-tap" data-open="talk" aria-label="${t('mascot.tap')}">${owl()}</button>
-        <p class="owl-home-says" role="status">${t(`tutor.home_${tier === 1 ? 'new_' : ''}${this.tone}`)}</p>
-        <button type="button" class="ui-primary-cta" data-open="talk">${t('talk.open')}</button>
+        <p class="owl-home-says" role="status">${this.notice || says}</p>
+        <button type="button" class="ui-primary-cta" data-open="${next ? 'next' : 'talk'}">${t(next ? 'tutor.do_next' : 'talk.open')}</button>
         ${more.map(([id, label]) => `<button type="button" class="owl-home-more" data-open="${id}">${label}${icon('chevronRight', 18)}</button>`).join('')}
-        <button type="button" class="tutor-tone"></button>
+        <div class="owl-home-meta">
+          <button type="button" class="tutor-tone"></button>
+          <button type="button" class="owl-home-history" data-do="history">${icon('clock', 16)}<span>${historyLabel}</span></button>
+        </div>
       </div>`;
+    this.notice = '';
     this.paintTone();
     this.root.querySelectorAll<HTMLElement>('[data-open]').forEach(btn => btn.addEventListener('click', () => {
-      if (btn.dataset.open !== 'desk') return openOwlTalk(btn.dataset.open as OwlActivity);
+      if (btn.dataset.open === 'next') return openLesson(next!.route);
+      if (btn.dataset.open !== 'desk') return this.openTalkActivity(btn.dataset.open as OwlActivity);
       this.atDesk = true;
       this.render();
       this.root.parentElement?.scrollTo(0, 0);
     }));
+    this.el('[data-do="history"]').addEventListener('click', () => this.showHistory());
     this.el('.tutor-tone').addEventListener('click', () => {
       this.switchTone();
       this.el('.owl-home').dataset.mood = this.tone === 'snark' ? 'pout' : 'hug';
@@ -120,9 +150,13 @@ export class AiTutorDossier {
 
   // ---------- The desk ----------
   private renderDesk(): void {
+    warmPhoneModel();
     backStack.push('owl-desk', () => { this.atDesk = false; this.render(); return true; });
     this.root.innerHTML = `
-      <button type="button" class="tutor-back">${icon('chevronLeft', 18)}${t('common.back')}</button>
+      <div class="tutor-desk-bar">
+        <button type="button" class="tutor-back">${icon('chevronLeft', 18)}${t('common.back')}</button>
+        <button type="button" class="tutor-history-btn" data-do="history" aria-label="${t('history.open')}">${icon('clock', 20)}</button>
+      </div>
       <div class="ios-segmented-control tutor-tabs" role="tablist" aria-label="${t('tutor.tabs_aria')}">
         ${MODES.map(m => `<button type="button" role="tab" class="ios-seg-btn" data-mode="${m}">${t(`tutor.mode_${m}`)}</button>`).join('')}
       </div>
@@ -149,6 +183,7 @@ export class AiTutorDossier {
       this.atDesk = false;
       this.render();
     });
+    this.el('[data-do="history"]').addEventListener('click', () => this.showHistory());
     this.root.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach(btn => btn.addEventListener('click', () => {
       if (btn.dataset.mode === this.mode) return;
       this.drop();
@@ -196,10 +231,88 @@ export class AiTutorDossier {
     btn.setAttribute('aria-label', t('tutor.tone_aria', { tone }));
   }
 
+  private openTalkActivity(activity: OwlActivity, resumeSession?: OwlChatSession): void {
+    openOwlTalk(activity, {
+      resumeSession,
+      onResumeDesk: session => this.resumeSession(session),
+    });
+  }
+
+  private showHistory(): void {
+    this.drop();
+    openOwlHistory({
+      onResume: session => this.resumeSession(session),
+      onStartNew: () => this.openTalkActivity('talk'),
+    });
+  }
+
+  /** A deleted chat must not be saved again with the next message. */
+  private forget(id: string): void {
+    const mode = MODES.find(m => this.sessionMeta[m].id === id);
+    if (!mode) return;
+    if (mode === this.mode) this.drop();
+    if (mode === 'talk') this.openScene(this.scene.id);
+    else {
+      this.threads[mode] = [];
+      this.sessionMeta[mode] = { id: createSessionId(), startedAt: Date.now() };
+    }
+    if (this.atDesk && this.root.isConnected) this.render();
+  }
+
+  private resumeSession(session: OwlChatSession): void {
+    if (session.kind === 'talk') {
+      this.openTalkActivity('talk', session);
+      return;
+    }
+    this.brain = createTutorBrain(learnerFacts);
+    if (!this.brain) {
+      this.atDesk = false;
+      this.notice = t('history.no_model_resume');
+      this.render();
+      return;
+    }
+    const mode: Mode = session.kind === 'desk-talk' ? 'talk' : session.kind === 'desk-fix' ? 'fix' : 'ask';
+    this.mode = mode;
+    if (mode === 'talk' && session.sceneId) {
+      this.scene = BUILTIN_SCENARIOS.find(s => s.id === session.sceneId) ?? this.scene;
+      this.brain.startScene(this.scene);
+    }
+    this.threads[mode] = session.messages.map(m => ({ who: m.who, text: m.text, fixed: m.fixed }));
+    this.sessionMeta[mode] = { id: session.id, startedAt: session.startedAt };
+    this.atDesk = true;
+    this.render();
+    this.scrollToEnd();
+  }
+
+  private saveDeskSession(mode: Mode): void {
+    const turns = this.threads[mode];
+    if (!turns.some(x => x.who === 'learner' && x.text.trim())) return;
+    const now = Date.now();
+    const meta = this.sessionMeta[mode];
+    const kind = mode === 'talk' ? 'desk-talk' : mode === 'fix' ? 'desk-fix' : 'desk-ask';
+    const messages = turns.filter(x => x.text.trim()).map((x, idx) => ({
+      who: x.who,
+      text: x.text,
+      fixed: x.fixed,
+      at: meta.startedAt + idx,
+    }));
+    const fallback = mode === 'talk' ? this.scene.title : t(`tutor.mode_${mode}`);
+    saveOwlSession({
+      id: meta.id,
+      kind,
+      mode: 'model',
+      title: sessionTitleFrom(messages, fallback),
+      sceneId: mode === 'talk' ? this.scene.id : undefined,
+      startedAt: meta.startedAt,
+      updatedAt: now,
+      messages,
+    });
+  }
+
   /** Tap her and she fills the screen for a one-to-one talk. */
   private bindOwlTap(host: HTMLElement): void {
     host.querySelector('.owl-tap')!.addEventListener('click', () => {
-      if (!this.busy) openOwlTalk();
+      if (!this.busy) this.openTalkActivity('talk');
     });
   }
 
@@ -233,6 +346,7 @@ export class AiTutorDossier {
     this.scene = BUILTIN_SCENARIOS.find(s => s.id === id) ?? this.scene;
     this.brain?.startScene(this.scene);
     this.threads.talk = [{ who: 'partner', text: this.scene.openingPartnerLine }];
+    this.sessionMeta.talk = { id: createSessionId(), startedAt: Date.now() };
   }
 
   private renderScenePicker(): void {
@@ -347,7 +461,8 @@ export class AiTutorDossier {
     }
     this.root.querySelector('.tutor-suggest')?.remove();
     this.paintSend();
-    this.setStatus('reading', t('tutor.reading'));
+    this.setStatus('reading', '');
+    museIn(this.el('.tutor-status'));
     const mode = this.mode;
     const learner: Turn = { who: 'learner', text };
     const { el } = this.addTurn(learner);
@@ -372,6 +487,7 @@ export class AiTutorDossier {
     // Leaving the tab or the screen aborts the job; whatever replaced it owns the screen now
     if (this.busy !== job) return;
     this.busy = null;
+    if (this.answered(mode, learner)) this.saveDeskSession(mode);
     if (this.mode !== mode || !this.root.querySelector('.tutor-dock')) return;
     this.paintSend();
     this.renderThread();
@@ -416,8 +532,11 @@ export class AiTutorDossier {
 
   private async runAsk(question: string, signal: AbortSignal): Promise<void> {
     const locale = getLocale();
+    const history = this.threads.ask
+      .filter(x => x.text.trim())
+      .map(x => ({ who: x.who === 'learner' ? 'learner' as const : 'partner' as const, text: x.text }));
     const answer = this.addTurn({ who: 'owl', text: '' });
-    answer.write(QUESTIONS.find(x => x.q[locale] === question)?.a[locale] ?? await this.brain!.ask(question, locale, answer.write, signal));
+    answer.write(QUESTIONS.find(x => x.q[locale] === question)?.a[locale] ?? await this.brain!.ask(question, locale, answer.write, signal, history));
   }
 
   private async runTalk(learner: Turn, el: HTMLElement, signal: AbortSignal): Promise<[OwlMood, string]> {

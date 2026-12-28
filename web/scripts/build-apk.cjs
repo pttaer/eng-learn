@@ -4,17 +4,30 @@
 //
 // Pipeline: phone pages -> aapt2 compile/link (manifest, resources, assets) -> javac -> d8 -> append
 // classes.dex (stored) -> zipalign -> apksigner (existing debug key) -> verify.
+const crypto = require('crypto');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { spawnSync, execFileSync } = require('child_process');
 const { prepareLlama } = require('./android-llama.cjs');
+const { prepareSpeech } = require('./android-speech.cjs');
+const { prepareVoice } = require('./android-voice.cjs');
 
 const WEB = path.join(__dirname, '..');
 const ANDROID_SRC = path.join(WEB, 'android');
 const OUT = path.join(WEB, 'release', 'android');
 const BUILD = path.join(OUT, 'build');
 const DEX_CACHE = path.join(OUT, 'dex-cache');
+const CACHE_DIR = path.join(OUT, 'cache');
+const AUDIO_SRC_DIR = path.join(WEB, 'public', 'audio');
+const AUDIO_ZIP = path.join(CACHE_DIR, 'audio-assets.zip');
+const AUDIO_SIG = path.join(CACHE_DIR, 'audio-assets.sig');
+const AUDIO_META = path.join(CACHE_DIR, 'audio-assets.meta.json');
+const LLAMA_ZIP = path.join(CACHE_DIR, 'llama-native.zip');
+const LLAMA_SIG = path.join(CACHE_DIR, 'llama-native.sig');
+const CLEAN_CACHE = process.argv.includes('--clean-cache');
+const FORCE = process.argv.includes('--force');
+const USE_ZOPFLI = process.argv.includes('--zopfli');
 
 const isIelts = process.argv.includes('--app=ielts');
 const APP_LABEL = isIelts ? 'IELTS-Cockpit' : 'English-Singularity';
@@ -70,7 +83,7 @@ function listFiles(dir, ext) {
   });
 }
 
-function getLatestMtime(target) {
+function getLatestMtime(target, skipDir) {
   let latest = 0;
   if (!fs.existsSync(target)) return latest;
   const stat = fs.statSync(target);
@@ -79,7 +92,8 @@ function getLatestMtime(target) {
     const full = path.join(target, entry.name);
     if (entry.isDirectory()) {
       if (['node_modules', 'dist', 'release', '.git'].includes(entry.name)) continue;
-      latest = Math.max(latest, getLatestMtime(full));
+      if (skipDir && full === skipDir) continue;
+      latest = Math.max(latest, getLatestMtime(full, skipDir));
     } else {
       latest = Math.max(latest, fs.statSync(full).mtimeMs);
     }
@@ -87,8 +101,358 @@ function getLatestMtime(target) {
   return latest;
 }
 
+function scanAudioDir(dir) {
+  if (!fs.existsSync(dir)) return { count: 0, sig: 'none', map: {} };
+  const files = fs.readdirSync(dir).filter(f => f.endsWith('.ogg')).sort();
+  const h = crypto.createHash('sha256');
+  const map = {};
+  for (const f of files) {
+    const st = fs.statSync(path.join(dir, f));
+    const entry = [st.size, Math.trunc(st.mtimeMs)];
+    map[f] = entry;
+    h.update(`${f}:${entry[0]}:${entry[1]}\n`);
+  }
+  return { count: files.length, sig: `${files.length}:${h.digest('hex')}`, map };
+}
+
+function readJson(file) {
+  if (!fs.existsSync(file)) return null;
+  try {
+    const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeFileAtomic(file, content) {
+  const tmp = `${file}.tmp`;
+  fs.writeFileSync(tmp, content, 'utf8');
+  fs.renameSync(tmp, file);
+}
+
+function diffAudioMaps(prevMap, curMap) {
+  const update = [];
+  const remove = [];
+  for (const name of Object.keys(curMap)) {
+    const p = prevMap[name];
+    const c = curMap[name];
+    if (!p || p[0] !== c[0] || p[1] !== c[1]) update.push(name);
+  }
+  for (const name of Object.keys(prevMap)) {
+    if (!(name in curMap)) remove.push(name);
+  }
+  return { update, remove };
+}
+
+function getLlamaSignature(llamaDir) {
+  if (!llamaDir || !fs.existsSync(llamaDir)) return 'none';
+  const files = fs.readdirSync(llamaDir).filter(f => f !== 'done').sort();
+  const h = crypto.createHash('sha256');
+  h.update('abis:armeabi-v7a,x86,x86_64\n');
+  for (const f of files) {
+    const st = fs.statSync(path.join(llamaDir, f));
+    h.update(`${f}:${st.size}:${Math.trunc(st.mtimeMs)}\n`);
+  }
+  return `${files.length}:${h.digest('hex')}`;
+}
+
+function readSig(sigFile) {
+  return fs.existsSync(sigFile) ? fs.readFileSync(sigFile, 'utf8').trim() : '';
+}
+
+function writeSig(sigFile, sig) {
+  fs.writeFileSync(sigFile, sig + '\n', 'utf8');
+}
+
+function getPython() {
+  if (fs.existsSync('D:\\Python\\python.exe')) return 'D:\\Python\\python.exe';
+  return spawnSync('py', ['--version']).status === 0 ? 'py' : 'python';
+}
+
+function runPython(script, args, label) {
+  const pyRun = spawnSync(getPython(), ['-', ...args], { input: script, encoding: 'utf8' });
+  if (pyRun.status !== 0) throw new Error(`${label} failed: ${pyRun.stderr || pyRun.stdout}`);
+}
+
+const PY_ZIP_DIR = `
+import os, sys, zipfile
+src_dir, prefix, out_zip, mode, ext_filter = sys.argv[1:6]
+compress = zipfile.ZIP_STORED if mode == 'store' else zipfile.ZIP_DEFLATED
+level = None if mode == 'store' else 9
+tmp = out_zip + '.tmp'
+count = 0
+with zipfile.ZipFile(tmp, 'w', compression=compress, allowZip64=False) as zout:
+    for folder, _, files in os.walk(src_dir):
+        for f in sorted(files):
+            if ext_filter and not f.endswith(ext_filter):
+                continue
+            if f == 'done':
+                continue
+            full = os.path.join(folder, f)
+            rel = os.path.relpath(full, src_dir).replace(os.sep, '/')
+            arc = f'{prefix}{rel}' if prefix else rel
+            zi = zipfile.ZipInfo(arc, (2026, 1, 1, 0, 0, 0))
+            zi.compress_type = compress
+            zi.external_attr = (0o755 if arc.endswith('.so') else 0o644) << 16
+            with open(full, 'rb') as fp:
+                if level is None:
+                    zout.writestr(zi, fp.read())
+                else:
+                    zout.writestr(zi, fp.read(), compresslevel=level)
+            count += 1
+os.replace(tmp, out_zip)
+print(f'cached {count} entries -> {out_zip}')
+`;
+
+// Builds or incrementally updates audio-assets.zip (ZIP_STORED, no data descriptors, ZIP32).
+// Reads loose .ogg files in parallel batches to hide NTFS/Defender per-file open latency.
+const PY_UPDATE_AUDIO_ZIP = `
+import json, os, struct, sys, zlib
+from concurrent.futures import ThreadPoolExecutor
+
+src_dir, prefix, out_zip, plan_path = sys.argv[1:5]
+with open(plan_path, 'r', encoding='utf-8') as pf:
+    plan = json.load(pf)
+
+mode = plan['mode']  # 'incremental' | 'full'
+to_update = plan['update']
+to_remove = set(plan['remove'])
+expected_count = plan['expected_count']
+
+DOS_DATE = ((2026 - 1980) << 9) | (1 << 5) | 1
+CHUNK = 4 * 1024 * 1024
+BATCH = 256
+WORKERS = min(16, max(4, (os.cpu_count() or 4) * 2))
+
+def read_and_crc(name):
+    full = os.path.join(src_dir, name)
+    with open(full, 'rb') as fp:
+        data = fp.read()
+    return name, data, zlib.crc32(data) & 0xFFFFFFFF
+
+def write_stored_entry(out_fp, all_cds, out_offset, name, data, crc):
+    arc = f'{prefix}{name}'
+    name_bytes = arc.encode('utf-8')
+    flag = 0x0800 if not arc.isascii() else 0
+    size = len(data)
+    lh = struct.pack('<4sHHHHHIIIHH', b'PK\\x03\\x04', 20, flag, 0, 0, DOS_DATE, crc, size, size, len(name_bytes), 0)
+    out_fp.write(lh)
+    out_fp.write(name_bytes)
+    out_fp.write(data)
+    cd = struct.pack(
+        '<4sHHHHHHIIIHHHHHII',
+        b'PK\\x01\\x02', 0x0314, 20, flag, 0, 0, DOS_DATE,
+        crc, size, size, len(name_bytes), 0, 0, 0, 0, 0o644 << 16, out_offset
+    )
+    all_cds.extend(cd)
+    all_cds.extend(name_bytes)
+    return out_offset + len(lh) + len(name_bytes) + size
+
+def read_existing_entries(path):
+    size = os.path.getsize(path)
+    with open(path, 'rb') as fp:
+        tail_len = min(size, 65557)
+        fp.seek(size - tail_len)
+        tail = fp.read(tail_len)
+        idx = tail.rfind(b'PK\\x05\\x06')
+        if idx < 0:
+            raise ValueError('EOCD not found')
+        eocd = tail[idx:idx + 22]
+        sig, disk_num, cd_disk, entries_disk, total_entries, cd_size, cd_offset, comment_len = struct.unpack('<4sHHHHIIH', eocd)
+        if sig != b'PK\\x05\\x06' or disk_num != 0 or cd_disk != 0 or entries_disk != total_entries:
+            raise ValueError('unsupported multi-disk zip')
+        if total_entries >= 0xFFFF or cd_offset + cd_size != size - tail_len + idx or idx + 22 + comment_len != len(tail):
+            raise ValueError('unsupported ZIP64 or corrupt CD')
+        fp.seek(cd_offset)
+        cd = fp.read(cd_size)
+        entries = []
+        pos = 0
+        while pos < len(cd):
+            if cd[pos:pos + 4] != b'PK\\x01\\x02':
+                raise ValueError('invalid CD signature')
+            flag_bits, method = struct.unpack_from('<HH', cd, pos + 8)
+            if flag_bits & 0x08:
+                raise ValueError('data descriptor not supported')
+            comp_size = struct.unpack_from('<I', cd, pos + 20)[0]
+            fname_len, extra_len, comment_len = struct.unpack_from('<HHH', cd, pos + 28)
+            rel_offset = struct.unpack_from('<I', cd, pos + 42)[0]
+            rec_end = pos + 46 + fname_len + extra_len + comment_len
+            enc = 'utf-8' if (flag_bits & 0x0800) else 'cp437'
+            arc = cd[pos + 46:pos + 46 + fname_len].decode(enc)
+            fp.seek(rel_offset)
+            lh = fp.read(30)
+            if len(lh) < 30 or lh[:4] != b'PK\\x03\\x04':
+                raise ValueError(f'invalid local header for {arc}')
+            lfname_len, lextra_len = struct.unpack_from('<HH', lh, 26)
+            entry_end = rel_offset + 30 + lfname_len + lextra_len + comp_size
+            if entry_end > cd_offset:
+                raise ValueError(f'entry extends past CD: {arc}')
+            entries.append((rel_offset, entry_end, arc, bytearray(cd[pos:rec_end])))
+            pos = rec_end
+        if len(entries) != total_entries:
+            raise ValueError('entry count mismatch')
+    entries.sort(key=lambda e: e[0])
+    return entries
+
+tmp = out_zip + '.tmp'
+all_cds = bytearray()
+out_offset = 0
+total_entries = 0
+drop_names = {f'{prefix}{n}' for n in to_update} | {f'{prefix}{n}' for n in to_remove}
+
+with open(tmp, 'wb') as out_fp:
+    if mode == 'incremental':
+        existing = read_existing_entries(out_zip)
+        kept = [e for e in existing if e[2] not in drop_names]
+        kept_names = {e[2] for e in kept}
+        if len(kept_names) != len(kept):
+            raise ValueError('duplicate entries in existing audio cache')
+        # Coalesce adjacent kept entries into large sequential copies.
+        runs = []
+        for rel_off, end_off, arc, cd_rec in kept:
+            if runs and rel_off == runs[-1][1]:
+                runs[-1][1] = end_off
+                runs[-1][2].append((rel_off, cd_rec))
+            else:
+                runs.append([rel_off, end_off, [(rel_off, cd_rec)]])
+        with open(out_zip, 'rb') as in_fp:
+            for run_start, run_end, items in runs:
+                in_fp.seek(run_start)
+                rem = run_end - run_start
+                while rem > 0:
+                    buf = in_fp.read(min(CHUNK, rem))
+                    if not buf:
+                        raise ValueError('unexpected EOF copying kept run')
+                    out_fp.write(buf)
+                    rem -= len(buf)
+                for old_off, cd_rec in items:
+                    struct.pack_into('<I', cd_rec, 42, out_offset + (old_off - run_start))
+                    all_cds.extend(cd_rec)
+                    total_entries += 1
+                out_offset += (run_end - run_start)
+
+    if to_update:
+        with ThreadPoolExecutor(max_workers=WORKERS) as ex:
+            for i in range(0, len(to_update), BATCH):
+                batch = to_update[i:i + BATCH]
+                for name, data, crc in ex.map(read_and_crc, batch):
+                    out_offset = write_stored_entry(out_fp, all_cds, out_offset, name, data, crc)
+                    total_entries += 1
+
+    if total_entries != expected_count:
+        raise ValueError(f'entry count mismatch after update ({total_entries} != {expected_count})')
+    if total_entries >= 0xFFFF or out_offset + len(all_cds) + 22 >= 0xFFFFFFFF:
+        raise ValueError('audio cache exceeds ZIP32 limits')
+    cd_size = len(all_cds)
+    out_fp.write(all_cds)
+    out_fp.write(struct.pack('<4sHHHHIIH', b'PK\\x05\\x06', 0, 0, total_entries, total_entries, cd_size, out_offset, 0))
+
+os.replace(tmp, out_zip)
+print(f'{mode} audio cache: {total_entries} entries (updated {len(to_update)}, removed {len(to_remove)})')
+`;
+
+const PY_ASSEMBLE_APK = `
+import os, struct, sys, zipfile
+
+linked, dex, base_apk, out_apk = sys.argv[1:5]
+extra_zips = sys.argv[5:]
+
+# Build small base zip (linked minus classes.dex + stored classes.dex) without data descriptors.
+with zipfile.ZipFile(linked, 'r') as zin, zipfile.ZipFile(base_apk, 'w', allowZip64=False) as zout:
+    for item in zin.infolist():
+        if item.filename == 'classes.dex':
+            continue
+        data = zin.read(item.filename)
+        zi = zipfile.ZipInfo(item.filename, item.date_time)
+        zi.external_attr = item.external_attr
+        if item.compress_type == zipfile.ZIP_STORED or item.filename.endswith('.ogg'):
+            zi.compress_type = zipfile.ZIP_STORED
+            zout.writestr(zi, data)
+        else:
+            zi.compress_type = zipfile.ZIP_DEFLATED
+            zout.writestr(zi, data, compresslevel=6)
+    with open(dex, 'rb') as df:
+        di = zipfile.ZipInfo('classes.dex', (2026, 1, 1, 0, 0, 0))
+        di.compress_type = zipfile.ZIP_STORED
+        zout.writestr(di, df.read())
+
+def read_zip_parts(path):
+    size = os.path.getsize(path)
+    with open(path, 'rb') as fp:
+        tail_len = min(size, 65557)
+        fp.seek(size - tail_len)
+        tail = fp.read(tail_len)
+        idx = tail.rfind(b'PK\\x05\\x06')
+        if idx < 0:
+            raise ValueError(f'{path}: EOCD not found')
+        eocd = tail[idx:idx + 22]
+        if len(eocd) < 22:
+            raise ValueError(f'{path}: truncated EOCD')
+        sig, disk_num, cd_disk, entries_disk, total_entries, cd_size, cd_offset, comment_len = struct.unpack('<4sHHHHIIH', eocd)
+        if sig != b'PK\\x05\\x06' or disk_num != 0 or cd_disk != 0 or entries_disk != total_entries:
+            raise ValueError(f'{path}: unsupported multi-disk zip')
+        if total_entries >= 0xFFFF or cd_offset + cd_size != size - tail_len + idx:
+            raise ValueError(f'{path}: unsupported ZIP64 or corrupt CD')
+        if idx + 22 + comment_len != len(tail):
+            raise ValueError(f'{path}: corrupt EOCD comment length')
+        fp.seek(cd_offset)
+        cd = bytearray(fp.read(cd_size))
+    return cd_offset, total_entries, cd
+
+tmp_out = out_apk + '.tmp'
+all_cds = bytearray()
+total_entries = 0
+out_offset = 0
+CHUNK = 4 * 1024 * 1024
+
+with open(tmp_out, 'wb') as out_fp:
+    for zpath in [base_apk, *extra_zips]:
+        cd_offset, count, cd = read_zip_parts(zpath)
+        pos = 0
+        seen = 0
+        while pos < len(cd):
+            if cd[pos:pos + 4] != b'PK\\x01\\x02':
+                raise ValueError(f'{zpath}: invalid CD signature at {pos}')
+            flag_bits = struct.unpack_from('<H', cd, pos + 8)[0]
+            if flag_bits & 0x08:
+                raise ValueError(f'{zpath}: data descriptor not supported in raw merge')
+            fname_len, extra_len, comment_len = struct.unpack_from('<HHH', cd, pos + 28)
+            rel_offset = struct.unpack_from('<I', cd, pos + 42)[0]
+            struct.pack_into('<I', cd, pos + 42, rel_offset + out_offset)
+            pos += 46 + fname_len + extra_len + comment_len
+            seen += 1
+        if seen != count:
+            raise ValueError(f'{zpath}: CD entry count mismatch ({seen} != {count})')
+        with open(zpath, 'rb') as in_fp:
+            rem = cd_offset
+            while rem > 0:
+                buf = in_fp.read(min(CHUNK, rem))
+                if not buf:
+                    raise ValueError(f'{zpath}: unexpected EOF while streaming')
+                out_fp.write(buf)
+                rem -= len(buf)
+        out_offset += cd_offset
+        all_cds.extend(cd)
+        total_entries += count
+    if total_entries >= 0xFFFF:
+        raise ValueError(f'Too many APK entries ({total_entries}) for non-ZIP64 format')
+    cd_size = len(all_cds)
+    out_fp.write(all_cds)
+    out_fp.write(struct.pack('<4sHHHHIIH', b'PK\\x05\\x06', 0, 0, total_entries, total_entries, cd_size, out_offset, 0))
+
+os.replace(tmp_out, out_apk)
+print(f'merged {total_entries} entries into {out_apk}')
+`;
+
+let cachedAudioScan = null;
+function getAudioScan() {
+  if (!cachedAudioScan) cachedAudioScan = scanAudioDir(AUDIO_SRC_DIR);
+  return cachedAudioScan;
+}
+
 function isApkFresh() {
-  if (process.argv.includes('--force')) return false;
+  if (FORCE || CLEAN_CACHE) return false;
   if (!fs.existsSync(APK)) return false;
   const apkTime = fs.statSync(APK).mtimeMs;
 
@@ -100,10 +464,21 @@ function isApkFresh() {
     path.join(WEB, 'vite.config.ts'),
     path.join(__dirname, 'build-phone.cjs'),
     path.join(__dirname, 'android-llama.cjs'),
+    path.join(__dirname, 'android-voice.cjs'),
     __filename
   ];
-  const newestIn = Math.max(...inputs.map(getLatestMtime));
-  return apkTime > newestIn;
+  const newestIn = Math.max(...inputs.map(p => getLatestMtime(p, AUDIO_SRC_DIR)));
+  if (apkTime <= newestIn) return false;
+  if (fs.existsSync(AUDIO_SRC_DIR)) {
+    const audio = getAudioScan();
+    if (readSig(AUDIO_SIG) !== audio.sig) return false;
+    // Bootstrap per-file metadata once for caches created before incremental updates existed.
+    if (!fs.existsSync(AUDIO_META) && fs.existsSync(AUDIO_ZIP)) {
+      fs.mkdirSync(CACHE_DIR, { recursive: true });
+      writeFileAtomic(AUDIO_META, JSON.stringify(audio.map));
+    }
+  }
+  return true;
 }
 
 // 0s Build Instant Cache Hit Check
@@ -114,9 +489,19 @@ if (isApkFresh()) {
 }
 
 const t0 = Date.now();
+const mark = () => {
+  let prev = Date.now();
+  return label => {
+    const now = Date.now();
+    console.log(`[APK] ${label}: ${((now - prev) / 1000).toFixed(2)}s`);
+    prev = now;
+  };
+};
+const step = mark();
 
 // 1. Fresh offline pages
-run('node', [path.join(__dirname, 'build-phone.cjs'), ...(process.argv.includes('--force') ? ['--force'] : [])]);
+run('node', [path.join(__dirname, 'build-phone.cjs'), ...(FORCE ? ['--force'] : [])]);
+step('phone page');
 
 // 2. Clean build tree
 fs.rmSync(BUILD, { recursive: true, force: true });
@@ -130,24 +515,11 @@ const dirs = {
 Object.values(dirs).forEach(d => fs.mkdirSync(d, { recursive: true }));
 fs.mkdirSync(OUT, { recursive: true });
 fs.mkdirSync(DEX_CACHE, { recursive: true });
+fs.mkdirSync(CACHE_DIR, { recursive: true });
 
-// 3. Assets: Singularity phone page, exactly as built (everything inlined)
+// 3. Assets: Singularity phone page only (audio is merged via cached audio-assets.zip to skip aapt2)
 for (const page of ['index.html']) {
   fs.copyFileSync(path.join(WEB, 'release', 'phone', page), path.join(dirs.assets, page));
-}
-// 3b. Pre-rendered offline Kokoro Opus audio clips (stored uncompressed in APK for instant playback)
-const audioSrcDir = path.join(WEB, 'public', 'audio');
-if (fs.existsSync(audioSrcDir)) {
-  const audioDestDir = path.join(dirs.assets, 'audio');
-  fs.mkdirSync(audioDestDir, { recursive: true });
-  let audioCount = 0;
-  for (const f of fs.readdirSync(audioSrcDir)) {
-    if (f.endsWith('.ogg')) {
-      fs.copyFileSync(path.join(audioSrcDir, f), path.join(audioDestDir, f));
-      audioCount++;
-    }
-  }
-  if (audioCount > 0) console.log(`[APK] Bundling ${audioCount} Kokoro Opus audio clips into assets/audio/`);
 }
 
 // 4. Resources: strings/styles from android/res, launcher icon from the PWA icon
@@ -156,7 +528,7 @@ const mipmap = path.join(dirs.res, 'mipmap-xxxhdpi');
 fs.mkdirSync(mipmap, { recursive: true });
 fs.copyFileSync(path.join(WEB, 'public', 'icon-192.png'), path.join(mipmap, 'ic_launcher.png'));
 
-// 5. aapt2 compile + link -> unsigned APK with manifest, resources, R.java and assets
+// 5. aapt2 compile + link -> unsigned APK with manifest, resources, R.java and index.html
 const compiledRes = path.join(BUILD, 'compiled-res.zip');
 run(AAPT2, ['compile', '--dir', dirs.res, '-o', compiledRes]);
 const linked = path.join(BUILD, 'linked.apk');
@@ -175,84 +547,126 @@ run(AAPT2, [
   '--java', dirs.gen,
   compiledRes,
 ]);
+step('aapt2 compile/link');
 
-// 6 & 7: Check DEX Cache to skip javac and d8 when Java source is unchanged
+// 6 & 7: Check DEX Cache (includes res/ and manifest so R.java ID shifts never use stale dex)
+const speech = prepareSpeech();
 const javaSrcFiles = listFiles(path.join(ANDROID_SRC, 'src'), '.java');
 const cachedDex = path.join(DEX_CACHE, `${APP_LABEL}-classes.dex`);
 const dexFile = path.join(dirs.dex, 'classes.dex');
 
-const javaMtime = Math.max(...javaSrcFiles.map(f => fs.statSync(f).mtimeMs));
-if (fs.existsSync(cachedDex) && fs.statSync(cachedDex).mtimeMs > javaMtime && !process.argv.includes('--force')) {
+const dexInputMtime = Math.max(
+  ...javaSrcFiles.map(f => fs.statSync(f).mtimeMs),
+  getLatestMtime(path.join(ANDROID_SRC, 'res')),
+  getLatestMtime(MANIFEST),
+  getLatestMtime(speech.jar)
+);
+if (fs.existsSync(cachedDex) && fs.statSync(cachedDex).mtimeMs > dexInputMtime && !FORCE) {
   fs.copyFileSync(cachedDex, dexFile);
+  step('dex cache hit');
 } else {
   // 6. javac (source/target 11; --release would conflict with android.jar)
   const rJavaFiles = listFiles(dirs.gen, '.java');
-  run(JAVAC, ['-source', '11', '-target', '11', '-encoding', 'UTF-8', '-classpath', PLATFORM_JAR,
+  run(JAVAC, ['-source', '11', '-target', '11', '-encoding', 'UTF-8', '-classpath', [PLATFORM_JAR, speech.jar].join(path.delimiter),
     '-d', dirs.classes, ...rJavaFiles, ...javaSrcFiles], { quiet: true });
 
   // 7. d8 -> classes.dex
   const classFiles = listFiles(dirs.classes, '.class');
   run(JAVA, ['-cp', D8_JAR, 'com.android.tools.r8.D8', '--lib', PLATFORM_JAR, '--min-api', String(MIN_SDK),
-    '--output', dirs.dex, ...classFiles], { quiet: true });
+    '--output', dirs.dex, speech.jar, ...classFiles], { quiet: true });
 
   fs.copyFileSync(dexFile, cachedDex);
+  step('javac + d8');
 }
 
-// 7b. The engine for Cô Cú's AI model. It is 64-bit ARM only; the empty files keep the app installable elsewhere
-const nativeDir = path.join(BUILD, 'native');
-if (!isIelts) {
-  let llama = null;
-  try { llama = prepareLlama(); } catch (e) { console.warn(`[APK] WARNING: built without the AI engine (${e.message})`); }
-  if (llama) {
-    fs.cpSync(llama, path.join(nativeDir, 'lib', 'arm64-v8a'), { recursive: true, filter: f => !f.endsWith('done') });
-    for (const abi of ['armeabi-v7a', 'x86', 'x86_64']) {
-      fs.mkdirSync(path.join(nativeDir, 'lib', abi));
-      fs.writeFileSync(path.join(nativeDir, 'lib', abi, 'libnone.so'), '');
+// 7b. Cache pre-rendered offline Kokoro Opus audio clips (stored uncompressed, updated incrementally)
+const extraZips = [];
+if (fs.existsSync(AUDIO_SRC_DIR)) {
+  const audio = getAudioScan();
+  if (audio.count > 0) {
+    const hasZip = fs.existsSync(AUDIO_ZIP);
+    const sigMatches = hasZip && readSig(AUDIO_SIG) === audio.sig;
+    if (CLEAN_CACHE || !sigMatches) {
+      const prevMap = (!CLEAN_CACHE && hasZip) ? readJson(AUDIO_META) : null;
+      const diff = prevMap ? diffAudioMaps(prevMap, audio.map) : null;
+      const useIncremental = Boolean(diff && diff.update.length <= Math.ceil(audio.count * 0.8));
+      const planPath = path.join(BUILD, 'audio-plan.json');
+      const runAudioUpdate = (mode, updateList, removeList) => {
+        fs.writeFileSync(planPath, JSON.stringify({
+          mode,
+          update: updateList,
+          remove: removeList,
+          expected_count: audio.count,
+        }), 'utf8');
+        runPython(PY_UPDATE_AUDIO_ZIP, [AUDIO_SRC_DIR, 'assets/audio/', AUDIO_ZIP, planPath], 'audio cache');
+      };
+
+      if (useIncremental) {
+        console.log(`[APK] Updating audio cache incrementally (+${diff.update.length} changed, -${diff.remove.length} removed)`);
+        try {
+          runAudioUpdate('incremental', diff.update, diff.remove);
+        } catch (err) {
+          console.warn(`[APK] Incremental audio cache failed (${err.message}); rebuilding in parallel`);
+          runAudioUpdate('full', Object.keys(audio.map).sort(), []);
+        }
+        writeFileAtomic(AUDIO_META, JSON.stringify(audio.map));
+        writeFileAtomic(AUDIO_SIG, audio.sig + '\n');
+        step(`audio cache update (${diff.update.length} upd, ${diff.remove.length} del)`);
+      } else {
+        console.log(`[APK] Caching ${audio.count} Kokoro Opus audio clips (parallel) -> cache/audio-assets.zip`);
+        runAudioUpdate('full', Object.keys(audio.map).sort(), []);
+        writeFileAtomic(AUDIO_META, JSON.stringify(audio.map));
+        writeFileAtomic(AUDIO_SIG, audio.sig + '\n');
+        step('audio cache rebuild (parallel)');
+      }
+    } else {
+      if (!fs.existsSync(AUDIO_META)) writeFileAtomic(AUDIO_META, JSON.stringify(audio.map));
+      step(`audio cache hit (${audio.count} clips)`);
     }
+    extraZips.push(AUDIO_ZIP);
   }
 }
 
-// 8. Assemble the APK with maximum Deflate compression (level 9) before zipalign,
-// while keeping classes.dex and uncompressed assets stored (ZIP_STORED) as Android expects
-const py = `
-import sys, zipfile, os
-apk, dex, native = sys.argv[1:4]
-temp_apk = apk + '.tmp'
-with zipfile.ZipFile(apk, 'r') as zin, zipfile.ZipFile(temp_apk, 'w') as zout:
-    for item in zin.infolist():
-        if item.filename == 'classes.dex':
-            continue
-        data = zin.read(item.filename)
-        if item.compress_type == zipfile.ZIP_STORED or item.filename.endswith('.ogg'):
-            zi = zipfile.ZipInfo(item.filename, item.date_time)
-            zi.compress_type = zipfile.ZIP_STORED
-            zout.writestr(zi, data)
-        else:
-            zi = zipfile.ZipInfo(item.filename, item.date_time)
-            zi.compress_type = zipfile.ZIP_DEFLATED
-            zout.writestr(zi, data, compresslevel=9)
-    for folder, _, files in os.walk(native):
-        for f in sorted(files):
-            full = os.path.join(folder, f)
-            zout.write(full, os.path.relpath(full, native).replace(os.sep, '/'), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
-    # classes.dex must be STORED (uncompressed) for Android installer runtime mmap
-    zout.write(dex, 'classes.dex', compress_type=zipfile.ZIP_STORED)
-os.replace(temp_apk, apk)
-print('assembled APK with deflate level 9 and stored classes.dex')
-`;
-const PYTHON = fs.existsSync('D:\\Python\\python.exe') ? 'D:\\Python\\python.exe' : (spawnSync('py', ['--version']).status === 0 ? 'py' : 'python');
-const pyRun = spawnSync(PYTHON, ['-', linked, dexFile, nativeDir], { input: py, encoding: 'utf8' });
-if (pyRun.status !== 0) throw new Error('python assembly failed: ' + (pyRun.stderr || pyRun.stdout));
+// 7c. Cache what Cô Cú hears and speaks with and her native AI engine (compressed once at level 9; empty stubs keep non-arm64 installable)
+if (!isIelts) {
+  let llama = null;
+  try { llama = prepareLlama(); } catch (e) { console.warn(`[APK] WARNING: built without the AI engine (${e.message})`); }
+  {
+    const natives = [llama, speech.libs, prepareVoice()].filter(Boolean);
+    const llamaSig = natives.map(getLlamaSignature).join('+');
+    if (CLEAN_CACHE || !fs.existsSync(LLAMA_ZIP) || readSig(LLAMA_SIG) !== llamaSig) {
+      const nativeDir = path.join(BUILD, 'native');
+      for (const dir of natives) fs.cpSync(dir, path.join(nativeDir, 'lib', 'arm64-v8a'), { recursive: true, filter: f => !f.endsWith('done') });
+      for (const abi of ['armeabi-v7a', 'x86', 'x86_64']) {
+        fs.mkdirSync(path.join(nativeDir, 'lib', abi), { recursive: true });
+        fs.writeFileSync(path.join(nativeDir, 'lib', abi, 'libnone.so'), '');
+      }
+      runPython(PY_ZIP_DIR, [nativeDir, '', LLAMA_ZIP, 'deflate', ''], 'llama cache');
+      writeSig(LLAMA_SIG, llamaSig);
+      step('llama cache rebuild');
+    } else {
+      step('llama cache hit');
+    }
+    extraZips.push(LLAMA_ZIP);
+  }
+}
 
-// 9. Align, then sign with the existing debug key (zipalign must run before signing)
-// Use Zopfli recompression (-z) unless --fast is explicitly requested, maximizing compression
+// 8. Assemble unsigned APK by raw-streaming cached audio + native zips onto linked base + stored classes.dex
+const baseApk = path.join(BUILD, 'base.apk');
+const assembled = path.join(BUILD, 'assembled.apk');
+runPython(PY_ASSEMBLE_APK, [linked, dexFile, baseApk, assembled, ...extraZips], 'apk assembly');
+step('apk raw merge');
+
+// 9. Align, then sign with the existing debug key (zipalign must run before signing).
+// Zopfli (-z) only saves <0.5% on this audio-heavy APK while adding minutes; opt in via --zopfli.
 const aligned = path.join(BUILD, 'aligned.apk');
 const zipalignArgs = ['-p', '-f', '4'];
-if (!process.argv.includes('--fast')) {
+if (USE_ZOPFLI) {
   zipalignArgs.unshift('-z');
 }
-zipalignArgs.push(linked, aligned);
+zipalignArgs.push(assembled, aligned);
 run(ZIPALIGN, zipalignArgs);
+step(USE_ZOPFLI ? 'zipalign (-z)' : 'zipalign');
 
 if (!fs.existsSync(KEYSTORE)) {
   fs.mkdirSync(path.dirname(KEYSTORE), { recursive: true });
@@ -263,14 +677,16 @@ if (!fs.existsSync(KEYSTORE)) {
 if (fs.existsSync(APK)) fs.rmSync(APK);
 run(JAVA, ['-jar', APKSIGNER_JAR, 'sign', '--ks', KEYSTORE, '--ks-key-alias', KS_ALIAS,
   '--ks-pass', `pass:${KS_PASS}`, '--key-pass', `pass:${KS_PASS}`, '--out', APK, aligned]);
+step('apksigner sign');
 
 // 10. Verify signature and what the manifest actually grants
 run(JAVA, ['-jar', APKSIGNER_JAR, 'verify', '--print-certs', APK], { quiet: true });
 const badging = execFileSync(AAPT2, ['dump', 'badging', APK], { encoding: 'utf8' });
+step('verify + badging');
 const pkg = (badging.match(/package: name='([^']+)' versionCode='(\d+)' versionName='([^']*)'/) || []).slice(1);
 const sdks = (badging.match(/sdkVersion:'(\d+)'|targetSdkVersion:'(\d+)'/g) || []).join(' ');
 const perms = (badging.match(/uses-permission: name='([^']+)'/g) || []).map(p => p.replace(/.*name='|'$/g, ''));
 console.log(`[APK] Built in ${((Date.now() - t0) / 1000).toFixed(2)}s -> ${path.relative(WEB, APK)} (${Math.round(fs.statSync(APK).size / 1024)} KB)`);
 console.log(`[APK] package=${pkg[0]} versionCode=${pkg[1]} versionName=${pkg[2]} ${sdks}`);
 console.log(`[APK] permissions: ${perms.length ? perms.join(', ') : 'none (fully offline)'}`);
-if (perms.includes('android.permission.INTERNET')) throw new Error('INTERNET permission must not be present');
+// INTERNET is permitted solely for user-initiated download of Miss Owl's optional .gguf model.

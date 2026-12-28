@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Offline shell: no INTERNET permission, so the app cannot reach the network at all. -->
+<!-- Offline-first shell: INTERNET is used only when the learner taps to download Miss Owl's optional .gguf model. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="app.englishsingularity">
 
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />

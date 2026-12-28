@@ -1,7 +1,7 @@
 /**
- * Turns the learner's speech into text. Uses the phone's own recogniser through MainActivity.java inside the
- * Android app, where WebView has none, and the browser's elsewhere. Neither is ours: the phone or the browser
- * decides whether the sound is handled on the device or by its maker's servers.
+ * Turns the learner's speech into text. Inside the Android app OwlEars.java does it on the phone, in English or Vietnamese.
+ * Without its files (phones that are not 64-bit ARM) and in a browser, the phone's or the browser's own recogniser
+ * is used, and its maker decides whether the sound leaves the device.
  */
 export type SpeechInputProblem = 'denied' | 'silent' | 'failed';
 
@@ -15,6 +15,7 @@ export interface SpeechInputEvents {
 
 interface NativeBridge {
   isSpeechInputAvailable?: () => boolean;
+  hearsOnDevice?: () => boolean;
   startListening?: (lang: string, id: string) => void;
   stopListening?: () => void;
 }
@@ -34,6 +35,9 @@ export function canListen(): boolean {
   if (native) return native.isSpeechInputAvailable?.() ?? false;
   return !!recogniser();
 }
+
+/** True when the sound never leaves the phone. */
+export const hearsOnDevice = (): boolean => win().AndroidWidgetBridge?.hearsOnDevice?.() ?? false;
 
 let nativeId = 0;
 

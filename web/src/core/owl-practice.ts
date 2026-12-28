@@ -5,7 +5,7 @@ import type { Locale } from './i18n';
 import { isWithinReach } from './level-filter';
 import { inEnglish, joinLines, Line, OwlTurn, TalkPartner } from './owl-talk';
 import type { SerlErrorRecord } from './serl-gauntlet-engine';
-import { QUESTIONS, REPAIRS, Repair } from './tutor-bank';
+import { Question, QUESTIONS, REPAIRS, Repair } from './tutor-bank';
 
 /** Exercises with Cô Cú that need no AI model. They run on the same screen as the talk. */
 export const ROUND = 5;
@@ -158,9 +158,12 @@ const SHOW_QUESTIONS = 4;
 
 /** Common questions with checked answers. The learner picks one, so she never has to turn a question down. */
 export class AskPartner implements TalkPartner {
-  private left = [...QUESTIONS];
+  private left: Question[];
 
-  constructor(private locale: Locale) {}
+  /** @param first questions about the learner, answered from their own progress */
+  constructor(private locale: Locale, first: Question[] = []) {
+    this.left = [...first, ...QUESTIONS];
+  }
 
   private choices(): Pick<OwlTurn, 'hints' | 'choose'> {
     return { hints: this.left.slice(0, SHOW_QUESTIONS).map(x => x.q[this.locale]), choose: this.left.length > SHOW_QUESTIONS ? 'more' : 'last' };

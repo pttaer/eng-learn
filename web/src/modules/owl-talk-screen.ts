@@ -3,15 +3,28 @@ import { AudioSynthesizer } from '../core/audio-synthesizer';
 import { backStack } from '../core/back-stack';
 import { HapticEngine } from '../core/haptic-engine';
 import { getLocale, t } from '../core/i18n';
-import { warmPhoneModel } from '../core/model-link';
+import {
+  OWL_SESSION_DELETED,
+  createSessionId,
+  OwlChatSession,
+  OwlSessionMessage,
+  saveOwlSession,
+  sessionTitleFrom,
+  sessionToChatLines,
+} from '../core/owl-history';
 import { AskPartner, FixPartner, ownMistakes, pickRound } from '../core/owl-practice';
-import { joinLines, ModelPartner, nextTopic, OwlTurn, rememberTopic, ScriptedPartner, spokenParts, TALK_TOPICS, TalkPartner, TIRED } from '../core/owl-talk';
+import { agrees, lessonName, offerLesson, wantedLesson } from '../core/owl-lesson';
+import { joinLines, modelParts, ModelPartner, nextTopic, OwlTurn, rememberTopic, ScriptedPartner, spokenParts, TALK_TOPICS, TalkPartner, TIRED, wholeSentences } from '../core/owl-talk';
+import { prepareAsOwl, speakAsOwl } from '../core/owl-voice';
+import { learnerFacts, progressAnswer } from '../core/progress';
 import { SerlGauntletEngine } from '../core/serl-gauntlet-engine';
-import { canListen, listenOnce, SpeechInputProblem } from '../core/speech-input';
+import { canListen, hearsOnDevice, listenOnce, SpeechInputProblem } from '../core/speech-input';
 import { escapeHtml } from '../utils/html';
 import { icon } from '../utils/icons';
 import { markedHtml } from '../utils/marked-html';
-import { getTutorTone, owl, OwlMood } from '../utils/owl';
+import { getTutorTone, museIn, owl, OwlMood } from '../utils/owl';
+import { openLesson } from './owl-company-peek';
+import { openOwlHistory } from './owl-history-screen';
 import { StorageManager } from '../utils/storage';
 
 const VOICE_KEY = 'eng_owl_voice';
@@ -22,13 +35,18 @@ const PETTED: OwlMood[] = ['shy', 'kiss', 'love', 'hug'];
 
 /** talk: small talk. fix: she shows wrong sentences to put right. ask: common questions. Only talk uses an AI model. */
 export type OwlActivity = 'talk' | 'fix' | 'ask';
+export interface OpenOwlTalkOptions {
+  resumeSession?: OwlChatSession;
+  onResumeDesk?: (session: OwlChatSession) => void;
+}
 type State = 'idle' | 'speaking' | 'listening' | 'thinking';
 
 /** Cô Cú fills the screen for one activity, one to one. Closes on Back, Escape or the close button. */
-export function openOwlTalk(activity: OwlActivity = 'talk'): void {
+export function openOwlTalk(activity: OwlActivity = 'talk', options: OpenOwlTalkOptions = {}): void {
   if (document.querySelector('.owl-talk')) return;
-  const brain = activity === 'talk' ? createTutorBrain() : null;
-  if (brain) warmPhoneModel();
+  const resume = activity === 'talk' ? options.resumeSession : undefined;
+  const brain = activity === 'talk' ? createTutorBrain(learnerFacts) : null;
+  const preparing = new AbortController();
   const tone = getTutorTone() ?? 'gentle';
   const level = StorageManager.getSkillLevel('speaking');
   const hasMic = activity === 'talk' && canListen();
@@ -36,15 +54,25 @@ export function openOwlTalk(activity: OwlActivity = 'talk'): void {
 
   let partner: TalkPartner;
   let turn: OwlTurn;
+  /** What she was asking before she offered a lesson. */
+  let beforeLesson: OwlTurn | null = null;
   let topicId = '';
+  let sessionId = createSessionId();
+  let sessionStartedAt = Date.now();
+  let sessionMode: 'model' | 'script' = brain ? 'model' : 'script';
+  let sessionMessages: OwlSessionMessage[] = [];
   let state: State = 'idle';
   let voiceOn = localStorage.getItem(VOICE_KEY) !== 'off';
+  if (voiceOn) AudioSynthesizer.warmOwlVoice();
   let showMeaning = inVietnamese && (localStorage.getItem(MEANING_KEY) ?? (/^A/.test(level) ? 'on' : 'off')) === 'on';
   /** Once the learner has answered by voice, the microphone opens by itself after each question. */
   let handsFree = false;
   let stopListening: (() => void) | null = null;
   let thinking: AbortController | null = null;
-  let speech = 0;
+  /** Answers in a row that the model did not give. */
+  let failures = 0;
+  /** What she is saying. She starts while the model is still writing, so more parts may come. */
+  let speech: { parts: ReturnType<typeof spokenParts>; at: number; text: string; whole: boolean; waiting: boolean; problem?: string } | null = null;
   /** This phone has no English voice; said once. */
   let mute = false;
   let pets = 0;
@@ -63,7 +91,10 @@ export function openOwlTalk(activity: OwlActivity = 'talk'): void {
     <div class="owl-talk-bar">
       <button type="button" class="owl-talk-icon" data-do="close" aria-label="${t('talk.close')}">${icon('x', 22)}</button>
       <span class="owl-talk-step"></span>
-      <button type="button" class="owl-talk-icon" data-do="voice" aria-label="${t('talk.voice')}">${icon('volume', 22)}</button>
+      <div class="owl-talk-bar-end">
+        ${activity === 'talk' ? `<button type="button" class="owl-talk-icon" data-do="history" aria-label="${t('history.open')}">${icon('clock', 20)}</button>` : ''}
+        <button type="button" class="owl-talk-icon" data-do="voice" aria-label="${t('talk.voice')}">${icon('volume', 22)}</button>
+      </div>
     </div>
     <div class="tip-scroll">
       <div class="owl-talk-art"><button type="button" class="owl-tap" data-do="repeat" aria-label="${t('talk.repeat')}">${owl()}</button></div>
@@ -73,7 +104,7 @@ export function openOwlTalk(activity: OwlActivity = 'talk'): void {
         <p class="owl-talk-meaning" lang="vi" hidden></p>
         <button type="button" class="owl-talk-link" data-do="meaning"></button>
         <div class="owl-talk-hints"></div>
-        ${activity === 'talk' ? `<p class="owl-talk-source">${t(brain ? 'talk.source_model' : 'talk.source_script')} ${t(hasMic ? 'talk.mic_note' : 'talk.mic_none')}</p>` : ''}
+        ${activity === 'talk' ? `<p class="owl-talk-source">${t(brain ? 'talk.source_model' : 'talk.source_script')} ${t(!hasMic ? 'talk.mic_none' : hearsOnDevice() ? 'talk.mic_note_own' : 'talk.mic_note')}</p>` : ''}
       </div>
     </div>
     <div class="owl-talk-dock">
@@ -91,14 +122,18 @@ export function openOwlTalk(activity: OwlActivity = 'talk'): void {
   const main = el<HTMLButtonElement>('.owl-talk-main');
 
   const paint = (): void => {
-    page.dataset.state = state;
-    page.dataset.mood = state === 'listening' ? 'curious' : state === 'thinking' ? 'reading' : petted ?? turn.mood;
+    const aloud = state === 'thinking' && speech !== null;
+    page.dataset.state = aloud ? 'speaking' : state;
+    page.dataset.mood = aloud ? 'happy' : state === 'listening' ? 'curious' : state === 'thinking' ? 'reading' : petted ?? turn.mood;
     const typed = input.value.trim() !== '';
     const [label, glyph] = state === 'listening' ? [t('talk.mic_stop'), 'stop' as const]
       : typed || !hasMic ? [t('tutor.send'), 'arrowRight' as const]
       : [t('talk.mic'), 'mic' as const];
     main.innerHTML = icon(glyph, 26);
     main.setAttribute('aria-label', label);
+    // Leaving for the history now would lose track of the answer on its way
+    const past = page.querySelector<HTMLButtonElement>('[data-do="history"]');
+    if (past) past.disabled = state === 'thinking';
     main.disabled = state === 'thinking' || (!typed && !hasMic);
   };
   const setState = (next: State, status = ''): void => {
@@ -122,38 +157,66 @@ export function openOwlTalk(activity: OwlActivity = 'talk'): void {
 
   // ---------- Her side ----------
   const hush = (): void => {
-    speech++;
+    speech = null;
     window.clearTimeout(mouthTimer);
     AudioSynthesizer.stopSpeech();
   };
+  const sayNext = (): void => {
+    const mine = speech!;
+    window.clearTimeout(mouthTimer);
+    if (!page.isConnected) return;
+    if (mine.problem !== undefined || mine.at === mine.parts.length) {
+      mine.waiting = !mine.whole;
+      if (mine.waiting) return;
+      speech = null;
+      setState('idle', mine.problem);
+      if (handsFree && !turn.done && !input.value.trim() && document.visibilityState === 'visible') listen(true);
+      return;
+    }
+    mine.waiting = false;
+    const { text, lang } = mine.parts[mine.at++];
+    const next = (problem?: string): void => {
+      if (mine !== speech) return;
+      mine.problem = problem;
+      sayNext();
+    };
+    // Some phones never report the end of a sentence. New lines take a moment to make, more so the first one
+    mouthTimer = window.setTimeout(() => next(), 12000 + text.length * 110);
+    speakAsOwl(text, lang, {
+      onEnd: () => next(),
+      onError: () => { next(mute ? '' : t('talk.voice_none')); mute = true; },
+    });
+    if (mine === speech && mine.at < mine.parts.length) prepareAsOwl(mine.parts[mine.at].text, mine.parts[mine.at].lang);
+  };
+  /** Says each sentence of the model's answer as soon as it is written. */
+  const sayWritten = (soFar: string, whole = false): void => {
+    if (!voiceOn || document.visibilityState === 'hidden') return;
+    // The model began again
+    if (speech && !soFar.startsWith(speech.text)) hush();
+    const ready = whole ? soFar : wholeSentences(soFar);
+    const from = speech?.text.length ?? 0;
+    if (ready.length <= from && !whole) return;
+    const isNew = speech === null;
+    speech ??= { parts: [], at: 0, text: '', whole, waiting: false };
+    const mine = speech;
+    const nextUp = mine.at === mine.parts.length;
+    mine.parts.push(...modelParts(ready.slice(from), AudioSynthesizer.hasOwlVoice()));
+    mine.text = ready;
+    mine.whole = whole;
+    if (whole) setState('speaking');
+    else if (isNew) setState('thinking');
+    if (isNew || mine.waiting) sayNext();
+    else if (nextUp && mine.at < mine.parts.length) prepareAsOwl(mine.parts[mine.at].text, mine.parts[mine.at].lang);
+  };
   const say = (): void => {
+    const written = turn.line.vi === '' && partner instanceof ModelPartner;
+    if (voiceOn && written && speech && !speech.whole && turn.line.en.startsWith(speech.text)) return sayWritten(turn.line.en, true);
     hush();
     if (!voiceOn) return setState('idle');
-    const mine = speech;
-    const finish = (status = ''): void => {
-      if (mine !== speech || !page.isConnected) return;
-      window.clearTimeout(mouthTimer);
-      speech++;
-      setState('idle', status);
-      if (handsFree && !turn.done && !input.value.trim() && document.visibilityState === 'visible') listen(true);
-    };
+    if (written) speech = { parts: modelParts(turn.line.en, AudioSynthesizer.hasOwlVoice()), at: 0, text: turn.line.en, whole: true, waiting: false };
+    else speech = { parts: spokenParts(turn.line, inVietnamese && showMeaning), at: 0, text: turn.line.en, whole: true, waiting: false };
     setState('speaking');
-    // Some phones never report the end of a sentence
-    const parts = spokenParts(turn.line, inVietnamese && showMeaning);
-    mouthTimer = window.setTimeout(() => finish(), 3000 + parts.reduce((sum, x) => sum + x.text.length, 0) * 110);
-    const sayFrom = (i: number): void => {
-      if (mine !== speech) return;
-      if (i === parts.length) return finish();
-      const { text, lang } = parts[i];
-      AudioSynthesizer.speak(text, {
-        rate: 0.95,
-        clipVoice: `owl-${lang}`,
-        lang: lang === 'vi' ? 'vi-VN' : undefined,
-        onEnd: () => sayFrom(i + 1),
-        onError: () => { finish(mute ? '' : t('talk.voice_none')); mute = true; },
-      });
-    };
-    sayFrom(0);
+    sayNext();
   };
   const paintMeaning = (): void => {
     const available = inVietnamese && turn.line.vi !== '';
@@ -165,6 +228,7 @@ export function openOwlTalk(activity: OwlActivity = 'talk'): void {
   const choice = (label: string, attr: string): string => `<button type="button" ${attr}>${escapeHtml(label)}</button>`;
   /** What the learner can tap instead of typing. */
   const choices = (): string => {
+    if (turn.lesson) return `${choice(t('talk.open_lesson', { name: lessonName(turn.lesson) }), 'class="is-lesson" data-do="lesson"')}${choice(t('talk.keep_talking'), 'class="is-quiet" data-do="stay"')}`;
     if (turn.choose) {
       return `${choicesLabel(el('.owl-talk-mine').hidden ? '' : t('talk.ask_more'))}${turn.hints.map(h => choice(h, 'data-hint')).join('')}
         ${turn.choose === 'more' ? choice(t('talk.ask_others'), 'class="is-quiet" data-do="others"') : ''}`;
@@ -192,18 +256,52 @@ export function openOwlTalk(activity: OwlActivity = 'talk'): void {
     el('.tip-scroll').scrollTop = 0;
     say();
   };
-  const script = (topic = nextTopic(), greet = false): TalkPartner => {
+  const persistTalkSession = (done = false): void => {
+    if (activity !== 'talk') return;
+    const topicTitle = TALK_TOPICS.find(x => x.id === topicId)?.title[getLocale()] ?? t('talk.title');
+    saveOwlSession({
+      id: sessionId,
+      kind: 'talk',
+      mode: sessionMode,
+      title: sessionTitleFrom(sessionMessages, topicTitle),
+      topicId: sessionMode === 'script' ? topicId : undefined,
+      step: sessionMode === 'script' && partner instanceof ScriptedPartner ? partner.currentStep : undefined,
+      done,
+      startedAt: sessionStartedAt,
+      updatedAt: Date.now(),
+      messages: sessionMessages,
+    });
+  };
+  const resetSession = (mode: 'model' | 'script', initial: OwlSessionMessage[] = [], id = createSessionId(), startedAt = Date.now()): void => {
+    sessionId = id;
+    sessionStartedAt = startedAt;
+    sessionMode = mode;
+    sessionMessages = [...initial];
+  };
+  const script = (topic = nextTopic(), greet = false, startStep = 0): TalkPartner => {
     topicId = topic.id;
     rememberTopic(topicId);
-    return new ScriptedPartner(topic, tone, greet);
+    return new ScriptedPartner(topic, tone, greet, startStep);
   };
-  const start = (withPartner: TalkPartner): void => {
+  const start = (withPartner: TalkPartner, recordOpening = true): void => {
     partner = withPartner;
+    const opening = partner.open();
+    if (activity === 'talk' && recordOpening && opening.line.en) {
+      sessionMessages.push({ who: 'owl', text: opening.line.en, vi: opening.line.vi || undefined, at: Date.now() });
+    }
     showMine('');
-    show(partner.open());
+    show(opening);
+    // While the learner reads or listens. A failure shows with their first answer, which asks again
+    if (partner instanceof ModelPartner) partner.prepare(preparing.signal).catch(() => {});
   };
   const fixRound = (): TalkPartner =>
     new FixPartner(pickRound(StorageManager.getSkillLevel('grammar'), ownMistakes(SerlGauntletEngine.getActiveRecords())), tone);
+
+  const startLesson = (): void => {
+    const route = turn.lesson!;
+    close();
+    openLesson(route);
+  };
 
   // ---------- The learner's side ----------
   const showMine = (text: string, fixed?: string, who = t('tutor.you')): void => {
@@ -215,33 +313,60 @@ export function openOwlTalk(activity: OwlActivity = 'talk'): void {
   };
   const submit = async (text: string): Promise<void> => {
     if (state === 'thinking' || !text.trim()) return;
+    if (turn.lesson && agrees(text)) return startLesson();
     hush();
     stopListening?.();
     stopListening = null;
     fill('');
     if (activity !== 'fix') showMine(text);
     page.querySelector<HTMLElement>('.owl-talk-source')?.setAttribute('hidden', '');
-    setState('thinking', t('talk.thinking'));
+    setState('thinking');
+    museIn(el('.owl-talk-status'));
     const run = thinking = new AbortController();
     const writing = (soFar: string): void => {
       if (run.signal.aborted) return;
       el('.owl-talk-line').textContent = soFar;
       el('.owl-talk-meaning').hidden = true;
       el('.owl-talk-hints').innerHTML = '';
+      sayWritten(soFar);
     };
     try {
       // A short pause, so her face can change before she answers
-      const [next] = await Promise.all([partner.answer(text, run.signal, writing), new Promise(ok => window.setTimeout(ok, 450))]);
+      const wish = activity === 'talk' ? wantedLesson(text) : null;
+      const [next] = await Promise.all([wish ? offerLesson(wish, tone) : partner.answer(text, run.signal, writing), new Promise(ok => window.setTimeout(ok, 450))]);
       if (run.signal.aborted) return;
+      if (!wish) failures = 0;
+      beforeLesson = wish ? beforeLesson ?? turn : null;
       if (activity !== 'fix') showMine(text, next.fixed);
+      // Asking for a lesson is not part of the talk: she picks up at her last question
+      if (activity === 'talk' && !wish) {
+        const now = Date.now();
+        sessionMessages.push({ who: 'learner', text, fixed: next.fixed, at: now });
+        sessionMessages.push({ who: 'owl', text: next.line.en, vi: next.line.vi || undefined, at: now + 1 });
+        persistTalkSession(next.done);
+      }
       show(next);
       HapticEngine.trigger(next.marked ? 'success' : 'light');
-    } catch {
+    } catch (err) {
       if (run.signal.aborted) return;
-      // The model did not answer: she goes on with her own questions, and the talk does not end
-      partner = script();
-      const first = partner.open();
-      show({ ...first, line: joinLines(TIRED, first.line), mood: 'sleepy' });
+      console.warn('[OWL] No answer:', err);
+      // She asks one of her own questions, and the talk does not end. The model gets one more turn before she gives up on it.
+      const own = script();
+      const first = own.open();
+      if (partner instanceof ModelPartner && ++failures < 2) {
+        partner.moveOn(first.line.en);
+      } else {
+        partner = own;
+        sessionMode = 'script';
+      }
+      const fallbackTurn: OwlTurn = { ...first, line: joinLines(TIRED, first.line), mood: 'sleepy' };
+      if (activity === 'talk') {
+        const now = Date.now();
+        sessionMessages.push({ who: 'learner', text, at: now });
+        sessionMessages.push({ who: 'owl', text: fallbackTurn.line.en, vi: fallbackTurn.line.vi || undefined, at: now + 1 });
+        persistTalkSession(false);
+      }
+      show(fallbackTurn);
     }
   };
   const listen = (byItself = false): void => {
@@ -265,11 +390,16 @@ export function openOwlTalk(activity: OwlActivity = 'talk'): void {
 
   // ---------- Opening and closing ----------
   const previousFocus = document.activeElement as HTMLElement | null;
+  const onDeleted = (e: Event): void => {
+    if ((e as CustomEvent<string>).detail === sessionId) resetSession(sessionMode);
+  };
   const close = (): void => {
     hush();
+    window.removeEventListener(OWL_SESSION_DELETED, onDeleted);
     window.clearTimeout(petTimer);
     stopListening?.();
     thinking?.abort();
+    preparing.abort();
     document.removeEventListener('keydown', onKey, true);
     document.removeEventListener('visibilitychange', onHide);
     window.removeEventListener('hashchange', close);
@@ -279,9 +409,9 @@ export function openOwlTalk(activity: OwlActivity = 'talk'): void {
     if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
   };
   const onHide = (): void => {
-    if (document.visibilityState !== 'hidden' || state !== 'speaking') return;
+    if (document.visibilityState !== 'hidden' || !speech) return;
     hush();
-    setState('idle');
+    setState(state === 'speaking' ? 'idle' : state);
   };
   /** iOS lays the keyboard over the page instead of making the page shorter. */
   const fit = (): void => {
@@ -309,11 +439,43 @@ export function openOwlTalk(activity: OwlActivity = 'talk'): void {
   page.addEventListener('click', e => {
     const btn = (e.target as HTMLElement).closest<HTMLElement>('button');
     if (!btn) return;
-    if (btn.dataset.topic) return start(script(TALK_TOPICS.find(x => x.id === btn.dataset.topic)));
+    if (btn.dataset.topic) {
+      resetSession('script');
+      return start(script(TALK_TOPICS.find(x => x.id === btn.dataset.topic)));
+    }
     if (btn.dataset.hint !== undefined) return void submit(btn.textContent!);
     switch (btn.dataset.do) {
       case 'close': return close();
+      case 'history':
+        hush();
+        stopListening?.();
+        stopListening = null;
+        handsFree = false;
+        setState('idle');
+        openOwlHistory({
+          onResume: session => {
+            if (session.kind === 'talk') {
+              close();
+              openOwlTalk('talk', { resumeSession: session, onResumeDesk: options.onResumeDesk });
+            } else {
+              close();
+              options.onResumeDesk?.(session);
+            }
+          },
+          onStartNew: () => {
+            close();
+            openOwlTalk('talk', { onResumeDesk: options.onResumeDesk });
+          },
+        });
+        return;
       case 'on': return turn.pause ? show(partner.next!()) : close();
+      case 'lesson': return startLesson();
+      case 'stay': {
+        const back = beforeLesson!;
+        beforeLesson = null;
+        showMine('');
+        return show(back);
+      }
       case 'again': return start(fixRound());
       case 'reveal': return show((partner as FixPartner).reveal());
       case 'others':
@@ -333,7 +495,7 @@ export function openOwlTalk(activity: OwlActivity = 'talk'): void {
         voiceOn = !voiceOn;
         localStorage.setItem(VOICE_KEY, voiceOn ? 'on' : 'off');
         paintVoice();
-        if (!voiceOn && state === 'speaking') { hush(); setState('idle'); }
+        if (!voiceOn && speech) { hush(); setState(state === 'speaking' ? 'idle' : state); }
         return;
       case 'meaning':
         showMeaning = !showMeaning;
@@ -362,6 +524,7 @@ export function openOwlTalk(activity: OwlActivity = 'talk'): void {
   document.addEventListener('keydown', onKey, true);
   document.addEventListener('visibilitychange', onHide);
   window.addEventListener('hashchange', close);
+  window.addEventListener(OWL_SESSION_DELETED, onDeleted);
   window.visualViewport?.addEventListener('resize', fit);
   backStack.push('owl-talk', () => { close(); return true; });
   document.body.appendChild(page);
@@ -369,6 +532,33 @@ export function openOwlTalk(activity: OwlActivity = 'talk'): void {
   HapticEngine.trigger('light');
   // At once: a later focus would take the cursor from a learner who is already typing
   page.focus({ preventScroll: true });
-  start(activity === 'fix' ? fixRound() : activity === 'ask' ? new AskPartner(getLocale())
-    : brain ? new ModelPartner(brain, tone, level) : script(nextTopic(), true));
+  if (activity === 'fix') {
+    start(fixRound(), false);
+  } else if (activity === 'ask') {
+    start(new AskPartner(getLocale(), [{ id: 'progress', q: { en: 'How am I doing?', vi: 'Em học tới đâu rồi?' }, a: progressAnswer() }]), false);
+  } else if (resume) {
+    const lastLearner = [...resume.messages].reverse().find(m => m.who === 'learner');
+    if (resume.mode === 'model' && brain) {
+      resetSession('model', resume.messages, resume.id, resume.startedAt);
+      start(new ModelPartner(brain, tone, level, inVietnamese, sessionToChatLines(resume)), false);
+      if (lastLearner) showMine(lastLearner.text, lastLearner.fixed);
+    } else if (resume.mode === 'model') {
+      // Model was removed after this chat was saved: start fresh without overwriting the saved model session.
+      resetSession('script');
+      start(script(nextTopic(), true), true);
+      el('.owl-talk-status').textContent = t('history.no_model_resume');
+    } else {
+      const topic = TALK_TOPICS.find(x => x.id === resume.topicId) ?? nextTopic();
+      const startStep = resume.done ? topic.steps.length : Math.min(resume.step ?? 0, topic.steps.length);
+      resetSession('script', resume.messages, resume.id, resume.startedAt);
+      start(script(topic, false, startStep), false);
+      if (lastLearner) showMine(lastLearner.text, lastLearner.fixed);
+    }
+  } else if (brain) {
+    resetSession('model');
+    start(new ModelPartner(brain, tone, level, inVietnamese), true);
+  } else {
+    resetSession('script');
+    start(script(nextTopic(), true), true);
+  }
 }

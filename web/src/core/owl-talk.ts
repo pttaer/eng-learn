@@ -1,6 +1,7 @@
 import type { RoleplayScenario } from './conversation-partner-engine';
 import { mentions } from './conversation-partner-engine';
-import type { ChatLine, TutorBrain, TutorTone } from './ai-tutor';
+import type { TaskRoute } from './progress';
+import { OWL_SCENE, type ChatLine, type TutorBrain, type TutorTone } from './ai-tutor';
 import type { OwlMood } from '../utils/owl';
 
 /**
@@ -13,7 +14,7 @@ export interface Line {
   /** The lines this one was joined from. Each has its own recorded clip. */
   parts?: Line[];
   /** Something to answer or repeat: she always says it in English. */
-  english?: true;
+  english?: boolean;
 }
 
 interface Reaction { when: string[] | 'yes' | 'no'; say: Line; mood: OwlMood }
@@ -38,6 +39,8 @@ export interface OwlTurn {
   pause?: boolean;
   /** The learner picks from `hints`, which are then in their own language. "more" when there are others to show. */
   choose?: 'more' | 'last';
+  /** A lesson to open with one tap. */
+  lesson?: TaskRoute;
 }
 
 export interface TalkPartner {
@@ -320,7 +323,7 @@ const YES = ['yes', 'yeah', 'yep', 'sure', 'of course', 'i do', 'i can', 'i have
 const NO = ['no', 'nope', 'not', "don't", "can't", 'cannot', "haven't", "didn't", 'never'];
 const VIETNAMESE = /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i;
 /** Dishes, places and names keep their marks inside an English sentence. */
-const ENGLISH_WORD = /\b(i|my|the|a|is|am|are|was|it|to|in|with|like|love|want|have|had|ate|eat|go|yes|no|and)\b/i;
+const ENGLISH_WORD = /(?:^|[^\p{L}])(i|my|the|a|is|am|are|was|it|to|in|with|like|love|want|have|had|ate|eat|go|yes|no|and)(?!\p{L})/iu;
 
 const PAST: Record<string, string> = {
   go: 'went', eat: 'ate', see: 'saw', buy: 'bought', have: 'had', do: 'did', drink: 'drank', meet: 'met',
@@ -368,7 +371,23 @@ export const inEnglish = (line: Line): Line => ({ ...line, english: true });
 
 /** What she says aloud. Mixed: reactions and explanations in Vietnamese, questions in English. */
 export function spokenParts(line: Line, mixed: boolean): Array<{ text: string; lang: 'en' | 'vi' }> {
-  return (line.parts ?? [line]).map(x => (mixed && !x.english && x.vi ? { text: x.vi, lang: 'vi' as const } : { text: x.en, lang: 'en' as const }));
+  return (line.parts ?? [line]).map(x => ((mixed || x.vi === x.en) && !x.english && x.vi ? { text: x.vi, lang: 'vi' as const } : { text: x.en, lang: 'en' as const }));
+}
+
+const SENTENCE_END = /([.!?…]["'”’)]*)\s+(?=["“]?\p{Lu})/gu;
+
+/** The part of an answer still being written that is whole sentences: a next one has begun. */
+export function wholeSentences(soFar: string): string {
+  let end = 0;
+  for (const m of soFar.matchAll(SENTENCE_END)) end = m.index! + m[0].length;
+  return soFar.slice(0, end);
+}
+
+/** How to read a model's words. One voice for both languages reads a mixed sentence in one go; others need it split. */
+export function modelParts(text: string, oneVoice: boolean): Array<{ text: string; lang: 'en' | 'vi' }> {
+  if (!oneVoice) return spokenParts({ en: text, vi: '', parts: splitLanguages(text) }, true);
+  return text.replace(SENTENCE_END, '$1\n').split('\n').filter(x => /\p{L}/u.test(x))
+    .map(x => ({ text: x.trim(), lang: splitLanguages(x).some(p => !p.english) ? 'vi' as const : 'en' as const }));
 }
 
 /** Every line of the scripted talk that never changes, for the recorded clips. */
@@ -394,14 +413,21 @@ export function rememberTopic(id: string): void {
 
 /** Follows one topic from the list above. */
 export class ScriptedPartner implements TalkPartner {
-  private step = 0;
+  private step: number;
 
-  constructor(private topic: TalkTopic, private tone: TutorTone, private greet = true) {}
+  constructor(private topic: TalkTopic, private tone: TutorTone, private greet = true, startStep = 0) {
+    this.step = Math.max(0, Math.min(startStep, topic.steps.length));
+  }
+
+  public get currentStep(): number {
+    return this.step;
+  }
 
   open(): OwlTurn {
-    const first = this.topic.steps[0];
+    const first = this.topic.steps[this.step];
+    if (!first) return { line: BYE[this.tone], mood: this.tone === 'snark' ? 'shy' : 'hug', hints: [], done: true };
     return {
-      line: joinLines(this.greet ? HELLO[this.tone] : undefined, inEnglish(first.ask)),
+      line: joinLines(this.greet && this.step === 0 ? HELLO[this.tone] : undefined, inEnglish(first.ask)),
       mood: this.tone === 'snark' ? 'unimpressed' : 'cheer',
       hints: first.hints,
       done: false,
@@ -410,6 +436,7 @@ export class ScriptedPartner implements TalkPartner {
 
   async answer(text: string): Promise<OwlTurn> {
     const step = this.topic.steps[this.step];
+    if (!step) return { line: BYE[this.tone], mood: this.tone === 'snark' ? 'shy' : 'hug', hints: [], done: true };
     const stay = (line: Line, mood: OwlMood): OwlTurn => ({ line: joinLines(line, inEnglish(step.ask)), mood, hints: step.hints, done: false });
     if (VIETNAMESE.test(text) && !ENGLISH_WORD.test(text)) return stay(ENGLISH_PLEASE, 'surprised');
     if (['say again', 'again please', 'repeat', 'pardon', "don't understand", 'do not understand'].some(k => mentions(text, k))) return stay(AGAIN, 'wink');
@@ -432,29 +459,71 @@ export class ScriptedPartner implements TalkPartner {
   }
 }
 
+/** Examples work better than rules on a small model. */
+const MIXED_ANSWER = 'The student is Vietnamese. First react to what they said like a close friend, in one short Vietnamese sentence ' +
+  '(she calls herself "cô" and the student "em"; never translate or repeat their English), then ask one short question in English. ' +
+  'Only when the student speaks Vietnamese, she also tells them how to say it in English. Examples:\n' +
+  'Student: I like dogs. Miss Owl: Cô cũng mê chó lắm, mà nó hay sủa cô. Do you have a dog?\n' +
+  'Student: I am busy today. Miss Owl: Bận mà vẫn ghé cô, thương ghê. What are you working on?\n' +
+  'Student: Em đói bụng. Miss Owl: Đói thì ăn đi em! Câu đó nói là "I am hungry". What do you want to eat?\n';
+
+/** One answer in two languages, cut where the language changes, so each voice reads its own. English in quotes counts. */
+export function splitLanguages(text: string): Line[] {
+  const parts: Line[] = [];
+  for (const piece of text.match(/["“][^"“”]+["”][.,!?]*|[^".!?“”]+[.!?]*/g) ?? []) {
+    const words = piece.match(/\p{L}+/gu);
+    if (!words) continue;
+    const said = piece.trim();
+    const english = words.filter(w => VIETNAMESE.test(w)).length < 0.3 * words.length;
+    const last = parts[parts.length - 1];
+    if (last && !!last.english === english) last.en = last.vi = `${last.en} ${said}`;
+    else parts.push({ en: said, vi: said, english });
+  }
+  return parts;
+}
+
 /** Talks through a real model. She has no script then, so there are no hints, translations or ending. */
 export class ModelPartner implements TalkPartner {
   private lines: ChatLine[] = [];
+  private resumed: boolean;
 
-  constructor(private brain: TutorBrain, private tone: TutorTone, level: string) {
-    this.lines.push({ who: 'partner', text: joinLines(HELLO[tone], TALK_TOPICS[0].steps[0].ask).en });
+  /** @param mixed she reacts in Vietnamese and asks in English */
+  constructor(private brain: TutorBrain, private tone: TutorTone, level: string, mixed = false, initialLines: ChatLine[] = []) {
+    const cleaned = initialLines.filter(l => l.text.trim() !== '');
+    this.resumed = cleaned.length > 0;
+    const opening = joinLines(HELLO[tone], TALK_TOPICS[0].steps[0].ask).en;
+    this.lines = this.resumed ? [...cleaned] : [{ who: 'partner', text: opening }];
+    const sceneOpening = this.lines.find(l => l.who === 'partner')?.text ?? opening;
     brain.startScene({
-      id: 'owl-talk',
+      id: OWL_SCENE,
       cefrLevel: level,
       title: 'Talk with Miss Owl',
-      setting: `A friendly one-to-one chat. Miss Owl is ${tone === 'snark' ? 'a teasing, sarcastic but kind' : 'a warm and gentle'} owl who teaches English.`,
+      setting: `A friendly one-to-one chat. Miss Owl is ${tone === 'snark' ? 'a teasing, sarcastic but kind' : 'a warm and gentle'} owl who teaches English. ${mixed ? MIXED_ANSWER : 'If the student speaks Vietnamese, say in English how to put it, and answer in English.'}`,
       partnerRole: 'owl teacher called Miss Owl',
       learnerRole: 'student',
       learnerGoal: 'Practise everyday small talk.',
       phraseBox: [],
       maxTurns: 0,
-      openingPartnerLine: this.lines[0].text,
+      openingPartnerLine: sceneOpening,
       dialogueScript: [],
     } as RoleplayScenario);
   }
 
   open(): OwlTurn {
+    if (this.resumed) {
+      const lastPartner = [...this.lines].reverse().find(l => l.who === 'partner')?.text ?? joinLines(HELLO[this.tone], TALK_TOPICS[0].steps[0].ask).en;
+      return { line: { en: lastPartner, vi: '', parts: splitLanguages(lastPartner) }, mood: 'happy', hints: [], done: false };
+    }
     return { line: joinLines(HELLO[this.tone], inEnglish(TALK_TOPICS[0].steps[0].ask)), mood: 'happy', hints: TALK_TOPICS[0].steps[0].hints, done: false };
+  }
+
+  prepare(signal: AbortSignal): Promise<void> {
+    return this.brain.prepare(this.lines, signal);
+  }
+
+  /** She asked something else after a failed answer. It takes the place of her last line, as turns must alternate. */
+  moveOn(line: string): void {
+    this.lines[this.lines.length - 1] = { who: 'partner', text: line };
   }
 
   async answer(text: string, signal: AbortSignal, onText: (soFar: string) => void = () => {}): Promise<OwlTurn> {
@@ -463,6 +532,6 @@ export class ModelPartner implements TalkPartner {
     if (!reply) throw new Error('empty answer');
     this.lines = [...lines, { who: 'partner', text: reply }];
     const fixed = fixCommonMistakes(text) ?? undefined;
-    return { line: { en: reply, vi: '' }, mood: fixed ? 'wink' : 'happy', hints: [], fixed, done: false };
+    return { line: { en: reply, vi: '', parts: splitLanguages(reply) }, mood: fixed ? 'wink' : 'happy', hints: [], fixed, done: false };
   }
 }

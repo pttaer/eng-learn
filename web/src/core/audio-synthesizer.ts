@@ -2216,6 +2216,10 @@ export class AudioSynthesizer {
     getTtsInfo?: () => string;
     setPreferredTtsVoice?: (voiceName: string) => void;
     openTtsSettings?: () => boolean;
+    hasOwlVoice?: () => boolean;
+    warmOwlVoice?: () => void;
+    prepareAsOwl?: (text: string, langTag: string, rate: number, who: number) => void;
+    speakAsOwl?: (text: string, langTag: string, rate: number, who: number, utteranceId: string) => void;
   } | null {
     if (typeof window === 'undefined') return null;
     const bridge = (window as any).AndroidWidgetBridge;
@@ -2226,6 +2230,19 @@ export class AudioSynthesizer {
       return bridge;
     }
     return null;
+  }
+
+  /** The Android app makes Miss Owl's voices itself. False too when the phone proved too slow for it. */
+  public static hasOwlVoice(): boolean {
+    return this.getNativeTtsBridge()?.hasOwlVoice?.() ?? false;
+  }
+
+  public static warmOwlVoice(): void {
+    this.getNativeTtsBridge()?.warmOwlVoice?.();
+  }
+
+  public static prepareOwlVoice(text: string, langTag: string, rate: number, who: number): void {
+    this.getNativeTtsBridge()?.prepareAsOwl?.(text, langTag, rate, who);
   }
 
   public static isNativeAndroidTts(): boolean {
@@ -2407,6 +2424,8 @@ export class AudioSynthesizer {
           accent?: AccentCadenceType;
           /** Whose recorded clip to use when the same text was recorded in several voices. */
           clipVoice?: string;
+          /** Which of Miss Owl's own voices reads what has no clip, where the app has them. */
+          owlVoice?: number;
           lang?: string;
           voice?: SpeechSynthesisVoice | null;
           onStart?: () => void;
@@ -2443,6 +2462,8 @@ export class AudioSynthesizer {
       onErrorCb = rateOrOptions.onError;
     }
 
+    const owlVoice = typeof rateOrOptions === 'object' && this.hasOwlVoice() ? rateOrOptions?.owlVoice : undefined;
+
     const speakWithFallbackEngine = () => {
       const nativeBridge = this.getNativeTtsBridge();
       if (nativeBridge && typeof nativeBridge.speakText === 'function') {
@@ -2458,7 +2479,8 @@ export class AudioSynthesizer {
           });
           const model = this.getCadenceModel(accent);
           const langTag = explicitLang || model.langPrefixes[0] || 'en-GB';
-          nativeBridge.speakText(text, langTag, rate, pitch, utteranceId);
+          if (owlVoice !== undefined) nativeBridge.speakAsOwl!(text, langTag, rate, owlVoice, utteranceId);
+          else nativeBridge.speakText(text, langTag, rate, pitch, utteranceId);
         } catch (err) {
           console.warn('[SPEECH] Native Android TTS playback failed:', err);
           onErrorCb ? onErrorCb() : onEndCb?.();
@@ -2546,12 +2568,14 @@ export class AudioSynthesizer {
 
     // Prefer bundled offline Kokoro Opus audio when available for this exact text
     const options = typeof rateOrOptions === 'object' ? rateOrOptions : undefined;
-    const clipUrls = this.findClips(text, options?.clipVoice ?? maybeAccent ?? options?.accent);
+    // She can say any line in her own voice, so a clip of someone else will not do
+    const own = owlVoice === undefined ? null : getKokoroAudioUrl(`${options?.clipVoice}: ${text}`);
+    const clipUrls = owlVoice === undefined ? this.findClips(text, options?.clipVoice ?? maybeAccent ?? options?.accent) : own && [own];
     if (clipUrls) {
       this.stopSpeech();
       const playFrom = (index: number): boolean => this.playKokoroAudio(
         clipUrls[index],
-        rate,
+        options?.clipVoice ? 1 : rate, // Her clips are recorded at her pace
         index === 0 ? onStartCb : undefined,
         () => {
           if (index + 1 >= clipUrls.length) onEndCb?.();
