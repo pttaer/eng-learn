@@ -8,9 +8,9 @@ const STORAGE_KEY = 'eng_skin';
 export function getAppSkin(): AppSkin {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    return APP_SKINS.find(skin => skin === stored) ?? 'halo';
+    return APP_SKINS.find(skin => skin === stored) ?? 'slash';
   } catch {
-    return 'halo';
+    return 'slash';
   }
 }
 

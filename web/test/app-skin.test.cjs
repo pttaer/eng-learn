@@ -16,7 +16,7 @@ function loadAppSkin() {
   return mod.exports;
 }
 
-test('every style can be picked and unknown values fall back to halo', () => {
+test('every style can be picked and unknown values fall back to slash', () => {
   const store = new Map();
   const attrs = {};
   global.localStorage = {
@@ -26,7 +26,7 @@ test('every style can be picked and unknown values fall back to halo', () => {
   global.document = { documentElement: { setAttribute: (k, v) => { attrs[k] = v; } } };
 
   const { APP_SKINS, getAppSkin, setAppSkin } = loadAppSkin();
-  assert.equal(getAppSkin(), 'halo');
+  assert.equal(getAppSkin(), 'slash');
 
   assert.deepEqual([...APP_SKINS], ['halo', 'metro', 'slash']);
   for (const skin of APP_SKINS) {
@@ -36,12 +36,12 @@ test('every style can be picked and unknown values fall back to halo', () => {
   }
 
   store.set('eng_skin', 'removed-style');
-  assert.equal(getAppSkin(), 'halo');
+  assert.equal(getAppSkin(), 'slash');
 });
 
-test('index.html restores the slash style before first paint', () => {
+test('index.html defaults to the slash style before first paint', () => {
   const html = fs.readFileSync(path.join(WEB, 'index.html'), 'utf8');
-  assert.match(html, /k === 'slash'/);
+  assert.match(html, /d\.dataset\.skin = k === 'halo' \|\| k === 'metro' \? k : 'slash'/);
   assert.match(html, /skin-slash\.css/);
 });
 
