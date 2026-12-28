@@ -1,0 +1,200 @@
+{
+ "model": "gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf",
+ "quick": true,
+ "date": "2026-12-28T07:40:51.020Z",
+ "loadS": 14.075,
+ "writePerS": 4.609745871614095,
+ "readPerS": 34.875761503385704,
+ "peakGb": 4.876070912,
+ "rows": [
+  {
+   "group": "fix-one",
+   "input": "I am student.",
+   "output": "I am a student.",
+   "pass": true,
+   "note": "I am a student."
+  },
+  {
+   "group": "fix-one",
+   "input": "She has two brother.",
+   "output": "She has two brothers.",
+   "pass": true,
+   "note": "She has two brothers."
+  },
+  {
+   "group": "fix-one",
+   "input": "I can to swim.",
+   "output": "I can swim.",
+   "pass": true,
+   "note": "I can swim."
+  },
+  {
+   "group": "fix-one",
+   "input": "He is more taller than me.",
+   "output": "He is taller than me.",
+   "pass": true,
+   "note": "He is taller than me."
+  },
+  {
+   "group": "fix-one",
+   "input": "Because I was sick, so I stayed at home.",
+   "output": "Because I was sick, I stayed at home.",
+   "pass": true,
+   "note": "Because I was sick, I stayed at home."
+  },
+  {
+   "group": "fix-one",
+   "input": "You must to wear a helmet.",
+   "output": "You must wear a helmet.",
+   "pass": true,
+   "note": "You must wear a helmet."
+  },
+  {
+   "group": "fix-one",
+   "input": "If I would have a car, I would drive you home.",
+   "output": "If I had a car, I would drive you home.",
+   "pass": true,
+   "note": "If I had a car, I would drive you home."
+  },
+  {
+   "group": "fix-one",
+   "input": "She made me to wait.",
+   "output": "She made me wait.",
+   "pass": true,
+   "note": "She made me wait."
+  },
+  {
+   "group": "fix-one",
+   "input": "Despite of the rain, we had fun.",
+   "output": "Despite the rain, we had fun.",
+   "pass": true,
+   "note": "Despite the rain, we had fun."
+  },
+  {
+   "group": "fix-one",
+   "input": "The number of students are rising.",
+   "output": "The number of students is rising.",
+   "pass": true,
+   "note": "The number of students is rising."
+  },
+  {
+   "group": "fix-many",
+   "input": "Yesterday I go to market and buy two kilo of rice.",
+   "output": "Yesterday I went to the market and bought two kilos of rice.",
+   "pass": true,
+   "note": "Yesterday I went to the market and bought two kilos of rice."
+  },
+  {
+   "group": "fix-many",
+   "input": "If I will have money, I buy a new phone.",
+   "output": "If I have money, I will buy a new phone.",
+   "pass": true,
+   "note": "If I have money, I will buy a new phone."
+  },
+  {
+   "group": "keep-right",
+   "input": "I have been to Da Nang twice.",
+   "output": "I have been to Da Nang twice.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "There is no one at home.",
+   "output": "There is no one at home.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "Had I known, I would have called you.",
+   "output": "Had I known, I would have called you.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "I wish I were taller.",
+   "output": "I wish I were taller.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "I can swim.",
+   "output": "I can swim.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "You must wear a helmet.",
+   "output": "You must wear a helmet.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "Despite the rain, we had fun.",
+   "output": "Despite the rain, we had fun.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "remark-gentle",
+   "input": "I am student.",
+   "output": "Bạn thiếu mạo từ \"a\" trước danh từ \"student\". Khi nói về một nghề nghiệp hoặc vai trò chung, cần dùng \"a\" hoặc \"an\".",
+   "pass": true,
+   "note": "2 sentences"
+  },
+  {
+   "group": "remark-snark",
+   "input": "I am student.",
+   "output": "Trời ơi, cái câu cơ bản mà viết như người mới tập đánh máy vậy. Thêm mạo từ cái cũng không biết à?",
+   "pass": true,
+   "note": "2 sentences"
+  },
+  {
+   "group": "ask",
+   "input": "Khi nào dùng “since”, khi nào dùng “for”?",
+   "output": "Bạn dùng \"since\" để chỉ một thời điểm cụ thể (ví dụ: since 2020), còn dùng \"for\" để chỉ khoảng thời gian (ví dụ: for two years). Cả hai đều dùng với thì hiện tại hoàn thành.",
+   "pass": true,
+   "note": "2 sentences"
+  },
+  {
+   "group": "ask",
+   "input": "“Although” khác “despite” chỗ nào?",
+   "output": "\"Although\" và \"despite\" đều dùng để thể hiện sự tương phản, nhưng cách dùng khác nhau. \"Although\" đi với một mệnh đề (chủ ngữ + động từ), còn \"despite\" đi với một danh từ hoặc cụm danh từ. Ví dụ: Although it is raining (mệnh đề) và Despite the rain (danh từ).",
+   "pass": true,
+   "note": "3 sentences"
+  },
+  {
+   "group": "talk",
+   "input": "[owl] I am tired today.",
+   "output": "Oh, I am sorry. Being tired is not fun. Do you need to rest?",
+   "pass": true,
+   "note": "3 sentences, 1 questions"
+  },
+  {
+   "group": "talk",
+   "input": "[owl] I work too much this week.",
+   "output": "Work can be hard. Do you have a nice weekend coming?",
+   "pass": true,
+   "note": "2 sentences, 1 questions"
+  },
+  {
+   "group": "talk",
+   "input": "[owl] I like watch football with my friends.",
+   "output": "That sounds like fun! What team do you like?",
+   "pass": true,
+   "note": "2 sentences, 1 questions"
+  },
+  {
+   "group": "talk",
+   "input": "[owl] What is your favourite food?",
+   "output": "I like warm tea. It is very nice. Do you like coffee?",
+   "pass": true,
+   "note": "3 sentences, 1 questions"
+  }
+ ]
+}

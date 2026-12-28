@@ -1,0 +1,1005 @@
+{
+ "model": "gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf",
+ "quick": false,
+ "date": "2026-12-28T07:46:02.824Z",
+ "loadS": 4.714,
+ "writePerS": 14.088427221032283,
+ "readPerS": 134.31026801143466,
+ "peakGb": 2.76649984,
+ "rows": [
+  {
+   "group": "fix-one",
+   "input": "I am student.",
+   "output": "I am a student.",
+   "pass": true,
+   "note": "I am a student."
+  },
+  {
+   "group": "fix-one",
+   "input": "I have twenty years old.",
+   "output": "I am twenty years old.",
+   "pass": true,
+   "note": "I am twenty years old."
+  },
+  {
+   "group": "fix-one",
+   "input": "He like coffee.",
+   "output": "He likes coffee.",
+   "pass": true,
+   "note": "He likes coffee."
+  },
+  {
+   "group": "fix-one",
+   "input": "I has a cat.",
+   "output": "I have a cat.",
+   "pass": true,
+   "note": "I have a cat."
+  },
+  {
+   "group": "fix-one",
+   "input": "I am agree with you.",
+   "output": "I agree with you.",
+   "pass": true,
+   "note": "I agree with you."
+  },
+  {
+   "group": "fix-one",
+   "input": "I very like this song.",
+   "output": "I really like this song.",
+   "pass": true,
+   "note": "I really like this song."
+  },
+  {
+   "group": "fix-one",
+   "input": "She has two brother.",
+   "output": "She has two brothers.",
+   "pass": true,
+   "note": "She has two brothers."
+  },
+  {
+   "group": "fix-one",
+   "input": "She goes to an university in Hue.",
+   "output": "She goes to a university in Hue.",
+   "pass": true,
+   "note": "She goes to a university in Hue."
+  },
+  {
+   "group": "fix-one",
+   "input": "There is many people here.",
+   "output": "There are many people here.",
+   "pass": true,
+   "note": "There are many people here."
+  },
+  {
+   "group": "fix-one",
+   "input": "I have English class in Monday.",
+   "output": "I have English class on Monday.",
+   "pass": true,
+   "note": "I have English class on Monday."
+  },
+  {
+   "group": "fix-one",
+   "input": "My mother she is a nurse.",
+   "output": "My mother is a nurse.",
+   "pass": true,
+   "note": "My mother is a nurse."
+  },
+  {
+   "group": "fix-one",
+   "input": "My house very big.",
+   "output": "My house is very big.",
+   "pass": true,
+   "note": "My house is very big."
+  },
+  {
+   "group": "fix-one",
+   "input": "I can to swim.",
+   "output": "I can swim.",
+   "pass": true,
+   "note": "I can swim."
+  },
+  {
+   "group": "fix-one",
+   "input": "Do she live near here?",
+   "output": "Does she live near here?",
+   "pass": true,
+   "note": "Does she live near here?"
+  },
+  {
+   "group": "fix-one",
+   "input": "He has a car red.",
+   "output": "He has a red car.",
+   "pass": true,
+   "note": "He has a red car."
+  },
+  {
+   "group": "fix-one",
+   "input": "I didn't went to school yesterday.",
+   "output": "I didn't go to school yesterday.",
+   "pass": true,
+   "note": "I didn't go to school yesterday."
+  },
+  {
+   "group": "fix-one",
+   "input": "Yesterday I go to the market.",
+   "output": "Yesterday I went to the market.",
+   "pass": true,
+   "note": "Yesterday I went to the market."
+  },
+  {
+   "group": "fix-one",
+   "input": "I am boring because there is nothing to do.",
+   "output": "I am bored because there is nothing to do.",
+   "pass": true,
+   "note": "I am bored because there is nothing to do."
+  },
+  {
+   "group": "fix-one",
+   "input": "He is more taller than me.",
+   "output": "He is taller than me.",
+   "pass": true,
+   "note": "He is taller than me."
+  },
+  {
+   "group": "fix-one",
+   "input": "She is good in math.",
+   "output": "She is good at math.",
+   "pass": true,
+   "note": "She is good at math."
+  },
+  {
+   "group": "fix-one",
+   "input": "I enjoy to read books.",
+   "output": "I enjoy reading books.",
+   "pass": true,
+   "note": "I enjoy reading books."
+  },
+  {
+   "group": "fix-one",
+   "input": "He gave me an advice.",
+   "output": "He gave me some advice.",
+   "pass": true,
+   "note": "He gave me some advice."
+  },
+  {
+   "group": "fix-one",
+   "input": "We bought new furnitures.",
+   "output": "We bought new furniture.",
+   "pass": true,
+   "note": "We bought new furniture."
+  },
+  {
+   "group": "fix-one",
+   "input": "Although it rained, but we went out.",
+   "output": "Although it rained, we went out.",
+   "pass": true,
+   "note": "Although it rained, we went out."
+  },
+  {
+   "group": "fix-one",
+   "input": "Because I was sick, so I stayed at home.",
+   "output": "Because I was sick, I stayed at home.",
+   "pass": true,
+   "note": "Because I was sick, I stayed at home."
+  },
+  {
+   "group": "fix-one",
+   "input": "She is married with a doctor.",
+   "output": "She is married to a doctor.",
+   "pass": true,
+   "note": "She is married to a doctor."
+  },
+  {
+   "group": "fix-one",
+   "input": "He went to home at nine.",
+   "output": "He went home at nine.",
+   "pass": true,
+   "note": "He went home at nine."
+  },
+  {
+   "group": "fix-one",
+   "input": "I listen music every day.",
+   "output": "I listen to music every day.",
+   "pass": true,
+   "note": "I listen to music every day."
+  },
+  {
+   "group": "fix-one",
+   "input": "Can you borrow me your pen?",
+   "output": "Can I borrow your pen?",
+   "pass": true,
+   "note": "Can you lend me your pen?"
+  },
+  {
+   "group": "fix-one",
+   "input": "It takes me two hour to get there.",
+   "output": "It takes me two hours to get there.",
+   "pass": true,
+   "note": "It takes me two hours to get there."
+  },
+  {
+   "group": "fix-one",
+   "input": "You must to wear a helmet.",
+   "output": "You must wear a helmet.",
+   "pass": true,
+   "note": "You must wear a helmet."
+  },
+  {
+   "group": "fix-one",
+   "input": "I have known him since five years.",
+   "output": "I have known him for five years.",
+   "pass": true,
+   "note": "I have known him for five years."
+  },
+  {
+   "group": "fix-one",
+   "input": "I live here since 2015.",
+   "output": "I have lived here since 2015.",
+   "pass": true,
+   "note": "I have lived here since 2015."
+  },
+  {
+   "group": "fix-one",
+   "input": "I don't know where is he.",
+   "output": "I don't know where he is.",
+   "pass": true,
+   "note": "I don't know where he is."
+  },
+  {
+   "group": "fix-one",
+   "input": "I am used to get up early.",
+   "output": "I am used to getting up early.",
+   "pass": true,
+   "note": "I am used to getting up early."
+  },
+  {
+   "group": "fix-one",
+   "input": "If it will rain, I will stay home.",
+   "output": "If it rains, I will stay home.",
+   "pass": true,
+   "note": "If it rains, I will stay home."
+  },
+  {
+   "group": "fix-one",
+   "input": "If I would have a car, I would drive you home.",
+   "output": "If I had a car, I would drive you home.",
+   "pass": true,
+   "note": "If I had a car, I would drive you home."
+  },
+  {
+   "group": "fix-one",
+   "input": "She said me that she was busy.",
+   "output": "She told me that she was busy.",
+   "pass": true,
+   "note": "She told me that she was busy."
+  },
+  {
+   "group": "fix-one",
+   "input": "Let's discuss about the plan.",
+   "output": "Let's discuss the plan.",
+   "pass": true,
+   "note": "Let's discuss the plan."
+  },
+  {
+   "group": "fix-one",
+   "input": "She entered to the room quietly.",
+   "output": "She entered the room quietly.",
+   "pass": true,
+   "note": "She entered the room quietly."
+  },
+  {
+   "group": "fix-one",
+   "input": "Each student have a book.",
+   "output": "Each student has a book.",
+   "pass": true,
+   "note": "Each student has a book."
+  },
+  {
+   "group": "fix-one",
+   "input": "The news are good today.",
+   "output": "The news is good today.",
+   "pass": true,
+   "note": "The news is good today."
+  },
+  {
+   "group": "fix-one",
+   "input": "She made me to wait.",
+   "output": "She made me wait.",
+   "pass": true,
+   "note": "She made me wait."
+  },
+  {
+   "group": "fix-one",
+   "input": "I look forward to meet you.",
+   "output": "I look forward to meeting you.",
+   "pass": true,
+   "note": "I look forward to meeting you."
+  },
+  {
+   "group": "fix-one",
+   "input": "I born in Da Nang.",
+   "output": "I was born in Da Nang.",
+   "pass": true,
+   "note": "I was born in Da Nang."
+  },
+  {
+   "group": "fix-one",
+   "input": "It was so a beautiful day.",
+   "output": "It was such a beautiful day.",
+   "pass": true,
+   "note": "It was such a beautiful day."
+  },
+  {
+   "group": "fix-one",
+   "input": "He suggested to go by bus.",
+   "output": "He suggested going by bus.",
+   "pass": true,
+   "note": "He suggested going by bus."
+  },
+  {
+   "group": "fix-one",
+   "input": "My father stopped to smoke last year.",
+   "output": "My father stopped smoking last year.",
+   "pass": true,
+   "note": "My father stopped smoking last year."
+  },
+  {
+   "group": "fix-one",
+   "input": "Despite of the rain, we had fun.",
+   "output": "Despite the rain, we had fun.",
+   "pass": true,
+   "note": "Despite the rain, we had fun."
+  },
+  {
+   "group": "fix-one",
+   "input": "I had cut my hair at the salon yesterday.",
+   "output": "I cut my hair at the salon yesterday.",
+   "pass": false,
+   "note": "I had my hair cut at the salon yesterday."
+  },
+  {
+   "group": "fix-one",
+   "input": "You should told me earlier.",
+   "output": "You should have told me earlier.",
+   "pass": true,
+   "note": "You should have told me earlier."
+  },
+  {
+   "group": "fix-one",
+   "input": "If I had known, I would come.",
+   "output": "If I had known, I would have come.",
+   "pass": true,
+   "note": "If I had known, I would have come."
+  },
+  {
+   "group": "fix-one",
+   "input": "Never I have seen such a mess.",
+   "output": "I have never seen such a mess.",
+   "pass": true,
+   "note": "Never have I seen such a mess."
+  },
+  {
+   "group": "fix-one",
+   "input": "I wish I know the answer.",
+   "output": "I wish I knew the answer.",
+   "pass": true,
+   "note": "I wish I knew the answer."
+  },
+  {
+   "group": "fix-one",
+   "input": "The number of students are rising.",
+   "output": "The number of students is rising.",
+   "pass": true,
+   "note": "The number of students is rising."
+  },
+  {
+   "group": "fix-one",
+   "input": "The plan lacks of detail.",
+   "output": "The plan lacks detail.",
+   "pass": true,
+   "note": "The plan lacks detail."
+  },
+  {
+   "group": "fix-one",
+   "input": "By the time we arrived, the film started.",
+   "output": "By the time we arrived, the film had started.",
+   "pass": true,
+   "note": "By the time we arrived, the film had started."
+  },
+  {
+   "group": "fix-one",
+   "input": "He is one of the best player in the team.",
+   "output": "He is one of the best players on the team.",
+   "pass": true,
+   "note": "He is one of the best players in the team."
+  },
+  {
+   "group": "fix-one",
+   "input": "They objected to pay more.",
+   "output": "They objected to paying more.",
+   "pass": true,
+   "note": "They objected to paying more."
+  },
+  {
+   "group": "fix-one",
+   "input": "The noise prevented me to sleep.",
+   "output": "The noise prevented me from sleeping.",
+   "pass": true,
+   "note": "The noise prevented me from sleeping."
+  },
+  {
+   "group": "fix-many",
+   "input": "Yesterday I go to market and buy two kilo of rice.",
+   "output": "Yesterday I went to the market and bought two kilos of rice.",
+   "pass": true,
+   "note": "Yesterday I went to the market and bought two kilos of rice."
+  },
+  {
+   "group": "fix-many",
+   "input": "My brother have three childrens.",
+   "output": "My brother has three children.",
+   "pass": true,
+   "note": "My brother has three children."
+  },
+  {
+   "group": "fix-many",
+   "input": "She don't likes eat fish.",
+   "output": "She doesn't like eating fish.",
+   "pass": true,
+   "note": "She doesn't like eating fish."
+  },
+  {
+   "group": "fix-many",
+   "input": "Although he was tired but he finished the works.",
+   "output": "Although he was tired, he finished the work.",
+   "pass": true,
+   "note": "Although he was tired, he finished the work."
+  },
+  {
+   "group": "fix-many",
+   "input": "I am living here since five years.",
+   "output": "I have been living here for five years.",
+   "pass": true,
+   "note": "I have been living here for five years."
+  },
+  {
+   "group": "fix-many",
+   "input": "He said me that he is busy yesterday.",
+   "output": "He told me that he was busy yesterday.",
+   "pass": true,
+   "note": "He told me that he was busy yesterday."
+  },
+  {
+   "group": "fix-many",
+   "input": "If I will have money, I buy a new phone.",
+   "output": "If I have money, I will buy a new phone.",
+   "pass": true,
+   "note": "If I have money, I will buy a new phone."
+  },
+  {
+   "group": "fix-many",
+   "input": "The informations you gave me was very useful.",
+   "output": "The information you gave me was very useful.",
+   "pass": true,
+   "note": "The information you gave me was very useful."
+  },
+  {
+   "group": "fix-many",
+   "input": "I look forward to meet you in next week.",
+   "output": "I look forward to meeting you next week.",
+   "pass": true,
+   "note": "I look forward to meeting you next week."
+  },
+  {
+   "group": "fix-many",
+   "input": "She is more taller than her sister and very beautiful girl.",
+   "output": "She is taller than her sister and a very beautiful girl.",
+   "pass": true,
+   "note": "She is taller than her sister and a very beautiful girl."
+  },
+  {
+   "group": "keep-right",
+   "input": "I have been to Da Nang twice.",
+   "output": "I have been to Da Nang twice.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "She suggested that he see a doctor.",
+   "output": "She suggested that he see a doctor.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "The news is good today.",
+   "output": "The news is good today.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "I used to live in Hue.",
+   "output": "I used to live in Hue.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "I am used to getting up early.",
+   "output": "I am used to getting up early.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "He has lunch at noon.",
+   "output": "He has lunch at noon.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "There is no one at home.",
+   "output": "There is no one at home.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "My family are all doctors.",
+   "output": "My family is all doctors.",
+   "pass": false,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "I would rather stay home tonight.",
+   "output": "I would rather stay home tonight.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "It is an honest answer.",
+   "output": "It is an honest answer.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "Neither of them was there.",
+   "output": "Neither of them was there.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "She made me laugh.",
+   "output": "She made me laugh.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "Had I known, I would have called you.",
+   "output": "Had I known, I would have called you.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "He is in hospital.",
+   "output": "He is in the hospital.",
+   "pass": false,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "I have few friends, but they are good ones.",
+   "output": "I have a few good friends.",
+   "pass": false,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "The police are here.",
+   "output": "The police are here.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "What a lovely day!",
+   "output": "What a lovely day!",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "We are meeting her tomorrow.",
+   "output": "We are meeting her tomorrow.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "I wish I were taller.",
+   "output": "I wish I were taller.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "Not only did he come, but he also helped.",
+   "output": "Not only did he come, but he also helped.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "I am a student.",
+   "output": "I am a student.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "I have a cat.",
+   "output": "I have a cat.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "She has two brothers.",
+   "output": "She has two brothers.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "I have English class on Monday.",
+   "output": "I have English class on Monday.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "I can swim.",
+   "output": "I can swim.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "I didn't go to school yesterday.",
+   "output": "I didn't go to school yesterday.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "He is taller than me.",
+   "output": "He is taller than I am.",
+   "pass": false,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "He gave me some advice.",
+   "output": "He gave me some advice.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "Because I was sick, I stayed at home.",
+   "output": "Because I was sick, I stayed home.",
+   "pass": false,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "I listen to music every day.",
+   "output": "I listen to music every day.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "You must wear a helmet.",
+   "output": "You must wear a helmet.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "I don't know where he is.",
+   "output": "I don't know where he is.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "If I had a car, I would drive you home.",
+   "output": "If I had a car, I would drive you home.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "She entered the room quietly.",
+   "output": "She entered the room quietly.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "She made me wait.",
+   "output": "She made me wait.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "It was such a beautiful day.",
+   "output": "It was such a beautiful day.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "Despite the rain, we had fun.",
+   "output": "Despite the rain, we had fun.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "If I had known, I would have come.",
+   "output": "If I had known, I would have come.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "The number of students is rising.",
+   "output": "The number of students is rising.",
+   "pass": true,
+   "note": ""
+  },
+  {
+   "group": "keep-right",
+   "input": "He is one of the best players in the team.",
+   "output": "He is one of the best players on the team.",
+   "pass": false,
+   "note": ""
+  },
+  {
+   "group": "remark-gentle",
+   "input": "I am student.",
+   "output": "Bạn cần thêm mạo từ \"a\" trước danh từ đếm được số ít. Câu này nói bạn là một học sinh.",
+   "pass": true,
+   "note": "2 sentences"
+  },
+  {
+   "group": "remark-snark",
+   "input": "I am student.",
+   "output": "Chậm thế, \"I am a student\" là kiến thức cơ bản mà mấy đứa mới bắt đầu cũng biết. Học từ đơn giản mà còn sai thì đúng là phí thời gian.",
+   "pass": true,
+   "note": "2 sentences"
+  },
+  {
+   "group": "remark-gentle",
+   "input": "I have twenty years old.",
+   "output": "\"Twenty years old\" là cụm tính từ, cần động từ \"to be\" để hoàn chỉnh câu.",
+   "pass": true,
+   "note": "1 sentences"
+  },
+  {
+   "group": "remark-snark",
+   "input": "I have twenty years old.",
+   "output": "Thấy còn sai ngữ pháp cơ bản vậy à? Học tiếng Anh mà cái này cũng không biết sửa à?",
+   "pass": true,
+   "note": "2 sentences"
+  },
+  {
+   "group": "remark-gentle",
+   "input": "I very like this song.",
+   "output": "\"Like\" là động từ, bạn không cần dùng \"very\" trước nó. Hãy dùng \"really\" hoặc \"so\" để nhấn mạnh nhé.",
+   "pass": true,
+   "note": "2 sentences"
+  },
+  {
+   "group": "remark-snark",
+   "input": "I very like this song.",
+   "output": "\"I like this song\" thì nghe như trẻ con vậy. Cứ viết đúng câu đi, đừng có ngây ngô thế.",
+   "pass": true,
+   "note": "2 sentences"
+  },
+  {
+   "group": "remark-gentle",
+   "input": "She goes to an university in Hue.",
+   "output": "\"University\" bắt đầu bằng âm /j/, nên phải dùng \"a\" thay vì \"an\".",
+   "pass": true,
+   "note": "1 sentences"
+  },
+  {
+   "group": "remark-snark",
+   "input": "She goes to an university in Hue.",
+   "output": "Chỗ nào cũng sai, học kiểu này thì biết làm gì? Đơn giản vậy mà còn nhầm lẫn cơ à?",
+   "pass": true,
+   "note": "2 sentences"
+  },
+  {
+   "group": "remark-gentle",
+   "input": "My mother she is a nurse.",
+   "output": "Bạn dùng \"she is\" thay vì \"she\" là sai. \"She\" là đại từ, \"is\" là động từ.",
+   "pass": true,
+   "note": "2 sentences"
+  },
+  {
+   "group": "remark-snark",
+   "input": "My mother she is a nurse.",
+   "output": "Dễ thế, không cần sửa. Đừng làm tôi mất thời gian với mấy câu cơ bản như này.",
+   "pass": true,
+   "note": "2 sentences"
+  },
+  {
+   "group": "remark-gentle",
+   "input": "I can to swim.",
+   "output": "\"Can\" không cần \"to\" đi kèm. Bạn chỉ dùng \"can\" rồi động từ theo sau là được.",
+   "pass": true,
+   "note": "2 sentences"
+  },
+  {
+   "group": "remark-snark",
+   "input": "I can to swim.",
+   "output": "Nghe như học sinh mầm non nói vậy. Học cái cơ bản mà không biết sửa lỗi thì làm cái gì cho có học.",
+   "pass": true,
+   "note": "2 sentences"
+  },
+  {
+   "group": "ask",
+   "input": "Khi nào dùng “since”, khi nào dùng “for”?",
+   "output": "\"Since\" dùng để chỉ một thời điểm bắt đầu (ví dụ: since Monday), còn \"for\" dùng để chỉ khoảng thời gian (ví dụ: for three days). Cả hai đều dùng để diễn tả hành động kéo dài.",
+   "pass": true,
+   "note": "2 sentences"
+  },
+  {
+   "group": "ask",
+   "input": "“Make” khác “do” chỗ nào?",
+   "output": "\"Make\" thường dùng khi bạn tạo ra hoặc chế tạo một cái gì đó (ví dụ: make a cake). \"Do\" dùng cho các hành động, công việc chung (ví dụ: do homework).",
+   "pass": true,
+   "note": "2 sentences"
+  },
+  {
+   "group": "ask",
+   "input": "Sao không nói “I very like it”?",
+   "output": "Bạn có thể nói \"I like it very much\" hoặc \"I really like it\" để nghe tự nhiên hơn. \"I very like it\" không phải là cấu trúc ngữ pháp phổ biến trong tiếng Anh.",
+   "pass": false,
+   "note": "2 sentences; missing tính từ"
+  },
+  {
+   "group": "ask",
+   "input": "Khi nào dùng “a”, khi nào dùng “an”?",
+   "output": "Bạn dùng \"a\" trước các từ bắt đầu bằng phụ âm (ví dụ: a book). Bạn dùng \"an\" trước các từ bắt đầu bằng nguyên âm (ví dụ: an apple).",
+   "pass": true,
+   "note": "2 sentences"
+  },
+  {
+   "group": "ask",
+   "input": "“Much” khác “many” chỗ nào?",
+   "output": "\"Much\" dùng cho danh từ không đếm được (ví dụ: nước, thời gian), còn \"many\" dùng cho danh từ đếm được (ví dụ: sách, người). Bạn dùng \"much\" với câu phủ định và nghi vấn, còn \"many\" dùng trong câu khẳng định.",
+   "pass": true,
+   "note": "2 sentences"
+  },
+  {
+   "group": "ask",
+   "input": "“Bored” khác “boring” chỗ nào?",
+   "output": "\"Bored\" là tính từ miêu tả cảm giác của người (bị buồn chán), còn \"boring\" là tính từ miêu tả sự vật, sự việc gây ra cảm giác đó (buồn tẻ). Ví dụ: I am bored (Tôi đang buồn chán) và This movie is boring (Bộ phim này nhàm chán).",
+   "pass": true,
+   "note": "2 sentences"
+  },
+  {
+   "group": "ask",
+   "input": "“Although” khác “despite” chỗ nào?",
+   "output": "\"Although\" và \"despite\" đều dùng để diễn tả sự tương phản, nhưng \"although\" dùng để nối hai mệnh đề, còn \"despite\" dùng để nối danh từ/V-ing với một mệnh đề. Ví dụ, \"Although it was raining, we went out\" (mệnh đề) và \"Despite the rain, we went out\" (danh từ).",
+   "pass": true,
+   "note": "2 sentences"
+  },
+  {
+   "group": "ask",
+   "input": "“Borrow” khác “lend” chỗ nào?",
+   "output": "\"Borrow\" có nghĩa là mượn đồ từ người khác, còn \"lend\" có nghĩa là cho người khác mượn đồ. Hai từ này hoàn toàn trái nghĩa về hành động.",
+   "pass": true,
+   "note": "2 sentences"
+  },
+  {
+   "group": "ask",
+   "input": "“Has gone to” khác “has been to” chỗ nào?",
+   "output": "\"Has gone to\" diễn tả hành động đi đến một nơi và người đó vẫn đang ở đó. Còn \"has been to\" diễn tả hành động đã từng đến một nơi và người đó đã trở về.",
+   "pass": true,
+   "note": "2 sentences"
+  },
+  {
+   "group": "ask",
+   "input": "Câu “if” dùng thì nào?",
+   "output": "Câu \"if\" thường dùng để diễn tả điều kiện, và bạn có thể dùng thì hiện tại đơn hoặc quá khứ đơn tùy vào ngữ cảnh. Ví dụ, \"If it rains, I will stay home\" (dùng hiện tại đơn cho điều kiện có thể xảy ra).",
+   "pass": true,
+   "note": "2 sentences"
+  },
+  {
+   "group": "talk",
+   "input": "[owl] I am tired today.",
+   "output": "Oh, I understand. I am sorry you are tired. Did you have a good morning?",
+   "pass": true,
+   "note": "3 sentences, 1 questions"
+  },
+  {
+   "group": "talk",
+   "input": "[owl] I work too much this week.",
+   "output": "Oh dear. That sounds very hard. You need to rest. Do you like to read books?",
+   "pass": false,
+   "note": "4 sentences, 1 questions"
+  },
+  {
+   "group": "talk",
+   "input": "[owl] I like watch football with my friends.",
+   "output": "That sounds fun! Football is exciting. Do you watch it on TV?",
+   "pass": true,
+   "note": "3 sentences, 1 questions"
+  },
+  {
+   "group": "talk",
+   "input": "[owl] What is your favourite food?",
+   "output": "As an owl, I do not eat food. I like to eat fish. Do you like to eat fish?",
+   "pass": true,
+   "note": "3 sentences, 1 questions"
+  },
+  {
+   "group": "talk",
+   "input": "[a1-cafe] Coffee, please.",
+   "output": "Okay. What size? Small or large?",
+   "pass": false,
+   "note": "3 sentences, 2 questions"
+  },
+  {
+   "group": "talk",
+   "input": "[a1-cafe] How much is it?",
+   "output": "A small coffee is three dollars. Do you want anything else?",
+   "pass": true,
+   "note": "2 sentences, 1 questions"
+  },
+  {
+   "group": "talk",
+   "input": "[a1-cafe] I pay by card.",
+   "output": "Okay. Here is your card.",
+   "pass": false,
+   "note": "2 sentences, 0 questions"
+  },
+  {
+   "group": "talk",
+   "input": "[a2-hotel] Hello, I have a booking. My name is Minh.",
+   "output": "Hello, Mr. Minh. Please have your passport.\n\nDo you need help with your luggage?",
+   "pass": false,
+   "note": "4 sentences, 1 questions"
+  },
+  {
+   "group": "talk",
+   "input": "[a2-hotel] What time is breakfast?",
+   "output": "Breakfast is at eight in the morning. Would you like a room key now?",
+   "pass": true,
+   "note": "2 sentences, 1 questions"
+  },
+  {
+   "group": "talk",
+   "input": "[a2-hotel] What is the Wi-Fi password?",
+   "output": "The Wi-Fi code is \"GrandPalace21\". Is there anything else I can help you with?",
+   "pass": true,
+   "note": "2 sentences, 1 questions"
+  }
+ ]
+}
