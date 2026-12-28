@@ -17,8 +17,6 @@ const UK_F = 'bf_emma';
 const US_M = 'am_michael';
 const UK_M = 'bm_george';
 const ALL_VOICES = [US_F, US_M, UK_F, UK_M];
-/** Miss Owl speaks both languages with one voice. Recorded by prerender-owl.py, not by Kokoro. */
-const OWL = 'thuc_doan';
 
 /** Reads constants out of app modules, including the ones a module keeps private. */
 function appConstants(wanted) {
@@ -75,6 +73,7 @@ function listSpokenTexts() {
     'core/escape-path-engine': ['WORLD_ACCENTS_BANK', 'GHOST_WORDS_BANK', 'ESCAPE_PARAPHRASE_BANK'],
     'core/conversation-partner-engine': ['BUILTIN_SCENARIOS'],
     'core/owl-talk': ['talkLines'],
+    'core/owl-voice': ['OWL_VOICES', 'OWL_SAMPLE'],
     'core/owl-practice': ['practiceLines'],
   });
 
@@ -169,11 +168,11 @@ function listSpokenTexts() {
     asList(v.breakdown?.collocates || v.breakdown?.derivationalFamily).forEach(c => add('dictionary', US_F, c));
   });
 
-  // Each line in both languages, so the app can mix them
-  [...app.talkLines(), ...app.practiceLines()].forEach(line => {
-    add('owl', OWL, line.en, 'owl-en');
-    if (!line.english) add('owl', OWL, line.vi, 'owl-vi');
-  });
+  // Miss Owl's lines in each of her voices, by prerender-owl.py. In both languages, so the app can mix them
+  app.OWL_VOICES.forEach(id => [app.OWL_SAMPLE, ...app.talkLines(), ...app.practiceLines()].forEach(line => {
+    add('owl', `owl-${id}`, line.en, `owl-${id}-en`);
+    if (!line.english) add('owl', `owl-${id}`, line.vi, `owl-${id}-vi`);
+  }));
 
   return out;
 }
