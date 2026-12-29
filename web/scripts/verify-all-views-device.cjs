@@ -207,12 +207,9 @@ async function verifyRoute(page, route, mode, serial) {
       if (/\bundefined\b/.test(text)) badTokens.push('undefined');
       if (text.includes('[object Object]')) badTokens.push('[object Object]');
 
-      const readyEl = document.querySelector(selector);
-      const isVisible = Boolean(
-        readyEl &&
-          (readyEl.offsetWidth > 0 ||
-            readyEl.offsetHeight > 0 ||
-            readyEl.getClientRects().length > 0)
+      // The selector may list one element per style, and only one of them shows
+      const isVisible = Array.from(document.querySelectorAll(selector)).some(
+        el => el.offsetWidth > 0 || el.offsetHeight > 0 || el.getClientRects().length > 0
       );
 
       return {

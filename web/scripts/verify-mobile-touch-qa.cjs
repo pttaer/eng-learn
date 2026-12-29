@@ -231,12 +231,10 @@ async function runMobileTouchQA() {
       await page.click('.ios-back-bar .ios-back-btn');
       await page.waitForSelector('.ios-hub-shell', { timeout: 3000 });
       await page.click('.bnav-tree');
-      await page.waitForSelector('.constellation-view-switcher', { timeout: 3000 });
-      // On the list, the other views sit behind one tap
-      await page.click('.today-map-more summary');
+      await page.waitForSelector('.today-slash', { timeout: 3000 });
       console.log(`  [PASS] Direct iOS Hub -> Push -> < Back verified: ${hubStats.rowCount} grouped rows + back button all >= 44px.`);
 
-      // 5. Mobile Constellation View Switcher: Auto-Default to Skill Deck & Toggle via Sheet
+      // 5. Today in Slash, the default style: only the list, no Star Map
       const deckModeStats = await page.evaluate(() => {
         const switcher = document.querySelector('.constellation-view-switcher');
         const deck = document.querySelector('.mobile-skill-deck');
@@ -249,13 +247,21 @@ async function runMobileTouchQA() {
           areasHeight: areasBtn ? Math.round(areasBtn.getBoundingClientRect().height) : 0,
         };
       });
-      assert.ok(deckModeStats.hasSwitcher, 'Constellation view switcher must exist in header/banner');
+      assert.ok(!deckModeStats.hasSwitcher, 'Slash must not offer the Star Map');
       assert.ok(deckModeStats.deckVisible, 'Mobile viewport (<= 640px) must auto-default to Skill Deck view');
       assert.ok(deckModeStats.ctaHeight >= 44, `Primary Today CTA must meet >= 44px touch target (got ${deckModeStats.ctaHeight}px)`);
       assert.ok(deckModeStats.areasHeight >= 44, `Skill Areas row must meet >= 44px touch target (got ${deckModeStats.areasHeight}px)`);
       console.log(`  [PASS] Mobile Constellation streamlined: Today CTA (${deckModeStats.ctaHeight}px) + Skill Areas (${deckModeStats.areasHeight}px) >= 44px.`);
 
-      // Toggle to Star Map via the segmented switcher
+      const ssTreePath = path.join(SCREENSHOTS_DIR, `${vpIndex === 0 ? '01-iphone-se' : (vpIndex === 1 ? '04-iphone-15pro' : '05-android')}-tree-deck.png`);
+      await page.screenshot({ path: ssTreePath, fullPage: false });
+      console.log(`  [SCREENSHOT] Saved: ${ssTreePath}`);
+
+      // The other styles keep the Star Map, one tap behind the list
+      await page.evaluate(() => localStorage.setItem('eng_skin', 'halo'));
+      await page.reload({ waitUntil: 'networkidle0', timeout: 15000 });
+      await page.waitForSelector('.today-map-more summary', { timeout: 3000 });
+      await page.click('.today-map-more summary');
       // Scroll to the end as a learner would, or the click can land on the tab bar above it
       const mapReachable = await page.$eval('.constellation-view-switcher [data-view-mode="map"]', el => {
         el.scrollIntoView({ block: 'end' });
@@ -272,10 +278,9 @@ async function runMobileTouchQA() {
       // Toggle back to Skill Deck
       await page.click('.constellation-view-switcher [data-view-mode="deck"]');
       await page.waitForFunction(() => document.querySelector('.mobile-skill-deck'), { timeout: 3000 });
-
-      const ssTreePath = path.join(SCREENSHOTS_DIR, `${vpIndex === 0 ? '01-iphone-se' : (vpIndex === 1 ? '04-iphone-15pro' : '05-android')}-tree-deck.png`);
-      await page.screenshot({ path: ssTreePath, fullPage: false });
-      console.log(`  [SCREENSHOT] Saved: ${ssTreePath}`);
+      console.log('  [PASS] Star Map opens and closes in Halo.');
+      await page.evaluate(() => localStorage.removeItem('eng_skin'));
+      await page.reload({ waitUntil: 'networkidle0', timeout: 15000 });
 
       // =========================================================================
       // DOMAIN 2: READING DOSSIER (#read) MOBILE SPLIT-SCREEN TAB SWITCHER

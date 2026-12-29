@@ -85,11 +85,12 @@ async function audit() {
 
   const results = {};
 
-  try {
-    const page = await browser.newPage();
+  const auditSkin = async skin => {
+    const page = await (await browser.createBrowserContext()).newPage();
     await page.setViewport({ width: 360, height: 802, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
 
-    await page.evaluateOnNewDocument(() => {
+    await page.evaluateOnNewDocument(skin => {
+      localStorage.setItem('eng_skin', skin);
       localStorage.setItem('eng_theme', 'dark');
       localStorage.setItem('eng_locale', 'vi');
       localStorage.setItem('singularity_locale', 'vi');
@@ -110,7 +111,7 @@ async function audit() {
       };
       localStorage.setItem('STARK_ENG_STATE', JSON.stringify(state));
       localStorage.setItem('singularity_state', JSON.stringify(state));
-    });
+    }, skin);
 
     for (const route of routes) {
       await page.goto(`${BASE_URL}${route}`, { waitUntil: 'networkidle0', timeout: 10000 }).catch(() => {});
@@ -178,7 +179,23 @@ async function audit() {
             });
           }
 
-          // Check for internal scroll overflow inside fixed containers where not intended
+        }
+
+        // 3. Content wider than its box. Shapes drawn behind the text, and the current task card of Slash, stick out
+        // on purpose; the checks above already made sure that they stay on the screen.
+        for (const el of all) {
+          for (const side of ['before', 'after']) {
+            const deco = getComputedStyle(el, `::${side}`);
+            if (deco.content === '""' && deco.position === 'absolute') el.setAttribute(`data-audit-${side}`, '');
+          }
+        }
+        const plain = document.createElement('style');
+        plain.textContent = '[data-audit-before]::before, [data-audit-after]::after { content: none !important; } .today-cards .is-current { margin-inline: 0 !important; }';
+        document.head.appendChild(plain);
+        for (const el of all) {
+          if (el.offsetParent === null && el.offsetWidth === 0 && el.offsetHeight === 0) continue;
+          const style = window.getComputedStyle(el);
+          if (style.display === 'none' || style.visibility === 'hidden') continue;
           if (el.scrollWidth > el.clientWidth + 2 && el.clientWidth > 0) {
             const isScrollable = style.overflowX === 'auto' || style.overflowX === 'scroll';
             if (!isScrollable && style.overflowX !== 'hidden') {
@@ -195,6 +212,9 @@ async function audit() {
           }
         }
 
+        plain.remove();
+        for (const el of all) { el.removeAttribute('data-audit-before'); el.removeAttribute('data-audit-after'); }
+
         return {
           route: currRoute,
           pageOverflow,
@@ -205,17 +225,20 @@ async function audit() {
         };
       }, route);
 
-      results[route] = report;
+      results[`${skin} ${route}`] = report;
       if (report.pageOverflow || report.issuesCount > 0) {
-        console.log(`❌ [OVERFLOW] ${route}: pageOverflow=${report.pageOverflow} (${report.docW}px > 360px), elementIssues=${report.issuesCount}`);
+        console.log(`❌ [OVERFLOW] ${skin} ${route}: pageOverflow=${report.pageOverflow} (${report.docW}px > 360px), elementIssues=${report.issuesCount}`);
         for (const iss of report.issues.slice(0, 5)) {
           console.log(`   - [${iss.type}] <${iss.tag} class="${iss.className}"> width:${iss.width} right:${iss.right} text:"${iss.text}"`);
         }
       } else {
-        console.log(`✓ [PASS] ${route}`);
+        console.log(`✓ [PASS] ${skin} ${route}`);
       }
     }
+  };
 
+  try {
+    await Promise.all(['slash', 'halo', 'metro'].map(auditSkin));
   } finally {
     await browser.close();
     server.close();

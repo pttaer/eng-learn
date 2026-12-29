@@ -262,7 +262,11 @@ const skillTreeViewMod = load('modules/skill-tree-view.ts', {
   './owl-talk-screen': { openOwlTalk() {} },
   './owl-company-peek': { owlComesAlong() {} },
   '../core/model-link': { hasOwlModel: () => false },
-  '../utils/owl': load('utils/owl.ts', { './html': load('utils/html.ts') }),
+  '../utils/owl': load('utils/owl.ts', {
+    './html': load('utils/html.ts'),
+    '../core/i18n': { t: (k, p, d) => d || k },
+    '../core/motion-engine': { MotionEngine: {} },
+  }),
   '../utils/icons': iconsMod,
   animejs: () => {},
   '../core/skill-tree-data': treeDataMod,
@@ -325,6 +329,9 @@ console.log('PASSED: ConstellationEngine generates 5 core branches with mastery 
 console.log('=== TEST 2: View Switcher Toggle & Dynamic Deck DOM Rendering ===');
 
 global.window.innerWidth = 1024; // Desktop viewport default
+// Slash, the default style, has only the list; the map and its switcher belong to the other styles
+assert.strictEqual(new SkillTreeView().render().querySelector('.constellation-view-switcher'), null, 'Slash must not offer the Star Map');
+localStorage.setItem('eng_skin', 'halo');
 const treeView = new SkillTreeView();
 assert.strictEqual(treeView.getViewMode(), 'map', 'Desktop default view mode must be map');
 
