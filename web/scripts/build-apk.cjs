@@ -11,7 +11,6 @@ const path = require('path');
 const { spawnSync, execFileSync } = require('child_process');
 const { prepareLlama } = require('./android-llama.cjs');
 const { prepareSpeech } = require('./android-speech.cjs');
-const { prepareVoice } = require('./android-voice.cjs');
 
 const WEB = path.join(__dirname, '..');
 const ANDROID_SRC = path.join(WEB, 'android');
@@ -149,7 +148,7 @@ function getLlamaSignature(llamaDir) {
   if (!llamaDir || !fs.existsSync(llamaDir)) return 'none';
   const files = fs.readdirSync(llamaDir).filter(f => f !== 'done').sort();
   const h = crypto.createHash('sha256');
-  h.update('abis:armeabi-v7a,x86,x86_64\n');
+  h.update('abis:armeabi-v7a,x86,x86_64; models in owl-pack\n');
   for (const f of files) {
     const st = fs.statSync(path.join(llamaDir, f));
     h.update(`${f}:${st.size}:${Math.trunc(st.mtimeMs)}\n`);
@@ -464,7 +463,7 @@ function isApkFresh() {
     path.join(WEB, 'vite.config.ts'),
     path.join(__dirname, 'build-phone.cjs'),
     path.join(__dirname, 'android-llama.cjs'),
-    path.join(__dirname, 'android-voice.cjs'),
+    path.join(__dirname, 'android-speech.cjs'),
     __filename
   ];
   const newestIn = Math.max(...inputs.map(p => getLatestMtime(p, AUDIO_SRC_DIR)));
@@ -627,16 +626,16 @@ if (fs.existsSync(AUDIO_SRC_DIR)) {
   }
 }
 
-// 7c. Cache what Cô Cú hears and speaks with and her native AI engine (compressed once at level 9; empty stubs keep non-arm64 installable)
+// 7c. Cache the programs behind Cô Cú: her AI engine, and sherpa-onnx without its models, which the app downloads (owl-pack.cjs) (compressed once at level 9; empty stubs keep non-arm64 installable)
 if (!isIelts) {
   let llama = null;
   try { llama = prepareLlama(); } catch (e) { console.warn(`[APK] WARNING: built without the AI engine (${e.message})`); }
   {
-    const natives = [llama, speech.libs, prepareVoice()].filter(Boolean);
+    const natives = [llama, speech.libs].filter(Boolean);
     const llamaSig = natives.map(getLlamaSignature).join('+');
     if (CLEAN_CACHE || !fs.existsSync(LLAMA_ZIP) || readSig(LLAMA_SIG) !== llamaSig) {
       const nativeDir = path.join(BUILD, 'native');
-      for (const dir of natives) fs.cpSync(dir, path.join(nativeDir, 'lib', 'arm64-v8a'), { recursive: true, filter: f => !f.endsWith('done') });
+      for (const dir of natives) fs.cpSync(dir, path.join(nativeDir, 'lib', 'arm64-v8a'), { recursive: true, filter: f => !/done$|libears-/.test(f) });
       for (const abi of ['armeabi-v7a', 'x86', 'x86_64']) {
         fs.mkdirSync(path.join(nativeDir, 'lib', abi), { recursive: true });
         fs.writeFileSync(path.join(nativeDir, 'lib', abi, 'libnone.so'), '');
@@ -689,4 +688,4 @@ const perms = (badging.match(/uses-permission: name='([^']+)'/g) || []).map(p =>
 console.log(`[APK] Built in ${((Date.now() - t0) / 1000).toFixed(2)}s -> ${path.relative(WEB, APK)} (${Math.round(fs.statSync(APK).size / 1024)} KB)`);
 console.log(`[APK] package=${pkg[0]} versionCode=${pkg[1]} versionName=${pkg[2]} ${sdks}`);
 console.log(`[APK] permissions: ${perms.length ? perms.join(', ') : 'none (fully offline)'}`);
-// INTERNET is permitted solely for user-initiated download of Miss Owl's optional .gguf model.
+// INTERNET is permitted solely for user-initiated downloads: Miss Owl's voice and ears (OwlPack.java) and her optional .gguf model.

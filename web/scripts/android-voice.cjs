@@ -1,6 +1,6 @@
 // What Cô Cú reads new lines with on an Android phone, when there is no recording: Supertonic 3 (Supertone, model under
 // OpenRAIL-M), for English and Vietnamese, pinned and checked. sherpa-onnx from android-speech.cjs runs it.
-// Used by build-apk.cjs, run by OwlVoice.java.
+// Used by owl-pack.cjs, run by OwlVoice.java.
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');

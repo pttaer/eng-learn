@@ -1,15 +1,19 @@
 import { t } from '../core/i18n';
-import { onPhoneModelChange, phoneModel } from '../core/model-link';
+import { onPhoneModelChange, onSpeechPackChange, phoneModel, speechPack } from '../core/model-link';
 import { NotificationEngine } from '../core/notification-engine';
 
 const PILL_ID = 'owl-download-pill';
 
+/** The row with the progress bar already tells the learner, and the pill would lie over it. */
+const isRowInView = (): boolean => [...document.querySelectorAll<HTMLElement>('.owl-model progress')]
+  .some(bar => bar.offsetParent !== null && bar.closest('details')?.open !== false);
+
 /**
- * Non-blocking floating status pill shown across all tabs while Miss Owl's AI model
- * downloads in the background, so learners can roam the app without waiting.
+ * Non-blocking floating status pill shown across all tabs while Miss Owl's voice
+ * or AI model downloads in the background, so learners can roam the app without waiting.
  */
 export function initOwlDownloadPill(): void {
-  if (!phoneModel()) return;
+  if (!phoneModel() && !speechPack()) return;
   let pill: HTMLButtonElement | null = null;
 
   const ensurePill = (): HTMLButtonElement => {
@@ -57,39 +61,32 @@ export function initOwlDownloadPill(): void {
     }
   };
 
-  const sync = (pctOverride?: number): void => {
-    const model = phoneModel();
-    const pct = typeof pctOverride === 'number'
-      ? pctOverride
-      : (typeof model?.downloading === 'number' ? model.downloading : -1);
-    if (pct < 0) {
+  /** One pill, also when both are on their way: the smaller one first. */
+  const sync = (): void => {
+    const pack = speechPack()?.downloading ?? -1;
+    const pct = pack >= 0 ? pack : phoneModel()?.downloading ?? -1;
+    if (pct < 0 || isRowInView()) {
       removePill();
       return;
     }
     const el = ensurePill();
-    el.textContent = t('model.pill_downloading', { pct });
-    el.setAttribute('aria-label', t('model.pill_open_aria', { pct }));
+    el.textContent = t(pack >= 0 ? 'pack.pill' : 'model.pill_downloading', { pct });
+    el.setAttribute('aria-label', t(pack >= 0 ? 'pack.pill_aria' : 'model.pill_open_aria', { pct }));
   };
+  const say = (key: string): void => { NotificationEngine.showToast(t(key), '', null); };
 
   sync();
 
   onPhoneModelChange((type, text) => {
-    if (type === 'progress') {
-      const model = phoneModel();
-      if (typeof model?.downloading === 'number' && model.downloading >= 0) {
-        const parsed = Number(text);
-        sync(Number.isFinite(parsed) ? parsed : model.downloading);
-      } else {
-        removePill();
-      }
-      return;
-    }
-    removePill();
-    if (type === 'done') {
-      NotificationEngine.showToast(t('model.download_ready'), '', null);
-    } else if (type === 'error') {
-      const key = text === 'space' || text === 'not_model' || text === 'download_failed' ? text : 'failed';
-      NotificationEngine.showToast(t(`model.${key}`), '', null);
-    }
+    if (type === 'error' && isRowInView()) return removePill();
+    sync();
+    if (type === 'done') say('model.download_ready');
+    else if (type === 'error') say(`model.${text === 'space' || text === 'not_model' || text === 'download_failed' ? text : 'failed'}`);
+  });
+  onSpeechPackChange((type, text) => {
+    if (type === 'error' && isRowInView()) return removePill();
+    sync();
+    if (type === 'done') say('pack.done');
+    else if (type === 'error') say(text === 'space' ? 'pack.space' : 'pack.download_failed');
   });
 }

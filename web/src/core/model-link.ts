@@ -17,7 +17,14 @@ interface PhoneBridge {
   ask(id: string, body: string): void;
   stop(id: string): void;
 }
+interface PackBridge {
+  status(): string;
+  download(): void;
+  cancelDownload(): void;
+  remove(): void;
+}
 type ModelWindow = Window & {
+  AndroidOwlPack?: PackBridge;
   AndroidOwlModel?: PhoneBridge;
   __onOwlModel?: (id: string, type: string, text: string) => void;
 };
@@ -127,6 +134,29 @@ export const removePhoneModel = (): void => win().AndroidOwlModel?.remove();
 export const warmPhoneModel = (): void => { if (phoneModel()?.name) win().AndroidOwlModel!.warm(); };
 /** type: progress (percentage), done, cancelled, or error (space, not_model, download_failed, failed). Returns how to stop listening. */
 export const onPhoneModelChange = (listener: Listener): (() => void) => on('import', listener);
+
+// ---------- What she hears and speaks with on the phone ----------
+export interface SpeechPack {
+  ready: boolean;
+  bytes: number;
+  /** Percentage while downloading in the background, otherwise -1. */
+  downloading: number;
+}
+
+/** null where the app has no voice of its own: in a browser, on iOS, and on phones without a 64-bit ARM chip. */
+export function speechPack(): SpeechPack | null {
+  try {
+    const status = JSON.parse(win().AndroidOwlPack?.status() ?? 'null');
+    return status?.supported ? status : null;
+  } catch {
+    return null;
+  }
+}
+export const downloadSpeechPack = (): void => win().AndroidOwlPack?.download();
+export const cancelSpeechPackDownload = (): void => win().AndroidOwlPack?.cancelDownload();
+export const removeSpeechPack = (): void => win().AndroidOwlPack?.remove();
+/** type: progress (percentage), done, removed, cancelled, or error (space, download_failed). Returns how to stop listening. */
+export const onSpeechPackChange = (listener: Listener): (() => void) => on('pack', listener);
 
 declare const __OWL_SERVER__: string;
 /** The server to use on a computer. Only loopback addresses are accepted. `npm run model:pc` fills in the default. */

@@ -1,5 +1,6 @@
 package app.englishsingularity;
 
+import android.app.ActivityManager;
 import android.content.Context;
 import android.database.Cursor;
 import android.net.LocalSocket;
@@ -24,7 +25,9 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
@@ -60,6 +63,8 @@ final class OwlModel {
         Offer(long bytes) { this.bytes = bytes; }
     }
     private static final int MAX_REDIRECTS = 6;
+    /** A phone sold with 8 GB reports a little over 7, one with 6 GB about 5.5. */
+    private static final long ROOMY_BYTES = 6656L << 20;
 
     private final Context context;
     private final Host host;
@@ -433,12 +438,14 @@ final class OwlModel {
             socketFile().delete();
             File log = new File(context.getCacheDir(), "owl-server.log");
             int threads = Math.max(2, Math.min(4, Runtime.getRuntime().availableProcessors() - 2));
-            ProcessBuilder starter = new ProcessBuilder(program().getPath(), "-m", model.getPath(),
+            boolean fast = roomyFor(model);
+            List<String> command = new ArrayList<>(Arrays.asList(program().getPath(), "-m", model.getPath(),
                 "--host", socketFile().getPath(), "-c", "4096", "-np", "1", "-t", String.valueOf(threads),
-                "--jinja", "--no-ui",
-                // A second copy of the model, laid out for speed, would hold 1.2 GB that Android cannot take back
-                "--no-repack", "-ub", "128",
-                "--cache-ram", "0"); // Otherwise old conversations may fill up to 8 GB of memory
+                "--jinja", "--no-ui", "-ub", "128",
+                "--cache-ram", "0")); // Otherwise old conversations may fill up to 8 GB of memory
+            if (!fast) command.add("--no-repack");
+            Log.i(TAG, "Starting " + model.getName() + (fast ? " with" : " without") + " the copy laid out for speed");
+            ProcessBuilder starter = new ProcessBuilder(command);
             starter.environment().put("LD_LIBRARY_PATH", context.getApplicationInfo().nativeLibraryDir);
             starter.directory(context.getFilesDir());
             starter.redirectErrorStream(true).redirectOutput(log);
@@ -459,6 +466,16 @@ final class OwlModel {
                 }
             }
         }
+    }
+
+    /**
+     * Whether there is room for a second copy of the model, laid out for speed. Without it E2B reads a prompt a third
+     * slower (measured on a computer), but the copy holds over 1 GB that Android cannot take back. E4B needs a 12 GB phone.
+     */
+    private boolean roomyFor(File model) {
+        ActivityManager.MemoryInfo memory = new ActivityManager.MemoryInfo();
+        context.getSystemService(ActivityManager.class).getMemoryInfo(memory);
+        return memory.totalMem >= Math.max(ROOMY_BYTES, model.length() / 10 * 26);
     }
 
     private boolean healthy() {

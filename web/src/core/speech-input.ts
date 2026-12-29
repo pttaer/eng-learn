@@ -1,6 +1,6 @@
 /**
  * Turns the learner's speech into text. Inside the Android app OwlEars.java does it on the phone, in English or Vietnamese.
- * Without its files (phones that are not 64-bit ARM) and in a browser, the phone's or the browser's own recogniser
+ * Until its files are downloaded (OwlPack.java; 64-bit ARM phones only) and in a browser, the phone's or the browser's own recogniser
  * is used, and its maker decides whether the sound leaves the device.
  */
 export type SpeechInputProblem = 'denied' | 'silent' | 'failed';

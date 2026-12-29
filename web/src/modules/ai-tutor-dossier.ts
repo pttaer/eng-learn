@@ -4,7 +4,7 @@ import { HapticEngine } from '../core/haptic-engine';
 import { CEFR_ORDER } from '../core/cefr';
 import { BUILTIN_SCENARIOS, RoleplayScenario } from '../core/conversation-partner-engine';
 import { LOCALE_EVENT, getLocale, t } from '../core/i18n';
-import { warmPhoneModel } from '../core/model-link';
+import { speechPack, warmPhoneModel } from '../core/model-link';
 import { createSessionId, listOwlSessions, OWL_SESSION_DELETED, OwlChatSession, saveOwlSession, sessionTitleFrom } from '../core/owl-history';
 import { getToday, learnerFacts, taskName } from '../core/progress';
 import { ProgressionEngine } from '../core/progression-engine';
@@ -17,6 +17,7 @@ import { TONE_KEY, getTutorTone, museIn, owl, OwlMood } from '../utils/owl';
 import { StorageManager } from '../utils/storage';
 import { openOwlHistory } from './owl-history-screen';
 import { renderOwlModelRow } from './owl-model-row';
+import { renderOwlPackRow } from './owl-pack-row';
 import { openLesson } from './owl-company-peek';
 import { openOwlTalk, OwlActivity } from './owl-talk-screen';
 
@@ -131,16 +132,19 @@ export class AiTutorDossier {
       this.el('.owl-home').dataset.mood = this.tone === 'snark' ? 'pout' : 'hug';
       this.el('.owl-home-says').textContent = t(`tutor.tone_now_${this.tone}`);
     });
-    // A model is a big file: offered once the learner knows her, never on the first days
-    const model = this.brain || tier < 3 ? null : renderOwlModelRow(() => this.render());
-    if (model) {
-      const offer = document.createElement('details');
-      offer.className = 'owl-offer';
-      offer.innerHTML = `<summary>${t('model.offer')}</summary><p>${t('model.offer_more')}</p>`;
-      offer.append(model);
-      offer.addEventListener('toggle', () => { if (offer.open) offer.scrollIntoView({ block: 'end' }); });
-      this.el('.owl-home').append(offer);
-    }
+    // Big files: her voice is offered from the second day, a model once the learner knows her
+    if (tier > 1 && speechPack()?.ready === false) this.offer('pack', renderOwlPackRow(() => this.render()));
+    if (tier > 2 && !this.brain) this.offer('model', renderOwlModelRow(() => this.render()));
+  }
+
+  private offer(what: 'pack' | 'model', row: HTMLElement | null): void {
+    if (!row) return;
+    const offer = document.createElement('details');
+    offer.className = 'owl-offer';
+    offer.innerHTML = `<summary>${t(`${what}.offer`)}</summary><p>${t(`${what}.offer_more`)}</p>`;
+    offer.append(row);
+    offer.addEventListener('toggle', () => { if (offer.open) offer.scrollIntoView({ block: 'end' }); });
+    this.el('.owl-home').append(offer);
   }
 
   private switchTone(): void {

@@ -1,13 +1,11 @@
 package app.englishsingularity;
 
 import android.annotation.SuppressLint;
-import android.content.Context;
 import android.media.AudioFormat;
 import android.media.AudioRecord;
 import android.media.MediaRecorder;
 import android.os.Handler;
 import android.os.Looper;
-import android.system.Os;
 import android.util.Log;
 
 import com.k2fsa.sherpa.onnx.OfflineModelConfig;
@@ -20,7 +18,6 @@ import com.k2fsa.sherpa.onnx.SileroVadModelConfig;
 import com.k2fsa.sherpa.onnx.Vad;
 import com.k2fsa.sherpa.onnx.VadModelConfig;
 
-import java.io.File;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.Locale;
@@ -29,7 +26,7 @@ import java.util.concurrent.Executors;
 
 /**
  * Hears one answer in English or Vietnamese and writes it down, inside the app: nothing is sent anywhere. Many phones
- * have no speech recogniser that other apps can use. The files come from scripts/android-speech.cjs.
+ * have no speech recogniser that other apps can use. The files come from OwlPack, once the learner has downloaded them.
  */
 final class OwlEars {
     interface Host {
@@ -48,7 +45,7 @@ final class OwlEars {
 
     private static final long REST_MS = 2 * 60_000L; // Longer than any listening
 
-    private final Context context;
+    private final OwlPack pack;
     private final Host host;
     private final Handler main = new Handler(Looper.getMainLooper());
     /** Everything native happens on this one thread, so nothing is freed while in use. */
@@ -59,13 +56,13 @@ final class OwlEars {
     private OfflineRecognizer english;
     private OfflineRecognizer vietnamese;
 
-    OwlEars(Context context, Host host) {
-        this.context = context;
+    OwlEars(OwlPack pack, Host host) {
+        this.pack = pack;
         this.host = host;
     }
 
     boolean supported() {
-        return lib("vi-encoder").exists();
+        return pack.ready();
     }
 
     boolean listening() {
@@ -123,27 +120,19 @@ final class OwlEars {
         });
     }
 
-    private File lib(String name) {
-        return new File(context.getApplicationInfo().nativeLibraryDir, "libears-" + name + ".so");
-    }
-
-    /** sherpa-onnx takes a model called .so for a program. The folder also changes with every update of the app. */
-    private String model(String name) throws Exception {
-        File link = new File(context.getFilesDir(), "ears-" + name + ".onnx");
-        link.delete();
-        Os.symlink(lib(name).getPath(), link.getPath());
-        return link.getPath();
+    private String model(String name) {
+        return pack.path("ears-" + name + ".onnx");
     }
 
     private OfflineRecognizer recognizer(String language, OfflineModelConfig.Builder model) {
         return new OfflineRecognizer(OfflineRecognizerConfig.builder().setOfflineModelConfig(
-            model.setTokens(lib(language + "-tokens").getPath()).setNumThreads(2).setDebug(false).build()).build());
+            model.setTokens(pack.path("ears-" + language + "-tokens.txt")).setNumThreads(2).setDebug(false).build()).build());
     }
 
-    private void load() throws Exception {
+    private void load() {
         if (vad == null) {
             vad = new Vad(VadModelConfig.builder()
-                .setSileroVadModelConfig(SileroVadModelConfig.builder().setModel(lib("vad").getPath())
+                .setSileroVadModelConfig(SileroVadModelConfig.builder().setModel(model("vad"))
                     .setMinSilenceDuration(END_SILENCE).setMinSpeechDuration(MIN_SPEECH)
                     .setMaxSpeechDuration(LONGEST / (float) RATE).setWindowSize(WINDOW).build())
                 .setSampleRate(RATE).setNumThreads(1).setDebug(false).build());

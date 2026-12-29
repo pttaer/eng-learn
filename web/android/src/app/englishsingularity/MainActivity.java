@@ -51,6 +51,7 @@ public class MainActivity extends Activity {
 
     // Speech input: used on the main thread only
     private OwlEars ears;
+    private OwlPack pack;
     private SpeechRecognizer recognizer;
     private String listeningId;
     private String listeningLang;
@@ -380,6 +381,13 @@ public class MainActivity extends Activity {
                 return false;
             }
         }
+    }
+
+    /** Tells the page about Cô Cú's model and pack. */
+    private void sendOwl(String id, String type, String text) {
+        final String js = "try{window.__onOwlModel&&window.__onOwlModel(" + org.json.JSONObject.quote(id) + ","
+            + org.json.JSONObject.quote(type) + "," + org.json.JSONObject.quote(text) + ");}catch(e){}";
+        runOnUiThread(() -> { if (webView != null) webView.evaluateJavascript(js, null); });
     }
 
     private File pendingBackupFile() {
@@ -742,7 +750,17 @@ public class MainActivity extends Activity {
         webView = new WebView(this);
         setContentView(webView);
 
-        voice = new OwlVoice(getApplicationContext(), on -> { if (owlModel != null) owlModel.hold(on); });
+        pack = new OwlPack(this, new OwlPack.Host() {
+            @Override
+            public void send(String type, String text) { sendOwl("pack", type, text); }
+
+            @Override
+            public void beforeRemoval() {
+                ears.free();
+                voice.free();
+            }
+        });
+        voice = new OwlVoice(pack, on -> { if (owlModel != null) owlModel.hold(on); });
         initNativeTts();
 
         // Auto-request POST_NOTIFICATIONS on Android 13+ (API 33+) so notifications are never silently blocked
@@ -755,15 +773,11 @@ public class MainActivity extends Activity {
         settings.setMediaPlaybackRequiresUserGesture(false);
 
         // Bridge to receive streak & vocabulary telemetry from the web app
-        ears = new OwlEars(getApplicationContext(), this::notifySpeech);
+        ears = new OwlEars(pack, this::notifySpeech);
         webView.addJavascriptInterface(new WidgetBridge(), "AndroidWidgetBridge");
         owlModel = new OwlModel(this, new OwlModel.Host() {
             @Override
-            public void send(String id, String type, String text) {
-                final String js = "try{window.__onOwlModel&&window.__onOwlModel(" + org.json.JSONObject.quote(id) + ","
-                    + org.json.JSONObject.quote(type) + "," + org.json.JSONObject.quote(text) + ");}catch(e){}";
-                runOnUiThread(() -> { if (webView != null) webView.evaluateJavascript(js, null); });
-            }
+            public void send(String id, String type, String text) { sendOwl(id, type, text); }
 
             @Override
             public void asked() {
@@ -784,6 +798,7 @@ public class MainActivity extends Activity {
             }
         });
         webView.addJavascriptInterface(owlModel, "AndroidOwlModel");
+        webView.addJavascriptInterface(pack, "AndroidOwlPack");
 
         // Keep every navigation inside the WebView (asset pages link to each other)
         webView.setWebViewClient(new WebViewClient() {

@@ -7,6 +7,7 @@
 import { hasOwlModel } from '../core/model-link';
 import { OWL_SAMPLE, OWL_VOICES, owlVoice, setOwlVoice, speakAsOwl } from '../core/owl-voice';
 import { renderOwlModelRow } from './owl-model-row';
+import { renderOwlPackRow } from './owl-pack-row';
 import { DAILY_MINUTES, StorageManager, setPref } from '../utils/storage';
 import { formatDay, formatTime } from '../utils/day-groups';
 import { escapeHtml } from '../utils/html';
@@ -452,6 +453,8 @@ export class SettingsDossier {
       const rows = document.createElement('div');
       rows.className = 'set-rows';
       rows.innerHTML = owlVoiceRow;
+      const owlPack = renderOwlPackRow(() => this.draw());
+      if (owlPack) rows.appendChild(owlPack);
       if (owlModel) rows.appendChild(owlModel);
       add('owl', t('settings.owl_title', undefined, 'Miss Owl (AI)'), rows);
     }

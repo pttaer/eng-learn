@@ -1,6 +1,6 @@
 import { AudioSynthesizer } from './audio-synthesizer';
 
-/** Miss Owl's voices, in the order android-voice.cjs packs them. Named by how they sound. */
+/** Miss Owl's voices, in the order android-voice.cjs mixes them. Named by how they sound. */
 export const OWL_VOICES = ['bright', 'warm', 'deep'] as const;
 export type OwlVoiceId = (typeof OWL_VOICES)[number];
 

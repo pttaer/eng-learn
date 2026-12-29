@@ -1,6 +1,6 @@
 // What Cô Cú hears with on an Android phone: sherpa-onnx's own arm64 build, NVIDIA's Parakeet 110M for English
 // (CC BY 4.0), zzasdf/viet_iter3_pseudo_label for Vietnamese (Apache 2.0) and Silero's speech detector (MIT), pinned
-// and checked. Used by build-apk.cjs, run by OwlEars.java.
+// and checked. The programs go into the APK (build-apk.cjs), the models into the pack (owl-pack.cjs). Run by OwlEars.java.
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');

@@ -1,12 +1,10 @@
 package app.englishsingularity;
 
-import android.content.Context;
 import android.media.AudioAttributes;
 import android.media.AudioFormat;
 import android.media.AudioTrack;
 import android.os.Handler;
 import android.os.Looper;
-import android.system.Os;
 import android.util.Log;
 
 import com.k2fsa.sherpa.onnx.GenerationConfig;
@@ -15,7 +13,6 @@ import com.k2fsa.sherpa.onnx.OfflineTtsConfig;
 import com.k2fsa.sherpa.onnx.OfflineTtsModelConfig;
 import com.k2fsa.sherpa.onnx.OfflineTtsSupertonicModelConfig;
 
-import java.io.File;
 import java.io.IOException;
 import java.util.Collections;
 import java.util.HashMap;
@@ -28,7 +25,7 @@ import java.util.concurrent.LinkedBlockingQueue;
 
 /**
  * Reads aloud what has no recording, inside the app: Supertonic, for English and Vietnamese. The files come
- * from scripts/android-voice.cjs. One line at a time; a new one cuts the old one off.
+ * from OwlPack, once the learner has downloaded them. One line at a time; a new one cuts the old one off.
  */
 final class OwlVoice {
     interface Listener {
@@ -57,7 +54,7 @@ final class OwlVoice {
         Line(Listener listener) { this.listener = listener; }
     }
 
-    private final Context context;
+    private final OwlPack pack;
     private final Quiet model;
     private final Handler main = new Handler(Looper.getMainLooper());
     /** Everything native happens on this one thread, so nothing is freed while in use. */
@@ -72,15 +69,15 @@ final class OwlVoice {
     private OfflineTts voice;
     private final Runnable release = this::release;
 
-    OwlVoice(Context context, Quiet model) {
-        this.context = context;
+    OwlVoice(OwlPack pack, Quiet model) {
+        this.pack = pack;
         this.model = model;
     }
 
     /** False too after two slow lines in a row: the phone's own voice is then quicker, until the app is reopened. */
     boolean speaks(String langTag) {
         String language = language(langTag);
-        return slowLines < 2 && (language.equals("en") || language.equals("vi")) && lib("vector").exists();
+        return slowLines < 2 && (language.equals("en") || language.equals("vi")) && pack.ready();
     }
 
     void speak(String text, String langTag, float rate, float pitch, int who, Listener listener) {
@@ -269,27 +266,14 @@ final class OwlVoice {
         return langTag == null || langTag.isEmpty() ? "en" : Locale.forLanguageTag(langTag.replace('_', '-')).getLanguage();
     }
 
-    // ---------- Files ----------
-    private File lib(String name) {
-        return new File(context.getApplicationInfo().nativeLibraryDir, "libvoice-" + name + ".so");
-    }
-
-    /** sherpa-onnx ends the whole app over a wrong file ending. The folder also changes with every update of the app. */
-    private String link(String name, String ending) throws Exception {
-        File link = new File(context.getFilesDir(), "voice-" + name + ending);
-        link.delete();
-        Os.symlink(lib(name).getPath(), link.getPath());
-        return link.getPath();
-    }
-
-    private void load() throws Exception {
+    private void load() {
         if (voice != null) return;
         voice = new OfflineTts(OfflineTtsConfig.builder().setModel(OfflineTtsModelConfig.builder()
             .setSupertonic(OfflineTtsSupertonicModelConfig.builder()
-                .setDurationPredictor(link("duration", ".onnx")).setTextEncoder(link("text", ".onnx"))
-                .setVectorEstimator(link("vector", ".onnx")).setVocoder(link("vocoder", ".onnx"))
-                .setTtsJson(link("settings", ".json")).setUnicodeIndexer(link("letters", ".bin"))
-                .setVoiceStyle(link("styles", ".bin")).build())
+                .setDurationPredictor(pack.path("voice-duration.onnx")).setTextEncoder(pack.path("voice-text.onnx"))
+                .setVectorEstimator(pack.path("voice-vector.onnx")).setVocoder(pack.path("voice-vocoder.onnx"))
+                .setTtsJson(pack.path("voice-settings.json")).setUnicodeIndexer(pack.path("voice-letters.bin"))
+                .setVoiceStyle(pack.path("voice-styles.bin")).build())
             .setNumThreads(Math.max(2, Math.min(4, Runtime.getRuntime().availableProcessors() - 2)))
             .setDebug(false).build()).build());
     }

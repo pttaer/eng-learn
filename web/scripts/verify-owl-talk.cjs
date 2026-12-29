@@ -63,6 +63,29 @@ function fakePhoneModel() {
   };
 }
 
+/** What she hears and speaks with (OwlPack.java), faked: a download stops halfway the first time. */
+function fakePack() {
+  const p = window.__pack = { ready: false, downloading: -1, tries: 0 };
+  const send = (type, text) => window.__onOwlModel('pack', type, text);
+  const at = (ms, downloading, type, text = '') => setTimeout(() => {
+    if (p.tries === 0) return;
+    p.downloading = downloading;
+    if (type === 'done') p.ready = true;
+    send(type, text);
+  }, ms);
+  window.AndroidOwlPack = {
+    status: () => JSON.stringify({ supported: true, ready: p.ready, bytes: 283478729, downloading: p.downloading }),
+    download() {
+      p.downloading = 0;
+      at(100, 40, 'progress', '40');
+      if (++p.tries === 1) at(900, -1, 'error', 'download_failed');
+      else at(900, -1, 'done');
+    },
+    cancelDownload() {},
+    remove() { p.ready = false; send('removed', ''); },
+  };
+}
+
 /** The Android app's own voices, faked. */
 function fakeOwlVoice() {
   window.__owl = [];
@@ -72,7 +95,7 @@ function fakeOwlVoice() {
   };
 }
 
-async function open(browser, base, { width = 375, height = 812, skin = 'halo', theme = 'dark', locale = 'vi', route = 'tutor', mic = true, zoom = 1, phone = false, ownVoice = false, tier = 3, activity = 'talk' } = {}) {
+async function open(browser, base, { width = 375, height = 812, skin = 'halo', theme = 'dark', locale = 'vi', route = 'tutor', mic = true, zoom = 1, phone = false, ownVoice = false, pack = false, tier = 3, activity = 'talk' } = {}) {
   const page = await (await browser.createBrowserContext()).newPage();
   page.errors = [];
   browser.current = page;
@@ -81,6 +104,7 @@ async function open(browser, base, { width = 375, height = 812, skin = 'halo', t
   await page.evaluateOnNewDocument(fakeSpeech, mic, clips);
   if (phone) await page.evaluateOnNewDocument(fakePhoneModel);
   if (ownVoice) await page.evaluateOnNewDocument(fakeOwlVoice);
+  if (pack) await page.evaluateOnNewDocument(fakePack);
   await page.evaluateOnNewDocument((skin, theme, locale, guide) => {
     const set = (k, v) => { if (localStorage.getItem(k) === null) localStorage.setItem(k, v); };
     set('eng_theme', theme); set('eng_skin', skin); set('eng_locale', locale); set('eng_tutor_tone', 'gentle'); set('eng_tour_offered', 'true');
@@ -327,6 +351,45 @@ const checks = {
     await page.tap('[data-hint]');
     await settle(page, before);
     assert.equal(await page.$eval('.owl-talk-form', e => e.hidden), true, 'nothing to type');
+    return page;
+  },
+  async 'download her voice and ears once, and remove them in Settings'(b, base) {
+    const first = await open(b, base, { pack: true, tier: 1, activity: null });
+    assert.equal(await first.$('.owl-offer'), null, 'nothing to download on the first day');
+    const page = await open(b, base, { width: 360, height: 740, skin: 'slash', pack: true, tier: 2, activity: null });
+    await page.$eval('.owl-offer', e => e.scrollIntoView({ block: 'end' })); // From under the tab bar
+    await page.tap('.owl-offer summary');
+    await page.waitForSelector('.owl-model [data-do=download]', { visible: true });
+    assert.match(await page.$eval('.owl-model', e => e.textContent), /283 MB/, 'the size is known before the tap');
+    const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth
+      && [...document.querySelectorAll('.owl-model button')].every(e => e.getBoundingClientRect().height >= 44));
+    assert.ok(await fits(), 'the row fits a 360px phone');
+    if (process.env.SHOTS) await page.screenshot({ path: path.join(process.env.SHOTS, 'pack-offer.png') });
+    await page.tap('.owl-model [data-do=download]');
+    await page.waitForSelector('.owl-model progress[value="40"]');
+    assert.equal(await page.$('#owl-download-pill'), null, 'nothing lies over the progress bar');
+    if (process.env.SHOTS) await page.screenshot({ path: path.join(process.env.SHOTS, 'pack-progress.png') });
+    await page.waitForSelector('.owl-model [data-do=download]');
+    assert.match(await page.$eval('.owl-model', e => e.textContent), /gián đoạn/, 'a lost network is explained');
+    assert.equal(await page.$('#owl-download-pill'), null);
+    assert.equal(await page.evaluate(() => document.body.innerText.split('gián đoạn').length), 2, 'and said once');
+    await page.$eval('.owl-model [data-do=download]', e => e.click());
+    await page.evaluate(() => { location.hash = '#words'; });
+    await page.waitForFunction(() => /40%/.test(document.querySelector('#owl-download-pill')?.textContent), { timeout: 5000 });
+    await page.waitForFunction(() => window.__pack.ready && !document.querySelector('#owl-download-pill'), { timeout: 5000 });
+    await page.evaluate(() => { location.hash = '#tutor'; });
+    await page.waitForSelector('.owl-home');
+    assert.equal(await page.$('.owl-offer'), null, 'once she has it, it is not offered again');
+    await page.evaluate(() => { location.hash = '#settings'; });
+    await page.waitForSelector('[data-accordion-id=owl] .ui-accordion-trigger');
+    await page.$eval('[data-accordion-id=owl] .ui-accordion-trigger', e => e.click());
+    await page.waitForSelector('.owl-model [data-do=remove]', { visible: true });
+    assert.ok(await fits(), 'the Settings row fits too');
+    if (process.env.SHOTS) await page.screenshot({ path: path.join(process.env.SHOTS, 'pack-settings.png') });
+    await page.$eval('.owl-model [data-do=remove]', e => e.click());
+    assert.ok(await page.evaluate(() => window.__pack.ready), 'one tap does not remove it');
+    await page.$eval('.owl-model [data-do=remove]', e => e.click());
+    await page.waitForSelector('.owl-model [data-do=download]');
     return page;
   },
   async 'choose a model file, then she answers with it; a broken model does not end the talk'(b, base) {

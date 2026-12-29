@@ -48,3 +48,23 @@ test('a model that fails is reported, and the next question works', async () => 
   broken = false;
   assert.equal(await brain.ask('Why?', 'en', () => {}, new AbortController().signal), 'Because.');
 });
+
+test('her voice and ears: offered only where they can run, and news reaches the page', () => {
+  const { app, link } = phone();
+  assert.equal(link.speechPack(), null, 'an older app or a browser');
+  let status = { supported: false };
+  const calls = [];
+  app.window.AndroidOwlPack = { status: () => JSON.stringify(status), download: () => calls.push('download'), cancelDownload: () => calls.push('cancel'), remove: () => calls.push('remove') };
+  assert.equal(link.speechPack(), null, 'not a 64-bit ARM phone');
+  status = { supported: true, ready: false, bytes: 5, downloading: -1 };
+  assert.equal(link.speechPack().ready, false);
+  const news = [];
+  const off = link.onSpeechPackChange((...x) => news.push(x.join(' ')));
+  link.onPhoneModelChange(() => news.push('model'));
+  app.window.__onOwlModel('pack', 'progress', '40');
+  off();
+  app.window.__onOwlModel('pack', 'done', '');
+  assert.deepEqual(news, ['progress 40']);
+  link.downloadSpeechPack(); link.cancelSpeechPackDownload(); link.removeSpeechPack();
+  assert.deepEqual(calls, ['download', 'cancel', 'remove']);
+});

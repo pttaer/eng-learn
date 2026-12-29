@@ -1,0 +1,18 @@
+What Miss Owl hears and speaks with in the English Singularity app.
+The files are the work of others. They were only renamed, except where it says so.
+
+ears-en-*      NVIDIA Parakeet TDT-CTC 110M (English), converted for sherpa-onnx (int8)
+               Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+               Source: https://huggingface.co/nvidia/parakeet-tdt_ctc-110m
+ears-vi-*      zzasdf/viet_iter3_pseudo_label (Vietnamese zipformer), converted for sherpa-onnx (int8)
+               Licence: Apache 2.0, https://www.apache.org/licenses/LICENSE-2.0
+               Source: https://huggingface.co/zzasdf/viet_iter3_pseudo_label
+ears-vad       Silero VAD
+               Licence: MIT, https://github.com/snakers4/silero-vad/blob/master/LICENSE
+voice-*        Supertonic 3 by Supertone, converted for sherpa-onnx (int8)
+               Licence: BigScience Open RAIL-M, see LICENSE-voice.txt. The use restrictions in its paragraph 5 and
+               Attachment A apply to everyone who uses or passes on these files.
+               Changed: voice-styles holds three voices mixed from the ten original ones.
+               Source: https://huggingface.co/Supertone/supertonic-3
+
+Converted files: https://github.com/k2-fsa/sherpa-onnx/releases
