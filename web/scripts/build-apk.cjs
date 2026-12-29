@@ -8,7 +8,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { spawnSync, execFileSync } = require('child_process');
+const { spawn, spawnSync } = require('child_process');
 const { prepareLlama } = require('./android-llama.cjs');
 const { prepareSpeech } = require('./android-speech.cjs');
 
@@ -61,6 +61,9 @@ const ZIPALIGN = path.join(BT, 'zipalign.exe');
 const D8_JAR = path.join(BT, 'lib', 'd8.jar');
 const APKSIGNER_JAR = path.join(BT, 'lib', 'apksigner.jar');
 
+/** javac and d8 end before the JVM's slower, better compiler pays off. For apksigner, which hashes the whole APK, it does. */
+const QUICK_JVM = ['-XX:TieredStopAtLevel=1', '-XX:+UseSerialGC'];
+
 const MIN_SDK = 24;
 const TARGET_SDK = 34;          // 35 forces edge-to-edge on Android 15 and would put the nav under the gesture bar
 const VERSION_NAME = require('../package.json').version;
@@ -73,6 +76,21 @@ function run(cmd, args, opts = {}) {
     throw new Error(`${path.basename(cmd)} failed (exit ${r.status}): ${detail.slice(-1500)}`);
   }
   return r.stdout || '';
+}
+
+/** Like run(), but other steps can go on meanwhile. Resolves to what was printed when quiet. */
+function start(cmd, args, opts = {}) {
+  const child = spawn(cmd, args, { stdio: opts.quiet ? ['ignore', 'pipe', 'pipe'] : 'inherit' });
+  let out = '';
+  let err = '';
+  child.stdout?.on('data', d => { out += d; });
+  child.stderr?.on('data', d => { err += d; });
+  const done = new Promise((resolve, reject) => {
+    child.on('error', reject);
+    child.on('close', code => (code === 0 ? resolve(out) : reject(new Error(`${path.basename(cmd)} failed (exit ${code}): ${(err || out).slice(-1500)}`))));
+  });
+  done.catch(() => {}); // Reported where it is awaited
+  return done;
 }
 
 function listFiles(dir, ext) {
@@ -164,9 +182,13 @@ function writeSig(sigFile, sig) {
   fs.writeFileSync(sigFile, sig + '\n', 'utf8');
 }
 
+let python = '';
 function getPython() {
-  if (fs.existsSync('D:\\Python\\python.exe')) return 'D:\\Python\\python.exe';
-  return spawnSync('py', ['--version']).status === 0 ? 'py' : 'python';
+  if (!python) {
+    if (fs.existsSync('D:\\Python\\python.exe')) python = 'D:\\Python\\python.exe';
+    else python = spawnSync('py', ['--version']).status === 0 ? 'py' : 'python';
+  }
+  return python;
 }
 
 function runPython(script, args, label) {
@@ -352,7 +374,7 @@ print(f'{mode} audio cache: {total_entries} entries (updated {len(to_update)}, r
 `;
 
 const PY_ASSEMBLE_APK = `
-import os, struct, sys, zipfile
+import mmap, os, struct, sys, zipfile
 
 linked, dex, base_apk, out_apk = sys.argv[1:5]
 extra_zips = sys.argv[5:]
@@ -403,35 +425,45 @@ tmp_out = out_apk + '.tmp'
 all_cds = bytearray()
 total_entries = 0
 out_offset = 0
-CHUNK = 4 * 1024 * 1024
 
 with open(tmp_out, 'wb') as out_fp:
     for zpath in [base_apk, *extra_zips]:
         cd_offset, count, cd = read_zip_parts(zpath)
         pos = 0
-        seen = 0
+        entries = []
         while pos < len(cd):
             if cd[pos:pos + 4] != b'PK\\x01\\x02':
                 raise ValueError(f'{zpath}: invalid CD signature at {pos}')
-            flag_bits = struct.unpack_from('<H', cd, pos + 8)[0]
+            flag_bits, method = struct.unpack_from('<HH', cd, pos + 8)
             if flag_bits & 0x08:
                 raise ValueError(f'{zpath}: data descriptor not supported in raw merge')
+            size = struct.unpack_from('<I', cd, pos + 20)[0]
             fname_len, extra_len, comment_len = struct.unpack_from('<HHH', cd, pos + 28)
-            rel_offset = struct.unpack_from('<I', cd, pos + 42)[0]
-            struct.pack_into('<I', cd, pos + 42, rel_offset + out_offset)
+            entries.append((struct.unpack_from('<I', cd, pos + 42)[0], method, size, pos))
             pos += 46 + fname_len + extra_len + comment_len
-            seen += 1
-        if seen != count:
-            raise ValueError(f'{zpath}: CD entry count mismatch ({seen} != {count})')
-        with open(zpath, 'rb') as in_fp:
-            rem = cd_offset
-            while rem > 0:
-                buf = in_fp.read(min(CHUNK, rem))
-                if not buf:
-                    raise ValueError(f'{zpath}: unexpected EOF while streaming')
-                out_fp.write(buf)
-                rem -= len(buf)
-        out_offset += cd_offset
+        if len(entries) != count:
+            raise ValueError(f'{zpath}: CD entry count mismatch ({len(entries)} != {count})')
+        entries.sort()
+        # Stored files start on a multiple of 4, which is what zipalign would do in a second pass over the whole APK
+        with open(zpath, 'rb') as in_fp, mmap.mmap(in_fp.fileno(), 0, access=mmap.ACCESS_READ) as src:
+            parts = []
+            waiting = 0
+            for lh, method, size, cd_pos in entries:
+                if src[lh:lh + 4] != b'PK\\x03\\x04':
+                    raise ValueError(f'{zpath}: invalid local header at {lh}')
+                name_len, extra_len = struct.unpack_from('<HH', src, lh + 26)
+                start = lh + 30 + name_len + extra_len
+                pad = -(out_offset + start - lh) % 4 if method == 0 else 0
+                struct.pack_into('<I', cd, cd_pos + 42, out_offset)
+                parts.append(src[lh:lh + 28] + struct.pack('<H', extra_len + pad) + src[lh + 30:start] + bytes(pad))
+                parts.append(src[start:start + size])
+                out_offset += start - lh + pad + size
+                waiting += size
+                if waiting > 8 * 1024 * 1024:
+                    out_fp.write(b''.join(parts))
+                    parts = []
+                    waiting = 0
+            out_fp.write(b''.join(parts))
         all_cds.extend(cd)
         total_entries += count
     if total_entries >= 0xFFFF:
@@ -442,6 +474,16 @@ with open(tmp_out, 'wb') as out_fp:
 
 os.replace(tmp_out, out_apk)
 print(f'merged {total_entries} entries into {out_apk}')
+`;
+
+/** The page is ready last, so it goes behind everything else. */
+const PY_ADD_PAGE = `
+import sys, zipfile
+page, apk = sys.argv[1:3]
+with open(page, 'rb') as f, zipfile.ZipFile(apk, 'a', allowZip64=False) as z:
+    info = zipfile.ZipInfo('assets/index.html', (2026, 1, 1, 0, 0, 0))
+    info.compress_type = zipfile.ZIP_DEFLATED
+    z.writestr(info, f.read(), compresslevel=6)
 `;
 
 let cachedAudioScan = null;
@@ -498,15 +540,14 @@ const mark = () => {
 };
 const step = mark();
 
-// 1. Fresh offline pages
-run('node', [path.join(__dirname, 'build-phone.cjs'), ...(FORCE ? ['--force'] : [])]);
-step('phone page');
+(async () => {
+// 1. The offline page takes longest, so everything that does not need it runs meanwhile
+const phonePage = start(process.execPath, [path.join(__dirname, 'build-phone.cjs'), ...(FORCE ? ['--force'] : [])]);
 
 // 2. Clean build tree
 fs.rmSync(BUILD, { recursive: true, force: true });
 const dirs = {
   res: path.join(BUILD, 'res'),
-  assets: path.join(BUILD, 'assets'),
   gen: path.join(BUILD, 'gen'),
   classes: path.join(BUILD, 'classes'),
   dex: path.join(BUILD, 'dex'),
@@ -516,10 +557,7 @@ fs.mkdirSync(OUT, { recursive: true });
 fs.mkdirSync(DEX_CACHE, { recursive: true });
 fs.mkdirSync(CACHE_DIR, { recursive: true });
 
-// 3. Assets: Singularity phone page only (audio is merged via cached audio-assets.zip to skip aapt2)
-for (const page of ['index.html']) {
-  fs.copyFileSync(path.join(WEB, 'release', 'phone', page), path.join(dirs.assets, page));
-}
+// 3. Assets do not go through aapt2: the page and the cached audio-assets.zip are merged in step 8
 
 // 4. Resources: strings/styles from android/res, launcher icon from the PWA icon
 fs.cpSync(path.join(ANDROID_SRC, 'res'), dirs.res, { recursive: true });
@@ -527,7 +565,7 @@ const mipmap = path.join(dirs.res, 'mipmap-xxxhdpi');
 fs.mkdirSync(mipmap, { recursive: true });
 fs.copyFileSync(path.join(WEB, 'public', 'icon-192.png'), path.join(mipmap, 'ic_launcher.png'));
 
-// 5. aapt2 compile + link -> unsigned APK with manifest, resources, R.java and index.html
+// 5. aapt2 compile + link -> unsigned APK with manifest, resources and R.java
 const compiledRes = path.join(BUILD, 'compiled-res.zip');
 run(AAPT2, ['compile', '--dir', dirs.res, '-o', compiledRes]);
 const linked = path.join(BUILD, 'linked.apk');
@@ -536,7 +574,6 @@ run(AAPT2, [
   '-I', PLATFORM_JAR,
   '--manifest', MANIFEST,
   '--custom-package', 'app.englishsingularity',
-  '-A', dirs.assets,
   '--min-sdk-version', String(MIN_SDK),
   '--target-sdk-version', String(TARGET_SDK),
   '--version-code', String(VERSION_CODE),
@@ -566,12 +603,12 @@ if (fs.existsSync(cachedDex) && fs.statSync(cachedDex).mtimeMs > dexInputMtime &
 } else {
   // 6. javac (source/target 11; --release would conflict with android.jar)
   const rJavaFiles = listFiles(dirs.gen, '.java');
-  run(JAVAC, ['-source', '11', '-target', '11', '-encoding', 'UTF-8', '-classpath', [PLATFORM_JAR, speech.jar].join(path.delimiter),
+  run(JAVAC, [...QUICK_JVM.map(f => `-J${f}`), '-source', '11', '-target', '11', '-encoding', 'UTF-8', '-classpath', [PLATFORM_JAR, speech.jar].join(path.delimiter),
     '-d', dirs.classes, ...rJavaFiles, ...javaSrcFiles], { quiet: true });
 
   // 7. d8 -> classes.dex
   const classFiles = listFiles(dirs.classes, '.class');
-  run(JAVA, ['-cp', D8_JAR, 'com.android.tools.r8.D8', '--lib', PLATFORM_JAR, '--min-api', String(MIN_SDK),
+  run(JAVA, [...QUICK_JVM, '-cp', D8_JAR, 'com.android.tools.r8.D8', '--lib', PLATFORM_JAR, '--min-api', String(MIN_SDK),
     '--output', dirs.dex, speech.jar, ...classFiles], { quiet: true });
 
   fs.copyFileSync(dexFile, cachedDex);
@@ -654,18 +691,20 @@ if (!isIelts) {
 const baseApk = path.join(BUILD, 'base.apk');
 const assembled = path.join(BUILD, 'assembled.apk');
 runPython(PY_ASSEMBLE_APK, [linked, dexFile, baseApk, assembled, ...extraZips], 'apk assembly');
-step('apk raw merge');
+step('apk merge + align');
+await phonePage;
+step('wait for the phone page');
+runPython(PY_ADD_PAGE, [path.join(WEB, 'release', 'phone', 'index.html'), assembled], 'adding the page');
+step('add the page');
 
-// 9. Align, then sign with the existing debug key (zipalign must run before signing).
+// 9. Sign with the existing debug key.
 // Zopfli (-z) only saves <0.5% on this audio-heavy APK while adding minutes; opt in via --zopfli.
-const aligned = path.join(BUILD, 'aligned.apk');
-const zipalignArgs = ['-p', '-f', '4'];
+let aligned = assembled;
 if (USE_ZOPFLI) {
-  zipalignArgs.unshift('-z');
+  aligned = path.join(BUILD, 'aligned.apk');
+  run(ZIPALIGN, ['-z', '-p', '-f', '4', assembled, aligned]);
+  step('zipalign (-z)');
 }
-zipalignArgs.push(assembled, aligned);
-run(ZIPALIGN, zipalignArgs);
-step(USE_ZOPFLI ? 'zipalign (-z)' : 'zipalign');
 
 if (!fs.existsSync(KEYSTORE)) {
   fs.mkdirSync(path.dirname(KEYSTORE), { recursive: true });
@@ -674,13 +713,18 @@ if (!fs.existsSync(KEYSTORE)) {
     '-dname', 'CN=Android Debug,O=Android,C=US'], { quiet: true });
 }
 if (fs.existsSync(APK)) fs.rmSync(APK);
-run(JAVA, ['-jar', APKSIGNER_JAR, 'sign', '--ks', KEYSTORE, '--ks-key-alias', KS_ALIAS,
+fs.rmSync(`${APK}.idsig`, { force: true });
+// v1 is for Android 6 and older, below MIN_SDK, and lists every clip twice. v4 only serves `adb install --incremental`
+run(JAVA, ['-jar', APKSIGNER_JAR, 'sign', '--v1-signing-enabled', 'false', '--v4-signing-enabled', 'false', '--ks', KEYSTORE, '--ks-key-alias', KS_ALIAS,
   '--ks-pass', `pass:${KS_PASS}`, '--key-pass', `pass:${KS_PASS}`, '--out', APK, aligned]);
 step('apksigner sign');
 
 // 10. Verify signature and what the manifest actually grants
-run(JAVA, ['-jar', APKSIGNER_JAR, 'verify', '--print-certs', APK], { quiet: true });
-const badging = execFileSync(AAPT2, ['dump', 'badging', APK], { encoding: 'utf8' });
+const [badging] = await Promise.all([
+  start(AAPT2, ['dump', 'badging', APK], { quiet: true }),
+  start(JAVA, ['-jar', APKSIGNER_JAR, 'verify', APK], { quiet: true }),
+  start(ZIPALIGN, ['-c', '-p', '4', APK], { quiet: true }),
+]);
 step('verify + badging');
 const pkg = (badging.match(/package: name='([^']+)' versionCode='(\d+)' versionName='([^']*)'/) || []).slice(1);
 const sdks = (badging.match(/sdkVersion:'(\d+)'|targetSdkVersion:'(\d+)'/g) || []).join(' ');
@@ -689,3 +733,7 @@ console.log(`[APK] Built in ${((Date.now() - t0) / 1000).toFixed(2)}s -> ${path.
 console.log(`[APK] package=${pkg[0]} versionCode=${pkg[1]} versionName=${pkg[2]} ${sdks}`);
 console.log(`[APK] permissions: ${perms.length ? perms.join(', ') : 'none (fully offline)'}`);
 // INTERNET is permitted solely for user-initiated downloads: Miss Owl's voice and ears (OwlPack.java) and her optional .gguf model.
+})().catch(err => {
+  console.error(err);
+  process.exit(1);
+});
