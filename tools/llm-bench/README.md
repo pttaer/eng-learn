@@ -2,6 +2,8 @@
 
 Compares AI models for Miss Owl with the app's own prompts and answer checker.
 
+E2B is the default model in the app. E4B is optional and needs a phone with at least 8 GB of RAM.
+
 - `cases.cjs`: the cases. The app's sentence and question bank is added to them.
 - `bench.cjs`: runs them. `node tools/llm-bench/bench.cjs [part of a model name] [--quick]`
 - `results/report.md`: scores. `results/answers.md`: texts a person has to judge.

@@ -3335,7 +3335,7 @@ export const VI_DICTIONARY: TranslationDictionary = {
   'model.add': "Chọn file model",
   'model.download_e2b': "Tải AI thường, E2B (2.6 GB)",
   'model.download_e4b': "Tải AI lớn, E4B (4.2 GB)",
-  'model.e4b_note': "E4B cần nhiều RAM. Máy từ 8 GB trở xuống có thể chạy chậm hoặc AI tự tắt.",
+  'model.e4b_note': "E4B là tùy chọn, không bắt buộc. Máy cần ít nhất 8 GB RAM.",
   'model.redownload': "Tải lại",
   'model.cancel': "Huỷ tải",
   'model.downloading': "Đang tải model AI: {pct}% ({done}/{total} GB). Em vẫn dùng app bình thường nhé.",

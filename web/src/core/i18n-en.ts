@@ -3335,7 +3335,7 @@ export const EN_DICTIONARY: TranslationDictionary = {
   'model.add': "Choose a model file",
   'model.download_e2b': "Download standard AI, E2B (2.6 GB)",
   'model.download_e4b': "Download large AI, E4B (4.2 GB)",
-  'model.e4b_note': "E4B needs a lot of memory. On a phone with 8 GB or less it may be slow or close by itself.",
+  'model.e4b_note': "E4B is optional. It needs a phone with at least 8 GB of RAM.",
   'model.redownload': "Download again",
   'model.cancel': "Cancel download",
   'model.downloading': "Downloading AI model: {pct}% ({done}/{total} GB). You can keep using the app.",
